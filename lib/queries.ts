@@ -3,8 +3,12 @@
 import { getDb } from './db';
 import type { IndicatorRow, EquityGapRow } from './types';
 
-// TODO: Verify table name against iter.duckdb in Task 4 — plan assumes `canonical_extended`
-// but actual table name must be confirmed by running `.tables` on the DuckDB file.
+// Task 4 verified: `canonical_extended` exists in iter.duckdb but has a DIFFERENT schema
+// than assumed. It is a wide-format table (indicator_id, domain, black, white, vintage, ...)
+// with no geography_id, race_group, or year columns. The pre-built JSON exports at
+// public/data/ use geography_id='NE' (state-level), unpivot black/white to race_group rows,
+// and extract year from the vintage string. These queries below will not work against the
+// raw DuckDB table as written — they target the exported JSON files served from R2/public.
 
 export async function queryByGeography(
   geoId: string,
