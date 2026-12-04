@@ -1,0 +1,7 @@
+name = "nebraska-equity-atlas"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = ".vercel/output/static"
+
+[[r2_buckets]]
+binding = "ITER_DB"
+bucket_name = "iter-db"
