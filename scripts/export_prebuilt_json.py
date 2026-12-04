@@ -138,3 +138,203 @@ with open(OUT / "geo_summary.json", "w", encoding="utf-8") as f:
 print(f"  Written {len(geo_summary)} rows -> {OUT / 'geo_summary.json'}")
 
 print("Done.")
+
+
+# ---------------------------------------------------------------------------
+# 4. geo_crosswalk.json
+#    Source: US Census TIGER/Line + Census Decennial 2020 API (no key needed)
+#    Fields: geography_id, geography_type, name, parent_county, parent_cbsa
+# ---------------------------------------------------------------------------
+print("Exporting geo_crosswalk.json ...")
+import urllib.request as _urlreq
+
+
+def _census_fetch(url, timeout=90):
+    """Fetch JSON from a Census/TIGER URL. Returns parsed object or None on error."""
+    try:
+        req = _urlreq.Request(url, headers={"User-Agent": "NebraskaEquityAtlas/1.0"})
+        with _urlreq.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"  [warn] fetch failed: {exc} — url={url[:100]}")
+        return None
+
+
+def _tiger_zcta_ne():
+    """Nebraska ZCTAs from TIGER WMS (layer 2, 2020 Census ZCTAs).
+    Uses ZCTA5 prefix filter (68xxx and 69xxx = all Nebraska zip codes).
+    Returns list of row dicts.
+    """
+    import urllib.parse as _up
+    where = "ZCTA5 LIKE '68%' OR ZCTA5 LIKE '69%'"
+    qs = _up.urlencode({
+        "where": where,
+        "outFields": "ZCTA5,GEOID,NAME",
+        "returnGeometry": "false",
+        "resultRecordCount": "2000",
+        "f": "json",
+    })
+    url = (
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb"
+        f"/tigerWMS_Current/MapServer/2/query?{qs}"
+    )
+    data = _census_fetch(url)
+    if not data or "features" not in data or len(data["features"]) == 0:
+        return []
+    rows = []
+    for feat in data["features"]:
+        attrs = feat.get("attributes", {})
+        geoid = str(attrs.get("GEOID") or attrs.get("ZCTA5") or "").strip()
+        zcta5 = str(attrs.get("ZCTA5") or geoid).strip()
+        name = str(attrs.get("NAME") or f"ZCTA {zcta5}").strip()
+        if geoid:
+            rows.append({
+                "geography_id": geoid,
+                "geography_type": "zcta",
+                "name": name,
+                "parent_county": "",
+                "parent_cbsa": "",
+            })
+    return rows
+
+
+def _census_api_zcta_ne():
+    """Nebraska ZCTAs from Census API (fallback). Returns list of row dicts.
+
+    NOTE: The Census API for ZCTA queries (zip code tabulation area) requires
+    an API key. Without a key, the API returns HTML ("Missing Key" error page).
+    This function is provided as a placeholder; the TIGER WMS primary source
+    is preferred and returns all 586 Nebraska ZCTAs without a key.
+    """
+    # The Census Decennial 2020 PL API and ACS5 both require a key for ZCTA queries.
+    # Attempting the request anyway in case the caller's environment has a key cached
+    # or the API changes. Returns empty list on HTML/error response.
+    url = (
+        "https://api.census.gov/data/2020/dec/pl"
+        "?get=NAME"
+        "&for=zip%20code%20tabulation%20area:*"
+        "&in=state:31"
+    )
+    data = _census_fetch(url)
+    # Reject HTML responses (e.g. "Missing Key" error page)
+    if not data or not isinstance(data, list) or len(data) < 2:
+        return []
+    headers = data[0]
+    try:
+        name_i = headers.index("NAME")
+        zcta_i = headers.index("zip code tabulation area")
+    except ValueError:
+        return []
+    rows = []
+    for row in data[1:]:
+        zcta5 = str(row[zcta_i]).strip()
+        name = str(row[name_i]).strip()
+        if zcta5:
+            rows.append({
+                "geography_id": zcta5,
+                "geography_type": "zcta",
+                "name": name or f"ZCTA {zcta5}",
+                "parent_county": "",
+                "parent_cbsa": "",
+            })
+    return rows
+
+
+def _tiger_tract_ne():
+    """Nebraska census tracts from TIGER WMS (layer 8). Returns list of row dicts."""
+    url = (
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb"
+        "/tigerWMS_Current/MapServer/8/query"
+        "?where=STATE%3D%2731%27"
+        "&outFields=TRACT%2CCOUNTY%2CSTATE%2CGEOID"
+        "&returnGeometry=false"
+        "&resultRecordCount=2000"
+        "&f=json"
+    )
+    data = _census_fetch(url)
+    if not data or "features" not in data or len(data["features"]) == 0:
+        return []
+    rows = []
+    for feat in data["features"]:
+        attrs = feat.get("attributes", {})
+        geoid = str(attrs.get("GEOID") or "").strip()
+        county = str(attrs.get("COUNTY") or "").strip()
+        tract = str(attrs.get("TRACT") or "").strip()
+        if geoid:
+            rows.append({
+                "geography_id": geoid,
+                "geography_type": "tract",
+                "name": f"Census Tract {tract}, County {county}, NE",
+                "parent_county": county,
+                "parent_cbsa": "",
+            })
+    return rows
+
+
+def _census_api_tract_ne():
+    """Nebraska census tracts from Census Decennial 2020 PL API. Returns list of row dicts."""
+    url = (
+        "https://api.census.gov/data/2020/dec/pl"
+        "?get=NAME"
+        "&for=tract:*"
+        "&in=state:31"
+    )
+    data = _census_fetch(url)
+    if not data or len(data) < 2:
+        return []
+    headers = data[0]
+    try:
+        name_i = headers.index("NAME")
+        tract_i = headers.index("tract")
+        county_i = headers.index("county")
+        state_i = headers.index("state")
+    except ValueError:
+        return []
+    rows = []
+    for row in data[1:]:
+        state_fp = str(row[state_i]).strip().zfill(2)
+        county_fp = str(row[county_i]).strip().zfill(3)
+        tract_fp = str(row[tract_i]).strip().zfill(6)
+        geoid = f"{state_fp}{county_fp}{tract_fp}"
+        name = str(row[name_i]).strip()
+        if geoid:
+            rows.append({
+                "geography_id": geoid,
+                "geography_type": "tract",
+                "name": name or f"Census Tract {tract_fp}",
+                "parent_county": county_fp,
+                "parent_cbsa": "",
+            })
+    return rows
+
+
+# --- Fetch ZCTAs (TIGER WMS → Census API fallback) ---
+zcta_rows = _tiger_zcta_ne()
+_zcta_source = "TIGER WMS"
+if len(zcta_rows) < 100:
+    print(f"  TIGER WMS returned {len(zcta_rows)} ZCTAs; falling back to Census Decennial 2020 API ...")
+    zcta_rows = _census_api_zcta_ne()
+    _zcta_source = "Census Decennial 2020 API"
+print(f"  ZCTAs: {len(zcta_rows)} rows (source: {_zcta_source})")
+
+# --- Fetch Tracts (TIGER WMS → Census API fallback) ---
+tract_rows = _tiger_tract_ne()
+_tract_source = "TIGER WMS"
+if len(tract_rows) < 100:
+    print(f"  TIGER WMS returned {len(tract_rows)} tracts; falling back to Census Decennial 2020 API ...")
+    tract_rows = _census_api_tract_ne()
+    _tract_source = "Census Decennial 2020 API"
+print(f"  Tracts: {len(tract_rows)} rows (source: {_tract_source})")
+
+crosswalk_rows = zcta_rows + tract_rows
+if len(crosswalk_rows) == 0:
+    raise RuntimeError(
+        "geo_crosswalk: no rows fetched — Census API may be unreachable. "
+        "Check internet connectivity and retry."
+    )
+
+with open(OUT / "geo_crosswalk.json", "w", encoding="utf-8") as f:
+    json.dump(crosswalk_rows, f)
+print(f"  Written {len(crosswalk_rows)} rows -> {OUT / 'geo_crosswalk.json'}")
+
+print("All exports complete.")
