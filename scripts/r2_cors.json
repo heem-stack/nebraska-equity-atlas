@@ -1,0 +1,6 @@
+[{
+  "AllowedOrigins": ["https://*.pages.dev", "http://localhost:3000", "http://localhost:*"],
+  "AllowedMethods": ["GET", "HEAD"],
+  "AllowedHeaders": ["*"],
+  "MaxAgeSeconds": 3600
+}]
