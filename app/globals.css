@@ -1,0 +1,24 @@
+@import '@fontsource/public-sans';
+
+:root {
+  --color-primary: #005EA2;
+  --color-navy: #162E51;
+  --color-gold: #FDB81E;
+  --color-ink: #1b1b1b;
+  --color-border: #dfe1e2;
+  --font-body: 'Public Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: #ffffff;
+}
