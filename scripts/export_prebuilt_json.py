@@ -21,6 +21,34 @@ import math
 import pathlib
 import duckdb
 
+# Nebraska county FIPS-to-name lookup (all 93 counties)
+NE_COUNTY_NAMES = {
+    '001': 'Adams', '003': 'Antelope', '005': 'Arthur', '007': 'Banner',
+    '009': 'Blaine', '011': 'Boone', '013': 'Box Butte', '015': 'Boyd',
+    '017': 'Brown', '019': 'Buffalo', '021': 'Burt', '023': 'Butler',
+    '025': 'Cass', '027': 'Cedar', '029': 'Chase', '031': 'Cherry',
+    '033': 'Cheyenne', '035': 'Clay', '037': 'Colfax', '039': 'Cuming',
+    '041': 'Custer', '043': 'Dakota', '045': 'Dawes', '047': 'Dawson',
+    '049': 'Deuel', '051': 'Dixon', '053': 'Dodge', '055': 'Douglas',
+    '057': 'Dundy', '059': 'Fillmore', '061': 'Franklin', '063': 'Frontier',
+    '065': 'Furnas', '067': 'Gage', '069': 'Garden', '071': 'Garfield',
+    '073': 'Gosper', '075': 'Grant', '077': 'Greeley', '079': 'Hall',
+    '081': 'Hamilton', '083': 'Harlan', '085': 'Hayes', '087': 'Hitchcock',
+    '089': 'Holt', '091': 'Hooker', '093': 'Howard', '095': 'Jefferson',
+    '097': 'Johnson', '099': 'Kearney', '101': 'Keith', '103': 'Keya Paha',
+    '105': 'Kimball', '107': 'Knox', '109': 'Lancaster', '111': 'Lincoln',
+    '113': 'Logan', '115': 'Loup', '117': 'McPherson', '119': 'Madison',
+    '121': 'Merrick', '123': 'Morrill', '125': 'Nance', '127': 'Nemaha',
+    '129': 'Nuckolls', '131': 'Otoe', '133': 'Pawnee', '135': 'Perkins',
+    '137': 'Phelps', '139': 'Pierce', '141': 'Platte', '143': 'Polk',
+    '145': 'Red Willow', '147': 'Richardson', '149': 'Rock', '151': 'Saline',
+    '153': 'Sarpy', '155': 'Saunders', '157': 'Scotts Bluff', '159': 'Seward',
+    '161': 'Sheridan', '163': 'Sherman', '165': 'Sioux', '167': 'Stanton',
+    '169': 'Thayer', '171': 'Thomas', '173': 'Thurston', '175': 'Valley',
+    '177': 'Washington', '179': 'Wayne', '181': 'Webster', '183': 'Wheeler',
+    '185': 'York',
+}
+
 DB = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\meeha\Desktop\State of Black Nebraska\pipeline\output\iter.duckdb"
 OUT = pathlib.Path("public/data")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -261,10 +289,11 @@ def _tiger_tract_ne():
         county = str(attrs.get("COUNTY") or "").strip()
         tract = str(attrs.get("TRACT") or "").strip()
         if geoid:
+            county_name = NE_COUNTY_NAMES.get(county.zfill(3), f'County {county}')
             rows.append({
                 "geography_id": geoid,
                 "geography_type": "tract",
-                "name": f"Census Tract {tract}, County {county}, NE",
+                "name": f"Census Tract {tract}, {county_name} County, NE",
                 "parent_county": county,
                 "parent_cbsa": "",
             })
