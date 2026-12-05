@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { Geometry } from 'geojson';
 
 type CountyFeature = {
   type: 'Feature';
   id?: string | number;
   properties: { FIPS: string; NAME: string; NAMELSAD: string };
-  geometry: object;
+  geometry: Geometry;
 };
 
 type CountyGeoJSON = {
