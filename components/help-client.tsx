@@ -180,7 +180,7 @@ export default function HelpClient() {
           </div>
           <div className="help-method-card">
             <h3>Equity Index Methodology</h3>
-            <p>Composite equity gap scores are calculated as the mean absolute deviation of a group's indicator values from the statewide total across a domain. Indicators are not normalized or weighted — each contributes equally to the domain composite.</p>
+            <p>Composite equity gap scores are calculated as the mean absolute deviation of a group&apos;s indicator values from the statewide total across a domain. Indicators are not normalized or weighted — each contributes equally to the domain composite.</p>
           </div>
         </div>
         <p className="help-methodology-contact">
