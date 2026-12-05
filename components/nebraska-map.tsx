@@ -28,7 +28,6 @@ export default function NebraskaMap() {
     async function init() {
       try {
         const maplibre = await import('maplibre-gl');
-        const Map = maplibre.default ?? (maplibre as unknown as { default: typeof maplibre.Map }).default;
 
         // Load GeoJSON
         const res = await fetch('/data/nebraska-counties.geojson');
