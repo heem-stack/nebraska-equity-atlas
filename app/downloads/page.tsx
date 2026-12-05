@@ -1,7 +1,7 @@
 ﻿export const runtime = 'edge';
 
 import type { IndicatorRow } from '@/lib/types';
-import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
+import { getAllRaceRows } from '@/lib/data';
 import Breadcrumb from '@/components/breadcrumb';
 import DownloadsClient from '@/components/downloads-client';
 
@@ -11,7 +11,7 @@ export const metadata = {
     'Download Nebraska equity indicators in CSV or JSON format across economics, education, health, housing, and more.',
 };
 
-const ALL_ROWS = canonicalAllrace as IndicatorRow[];
+const ALL_ROWS = getAllRaceRows();
 
 export default function DownloadsPage() {
   return (

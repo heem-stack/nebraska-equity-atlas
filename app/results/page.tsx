@@ -1,7 +1,7 @@
 ﻿export const runtime = 'edge';
 
-import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import type { IndicatorRow } from '@/lib/types';
+import { getAllRaceRows } from '@/lib/data';
 import Breadcrumb from '@/components/breadcrumb';
 import ReiScoreCard from '@/components/rei-score-card';
 import StatsPanel from '@/components/stats-panel';
@@ -10,7 +10,7 @@ import GovTable from '@/components/gov-table';
 import ResultsToolbar from '@/components/results-toolbar';
 import EquityGapPanel from '@/components/equity-gap-panel';
 
-const ALL_ROWS = canonicalAllrace as IndicatorRow[];
+const ALL_ROWS = getAllRaceRows();
 
 interface Props {
   searchParams: { geo?: string };
