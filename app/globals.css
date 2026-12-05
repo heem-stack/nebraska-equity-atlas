@@ -1034,3 +1034,31 @@ footer a { color: rgba(255,255,255,0.8); }
 .az-data-table td { padding: 5px 8px; border-bottom: 1px solid #f0f0f0; }
 .az-data-table tr:hover td { background: #f8f9fa; }
 @media (max-width: 768px) { .az-wrap { flex-direction: column; } .az-sidebar { width: 100%; display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; } .az-pill { width: auto; } .az-main { padding: 16px; } }
+
+/* ── Loading Skeletons ── */
+.skeleton {
+  width: 100%;
+  min-height: 400px;
+  padding: 2rem 0;
+}
+.skeleton-block {
+  height: 1.2rem;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-light) 25%,
+    var(--color-border) 50%,
+    var(--color-bg-light) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s infinite;
+  margin-bottom: 1rem;
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton-block--title  { height: 2rem; width: 55%; margin-bottom: 1.5rem; }
+.skeleton-block--wide   { width: 100%; }
+.skeleton-block--med    { width: 65%; }
+.skeleton-block--narrow { width: 40%; }
