@@ -1,4 +1,4 @@
-export const runtime = 'edge';
+﻿export const runtime = 'edge';
 
 import Link from 'next/link';
 
@@ -18,7 +18,7 @@ export default function NotFound() {
         </div>
       </header>
       <div className="container" style={{ padding: '3rem 1rem', textAlign: 'center' }}>
-        <p style={{ marginBottom: '1.5rem', color: 'var(--color-ink-light)' }}>
+        <p style={{ marginBottom: '1.5rem', color: 'var(--g-ink-light)' }}>
           It may have been moved, removed, or the URL may be incorrect.
         </p>
         <Link href="/" className="btn btn--primary">

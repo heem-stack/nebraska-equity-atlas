@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
@@ -137,8 +137,8 @@ export default function DownloadsClient({ data }: Props) {
           <button
             className="topic-pill"
             style={{
-              background: activeDomain === 'all' ? 'var(--color-navy)' : 'var(--color-bg-light)',
-              color: activeDomain === 'all' ? '#fff' : 'var(--color-ink)',
+              background: activeDomain === 'all' ? 'var(--g-primary-darker)' : 'var(--g-bg-light)',
+              color: activeDomain === 'all' ? '#fff' : 'var(--g-ink)',
               border: 'none',
               cursor: 'pointer',
               fontFamily: 'var(--font-body)',
@@ -179,7 +179,7 @@ export default function DownloadsClient({ data }: Props) {
             style={{
               padding: 'var(--space-2) var(--space-3)',
               borderRadius: 'var(--radius-sm)',
-              border: '2px solid var(--color-border)',
+              border: '2px solid var(--g-border)',
               fontFamily: 'var(--font-body)',
               fontSize: '0.9rem',
             }}
@@ -220,7 +220,7 @@ export default function DownloadsClient({ data }: Props) {
                 </td>
                 <td>{ind.rowCount}</td>
                 <td>
-                  <code style={{ fontSize: '0.78rem', color: 'var(--color-ink-light)' }}>{ind.id}</code>
+                  <code style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>{ind.id}</code>
                 </td>
               </tr>
             ))}

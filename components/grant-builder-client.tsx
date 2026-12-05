@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
@@ -277,7 +277,7 @@ export default function GrantBuilderClient({ data }: Props) {
                 </div>
               </div>
               <div className="grant-statement-box">
-                {needsStatement || <em style={{ color: 'var(--color-ink-light)' }}>Complete the form to generate the statement.</em>}
+                {needsStatement || <em style={{ color: 'var(--g-ink-light)' }}>Complete the form to generate the statement.</em>}
               </div>
               <p className="grant-statement-note">
                 This draft is generated from Nebraska Equity Atlas data. Review, edit, and tailor it to your specific project before submitting.

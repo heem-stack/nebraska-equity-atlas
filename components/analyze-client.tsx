@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
@@ -703,7 +703,7 @@ export default function AnalyzeClient({ data }: Props) {
         <div className="az-main">
           <div className="az-tools-header">
             <h2>{DOMAIN_LABELS[domain]}</h2>
-            <p style={{ fontSize: '0.875rem', color: 'var(--color-ink-light)', margin: '0 0 var(--space-4)' }}>
+            <p style={{ fontSize: '0.875rem', color: 'var(--g-ink-light)', margin: '0 0 var(--space-4)' }}>
               Configure inputs and click <strong>Run Analysis</strong> on any tool to compute values from the Nebraska Equity Atlas database.
             </p>
           </div>
