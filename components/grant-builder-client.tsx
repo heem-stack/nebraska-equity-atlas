@@ -110,33 +110,24 @@ export default function GrantBuilderClient({ data }: Props) {
     navigator.clipboard.writeText(needsStatement).catch(() => {});
   }
 
-  function handleDownload() {
-    const lines = [
-      `Grant Program: ${selectedProgram?.label ?? ''}`,
-      `Organization: ${orgName}`,
-      `Geography: ${geography}`,
-      `Target Population: ${population}`,
-      `Requested Amount: $${Number(requestedAmount || 0).toLocaleString()}`,
-      '',
-      '--- NEEDS STATEMENT ---',
+  async function handleDownload() {
+    if (!selectedProgram) return;
+    const { buildGrantDoc } = await import('@/lib/grant-doc');
+    const blob = await buildGrantDoc({
+      programLabel: selectedProgram.label,
+      agency: selectedProgram.agency,
+      orgName,
+      geography,
+      population,
+      requestedAmount: Number(requestedAmount || 0),
       needsStatement,
-      '',
-      '--- SUPPORTING DATA ---',
-      ...keyIndicators.map(
-        (k) =>
-          `${k.label} (${k.year}): ${formatValue(k.value)} for ${population}; statewide ${formatValue(k.totalValue)}`
-      ),
-      '',
-      `Composite Equity Gap Score: ${compositeGapScore !== null ? compositeGapScore.toFixed(1) + '%' : 'N/A'}`,
-      '',
-      'Source: Nebraska Equity Atlas · neequityatlas.com',
-      'Data: ACS 5-Year Estimates, NDE, DHHS',
-    ];
-    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+      keyIndicators,
+      compositeGapScore,
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `grant-needs-statement-${programId}.txt`;
+    a.download = `grant-needs-statement-${programId}.docx`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -281,7 +272,7 @@ export default function GrantBuilderClient({ data }: Props) {
                 <div className="grant-statement-actions">
                   <button onClick={handleCopy} className="grant-action-btn">Copy</button>
                   <button onClick={handleDownload} className="grant-action-btn grant-action-btn--primary">
-                    Download .txt
+                    Download .docx
                   </button>
                 </div>
               </div>
