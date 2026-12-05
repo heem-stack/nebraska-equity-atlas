@@ -199,7 +199,7 @@ export default function AnalyzeClient({ data }: Props) {
     out('ph3', wrap(
       row('flag-red', 'Black Uninsured Rate', `${r.black}%`),
       row('flag-grn', 'White Uninsured Rate', `${r.white}%`),
-      row('flag-red', 'Disparity Ratio', `${(r.black / r.white).toFixed(2)}x higher for Black Nebraskans`),
+      row('flag-red', 'Disparity Ratio', `${(r.black / (r.white ?? FB.uninsured.white!)).toFixed(2)}x higher for Black Nebraskans`),
       row('flag-gold', 'Black Medicaid Enrollee Share', `${medicaid_black}% (vs ~5% Black population share)`),
       row('', 'Black Medicaid Overrepresentation', `${(medicaid_black / 5).toFixed(1)}x population share`),
       cite('Source: ACS 2019-2023 5-year (B27020) + KFF Medicaid Race NE 2024.'),
@@ -214,7 +214,7 @@ export default function AnalyzeClient({ data }: Props) {
       row('flag-red', 'NE Primary Care Shortage Areas', '660 HPSA designations'),
       row('flag-red', 'Black Uninsured Rate (Barrier)', `${r.black}%`),
       row('', 'White Uninsured Rate', `${r.white}%`),
-      row('flag-gold', 'Access Gap', `${(r.black / r.white).toFixed(2)}x higher uninsurance barrier in ${county}`),
+      row('flag-gold', 'Access Gap', `${(r.black / (r.white ?? FB.uninsured.white!)).toFixed(2)}x higher uninsurance barrier in ${county}`),
       cite('Source: HRSA HPSA 2024 + ACS 2019-2023. County mental health data requires SAMHSA API.'),
     ));
   }
