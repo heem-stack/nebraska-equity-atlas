@@ -3,12 +3,16 @@
 import { getDb } from './db';
 import type { IndicatorRow, EquityGapRow } from './types';
 
-// Task 4 verified: `canonical_extended` exists in iter.duckdb but has a DIFFERENT schema
-// than assumed. It is a wide-format table (indicator_id, domain, black, white, vintage, ...)
-// with no geography_id, race_group, or year columns. The pre-built JSON exports at
-// public/data/ use geography_id='NE' (state-level), unpivot black/white to race_group rows,
-// and extract year from the vintage string. These queries below will not work against the
-// raw DuckDB table as written — they target the exported JSON files served from R2/public.
+// NOTE: canonical_extended in iter.duckdb is a wide-format table
+// (indicator_id, domain, black, white, vintage, ...) with no geography_id,
+// race_group, or year columns. These queries will not work against that table
+// as written. The active data path is static JSON from public/data/.
+// These functions are kept for future use once the DuckDB schema is aligned,
+// but are NOT called by any page.
+
+function escapeString(val: string): string {
+  return val.replace(/'/g, "''");
+}
 
 export async function queryByGeography(
   geoId: string,
@@ -18,7 +22,7 @@ export async function queryByGeography(
   const result = await conn.query(
     `SELECT indicator_id, domain, geography_id, race_group, value, year
      FROM canonical_extended
-     WHERE geography_id = '${geoId}' AND geography_type = '${geoType}'`
+     WHERE geography_id = '${escapeString(geoId)}' AND geography_type = '${escapeString(geoType)}'`
   );
   return result.toArray().map((row: Record<string, unknown>) => ({
     indicator_id: String(row.indicator_id ?? ''),
@@ -35,7 +39,7 @@ export async function queryByRaceGroup(raceGroup: string): Promise<IndicatorRow[
   const result = await conn.query(
     `SELECT indicator_id, domain, geography_id, race_group, value, year
      FROM canonical_extended
-     WHERE race_group = '${raceGroup}'`
+     WHERE race_group = '${escapeString(raceGroup)}'`
   );
   return result.toArray().map((row: Record<string, unknown>) => ({
     indicator_id: String(row.indicator_id ?? ''),
@@ -52,7 +56,7 @@ export async function queryByDomain(domain: string): Promise<IndicatorRow[]> {
   const result = await conn.query(
     `SELECT indicator_id, domain, geography_id, race_group, value, year
      FROM canonical_extended
-     WHERE domain = '${domain}'`
+     WHERE domain = '${escapeString(domain)}'`
   );
   return result.toArray().map((row: Record<string, unknown>) => ({
     indicator_id: String(row.indicator_id ?? ''),
@@ -66,6 +70,7 @@ export async function queryByDomain(domain: string): Promise<IndicatorRow[]> {
 
 export async function queryEquityGapScore(geoId: string): Promise<EquityGapRow[]> {
   const conn = await getDb();
+  const safeGeoId = escapeString(geoId);
   const result = await conn.query(
     `SELECT
        w.indicator_id,
@@ -75,9 +80,9 @@ export async function queryEquityGapScore(geoId: string): Promise<EquityGapRow[]
      FROM canonical_extended w
      LEFT JOIN canonical_extended b
        ON w.indicator_id = b.indicator_id
-       AND b.geography_id = '${geoId}'
+       AND b.geography_id = '${safeGeoId}'
        AND b.race_group = 'Black'
-     WHERE w.geography_id = '${geoId}'
+     WHERE w.geography_id = '${safeGeoId}'
        AND w.race_group = 'White'`
   );
   return result.toArray().map((row: Record<string, unknown>) => ({

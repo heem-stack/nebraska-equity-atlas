@@ -18,7 +18,7 @@ interface Props {
 
 export function generateMetadata({ searchParams }: Props) {
   const geo = searchParams.geo ?? 'Nebraska';
-  return { title: `${geo} Â· Nebraska Equity Atlas` };
+  return { title: `${geo} · Nebraska Equity Atlas` };
 }
 
 export default function ResultsPage({ searchParams }: Props) {
