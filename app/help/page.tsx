@@ -1,16 +1,28 @@
 ﻿export const runtime = 'edge';
-export const metadata = { title: 'Help · Nebraska Equity Atlas' };
 
-export default function Page() {
+import Breadcrumb from '@/components/breadcrumb';
+import HelpClient from '@/components/help-client';
+
+export const metadata = {
+  title: 'Help · Nebraska Equity Atlas',
+  description:
+    'Help center for Nebraska Equity Atlas. Learn how to search, filter, download data, analyze equity gaps, and use the Grant Builder.',
+};
+
+export default function HelpPage() {
   return (
     <main>
+      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Help' }]} />
       <header className="page-header">
-        <div className="page-header__inner"><h1>Help</h1></div>
+        <div className="page-header__inner">
+          <h1>Help Center</h1>
+          <p className="page-header__lead">
+            Learn how to use Nebraska Equity Atlas tools, understand the data, and get answers
+            to common questions about methodology and sources.
+          </p>
+        </div>
       </header>
-      <div className="container placeholder-section">
-        <h2>Coming soon</h2>
-        <p>This section is under development. Check back for updates.</p>
-      </div>
+      <HelpClient />
     </main>
   );
 }
