@@ -1,4 +1,5 @@
 @import '@fontsource/public-sans';
+@import 'maplibre-gl/dist/maplibre-gl.css';
 
 :root {
   --color-primary: #005EA2;

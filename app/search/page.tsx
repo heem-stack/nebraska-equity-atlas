@@ -1,8 +1,11 @@
 ﻿export const runtime = 'edge';
 
+import dynamic from 'next/dynamic';
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
 import ZipSearch from '@/components/zip-search';
+
+const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
 export const metadata = {
   title: 'Search · Nebraska Equity Atlas',
@@ -21,7 +24,8 @@ export default function SearchPage() {
       </header>
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Search' }]} />
       <div className="container">
-        <div className="search-layout">
+        <NebraskaMap />
+        <div className="search-layout" style={{ marginTop: '2rem' }}>
           <SearchSidebar />
           <section>
             <h2 style={{ marginTop: '2rem' }}>Find a geography</h2>
@@ -36,4 +40,3 @@ export default function SearchPage() {
     </main>
   );
 }
-

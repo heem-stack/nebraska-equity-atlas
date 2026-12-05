@@ -26,6 +26,7 @@ const SECURITY_HEADERS = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  transpilePackages: ['maplibre-gl'],
   async headers() {
     return [{ source: '/(.*)', headers: SECURITY_HEADERS }];
   },
