@@ -1,3 +1,5 @@
+﻿export const runtime = 'edge';
+
 import StatTiles from '@/components/stat-tiles';
 import ZipSearch from '@/components/zip-search';
 import TopicPills from '@/components/topic-pills';
@@ -45,3 +47,4 @@ export default function Home() {
     </main>
   );
 }
+

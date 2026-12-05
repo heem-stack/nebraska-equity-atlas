@@ -1,3 +1,5 @@
+﻿export const runtime = 'edge';
+
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import type { IndicatorRow } from '@/lib/types';
 import Breadcrumb from '@/components/breadcrumb';
@@ -16,7 +18,7 @@ interface Props {
 
 export function generateMetadata({ searchParams }: Props) {
   const geo = searchParams.geo ?? 'Nebraska';
-  return { title: `${geo} · Nebraska Equity Atlas` };
+  return { title: `${geo} Â· Nebraska Equity Atlas` };
 }
 
 export default function ResultsPage({ searchParams }: Props) {
@@ -52,3 +54,4 @@ export default function ResultsPage({ searchParams }: Props) {
     </main>
   );
 }
+
