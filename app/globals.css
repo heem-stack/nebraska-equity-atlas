@@ -991,3 +991,46 @@ footer a { color: rgba(255,255,255,0.8); }
 .help-method-card p { font-size: 0.8rem; color: var(--color-ink); line-height: 1.6; margin: 0; }
 .help-methodology-contact { font-size: 0.875rem; color: var(--color-ink-light); }
 .help-methodology-contact a { color: var(--color-primary); }
+
+/* ===== ANALYZE TOOL SUITE ===== */
+.az-wrap { display: flex; min-height: 600px; }
+.az-sidebar { width: 180px; flex-shrink: 0; background: #162E51; padding: 16px; }
+.az-sidebar-head { color: #FDB81E; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 0 0 12px; }
+.az-pill { display: block; width: 100%; text-align: left; background: transparent; border: none; color: rgba(255,255,255,.7); padding: 8px 12px; margin-bottom: 4px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; font-family: var(--font-body); }
+.az-pill.active, .az-pill:hover { background: rgba(255,255,255,.12); color: #fff; }
+.az-main { flex: 1; padding: 24px; overflow-x: hidden; }
+.az-tools-header { margin-bottom: 20px; }
+.az-tools-header h2 { font-size: 16px; margin-bottom: 4px; color: var(--color-navy); }
+.az-tools-header p { font-size: 13px; color: var(--color-ink-light); margin: 0; }
+.az-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.az-card { background: #fff; border: 1px solid #dfe1e2; border-radius: 6px; padding: 16px; }
+.az-head h3 { font-size: 14px; font-weight: 700; margin: 4px 0; color: var(--color-navy); }
+.az-head p { font-size: 12px; color: #767676; margin: 0 0 12px; line-height: 1.4; }
+.az-num { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; margin-bottom: 4px; }
+.az-num.ph { background: #005EA2; color: #fff; }
+.az-num.urban { background: #6B21A8; color: #fff; }
+.az-num.cp { background: #D54309; color: #fff; }
+.az-num.ec { background: #00A91C; color: #fff; }
+.az-num.gw { background: #0D7566; color: #fff; }
+.az-num.cl { background: #8B2500; color: #fff; }
+.az-inputs { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px; }
+.az-field label { display: block; font-size: 11px; font-weight: 600; color: #767676; margin-bottom: 4px; }
+.az-field select, .az-field input { font-size: 12px; padding: 6px 8px; border: 1px solid #dfe1e2; border-radius: 4px; font-family: var(--font-body); background: #fff; }
+.az-run { background: #005EA2; color: #fff; border: none; padding: 8px 14px; font-size: 12px; font-weight: 700; border-radius: 4px; cursor: pointer; white-space: nowrap; font-family: var(--font-body); }
+.az-run:hover { background: #0050A0; }
+.az-output { min-height: 40px; }
+.out-placeholder { font-size: 12px; color: #767676; font-style: italic; }
+.az-result { font-size: 12px; }
+.az-result-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid #f0f0f0; gap: 8px; }
+.az-result-row.flag-red { background: #FFF3F0; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
+.az-result-row.flag-gold { background: #FFF8E6; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
+.az-result-row.flag-grn { background: #F0FFF4; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
+.rl { color: #3d4551; font-weight: 600; flex-shrink: 0; }
+.rv { font-weight: 800; color: #1b1b1b; text-align: right; }
+.az-cite { font-size: 10px; color: #767676; margin-top: 8px; border-top: 1px solid #f0f0f0; padding-top: 6px; }
+.az-needs { font-size: 12px; line-height: 1.6; background: #f8f9fa; padding: 12px; border-radius: 4px; border-left: 3px solid #005EA2; }
+.az-data-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.az-data-table th { background: #162E51; color: #fff; padding: 6px 8px; text-align: left; }
+.az-data-table td { padding: 5px 8px; border-bottom: 1px solid #f0f0f0; }
+.az-data-table tr:hover td { background: #f8f9fa; }
+@media (max-width: 768px) { .az-wrap { flex-direction: column; } .az-sidebar { width: 100%; display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; } .az-pill { width: auto; } .az-main { padding: 16px; } }

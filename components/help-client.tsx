@@ -44,7 +44,7 @@ const FAQS: FAQ[] = [
   {
     category: 'data',
     q: 'How do I download data for my own analysis?',
-    a: 'Go to the Downloads page. You can filter by domain and download the full dataset or a subset in CSV or JSON format. The CSV is compatible with Excel, Google Sheets, R, Python, and other tools. All downloads include indicator IDs, race/ethnicity groups, values, years, and source citations.',
+    a: 'Go to the Downloads page. You can filter by domain and download the full dataset or a subset in CSV, JSON, or Excel (XLS) format. The CSV is compatible with Excel, Google Sheets, R, Python, and other tools. All downloads include indicator IDs, race/ethnicity groups, values, years, and source citations.',
   },
   {
     category: 'data',

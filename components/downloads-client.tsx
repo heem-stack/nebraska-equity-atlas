@@ -37,7 +37,7 @@ interface Props {
 
 export default function DownloadsClient({ data }: Props) {
   const [activeDomain, setActiveDomain] = useState<string>('all');
-  const [format, setFormat] = useState<'csv' | 'json'>('csv');
+  const [format, setFormat] = useState<'csv' | 'json' | 'xls'>('csv');
 
   const domains = useMemo(() => {
     const d = new Set<string>();
@@ -80,11 +80,30 @@ export default function DownloadsClient({ data }: Props) {
       );
       const csv = [headers.join(','), ...rows].join('\n');
       triggerDownload(new Blob([csv], { type: 'text/csv' }), `nebraska-equity-atlas${suffix}.csv`);
-    } else {
+    } else if (format === 'json') {
       const json = JSON.stringify(filteredRows, null, 2);
       triggerDownload(
         new Blob([json], { type: 'application/json' }),
         `nebraska-equity-atlas${suffix}.json`,
+      );
+    } else {
+      const escXml = (s: string | number | null) => {
+        if (s === null || s === undefined) return '';
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      };
+      const cols: (keyof IndicatorRow)[] = ['indicator_id', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+      const headerRow = `<Row>${cols.map((c) => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('')}</Row>`;
+      const dataRows = filteredRows.map((r) =>
+        `<Row>${cols.map((c) => {
+          const val = r[c];
+          const type = typeof val === 'number' ? 'Number' : 'String';
+          return `<Cell><Data ss:Type="${type}">${escXml(val as string | number | null)}</Data></Cell>`;
+        }).join('')}</Row>`,
+      ).join('');
+      const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Nebraska Equity Atlas"><Table>${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
+      triggerDownload(
+        new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' }),
+        `nebraska-equity-atlas${suffix}.xls`,
       );
     }
   }
@@ -156,7 +175,7 @@ export default function DownloadsClient({ data }: Props) {
           <select
             id="dl-format"
             value={format}
-            onChange={(e) => setFormat(e.target.value as 'csv' | 'json')}
+            onChange={(e) => setFormat(e.target.value as 'csv' | 'json' | 'xls')}
             style={{
               padding: 'var(--space-2) var(--space-3)',
               borderRadius: 'var(--radius-sm)',
@@ -167,6 +186,7 @@ export default function DownloadsClient({ data }: Props) {
           >
             <option value="csv">CSV (comma-separated)</option>
             <option value="json">JSON</option>
+            <option value="xls">Excel (XLS)</option>
           </select>
         </div>
         <button className="btn btn--primary" onClick={handleExport}>

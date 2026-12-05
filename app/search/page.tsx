@@ -5,7 +5,7 @@ import SearchSidebar from '@/components/search-sidebar';
 import ZipSearch from '@/components/zip-search';
 
 export const metadata = {
-  title: 'Search Â· Nebraska Equity Atlas',
+  title: 'Search · Nebraska Equity Atlas',
 };
 
 export default function SearchPage() {
