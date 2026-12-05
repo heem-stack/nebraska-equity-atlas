@@ -110,6 +110,25 @@ export default function GrantBuilderClient({ data }: Props) {
     navigator.clipboard.writeText(needsStatement).catch(() => {});
   }
 
+  function handleExcelDownload() {
+    if (!selectedProgram) return;
+    const headers = ['Indicator', population, 'Statewide', 'Year'];
+    const rows = keyIndicators.map((k) => [
+      k.label,
+      formatValue(k.value),
+      formatValue(k.totalValue),
+      String(k.year ?? ''),
+    ]);
+    const tableHTML = `<table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const blob = new Blob([tableHTML], { type: 'application/vnd.ms-excel' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `grant-data-${programId}.xls`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function handleDownload() {
     if (!selectedProgram) return;
     const { buildGrantDoc } = await import('@/lib/grant-doc');
@@ -271,6 +290,9 @@ export default function GrantBuilderClient({ data }: Props) {
                 <h3 className="grant-section-heading">Needs Statement Draft</h3>
                 <div className="grant-statement-actions">
                   <button onClick={handleCopy} className="grant-action-btn">Copy</button>
+                  <button onClick={handleExcelDownload} className="grant-action-btn">
+                    Download .xls
+                  </button>
                   <button onClick={handleDownload} className="grant-action-btn grant-action-btn--primary">
                     Download .docx
                   </button>

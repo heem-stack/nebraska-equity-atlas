@@ -144,6 +144,11 @@ export default function AnalyzeClient({ data }: Props) {
 
   const canMap = useMemo(() => buildCanMap(data), [data]);
 
+  function cv(id: string, fb: { black: number; white: number | null; rr: number | null }) {
+    const c = canMap.get(id);
+    return (c && c.black != null) ? { black: c.black, white: c.white, rr: c.rr } : fb;
+  }
+
   function inp(id: string, def = ''): string { return inputs[id] ?? def; }
   function setInp(id: string, v: string) { setInputs(prev => ({ ...prev, [id]: v })); }
   function out(id: string, html: string) { setOutputs(prev => ({ ...prev, [id]: html })); }
@@ -189,7 +194,7 @@ export default function AnalyzeClient({ data }: Props) {
 
   // ── PH-3: Uninsured Rate Access Panel ─────────────────────────────────────
   function runPH3() {
-    const r = FB.uninsured;
+    const r = cv('acs5_2024.uninsured', FB.uninsured);
     const medicaid_black = 9.29;
     out('ph3', wrap(
       row('flag-red', 'Black Uninsured Rate', `${r.black}%`),
@@ -204,7 +209,7 @@ export default function AnalyzeClient({ data }: Props) {
   // ── PH-4: Mental Health Resource Gap ──────────────────────────────────────
   function runPH4() {
     const county = inp('ph4-county', 'Douglas');
-    const r = FB.uninsured;
+    const r = cv('acs5_2024.uninsured', FB.uninsured);
     out('ph4', wrap(
       row('flag-red', 'NE Primary Care Shortage Areas', '660 HPSA designations'),
       row('flag-red', 'Black Uninsured Rate (Barrier)', `${r.black}%`),
@@ -414,16 +419,19 @@ export default function AnalyzeClient({ data }: Props) {
   // ── EC-5: Economic Mobility Predictor ─────────────────────────────────────
   function runEC5() {
     const geo = inp('ec5-geo', 'Nebraska statewide');
-    const inc_s = (FB.income.rr * 100).toFixed(0);
-    const own_s = (FB.homeown.rr * 100).toFixed(0);
-    const edu_s = (FB.bachelors.rr * 100).toFixed(0);
+    const inc = cv('acs5_2024.median_household_income', FB.income);
+    const own = cv('acs5_2024.homeownership', FB.homeown);
+    const edu = cv('acs5_2024.bachelor_s_or_higher_25', FB.bachelors);
+    const inc_s = ((inc.rr ?? FB.income.rr) * 100).toFixed(0);
+    const own_s = ((own.rr ?? FB.homeown.rr) * 100).toFixed(0);
+    const edu_s = ((edu.rr ?? FB.bachelors.rr) * 100).toFixed(0);
     const emp_s = Math.max(0, 100 - (FB.unemploy.rr - 1) * 20).toFixed(0);
     const composite = ((+inc_s + +own_s + +edu_s + +emp_s) / 4).toFixed(0);
     out('ec5', wrap(
       row('flag-red', `Economic Mobility Score — ${geo}`, `<span style="font-size:20px;font-weight:900;color:#D54309">${composite}/100</span>`),
-      row('flag-red', 'Income Parity Score', `${inc_s}/100 (Black earn ${FB.income.rr.toFixed(2)}x White)`),
-      row('flag-red', 'Homeownership Parity Score', `${own_s}/100 (Black rate: ${FB.homeown.black}% vs ${FB.homeown.white}% White)`),
-      row('flag-red', 'Education Parity Score', `${edu_s}/100 (Bachelor's: Black ${FB.bachelors.black}% vs White ${FB.bachelors.white}%)`),
+      row('flag-red', 'Income Parity Score', `${inc_s}/100 (Black earn ${(inc.rr ?? FB.income.rr).toFixed(2)}x White)`),
+      row('flag-red', 'Homeownership Parity Score', `${own_s}/100 (Black rate: ${inc.black}% vs ${inc.white ?? FB.income.white}% White)`),
+      row('flag-red', 'Education Parity Score', `${edu_s}/100 (Bachelor's: Black ${edu.black}% vs White ${edu.white ?? FB.bachelors.white}%)`),
       row('flag-red', 'Employment Parity Score', `${emp_s}/100 (Unemp ratio: ${FB.unemploy.rr.toFixed(2)}x)`),
       cite('Source: REI-NE composite methodology; ACS 2019-2023 canonical indicators.'),
     ));

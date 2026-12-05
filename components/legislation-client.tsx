@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 
 interface Bill {
   id: string;
@@ -24,7 +24,8 @@ const BILLS: Bill[] = [
     session: '109th NE Legislature',
     status: 'In Committee',
     domains: ['education'],
-    summary: 'Modifies the Tax Equity and Educational Opportunities Support Act to increase per-student funding weights for low-income, English language learner, and special education students in Nebraska public schools.',
+    summary:
+      'Modifies the Tax Equity and Educational Opportunities Support Act to increase per-student funding weights for low-income, English language learner, and special education students in Nebraska public schools.',
     introduced: '2026-01-08',
     sponsor: 'Sen. Machaela Cavanaugh',
     chamber: 'Nebraska Unicameral',
@@ -37,7 +38,8 @@ const BILLS: Bill[] = [
     session: '109th NE Legislature',
     status: 'Advanced',
     domains: ['health'],
-    summary: 'Requires all state-funded health programs to collect and annually report disaggregated race and ethnicity data to identify disparities and inform resource allocation.',
+    summary:
+      'Requires all state-funded health programs to collect and annually report disaggregated race and ethnicity data to identify disparities and inform resource allocation.',
     introduced: '2026-01-10',
     sponsor: 'Sen. John Cavanaugh',
     chamber: 'Nebraska Unicameral',
@@ -50,7 +52,8 @@ const BILLS: Bill[] = [
     session: '109th NE Legislature',
     status: 'In Committee',
     domains: ['housing'],
-    summary: 'Creates a dedicated fund within the Nebraska Equal Opportunity Commission to investigate and enforce Fair Housing Act violations, with particular focus on discriminatory lending and rental practices.',
+    summary:
+      'Creates a dedicated fund within the Nebraska Equal Opportunity Commission to investigate and enforce Fair Housing Act violations, with particular focus on discriminatory lending and rental practices.',
     introduced: '2026-01-15',
     sponsor: 'Sen. Justin Wayne',
     chamber: 'Nebraska Unicameral',
@@ -63,7 +66,8 @@ const BILLS: Bill[] = [
     session: '109th NE Legislature',
     status: 'Signed',
     domains: ['economics'],
-    summary: 'Establishes the Nebraska Workforce Equity Program to provide wage subsidies and job training grants to employers who demonstrate meaningful progress in closing racial wage gaps among their workforce.',
+    summary:
+      'Establishes the Nebraska Workforce Equity Program to provide wage subsidies and job training grants to employers who demonstrate meaningful progress in closing racial wage gaps among their workforce.',
     introduced: '2025-11-20',
     sponsor: 'Sen. Tom Brandt',
     chamber: 'Nebraska Unicameral',
@@ -76,7 +80,8 @@ const BILLS: Bill[] = [
     session: '109th NE Legislature',
     status: 'Introduced',
     domains: ['economics', 'social_justice'],
-    summary: 'Prohibits the use of automated decision systems in employment and consumer credit that produce disparate outcomes along racial or ethnic lines without demonstrated business necessity.',
+    summary:
+      'Prohibits the use of automated decision systems in employment and consumer credit that produce disparate outcomes along racial or ethnic lines without demonstrated business necessity.',
     introduced: '2026-02-03',
     sponsor: 'Sen. Terrell McKinney',
     chamber: 'Nebraska Unicameral',
@@ -89,7 +94,8 @@ const BILLS: Bill[] = [
     session: '119th Congress',
     status: 'In Committee',
     domains: ['health'],
-    summary: 'Authorizes $500 million over five years to reduce racial disparities in maternal mortality and morbidity, including funding for community health workers and implicit bias training in obstetric care.',
+    summary:
+      'Authorizes $500 million over five years to reduce racial disparities in maternal mortality and morbidity, including funding for community health workers and implicit bias training in obstetric care.',
     introduced: '2026-01-20',
     sponsor: 'Rep. Lauren Underwood (IL)',
     chamber: 'U.S. House',
@@ -102,7 +108,8 @@ const BILLS: Bill[] = [
     session: '119th Congress',
     status: 'Advanced',
     domains: ['economics', 'housing'],
-    summary: 'Updates Community Reinvestment Act requirements to include non-bank mortgage lenders, fintech firms, and other financial institutions that have expanded lending in lower-income and minority communities.',
+    summary:
+      'Updates Community Reinvestment Act requirements to include non-bank mortgage lenders, fintech firms, and other financial institutions that have expanded lending in lower-income and minority communities.',
     introduced: '2026-01-28',
     sponsor: 'Sen. Raphael Warnock (GA)',
     chamber: 'U.S. Senate',
@@ -115,7 +122,8 @@ const BILLS: Bill[] = [
     session: '119th Congress',
     status: 'Introduced',
     domains: ['housing'],
-    summary: 'Provides $3 billion in new Low-Income Housing Tax Credits targeting communities with documented racial disparities in housing cost burden, overcrowding, and homeownership rates.',
+    summary:
+      'Provides $3 billion in new Low-Income Housing Tax Credits targeting communities with documented racial disparities in housing cost burden, overcrowding, and homeownership rates.',
     introduced: '2026-03-01',
     sponsor: 'Rep. Emanuel Cleaver (MO)',
     chamber: 'U.S. House',
@@ -128,7 +136,8 @@ const BILLS: Bill[] = [
     session: '109th NE Legislature',
     status: 'Signed',
     domains: ['health', 'social_justice'],
-    summary: 'Expands Nebraska Medicaid to cover community-based behavioral health services, with enhanced reimbursement rates for providers serving high-disparity ZIP codes in Douglas, Lancaster, and Dakota counties.',
+    summary:
+      'Expands Nebraska Medicaid to cover community-based behavioral health services, with enhanced reimbursement rates for providers serving high-disparity ZIP codes in Douglas, Lancaster, and Dakota counties.',
     introduced: '2025-12-10',
     sponsor: 'Sen. Carol Blood',
     chamber: 'Nebraska Unicameral',
@@ -141,7 +150,8 @@ const BILLS: Bill[] = [
     session: '109th NE Legislature',
     status: 'In Committee',
     domains: ['education'],
-    summary: 'Adds implicit bias awareness and culturally responsive teaching to Nebraska teacher licensure requirements, with professional development credits for currently licensed teachers.',
+    summary:
+      'Adds implicit bias awareness and culturally responsive teaching to Nebraska teacher licensure requirements, with professional development credits for currently licensed teachers.',
     introduced: '2026-02-15',
     sponsor: 'Sen. Sara Howard',
     chamber: 'Nebraska Unicameral',
@@ -177,15 +187,28 @@ const STATUS_COLORS: Record<string, string> = {
   Failed: '#d83933',
 };
 
-const ALL_DOMAINS = ['economics', 'education', 'health', 'housing', 'social_justice'];
+const ALL_DOMAINS = ['economics', 'education', 'health', 'housing', 'social_justice', 'population', 'civic'];
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
+const STATUS_TABS = [
+  { id: '', label: 'All' },
+  { id: 'active', label: 'Active' },
+  { id: 'Signed', label: 'Signed' },
+  { id: 'Failed', label: 'Failed' },
+];
+const ACTIVE_STATUSES = ['Introduced', 'In Committee', 'Advanced'];
+const PAGE_SIZE = 10;
 
 export default function LegislationClient() {
   const [search, setSearch] = useState('');
   const [domainFilter, setDomainFilter] = useState<string[]>([]);
   const [chamberFilter, setChamberFilter] = useState<string[]>([]);
-  const [statusFilter, setStatusFilter] = useState('');
+  const [statusTab, setStatusTab] = useState('');
   const [selectedBill, setSelectedBill] = useState<Bill | null>(null);
+  const [page, setPage] = useState(0);
+
+  useEffect(() => {
+    setPage(0);
+  }, [search, domainFilter, chamberFilter, statusTab]);
 
   const filteredBills = useMemo(() => {
     return BILLS.filter((b) => {
@@ -200,10 +223,15 @@ export default function LegislationClient() {
         domainFilter.length === 0 || b.domains.some((d) => domainFilter.includes(d));
       const matchesChamber =
         chamberFilter.length === 0 || chamberFilter.includes(b.chamber);
-      const matchesStatus = !statusFilter || b.status === statusFilter;
+      const matchesStatus =
+        statusTab === '' ||
+        (statusTab === 'active' ? ACTIVE_STATUSES.includes(b.status) : b.status === statusTab);
       return matchesSearch && matchesDomain && matchesChamber && matchesStatus;
     });
-  }, [search, domainFilter, chamberFilter, statusFilter]);
+  }, [search, domainFilter, chamberFilter, statusTab]);
+
+  const totalPages = Math.ceil(filteredBills.length / PAGE_SIZE);
+  const pagedBills = filteredBills.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
   function toggleDomain(d: string) {
     setDomainFilter((prev) =>
@@ -241,7 +269,11 @@ export default function LegislationClient() {
                 key={d}
                 onClick={() => toggleDomain(d)}
                 className={`legislation-chip${domainFilter.includes(d) ? ' legislation-chip--active' : ''}`}
-                style={domainFilter.includes(d) ? { background: DOMAIN_COLORS[d], borderColor: DOMAIN_COLORS[d], color: '#fff' } : {}}
+                style={
+                  domainFilter.includes(d)
+                    ? { background: DOMAIN_COLORS[d], borderColor: DOMAIN_COLORS[d], color: '#fff' }
+                    : {}
+                }
               >
                 {DOMAIN_LABELS[d]}
               </button>
@@ -264,23 +296,13 @@ export default function LegislationClient() {
           </div>
         </div>
 
-        <div className="legislation-filter-section">
-          <h3 className="legislation-filter-heading">Status</h3>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="legislation-status-select"
-            aria-label="Filter by status"
-          >
-            <option value="">All statuses</option>
-            {['Introduced', 'In Committee', 'Advanced', 'Signed', 'Failed'].map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-
         <button
-          onClick={() => { setSearch(''); setDomainFilter([]); setChamberFilter([]); setStatusFilter(''); }}
+          onClick={() => {
+            setSearch('');
+            setDomainFilter([]);
+            setChamberFilter([]);
+            setStatusTab('');
+          }}
           className="legislation-clear-btn"
         >
           Clear filters
@@ -289,15 +311,33 @@ export default function LegislationClient() {
 
       {/* Bill list */}
       <main className="legislation-main">
+        {/* Status tabs */}
+        <div className="legislation-status-tabs" role="tablist" aria-label="Filter by status">
+          {STATUS_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              role="tab"
+              aria-selected={statusTab === tab.id}
+              onClick={() => setStatusTab(tab.id)}
+              className={`legislation-status-tab${statusTab === tab.id ? ' legislation-status-tab--active' : ''}`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         <div className="legislation-results-header">
-          <span className="legislation-count">{filteredBills.length} bill{filteredBills.length !== 1 ? 's' : ''}</span>
+          <span className="legislation-count">
+            {filteredBills.length} bill{filteredBills.length !== 1 ? 's' : ''}
+            {totalPages > 1 && ` · page ${page + 1} of ${totalPages}`}
+          </span>
         </div>
 
         {filteredBills.length === 0 ? (
           <div className="legislation-empty">No bills match your filters.</div>
         ) : (
           <ul className="legislation-list">
-            {filteredBills.map((bill) => (
+            {pagedBills.map((bill) => (
               <li key={bill.id}>
                 <button
                   className={`legislation-bill-card${selectedBill?.id === bill.id ? ' legislation-bill-card--selected' : ''}`}
@@ -333,7 +373,13 @@ export default function LegislationClient() {
                       <p className="legislation-bill-summary">{bill.summary}</p>
                       <dl className="legislation-bill-dl">
                         <dt>Introduced</dt>
-                        <dd>{new Date(bill.introduced).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</dd>
+                        <dd>
+                          {new Date(bill.introduced).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                          })}
+                        </dd>
                         <dt>Last Action</dt>
                         <dd>{bill.lastAction}</dd>
                         <dt>Chamber</dt>
@@ -347,6 +393,39 @@ export default function LegislationClient() {
           </ul>
         )}
 
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="legislation-pagination" role="navigation" aria-label="Pagination">
+            <button
+              className="legislation-page-btn"
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              disabled={page === 0}
+              aria-label="Previous page"
+            >
+              ← Prev
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => (
+              <button
+                key={i}
+                className={`legislation-page-btn${page === i ? ' legislation-page-btn--active' : ''}`}
+                onClick={() => setPage(i)}
+                aria-current={page === i ? 'page' : undefined}
+                aria-label={`Page ${i + 1}`}
+              >
+                {i + 1}
+              </button>
+            ))}
+            <button
+              className="legislation-page-btn"
+              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              disabled={page === totalPages - 1}
+              aria-label="Next page"
+            >
+              Next →
+            </button>
+          </div>
+        )}
+
         <p className="legislation-disclaimer">
           Bill data is updated periodically. For official legislative status, visit{' '}
           <a href="https://nebraskalegislature.gov" target="_blank" rel="noopener noreferrer">
@@ -355,7 +434,8 @@ export default function LegislationClient() {
           or{' '}
           <a href="https://congress.gov" target="_blank" rel="noopener noreferrer">
             congress.gov
-          </a>.
+          </a>
+          .
         </p>
       </main>
     </div>

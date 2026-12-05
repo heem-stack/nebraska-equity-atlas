@@ -1,30 +1,65 @@
 ﻿export const runtime = 'edge';
 
-import Link from 'next/link';
-
-export const metadata = {
-  title: '404 · Nebraska Equity Atlas',
-};
-
 export default function NotFound() {
   return (
-    <main>
-      <header className="page-header">
-        <div className="page-header__inner">
-          <h1>Page Not Found</h1>
-          <p className="page-header__lead">
-            The page you requested does not exist.
-          </p>
-        </div>
-      </header>
-      <div className="container" style={{ padding: '3rem 1rem', textAlign: 'center' }}>
-        <p style={{ marginBottom: '1.5rem', color: 'var(--g-ink-light)' }}>
-          It may have been moved, removed, or the URL may be incorrect.
-        </p>
-        <Link href="/" className="btn btn--primary">
-          Go to Home
-        </Link>
+    <main
+      style={{
+        textAlign: 'center',
+        padding: '4rem 1rem',
+        fontFamily: "'Public Sans', sans-serif",
+        minHeight: '60vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          fontSize: '5rem',
+          fontWeight: 900,
+          color: '#162E51',
+          lineHeight: 1,
+          marginBottom: '0.5rem',
+        }}
+      >
+        404
       </div>
+      <h1
+        style={{
+          fontSize: '1.5rem',
+          color: '#162E51',
+          marginBottom: '0.75rem',
+          fontWeight: 700,
+        }}
+      >
+        Page Not Found
+      </h1>
+      <p
+        style={{
+          color: '#3d4551',
+          marginBottom: '2rem',
+          maxWidth: '480px',
+          lineHeight: 1.6,
+        }}
+      >
+        The page you requested could not be found. It may have been moved or removed.
+      </p>
+      <a
+        href="/"
+        style={{
+          display: 'inline-block',
+          padding: '0.75rem 1.75rem',
+          background: '#005EA2',
+          color: '#fff',
+          borderRadius: '4px',
+          textDecoration: 'none',
+          fontWeight: 700,
+          fontSize: '0.95rem',
+        }}
+      >
+        Return to Home
+      </a>
     </main>
   );
 }

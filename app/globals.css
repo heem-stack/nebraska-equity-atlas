@@ -1063,3 +1063,30 @@ footer a { color: rgba(255,255,255,0.8); }
 .skeleton-block--wide   { width: 100%; }
 .skeleton-block--med    { width: 65%; }
 .skeleton-block--narrow { width: 40%; }
+
+/* ===== USA-ACCORDION ===== */
+.usa-accordion { margin: 0; padding: 0; list-style: none; }
+.usa-accordion__heading { margin: 0; }
+.usa-accordion__button {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: var(--space-4) var(--space-6);
+  background: none; border: none; border-bottom: 1px solid var(--g-border);
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+  color: var(--g-primary-darker); cursor: pointer; text-align: left;
+}
+.usa-accordion__button:hover { background: var(--g-bg-secondary); }
+.usa-accordion__button[aria-expanded="true"] { background: #f5faff; }
+.usa-accordion__button::after { content: '+'; font-size: 1.25rem; color: var(--g-primary); flex-shrink: 0; margin-left: var(--space-4); }
+.usa-accordion__button[aria-expanded="true"]::after { content: '\2212'; }
+.usa-accordion__content { padding: 0 var(--space-6) var(--space-4); font-size: 0.9rem; color: var(--g-ink); line-height: 1.65; margin: 0; border-bottom: 1px solid var(--g-border); }
+
+/* ===== LEGISLATION STATUS TABS & PAGINATION ===== */
+.legislation-status-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; border-bottom: 2px solid var(--g-border); }
+.legislation-status-tab { padding: 0.5rem 1rem; background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; font-weight: 600; font-size: 0.875rem; color: var(--g-ink-light); cursor: pointer; }
+.legislation-status-tab:hover { color: var(--g-primary); }
+.legislation-status-tab--active { color: var(--g-primary); border-bottom-color: var(--g-primary); }
+.legislation-pagination { display: flex; gap: 0.25rem; align-items: center; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+.legislation-page-btn { padding: 0.4rem 0.75rem; border: 1px solid var(--g-border); background: #fff; border-radius: 4px; font-size: 0.875rem; cursor: pointer; color: var(--g-primary); }
+.legislation-page-btn:hover:not(:disabled) { background: var(--g-bg-secondary); }
+.legislation-page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.legislation-page-btn--active { background: var(--g-primary); color: #fff; border-color: var(--g-primary); }

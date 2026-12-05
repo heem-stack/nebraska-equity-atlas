@@ -9,7 +9,6 @@ interface FAQ {
 }
 
 const FAQS: FAQ[] = [
-  // Search & Filter
   {
     category: 'search',
     q: 'How do I search for a specific county or ZIP code?',
@@ -30,7 +29,6 @@ const FAQS: FAQ[] = [
     q: 'Why do some indicators show "N/A" for certain groups?',
     a: 'Some indicators have suppressed values for small population groups due to Census disclosure avoidance rules. When a cell would reveal information about fewer than a certain threshold of respondents, the data are suppressed to protect privacy. We display "N/A" in these cases rather than showing potentially unreliable estimates.',
   },
-  // Data & Downloads
   {
     category: 'data',
     q: 'Where does the data come from?',
@@ -51,7 +49,6 @@ const FAQS: FAQ[] = [
     q: 'Can I use this data in my reports or grant applications?',
     a: 'Yes. The data is freely available for public use. When citing Nebraska Equity Atlas, please use: "Nebraska Equity Atlas (neequityatlas.com), State of Black Nebraska / PPRP Innovations, [year of access]." The Grant Builder page can help you automatically format data citations for common federal grant programs.',
   },
-  // Analyze & Reports
   {
     category: 'analyze',
     q: 'What is the Analyze page for?',
@@ -60,7 +57,7 @@ const FAQS: FAQ[] = [
   {
     category: 'analyze',
     q: 'How does the Grant Builder work?',
-    a: 'Select a federal or state grant program and your organization name. The Grant Builder automatically pulls the most relevant equity indicators for that program\'s domain (health, housing, education, etc.) and generates a draft needs statement you can copy or download. You should review and edit the draft before including it in an application.',
+    a: "Select a federal or state grant program and your organization name. The Grant Builder automatically pulls the most relevant equity indicators for that program's domain (health, housing, education, etc.) and generates a draft needs statement you can copy or download. You should review and edit the draft before including it in an application.",
   },
   {
     category: 'analyze',
@@ -78,6 +75,49 @@ const CATEGORIES = [
   { id: 'search', label: 'Search & Filter', icon: '🔍', desc: 'Using the search, map, and results filters' },
   { id: 'data', label: 'Data & Downloads', icon: '📊', desc: 'Data sources, freshness, and exporting' },
   { id: 'analyze', label: 'Analyze & Reports', icon: '📈', desc: 'Visualizing equity gaps and generating reports' },
+];
+
+const GLOSSARY_TERMS = [
+  {
+    term: 'ACS',
+    definition:
+      'American Community Survey — an ongoing U.S. Census Bureau survey that collects detailed demographic, social, economic, and housing data from a sample of the U.S. population every year. Nebraska Equity Atlas uses ACS 5-year estimates for most socioeconomic indicators.',
+  },
+  {
+    term: 'ALICE',
+    definition:
+      'Asset Limited, Income Constrained, Employed — a framework developed by United Way to identify households that earn above the federal poverty line but still cannot afford basic needs. ALICE households are financially fragile and often invisible in poverty statistics.',
+  },
+  {
+    term: 'CHR',
+    definition:
+      'County Health Rankings — an annual ranking of counties by health outcomes and health factors, produced by the University of Wisconsin Population Health Institute and the Robert Wood Johnson Foundation. Rankings draw on dozens of measures including clinical care, social and economic factors, and physical environment.',
+  },
+  {
+    term: 'HMDA',
+    definition:
+      'Home Mortgage Disclosure Act — a 1975 federal law requiring lenders to publicly disclose data on mortgage applications, approvals, and denials by race, ethnicity, income, and geography. HMDA data are used to identify discriminatory lending patterns.',
+  },
+  {
+    term: 'NEOC',
+    definition:
+      'Nebraska Equal Opportunity Commission — the state agency that enforces civil rights laws prohibiting discrimination in employment, housing, and public accommodations based on race, color, sex, religion, national origin, disability, age, marital status, pregnancy, and other protected classes.',
+  },
+  {
+    term: 'REI',
+    definition:
+      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate larger average gaps between a group's outcomes and the statewide benchmark. A score of zero means perfect parity.",
+  },
+  {
+    term: 'RR (Rate Ratio)',
+    definition:
+      "Rate Ratio — a measure of disparity calculated by dividing a group's rate by a reference group's rate. An RR of 2.0 means the group experiences the outcome at twice the rate of the reference. RRs above 1.0 indicate the group is worse off; below 1.0 means better off.",
+  },
+  {
+    term: 'YPLL',
+    definition:
+      'Years of Potential Life Lost — a public health measure of premature mortality that weights deaths by how many years before age 75 they occurred. YPLL is higher when deaths happen at younger ages, making it sensitive to disparities in injury, violence, and preventable disease.',
+  },
 ];
 
 export default function HelpClient() {
@@ -130,57 +170,116 @@ export default function HelpClient() {
         </h2>
 
         {filtered.length === 0 ? (
-          <p className="help-faq-empty">No results found. Try different keywords or{' '}
-            <button className="help-clear-link" onClick={() => { setSearch(''); setActiveCategory(null); }}>
+          <p className="help-faq-empty">
+            No results found. Try different keywords or{' '}
+            <button
+              className="help-clear-link"
+              onClick={() => {
+                setSearch('');
+                setActiveCategory(null);
+              }}
+            >
               clear all filters
-            </button>.
+            </button>
+            .
           </p>
         ) : (
-          <dl className="help-faq-list">
+          <ul className="usa-accordion">
             {filtered.map((faq, i) => {
               const id = `faq-${i}`;
               const isOpen = openId === id;
               return (
-                <div key={id} className={`help-faq-item${isOpen ? ' help-faq-item--open' : ''}`}>
-                  <dt>
+                <li key={id} style={{ listStyle: 'none' }}>
+                  <h3 className="usa-accordion__heading">
                     <button
-                      className="help-faq-question"
+                      className="usa-accordion__button"
                       aria-expanded={isOpen}
+                      aria-controls={`${id}-content`}
                       onClick={() => setOpenId(isOpen ? null : id)}
                     >
                       {faq.q}
-                      <span className="help-faq-chevron" aria-hidden="true">{isOpen ? '▲' : '▼'}</span>
                     </button>
-                  </dt>
-                  {isOpen && (
-                    <dd className="help-faq-answer">{faq.a}</dd>
-                  )}
-                </div>
+                  </h3>
+                  <div
+                    id={`${id}-content`}
+                    className="usa-accordion__content"
+                    hidden={!isOpen}
+                    role="region"
+                  >
+                    {faq.a}
+                  </div>
+                </li>
               );
             })}
-          </dl>
+          </ul>
         )}
+      </section>
+
+      {/* Glossary */}
+      <section className="help-faq-section" style={{ marginTop: '3rem' }}>
+        <h2 className="help-faq-heading">Glossary</h2>
+        <ul className="usa-accordion">
+          {GLOSSARY_TERMS.map((entry) => {
+            const id = `gloss-${entry.term.replace(/\s+/g, '-')}`;
+            const isOpen = openId === id;
+            return (
+              <li key={id} style={{ listStyle: 'none' }}>
+                <h3 className="usa-accordion__heading">
+                  <button
+                    className="usa-accordion__button"
+                    aria-expanded={isOpen}
+                    aria-controls={`${id}-content`}
+                    onClick={() => setOpenId(isOpen ? null : id)}
+                  >
+                    {entry.term}
+                  </button>
+                </h3>
+                <div
+                  id={`${id}-content`}
+                  className="usa-accordion__content"
+                  hidden={!isOpen}
+                  role="region"
+                >
+                  {entry.definition}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {/* Methodology note */}
       <section className="help-methodology">
-        <h2 className="help-methodology-heading">Methodology & Sources</h2>
+        <h2 className="help-methodology-heading">Methodology &amp; Sources</h2>
         <div className="help-methodology-grid">
           <div className="help-method-card">
             <h3>ACS 5-Year Estimates</h3>
-            <p>Demographic and economic indicators from the U.S. Census Bureau American Community Survey, 2024 vintage (2019–2023 reference period). Race/ethnicity categories follow OMB standards.</p>
+            <p>
+              Demographic and economic indicators from the U.S. Census Bureau American Community Survey,
+              2024 vintage (2019–2023 reference period). Race/ethnicity categories follow OMB standards.
+            </p>
           </div>
           <div className="help-method-card">
             <h3>Nebraska State Data</h3>
-            <p>Education data from the Nebraska Department of Education (NDE) State Report Cards and NAEP. Health data from DHHS vital statistics and Behavioral Risk Factor Surveillance System (BRFSS).</p>
+            <p>
+              Education data from the Nebraska Department of Education (NDE) State Report Cards and NAEP.
+              Health data from DHHS vital statistics and Behavioral Risk Factor Surveillance System (BRFSS).
+            </p>
           </div>
           <div className="help-method-card">
             <h3>Federal Economic Data</h3>
-            <p>Employment data from EPI/BLS Current Population Survey. Home mortgage data from HMDA (Consumer Financial Protection Bureau). Business ownership data from Census ABS.</p>
+            <p>
+              Employment data from EPI/BLS Current Population Survey. Home mortgage data from HMDA
+              (Consumer Financial Protection Bureau). Business ownership data from Census ABS.
+            </p>
           </div>
           <div className="help-method-card">
             <h3>Equity Index Methodology</h3>
-            <p>Composite equity gap scores are calculated as the mean absolute deviation of a group&apos;s indicator values from the statewide total across a domain. Indicators are not normalized or weighted — each contributes equally to the domain composite.</p>
+            <p>
+              Composite equity gap scores are calculated as the mean absolute deviation of a group&apos;s
+              indicator values from the statewide total across a domain. Indicators are not normalized or
+              weighted — each contributes equally to the domain composite.
+            </p>
           </div>
         </div>
         <p className="help-methodology-contact">
