@@ -1,6 +1,12 @@
-[{
-  "AllowedOrigins": ["https://*.pages.dev", "http://localhost:3000", "http://localhost:*"],
-  "AllowedMethods": ["GET", "HEAD"],
-  "AllowedHeaders": ["*"],
-  "MaxAgeSeconds": 3600
-}]
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": ["https://*.pages.dev", "https://neequityatlas.com", "https://www.neequityatlas.com", "http://localhost:3000"],
+        "methods": ["GET", "HEAD"],
+        "headers": ["*"]
+      },
+      "maxAgeSeconds": 3600
+    }
+  ]
+}
