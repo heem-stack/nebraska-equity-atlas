@@ -72,7 +72,13 @@ let _allRows: IndicatorRow[] | null = null;
 export function getAllRaceRows(): IndicatorRow[] {
   if (_allRows) return _allRows;
   _allRows = [
-    ...(healthRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
+    ...(healthRaw as unknown as RawIndicatorRow[]).map(r => {
+      const d = r.indicator_id.startsWith('nea_housing_precarity') ? 'housing'
+        : r.indicator_id.startsWith('nea_poverty') ? 'social_justice'
+        : r.indicator_id.startsWith('nea_working_poor') ? 'economics'
+        : 'health';
+      return mapRaw(r, d);
+    }),
     ...(housingRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'housing')),
     ...(educationRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
     ...(otherRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'other')),
@@ -81,7 +87,7 @@ export function getAllRaceRows(): IndicatorRow[] {
     ...(econBusinessRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econJobGrowthRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econOccupationalRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econWages15Raw as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econWages15Raw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
   ];
   return _allRows;
 }
