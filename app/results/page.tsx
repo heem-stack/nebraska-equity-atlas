@@ -3,6 +3,8 @@ import ResultsClient from '@/components/results-client';
 import type { IndicatorRow } from '@/lib/types';
 import Breadcrumb from '@/components/breadcrumb';
 
+export const runtime = 'edge';
+
 export const metadata = {
   title: 'Results · Nebraska Equity Atlas',
   description: 'Race-disaggregated equity data for Nebraska geographies.',
