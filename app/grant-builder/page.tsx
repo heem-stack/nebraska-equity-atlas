@@ -1,4 +1,5 @@
 ﻿import type { IndicatorRow } from '@/lib/types';
+import { getGeoCrosswalk } from '@/lib/data';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
 import GrantBuilderClient from '@/components/grant-builder-client';
@@ -10,6 +11,7 @@ export const metadata = {
 };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
+const GEO_DATA = getGeoCrosswalk();
 
 export default function GrantBuilderPage() {
   return (
@@ -25,7 +27,7 @@ export default function GrantBuilderPage() {
           </p>
         </div>
       </header>
-      <GrantBuilderClient data={ALL_ROWS} />
+      <GrantBuilderClient data={ALL_ROWS} geoData={GEO_DATA} />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { HomeStats } from '@/lib/types';
 
 interface FAQ {
   q: string;
@@ -120,7 +121,11 @@ const GLOSSARY_TERMS = [
   },
 ];
 
-export default function HelpClient() {
+interface HelpClientProps {
+  stats?: HomeStats;
+}
+
+export default function HelpClient({ stats }: HelpClientProps) {
   const [search, setSearch] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);

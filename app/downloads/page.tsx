@@ -25,6 +25,10 @@ export default function DownloadsPage() {
         </div>
       </header>
       <DownloadsClient data={ALL_ROWS} />
+      <section style={{ marginTop: '2rem', padding: '1rem', background: '#F0F4F8', borderRadius: '4px' }}>
+        <h3>Staging Data (cx__dl_)</h3>
+        <p>4,319 staging tables from the iter.duckdb pipeline are available for advanced research. Contact the data team for access.</p>
+      </section>
     </main>
   );
 }

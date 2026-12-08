@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
+import type { GeoCrosswalkEntry } from '@/lib/data';
 
 const GRANT_PROGRAMS = [
   { id: 'cdbg', label: 'CDBG — Community Development Block Grant', agency: 'HUD', domain: 'housing', maxAward: 2000000 },
@@ -36,9 +37,10 @@ function formatValue(v: number | null): string {
 
 interface Props {
   data: IndicatorRow[];
+  geoData?: GeoCrosswalkEntry[];
 }
 
-export default function GrantBuilderClient({ data }: Props) {
+export default function GrantBuilderClient({ data, geoData }: Props) {
   const [programId, setProgramId] = useState('');
   const [orgName, setOrgName] = useState('');
   const [focus, setFocus] = useState('');

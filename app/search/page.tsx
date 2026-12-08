@@ -2,6 +2,7 @@
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
 import ZipSearch from '@/components/zip-search';
+import SearchFilters from '@/components/search-filters';
 
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
@@ -32,6 +33,9 @@ export default function SearchPage() {
               Enter a ZIP code or select filters to explore equity indicators across Nebraska.
               Results show race-disaggregated data for economics, education, health, housing, and social justice.
             </p>
+            <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid #dfe1e2' }} />
+            <h3 style={{ marginBottom: '1rem' }}>Search with Filters</h3>
+            <SearchFilters />
           </section>
         </div>
       </div>

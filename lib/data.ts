@@ -74,7 +74,9 @@ import educationExpandedRaw from '../public/data/geo_indicators_education_expand
 import econUnbankedRaw from '../public/data/geo_indicators_economics__unbanked_households.json';
 import econSnapRaw from '../public/data/geo_indicators_economics__snap_takeup.json';
 import econQwiRaw from '../public/data/geo_indicators_economics__quarterly_earnings_qwi.json';
-import demographicsRaw from '../public/data/geo_indicators_demographics.json';
+import demographicsRaw1 from '../public/data/geo_indicators_demographics_part1.json';
+import demographicsRaw2 from '../public/data/geo_indicators_demographics_part2.json';
+import demographicsRaw3 from '../public/data/geo_indicators_demographics_part3.json';
 import socialJusticeJj2025Raw from '../public/data/geo_indicators_social_justice_jj2025.json';
 import healthWonderMortalityRaw from '../public/data/geo_indicators_health_wonder_mortality.json';
 import healthBrfssRaw from '../public/data/geo_indicators_health_brfss.json';
@@ -116,7 +118,9 @@ export function getAllRaceRows(): IndicatorRow[] {
     ...(econUnbankedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econSnapRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econQwiRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(demographicsRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
+    ...(demographicsRaw1 as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
+    ...(demographicsRaw2 as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
+    ...(demographicsRaw3 as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
     ...(socialJusticeJj2025Raw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'social_justice')),
     ...(healthWonderMortalityRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
     ...(healthBrfssRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),

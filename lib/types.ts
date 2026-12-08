@@ -33,18 +33,30 @@ export type AnalyzeToolData = {
   generated_at: string;
 };
 
+export type EquityGapEntry = {
+  indicator_id: string; label: string; domain: string;
+  black: number | null; white: number | null;
+  rate_ratio: number | null; unit: string;
+};
+
+export type DomainSummary = {
+  domain: string; indicator_count: number; avg_rate_ratio: number;
+};
+
+export type HeadlineIndicator = {
+  indicator_id: string; label: string; domain: string;
+  black: number | null; white: number | null;
+  rate_ratio: number | null; unit: string; vintage: string;
+};
+
 export type HomeStats = {
   total_indicators: number;
-  domains: string[];
-  race_groups: string[];
+  domains: number;
+  race_groups: number;
   geo_units: number;
-  equity_gaps: number;
-  domain_summary: Record<string, { indicators: number; gap_score?: number }>;
-  headline_indicators: Array<{
-    indicator_id: string; label: string;
-    black_value: number | null; white_value: number | null;
-    rate_ratio: number | null;
-  }>;
+  equity_gaps: EquityGapEntry[];
+  domain_summary: DomainSummary[];
+  headline_indicators: HeadlineIndicator[];
 };
 
 export type Bill = {

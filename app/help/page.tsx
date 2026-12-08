@@ -1,4 +1,5 @@
-﻿import Breadcrumb from '@/components/breadcrumb';
+﻿import { getHomeStats } from '@/lib/data';
+import Breadcrumb from '@/components/breadcrumb';
 import HelpClient from '@/components/help-client';
 
 export const metadata = {
@@ -6,6 +7,8 @@ export const metadata = {
   description:
     'Help center for Nebraska Equity Atlas. Learn how to search, filter, download data, analyze equity gaps, and use the Grant Builder.',
 };
+
+const stats = getHomeStats();
 
 export default function HelpPage() {
   return (
@@ -20,7 +23,7 @@ export default function HelpPage() {
           </p>
         </div>
       </header>
-      <HelpClient />
+      <HelpClient stats={stats} />
     </main>
   );
 }
