@@ -1,6 +1,4 @@
-﻿export const runtime = 'edge';
-
-export default function NotFound() {
+﻿export default function NotFound() {
   return (
     <main
       style={{

@@ -135,18 +135,40 @@ function wrap(...items: string[]): string {
   return `<div class="az-result">${items.join('')}</div>`;
 }
 
-interface Props { data: IndicatorRow[] }
+type AllraceItem = { indicator_id: string; race_code: string; value: number };
+type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
 
-export default function AnalyzeClient({ data }: Props) {
+interface Props { data: IndicatorRow[]; toolData: ToolDataMap }
+
+export default function AnalyzeClient({ data, toolData }: Props) {
   const [outputs, setOutputs] = useState<Record<string, string>>({});
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [domain, setDomain] = useState('all');
 
   const canMap = useMemo(() => buildCanMap(data), [data]);
 
+  const realMap = useMemo(() => {
+    const map = new Map<string, { black: number | null; white: number | null; rr: number | null }>();
+    for (const tool of Object.values(toolData)) {
+      for (const row of tool.allrace) {
+        if (!map.has(row.indicator_id)) map.set(row.indicator_id, { black: null, white: null, rr: null });
+        const entry = map.get(row.indicator_id)!;
+        if (row.race_code === 'B' && entry.black == null) entry.black = row.value;
+        if ((row.race_code === 'W' || row.race_code === 'WNH' || row.race_code === 'W_NH') && entry.white == null) entry.white = row.value;
+      }
+    }
+    for (const [, v] of map) {
+      if (v.black != null && v.white != null && v.white > 0) v.rr = v.black / v.white;
+    }
+    return map;
+  }, [toolData]);
+
   function cv(id: string, fb: { black: number; white: number | null; rr: number | null }) {
     const c = canMap.get(id);
-    return (c && c.black != null) ? { black: c.black, white: c.white, rr: c.rr } : fb;
+    if (c && c.black != null) return { black: c.black, white: c.white as number | null, rr: c.rr as number | null };
+    const r = realMap.get(id);
+    if (r && r.black != null) return { black: r.black, white: r.white, rr: r.rr };
+    return fb;
   }
 
   function inp(id: string, def = ''): string { return inputs[id] ?? def; }
@@ -739,3 +761,4 @@ export default function AnalyzeClient({ data }: Props) {
     </div>
   );
 }
+

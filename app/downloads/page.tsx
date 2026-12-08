@@ -1,6 +1,4 @@
-﻿export const runtime = 'edge';
-
-import type { IndicatorRow } from '@/lib/types';
+﻿import type { IndicatorRow } from '@/lib/types';
 import { getAllRaceRows } from '@/lib/data';
 import Breadcrumb from '@/components/breadcrumb';
 import DownloadsClient from '@/components/downloads-client';

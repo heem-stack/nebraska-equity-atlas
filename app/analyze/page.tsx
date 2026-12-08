@@ -1,7 +1,6 @@
-﻿export const runtime = 'edge';
-
-import type { IndicatorRow } from '@/lib/types';
+﻿import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
+import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 
@@ -11,7 +10,11 @@ export const metadata = {
     'Explore race and ethnicity equity gaps across economics, education, health, housing, and more for Nebraska.',
 };
 
-const ALL_ROWS = canonicalAllrace as IndicatorRow[];
+type AllraceItem = { indicator_id: string; race_code: string; value: number };
+type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
+
+const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
+const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 
 export default function AnalyzePage() {
   return (
@@ -26,7 +29,8 @@ export default function AnalyzePage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} />
+      <AnalyzeClient data={ALL_ROWS} toolData={TOOL_DATA} />
     </main>
   );
 }
+

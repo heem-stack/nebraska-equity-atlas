@@ -1,6 +1,4 @@
-﻿export const runtime = 'edge';
-
-import Breadcrumb from '@/components/breadcrumb';
+﻿import Breadcrumb from '@/components/breadcrumb';
 import HelpClient from '@/components/help-client';
 
 export const metadata = {

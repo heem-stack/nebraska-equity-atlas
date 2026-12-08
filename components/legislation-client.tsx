@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 
-interface Bill {
+export interface Bill {
   id: string;
   number: string;
   title: string;
@@ -16,148 +16,6 @@ interface Bill {
   lastAction: string;
 }
 
-const BILLS: Bill[] = [
-  {
-    id: 'ne-lb1',
-    number: 'LB 1',
-    title: 'Provide equity in public school funding based on student need',
-    session: '109th NE Legislature',
-    status: 'In Committee',
-    domains: ['education'],
-    summary:
-      'Modifies the Tax Equity and Educational Opportunities Support Act to increase per-student funding weights for low-income, English language learner, and special education students in Nebraska public schools.',
-    introduced: '2026-01-08',
-    sponsor: 'Sen. Machaela Cavanaugh',
-    chamber: 'Nebraska Unicameral',
-    lastAction: 'Referred to Education Committee',
-  },
-  {
-    id: 'ne-lb47',
-    number: 'LB 47',
-    title: 'Require collection of race and ethnicity data in state health programs',
-    session: '109th NE Legislature',
-    status: 'Advanced',
-    domains: ['health'],
-    summary:
-      'Requires all state-funded health programs to collect and annually report disaggregated race and ethnicity data to identify disparities and inform resource allocation.',
-    introduced: '2026-01-10',
-    sponsor: 'Sen. John Cavanaugh',
-    chamber: 'Nebraska Unicameral',
-    lastAction: 'Advanced to Select File',
-  },
-  {
-    id: 'ne-lb112',
-    number: 'LB 112',
-    title: 'Establish a Nebraska Fair Housing Enforcement Fund',
-    session: '109th NE Legislature',
-    status: 'In Committee',
-    domains: ['housing'],
-    summary:
-      'Creates a dedicated fund within the Nebraska Equal Opportunity Commission to investigate and enforce Fair Housing Act violations, with particular focus on discriminatory lending and rental practices.',
-    introduced: '2026-01-15',
-    sponsor: 'Sen. Justin Wayne',
-    chamber: 'Nebraska Unicameral',
-    lastAction: 'Hearing held in Judiciary Committee',
-  },
-  {
-    id: 'ne-lb203',
-    number: 'LB 203',
-    title: 'Create the Nebraska Workforce Equity Act',
-    session: '109th NE Legislature',
-    status: 'Signed',
-    domains: ['economics'],
-    summary:
-      'Establishes the Nebraska Workforce Equity Program to provide wage subsidies and job training grants to employers who demonstrate meaningful progress in closing racial wage gaps among their workforce.',
-    introduced: '2025-11-20',
-    sponsor: 'Sen. Tom Brandt',
-    chamber: 'Nebraska Unicameral',
-    lastAction: 'Signed by Governor',
-  },
-  {
-    id: 'ne-lb318',
-    number: 'LB 318',
-    title: 'Prohibit discriminatory algorithms in hiring and credit decisions',
-    session: '109th NE Legislature',
-    status: 'Introduced',
-    domains: ['economics', 'social_justice'],
-    summary:
-      'Prohibits the use of automated decision systems in employment and consumer credit that produce disparate outcomes along racial or ethnic lines without demonstrated business necessity.',
-    introduced: '2026-02-03',
-    sponsor: 'Sen. Terrell McKinney',
-    chamber: 'Nebraska Unicameral',
-    lastAction: 'Introduced; referred to Business and Labor Committee',
-  },
-  {
-    id: 'us-hr1234',
-    number: 'H.R. 1234',
-    title: 'Maternal Health Equity Act of 2026',
-    session: '119th Congress',
-    status: 'In Committee',
-    domains: ['health'],
-    summary:
-      'Authorizes $500 million over five years to reduce racial disparities in maternal mortality and morbidity, including funding for community health workers and implicit bias training in obstetric care.',
-    introduced: '2026-01-20',
-    sponsor: 'Rep. Lauren Underwood (IL)',
-    chamber: 'U.S. House',
-    lastAction: 'Referred to House Energy and Commerce',
-  },
-  {
-    id: 'us-s567',
-    number: 'S. 567',
-    title: 'Community Reinvestment Modernization Act',
-    session: '119th Congress',
-    status: 'Advanced',
-    domains: ['economics', 'housing'],
-    summary:
-      'Updates Community Reinvestment Act requirements to include non-bank mortgage lenders, fintech firms, and other financial institutions that have expanded lending in lower-income and minority communities.',
-    introduced: '2026-01-28',
-    sponsor: 'Sen. Raphael Warnock (GA)',
-    chamber: 'U.S. Senate',
-    lastAction: 'Passed Banking Committee',
-  },
-  {
-    id: 'us-hr2891',
-    number: 'H.R. 2891',
-    title: 'Affordable Housing Development and Equity Act',
-    session: '119th Congress',
-    status: 'Introduced',
-    domains: ['housing'],
-    summary:
-      'Provides $3 billion in new Low-Income Housing Tax Credits targeting communities with documented racial disparities in housing cost burden, overcrowding, and homeownership rates.',
-    introduced: '2026-03-01',
-    sponsor: 'Rep. Emanuel Cleaver (MO)',
-    chamber: 'U.S. House',
-    lastAction: 'Introduced',
-  },
-  {
-    id: 'ne-lb451',
-    number: 'LB 451',
-    title: 'Expand Medicaid coverage for behavioral health services',
-    session: '109th NE Legislature',
-    status: 'Signed',
-    domains: ['health', 'social_justice'],
-    summary:
-      'Expands Nebraska Medicaid to cover community-based behavioral health services, with enhanced reimbursement rates for providers serving high-disparity ZIP codes in Douglas, Lancaster, and Dakota counties.',
-    introduced: '2025-12-10',
-    sponsor: 'Sen. Carol Blood',
-    chamber: 'Nebraska Unicameral',
-    lastAction: 'Signed by Governor',
-  },
-  {
-    id: 'ne-lb589',
-    number: 'LB 589',
-    title: 'Require implicit bias training in K-12 teacher licensure',
-    session: '109th NE Legislature',
-    status: 'In Committee',
-    domains: ['education'],
-    summary:
-      'Adds implicit bias awareness and culturally responsive teaching to Nebraska teacher licensure requirements, with professional development credits for currently licensed teachers.',
-    introduced: '2026-02-15',
-    sponsor: 'Sen. Sara Howard',
-    chamber: 'Nebraska Unicameral',
-    lastAction: 'Hearing scheduled in Education Committee',
-  },
-];
 
 const DOMAIN_LABELS: Record<string, string> = {
   economics: 'Economics',
@@ -198,7 +56,7 @@ const STATUS_TABS = [
 const ACTIVE_STATUSES = ['Introduced', 'In Committee', 'Advanced'];
 const PAGE_SIZE = 10;
 
-export default function LegislationClient() {
+export default function LegislationClient({ bills }: { bills: Bill[] }) {
   const [search, setSearch] = useState('');
   const [domainFilter, setDomainFilter] = useState<string[]>([]);
   const [chamberFilter, setChamberFilter] = useState<string[]>([]);
@@ -211,7 +69,7 @@ export default function LegislationClient() {
   }, [search, domainFilter, chamberFilter, statusTab]);
 
   const filteredBills = useMemo(() => {
-    return BILLS.filter((b) => {
+    return bills.filter((b) => {
       const q = search.toLowerCase();
       const matchesSearch =
         !q ||
@@ -228,7 +86,7 @@ export default function LegislationClient() {
         (statusTab === 'active' ? ACTIVE_STATUSES.includes(b.status) : b.status === statusTab);
       return matchesSearch && matchesDomain && matchesChamber && matchesStatus;
     });
-  }, [search, domainFilter, chamberFilter, statusTab]);
+  }, [bills, search, domainFilter, chamberFilter, statusTab]);
 
   const totalPages = Math.ceil(filteredBills.length / PAGE_SIZE);
   const pagedBills = filteredBills.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);

@@ -1,6 +1,18 @@
-import type { IndicatorRow } from './types';
-import canonicalAllrace from '../public/data/canonical_extended_allrace.json';
-import geoCrosswalk from '../public/data/geo_crosswalk.json';
+﻿import type { IndicatorRow, HomeStats, Bill } from './types';
+
+// Raw JSON type from export_portal_data_v2.py
+type RawIndicatorRow = {
+  indicator: string;
+  indicator_id: string;
+  year: number;
+  raceth: string;
+  raceth_label: string;
+  geo_type: string;
+  GEO_NAME: string;
+  geo_code_long: string;
+  measure: string;
+  value: number | null;
+};
 
 export type GeoCrosswalkEntry = {
   geography_id: string;
@@ -10,10 +22,78 @@ export type GeoCrosswalkEntry = {
   parent_cbsa: string;
 };
 
+function mapRaw(raw: RawIndicatorRow, domain: string): IndicatorRow {
+  const yr = typeof raw.year === 'string' ? parseInt(raw.year as unknown as string, 10) : raw.year;
+  const val = typeof raw.value === 'string' ? parseFloat(raw.value as unknown as string) : raw.value;
+  return {
+    indicator_id: raw.indicator_id ?? raw.indicator,
+    domain,
+    geography_id: raw.geo_code_long,
+    race_group: raw.raceth,
+    value: Number.isNaN(val) ? null : val,
+    year: yr,
+    moe: null,
+    rse: null,
+    rse_flag: false,
+    suppressed: raw.value === null,
+    suppression_reason: raw.value === null ? 'suppressed' : null,
+    quality_tier: 'T3',
+    z_score: null,
+    p_value: null,
+    fdr_significant: false,
+    geography_level: raw.geo_type,
+    vintage_year: raw.year,
+    cohens_d: null,
+    index_of_disparity: null,
+    hp2030_benchmark: null,
+  };
+}
+
+// Lazy-loaded domain files — imported statically for edge-compat
+import healthRaw from '../public/data/geo_indicators_health.json';
+import housingRaw from '../public/data/geo_indicators_housing.json';
+import educationRaw from '../public/data/geo_indicators_education.json';
+import workforceRaw from '../public/data/geo_indicators_workforce.json';
+import otherRaw from '../public/data/geo_indicators_other.json';
+import econEmploymentRaw from '../public/data/geo_indicators_economics__employment.json';
+import econWagesRaw from '../public/data/geo_indicators_economics__wages_median.json';
+import econBusinessRaw from '../public/data/geo_indicators_economics__business_revenue.json';
+import econJobGrowthRaw from '../public/data/geo_indicators_economics__job_growth.json';
+import econOccupationalRaw from '../public/data/geo_indicators_economics__occupational_segregation.json';
+// require() used because ESM import cannot handle $ in filename
+const econWages15Raw = require('../public/data/geo_indicators_economics__wages_$15_hr.json') as unknown[];
+import geoCrosswalkRaw from '../public/data/geo_crosswalk.json';
+import homeStatsRaw from '../public/data/home_stats.json';
+import legislationRaw from '../public/data/legislation_bills.json';
+
+let _allRows: IndicatorRow[] | null = null;
+
 export function getAllRaceRows(): IndicatorRow[] {
-  return canonicalAllrace as IndicatorRow[];
+  if (_allRows) return _allRows;
+  _allRows = [
+    ...(healthRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
+    ...(housingRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'housing')),
+    ...(educationRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
+    ...(workforceRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'workforce')),
+    ...(otherRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'other')),
+    ...(econEmploymentRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econWagesRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econBusinessRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econJobGrowthRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econOccupationalRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econWages15Raw as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+  ];
+  return _allRows;
 }
 
 export function getGeoCrosswalk(): GeoCrosswalkEntry[] {
-  return geoCrosswalk as GeoCrosswalkEntry[];
+  return geoCrosswalkRaw as unknown as GeoCrosswalkEntry[];
+}
+
+export function getHomeStats(): HomeStats {
+  return homeStatsRaw as unknown as HomeStats;
+}
+
+export function getLegislationBills(): Bill[] {
+  return legislationRaw as unknown as Bill[];
 }

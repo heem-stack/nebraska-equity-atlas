@@ -1,6 +1,4 @@
-﻿export const runtime = 'edge';
-
-import dynamic from 'next/dynamic';
+﻿import dynamic from 'next/dynamic';
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
 import ZipSearch from '@/components/zip-search';

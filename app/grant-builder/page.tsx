@@ -1,6 +1,4 @@
-﻿export const runtime = 'edge';
-
-import type { IndicatorRow } from '@/lib/types';
+﻿import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
 import GrantBuilderClient from '@/components/grant-builder-client';
@@ -11,7 +9,7 @@ export const metadata = {
     'Build data-driven grant needs statements using Nebraska equity indicators. Auto-populate supporting data for CDBG, HRSA, Title I, and other federal grant programs.',
 };
 
-const ALL_ROWS = canonicalAllrace as IndicatorRow[];
+const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 
 export default function GrantBuilderPage() {
   return (
@@ -31,3 +29,4 @@ export default function GrantBuilderPage() {
     </main>
   );
 }
+

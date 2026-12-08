@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run export-data && next build",
+    "export-data": "python ../pipeline/export_portal_data_v2.py",
     "start": "next start",
     "lint": "next lint",
     "test": "jest"

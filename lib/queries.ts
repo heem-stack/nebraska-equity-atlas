@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { getDb } from './db';
 import type { IndicatorRow, EquityGapRow } from './types';
@@ -31,7 +31,7 @@ export async function queryByGeography(
     race_group: String(row.race_group ?? ''),
     value: row.value == null ? null : Number(row.value),
     year: Number(row.year ?? 0),
-  }));
+  })) as unknown as IndicatorRow[];
 }
 
 export async function queryByRaceGroup(raceGroup: string): Promise<IndicatorRow[]> {
@@ -48,7 +48,7 @@ export async function queryByRaceGroup(raceGroup: string): Promise<IndicatorRow[
     race_group: String(row.race_group ?? ''),
     value: row.value == null ? null : Number(row.value),
     year: Number(row.year ?? 0),
-  }));
+  })) as unknown as IndicatorRow[];
 }
 
 export async function queryByDomain(domain: string): Promise<IndicatorRow[]> {
@@ -65,7 +65,7 @@ export async function queryByDomain(domain: string): Promise<IndicatorRow[]> {
     race_group: String(row.race_group ?? ''),
     value: row.value == null ? null : Number(row.value),
     year: Number(row.year ?? 0),
-  }));
+  })) as unknown as IndicatorRow[];
 }
 
 export async function queryEquityGapScore(geoId: string): Promise<EquityGapRow[]> {
@@ -90,5 +90,5 @@ export async function queryEquityGapScore(geoId: string): Promise<EquityGapRow[]
     gap_score: Number(row.gap_score ?? 0),
     white_value: row.white_value == null ? null : Number(row.white_value),
     black_value: row.black_value == null ? null : Number(row.black_value),
-  }));
+  })) as unknown as EquityGapRow[];
 }
