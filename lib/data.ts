@@ -68,6 +68,12 @@ import socialJusticeRaw from '../public/data/geo_indicators_social_justice.json'
 import healthExpandedRaw from '../public/data/geo_indicators_health_expanded.json';
 import educationKidscountRaw from '../public/data/geo_indicators_education_kidscount.json';
 import criminalJusticeRaw from '../public/data/geo_indicators_criminal_justice.json';
+import econFullCoverageRaw from '../public/data/geo_indicators_economics__full_coverage.json';
+import housingExpandedRaw from '../public/data/geo_indicators_housing_expanded.json';
+import educationExpandedRaw from '../public/data/geo_indicators_education_expanded.json';
+import econUnbankedRaw from '../public/data/geo_indicators_economics__unbanked_households.json';
+import econSnapRaw from '../public/data/geo_indicators_economics__snap_takeup.json';
+import econQwiRaw from '../public/data/geo_indicators_economics__quarterly_earnings_qwi.json';
 import geoCrosswalkRaw from '../public/data/geo_crosswalk.json';
 import zctaRaw from '../public/data/geo_indicators_zcta.json';
 import homeStatsRaw from '../public/data/home_stats.json';
@@ -99,6 +105,12 @@ export function getAllRaceRows(): IndicatorRow[] {
     ...(healthExpandedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
     ...(educationKidscountRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
     ...(criminalJusticeRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'criminal_justice')),
+    ...(econFullCoverageRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(housingExpandedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'housing')),
+    ...(educationExpandedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
+    ...(econUnbankedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econSnapRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(econQwiRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
   ];
   return _allRows;
 }
