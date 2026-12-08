@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, type CSSProperties } from 'react';
+import { useState, useMemo, useEffect, type CSSProperties } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import { computeEquityGapScore } from '@/lib/equity-gap';
@@ -28,15 +28,97 @@ function fmt(n: number | null | undefined): string {
   return n.toFixed(1);
 }
 
+type RawRow = {
+  indicator: string;
+  indicator_id: string;
+  year: number | string;
+  raceth: string;
+  raceth_label: string;
+  geo_type: string;
+  GEO_NAME: string;
+  geo_code_long: string;
+  measure: string;
+  value: number | string | null;
+};
+
+function mapRaw(raw: RawRow, domain: string): IndicatorRow {
+  const yrRaw = typeof raw.year === 'string' ? parseInt(raw.year, 10) : raw.year;
+  const yr = Number.isNaN(yrRaw) ? null : yrRaw;
+  const rawVal = raw.value;
+  const val = typeof rawVal === 'string' ? parseFloat(rawVal) : rawVal;
+  return {
+    indicator_id: raw.indicator_id ?? raw.indicator,
+    domain,
+    geography_id: raw.geo_code_long,
+    race_group: raw.raceth,
+    value: val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
+    year: yr ?? 0,
+    moe: null,
+    rse: null,
+    rse_flag: false,
+    suppressed: raw.value === null,
+    suppression_reason: raw.value === null ? 'suppressed' : null,
+    quality_tier: 'T3',
+    z_score: null,
+    p_value: null,
+    fdr_significant: false,
+    geography_level: raw.geo_type,
+    vintage_year: yr,
+    cohens_d: null,
+    index_of_disparity: null,
+    hp2030_benchmark: null,
+  };
+}
+
+type FileEntry = { url: string; domain: string; domainFn?: (r: RawRow) => string };
+
+const ALL_DATA_FILES: FileEntry[] = [
+  {
+    url: '/data/geo_indicators_health.json',
+    domain: 'health',
+    domainFn: r =>
+      r.indicator_id?.startsWith('nea_housing_precarity') ? 'housing'
+      : r.indicator_id?.startsWith('nea_poverty') ? 'social_justice'
+      : r.indicator_id?.startsWith('nea_working_poor') ? 'economics'
+      : 'health',
+  },
+  { url: '/data/geo_indicators_housing.json', domain: 'housing' },
+  { url: '/data/geo_indicators_education.json', domain: 'education' },
+  { url: '/data/geo_indicators_other.json', domain: 'other' },
+  { url: '/data/geo_indicators_economics__employment.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__wages_median.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__business_revenue.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__job_growth.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__occupational_segregation.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__wages_15_hr_min.json', domain: 'economics' },
+  { url: '/data/geo_indicators_zcta.json', domain: 'zcta' },
+  { url: '/data/geo_indicators_social_justice.json', domain: 'social_justice' },
+  { url: '/data/geo_indicators_health_expanded.json', domain: 'health' },
+  { url: '/data/geo_indicators_education_kidscount.json', domain: 'education' },
+  { url: '/data/geo_indicators_criminal_justice.json', domain: 'criminal_justice' },
+  { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics' },
+  { url: '/data/geo_indicators_housing_expanded.json', domain: 'housing' },
+  { url: '/data/geo_indicators_education_expanded.json', domain: 'education' },
+  { url: '/data/geo_indicators_economics__unbanked_households.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__snap_takeup.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__quarterly_earnings_qwi.json', domain: 'economics' },
+  { url: '/data/geo_indicators_social_justice_jj2025.json', domain: 'social_justice' },
+  { url: '/data/geo_indicators_health_wonder_mortality.json', domain: 'health' },
+  { url: '/data/geo_indicators_health_brfss.json', domain: 'health' },
+  { url: '/data/geo_indicators_economics_commute_disability.json', domain: 'economics' },
+  // Demographics files are large; fetched only when explicitly requested via domain filter
+  { url: '/data/geo_indicators_demographics_part1.json', domain: 'demographics' },
+  { url: '/data/geo_indicators_demographics_part2.json', domain: 'demographics' },
+  { url: '/data/geo_indicators_demographics_part3.json', domain: 'demographics' },
+];
+
 interface Props {
-  rows: IndicatorRow[];
   geo: string;
   races: string[];
   domains: string[];
-  allRows: IndicatorRow[];
+  geoType: string;
 }
 
-// Style constants
 const cardStyle: CSSProperties = {
   border: '1px solid #DFE1E2',
   borderRadius: '4px',
@@ -86,12 +168,53 @@ function tabStyle(active: boolean): CSSProperties {
   };
 }
 
-export default function ResultsClient({ rows, geo, races, domains: domainFilter, allRows }: Props) {
+export default function ResultsClient({ geo, races, domains: domainFilter, geoType }: Props) {
+  const domainKey = domainFilter.join(',');
+  const [allGeoRows, setAllGeoRows] = useState<IndicatorRow[]>([]);
+  const [loading, setLoading] = useState(!!geo);
   const [activeDomain, setActiveDomain] = useState<string>(
     domainFilter.length === 1 ? domainFilter[0] : 'all'
   );
 
-  const gapScore = useMemo(() => computeEquityGapScore(allRows), [allRows]);
+  useEffect(() => {
+    if (!geo) {
+      setAllGeoRows([]);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    const filesToFetch = domainFilter.length > 0
+      ? ALL_DATA_FILES.filter(f => domainFilter.includes(f.domain))
+      : ALL_DATA_FILES.filter(f => f.domain !== 'demographics');
+
+    Promise.all(
+      filesToFetch.map(entry =>
+        fetch(entry.url)
+          .then(r => r.json() as Promise<RawRow[]>)
+          .then(data =>
+            data
+              .filter(r => r.geo_code_long === geo)
+              .map(r => mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain))
+          )
+          .catch(() => [] as IndicatorRow[])
+      )
+    ).then(results => {
+      setAllGeoRows(results.flat());
+      setLoading(false);
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [geo, domainKey]);
+
+  const rows = useMemo(() => {
+    return allGeoRows.filter(r => {
+      const raceOk = races.length === 0 || races.includes(r.race_group);
+      const domainOk = domainFilter.length === 0 || domainFilter.includes(r.domain);
+      const geoTypeOk = !geoType || r.geography_level === geoType;
+      return raceOk && domainOk && geoTypeOk;
+    });
+  }, [allGeoRows, races, domainKey, geoType]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const gapScore = useMemo(() => computeEquityGapScore(allGeoRows), [allGeoRows]);
 
   const availableDomains = useMemo(() => {
     const d = new Set<string>();
@@ -112,6 +235,14 @@ export default function ResultsClient({ rows, geo, races, domains: domainFilter,
     }
     return map;
   }, [filtered]);
+
+  if (loading) {
+    return (
+      <section style={{ padding: '2rem 1.5rem', maxWidth: '900px', margin: '0 auto' }}>
+        <p style={{ color: '#565C65' }}>Loading equity data for {geo}…</p>
+      </section>
+    );
+  }
 
   if (rows.length === 0) {
     return (
