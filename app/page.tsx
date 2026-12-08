@@ -1,8 +1,10 @@
 ﻿import { Suspense } from 'react';
 import StatTiles from '@/components/stat-tiles';
-import ZipSearch from '@/components/zip-search';
+import dynamic from 'next/dynamic';
 import TopicPills from '@/components/topic-pills';
 import RaceBarChart from '@/components/race-bar-chart';
+
+const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
 
 export default function Home() {
   return (
