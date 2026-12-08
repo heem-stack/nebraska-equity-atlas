@@ -27,7 +27,7 @@ export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) 
   return (
     <div className="race-bar-chart">
       <p style={{ fontSize: '0.8rem', color: '#3d4551', marginBottom: '0.5rem' }}>
-        {domain.charAt(0).toUpperCase() + domain.slice(1)} Â· {id.replace(/_/g, ' ')} Â· Nebraska
+        {domain.charAt(0).toUpperCase() + domain.slice(1)} · {id.replace(/_/g, ' ')} · Nebraska
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} aria-label={`Bar chart for ${id}`}>
         {slice.map((row, i) => {

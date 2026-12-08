@@ -1,17 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 const QUICK_PILLS = ['68104', '68107', '68502', '69101', '68901'];
 
 export default function ZipSearch() {
   const [val, setVal] = useState('');
   const router = useRouter();
+  const params = useSearchParams();
 
   const go = (geo: string) => {
     const q = geo.trim();
-    if (q) router.push(`/results?geo=${encodeURIComponent(q)}`);
+    if (!q) return;
+    const next = new URLSearchParams();
+    next.set('geo', q);
+    const races = params.get('races');
+    const domains = params.get('domains');
+    if (races) next.set('races', races);
+    if (domains) next.set('domains', domains);
+    router.push(`/results?${next.toString()}`);
   };
 
   return (

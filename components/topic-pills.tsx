@@ -4,7 +4,7 @@ const TOPICS = [
   { label: 'Education', slug: 'education' },
   { label: 'Housing', slug: 'housing' },
   { label: 'Social Justice', slug: 'social_justice' },
-  { label: 'Workforce', slug: 'workforce' },
+  { label: 'Population', slug: 'population' },
   { label: 'Civic', slug: 'civic' },
 ];
 

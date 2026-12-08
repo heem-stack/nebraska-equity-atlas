@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
+import DOMPurify from 'dompurify';
 
 type CanSummary = { indicatorId: string; domain: string; black: number; white: number; rr: number; year?: number };
 
@@ -726,7 +727,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
                   <button className="az-run" onClick={tool.onRun}>Run Analysis</button>
                 </div>
                 {outputs[tool.id]
-                  ? <div className="az-output" dangerouslySetInnerHTML={{ __html: outputs[tool.id] }} />
+                  ? <div className="az-output" dangerouslySetInnerHTML={{ __html: typeof window !== 'undefined' ? DOMPurify.sanitize(outputs[tool.id]) : outputs[tool.id] }} />
                   : <div className="az-output"><span className="out-placeholder">Configure inputs and click Run Analysis.</span></div>
                 }
               </div>

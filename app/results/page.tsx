@@ -9,11 +9,11 @@ export const metadata = {
 };
 
 interface Props {
-  searchParams: { geo?: string; races?: string; domains?: string };
+  searchParams: { geo?: string; races?: string; domains?: string; geoType?: string };
 }
 
 export default function ResultsPage({ searchParams }: Props) {
-  const { geo = '', races = 'black,white', domains = '' } = searchParams;
+  const { geo = '', races = 'black,white', domains = '', geoType = '' } = searchParams;
   const raceList = races.split(',').filter(Boolean);
   const domainList = domains ? domains.split(',').filter(Boolean) : [];
 
@@ -24,11 +24,12 @@ export default function ResultsPage({ searchParams }: Props) {
     ? allRows.filter(r => r.geography_id === geo)
     : [];
 
-  // Further filter by race and domain if specified
+  // Further filter by race, domain, and geography level if specified
   const rows: IndicatorRow[] = geoRows.filter(r => {
     const raceOk = raceList.length === 0 || raceList.includes(r.race_group);
     const domainOk = domainList.length === 0 || domainList.includes(r.domain);
-    return raceOk && domainOk;
+    const geoTypeOk = !geoType || r.geography_level === geoType;
+    return raceOk && domainOk && geoTypeOk;
   });
 
   return (

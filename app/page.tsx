@@ -1,4 +1,5 @@
-﻿import StatTiles from '@/components/stat-tiles';
+﻿import { Suspense } from 'react';
+import StatTiles from '@/components/stat-tiles';
 import ZipSearch from '@/components/zip-search';
 import TopicPills from '@/components/topic-pills';
 import RaceBarChart from '@/components/race-bar-chart';
@@ -21,7 +22,9 @@ export default function Home() {
 
         <section>
           <h2>Find equity data for your community</h2>
-          <ZipSearch />
+          <Suspense fallback={null}>
+            <ZipSearch />
+          </Suspense>
         </section>
 
         <div className="home-grid" style={{ marginTop: '3rem' }}>

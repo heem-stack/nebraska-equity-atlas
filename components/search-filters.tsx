@@ -27,15 +27,20 @@ const DOMAINS: { value: string; label: string }[] = [
 
 interface SearchFiltersProps {
   initialGeo?: string;
+  initialTopic?: string;
 }
 
-export default function SearchFilters({ initialGeo = '' }: SearchFiltersProps) {
+export default function SearchFilters({ initialGeo = '', initialTopic }: SearchFiltersProps) {
   const router = useRouter();
   const [geo, setGeo] = useState(initialGeo);
   const [selectedRaces, setSelectedRaces] = useState<string[]>(['black', 'white']);
-  const [selectedDomains, setSelectedDomains] = useState<string[]>(
-    DOMAINS.map((d) => d.value),
-  );
+  const [selectedDomains, setSelectedDomains] = useState<string[]>(() => {
+    if (initialTopic) {
+      const matched = DOMAINS.find(d => d.value === initialTopic);
+      if (matched) return [matched.value];
+    }
+    return DOMAINS.map(d => d.value);
+  });
 
   const toggleRace = (race: string) => {
     setSelectedRaces((prev) =>
