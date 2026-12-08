@@ -74,6 +74,7 @@ import educationExpandedRaw from '../public/data/geo_indicators_education_expand
 import econUnbankedRaw from '../public/data/geo_indicators_economics__unbanked_households.json';
 import econSnapRaw from '../public/data/geo_indicators_economics__snap_takeup.json';
 import econQwiRaw from '../public/data/geo_indicators_economics__quarterly_earnings_qwi.json';
+import demographicsRaw from '../public/data/geo_indicators_demographics.json';
 import geoCrosswalkRaw from '../public/data/geo_crosswalk.json';
 import zctaRaw from '../public/data/geo_indicators_zcta.json';
 import homeStatsRaw from '../public/data/home_stats.json';
@@ -111,6 +112,7 @@ export function getAllRaceRows(): IndicatorRow[] {
     ...(econUnbankedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econSnapRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econQwiRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(demographicsRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
   ];
   return _allRows;
 }
