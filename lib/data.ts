@@ -65,6 +65,7 @@ import econJobGrowthRaw from '../public/data/geo_indicators_economics__job_growt
 import econOccupationalRaw from '../public/data/geo_indicators_economics__occupational_segregation.json';
 import econWages15Raw from '../public/data/geo_indicators_economics__wages_15_hr_min.json';
 import geoCrosswalkRaw from '../public/data/geo_crosswalk.json';
+import zctaRaw from '../public/data/geo_indicators_zcta.json';
 import homeStatsRaw from '../public/data/home_stats.json';
 import legislationRaw from '../public/data/legislation_bills.json';
 
@@ -89,6 +90,7 @@ export function getAllRaceRows(): IndicatorRow[] {
     ...(econJobGrowthRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econOccupationalRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econWages15Raw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
+    ...(zctaRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'zcta')),
   ];
   return _allRows;
 }
