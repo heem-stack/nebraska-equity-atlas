@@ -75,6 +75,10 @@ import econUnbankedRaw from '../public/data/geo_indicators_economics__unbanked_h
 import econSnapRaw from '../public/data/geo_indicators_economics__snap_takeup.json';
 import econQwiRaw from '../public/data/geo_indicators_economics__quarterly_earnings_qwi.json';
 import demographicsRaw from '../public/data/geo_indicators_demographics.json';
+import socialJusticeJj2025Raw from '../public/data/geo_indicators_social_justice_jj2025.json';
+import healthWonderMortalityRaw from '../public/data/geo_indicators_health_wonder_mortality.json';
+import healthBrfssRaw from '../public/data/geo_indicators_health_brfss.json';
+import econCommuteDisabilityRaw from '../public/data/geo_indicators_economics_commute_disability.json';
 import geoCrosswalkRaw from '../public/data/geo_crosswalk.json';
 import zctaRaw from '../public/data/geo_indicators_zcta.json';
 import homeStatsRaw from '../public/data/home_stats.json';
@@ -113,6 +117,10 @@ export function getAllRaceRows(): IndicatorRow[] {
     ...(econSnapRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econQwiRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(demographicsRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
+    ...(socialJusticeJj2025Raw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'social_justice')),
+    ...(healthWonderMortalityRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
+    ...(healthBrfssRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
+    ...(econCommuteDisabilityRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
   ];
   return _allRows;
 }
