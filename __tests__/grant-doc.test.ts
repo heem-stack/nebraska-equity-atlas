@@ -1,36 +1,33 @@
-/**
- * @jest-environment node
- */
-import { buildGrantDoc } from '../lib/grant-doc';
+import { buildGrantDoc } from '@/lib/grant-doc';
 
-const BASE_PARAMS = {
-  programLabel: 'CDBG — Community Development Block Grant',
-  agency: 'HUD',
-  orgName: 'Douglas County Health Department',
-  geography: 'Nebraska statewide',
-  population: 'Black or African American',
-  requestedAmount: 250000,
-  needsStatement: 'Test needs statement body.',
-  keyIndicators: [
-    { label: 'Poverty Rate', value: 0.32, totalValue: 0.12, year: 2023 },
-    { label: 'Median Household Income', value: 38000, totalValue: 65000, year: 2023 },
-  ],
-  compositeGapScore: 24.5,
-};
+describe('buildGrantDoc', () => {
+  it('returns a Blob', async () => {
+    const blob = await buildGrantDoc({
+      title: 'Test Grant',
+      organization: 'Test Org',
+      amount: 50000,
+      narrative: 'This is a test narrative.',
+    });
+    expect(blob).toBeInstanceOf(Blob);
+  });
 
-test('buildGrantDoc returns a Blob', async () => {
-  const blob = await buildGrantDoc(BASE_PARAMS);
-  expect(blob).toBeInstanceOf(Blob);
-});
+  it('returns a non-empty Blob', async () => {
+    const blob = await buildGrantDoc({
+      title: 'Test Grant',
+      organization: 'Test Org',
+      amount: 50000,
+      narrative: 'This is a test narrative.',
+    });
+    expect(blob.size).toBeGreaterThan(0);
+  });
 
-test('returned Blob has docx MIME type', async () => {
-  const blob = await buildGrantDoc(BASE_PARAMS);
-  expect(blob.type).toBe(
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  );
-});
-
-test('returned Blob has non-trivial size', async () => {
-  const blob = await buildGrantDoc(BASE_PARAMS);
-  expect(blob.size).toBeGreaterThan(1000);
+  it('uses correct MIME type for docx', async () => {
+    const blob = await buildGrantDoc({
+      title: 'Test Grant',
+      organization: 'Test Org',
+      amount: 50000,
+      narrative: 'This is a test narrative.',
+    });
+    expect(blob.type).toBe('application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  });
 });

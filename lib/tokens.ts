@@ -1,17 +1,17 @@
-const TOKENS = {
-  colors: {
-    primary: '#005EA2',
-    primaryDark: '#0050A0',
-    primaryDarker: '#162E51',
-    primaryDarkerLight: '#1a3660',
-    accentGold: '#FDB81E',
-    accentGoldDark: '#E5A000',
-    ink: '#1b1b1b',
-    inkLight: '#3d4551',
-    border: '#dfe1e2',
-    bgLight: '#f0f0f0',
-    bgSecondary: '#f8f9fa',
-  },
-  fonts: { body: "'Public Sans', sans-serif" },
+export const TOKENS = {
+  primary: 'var(--g-primary)',
+  primaryDark: 'var(--g-primary-dark)',
+  primaryDarker: 'var(--g-primary-darker)',
+  primaryDarkerLight: 'var(--g-primary-darker-light)',
+  accentGold: 'var(--g-accent-gold)',
+  accentGoldDark: 'var(--g-accent-gold-dark)',
+  ink: 'var(--g-ink)',
+  inkLight: 'var(--g-ink-light)',
+  border: 'var(--g-border)',
+  bgLight: 'var(--g-bg-light)',
+  bgSecondary: 'var(--g-bg-secondary)',
+  success: 'var(--g-success)',
+  warning: 'var(--g-warning)',
+  error: 'var(--g-error)',
+  white: 'var(--g-white)',
 } as const;
-export default TOKENS;

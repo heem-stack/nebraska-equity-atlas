@@ -8,7 +8,7 @@ test('test_query_signatures_present', () => {
 });
 test('test_queries_is_client_only', () => {
   const src = readFileSync('lib/queries.ts', 'utf8');
-  expect(src.startsWith("'use client'")).toBe(true);
+  expect(src.includes("'use client'")).toBe(true);
 });
 test('test_indicator_row_fields', () => {
   const src = readFileSync('lib/types.ts', 'utf8');

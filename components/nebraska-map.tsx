@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { Geometry } from 'geojson';
 
 type CountyFeature = {
@@ -17,6 +18,7 @@ type CountyGeoJSON = {
 
 export default function NebraskaMap() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const [hoveredCounty, setHoveredCounty] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,6 +31,8 @@ export default function NebraskaMap() {
     async function init() {
       try {
         const maplibre = await import('maplibre-gl');
+        // @ts-ignore — CSS module import, no type declaration needed
+        await import('maplibre-gl/dist/maplibre-gl.css');
 
         // Load GeoJSON
         const res = await fetch('/data/nebraska-counties.geojson');
@@ -111,6 +115,14 @@ export default function NebraskaMap() {
             setHoveredCounty(null);
             map.getCanvas().style.cursor = '';
           });
+
+          map.on('click', 'county-fill', (e) => {
+            const name =
+              e.features?.[0]?.properties?.NAMELSAD ||
+              e.features?.[0]?.properties?.NAME ||
+              String(e.features?.[0]?.id ?? '');
+            if (name) router.push('/results?geo=' + encodeURIComponent(name));
+          });
         });
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Map failed to load');
@@ -122,7 +134,7 @@ export default function NebraskaMap() {
     return () => {
       map?.remove();
     };
-  }, []);
+  }, [router]);
 
   if (error) {
     return (

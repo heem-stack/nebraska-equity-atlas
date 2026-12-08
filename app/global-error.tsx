@@ -1,6 +1,7 @@
-'use client';
+'use client'
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 export default function GlobalError({
   error,
@@ -9,7 +10,7 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState<boolean>(false);
 
   useEffect(() => {
     setLocked(false);
@@ -24,29 +25,25 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body>
-        <main style={{ padding: '3rem 1rem', textAlign: 'center', fontFamily: 'sans-serif' }}>
-          <h1 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Something went wrong</h1>
-          <p style={{ color: '#3d4551', marginBottom: '2rem' }}>
-            {error.message.slice(0, 200)}
-          </p>
-          <button
-            onClick={handleReset}
-            disabled={locked}
-            style={{
-              padding: '0.75rem 1.5rem',
-              background: '#005EA2',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: locked ? 'not-allowed' : 'pointer',
-              marginRight: '1rem',
-            }}
-          >
-            Try again
-          </button>
-          <a href="/" style={{ padding: '0.75rem 1.5rem', border: '1px solid #005EA2', color: '#005EA2', borderRadius: '4px', textDecoration: 'none' }}>
-            Go to Home
-          </a>
+        <main>
+          <div className="page-header">
+            <div className="page-header__inner">
+              <h1>Something went wrong</h1>
+              <p className="page-header__lead">{error.message.slice(0, 200)}</p>
+            </div>
+          </div>
+          <div className="container">
+            <button
+              className="btn btn--primary"
+              onClick={handleReset}
+              disabled={locked}
+            >
+              Reset
+            </button>
+            <Link href="/" className="btn btn--outline">
+              Return home
+            </Link>
+          </div>
         </main>
       </body>
     </html>
