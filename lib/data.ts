@@ -42,7 +42,7 @@ function mapRaw(raw: RawIndicatorRow, domain: string): IndicatorRow {
     p_value: null,
     fdr_significant: false,
     geography_level: raw.geo_type,
-    vintage_year: raw.year,
+    vintage_year: yr,
     cohens_d: null,
     index_of_disparity: null,
     hp2030_benchmark: null,
@@ -53,15 +53,16 @@ function mapRaw(raw: RawIndicatorRow, domain: string): IndicatorRow {
 import healthRaw from '../public/data/geo_indicators_health.json';
 import housingRaw from '../public/data/geo_indicators_housing.json';
 import educationRaw from '../public/data/geo_indicators_education.json';
-import workforceRaw from '../public/data/geo_indicators_workforce.json';
+// geo_indicators_workforce.json is excluded: its rows are fully duplicated by the
+// 5 economics sub-files (Employment, Job Growth, Occupational Segregation, Wages Median,
+// Wages $15/hr) + Working Poor which appears in health.json. Including it inflates by 16,035.
 import otherRaw from '../public/data/geo_indicators_other.json';
 import econEmploymentRaw from '../public/data/geo_indicators_economics__employment.json';
 import econWagesRaw from '../public/data/geo_indicators_economics__wages_median.json';
 import econBusinessRaw from '../public/data/geo_indicators_economics__business_revenue.json';
 import econJobGrowthRaw from '../public/data/geo_indicators_economics__job_growth.json';
 import econOccupationalRaw from '../public/data/geo_indicators_economics__occupational_segregation.json';
-// require() used because ESM import cannot handle $ in filename
-const econWages15Raw = require('../public/data/geo_indicators_economics__wages_$15_hr.json') as unknown[];
+import econWages15Raw from '../public/data/geo_indicators_economics__wages_15_hr_min.json';
 import geoCrosswalkRaw from '../public/data/geo_crosswalk.json';
 import homeStatsRaw from '../public/data/home_stats.json';
 import legislationRaw from '../public/data/legislation_bills.json';
@@ -74,7 +75,6 @@ export function getAllRaceRows(): IndicatorRow[] {
     ...(healthRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
     ...(housingRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'housing')),
     ...(educationRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
-    ...(workforceRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'workforce')),
     ...(otherRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'other')),
     ...(econEmploymentRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
     ...(econWagesRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),

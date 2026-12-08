@@ -91,7 +91,7 @@ function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
   const map = new Map<string, CanSummary>();
   for (const [id, grp] of groups) {
     const b = grp.find(r => r.race_group === 'Black or African American');
-    const w = grp.find(r => r.race_group.startsWith('White') && !r.race_group.includes('Not'));
+    const w = grp.find(r => r.race_group?.startsWith('White') && !r.race_group.includes('Not'));
     if (b?.value != null && w?.value != null && w.value > 0) {
       map.set(id, { indicatorId: id, domain: grp[0].domain, black: b.value, white: w.value, rr: b.value / w.value, year: grp[0].year });
     }
