@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run export-data && next build",
+    "build": "node -e \"process.env.CF_PAGES||require('child_process').execSync('npm run export-data',{stdio:'inherit'})\" && next build",
     "export-data": "python ../pipeline/export_portal_data_v2.py",
     "start": "next start",
     "lint": "next lint",
