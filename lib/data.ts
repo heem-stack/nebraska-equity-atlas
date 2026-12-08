@@ -23,7 +23,8 @@ export type GeoCrosswalkEntry = {
 };
 
 function mapRaw(raw: RawIndicatorRow, domain: string): IndicatorRow {
-  const yr = typeof raw.year === 'string' ? parseInt(raw.year as unknown as string, 10) : raw.year;
+  const yrRaw = typeof raw.year === 'string' ? parseInt(raw.year as unknown as string, 10) : raw.year;
+  const yr = Number.isNaN(yrRaw) ? null : yrRaw;
   const val = typeof raw.value === 'string' ? parseFloat(raw.value as unknown as string) : raw.value;
   return {
     indicator_id: raw.indicator_id ?? raw.indicator,
@@ -31,7 +32,7 @@ function mapRaw(raw: RawIndicatorRow, domain: string): IndicatorRow {
     geography_id: raw.geo_code_long,
     race_group: raw.raceth,
     value: Number.isNaN(val) ? null : val,
-    year: yr,
+    year: yr ?? 0,
     moe: null,
     rse: null,
     rse_flag: false,

@@ -22,7 +22,7 @@ export default function GovTable({ rows }: { rows: IndicatorRow[] }) {
               <td style={{ textTransform: 'capitalize' }}>{row.domain}</td>
               <td>{row.race_group}</td>
               <td>{row.value?.toLocaleString() ?? '—'}</td>
-              <td>{row.year ?? '—'}</td>
+              <td>{row.year != null && !Number.isNaN(row.year) ? row.year : '—'}</td>
             </tr>
           ))}
         </tbody>
