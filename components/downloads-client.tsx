@@ -1,7 +1,88 @@
 ﻿'use client'
 
-import { useState, useMemo } from 'react';
-import type { IndicatorRow } from '@/lib/types';
+import { useState, useMemo, useEffect } from 'react';
+
+type RawRow = {
+  indicator?: string;
+  indicator_id?: string;
+  year?: number | string;
+  raceth?: string;
+  geo_code_long?: string;
+  value?: number | string | null;
+};
+
+type IndicatorMeta = { id: string; domain: string; rowCount: number };
+
+type DownloadsMeta = {
+  totalRows: number;
+  totalIndicators: number;
+  totalDomains: number;
+  indicators: IndicatorMeta[];
+  domainFiles: Record<string, string[]>;
+};
+
+type ExportRow = {
+  indicator_id: string;
+  domain: string;
+  geography_id: string;
+  race_group: string;
+  value: number | null;
+  year: number;
+};
+
+// Fixed domain per file; geo_indicators_health.json is handled by getRowDomain special logic
+const FILE_DOMAIN_MAP: Record<string, string> = {
+  '/data/geo_indicators_housing.json': 'housing',
+  '/data/geo_indicators_education.json': 'education',
+  '/data/geo_indicators_other.json': 'other',
+  '/data/geo_indicators_economics__employment.json': 'economics',
+  '/data/geo_indicators_economics__wages_median.json': 'economics',
+  '/data/geo_indicators_economics__business_revenue.json': 'economics',
+  '/data/geo_indicators_economics__job_growth.json': 'economics',
+  '/data/geo_indicators_economics__occupational_segregation.json': 'economics',
+  '/data/geo_indicators_economics__wages_15_hr_min.json': 'economics',
+  '/data/geo_indicators_zcta.json': 'zcta',
+  '/data/geo_indicators_social_justice.json': 'social_justice',
+  '/data/geo_indicators_health_expanded.json': 'health',
+  '/data/geo_indicators_education_kidscount.json': 'education',
+  '/data/geo_indicators_criminal_justice.json': 'criminal_justice',
+  '/data/geo_indicators_economics__full_coverage.json': 'economics',
+  '/data/geo_indicators_housing_expanded.json': 'housing',
+  '/data/geo_indicators_education_expanded.json': 'education',
+  '/data/geo_indicators_economics__unbanked_households.json': 'economics',
+  '/data/geo_indicators_economics__snap_takeup.json': 'economics',
+  '/data/geo_indicators_economics__quarterly_earnings_qwi.json': 'economics',
+  '/data/geo_indicators_demographics_part1.json': 'demographics',
+  '/data/geo_indicators_demographics_part2.json': 'demographics',
+  '/data/geo_indicators_demographics_part3.json': 'demographics',
+  '/data/geo_indicators_social_justice_jj2025.json': 'social_justice',
+  '/data/geo_indicators_health_wonder_mortality.json': 'health',
+  '/data/geo_indicators_health_brfss.json': 'health',
+  '/data/geo_indicators_economics_commute_disability.json': 'economics',
+};
+
+function getRowDomain(file: string, indicatorId: string): string {
+  if (file === '/data/geo_indicators_health.json') {
+    if (indicatorId.startsWith('nea_housing_precarity')) return 'housing';
+    if (indicatorId.startsWith('nea_poverty')) return 'social_justice';
+    if (indicatorId.startsWith('nea_working_poor')) return 'economics';
+    return 'health';
+  }
+  return FILE_DOMAIN_MAP[file] ?? 'other';
+}
+
+function mapRaw(raw: RawRow, domain: string): ExportRow {
+  const yr = typeof raw.year === 'string' ? parseInt(raw.year, 10) : (raw.year ?? 0);
+  const rawVal = typeof raw.value === 'string' ? parseFloat(raw.value) : raw.value;
+  return {
+    indicator_id: raw.indicator_id ?? raw.indicator ?? '',
+    domain,
+    geography_id: raw.geo_code_long ?? '',
+    race_group: raw.raceth ?? '',
+    value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
+    year: Number.isNaN(yr as number) ? 0 : (yr as number),
+  };
+}
 
 const DOMAIN_LABELS: Record<string, string> = {
   economics: 'Economics',
@@ -31,81 +112,124 @@ function triggerDownload(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-interface Props {
-  data: IndicatorRow[];
-}
-
-export default function DownloadsClient({ data }: Props) {
+export default function DownloadsClient() {
+  const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
+  const [meta, setMeta] = useState<DownloadsMeta | null>(null);
   const [activeDomain, setActiveDomain] = useState<string>('all');
   const [format, setFormat] = useState<'csv' | 'json' | 'xls'>('csv');
 
+  useEffect(() => {
+    fetch('/data/downloads_meta.json')
+      .then((r) => r.json())
+      .then((data: DownloadsMeta) => {
+        setMeta(data);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
   const domains = useMemo(() => {
-    const d = new Set<string>();
-    data.forEach((r) => d.add(r.domain));
+    if (!meta) return [];
+    const d = new Set(meta.indicators.map((i) => i.domain));
     return DOMAIN_ORDER.filter((dom) => d.has(dom));
-  }, [data]);
+  }, [meta]);
 
-  const indicators = useMemo(() => {
-    const seen = new Set<string>();
-    const counts: Record<string, number> = {};
-    const domainMap: Record<string, string> = {};
-    data.forEach((r) => {
-      seen.add(r.indicator_id);
-      domainMap[r.indicator_id] = r.domain;
-      counts[r.indicator_id] = (counts[r.indicator_id] ?? 0) + 1;
-    });
-    return [...seen].sort().map((id) => ({
-      id,
-      domain: domainMap[id] ?? '',
-      rowCount: counts[id] ?? 0,
-    }));
-  }, [data]);
+  const filtered = useMemo(() => {
+    if (!meta) return [];
+    return activeDomain === 'all'
+      ? meta.indicators
+      : meta.indicators.filter((i) => i.domain === activeDomain);
+  }, [meta, activeDomain]);
 
-  const filtered = useMemo(
-    () => (activeDomain === 'all' ? indicators : indicators.filter((i) => i.domain === activeDomain)),
-    [indicators, activeDomain],
+  const filteredRowCount = useMemo(
+    () => filtered.reduce((sum, i) => sum + i.rowCount, 0),
+    [filtered],
   );
 
-  const filteredRows = useMemo(
-    () => (activeDomain === 'all' ? data : data.filter((r) => r.domain === activeDomain)),
-    [data, activeDomain],
-  );
+  async function handleExport() {
+    if (!meta || exporting) return;
+    setExporting(true);
+    try {
+      let filesToFetch: string[];
+      if (activeDomain === 'all') {
+        const all = new Set<string>(['/data/geo_indicators_health.json']);
+        Object.values(meta.domainFiles).forEach((files) => files.forEach((f) => all.add(f)));
+        filesToFetch = [...all];
+      } else {
+        filesToFetch = meta.domainFiles[activeDomain] ?? [];
+      }
 
-  function handleExport() {
-    const suffix = activeDomain !== 'all' ? `-${activeDomain}` : '';
-    if (format === 'csv') {
-      const headers = ['indicator_id', 'domain', 'geography_id', 'race_group', 'value', 'year'];
-      const rows = filteredRows.map((r) =>
-        [r.indicator_id, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(','),
+      const results = await Promise.all(
+        filesToFetch.map((file) =>
+          fetch(file).then((r) => r.json()).then((rows: RawRow[]) => ({ file, rows }))
+        )
       );
-      const csv = [headers.join(','), ...rows].join('\n');
-      triggerDownload(new Blob([csv], { type: 'text/csv' }), `nebraska-equity-atlas${suffix}.csv`);
-    } else if (format === 'json') {
-      const json = JSON.stringify(filteredRows, null, 2);
-      triggerDownload(
-        new Blob([json], { type: 'application/json' }),
-        `nebraska-equity-atlas${suffix}.json`,
-      );
-    } else {
-      const escXml = (s: string | number | null) => {
-        if (s === null || s === undefined) return '';
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      };
-      const cols: (keyof IndicatorRow)[] = ['indicator_id', 'domain', 'geography_id', 'race_group', 'value', 'year'];
-      const headerRow = `<Row>${cols.map((c) => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('')}</Row>`;
-      const dataRows = filteredRows.map((r) =>
-        `<Row>${cols.map((c) => {
-          const val = r[c];
-          const type = typeof val === 'number' ? 'Number' : 'String';
-          return `<Cell><Data ss:Type="${type}">${escXml(val as string | number | null)}</Data></Cell>`;
-        }).join('')}</Row>`,
-      ).join('');
-      const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Nebraska Equity Atlas"><Table>${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
-      triggerDownload(
-        new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' }),
-        `nebraska-equity-atlas${suffix}.xls`,
-      );
+
+      const exportRows: ExportRow[] = [];
+      for (const { file, rows } of results) {
+        for (const row of rows) {
+          const id = row.indicator_id ?? row.indicator ?? '';
+          const domain = getRowDomain(file, id);
+          if (activeDomain !== 'all' && domain !== activeDomain) continue;
+          exportRows.push(mapRaw(row, domain));
+        }
+      }
+
+      const suffix = activeDomain !== 'all' ? `-${activeDomain}` : '';
+      if (format === 'csv') {
+        const headers = ['indicator_id', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const rows = exportRows.map((r) =>
+          [r.indicator_id, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(',')
+        );
+        triggerDownload(
+          new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
+          `nebraska-equity-atlas${suffix}.csv`
+        );
+      } else if (format === 'json') {
+        triggerDownload(
+          new Blob([JSON.stringify(exportRows, null, 2)], { type: 'application/json' }),
+          `nebraska-equity-atlas${suffix}.json`
+        );
+      } else {
+        const escXml = (s: string | number | null) => {
+          if (s == null) return '';
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        };
+        const cols = ['indicator_id', 'domain', 'geography_id', 'race_group', 'value', 'year'] as const;
+        const headerRow = `<Row>${cols.map((c) => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('')}</Row>`;
+        const dataRows = exportRows.map((r) =>
+          `<Row>${cols.map((c) => {
+            const val = r[c];
+            const type = typeof val === 'number' ? 'Number' : 'String';
+            return `<Cell><Data ss:Type="${type}">${escXml(val as string | number | null)}</Data></Cell>`;
+          }).join('')}</Row>`
+        ).join('');
+        const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Nebraska Equity Atlas"><Table>${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
+        triggerDownload(
+          new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' }),
+          `nebraska-equity-atlas${suffix}.xls`
+        );
+      }
+    } finally {
+      setExporting(false);
     }
+  }
+
+  if (loading) {
+    return (
+      <div className="container" style={{ padding: 'var(--space-8) var(--space-4)', textAlign: 'center' }}>
+        <p style={{ color: 'var(--g-ink-light)' }}>Loading downloads catalog…</p>
+      </div>
+    );
+  }
+
+  if (!meta) {
+    return (
+      <div className="container" style={{ padding: 'var(--space-8) var(--space-4)', textAlign: 'center' }}>
+        <p style={{ color: 'var(--g-error)' }}>Failed to load downloads catalog.</p>
+      </div>
+    );
   }
 
   return (
@@ -113,11 +237,11 @@ export default function DownloadsClient({ data }: Props) {
       {/* Summary tiles */}
       <div className="stat-tiles">
         <div className="stat-tile">
-          <div className="stat-tile__value">{indicators.length}</div>
+          <div className="stat-tile__value">{meta.totalIndicators}</div>
           <div className="stat-tile__label">Indicators available</div>
         </div>
         <div className="stat-tile">
-          <div className="stat-tile__value">{data.length.toLocaleString()}</div>
+          <div className="stat-tile__value">{meta.totalRows.toLocaleString()}</div>
           <div className="stat-tile__label">Total data rows</div>
         </div>
         <div className="stat-tile">
@@ -189,9 +313,15 @@ export default function DownloadsClient({ data }: Props) {
             <option value="xls">Excel (XLS)</option>
           </select>
         </div>
-        <button className="btn btn--primary" onClick={handleExport}>
-          ↓ Download {filtered.length} indicator{filtered.length !== 1 ? 's' : ''} &nbsp;·&nbsp;{' '}
-          {filteredRows.length.toLocaleString()} rows
+        <button
+          className="btn btn--primary"
+          onClick={handleExport}
+          disabled={exporting}
+          style={{ opacity: exporting ? 0.6 : 1 }}
+        >
+          {exporting
+            ? '⏳ Preparing download…'
+            : `↓ Download ${filtered.length} indicator${filtered.length !== 1 ? 's' : ''} · ${filteredRowCount.toLocaleString()} rows`}
         </button>
       </div>
 
