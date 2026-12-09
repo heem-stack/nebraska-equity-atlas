@@ -4,6 +4,8 @@ import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 
+export const runtime = 'edge';
+
 export const metadata = {
   title: 'Analyze · Nebraska Equity Atlas',
   description:
@@ -11,7 +13,8 @@ export const metadata = {
 };
 
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
-type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
+type CanonicalItem = { indicator_id: string; domain?: string; label?: string; black?: number | null; white?: number | null; rate_ratio?: number | null };
+type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: CanonicalItem[] }>;
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;

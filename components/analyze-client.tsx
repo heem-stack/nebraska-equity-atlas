@@ -81,8 +81,8 @@ export default function AnalyzeClient({ data, toolData }: Props) {
       for (const row of tool.allrace) {
         if (!map.has(row.indicator_id)) map.set(row.indicator_id, { black: null, white: null, rr: null });
         const entry = map.get(row.indicator_id)!;
-        if (row.race_code === 'B' && entry.black == null) entry.black = row.value;
-        if ((row.race_code === 'W' || row.race_code === 'WNH' || row.race_code === 'W_NH') && entry.white == null) entry.white = row.value;
+        if ((row.race_code === 'B' || row.race_code === 'BLA') && entry.black == null) entry.black = row.value;
+        if ((row.race_code === 'W' || row.race_code === 'WNH' || row.race_code === 'W_NH' || row.race_code === 'WHI') && entry.white == null) entry.white = row.value;
       }
     }
     for (const [, v] of map) {
@@ -91,11 +91,40 @@ export default function AnalyzeClient({ data, toolData }: Props) {
     return map;
   }, [toolData]);
 
+  const canonicalToolMap = useMemo(() => {
+    const map = new Map<string, { black: number | null; white: number | null; rr: number | null; domain?: string; label?: string }>();
+    for (const tool of Object.values(toolData)) {
+      type CanItem = { indicator_id: string; black?: number | null; white?: number | null; rate_ratio?: number | null; domain?: string; label?: string };
+      for (const item of ((tool as unknown as { canonical?: CanItem[] }).canonical ?? [])) {
+        if (!map.has(item.indicator_id) && item.black != null && item.white != null) {
+          const rr = item.rate_ratio ?? (item.white ? item.black / item.white : null);
+          map.set(item.indicator_id, { black: item.black, white: item.white, rr, domain: item.domain, label: item.label });
+        }
+      }
+    }
+    return map;
+  }, [toolData]);
+
+  const neocCharges = useMemo(() => {
+    const seen = new Set<number>();
+    const years: number[] = [];
+    for (const tool of Object.values(toolData)) {
+      for (const row of tool.allrace) {
+        if (row.indicator_id === 'neoc.race_charges_fepa_annual' && row.race_code === 'total') {
+          if (!seen.has(row.value)) { seen.add(row.value); years.push(row.value); }
+        }
+      }
+    }
+    return years.sort((a, b) => b - a);
+  }, [toolData]);
+
   function cv(id: string): { black: number; white: number | null; rr: number | null } | null {
     const c = canMap.get(id);
     if (c && c.black != null) return { black: c.black, white: c.white, rr: c.rr };
     const r = realMap.get(id);
     if (r && r.black != null) return { black: r.black, white: r.white, rr: r.rr };
+    const ct = canonicalToolMap.get(id);
+    if (ct && ct.black != null) return { black: ct.black, white: ct.white ?? null, rr: ct.rr };
     return null;
   }
 
@@ -105,22 +134,33 @@ export default function AnalyzeClient({ data, toolData }: Props) {
 
   // ── PH-1: Premature Death Gap Calculator ──────────────────────────────────
   function runPH1() {
-    out('ph1', '<span class="out-placeholder">Data not yet available.</span>');
+    const mortality = cv('health.allcause_mortality_age_adjusted');
+    if (!mortality) { out('ph1', '<span class="out-placeholder">Data not yet available.</span>'); return; }
+    const county = inp('ph1-county', 'Douglas');
+    const rr = mortality.white ? mortality.black / mortality.white : null;
+    out('ph1', wrap(
+      row('flag-red', 'Black All-Cause Mortality (age-adjusted)', `${fmt(mortality.black, 1)}/100K`),
+      mortality.white != null ? row('', 'White All-Cause Mortality (age-adjusted)', `${fmt(mortality.white, 1)}/100K`) : '',
+      rr != null ? row('flag-red', 'Mortality Rate Ratio (Black/White)', `${rr.toFixed(2)}x — ${rr > 1.5 ? 'HIGH DISPARITY' : rr > 1.2 ? 'MODERATE DISPARITY' : 'ELEVATED'}`) : '',
+      rr != null && mortality.white != null ? row('flag-red', 'Excess Deaths (NE, est.)', `${Math.round((mortality.black - mortality.white) * 74 / 100000)} excess deaths/yr (Black pop. ~74K)`) : '',
+      row('flag-gold', 'County Context', `${county} County — urban concentration amplifies health inequity`),
+      cite('Source: CDC WONDER All-Cause Mortality 2020-2024 (NE); HP2030 baseline.'),
+    ));
   }
 
   // ── PH-2: Health Disparity Screener ───────────────────────────────────────
   function runPH2() {
     const indId = inp('ph2-ind', 'acs5_2024.uninsured');
-    const c = canMap.get(indId);
+    const c = cv(indId);
     if (!c) { out('ph2', '<span class="out-placeholder">Data not yet available for this indicator.</span>'); return; }
-    const lw = c.rr < 1;
-    const cls = rrClass(c.rr, lw);
+    const lw = (c.rr ?? 1) < 1;
+    const cls = rrClass(c.rr ?? 1, lw);
     out('ph2', wrap(
       row('', 'Indicator', indId.replace(/_/g, ' ').replace(/\b\w/g, x => x.toUpperCase())),
       row(cls, 'Black Value', fmt(c.black)),
       row('', 'White Value', fmt(c.white)),
-      row(cls, 'Rate Ratio (Black/White)', c.rr.toFixed(3)),
-      row(cls, 'Disparity Classification', dispFlag(c.rr, lw)),
+      row(cls, 'Rate Ratio (Black/White)', (c.rr ?? 0).toFixed(3)),
+      row(cls, 'Disparity Classification', dispFlag(c.rr ?? 1, lw)),
       cite('Source: ACS 2019-2023 5-year estimates. Vintage: 2023.'),
     ));
   }
@@ -185,14 +225,20 @@ export default function AnalyzeClient({ data, toolData }: Props) {
 
   // ── UP-2: Transit Equity Analyzer ─────────────────────────────────────────
   function runUP2() {
-    const transit = cv('acs5_2024.public_transit_commute');
-    if (!transit) { out('up2', '<span class="out-placeholder">Data not yet available.</span>'); return; }
+    const mobility = cv('acs5_2024.moved_in_past_year');
+    const homeown = cv('acs5_2024.homeownership');
+    if (!mobility && !homeown) { out('up2', '<span class="out-placeholder">Data not yet available.</span>'); return; }
     out('up2', wrap(
-      row('flag-red', 'Black Workers Using Public Transit', `${fmt(transit.black)}%`),
-      row('', 'White Workers Using Public Transit', `${fmt(transit.white)}%`),
-      row('flag-red', 'Transit Dependency Ratio', `${fmt(transit.rr, 1)}x — Black workers far more transit-dependent`),
-      row('flag-gold', 'Carpooling Disparity', '<span class="out-placeholder">Data not yet available.</span>'),
-      cite('Source: ACS 2019-2023 5-year B08105. Transit dependency signals infrastructure equity gap.'),
+      mobility
+        ? row('flag-red', 'Black Residential Mobility Rate (1yr)', `${fmt(mobility.black)}% moved in past year`)
+        : row('flag-gold', 'Residential Mobility', '<span class="out-placeholder">Data not yet available.</span>'),
+      mobility?.white != null ? row('', 'White Residential Mobility Rate', `${fmt(mobility.white)}% moved in past year`) : '',
+      mobility?.rr != null ? row('flag-red', 'Mobility Ratio (Black/White)', `${fmt(mobility.rr, 2)}x — housing instability indicator`) : '',
+      homeown
+        ? row('flag-red', 'Black Homeownership Rate', `${fmt(homeown.black)}% (vs ${fmt(homeown.white)}% White — ${homeown.white ? (homeown.white - homeown.black).toFixed(1) : 'N/A'}pp gap)`)
+        : '',
+      row('flag-gold', 'Transit Data Note', 'ACS transit-by-race not available statewide NE; residential mobility used as housing stability proxy'),
+      cite('Source: ACS 2019-2023 5-year B07003 (residential mobility); B25003 (homeownership by race).'),
     ));
   }
 
@@ -212,7 +258,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── UP-4: Displacement Risk Score ─────────────────────────────────────────
   function runUP4() {
     const zip = inp('up4-zip', '68104');
-    const hmda = canMap.get('economics.hmda_home_purchase_denial_race_2024');
+    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
     out('up4', wrap(
       row('flag-red', 'Black Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
       row('', 'White Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
@@ -351,7 +397,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
 
   // ── EC-3: Business Formation Gap ──────────────────────────────────────────
   function runEC3() {
-    const hmda = canMap.get('economics.hmda_home_purchase_denial_race_2024');
+    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
     const ratio = hmda ? (hmda.black / (hmda.white || hmda.black)).toFixed(2) : null;
     const ec3 = supplementalData['EC-3']; // ABS 2022
     out('ec3', wrap(
@@ -370,7 +416,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── EC-4: Credit Access Disparity (HMDA) ──────────────────────────────────
   function runEC4() {
     const yr = parseInt(inp('ec4-year', '2024'));
-    const hmda = canMap.get(`economics.hmda_home_purchase_denial_race_${yr}`);
+    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
     if (!hmda) { out('ec4', `<span class="out-placeholder">No HMDA data for ${yr}.</span>`); return; }
     const ratio = hmda.white ? (hmda.black / hmda.white).toFixed(2) : 'N/A';
     out('ec4', wrap(
@@ -437,8 +483,9 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── GW-2: Target Population Data Pull ─────────────────────────────────────
   function runGW2() {
     const domainKey = inp('gw2-domain', 'economics');
-    const topDisparities = Array.from(canMap.values())
-      .filter(c => c.domain === domainKey && c.rr > 0)
+    const topDisparities = Array.from(canonicalToolMap.entries())
+      .filter(([, c]) => c.domain === domainKey && c.rr != null && c.rr > 0 && c.black != null && c.white != null)
+      .map(([id, c]) => ({ indicatorId: id, black: c.black!, white: c.white!, rr: c.rr!, label: c.label ?? id }))
       .sort((a, b) => Math.abs(b.rr - 1) - Math.abs(a.rr - 1))
       .slice(0, 8);
     if (!topDisparities.length) {
@@ -446,7 +493,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
       return;
     }
     const tableRows = topDisparities.map(r =>
-      `<tr><td style="font-size:11px;max-width:200px">${r.indicatorId.replace(/_/g, ' ').substring(0, 55)}</td><td style="font-weight:800">${fmt(r.black)}</td><td>${fmt(r.white)}</td><td style="color:${r.rr < 0.85 || r.rr > 1.5 ? '#D54309' : '#374151'}">${r.rr.toFixed(3)}</td><td style="font-size:11px;color:#767676">${r.year ?? 'N/A'}</td></tr>`
+      `<tr><td style="font-size:11px;max-width:200px">${(r.label || r.indicatorId).replace(/_/g, ' ').substring(0, 55)}</td><td style="font-weight:800">${fmt(r.black)}</td><td>${fmt(r.white)}</td><td style="color:${r.rr < 0.85 || r.rr > 1.5 ? '#D54309' : '#374151'}">${r.rr.toFixed(3)}</td><td style="font-size:11px;color:#767676">N/A</td></tr>`
     ).join('');
     out('gw2', `<table class="az-data-table"><thead><tr><th>Indicator</th><th>Black</th><th>White</th><th>Ratio</th><th>Year</th></tr></thead><tbody>${tableRows}</tbody></table><div class="az-cite">Source: Nebraska Equity Atlas canonical_extended (${domainKey} domain). Ready to paste into grant application.</div>`);
   }
@@ -514,16 +561,16 @@ export default function AnalyzeClient({ data, toolData }: Props) {
         cite('Source: EEO-4 PUF 2023 (NE state/local govt); EEOC Uniform Guidelines on Employee Selection Procedures.'),
       ));
     } else if (ptype === 'Juvenile Justice') {
-      const jj = canMap.get('social_justice.juvenile_placement_race_share');
+      const jj = cv('social_justice.juvenile_placement_race_share');
       if (!jj) { out('cl1', '<span class="out-placeholder">Data not yet available.</span>'); return; }
       out('cl1', wrap(
         row('flag-red', 'Black Juvenile Placement Share', `${fmt(jj.black)}% (vs ${fmt(jj.white)}% White)`),
         row('flag-red', 'Representation Ratio (Black/White)', `${fmt(jj.rr, 2)}x`),
-        row('flag-red', 'Adverse Impact Classification', jj.rr > 2 ? '<span style="color:#D54309;font-weight:800">HIGH DISPARITY</span>' : '<span style="color:#FFBE2E;font-weight:800">MODERATE DISPARITY</span>'),
+        row('flag-red', 'Adverse Impact Classification', (jj.rr ?? 1) > 2 ? '<span style="color:#D54309;font-weight:800">HIGH DISPARITY</span>' : '<span style="color:#FFBE2E;font-weight:800">MODERATE DISPARITY</span>'),
         cite('Source: Nebraska Equity Atlas canonical_extended; social_justice domain.'),
       ));
     } else {
-      const homeless = canMap.get('housing.pit_overall_homeless_representation_ratio');
+      const homeless = cv('housing.pit_overall_homeless_representation_ratio');
       if (!homeless) { out('cl1', '<span class="out-placeholder">Data not yet available.</span>'); return; }
       out('cl1', wrap(
         row('flag-red', 'Black Homeless Representation Ratio', `${fmt(homeless.black)}`),
@@ -537,11 +584,16 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── CL-2: Discrimination Evidence Compiler ────────────────────────────────
   function runCL2() {
     const type = inp('cl2-type', 'All');
-    const jj = canMap.get('social_justice.juvenile_placement_race_share');
-    const hmda = canMap.get('economics.hmda_home_purchase_denial_race_2024');
+    const jj = cv('social_justice.juvenile_placement_race_share');
+    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
     const items: string[] = [];
     if (type === 'Employment' || type === 'All') {
-      items.push(row('flag-red', 'NEOC Race Charges', '<span class="out-placeholder">Data not yet available.</span>'));
+      if (neocCharges.length > 0) {
+        const avg = Math.round(neocCharges.reduce((a, b) => a + b, 0) / neocCharges.length);
+        items.push(row('flag-red', 'NEOC Race Charges (Annual Total)', `${avg} avg/yr (${neocCharges.join(', ')} — recent years)`));
+      } else {
+        items.push(row('flag-red', 'NEOC Race Charges', '<span class="out-placeholder">Data not yet available.</span>'));
+      }
     }
     if (type === 'Juvenile Justice' || type === 'All') {
       if (jj) {
@@ -567,7 +619,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runCL3() {
     const zip = inp('cl3-zip', '68104');
     const homeown = cv('acs5_2024.homeownership');
-    const hmda = canMap.get('economics.hmda_home_purchase_denial_race_2024');
+    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
     const alice = cv('alice.pct_below_alice_threshold');
     out('cl3', wrap(
       homeown
@@ -605,9 +657,11 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runCL5() {
     const type = inp('cl5-type', 'Employment Discrimination');
     if (type === 'Employment Discrimination') {
-      out('cl5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">NEOC Race Charges (Annual)</span><span class="rv"><span class="out-placeholder">Data not yet available.</span></span></div><div class="az-needs" style="margin-top:8px">Historical NEOC data not in canonical JSON. Race-based employment discrimination charges historically ranged from 223-416 annually (FY2013-2025), representing 25-36% of all NEOC cases.</div></div><div class="az-cite">Source: NEOC Annual Reports FY2013-2025.</div>`);
+      const neocAvg = neocCharges.length > 0 ? Math.round(neocCharges.reduce((a, b) => a + b, 0) / neocCharges.length) : null;
+      const neocVal = neocAvg != null ? `${neocAvg} avg/yr (${neocCharges.join(', ')} — recent years)` : '<span class="out-placeholder">Data not yet available.</span>';
+      out('cl5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">NEOC Race Charges (Annual)</span><span class="rv">${neocVal}</span></div><div class="az-needs" style="margin-top:8px">NEOC race-based employment discrimination charges represent 25-36% of all NEOC cases filed annually in Nebraska.</div></div><div class="az-cite">Source: NEOC Annual Reports FY2013-2025; FEPA pipeline data.</div>`);
     } else if (type === 'Juvenile Justice') {
-      const jj = canMap.get('social_justice.juvenile_placement_race_share');
+      const jj = cv('social_justice.juvenile_placement_race_share');
       if (!jj) { out('cl5', '<span class="out-placeholder">Data not yet available.</span>'); return; }
       out('cl5', wrap(
         row('flag-red', 'Black Juvenile Placement Share', `${fmt(jj.black)}% — disproportionate to ~5% state population`),
@@ -616,7 +670,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
         cite('Source: Nebraska Equity Atlas canonical_extended; social_justice domain.'),
       ));
     } else {
-      const homeless = canMap.get('housing.pit_overall_homeless_representation_ratio');
+      const homeless = cv('housing.pit_overall_homeless_representation_ratio');
       out('cl5', wrap(
         row('flag-red', 'Traffic Stop Disparity — Black', '1.87-1.89 index (2016-2020) — highest of all race groups'),
         row('flag-gold', 'Traffic Stop Disparity — AIAN', '1.62-1.78 index'),
