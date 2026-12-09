@@ -3,6 +3,8 @@ import { getAllRaceRows } from '@/lib/data';
 import Breadcrumb from '@/components/breadcrumb';
 import DownloadsClient from '@/components/downloads-client';
 
+export const runtime = 'edge';
+
 export const metadata = {
   title: 'Downloads · Nebraska Equity Atlas',
   description:
