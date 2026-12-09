@@ -1,17 +1,7 @@
 ﻿import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
-import type { IndicatorRow } from '@/lib/types';
+import { type IndicatorRow, RACE_COLORS } from '@/lib/types';
 
 const rows = canonicalAllrace as unknown as IndicatorRow[];
-
-const RACES = ['Black', 'Hispanic', 'White', 'Asian', 'Native American', 'Overall'];
-const COLORS: Record<string, string> = {
-  Black: '#005EA2',
-  Hispanic: '#FDB81E',
-  White: '#71767a',
-  Asian: '#00a91c',
-  'Native American': '#d54309',
-  Overall: '#162E51',
-};
 
 export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) {
   const id = indicatorId ?? rows[0]?.indicator_id ?? '';
@@ -33,7 +23,7 @@ export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) 
         {slice.map((row, i) => {
           const barW = maxVal > 0 ? ((row.value ?? 0) / maxVal) * barMaxW : 0;
           const y = 20 + i * 36;
-          const color = COLORS[row.race_group] ?? '#005EA2';
+          const color = RACE_COLORS[row.race_group] ?? '#005EA2';
           return (
             <g key={row.race_group}>
               <text x={0} y={y + 14} fontSize={12} fill="#1b1b1b" fontFamily="Public Sans, sans-serif">

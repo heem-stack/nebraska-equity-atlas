@@ -5,8 +5,6 @@ import SearchSidebar from '@/components/search-sidebar';
 import ZipSearch from '@/components/zip-search';
 import SearchFilters from '@/components/search-filters';
 
-export const runtime = 'edge';
-
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
 export const metadata = {

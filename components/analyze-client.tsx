@@ -727,7 +727,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
                   <button className="az-run" onClick={tool.onRun}>Run Analysis</button>
                 </div>
                 {outputs[tool.id]
-                  ? <div className="az-output" dangerouslySetInnerHTML={{ __html: typeof window !== 'undefined' ? DOMPurify.sanitize(outputs[tool.id]) : outputs[tool.id] }} />
+                  ? <div className="az-output" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(outputs[tool.id]) }} />
                   : <div className="az-output"><span className="out-placeholder">Configure inputs and click Run Analysis.</span></div>
                 }
               </div>
