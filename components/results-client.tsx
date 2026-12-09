@@ -239,7 +239,7 @@ export default function ResultsClient({ geo, races, domains: domainFilter, geoTy
   if (loading) {
     return (
       <section style={{ padding: '2rem 1.5rem', maxWidth: '900px', margin: '0 auto' }}>
-        <p style={{ color: '#565C65' }}>Loading equity data for {geo}â€¦</p>
+        <p style={{ color: '#565C65' }}>Loading equity data for {geo}…</p>
       </section>
     );
   }
@@ -385,7 +385,7 @@ export default function ResultsClient({ geo, races, domains: domainFilter, geoTy
                       {row.suppressed ? 'Suppressed' : fmt(row.value)}
                     </td>
                     <td style={{ ...tdStyle, textAlign: 'right', color: '#565C65' }}>
-                      {row.year || 'â€”'}
+                      {row.year || '—'}
                     </td>
                     <td style={{ ...tdStyle, color: '#565C65', fontSize: '0.75rem' }}>
                       {row.quality_tier}

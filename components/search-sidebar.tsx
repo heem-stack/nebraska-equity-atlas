@@ -7,6 +7,14 @@ const RACES = ['Black', 'Hispanic', 'White', 'Asian', 'Native American'];
 const CATEGORIES = ['Economics', 'Education', 'Health', 'Housing', 'Social Justice', 'Civic'];
 const GEO_TYPES = ['ZIP Code (ZCTA)', 'Census Tract', 'County', 'State'];
 
+const RACE_SLUG: Record<string, string> = { 'Native American': 'aian' };
+const GEO_TYPE_SLUG: Record<string, string> = {
+  'ZIP Code (ZCTA)': 'zcta',
+  'Census Tract': 'census_tract',
+  County: 'county',
+  State: 'state',
+};
+
 const DOMAIN_SLUG: Record<string, string> = {
   Economics: 'economics',
   Education: 'education',
@@ -37,8 +45,9 @@ export default function SearchSidebar() {
   };
 
   const toggleRace = (val: string) => {
+    const slug = RACE_SLUG[val] ?? val.toLowerCase();
     const next = new URLSearchParams(params.toString());
-    const updated = races.includes(val) ? races.filter((x) => x !== val) : [...races, val];
+    const updated = races.includes(slug) ? races.filter((x) => x !== slug) : [...races, slug];
     if (updated.length) next.set('races', updated.join(','));
     else next.delete('races');
     push(next);
@@ -54,8 +63,9 @@ export default function SearchSidebar() {
   };
 
   const setGeoType = (val: string) => {
+    const slug = GEO_TYPE_SLUG[val] ?? val.toLowerCase();
     const next = new URLSearchParams(params.toString());
-    if (val) next.set('geoType', val);
+    if (slug) next.set('geoType', slug);
     else next.delete('geoType');
     push(next);
   };
@@ -87,7 +97,7 @@ export default function SearchSidebar() {
               type="radio"
               name="geo"
               value={g}
-              checked={geoType === g}
+              checked={geoType === (GEO_TYPE_SLUG[g] ?? g.toLowerCase())}
               onChange={() => setGeoType(g)}
             />
             {g}
@@ -101,7 +111,7 @@ export default function SearchSidebar() {
           <label key={r} className="sidebar-option">
             <input
               type="checkbox"
-              checked={races.includes(r)}
+              checked={races.includes(RACE_SLUG[r] ?? r.toLowerCase())}
               onChange={() => toggleRace(r)}
             />
             {r}

@@ -10,5 +10,5 @@ export function computeEquityGapScore(rows: IndicatorRow[]): number {
   }).filter((r): r is number => r !== null);
   if (ratios.length === 0) return 0;
   const avg = ratios.reduce((a, b) => a + b, 0) / ratios.length;
-  return Math.min(100, Math.round((avg - 1) / 2 * 100));
+  return Math.max(0, Math.min(100, Math.round((avg - 1) / 2 * 100)));
 }
