@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 const RACES = ['Black', 'Hispanic', 'White', 'Asian', 'Native American'];
@@ -18,10 +19,18 @@ const DOMAIN_SLUG: Record<string, string> = {
 export default function SearchSidebar() {
   const router = useRouter();
   const params = useSearchParams();
+  const [geo, setGeo] = useState('');
 
   const races = params.get('races')?.split(',').filter(Boolean) ?? [];
   const domains = params.get('domains')?.split(',').filter(Boolean) ?? [];
   const geoType = params.get('geoType') ?? '';
+
+  const searchNow = () => {
+    const q = geo.trim();
+    if (!q) return;
+    const url = `/results?geo=${encodeURIComponent(q)}&races=${races.map((r) => r.toLowerCase()).join(',')}&domains=${domains.join(',')}${geoType ? '&geoType=' + encodeURIComponent(geoType) : ''}`;
+    router.push(url);
+  };
 
   const push = (next: URLSearchParams) => {
     router.replace(`/search?${next.toString()}`);
@@ -53,6 +62,23 @@ export default function SearchSidebar() {
 
   return (
     <aside className="search-sidebar">
+      <div className="sidebar-group">
+        <label className="zip-search__label" htmlFor="sidebar-geo-input">
+          Enter a ZIP code, city, or county
+        </label>
+        <div className="zip-search__row">
+          <input
+            id="sidebar-geo-input"
+            className="zip-search__input"
+            type="text"
+            value={geo}
+            onChange={(e) => setGeo(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && searchNow()}
+            placeholder="e.g. 68104 or Lincoln"
+          />
+        </div>
+      </div>
+
       <div className="sidebar-group">
         <div className="sidebar-group__title">Geography Type</div>
         {GEO_TYPES.map((g) => (
@@ -95,6 +121,17 @@ export default function SearchSidebar() {
             {c}
           </label>
         ))}
+      </div>
+
+      <div className="sidebar-group">
+        <button
+          className="zip-search__btn"
+          onClick={searchNow}
+          disabled={!geo.trim()}
+          style={{ width: '100%' }}
+        >
+          Search Now
+        </button>
       </div>
     </aside>
   );
