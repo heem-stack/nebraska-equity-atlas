@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import DOMPurify from 'dompurify';
+import supplementalData from '@/public/data/analyze_supplemental_data.json';
 
 type CanSummary = { indicatorId: string; domain: string; black: number; white: number; rr: number; year?: number };
 
@@ -128,7 +129,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runPH3() {
     const r = cv('acs5_2024.uninsured');
     if (!r) { out('ph3', '<span class="out-placeholder">Data not yet available.</span>'); return; }
-    const medicaid_black = 9.29;
+    const medicaid_black = supplementalData['PH-3'].medicaid_black; // KFF Medicaid Race/Ethnicity Data NE 2024
     out('ph3', wrap(
       row('flag-red', 'Black Uninsured Rate', `${fmt(r.black)}%`),
       row('flag-grn', 'White Uninsured Rate', `${fmt(r.white)}%`),
@@ -155,7 +156,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
 
   // ── PH-5: Environmental Burden Index ──────────────────────────────────────
   function runPH5() {
-    const black_lila = 14.4, white_lila = 10.96;
+    const black_lila = supplementalData['PH-5'].food_access_limited_black, white_lila = supplementalData['PH-5'].food_access_limited_white; // USDA FARA 2019
     const pov = cv('acs5_2024.poverty_rate');
     const pov_b = pov ? `${fmt(pov.black)}%` : '<span class="out-placeholder">Data not yet available.</span>';
     const pov_rr = pov ? `(${fmt(pov.rr, 1)}x White rate)` : '';
@@ -172,11 +173,12 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── UP-1: Segregation Index ────────────────────────────────────────────────
   function runUP1() {
     const geo = inp('up1-geo', 'Omaha');
+    const up1 = supplementalData['UP-1']; // Univ. Richmond HOLC 1935-37; ACS 2019-2023
     out('up1', wrap(
-      row('flag-red', `HOLC "Hazardous" (D-grade) Areas — ${geo}`, '5 redlined zones (1935-37)'),
-      row('', 'Total HOLC Areas Mapped', '38 zones (A through D)'),
-      row('flag-red', 'Black Concentration — Douglas Co.', '66.2% of all NE Black residents'),
-      row('flag-gold', 'Dissimilarity Index (Proxy)', '~65 (High segregation; >60 = high)'),
+      row('flag-red', `HOLC "Hazardous" (D-grade) Areas — ${geo}`, `${up1.holc_hazardous_zones} redlined zones (1935-37)`),
+      row('', 'Total HOLC Areas Mapped', `${up1.holc_total_zones} zones (A through D)`),
+      row('flag-red', 'Black Concentration — Douglas Co.', `${up1.black_concentration_pct}% of all NE Black residents`),
+      row('flag-gold', 'Dissimilarity Index (Proxy)', `~${up1.dissimilarity_index} (High segregation; >60 = high)`),
       cite('Source: Univ. Richmond Mapping Inequality (HOLC 1935-37); ACS 2019-2023.'),
     ));
   }
@@ -235,11 +237,12 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── CP-1: Minority Contractor Finder ──────────────────────────────────────
   function runCP1() {
     const county = inp('cp1-county', 'Douglas');
+    const cp1 = supplementalData['CP-1']; // EEO-4 PUF 2023; ABS 2022
     out('cp1', wrap(
-      row('flag-red', 'Black Share of NE State/Local Govt Employment', '5.23%'),
+      row('flag-red', 'Black Share of NE State/Local Govt Employment', `${cp1.govt_employment_share}%`),
       row('', 'Black Population Share (NE)', '~5.0%'),
-      row('flag-gold', 'Near-Parity Ratio', '1.098 (employment ≈ population share)'),
-      row('flag-red', 'Black Employer Firms — NE', '440 firms (ABS 2022)'),
+      row('flag-gold', 'Near-Parity Ratio', `${cp1.near_parity_ratio} (employment ≈ population share)`),
+      row('flag-red', 'Black Employer Firms — NE', `${cp1.black_employer_firms} firms (ABS 2022)`),
       row('', 'DBE/MBE Registry Note', `${county} area: NDOT.nebraska.gov certified DBE directory`),
       cite('Source: EEO-4 PUF 2023; ABS 2022 (Black-owned employer firms).'),
     ));
@@ -250,11 +253,12 @@ export default function AnalyzeClient({ data, toolData }: Props) {
     const rawAmt = inp('cp2-amt', '5000000');
     const amt = parseFloat(rawAmt.replace(/[^0-9.]/g, '')) || 5000000;
     const dbe_goal = 0.04 * amt;
+    const cp2 = supplementalData['CP-2']; // ABS 2022; USDOT DBE regulations 49 CFR Part 26
     out('cp2', wrap(
       row('', 'Project Amount', fmtDollar(amt)),
       row('flag-gold', 'Recommended DBE Participation Goal', `4.0% — ${fmtDollar(dbe_goal)}`),
-      row('flag-red', 'Black-Owned Employer Firms (NE)', '440 firms — limited supply-side pipeline'),
-      row('', 'Disparity Ratio Basis', 'Black employer firms: 440 / est. 11,000+ White = ~3.8% market share'),
+      row('flag-red', 'Black-Owned Employer Firms (NE)', `${cp2.black_employer_firms} firms — limited supply-side pipeline`),
+      row('', 'Disparity Ratio Basis', `Black employer firms: ${cp2.black_employer_firms} / est. ${cp2.white_employer_firms_est}+ White = ~${cp2.black_market_share_pct}% market share`),
       row('flag-gold', '4/5ths Rule Applied', 'Goal of 4.0% meets Uniform Certification threshold'),
       cite('Source: ABS 2022 (NE Black employer firms); USDOT DBE regulations 49 CFR Part 26.'),
     ));
@@ -263,6 +267,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── CP-3: Prevailing Wage Checker ─────────────────────────────────────────
   function runCP3() {
     const unemp = cv('economics.unemployment_race_epi');
+    const cp3 = supplementalData['CP-3']; // NLIHC Out of Reach 2026
     out('cp3', wrap(
       row('flag-red', 'Black Workers in Mgmt/Professional', '<span class="out-placeholder">Data not yet available.</span>'),
       row('', 'White Workers in Mgmt/Professional', '<span class="out-placeholder">Data not yet available.</span>'),
@@ -270,7 +275,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
         ? row('flag-red', 'Black Unemployment Rate (25+)', `${fmt(unemp.black)}% (vs ${fmt(unemp.white)}% White)`)
         : row('flag-red', 'Black Unemployment Rate', '<span class="out-placeholder">Data not yet available.</span>'),
       row('flag-red', 'Wage Access Gap', 'Black workers concentrated in lower-wage sectors'),
-      row('', 'NE 2026 Housing Wage', '$23.08/hr needed for 2BR — well above $15 min wage'),
+      row('', 'NE 2026 Housing Wage', `$${cp3.housing_wage}/hr needed for 2BR — well above $${cp3.min_wage} min wage`),
       cite('Source: ACS 2019-2023 B24010; NLIHC Out of Reach 2026.'),
     ));
   }
@@ -348,8 +353,9 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runEC3() {
     const hmda = canMap.get('economics.hmda_home_purchase_denial_race_2024');
     const ratio = hmda ? (hmda.black / (hmda.white || hmda.black)).toFixed(2) : null;
+    const ec3 = supplementalData['EC-3']; // ABS 2022
     out('ec3', wrap(
-      row('flag-red', 'Black-Owned Employer Firms (NE)', '440 firms (ABS 2022)'),
+      row('flag-red', 'Black-Owned Employer Firms (NE)', `${ec3.black_employer_firms} firms (ABS 2022)`),
       row('', 'SBA 7(a) NE Loans (FY2020-26)', '$962.9M total — 22,968 loans'),
       row('flag-red', 'SBA Douglas + Lancaster Concentration', '34.3% of loans — where most Black businesses are'),
       hmda
@@ -472,7 +478,8 @@ export default function AnalyzeClient({ data, toolData }: Props) {
     const cost = costs[ptype] || 'Standard program cost benchmarks vary by program type.';
     const unemp_txt = unemp ? `${fmt(unemp.black)}% unemployment (${fmt(unemp.rr, 1)}x White rate)` : 'elevated unemployment disparities';
     const gap_txt = inc?.white ? `${fmtDollar(inc.white - inc.black)}/year` : 'significant';
-    out('gw4', `<div class="az-needs">${cost}\n\nTarget population: Black Nebraskans face ${unemp_txt}. Median household income gap of ${gap_txt} justifies investment.\n\nNLIHC 2026: Nebraska 2BR housing wage = $23.08/hr vs $15.00 minimum wage. Living wage gap = $8.08/hr × 2080hrs = $16,806/year shortfall per worker.</div><div class="az-cite">Source: WIOA comparable program data; NLIHC Out of Reach 2026; HUD comparable; ACS 2019-2023.</div>`);
+    const gw4 = supplementalData['GW-4']; // NLIHC Out of Reach 2026
+    out('gw4', `<div class="az-needs">${cost}\n\nTarget population: Black Nebraskans face ${unemp_txt}. Median household income gap of ${gap_txt} justifies investment.\n\nNLIHC 2026: Nebraska 2BR housing wage = $${gw4.housing_wage}/hr vs $${gw4.min_wage}.00 minimum wage. Living wage gap = $${gw4.hourly_shortfall}/hr × ${gw4.annual_hours}hrs = $${gw4.annual_shortfall.toLocaleString('en-US')}/year shortfall per worker.</div><div class="az-cite">Source: WIOA comparable program data; NLIHC Out of Reach 2026; HUD comparable; ACS 2019-2023.</div>`);
   }
 
   // ── GW-5: Logic Model Validator ───────────────────────────────────────────
@@ -497,7 +504,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runCL1() {
     const ptype = inp('cl1-type', 'Employment');
     if (ptype === 'Employment') {
-      const val = 5.23, white_pct = 86.3;
+      const val = supplementalData['CL-1'].govt_employment_black_pct, white_pct = supplementalData['CL-1'].govt_employment_white_pct; // EEO-4 PUF 2023
       const ratio = val / white_pct;
       out('cl1', wrap(
         row('flag-red', 'Black Employment Share (NE govt)', `${val}%`),
