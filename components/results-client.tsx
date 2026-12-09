@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useMemo, useEffect, type CSSProperties } from 'react';
 import type { IndicatorRow } from '@/lib/types';
@@ -50,7 +50,7 @@ function mapRaw(raw: RawRow, domain: string): IndicatorRow {
     indicator_id: raw.indicator_id ?? raw.indicator,
     domain,
     geography_id: raw.geo_code_long,
-    race_group: raw.raceth,
+    race_group: raw.raceth_label ? raw.raceth_label.toLowerCase() : raw.raceth,
     value: val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
     year: yr ?? 0,
     moe: null,
@@ -239,7 +239,7 @@ export default function ResultsClient({ geo, races, domains: domainFilter, geoTy
   if (loading) {
     return (
       <section style={{ padding: '2rem 1.5rem', maxWidth: '900px', margin: '0 auto' }}>
-        <p style={{ color: '#565C65' }}>Loading equity data for {geo}…</p>
+        <p style={{ color: '#565C65' }}>Loading equity data for {geo}â€¦</p>
       </section>
     );
   }
@@ -385,7 +385,7 @@ export default function ResultsClient({ geo, races, domains: domainFilter, geoTy
                       {row.suppressed ? 'Suppressed' : fmt(row.value)}
                     </td>
                     <td style={{ ...tdStyle, textAlign: 'right', color: '#565C65' }}>
-                      {row.year || '—'}
+                      {row.year || 'â€”'}
                     </td>
                     <td style={{ ...tdStyle, color: '#565C65', fontSize: '0.75rem' }}>
                       {row.quality_tier}
