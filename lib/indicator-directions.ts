@@ -142,6 +142,28 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'qwi.avg_annual_earnings': 'higher_better',
   // QWI average employment count: higher = better
   'qwi.avg_employment': 'higher_better',
+  // NEA QWI average quarterly earnings (EarnS from BLS QWI): higher = better
+  'nea.qwi_avg_quarterly_earnings': 'higher_better',
+  // NEA business revenue per firm in USD: higher = better (SBA/ABS methodology)
+  'nea.business_revenue_per_firm': 'higher_better',
+  // NEA future-ready jobs percentage: higher = better (high-wage, high-demand occupations)
+  'nea.future_ready_jobs_pct': 'higher_better',
+  // NEA occupational employment share (minority representation in occupations): higher = better
+  'nea.occupational_employment_share': 'higher_better',
+
+  // ── Poverty (new pipeline indicators) ───────────────────────────────────
+  // NEA poverty rate at 100% FPL: lower = better (HP2030 EMC-01 convention)
+  'nea.poverty_rate': 'lower_better',
+  // NEA poverty rate at 200% FPL (deep poverty proxy): lower = better
+  'nea.poverty_200pct': 'lower_better',
+  // NEA poverty rate among young adults 18–24 at 150% FPL: lower = better
+  'nea.poverty_young_adults': 'lower_better',
+  // NEA poverty rate among working-age adults 25–64 at 150% FPL: lower = better
+  'nea.poverty_working_age': 'lower_better',
+  // NEA poverty rate among seniors 65+ at 150% FPL: lower = better
+  'nea.poverty_seniors': 'lower_better',
+  // NEA share of students in high-poverty schools (NCES): lower = better
+  'nea.school_poverty_high': 'lower_better',
 
   // ── Health (new pipeline indicators) ────────────────────────────────────
   // Life expectancy: higher = better (HP2030 DH-01)
