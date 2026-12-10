@@ -7,8 +7,6 @@ import SearchFilters from '@/components/search-filters';
 
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
-export const runtime = 'edge';
-
 export const metadata = {
   title: 'Search · Nebraska Equity Atlas',
 };

@@ -23,6 +23,32 @@ export default function HelpPage() {
           </p>
         </div>
       </header>
+
+      {/* Live dataset stats */}
+      <div className="container" style={{ padding: 'var(--space-6, 1.5rem) var(--space-4, 1rem) 0' }}>
+        <div className="stat-tiles">
+          <div className="stat-tile">
+            <div className="stat-tile__value">{stats.total_indicators}</div>
+            <div className="stat-tile__label">Equity indicators</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-tile__value">{stats.domains}</div>
+            <div className="stat-tile__label">Domains</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-tile__value">{stats.race_groups}</div>
+            <div className="stat-tile__label">Race / ethnicity groups</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-tile__value">{stats.geo_units}</div>
+            <div className="stat-tile__label">Geographic units</div>
+          </div>
+        </div>
+        <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--g-ink-light, #555)' }}>
+          Data freshness: ACS 2019–2023 5-year estimates (published 2024). Updated annually.
+        </p>
+      </div>
+
       <HelpClient stats={stats} />
     </main>
   );

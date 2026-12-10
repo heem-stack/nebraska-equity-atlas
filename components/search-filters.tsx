@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { RACE_COLORS } from '@/lib/types';
 
-const RACE_GROUPS = Object.keys(RACE_COLORS) as Array<keyof typeof RACE_COLORS>;
+const RACE_GROUPS = Object.keys(RACE_COLORS);
 
 const RACE_LABELS: Record<string, string> = {
   black: 'Black',
