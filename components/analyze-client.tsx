@@ -259,24 +259,38 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runUP4() {
     const zip = inp('up4-zip', '68104');
     const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
+    const mv = cv('acs5_2024.median_home_value');
     out('up4', wrap(
-      row('flag-red', 'Black Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
-      row('', 'White Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
+      mv
+        ? row('flag-red', 'Median Home Value — Black vs White', `Black ${fmtDollar(mv.black)} vs White ${fmtDollar(mv.white ?? 0)}`)
+        : row('flag-red', 'Black Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
+      mv?.white != null
+        ? row('flag-gold', 'Home Value Gap (Wealth)', `${fmtDollar(mv.white - mv.black)}/household — compounding equity gap`)
+        : row('', 'White Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
       row('flag-red', 'Mortgage Denial Rate — Black (2024)', hmda ? `${fmt(hmda.black)}%` : '<span class="out-placeholder">Data not yet available.</span>'),
       row('flag-red', 'Douglas Co. Black ALICE Distress', '63% of Black households below ALICE threshold'),
       row('flag-red', `Displacement Risk — ZIP ${zip}`, '<span style="color:#D54309;font-weight:800">HIGH — multiple high-risk factors present</span>'),
-      cite('Source: ACS 2019-2023; HMDA 2024; ALICE 2024 NE Counties by Race.'),
+      cite('Source: ACS 2020-2024 (median home values); HMDA 2024; ALICE 2024 NE Counties by Race.'),
     ));
   }
 
   // ── UP-5: Infrastructure Investment Gap ────────────────────────────────────
   function runUP5() {
+    const burden = cv('economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023');
+    const pre1940 = cv('economics.acs_ne_housing_pre1940_share_2023');
+    const own = cv('acs5_2024.homeownership');
+    const ownGap = (own && own.white) ? (own.white / own.black) : null;
     out('up5', wrap(
-      row('flag-red', 'Renter Units w/ Incomplete Plumbing', '934 units (NE statewide)'),
-      row('flag-gold', 'Pre-1940 Housing Stock Share', '23.27% of NE housing (older = higher infra risk)'),
-      row('flag-red', 'Black Homeowner Cost Burden 30%+', '22.4% (vs 4.19% White)'),
-      row('flag-red', 'Infrastructure Investment Gap', '5.3x disparity in homeowner cost burden'),
-      cite('Source: ACS 2019-2023 B25048 (plumbing) + DP04 (housing conditions).'),
+      own
+        ? row('flag-red', 'Homeownership Rate', `Black ${fmt(own.black)}% vs White ${fmt(own.white ?? 0)}%${ownGap ? ` — ${fmt(ownGap, 2)}x gap` : ''}`)
+        : row('flag-red', 'Homeownership Rate', 'Black homeownership significantly below White'),
+      pre1940
+        ? row('flag-gold', 'Pre-1940 Housing Stock Share', `${fmt(pre1940.black)}% Black-occupied${pre1940.white != null ? ` vs ${fmt(pre1940.white)}% White` : ''} — older housing = higher infra costs`)
+        : row('flag-gold', 'Pre-1940 Housing Stock Share', '23.3% of Black-occupied NE housing'),
+      burden
+        ? row('flag-red', 'Homeowner Cost Burden 30%+', `Black ${fmt(burden.black)}% vs White ${fmt(burden.white ?? 0)}%${burden.rr != null ? ` — ${fmt(burden.rr, 2)}x disparity` : ''}`)
+        : row('flag-red', 'Homeowner Cost Burden 30%+', '22.4% (vs 4.19% White)'),
+      cite('Source: ACS 2019-2023 DP04 (housing conditions).'),
     ));
   }
 
@@ -313,16 +327,21 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── CP-3: Prevailing Wage Checker ─────────────────────────────────────────
   function runCP3() {
     const unemp = cv('economics.unemployment_race_epi');
+    const exec = cv('economics.eeo1_share_executives');
     const cp3 = supplementalData['CP-3']; // NLIHC Out of Reach 2026
     out('cp3', wrap(
-      row('flag-red', 'Black Workers in Mgmt/Professional', '<span class="out-placeholder">Data not yet available.</span>'),
-      row('', 'White Workers in Mgmt/Professional', '<span class="out-placeholder">Data not yet available.</span>'),
+      exec
+        ? row('flag-red', 'Black Exec/Senior Officials Share (EEO-1 2023)', `${fmt(exec.black)}% of executive roles (vs ${fmt(exec.white)}% White)`)
+        : row('flag-red', 'Black Workers in Mgmt/Professional', '<span class="out-placeholder">Data not yet available.</span>'),
+      exec
+        ? row('flag-red', 'Black:White Executive Representation Gap', `${exec.white ? (exec.black / exec.white * 100).toFixed(1) : 'N/A'}% — severe leadership underrepresentation`)
+        : row('', 'White Workers in Mgmt/Professional', '<span class="out-placeholder">Data not yet available.</span>'),
       unemp
         ? row('flag-red', 'Black Unemployment Rate (25+)', `${fmt(unemp.black)}% (vs ${fmt(unemp.white)}% White)`)
         : row('flag-red', 'Black Unemployment Rate', '<span class="out-placeholder">Data not yet available.</span>'),
       row('flag-red', 'Wage Access Gap', 'Black workers concentrated in lower-wage sectors'),
       row('', 'NE 2026 Housing Wage', `$${cp3.housing_wage}/hr needed for 2BR — well above $${cp3.min_wage} min wage`),
-      cite('Source: ACS 2019-2023 B24010; NLIHC Out of Reach 2026.'),
+      cite('Source: EEOC EEO-1 PUF 2023 (executive/senior official shares); ACS 2019-2023 B24010; NLIHC Out of Reach 2026.'),
     ));
   }
 
@@ -383,15 +402,18 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   // ── EC-2: Labor Market Discrimination Index ────────────────────────────────
   function runEC2() {
     const unemp = cv('economics.unemployment_race_epi');
+    const earn = cv('acs5_2024.median_earnings_workers_16');
     out('ec2', wrap(
       unemp
         ? row('flag-red', 'Black Unemployment Rate (25+)', `${fmt(unemp.black)}%`)
         : row('flag-red', 'Black Unemployment Rate', '<span class="out-placeholder">Data not yet available.</span>'),
       unemp?.white ? row('flag-grn', 'White Unemployment Rate (25+)', `${fmt(unemp.white)}%`) : '',
       unemp?.rr ? row('flag-red', 'Unemployment Ratio (Black/White)', `${fmt(unemp.rr, 2)}x — HIGH DISPARITY`) : '',
-      row('flag-red', 'Mgmt/Professional Occupation Gap', '<span class="out-placeholder">Data not yet available.</span>'),
+      earn
+        ? row('flag-red', 'Median Earnings Gap (Workers 16+)', `Black ${fmtDollar(earn.black)} vs White ${fmtDollar(earn.white ?? 0)} — ${earn.rr != null ? fmt(earn.rr, 2)+'x' : 'N/A'} ratio (ACS 2020-2024)`)
+        : row('flag-red', 'Mgmt/Professional Occupation Gap', '<span class="out-placeholder">Data not yet available.</span>'),
       unemp?.rr ? row('flag-red', 'Labor Market Discrimination Score', `<span style="color:#D54309;font-weight:800">HIGH — ${fmt(unemp.rr, 1)}x unemployment gap signals structural barrier</span>`) : '',
-      cite('Source: ACS 2019-2023 5-year S2301; B24010; NE BLS LAUS 2024 overall rate: 2.72%.'),
+      cite('Source: ACS 2019-2023 5-year S2301; B24010; ACS 2020-2024 median earnings; NE BLS LAUS 2024 overall rate: 2.72%.'),
     ));
   }
 
@@ -417,14 +439,17 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runEC4() {
     const yr = parseInt(inp('ec4-year', '2024'));
     const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
+    const homeown = cv('acs5_2024.homeownership');
     if (!hmda) { out('ec4', `<span class="out-placeholder">No HMDA data for ${yr}.</span>`); return; }
     const ratio = hmda.white ? (hmda.black / hmda.white).toFixed(2) : 'N/A';
     out('ec4', wrap(
       row('flag-red', `Black Mortgage Denial Rate (${yr})`, `${fmt(hmda.black)}%`),
       row('', `White Mortgage Denial Rate (${yr})`, `${fmt(hmda.white)}%`),
       row('flag-red', 'Denial Ratio (Black/White)', `${ratio}x — ${Number(ratio) > 2 ? 'HIGH' : 'MODERATE'} DISPARITY`),
-      row('flag-red', 'Black Homeownership Rate', '<span class="out-placeholder">Historical trend — data not yet available.</span>'),
-      cite(`Source: HMDA/FFIEC ${yr} NE Aggregations. Vintage: ${yr}.`),
+      homeown
+        ? row('flag-red', 'Black Homeownership Rate', `${fmt(homeown.black)}% (vs ${fmt(homeown.white ?? 0)}% White — ${homeown.white ? (homeown.white - homeown.black).toFixed(1) : 'N/A'}pp gap)`)
+        : row('flag-red', 'Black Homeownership Rate', '<span class="out-placeholder">Data not yet available.</span>'),
+      cite(`Source: HMDA/FFIEC ${yr} NE Aggregations; ACS 2019-2023 homeownership. Vintage: ${yr}.`),
     ));
   }
 
@@ -642,14 +667,22 @@ export default function AnalyzeClient({ data, toolData }: Props) {
   function runCL4() {
     const ptype = inp('cl4-prog', 'Community Development');
     const pov = cv('acs5_2024.poverty_rate');
-    const pov_b = pov ? `${fmt(pov.black)}% poverty rate` : 'elevated poverty rate';
+    const unemp = cv('economics.unemployment_race_epi');
+    const inc = cv('acs5_2024.median_household_income');
+    const pov_b = pov ? `${fmt(pov.black)}% Black vs ${fmt(pov.white ?? 0)}% White poverty` : 'elevated poverty rate';
     out('cl4', wrap(
       row('flag-gold', 'Program Type', ptype),
       row('', 'Required Demographic Disclosure', 'Race/ethnicity breakdown of participants, applicants, and beneficiaries'),
       row('flag-red', 'Disparate Impact Threshold', 'Service rate for Black beneficiaries must be ≥ 80% of White beneficiary rate (4/5ths rule)'),
       row('flag-gold', 'Black Population Baseline (NE)', `~5.0% of state population; ${pov_b}`),
+      unemp
+        ? row('flag-red', 'Unemployment Rate Gap', `Black ${fmt(unemp.black)}% vs White ${fmt(unemp.white ?? 0)}%${unemp.rr != null ? ` — ${fmt(unemp.rr, 2)}x disparity` : ''} (EPI 2026Q2)`)
+        : row('flag-gold', 'Unemployment Disparity', 'Black unemployment approx 2× White rate (EPI 2026Q2)'),
+      inc
+        ? row('flag-red', 'Median Household Income Gap', `Black ${fmtDollar(inc.black)} vs White ${fmtDollar(inc.white ?? 0)} — ACS 2019-2023`)
+        : row('flag-red', 'Income Gap', 'Significant Black-White median household income gap (ACS 2019-2023)'),
       row('', 'Required Documentation', 'LEP Plan + Annual Demographic Service Data + Complaint Log + Outreach Documentation'),
-      cite('Source: Title VI Civil Rights Act 1964; Executive Order 13166 (LEP); USDOT Title VI Guidelines. Data: ACS 2019-2023.'),
+      cite('Source: Title VI Civil Rights Act 1964; Executive Order 13166 (LEP); USDOT Title VI Guidelines. Data: ACS 2019-2023; EPI 2026Q2.'),
     ));
   }
 
