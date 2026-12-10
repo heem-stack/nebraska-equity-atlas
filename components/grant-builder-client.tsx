@@ -58,7 +58,7 @@ const ORG_TYPES = [
   'Community Development Financial Institution (CDFI)',
   'University / Research Institution',
   'Healthcare System',
-  'K–12 School District',
+  'Kâ€“12 School District',
   'Other',
 ];
 
@@ -83,7 +83,7 @@ const DOMAINS = [
 ];
 
 const CITATIONS = [
-  'U.S. Census Bureau, American Community Survey 5-Year Estimates (2019–2023)',
+  'U.S. Census Bureau, American Community Survey 5-Year Estimates (2019â€“2023)',
   'Bureau of Labor Statistics, Current Employment Statistics',
   'U.S. Department of Housing and Urban Development (HUD)',
   'Centers for Disease Control and Prevention (CDC)',
@@ -138,21 +138,21 @@ function buildNarrative(
   const top = pairs.slice(0, 5);
 
   if (top.length === 0) {
-    return `Nebraska equity data indicates significant racial and ethnic disparities in ${geoName} across the selected domains (${domains.join(', ')}). Black residents face disproportionate barriers compared to white residents, as documented in ACS 2019–2023 5-year estimates. This project directly addresses these inequities by targeting the impacted population with evidence-based interventions.`;
+    return `Nebraska equity data indicates significant racial and ethnic disparities in ${geoName} across the selected domains (${domains.join(', ')}). Black residents face disproportionate barriers compared to white residents, as documented in ACS 2019â€“2023 5-year estimates. This project directly addresses these inequities by targeting the impacted population with evidence-based interventions.`;
   }
 
   const lines = top.map((p) => {
     const ratioStr = p.ratio.toFixed(2);
     const labelStr = p.label ?? p.indicator_id.replace(/_/g, ' ');
     if (p.ratio > 1) {
-      return `Black residents in ${geoName} experience ${labelStr} at ${ratioStr}× the rate of white residents (Black: ${p.black.toLocaleString()}, White: ${p.white.toLocaleString()}).`;
+      return `Black residents in ${geoName} experience ${labelStr} at ${ratioStr}Ã— the rate of white residents (Black: ${p.black.toLocaleString()}, White: ${p.white.toLocaleString()}).`;
     } else {
       return `Black residents in ${geoName} show ${labelStr} at ${(p.ratio * 100).toFixed(0)}% the level of white residents (Black: ${p.black.toLocaleString()}, White: ${p.white.toLocaleString()}).`;
     }
   });
 
   return (
-    `The following equity data from Nebraska Equity Atlas (ACS 2019–2023) documents the need for this project in ${geoName}:\n\n` +
+    `The following equity data from Nebraska Equity Atlas (ACS 2019â€“2023) documents the need for this project in ${geoName}:\n\n` +
     lines.join('\n\n') +
     `\n\nThese disparities, sourced from publicly available federal datasets, demonstrate that targeted, equity-focused intervention is both justified and urgent. The proposed project will directly address these gaps through the activities outlined in the project description.`
   );
@@ -238,7 +238,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
     const narrative = buildNarrative(equityData.geography, equityData.selectedDomains, data);
     setEquityData((prev) => ({ ...prev, generatedNarrative: narrative }));
     if (narrative) showToast('Equity narrative generated from Nebraska data.');
-    else showToast('No matching data found — try a different geography or domain.');
+    else showToast('No matching data found â€” try a different geography or domain.');
   }, [equityData.geography, equityData.selectedDomains, data]);
 
   const totalBudget = budgetItems
@@ -267,7 +267,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
       a.download = `${(project.grantTitle || 'grant-application').replace(/\s+/g, '-').toLowerCase()}.docx`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Downloading grant-narrative.docx…');
+      showToast('Downloading grant-narrative.docxâ€¦');
     } catch (err) {
       showToast('Export failed. Please try again.');
       console.error(err);
@@ -333,7 +333,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
                 onChange={(e) => setOrg({ ...org, orgType: e.target.value })}
                 style={{ maxWidth: '100%' }}
               >
-                <option value="">— Select type —</option>
+                <option value="">â€” Select type â€”</option>
                 {ORG_TYPES.map((t) => (
                   <option key={t} value={t}>{t}</option>
                 ))}
@@ -612,7 +612,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
                 onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
                 style={{ maxWidth: '100%' }}
               >
-                <option value="">— Statewide (Nebraska) —</option>
+                <option value="">â€” Statewide (Nebraska) â€”</option>
                 {geoData.slice(0, 100).map((geo) => (
                   <option key={geo.geography_id} value={geo.geography_id}>
                     {geo.name} ({geo.geography_type})
@@ -688,7 +688,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
                       ? prev.needStatement + '\n\n' + equityData.generatedNarrative
                       : equityData.generatedNarrative,
                   }));
-                  showToast('Equity narrative copied to Step 2 — Statement of Need.');
+                  showToast('Equity narrative copied to Step 2 â€” Statement of Need.');
                 }}
               >
                 Copy to Narrative
@@ -728,7 +728,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
                 rows={8}
                 value={equityData.generatedNarrative}
                 onChange={(e) => setEquityData({ ...equityData, generatedNarrative: e.target.value })}
-                aria-label="Generated equity narrative — editable"
+                aria-label="Generated equity narrative â€” editable"
                 style={{ maxWidth: '100%' }}
               />
               <p style={{ fontSize: '0.8125rem', color: '#565c65', marginTop: '0.5rem' }}>
@@ -771,14 +771,14 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
           {/* Summary cards */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
             <ReviewCard label="Organization">
-              <p><strong>{org.orgName || '—'}</strong></p>
+              <p><strong>{org.orgName || 'â€”'}</strong></p>
               {org.orgType && <p>{org.orgType}</p>}
               {org.ein && <p>EIN: {org.ein}</p>}
               {org.mission && <p style={{ fontStyle: 'italic', color: '#565c65' }}>{org.mission}</p>}
             </ReviewCard>
 
             <ReviewCard label="Project">
-              <p><strong>{project.grantTitle || '—'}</strong></p>
+              <p><strong>{project.grantTitle || 'â€”'}</strong></p>
               {totalBudget > 0
                 ? <p>Budget: <strong>${totalBudget.toLocaleString()}</strong></p>
                 : project.amountRequested
@@ -789,7 +789,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
 
             <ReviewCard label="Needs Statement">
               <p style={{ whiteSpace: 'pre-wrap', color: '#3d4551' }}>
-                {fullNarrative || '—'}
+                {fullNarrative || 'â€”'}
               </p>
             </ReviewCard>
 
@@ -820,7 +820,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
               disabled={exporting || !project.grantTitle}
               aria-busy={exporting}
             >
-              {exporting ? 'Generating…' : '? Download as DOCX'}
+              {exporting ? 'Generatingâ€¦' : '? Download as DOCX'}
             </button>
             <button
               className="usa-button usa-button--outline"
