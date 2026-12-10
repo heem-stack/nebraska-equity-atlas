@@ -112,6 +112,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_economics__occupational_segregation.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__wages_15_hr_min.json', domain: 'economics' },
   { url: '/data/geo_indicators_zcta.json', domain: 'zcta' },
+  { url: '/data/geo_indicators_zcta_indicators.json', domain: 'zcta' },
   { url: '/data/geo_indicators_social_justice.json', domain: 'social_justice' },
   { url: '/data/geo_indicators_health_expanded.json', domain: 'health' },
   { url: '/data/geo_indicators_education_kidscount.json', domain: 'education' },
