@@ -765,7 +765,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
           </h2>
           <p style={{ color: '#3d4551', maxWidth: '640px', marginBottom: '1.5rem' }}>
             Review your grant application below. Click <strong>Download as DOCX</strong> to
-            export a formatted Word document, or use your browser's Print to save as PDF.
+            export a formatted Word document, or use your browser&apos;s Print to save as PDF.
           </p>
 
           {/* Summary cards */}
