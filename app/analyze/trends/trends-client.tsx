@@ -1,0 +1,260 @@
+'use client';
+
+/**
+ * TrendsClient — line chart showing values over vintage_year for all race groups.
+ *
+ * Form: line chart — job is CHANGE OVER TIME (connected dots per series).
+ * Color: categorical, fixed order from RACE_COLORS (never cycled, never rank-based).
+ * Marks: 2px lines, ≥8px circle markers, hover crosshair+tooltip.
+ */
+
+import { useState, useMemo, useId } from 'react';
+import type { IndicatorRow } from '@/lib/types';
+import { RACE_COLORS } from '@/lib/types';
+
+const RACE_LABELS: Record<string, string> = {
+  black: 'Black', white: 'White', hispanic: 'Hispanic',
+  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
+};
+
+const RACE_ORDER = ['black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
+
+function normalizeRace(r: string): string {
+  if (r === 'B' || r === 'BLA') return 'black';
+  if (r === 'W' || r === 'WNH' || r === 'WHI') return 'white';
+  if (r === 'H' || r === 'HIS') return 'hispanic';
+  if (r === 'A' || r === 'ASN') return 'asian';
+  if (r === 'AIAN') return 'aian';
+  if (r === 'NHPI') return 'nhpi';
+  if (r === 'MR') return 'multiracial';
+  return r.toLowerCase();
+}
+
+interface Props { data: IndicatorRow[] }
+
+const W = 580, H = 300;
+const PAD = { left: 48, right: 16, top: 36, bottom: 48 };
+
+export default function TrendsClient({ data }: Props) {
+  const [domain, setDomain] = useState('');
+  const [indicatorId, setIndicatorId] = useState('');
+  const [tooltip, setTooltip] = useState<{ x: number; y: number; year: number; series: Array<{ race: string; value: number }> } | null>(null);
+  const clipId = useId();
+
+  const domainOptions = useMemo(() => {
+    const s = new Set<string>();
+    for (const r of data) if (r.domain) s.add(r.domain);
+    return Array.from(s).sort();
+  }, [data]);
+
+  const indicators = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const r of data) {
+      if (domain && r.domain !== domain) continue;
+      if (!m.has(r.indicator_id)) m.set(r.indicator_id, r.label ?? r.indicator_id);
+    }
+    return Array.from(m.entries()).map(([value, label]) => ({ value, label }));
+  }, [data, domain]);
+
+  // Build series: race → { year → value }
+  const series = useMemo(() => {
+    if (!indicatorId) return new Map<string, Map<number, number>>();
+    const rows = data.filter((r) => r.indicator_id === indicatorId && r.vintage_year != null && r.value != null);
+    const map = new Map<string, Map<number, number>>();
+    for (const r of rows) {
+      const race = normalizeRace((r as unknown as { race_code?: string }).race_code ?? r.race_group ?? '');
+      if (!RACE_ORDER.includes(race)) continue;
+      if (!map.has(race)) map.set(race, new Map());
+      const yr = r.vintage_year!;
+      const val = r.value as number;
+      if (!map.get(race)!.has(yr)) map.get(race)!.set(yr, val);
+    }
+    return map;
+  }, [data, indicatorId]);
+
+  const years = useMemo(() => {
+    const s = new Set<number>();
+    for (const yr of series.values()) for (const y of yr.keys()) s.add(y);
+    return Array.from(s).sort();
+  }, [series]);
+
+  const plotW = W - PAD.left - PAD.right;
+  const plotH = H - PAD.top - PAD.bottom;
+
+  const allValues = Array.from(series.values()).flatMap((m) => Array.from(m.values()));
+  const maxVal = allValues.length ? Math.max(...allValues) * 1.1 : 1;
+  const minVal = Math.max(0, (allValues.length ? Math.min(...allValues) * 0.9 : 0));
+
+  function xPos(year: number): number {
+    if (years.length <= 1) return PAD.left + plotW / 2;
+    return PAD.left + ((year - years[0]) / (years[years.length - 1] - years[0])) * plotW;
+  }
+
+  function yPos(val: number): number {
+    return PAD.top + plotH - ((val - minVal) / (maxVal - minVal || 1)) * plotH;
+  }
+
+  function buildPath(race: string): string {
+    const pts = years
+      .map((yr) => ({ yr, val: series.get(race)?.get(yr) }))
+      .filter((p): p is { yr: number; val: number } => p.val != null);
+    if (pts.length < 2) return '';
+    return pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(p.yr).toFixed(1)} ${yPos(p.val).toFixed(1)}`).join(' ');
+  }
+
+  const activeSeries = RACE_ORDER.filter((r) => series.has(r));
+
+  function handleMouseMove(e: React.MouseEvent<SVGSVGElement>) {
+    if (!years.length || !activeSeries.length) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const svgX = ((e.clientX - rect.left) / rect.width) * W;
+    // Find nearest year
+    const nearestYear = years.reduce((best, yr) =>
+      Math.abs(xPos(yr) - svgX) < Math.abs(xPos(best) - svgX) ? yr : best, years[0]);
+    const seriesData = activeSeries
+      .map((r) => ({ race: r, value: series.get(r)?.get(nearestYear) }))
+      .filter((s): s is { race: string; value: number } => s.value != null);
+    if (seriesData.length) {
+      setTooltip({ x: e.clientX, y: e.clientY, year: nearestYear, series: seriesData });
+    }
+  }
+
+  return (
+    <div className="container" style={{ padding: 'var(--space-6) var(--space-4)' }}>
+      <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem', alignItems: 'flex-end' }}>
+        <div>
+          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Domain</label>
+          <select
+            value={domain}
+            onChange={(e) => { setDomain(e.target.value); setIndicatorId(''); }}
+            style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
+          >
+            <option value="">All domains</option>
+            {domainOptions.map((d) => <option key={d} value={d}>{d}</option>)}
+          </select>
+        </div>
+        <div style={{ flex: 1, minWidth: 200 }}>
+          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Indicator</label>
+          <select
+            value={indicatorId}
+            onChange={(e) => setIndicatorId(e.target.value)}
+            style={{ width: '100%', fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
+          >
+            <option value="">— select an indicator —</option>
+            {indicators.map((i) => <option key={i.value} value={i.value}>{i.label || i.value}</option>)}
+          </select>
+        </div>
+      </div>
+
+      {!indicatorId ? (
+        <p style={{ color: '#71767a', fontSize: 13 }}>Select an indicator to view its trend over time.</p>
+      ) : years.length < 2 ? (
+        <p style={{ color: '#71767a', fontSize: 13 }}>Only one vintage year available for this indicator. No trend to display.</p>
+      ) : (
+        <div style={{ position: 'relative' }}
+             role="img"
+             aria-label={`Time series chart for ${indicatorId}`}>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            width="100%"
+            style={{ display: 'block', overflow: 'visible', maxWidth: W }}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => setTooltip(null)}
+          >
+            <defs>
+              <clipPath id={clipId}>
+                <rect x={PAD.left} y={PAD.top} width={plotW} height={plotH} />
+              </clipPath>
+            </defs>
+
+            {/* Y grid */}
+            {Array.from({ length: 5 }, (_, i) => {
+              const val = minVal + (i / 4) * (maxVal - minVal);
+              const y = yPos(val);
+              return (
+                <g key={i}>
+                  <line x1={PAD.left} y1={y} x2={PAD.left + plotW} y2={y} stroke="#dfe1e2" strokeWidth={1} />
+                  <text x={PAD.left - 4} y={y + 4} textAnchor="end" fontSize={9} fill="#71767a">
+                    {val.toFixed(val < 1 ? 2 : 0)}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* X axis labels */}
+            {years.map((yr) => (
+              <text key={yr} x={xPos(yr)} y={PAD.top + plotH + 16} textAnchor="middle" fontSize={9} fill="#71767a">{yr}</text>
+            ))}
+
+            {/* Baselines */}
+            <line x1={PAD.left} y1={PAD.top + plotH} x2={PAD.left + plotW} y2={PAD.top + plotH} stroke="#71767a" strokeWidth={1} />
+            <line x1={PAD.left} y1={PAD.top} x2={PAD.left} y2={PAD.top + plotH} stroke="#71767a" strokeWidth={1} />
+
+            {/* Crosshair at hover */}
+            {tooltip && (
+              <line
+                x1={xPos(tooltip.year)}
+                y1={PAD.top}
+                x2={xPos(tooltip.year)}
+                y2={PAD.top + plotH}
+                stroke="#c9d2dc"
+                strokeWidth={1}
+                strokeDasharray="4 2"
+              />
+            )}
+
+            {/* Lines + markers */}
+            {activeSeries.map((race) => {
+              const path = buildPath(race);
+              const color = RACE_COLORS[race] ?? '#71767a';
+              return (
+                <g key={race} clipPath={`url(#${clipId})`}>
+                  {path && <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" />}
+                  {years.map((yr) => {
+                    const val = series.get(race)?.get(yr);
+                    if (val == null) return null;
+                    return (
+                      <circle key={yr} cx={xPos(yr)} cy={yPos(val)} r={5}
+                        fill="white" stroke={color} strokeWidth={2} />
+                    );
+                  })}
+                </g>
+              );
+            })}
+          </svg>
+
+          {/* Tooltip */}
+          {tooltip && (
+            <div
+              role="tooltip"
+              style={{
+                position: 'fixed', left: tooltip.x + 14, top: tooltip.y - 8,
+                background: 'white', border: '1px solid #c9d2dc', borderRadius: 4,
+                padding: '6px 10px', fontSize: 12, pointerEvents: 'none',
+                zIndex: 999, boxShadow: '0 2px 8px rgba(0,0,0,.12)',
+              }}
+            >
+              <div style={{ fontWeight: 700, marginBottom: 4 }}>{tooltip.year}</div>
+              {tooltip.series.map((s) => (
+                <div key={s.race} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: RACE_COLORS[s.race] ?? '#71767a' }} />
+                  {RACE_LABELS[s.race] ?? s.race}: <strong>{s.value.toFixed(2)}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Legend */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem', fontSize: 11 }}>
+            {activeSeries.map((race) => (
+              <span key={race} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <span style={{ display: 'inline-block', width: 24, height: 3, background: RACE_COLORS[race] ?? '#71767a', borderRadius: 2 }} />
+                {RACE_LABELS[race] ?? race}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

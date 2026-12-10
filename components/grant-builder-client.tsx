@@ -1,87 +1,907 @@
-ï»¿'use client';
+'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildGrantDoc } from '@/lib/grant-doc';
+
+// --- Types -------------------------------------------------------------------
 
 interface GrantBuilderClientProps {
   data?: IndicatorRow[];
   geoData?: GeoCrosswalkEntry[];
 }
 
-export default function GrantBuilderClient({ data: _data, geoData: _geoData }: GrantBuilderClientProps) {
-  const [title, setTitle] = useState('');
-  const [organization, setOrganization] = useState('');
-  const [amount, setAmount] = useState(0);
-  const [narrative, setNarrative] = useState('');
+interface OrgProfile {
+  orgName: string;
+  orgType: string;
+  ein: string;
+  address: string;
+  mission: string;
+}
+
+interface ProjectDescription {
+  grantTitle: string;
+  amountRequested: string;
+  needStatement: string;
+  objectives: string;
+  populationServed: string;
+}
+
+interface BudgetItem {
+  category: string;
+  amount: string;
+  justification: string;
+}
+
+interface EquityDataIntegration {
+  geography: string;
+  selectedDomains: string[];
+  generatedNarrative: string;
+}
+
+// --- Constants ---------------------------------------------------------------
+
+const STEPS = [
+  { number: 1, label: 'Organization Profile' },
+  { number: 2, label: 'Project Description' },
+  { number: 3, label: 'Budget Narrative' },
+  { number: 4, label: 'Equity Data' },
+  { number: 5, label: 'Review & Export' },
+];
+
+const ORG_TYPES = [
+  'Nonprofit 501(c)(3)',
+  'Nonprofit 501(c)(4)',
+  'Government Agency',
+  'Tribal Government',
+  'Community Development Financial Institution (CDFI)',
+  'University / Research Institution',
+  'Healthcare System',
+  'K–12 School District',
+  'Other',
+];
+
+const BUDGET_CATEGORIES = [
+  'Personnel & Fringe',
+  'Contractual / Consultants',
+  'Equipment',
+  'Supplies & Materials',
+  'Travel',
+  'Indirect Costs',
+  'Other Direct Costs',
+];
+
+const DOMAINS = [
+  { key: 'economics', label: 'Economics & Employment' },
+  { key: 'health', label: 'Health & Wellness' },
+  { key: 'education', label: 'Education' },
+  { key: 'infrastructure', label: 'Housing & Infrastructure' },
+  { key: 'social_justice', label: 'Social Justice' },
+  { key: 'civic', label: 'Civic Engagement' },
+  { key: 'demographic', label: 'Population & Demographics' },
+];
+
+const CITATIONS = [
+  'U.S. Census Bureau, American Community Survey 5-Year Estimates (2019–2023)',
+  'Bureau of Labor Statistics, Current Employment Statistics',
+  'U.S. Department of Housing and Urban Development (HUD)',
+  'Centers for Disease Control and Prevention (CDC)',
+  'Nebraska Equity Atlas, Nebraska Equity Indicators Database',
+];
+
+// --- Helper: build narrative from indicator data ------------------------------
+
+function buildNarrative(
+  geoName: string,
+  domains: string[],
+  rows: IndicatorRow[],
+): string {
+  if (!geoName || domains.length === 0 || rows.length === 0) {
+    return '';
+  }
+
+  const geoRows = rows.filter(
+    (r) => r.geography_id.toLowerCase().includes(geoName.toLowerCase()) ||
+           (r.geography_id === 'NE_STATE'),
+  );
+
+  const domainRows = geoRows.filter((r) => domains.includes(r.domain));
+
+  // Find top disparities
+  type Pair = { indicator_id: string; label?: string; black: number; white: number; ratio: number; domain: string };
+  const pairs: Pair[] = [];
+
+  const byIndicator = new Map<string, IndicatorRow[]>();
+  for (const row of domainRows) {
+    const list = byIndicator.get(row.indicator_id) ?? [];
+    list.push(row);
+    byIndicator.set(row.indicator_id, list);
+  }
+
+  for (const [indId, indRows] of byIndicator.entries()) {
+    const black = indRows.find((r) => r.race_code === 'black' || r.race_group === 'black');
+    const white = indRows.find((r) => r.race_code === 'white' || r.race_group === 'white');
+    if (black?.value != null && white?.value != null && white.value > 0) {
+      pairs.push({
+        indicator_id: indId,
+        label: black.label,
+        black: black.value,
+        white: white.value,
+        ratio: black.value / white.value,
+        domain: black.domain,
+      });
+    }
+  }
+
+  pairs.sort((a, b) => Math.abs(b.ratio - 1) - Math.abs(a.ratio - 1));
+  const top = pairs.slice(0, 5);
+
+  if (top.length === 0) {
+    return `Nebraska equity data indicates significant racial and ethnic disparities in ${geoName} across the selected domains (${domains.join(', ')}). Black residents face disproportionate barriers compared to white residents, as documented in ACS 2019–2023 5-year estimates. This project directly addresses these inequities by targeting the impacted population with evidence-based interventions.`;
+  }
+
+  const lines = top.map((p) => {
+    const ratioStr = p.ratio.toFixed(2);
+    const labelStr = p.label ?? p.indicator_id.replace(/_/g, ' ');
+    if (p.ratio > 1) {
+      return `Black residents in ${geoName} experience ${labelStr} at ${ratioStr}× the rate of white residents (Black: ${p.black.toLocaleString()}, White: ${p.white.toLocaleString()}).`;
+    } else {
+      return `Black residents in ${geoName} show ${labelStr} at ${(p.ratio * 100).toFixed(0)}% the level of white residents (Black: ${p.black.toLocaleString()}, White: ${p.white.toLocaleString()}).`;
+    }
+  });
+
+  return (
+    `The following equity data from Nebraska Equity Atlas (ACS 2019–2023) documents the need for this project in ${geoName}:\n\n` +
+    lines.join('\n\n') +
+    `\n\nThese disparities, sourced from publicly available federal datasets, demonstrate that targeted, equity-focused intervention is both justified and urgent. The proposed project will directly address these gaps through the activities outlined in the project description.`
+  );
+}
+
+// --- Step components ----------------------------------------------------------
+
+function StepIndicator({ currentStep }: { currentStep: number }) {
+  return (
+    <div className="usa-step-indicator usa-step-indicator--no-labels" aria-label="Grant application progress" style={{ marginBottom: '2rem' }}>
+      <ol className="usa-step-indicator__segments" style={{ display: 'flex', gap: '0.25rem', listStyle: 'none', padding: 0, margin: '0 0 1rem' }}>
+        {STEPS.map((step) => {
+          const status =
+            step.number < currentStep ? 'complete' :
+            step.number === currentStep ? 'current' : 'incomplete';
+          return (
+            <li
+              key={step.number}
+              className={`usa-step-indicator__segment usa-step-indicator__segment--${status}`}
+              aria-current={status === 'current' ? 'step' : undefined}
+              style={{ flex: 1, textAlign: 'center', fontSize: '0.75rem' }}
+            >
+              <span
+                style={{
+                  display: 'block',
+                  height: '6px',
+                  borderRadius: '3px',
+                  background: status === 'complete' ? '#005EA2' : status === 'current' ? '#005EA2' : '#dfe1e2',
+                  marginBottom: '0.4rem',
+                  opacity: status === 'current' ? 1 : status === 'complete' ? 0.9 : 1,
+                }}
+              />
+              <span style={{ color: status === 'incomplete' ? '#71767a' : '#1b1b1b', fontWeight: status === 'current' ? 700 : 400 }}>
+                {step.number}. {step.label}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+// --- Main component -----------------------------------------------------------
+
+export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBuilderClientProps) {
+  const [step, setStep] = useState(1);
+  const [toast, setToast] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
+
+  const [org, setOrg] = useState<OrgProfile>({
+    orgName: '',
+    orgType: '',
+    ein: '',
+    address: '',
+    mission: '',
+  });
+
+  const [project, setProject] = useState<ProjectDescription>({
+    grantTitle: '',
+    amountRequested: '',
+    needStatement: '',
+    objectives: '',
+    populationServed: '',
+  });
+
+  const [budgetItems, setBudgetItems] = useState<BudgetItem[]>(
+    BUDGET_CATEGORIES.map((cat) => ({ category: cat, amount: '', justification: '' })),
+  );
+
+  const [equityData, setEquityData] = useState<EquityDataIntegration>({
+    geography: '',
+    selectedDomains: [],
+    generatedNarrative: '',
+  });
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 4000);
+  };
+
+  const generateNarrative = useCallback(() => {
+    const narrative = buildNarrative(equityData.geography, equityData.selectedDomains, data);
+    setEquityData((prev) => ({ ...prev, generatedNarrative: narrative }));
+    if (narrative) showToast('Equity narrative generated from Nebraska data.');
+    else showToast('No matching data found — try a different geography or domain.');
+  }, [equityData.geography, equityData.selectedDomains, data]);
+
+  const totalBudget = budgetItems
+    .reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+
+  const fullNarrative = [
+    project.needStatement,
+    equityData.generatedNarrative ? '\n\n--- Equity Data Summary ---\n' + equityData.generatedNarrative : '',
+    project.objectives ? '\n\n--- Project Objectives ---\n' + project.objectives : '',
+    project.populationServed ? '\n\n--- Population Served ---\n' + project.populationServed : '',
+  ].filter(Boolean).join('');
 
   async function handleExport() {
     setExporting(true);
     try {
-      const blob = await buildGrantDoc({ title, organization, amount, narrative });
+      const citations = '\n\n--- Data Sources & Citations ---\n' + CITATIONS.map((c, i) => `${i + 1}. ${c}`).join('\n');
+      const blob = await buildGrantDoc({
+        title: project.grantTitle || 'Grant Needs Statement',
+        organization: org.orgName,
+        amount: totalBudget || parseFloat(project.amountRequested) || 0,
+        narrative: fullNarrative + citations,
+      });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'grant-application.docx';
+      a.download = `${(project.grantTitle || 'grant-application').replace(/\s+/g, '-').toLowerCase()}.docx`;
       a.click();
       URL.revokeObjectURL(url);
+      showToast('Downloading grant-narrative.docx…');
+    } catch (err) {
+      showToast('Export failed. Please try again.');
+      console.error(err);
     } finally {
       setExporting(false);
     }
   }
 
+  // -- Render ---------------------------------------------------------------
+
   return (
-    <section style={{ maxWidth: 700, margin: '2rem auto', padding: '0 1.5rem' }}>
-      <h2>Grant Builder</h2>
-      <label style={{ display: 'block', marginBottom: '1rem' }}>
-        <span style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem' }}>Grant Title</span>
-        <input
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-          style={{ width: '100%', padding: '0.5rem', border: '1px solid #DFE1E2' }}
-        />
-      </label>
-      <label style={{ display: 'block', marginBottom: '1rem' }}>
-        <span style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem' }}>Organization</span>
-        <input
-          value={organization}
-          onChange={e => setOrganization(e.target.value)}
-          style={{ width: '100%', padding: '0.5rem', border: '1px solid #DFE1E2' }}
-        />
-      </label>
-      <label style={{ display: 'block', marginBottom: '1rem' }}>
-        <span style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem' }}>Amount Requested ($)</span>
-        <input
-          type="number"
-          value={amount}
-          onChange={e => setAmount(Number(e.target.value))}
-          style={{ width: '100%', padding: '0.5rem', border: '1px solid #DFE1E2' }}
-        />
-      </label>
-      <label style={{ display: 'block', marginBottom: '1rem' }}>
-        <span style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem' }}>Project Narrative</span>
-        <textarea
-          value={narrative}
-          onChange={e => setNarrative(e.target.value)}
-          rows={8}
-          style={{ width: '100%', padding: '0.5rem', border: '1px solid #DFE1E2' }}
-        />
-      </label>
-      <button
-        onClick={handleExport}
-        disabled={exporting}
+    <div className="container" style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem 1rem' }}>
+      {/* Toast notification */}
+      {toast && (
+        <div
+          className="usa-alert usa-alert--success usa-alert--slim"
+          role="status"
+          aria-live="polite"
+          style={{ marginBottom: '1rem', position: 'sticky', top: '1rem', zIndex: 10 }}
+        >
+          <div className="usa-alert__body">
+            <p className="usa-alert__text">{toast}</p>
+          </div>
+        </div>
+      )}
+
+      <StepIndicator currentStep={step} />
+
+      {/* -- STEP 1: Organization Profile ------------------------------------ */}
+      {step === 1 && (
+        <section aria-labelledby="step1-heading">
+          <h2 id="step1-heading" style={{ color: '#005EA2', marginTop: 0 }}>
+            Step 1: Organization Profile
+          </h2>
+          <fieldset className="usa-fieldset" style={{ border: 'none', padding: 0 }}>
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="org-name">
+                Organization Name <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
+              </label>
+              <input
+                id="org-name"
+                className="usa-input"
+                type="text"
+                required
+                aria-required="true"
+                value={org.orgName}
+                onChange={(e) => setOrg({ ...org, orgName: e.target.value })}
+                placeholder="e.g. PPRP Innovations LLC"
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="org-type">
+                Organization Type <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
+              </label>
+              <select
+                id="org-type"
+                className="usa-select"
+                required
+                aria-required="true"
+                value={org.orgType}
+                onChange={(e) => setOrg({ ...org, orgType: e.target.value })}
+                style={{ maxWidth: '100%' }}
+              >
+                <option value="">— Select type —</option>
+                {ORG_TYPES.map((t) => (
+                  <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="org-ein">
+                EIN (Employer Identification Number)
+              </label>
+              <span className="usa-hint" id="ein-hint">Format: XX-XXXXXXX</span>
+              <input
+                id="org-ein"
+                className="usa-input"
+                type="text"
+                pattern="\d{2}-\d{7}"
+                aria-describedby="ein-hint"
+                value={org.ein}
+                onChange={(e) => setOrg({ ...org, ein: e.target.value })}
+                placeholder="XX-XXXXXXX"
+                style={{ maxWidth: '240px' }}
+              />
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="org-address">
+                Organization Address
+              </label>
+              <input
+                id="org-address"
+                className="usa-input"
+                type="text"
+                value={org.address}
+                onChange={(e) => setOrg({ ...org, address: e.target.value })}
+                placeholder="Street, City, State, ZIP"
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="org-mission">
+                Organizational Mission Statement
+              </label>
+              <textarea
+                id="org-mission"
+                className="usa-textarea"
+                rows={3}
+                value={org.mission}
+                onChange={(e) => setOrg({ ...org, mission: e.target.value })}
+                placeholder="Briefly describe your organization's mission and primary work."
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+          </fieldset>
+        </section>
+      )}
+
+      {/* -- STEP 2: Project Description ------------------------------------- */}
+      {step === 2 && (
+        <section aria-labelledby="step2-heading">
+          <h2 id="step2-heading" style={{ color: '#005EA2', marginTop: 0 }}>
+            Step 2: Project Description
+          </h2>
+          <fieldset className="usa-fieldset" style={{ border: 'none', padding: 0 }}>
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="grant-title">
+                Grant / Project Title <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
+              </label>
+              <input
+                id="grant-title"
+                className="usa-input"
+                type="text"
+                required
+                aria-required="true"
+                value={project.grantTitle}
+                onChange={(e) => setProject({ ...project, grantTitle: e.target.value })}
+                placeholder="e.g. Black Homeownership Equity Initiative"
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="amount-requested">
+                Amount Requested ($)
+              </label>
+              <input
+                id="amount-requested"
+                className="usa-input"
+                type="text"
+                inputMode="numeric"
+                value={project.amountRequested}
+                onChange={(e) => setProject({ ...project, amountRequested: e.target.value })}
+                placeholder="e.g. 250000"
+                style={{ maxWidth: '240px' }}
+              />
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="need-statement">
+                Statement of Need <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
+              </label>
+              <span className="usa-hint" id="need-hint">
+                Describe the problem this project addresses. You can auto-populate equity data in Step 4.
+              </span>
+              <textarea
+                id="need-statement"
+                className="usa-textarea"
+                rows={5}
+                aria-describedby="need-hint"
+                value={project.needStatement}
+                onChange={(e) => setProject({ ...project, needStatement: e.target.value })}
+                placeholder="Describe the community need, using data to quantify the problem."
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="objectives">
+                Project Objectives
+              </label>
+              <textarea
+                id="objectives"
+                className="usa-textarea"
+                rows={4}
+                value={project.objectives}
+                onChange={(e) => setProject({ ...project, objectives: e.target.value })}
+                placeholder="List measurable objectives, e.g. &#10;1. Increase homeownership by 5pp in target census tracts&#10;2. Provide financial literacy training to 200 households"
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+
+            <div className="usa-form-group">
+              <label className="usa-label" htmlFor="population-served">
+                Population Served
+              </label>
+              <input
+                id="population-served"
+                className="usa-input"
+                type="text"
+                value={project.populationServed}
+                onChange={(e) => setProject({ ...project, populationServed: e.target.value })}
+                placeholder="e.g. Black homebuyers in Douglas County, NE"
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+          </fieldset>
+        </section>
+      )}
+
+      {/* -- STEP 3: Budget Narrative ---------------------------------------- */}
+      {step === 3 && (
+        <section aria-labelledby="step3-heading">
+          <h2 id="step3-heading" style={{ color: '#005EA2', marginTop: 0 }}>
+            Step 3: Budget Narrative
+          </h2>
+          <p style={{ color: '#3d4551', marginBottom: '1.5rem' }}>
+            Enter amounts and justifications for each budget category. Leave blank to omit from
+            the export.
+          </p>
+          <div
+            style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
+            role="list"
+            aria-label="Budget categories"
+          >
+            {budgetItems.map((item, idx) => (
+              <div
+                key={item.category}
+                role="listitem"
+                style={{
+                  background: '#fff',
+                  border: '1px solid #dfe1e2',
+                  borderRadius: '4px',
+                  padding: '1rem',
+                }}
+              >
+                <h3 style={{ margin: '0 0 0.75rem', fontSize: '1rem', color: '#1b1b1b' }}>
+                  {item.category}
+                </h3>
+                <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '1rem', alignItems: 'start' }}>
+                  <div className="usa-form-group" style={{ margin: 0 }}>
+                    <label
+                      className="usa-label"
+                      htmlFor={`budget-amount-${idx}`}
+                      style={{ fontSize: '0.875rem' }}
+                    >
+                      Amount ($)
+                    </label>
+                    <input
+                      id={`budget-amount-${idx}`}
+                      className="usa-input"
+                      type="text"
+                      inputMode="numeric"
+                      value={item.amount}
+                      onChange={(e) => {
+                        const updated = [...budgetItems];
+                        updated[idx] = { ...updated[idx], amount: e.target.value };
+                        setBudgetItems(updated);
+                      }}
+                      placeholder="0"
+                      style={{ maxWidth: '100%' }}
+                    />
+                  </div>
+                  <div className="usa-form-group" style={{ margin: 0 }}>
+                    <label
+                      className="usa-label"
+                      htmlFor={`budget-just-${idx}`}
+                      style={{ fontSize: '0.875rem' }}
+                    >
+                      Justification
+                    </label>
+                    <input
+                      id={`budget-just-${idx}`}
+                      className="usa-input"
+                      type="text"
+                      value={item.justification}
+                      onChange={(e) => {
+                        const updated = [...budgetItems];
+                        updated[idx] = { ...updated[idx], justification: e.target.value };
+                        setBudgetItems(updated);
+                      }}
+                      placeholder="Brief explanation for this budget line"
+                      style={{ maxWidth: '100%' }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {totalBudget > 0 && (
+            <div
+              style={{
+                marginTop: '1.5rem',
+                padding: '1rem 1.25rem',
+                background: '#e8f5ff',
+                borderRadius: '4px',
+                border: '1px solid #b3d4f5',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span style={{ fontWeight: 600, color: '#1b1b1b' }}>Total Budget Request</span>
+              <span style={{ fontWeight: 800, fontSize: '1.25rem', color: '#005EA2' }}>
+                ${totalBudget.toLocaleString()}
+              </span>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* -- STEP 4: Equity Data Integration -------------------------------- */}
+      {step === 4 && (
+        <section aria-labelledby="step4-heading">
+          <h2 id="step4-heading" style={{ color: '#005EA2', marginTop: 0 }}>
+            Step 4: Equity Data Integration
+          </h2>
+          <p style={{ color: '#3d4551', maxWidth: '640px', marginBottom: '1.5rem' }}>
+            Auto-populate your needs statement with real Nebraska equity data. Select a geography
+            and the domains relevant to your project.
+          </p>
+
+          <div className="usa-form-group">
+            <label className="usa-label" htmlFor="equity-geo">
+              Geography
+            </label>
+            <span className="usa-hint" id="equity-geo-hint">
+              Enter a county name, city, or leave blank for statewide data.
+            </span>
+            {geoData.length > 0 ? (
+              <select
+                id="equity-geo"
+                className="usa-select"
+                aria-describedby="equity-geo-hint"
+                value={equityData.geography}
+                onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
+                style={{ maxWidth: '100%' }}
+              >
+                <option value="">— Statewide (Nebraska) —</option>
+                {geoData.slice(0, 100).map((geo) => (
+                  <option key={geo.geography_id} value={geo.geography_id}>
+                    {geo.name} ({geo.geography_type})
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                id="equity-geo"
+                className="usa-input"
+                type="text"
+                aria-describedby="equity-geo-hint"
+                value={equityData.geography}
+                onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
+                placeholder="e.g. Douglas County or NE_STATE"
+                style={{ maxWidth: '100%' }}
+              />
+            )}
+          </div>
+
+          <fieldset
+            className="usa-fieldset"
+            style={{ border: 'none', padding: 0, marginTop: '1rem' }}
+          >
+            <legend className="usa-label" style={{ marginBottom: '0.5rem' }}>
+              Policy Domains
+            </legend>
+            <span className="usa-hint" id="domains-hint" style={{ display: 'block', marginBottom: '0.75rem' }}>
+              Select all domains relevant to your project.
+            </span>
+            <div
+              style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '0.5rem' }}
+              aria-describedby="domains-hint"
+            >
+              {DOMAINS.map((d) => (
+                <label key={d.key} className="usa-checkbox" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <input
+                    className="usa-checkbox__input"
+                    type="checkbox"
+                    name="equity-domain"
+                    value={d.key}
+                    checked={equityData.selectedDomains.includes(d.key)}
+                    onChange={(e) => {
+                      const updated = e.target.checked
+                        ? [...equityData.selectedDomains, d.key]
+                        : equityData.selectedDomains.filter((x) => x !== d.key);
+                      setEquityData({ ...equityData, selectedDomains: updated });
+                    }}
+                  />
+                  <span className="usa-checkbox__label">{d.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              className="usa-button"
+              type="button"
+              onClick={generateNarrative}
+              disabled={equityData.selectedDomains.length === 0}
+            >
+              Generate Equity Narrative
+            </button>
+            {equityData.generatedNarrative && (
+              <button
+                className="usa-button usa-button--outline"
+                type="button"
+                onClick={() => {
+                  setProject((prev) => ({
+                    ...prev,
+                    needStatement: prev.needStatement
+                      ? prev.needStatement + '\n\n' + equityData.generatedNarrative
+                      : equityData.generatedNarrative,
+                  }));
+                  showToast('Equity narrative copied to Step 2 — Statement of Need.');
+                }}
+              >
+                Copy to Narrative
+              </button>
+            )}
+          </div>
+
+          {equityData.generatedNarrative && (
+            <div
+              style={{
+                marginTop: '1.5rem',
+                background: '#fff',
+                border: '2px solid #005EA2',
+                borderRadius: '4px',
+                padding: '1.25rem',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                <h3 style={{ margin: 0, fontSize: '1rem', color: '#005EA2' }}>
+                  Generated Equity Narrative
+                </h3>
+                <span
+                  style={{
+                    fontSize: '0.75rem',
+                    padding: '0.2rem 0.5rem',
+                    background: '#e8f5ff',
+                    borderRadius: '4px',
+                    color: '#005EA2',
+                    fontWeight: 600,
+                  }}
+                >
+                  Auto-generated
+                </span>
+              </div>
+              <textarea
+                className="usa-textarea"
+                rows={8}
+                value={equityData.generatedNarrative}
+                onChange={(e) => setEquityData({ ...equityData, generatedNarrative: e.target.value })}
+                aria-label="Generated equity narrative — editable"
+                style={{ maxWidth: '100%' }}
+              />
+              <p style={{ fontSize: '0.8125rem', color: '#565c65', marginTop: '0.5rem' }}>
+                You can edit the generated narrative above before exporting.
+              </p>
+            </div>
+          )}
+
+          {/* Citations */}
+          <div
+            style={{
+              marginTop: '1.5rem',
+              padding: '1rem',
+              background: '#f9f9f9',
+              borderRadius: '4px',
+              border: '1px solid #dfe1e2',
+            }}
+          >
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '0.9375rem' }}>Data Citations</h3>
+            <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.8125rem', color: '#3d4551' }}>
+              {CITATIONS.map((c, i) => (
+                <li key={i}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* -- STEP 5: Review & Export ----------------------------------------- */}
+      {step === 5 && (
+        <section aria-labelledby="step5-heading">
+          <h2 id="step5-heading" style={{ color: '#005EA2', marginTop: 0 }}>
+            Step 5: Review &amp; Export
+          </h2>
+          <p style={{ color: '#3d4551', maxWidth: '640px', marginBottom: '1.5rem' }}>
+            Review your grant application below. Click <strong>Download as DOCX</strong> to
+            export a formatted Word document, or use your browser's Print to save as PDF.
+          </p>
+
+          {/* Summary cards */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+            <ReviewCard label="Organization">
+              <p><strong>{org.orgName || '—'}</strong></p>
+              {org.orgType && <p>{org.orgType}</p>}
+              {org.ein && <p>EIN: {org.ein}</p>}
+              {org.mission && <p style={{ fontStyle: 'italic', color: '#565c65' }}>{org.mission}</p>}
+            </ReviewCard>
+
+            <ReviewCard label="Project">
+              <p><strong>{project.grantTitle || '—'}</strong></p>
+              {totalBudget > 0
+                ? <p>Budget: <strong>${totalBudget.toLocaleString()}</strong></p>
+                : project.amountRequested
+                  ? <p>Amount Requested: <strong>${parseFloat(project.amountRequested).toLocaleString()}</strong></p>
+                  : null}
+              {project.populationServed && <p>Population: {project.populationServed}</p>}
+            </ReviewCard>
+
+            <ReviewCard label="Needs Statement">
+              <p style={{ whiteSpace: 'pre-wrap', color: '#3d4551' }}>
+                {fullNarrative || '—'}
+              </p>
+            </ReviewCard>
+
+            {totalBudget > 0 && (
+              <ReviewCard label="Budget Summary">
+                {budgetItems
+                  .filter((b) => b.amount && parseFloat(b.amount) > 0)
+                  .map((b) => (
+                    <div key={b.category} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.875rem', padding: '0.25rem 0', borderBottom: '1px solid #f0f0f0' }}>
+                      <span>{b.category}</span>
+                      <span>${parseFloat(b.amount).toLocaleString()}</span>
+                    </div>
+                  ))}
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, marginTop: '0.5rem' }}>
+                  <span>Total</span>
+                  <span>${totalBudget.toLocaleString()}</span>
+                </div>
+              </ReviewCard>
+            )}
+          </div>
+
+          {/* Export buttons */}
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              className="usa-button"
+              type="button"
+              onClick={handleExport}
+              disabled={exporting || !project.grantTitle}
+              aria-busy={exporting}
+            >
+              {exporting ? 'Generating…' : '? Download as DOCX'}
+            </button>
+            <button
+              className="usa-button usa-button--outline"
+              type="button"
+              onClick={() => window.print()}
+            >
+              ?? Print / Save as PDF
+            </button>
+          </div>
+
+          {!project.grantTitle && (
+            <p style={{ marginTop: '0.75rem', fontSize: '0.875rem', color: '#e52207' }}>
+              A project title (Step 2) is required before exporting.
+            </p>
+          )}
+        </section>
+      )}
+
+      {/* -- Navigation ----------------------------------------------------- */}
+      <div
         style={{
-          backgroundColor: '#005EA2',
-          color: '#fff',
-          padding: '0.5rem 1.5rem',
-          border: 'none',
-          cursor: 'pointer',
+          marginTop: '2rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          borderTop: '1px solid #dfe1e2',
+          paddingTop: '1.5rem',
         }}
       >
-        {exporting ? 'Generating...' : 'Export as .docx'}
-      </button>
-    </section>
+        {step > 1 ? (
+          <button
+            className="usa-button usa-button--outline"
+            type="button"
+            onClick={() => setStep((s) => s - 1)}
+          >
+            ? Back
+          </button>
+        ) : (
+          <span />
+        )}
+
+        {step < STEPS.length ? (
+          <button
+            className="usa-button"
+            type="button"
+            onClick={() => setStep((s) => s + 1)}
+          >
+            Next ?
+          </button>
+        ) : (
+          <span />
+        )}
+      </div>
+    </div>
+  );
+}
+
+// --- Helper component ---------------------------------------------------------
+
+function ReviewCard({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        background: '#fff',
+        border: '1px solid #dfe1e2',
+        borderRadius: '4px',
+        overflow: 'hidden',
+      }}
+    >
+      <div
+        style={{
+          background: '#005EA2',
+          color: '#fff',
+          padding: '0.5rem 1rem',
+          fontSize: '0.875rem',
+          fontWeight: 700,
+        }}
+      >
+        {label}
+      </div>
+      <div style={{ padding: '1rem' }}>{children}</div>
+    </div>
   );
 }

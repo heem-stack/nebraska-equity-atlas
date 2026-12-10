@@ -3,6 +3,18 @@ const { setupDevPlatform } = process.env.NODE_ENV === 'development'
   ? require('@cloudflare/next-on-pages/next-dev')
   : { setupDevPlatform: async () => {} };
 
+const fs = require('fs');
+const path = require('path');
+
+// Copy MapLibre CSP worker to public/ so it can be served at /maplibre-gl-csp-worker.js
+// This is required for Cloudflare Pages and other static/edge hosts where
+// the worker bundle cannot resolve itself via blob: importScripts.
+const workerSrc = path.join(__dirname, 'node_modules/maplibre-gl/dist/maplibre-gl-csp-worker.js');
+const workerDst = path.join(__dirname, 'public/maplibre-gl-csp-worker.js');
+if (fs.existsSync(workerSrc) && !fs.existsSync(workerDst)) {
+  fs.copyFileSync(workerSrc, workerDst);
+}
+
 const SECURITY_HEADERS = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },

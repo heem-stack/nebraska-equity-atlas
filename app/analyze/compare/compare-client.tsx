@@ -1,0 +1,184 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import type { IndicatorRow } from '@/lib/types';
+import { RACE_COLORS } from '@/lib/types';
+import RaceComparisonChart from '@/components/race-comparison-chart';
+
+const RACE_LABELS: Record<string, string> = {
+  black: 'Black', white: 'White', hispanic: 'Hispanic',
+  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
+};
+
+const DOMAIN_OPTIONS = [
+  { value: '', label: 'All domains' },
+  { value: 'economics', label: 'Economics' },
+  { value: 'education', label: 'Education' },
+  { value: 'health', label: 'Health' },
+  { value: 'housing', label: 'Housing' },
+  { value: 'social_justice', label: 'Social Justice' },
+];
+
+interface Props { data: IndicatorRow[] }
+
+function normalizeRaceCode(r: string): string {
+  if (r === 'B' || r === 'BLA') return 'black';
+  if (r === 'W' || r === 'WNH' || r === 'WHI') return 'white';
+  if (r === 'H' || r === 'HIS' || r === 'hispanic') return 'hispanic';
+  if (r === 'A' || r === 'ASN' || r === 'asian') return 'asian';
+  if (r === 'AIAN' || r === 'AI' || r === 'aian') return 'aian';
+  if (r === 'NHPI' || r === 'nhpi') return 'nhpi';
+  if (r === 'MR' || r === 'multiracial') return 'multiracial';
+  return r.toLowerCase();
+}
+
+export default function CompareClient({ data }: Props) {
+  const [geoA, setGeoA] = useState('');
+  const [geoB, setGeoB] = useState('');
+  const [domain, setDomain] = useState('');
+  const [selectedIndicator, setSelectedIndicator] = useState('');
+
+  // Unique geography IDs in the data
+  const geoIds = useMemo(() => {
+    const set = new Set<string>();
+    for (const r of data) if (r.geography_id) set.add(r.geography_id);
+    return Array.from(set).sort();
+  }, [data]);
+
+  // Indicators available for selected domain
+  const indicators = useMemo(() => {
+    const set = new Map<string, string>();
+    for (const r of data) {
+      if (domain && r.domain !== domain) continue;
+      if (!set.has(r.indicator_id)) {
+        set.set(r.indicator_id, r.label ?? r.indicator_id);
+      }
+    }
+    return Array.from(set.entries()).map(([value, label]) => ({ value, label }));
+  }, [data, domain]);
+
+  // Values for each geo × indicator
+  function buildValues(geoId: string) {
+    if (!geoId || !selectedIndicator) return [];
+    const rows = data.filter((r) => r.geography_id === geoId && r.indicator_id === selectedIndicator);
+    return rows.map((r) => ({
+      race: normalizeRaceCode((r as unknown as { race_code?: string }).race_code ?? r.race_group ?? ''),
+      value: r.value as number | null,
+      moe: r.moe,
+    })).filter((v) => v.value != null);
+  }
+
+  const valuesA = useMemo(() => buildValues(geoA), [geoA, selectedIndicator, data]);
+  const valuesB = useMemo(() => buildValues(geoB), [geoB, selectedIndicator, data]);
+  const indicatorLabel = indicators.find((i) => i.value === selectedIndicator)?.label ?? selectedIndicator;
+
+  return (
+    <div className="container" style={{ padding: 'var(--space-6) var(--space-4)' }}>
+      {/* Controls */}
+      <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem', alignItems: 'flex-end' }}>
+        <div>
+          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Domain</label>
+          <select
+            value={domain}
+            onChange={(e) => { setDomain(e.target.value); setSelectedIndicator(''); }}
+            style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
+          >
+            {DOMAIN_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        </div>
+        <div style={{ flex: 1, minWidth: 200 }}>
+          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Indicator</label>
+          <select
+            value={selectedIndicator}
+            onChange={(e) => setSelectedIndicator(e.target.value)}
+            style={{ width: '100%', fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
+          >
+            <option value="">— select an indicator —</option>
+            {indicators.map((i) => <option key={i.value} value={i.value}>{i.label || i.value}</option>)}
+          </select>
+        </div>
+        <div>
+          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Geography A</label>
+          <select
+            value={geoA}
+            onChange={(e) => setGeoA(e.target.value)}
+            style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
+          >
+            <option value="">— select —</option>
+            {geoIds.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+        </div>
+        <div>
+          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Geography B</label>
+          <select
+            value={geoB}
+            onChange={(e) => setGeoB(e.target.value)}
+            style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
+          >
+            <option value="">— select —</option>
+            {geoIds.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+        </div>
+      </div>
+
+      {/* Charts side by side */}
+      {selectedIndicator && (geoA || geoB) ? (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', flexWrap: 'wrap' }}>
+          <div>
+            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>{geoA || '(none selected)'}</h3>
+            {geoA && valuesA.length > 0
+              ? <RaceComparisonChart values={valuesA} indicatorLabel={indicatorLabel} />
+              : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
+          </div>
+          <div>
+            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>{geoB || '(none selected)'}</h3>
+            {geoB && valuesB.length > 0
+              ? <RaceComparisonChart values={valuesB} indicatorLabel={indicatorLabel} />
+              : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
+          </div>
+        </div>
+      ) : (
+        <p style={{ color: '#71767a', fontSize: 13 }}>
+          Select an indicator and at least one geography to view the comparison.
+        </p>
+      )}
+
+      {/* Difference table */}
+      {selectedIndicator && geoA && geoB && valuesA.length > 0 && valuesB.length > 0 && (() => {
+        const races = Array.from(new Set([...valuesA.map((v) => v.race), ...valuesB.map((v) => v.race)]));
+        return (
+          <div style={{ marginTop: '2rem' }}>
+            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>Value Comparison</h3>
+            <table style={{ borderCollapse: 'collapse', fontSize: 12, width: '100%' }}>
+              <thead>
+                <tr style={{ borderBottom: '2px solid #dfe1e2' }}>
+                  {['Race', geoA, geoB, 'Difference'].map((h) => (
+                    <th key={h} style={{ textAlign: 'left', padding: '4px 8px', color: '#71767a' }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {races.map((race) => {
+                  const a = valuesA.find((v) => v.race === race)?.value ?? null;
+                  const b = valuesB.find((v) => v.race === race)?.value ?? null;
+                  const diff = a != null && b != null ? (a - b).toFixed(2) : 'N/A';
+                  return (
+                    <tr key={race} style={{ borderBottom: '1px solid #f0f4f8' }}>
+                      <td style={{ padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: RACE_COLORS[race] ?? '#71767a' }} />
+                        {RACE_LABELS[race] ?? race}
+                      </td>
+                      <td style={{ padding: '4px 8px' }}>{a?.toFixed(2) ?? '—'}</td>
+                      <td style={{ padding: '4px 8px' }}>{b?.toFixed(2) ?? '—'}</td>
+                      <td style={{ padding: '4px 8px', color: diff !== 'N/A' && Number(diff) > 0 ? '#d54309' : Number(diff) < 0 ? '#005ea2' : undefined }}>{diff}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        );
+      })()}
+    </div>
+  );
+}

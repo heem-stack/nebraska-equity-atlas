@@ -9,37 +9,29 @@ export const metadata = {
 };
 
 type RawBill = {
-  bill_id: string;
-  bill_number: string;
+  id: string;
+  number: string;
   bill_type: string;
-  body: string;
+  chamber: string;
+  session: string;
   title: string;
-  description: string;
+  summary: string;
   status: string;
+  status_code: string;
   status_date: string;
-  last_action_date: string;
+  introduced: string;
+  sponsor: string;
+  equity_flag: boolean;
+  keywords_raw: string;
+  domains: string[];
   last_action: string;
-  equity_keyword: string;
-  keywords: string;
+  last_action_date: string;
   url: string;
 };
 
-function mapStatus(code: string): string {
-  switch (code) {
-    case '1': return 'Introduced';
-    case '2': return 'In Committee';
-    case '3': return 'Advanced';
-    case '4': return 'Signed';
-    case '5': return 'Failed';
-    case '6': return 'Failed';
-    case '7': return 'Advanced';
-    case '8': return 'Signed';
-    default:  return 'Introduced';
-  }
-}
-
-function mapDomains(keywords: string): string[] {
-  const kw = (keywords ?? '').toLowerCase();
+function inferDomains(keywordsRaw: string, existing: string[]): string[] {
+  if (existing && existing.length > 0) return existing;
+  const kw = (keywordsRaw ?? '').toLowerCase();
   const domains: string[] = [];
   if (/educat|school|teacher|student|curriculum/.test(kw)) domains.push('education');
   if (/health|medic|hospital|mental|substance|maternal/.test(kw)) domains.push('health');
@@ -49,26 +41,19 @@ function mapDomains(keywords: string): string[] {
   return domains.length > 0 ? domains : ['social_justice'];
 }
 
-function mapChamber(body: string): string {
-  if (body === 'L') return 'Nebraska Unicameral';
-  if (body === 'S') return 'U.S. Senate';
-  if (body === 'H') return 'U.S. House';
-  return 'Nebraska Unicameral';
-}
-
-const bills: Bill[] = (rawBills as RawBill[])
-  .filter((b) => b.equity_keyword === 'True' || b.equity_keyword === 'true')
+const bills: Bill[] = (rawBills as unknown as RawBill[])
+  .filter((b) => b.equity_flag === true)
   .map((b) => ({
-    id: b.bill_id,
-    number: b.bill_number,
+    id: b.id,
+    number: b.number,
     title: b.title,
-    session: '109th NE Legislature',
-    status: mapStatus(b.status),
-    domains: mapDomains(b.keywords),
-    summary: b.description || b.title,
-    introduced: b.status_date,
-    sponsor: '',
-    chamber: mapChamber(b.body),
+    session: b.session || 'Nebraska Legislature',
+    status: b.status,
+    domains: inferDomains(b.keywords_raw, b.domains),
+    summary: b.summary || b.title,
+    introduced: b.introduced || b.status_date,
+    sponsor: b.sponsor || '',
+    chamber: b.chamber,
     lastAction: b.last_action,
   }));
 

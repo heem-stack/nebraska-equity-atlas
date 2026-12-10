@@ -34,6 +34,14 @@ export default function NebraskaMap() {
         // @ts-ignore — CSS module import, no type declaration needed
         await import('maplibre-gl/dist/maplibre-gl.css');
 
+        // Required for Cloudflare Pages / static hosting: workers cannot resolve
+        // their own bundle via importScripts without an explicit URL.
+        if (typeof maplibre.setWorkerUrl === 'function') {
+          maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
+        } else {
+          (maplibre as unknown as { workerUrl: string }).workerUrl = '/maplibre-gl-csp-worker.js';
+        }
+
         // Load GeoJSON
         const res = await fetch('/data/nebraska-counties.geojson');
         const geojson: CountyGeoJSON = await res.json();

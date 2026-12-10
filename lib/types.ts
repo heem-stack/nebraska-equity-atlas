@@ -55,6 +55,8 @@ export interface IndicatorRow {
   cohens_d?: number | null;
   index_of_disparity?: number | null;
   hp2030_benchmark?: number | null;
+  rate_ratio?: number;
+  equity_gap_score?: number;
 }
 
 export interface EquityGapRow {

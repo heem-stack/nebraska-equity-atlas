@@ -1,12 +1,16 @@
 ﻿import { Suspense } from 'react';
 import StatTiles from '@/components/stat-tiles';
+import DatasetStatTiles from '@/components/dataset-stat-tiles';
 import dynamic from 'next/dynamic';
 import TopicPills from '@/components/topic-pills';
 import RaceBarChart from '@/components/race-bar-chart';
+import { getHomeStats } from '@/lib/data';
 
 const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
 
 export default function Home() {
+  const stats = getHomeStats();
+
   return (
     <main>
       <header className="page-header">
@@ -20,6 +24,15 @@ export default function Home() {
       </header>
 
       <div className="container" style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
+        {/* Dataset summary tiles: indicators, race groups, geographies, domains */}
+        <DatasetStatTiles
+          totalIndicators={stats.total_indicators}
+          raceGroups={stats.race_groups ?? 7}
+          geoUnits={stats.geo_units}
+          domains={stats.domains}
+        />
+
+        {/* Equity-gap callout tiles */}
         <StatTiles />
 
         <section>

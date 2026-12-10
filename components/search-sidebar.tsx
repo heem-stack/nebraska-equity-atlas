@@ -2,12 +2,25 @@
 
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { resolveCityToGeographies } from '@/lib/city-search';
 
-const RACES = ['Black', 'Hispanic', 'White', 'Asian', 'Native American'];
+const RACES = [
+  'Black',
+  'Hispanic',
+  'White',
+  'Asian',
+  'Native American',
+  'Native Hawaiian / Pacific Islander',
+  'Multiracial',
+];
 const CATEGORIES = ['Economics', 'Education', 'Health', 'Housing', 'Social Justice', 'Civic'];
 const GEO_TYPES = ['ZIP Code (ZCTA)', 'Census Tract', 'County', 'State'];
 
-const RACE_SLUG: Record<string, string> = { 'Native American': 'aian' };
+const RACE_SLUG: Record<string, string> = {
+  'Native American': 'aian',
+  'Native Hawaiian / Pacific Islander': 'nhpi',
+  'Multiracial': 'multiracial',
+};
 const GEO_TYPE_SLUG: Record<string, string> = {
   'ZIP Code (ZCTA)': 'zcta',
   'Census Tract': 'census_tract',
@@ -36,12 +49,25 @@ export default function SearchSidebar() {
   const searchNow = () => {
     const q = geo.trim();
     if (!q) return;
-    const url = `/results?geo=${encodeURIComponent(q)}&races=${races.map((r) => r.toLowerCase()).join(',')}&domains=${domains.join(',')}${geoType ? '&geoType=' + encodeURIComponent(geoType) : ''}`;
+    const resolved = resolveCityToGeographies(q);
+    const raceParam = `races=${races.map((r) => r.toLowerCase()).join(',')}`;
+    const domainParam = `domains=${domains.join(',')}`;
+    const geoTypeParam = geoType ? `&geoType=${encodeURIComponent(geoType)}` : '';
+    let url: string;
+    if (resolved.length === 0) {
+      // Unknown input — pass raw, let results page show no data
+      url = `/results?geo=${encodeURIComponent(q)}&${raceParam}&${domainParam}${geoTypeParam}`;
+    } else if (resolved.length === 1) {
+      url = `/results?geo=${encodeURIComponent(resolved[0])}&${raceParam}&${domainParam}${geoTypeParam}`;
+    } else {
+      // City resolves to multiple ZCTAs — pass as geos param + city label as geo
+      url = `/results?geo=${encodeURIComponent(q)}&geos=${encodeURIComponent(resolved.join(','))}&${raceParam}&${domainParam}${geoTypeParam}`;
+    }
     router.push(url);
   };
 
   const push = (next: URLSearchParams) => {
-    router.replace(`/search?${next.toString()}`);
+    router.replace(`/search?${next.toString()}`, { scroll: false });
   };
 
   const toggleRace = (val: string) => {
@@ -112,7 +138,7 @@ export default function SearchSidebar() {
             <input
               type="checkbox"
               checked={races.includes(RACE_SLUG[r] ?? r.toLowerCase())}
-              onChange={() => toggleRace(r)}
+              onChange={(e) => { e.preventDefault(); toggleRace(r); }}
             />
             {r}
           </label>
@@ -126,7 +152,7 @@ export default function SearchSidebar() {
             <input
               type="checkbox"
               checked={domains.includes(DOMAIN_SLUG[c] ?? c.toLowerCase())}
-              onChange={() => toggleDomain(c)}
+              onChange={(e) => { e.preventDefault(); toggleDomain(c); }}
             />
             {c}
           </label>

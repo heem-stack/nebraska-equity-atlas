@@ -7,11 +7,12 @@ export const metadata = {
 };
 
 interface Props {
-  searchParams: { geo?: string; races?: string; domains?: string; geoType?: string };
+  searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string };
 }
 
 export default function ResultsPage({ searchParams }: Props) {
-  const { geo = '', races = 'black,white', domains = '', geoType = '' } = searchParams;
+  const { geo = '', geos = '', races = 'black,white', domains = '', geoType = '' } = searchParams;
+  const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
 
   return (
     <main>
@@ -26,6 +27,7 @@ export default function ResultsPage({ searchParams }: Props) {
       </header>
       <ResultsClient
         geo={geo}
+        geos={geosArray}
         races={races.split(',').filter(Boolean)}
         domains={domains ? domains.split(',').filter(Boolean) : []}
         geoType={geoType}
