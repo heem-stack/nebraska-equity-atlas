@@ -27,7 +27,7 @@ export type UnitCompatibility = 'compatible' | 'mixed_units' | 'unknown';
 export type IndicatorDirection = 'higher_better' | 'lower_better' | 'neutral';
 
 export interface DirectionalEquityGap {
-  disadvantage_ratio: number; // >1 = Black disadvantaged, <1 = at parity or better
+  disadvantage_ratio: number | null; // >1 = Black disadvantaged, <1 = at parity or better; null = cannot compute (zero denominator or neutral direction)
   absolute_gap: number;       // black - white (raw units)
   pct_gap: number;            // ((black - white) / |white|) * 100
   direction: IndicatorDirection;
@@ -173,17 +173,96 @@ export function computeDirectionalEquityGap(
     ? (absolute_gap / Math.abs(whiteValue)) * 100
     : 0;
 
-  let disadvantage_ratio: number;
+  let disadvantage_ratio: number | null;
   if (direction === 'lower_better') {
-    disadvantage_ratio = whiteValue > 0 ? blackValue / whiteValue : 0;
+    // CR-L1: return null when white denominator is 0 — division would produce Infinity/NaN, not parity
+    disadvantage_ratio = whiteValue > 0 ? blackValue / whiteValue : null;
   } else if (direction === 'higher_better') {
-    disadvantage_ratio = blackValue > 0 ? whiteValue / blackValue : 0;
+    // CR-L1: return null when black denominator is 0
+    disadvantage_ratio = blackValue > 0 ? whiteValue / blackValue : null;
   } else {
-    // neutral: raw Black/White ratio
-    disadvantage_ratio = whiteValue > 0 ? blackValue / whiteValue : 0;
+    // CR-M4: neutral direction is ambiguous — callers should resolve direction via
+    // getIndicatorDirection() before calling this function; return null so neutral
+    // indicators are excluded from aggregate scores rather than treated as lower_better
+    disadvantage_ratio = null;
   }
 
   return { disadvantage_ratio, absolute_gap, pct_gap, direction };
+}
+
+// ─── Multi-group: Index of Disparity ────────────────────────────────────────
+
+/**
+ * Compute the Index of Disparity (IoD) across all racial/ethnic groups.
+ *
+ * Definition (Harper & Lynch 2005; AHRQ NHDR 2023 Technical Notes §2.3):
+ *   IoD = (1/k) × Σ_{i=1}^{k} |R_i − R_ref| / R_ref × 100
+ *
+ * Where:
+ *   k     = number of comparison groups with valid (non-suppressed) data
+ *   R_i   = value for comparison group i
+ *   R_ref = reference group value (typically White)
+ *
+ * Interpretation:
+ *   0   = perfect equity across all groups
+ *   50  = groups are on average 50% away from the reference rate
+ *   100+ = severe multi-group disparity
+ *
+ * Statistical note (Bruce/Gedeck practical-statistics, Ch. 3):
+ *   Analogous to between-group variance in ANOVA but on a normalised
+ *   0–100 percent-of-reference scale, making it directly interpretable
+ *   in a policy context — unlike the raw F-statistic from ANOVA.
+ */
+export function computeIndexOfDisparity(
+  groupValues: Record<string, number | null>,
+  referenceGroup: string,
+): number | null {
+  const refValue = groupValues[referenceGroup];
+  if (refValue == null || refValue === 0) return null;
+
+  const comparisons = Object.entries(groupValues).filter(
+    ([g, v]) => g !== referenceGroup && v != null,
+  ) as [string, number][];
+
+  if (comparisons.length === 0) return null;
+
+  const sumDeviations = comparisons.reduce(
+    (acc, [, v]) => acc + Math.abs(v - refValue) / Math.abs(refValue),
+    0,
+  );
+
+  return Math.round((sumDeviations / comparisons.length) * 1000) / 10; // 1 decimal, % units
+}
+
+/**
+ * Find the group furthest from equity relative to the reference group.
+ * "Worst" = highest direction-adjusted ratio (>1 means disadvantaged).
+ */
+export function findWorstGroup(
+  groupValues: Record<string, number | null>,
+  referenceGroup: string,
+  direction: IndicatorDirection,
+): { group: string; ratio: number } | null {
+  const refValue = groupValues[referenceGroup];
+  if (refValue == null || refValue === 0) return null;
+
+  let worstGroup: string | null = null;
+  let worstRatio = -Infinity;
+
+  for (const [group, value] of Object.entries(groupValues)) {
+    if (group === referenceGroup || value == null) continue;
+    const ratio =
+      direction === 'higher_better'
+        ? value > 0 ? refValue / value : Infinity
+        : refValue !== 0 ? value / refValue : Infinity;
+    if (ratio > worstRatio) {
+      worstRatio = ratio;
+      worstGroup = group;
+    }
+  }
+
+  if (!worstGroup || !isFinite(worstRatio)) return null;
+  return { group: worstGroup, ratio: Math.round(worstRatio * 100) / 100 };
 }
 
 // ─── STAT-BUG-3: Suppression rules ──────────────────────────────────────────
@@ -385,7 +464,7 @@ export function computeEquityGapScore(
   white: IndicatorRow,
   direction: IndicatorDirection = 'neutral',
   hp2030?: Record<string, HP2030Row>
-): number {
+): number | null {
   // Resolve direction from per-indicator map when neutral/unspecified
   const resolvedDirection: IndicatorDirection =
     direction === 'neutral'
@@ -395,7 +474,9 @@ export function computeEquityGapScore(
   // Suppress check — cannot score suppressed values
   const blackSupp = shouldSuppress(black);
   const whiteSupp = shouldSuppress(white);
-  if (blackSupp.suppressed || whiteSupp.suppressed) return 0;
+  // CR-M3: return null for suppressed pairs — score 0 is indistinguishable from true parity;
+  // null allows aggregates to exclude these pairs rather than dragging the average toward 0
+  if (blackSupp.suppressed || whiteSupp.suppressed) return null;
 
   const bVal = black.value!;
   const wVal = white.value!;
@@ -403,9 +484,12 @@ export function computeEquityGapScore(
   // Component 1: Directional disadvantage ratio (weight 0.50)
   let comp1: number | null = null;
   const compat = validateUnitCompatibility(black, white);
-  if (compat === 'compatible' && wVal !== 0) {
+  if (compat !== 'mixed_units') {
     const { disadvantage_ratio } = computeDirectionalEquityGap(bVal, wVal, resolvedDirection);
-    comp1 = ratioToScore(disadvantage_ratio);
+    // disadvantage_ratio is null when denominator is 0 (CR-L1) or direction is neutral (CR-M4)
+    if (disadvantage_ratio !== null) {
+      comp1 = ratioToScore(disadvantage_ratio);
+    }
   }
 
   // Component 2: Cohen's d (weight 0.30)

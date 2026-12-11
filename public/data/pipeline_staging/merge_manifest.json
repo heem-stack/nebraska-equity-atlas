@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-10",
+  "total_staging_files": 3,
+  "total_valid_rows": 344,
+  "files": {
+    "forkB_economic.json": {
+      "total_rows": 191,
+      "valid_rows": 151,
+      "invalid_rows": 40,
+      "warnings": [],
+      "indicator_ids": [
+        "nea.business_ownership_per_100lf",
+        "nea.median_hourly_wages_25_64",
+        "nea.poverty_children_5to17",
+        "nea.poverty_children_lt5",
+        "nea.poverty_deep_150pct",
+        "nea.unemployment_rate",
+        "nea.working_poor_rate",
+        "nea.working_poor_rate_150pct"
+      ],
+      "merge_ready": false
+    },
+    "forkD_edu_crim.json": {
+      "total_rows": 70,
+      "valid_rows": 65,
+      "invalid_rows": 5,
+      "warnings": [],
+      "indicator_ids": [
+        "criminal_justice.arrest_representation_ratio_black",
+        "criminal_justice.arrest_share_race",
+        "criminal_justice.jail_disparity_ratio_black_white",
+        "criminal_justice.jail_rate_per100k_race",
+        "criminal_justice.juvenile_probation_revocation_rate_race",
+        "criminal_justice.juvenile_probation_share_race",
+        "education.preschool_enrollment_race",
+        "education.school_discipline_rate_race"
+      ],
+      "merge_ready": false
+    },
+    "forkE_demographics.json": {
+      "total_rows": 128,
+      "valid_rows": 128,
+      "invalid_rows": 0,
+      "warnings": [],
+      "indicator_ids": [
+        "demographics.nativity_foreign_born_share",
+        "demographics.pep_pct_65plus_by_race",
+        "demographics.pep_pct_under18_by_race",
+        "demographics.pep_population_share",
+        "demographics.pep_population_total",
+        "demographics.sahie_uninsured_by_race"
+      ],
+      "merge_ready": true
+    }
+  },
+  "pending_forks": [
+    "forkA_health.json",
+    "forkC_housing.json"
+  ],
+  "merge_ready": false,
+  "notes": "forkA and forkC still running; re-validate when complete before final merge"
+}

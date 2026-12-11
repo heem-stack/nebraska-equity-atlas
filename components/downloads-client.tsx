@@ -23,6 +23,7 @@ type DownloadsMeta = {
 
 type ExportRow = {
   indicator_id: string;
+  indicator_name: string;
   domain: string;
   geography_id: string;
   race_group: string;
@@ -42,6 +43,9 @@ const FILE_DOMAIN_MAP: Record<string, string> = {
   '/data/geo_indicators_economics__occupational_segregation.json': 'economics',
   '/data/geo_indicators_economics__wages_15_hr_min.json': 'economics',
   '/data/geo_indicators_zcta.json': 'zcta',
+  '/data/geo_indicators_zcta_economics.json': 'zcta',
+  '/data/geo_indicators_zcta_housing.json': 'zcta',
+  '/data/geo_indicators_zcta_indicators.json': 'zcta',
   '/data/geo_indicators_social_justice.json': 'social_justice',
   '/data/geo_indicators_health_expanded.json': 'health',
   '/data/geo_indicators_education_kidscount.json': 'education',
@@ -72,10 +76,12 @@ function getRowDomain(file: string, indicatorId: string): string {
 }
 
 function mapRaw(raw: RawRow, domain: string): ExportRow {
+  const id = raw.indicator_id ?? raw.indicator ?? '';
   const yr = typeof raw.year === 'string' ? parseInt(raw.year, 10) : (raw.year ?? 0);
   const rawVal = typeof raw.value === 'string' ? parseFloat(raw.value) : raw.value;
   return {
-    indicator_id: raw.indicator_id ?? raw.indicator ?? '',
+    indicator_id: id,
+    indicator_name: formatLabel(id),
     domain,
     geography_id: raw.geo_code_long ?? '',
     race_group: raw.raceth ?? '',
@@ -92,9 +98,13 @@ const DOMAIN_LABELS: Record<string, string> = {
   social_justice: 'Social Justice',
   population: 'Population',
   civic: 'Civic',
+  zcta: 'ZCTA / ZIP',
+  demographics: 'Demographics',
+  criminal_justice: 'Criminal Justice',
+  other: 'Other',
 };
 
-const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'population', 'civic'];
+const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'zcta', 'population', 'civic'];
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;
@@ -122,8 +132,17 @@ export default function DownloadsClient() {
   useEffect(() => {
     fetch('/data/downloads_meta.json')
       .then((r) => r.json())
-      .then((data: DownloadsMeta) => {
-        setMeta(data);
+      .then((raw: DownloadsMeta) => {
+        // BUG-H8: Filter out test/placeholder datasets (IDs starting with nea_test or testing)
+        const indicators = raw.indicators.filter(
+          (i) => !/^(nea_test|testing)/i.test(i.id)
+        );
+        setMeta({
+          ...raw,
+          indicators,
+          totalIndicators: indicators.length,
+          totalRows: indicators.reduce((sum, i) => sum + i.rowCount, 0),
+        });
         setLoading(false);
       })
       .catch(() => setLoading(false));
@@ -178,9 +197,9 @@ export default function DownloadsClient() {
 
       const suffix = activeDomain !== 'all' ? `-${activeDomain}` : '';
       if (format === 'csv') {
-        const headers = ['indicator_id', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(',')
+          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(',')
         );
         triggerDownload(
           new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
@@ -196,7 +215,7 @@ export default function DownloadsClient() {
           if (s == null) return '';
           return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         };
-        const cols = ['indicator_id', 'domain', 'geography_id', 'race_group', 'value', 'year'] as const;
+        const cols = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'] as const;
         const headerRow = `<Row>${cols.map((c) => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('')}</Row>`;
         const dataRows = exportRows.map((r) =>
           `<Row>${cols.map((c) => {

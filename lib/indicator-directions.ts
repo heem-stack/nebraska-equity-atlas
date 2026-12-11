@@ -198,6 +198,444 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'social_justice.nibrs_offenders_share_race': 'lower_better',
   // Victim share by race (NIBRS): lower = better (victimization is harm)
   'social_justice.nibrs_victims_share_race': 'lower_better',
+
+  // ── Legacy date-suffixed nea_* indicators (geo_indicators_other.json, workforce, etc.) ──
+  // Employment rate: higher = better
+  'nea_employment_20220725': 'higher_better',
+  // Median wages: higher = better
+  'nea_wages_median_20221021': 'higher_better',
+  // Share earning above $15/hr: higher = better
+  'nea_wages_15hr_20221122': 'higher_better',
+  // Business ownership count/rate: higher = better
+  'nea_business_ownership_20230111': 'higher_better',
+  // Business revenue per firm: higher = better
+  'nea_business_revenue_20230111_16ce93d': 'higher_better',
+  // Occupational segregation index: lower = better (less segregation)
+  'nea_occupation_segregation_20220718': 'lower_better',
+  // Working poor rate: lower = better
+  'nea_working_poor_20221207': 'lower_better',
+  // Workforce participation rate: higher = better
+  'nea_workforce_20220729': 'higher_better',
+  // Air pollution index: lower = better
+  'nea_air_pollution_20230309': 'lower_better',
+  // Automation risk score: lower = better (less risk of job displacement)
+  'nea_automation_risk_20230705': 'lower_better',
+  // Vehicle access rate: higher = better (mobility)
+  'nea_car_access_20230113': 'higher_better',
+  // Disconnected youth (not in school or work): lower = better
+  'nea_disconnected_youth_20230120': 'lower_better',
+  // Diversity index: higher = better (more inclusive community)
+  'nea_diversity_index_20230109': 'higher_better',
+  // Rent burden rate: lower = better (less housing cost stress)
+  'nea_eliminate_rent_burden_20221027': 'lower_better',
+  // Future-ready jobs percentage: higher = better (high-wage, high-demand)
+  'nea_future_ready_jobs_20230814': 'higher_better',
+  // Income growth rate: higher = better
+  'nea_income_growth_20230405': 'higher_better',
+  // Income inequality (Gini-type): lower = better
+  'nea_income_inequality_20221118': 'lower_better',
+  // Job & GDP growth: higher = better
+  'nea_job_and_gdp_growth_20230104': 'higher_better',
+  // Job & wage growth: higher = better
+  'nea_job_and_wage_growth_20230316': 'higher_better',
+  // Lead exposure risk index: lower = better
+  'nea_lead_exposure_20251209': 'lower_better',
+  // Median age: demographic baseline
+  'nea_median_age_20221117': 'lower_better',
+  // Neighborhood poverty rate: lower = better
+  'nea_neighborhood_poverty_20230105': 'lower_better',
+  // Share of people of color: demographic baseline
+  'nea_people_of_color_20230621': 'lower_better',
+  // Population growth rate: higher = better (community vitality)
+  'nea_population_growth_20230523': 'higher_better',
+  // Race/ethnicity share: demographic baseline
+  'nea_race_ethnicity_20230308': 'lower_better',
+  // Racial equity in income index: higher = better (closer parity)
+  'nea_racial_equity_in_income_20230418': 'higher_better',
+  // Racial generation gap index: lower = better (smaller gap)
+  'nea_racial_generation_gap_20230302': 'lower_better',
+  // Toxic/flood risk index: lower = better
+  'nea_toxic_flood_risk': 'lower_better',
+  // Tree canopy coverage: higher = better (environmental equity)
+  'nea_tree_canopy_20250730': 'higher_better',
+  // Unemployment rate: lower = better
+  'nea_unemployment_20230110': 'lower_better',
+  // Urban heat island index: lower = better
+  'nea_urban_heating_20250925': 'lower_better',
+  // Commute time (note: triple-m typo in source ID): lower = better
+  'nea_commmute_time_20221117': 'lower_better',
+  // Poverty rate (legacy): lower = better
+  'nea_poverty_20230303': 'lower_better',
+  // Housing cost burden rate: lower = better
+  'nea_housing_burden_20230113': 'lower_better',
+  // Housing precarity index: lower = better
+  'nea_housing_precarity_20250606': 'lower_better',
+  // Chronic absenteeism rate: lower = better
+  'nea_chronic_absenteeism_20250806': 'lower_better',
+  // Educational attainment level: higher = better
+  'nea_educational_attainment_20230217': 'higher_better',
+  // School discipline rate: lower = better
+  'nea_school_discipline_20250206': 'lower_better',
+  // School poverty share: lower = better
+  'nea_school_poverty_20230103': 'lower_better',
+
+  // ── Juvenile justice 2025 (nea_jj_*) ────────────────────────────────────
+  // Adult court referral rate: lower = better (less system involvement)
+  'nea_jj_adult_court_2025': 'lower_better',
+  // Legal counsel access rate: higher = better (equity in representation)
+  'nea_jj_counsel_2025': 'higher_better',
+  // Petition filing rate: lower = better (less formal processing)
+  'nea_jj_petitions_2025': 'lower_better',
+  // Probation activity rate: lower = better
+  'nea_jj_probation_activity_2025': 'lower_better',
+  // Recidivism rate: lower = better
+  'nea_jj_recidivism_2025': 'lower_better',
+
+  // ── Health wonder (CDC WONDER mortality) ─────────────────────────────────
+  // All-cause mortality rate: lower = better (HP2030 DH-01)
+  'nea_health_wonder_mortality_allcause': 'lower_better',
+
+  // ── Health expanded (County Health Rankings) ─────────────────────────────
+  // Age-adjusted mortality rate: lower = better
+  'nea_health_chr_age_adjusted_mortality': 'lower_better',
+  // Average grade performance (academic): higher = better
+  'nea_health_chr_average_grade_performance': 'higher_better',
+  // Child mortality rate: lower = better (HP2030 MICH-01)
+  'nea_health_chr_child_mortality_rate': 'lower_better',
+  // Children in poverty: lower = better
+  'nea_health_chr_children_in_poverty': 'lower_better',
+  // Drive alone to work: lower = better (transit equity)
+  'nea_health_chr_drive_alone': 'lower_better',
+  // Drug overdose mortality rate: lower = better (HP2030 DH-05)
+  'nea_health_chr_drug_overdose_mortality_rate': 'lower_better',
+  // Firearm fatalities rate: lower = better
+  'nea_health_chr_firearm_fatalities_rate': 'lower_better',
+  // Homicide rate: lower = better
+  'nea_health_chr_homicide_rate': 'lower_better',
+  // Household income (CHR): higher = better
+  'nea_health_chr_household_income': 'higher_better',
+  // Infant mortality rate: lower = better (HP2030 MICH-04)
+  'nea_health_chr_infant_mortality_rate': 'lower_better',
+  // Injury death rate: lower = better
+  'nea_health_chr_injury_death_rate': 'lower_better',
+  // Low birth weight rate: lower = better
+  'nea_health_chr_lbw': 'lower_better',
+  // Life expectancy (CHR): higher = better
+  'nea_health_chr_life_expectancy': 'higher_better',
+  // Motor vehicle mortality rate: lower = better
+  'nea_health_chr_mv_mortality_rate': 'lower_better',
+  // Preventable hospitalization rate: lower = better (HP2030 AHS-11)
+  'nea_health_chr_preventable_hosp_rate': 'lower_better',
+  // Cancer screening rate: higher = better (HP2030 C-02)
+  'nea_health_chr_screened': 'higher_better',
+  // Suicide rate: lower = better (HP2030 MHMD-01)
+  'nea_health_chr_suicide_rate': 'lower_better',
+  // Teen birth rate: lower = better (HP2030 FP-08)
+  'nea_health_chr_teen_birth_rate': 'lower_better',
+  // Vaccination rate: higher = better (HP2030 IID-12)
+  'nea_health_chr_vaccinated': 'higher_better',
+  // Years of potential life lost rate: lower = better
+  'nea_health_chr_ypll_rate': 'lower_better',
+  // Cost barrier to care: lower = better
+  'nea_health_cost_barrier_care': 'lower_better',
+  // Current smoking rate: lower = better (HP2030 TU-01)
+  'nea_health_current_smoking': 'lower_better',
+  // Diabetes prevalence: lower = better (HP2030 D-01)
+  'nea_health_diabetes': 'lower_better',
+  // Fair/poor self-rated health: lower = better
+  'nea_health_fair_poor_health': 'lower_better',
+  // Homicide rate: lower = better
+  'nea_health_homicide': 'lower_better',
+  // Low birth weight prevalence: lower = better
+  'nea_health_low_birth_weight': 'lower_better',
+  // No personal doctor: lower = better (less care access gap)
+  'nea_health_no_personal_doctor': 'lower_better',
+  // Physical inactivity rate: lower = better (HP2030 PA-01)
+  'nea_health_no_physical_activity': 'lower_better',
+  // Obesity rate: lower = better (HP2030 NWS-03)
+  'nea_health_obesity': 'lower_better',
+  // Poor mental health days: lower = better
+  'nea_health_poor_mental_health': 'lower_better',
+  // Preterm birth rate: lower = better (HP2030 MICH-25)
+  'nea_health_preterm_birth': 'lower_better',
+  // Suicide rate: lower = better
+  'nea_health_suicide': 'lower_better',
+  // Uninsured rate: lower = better
+  'nea_health_uninsured': 'lower_better',
+  // Unintentional injury death rate: lower = better
+  'nea_health_unintentional_injury': 'lower_better',
+
+  // ── BRFSS nea_health_brfss_* indicators ──────────────────────────────────
+  // Age: demographic baseline
+  'nea_health_brfss_age': 'lower_better',
+  // Alcohol consumption: lower = better
+  'nea_health_brfss_alcohol_consumption': 'lower_better',
+  // Arthritis prevalence: lower = better
+  'nea_health_brfss_arthritis': 'lower_better',
+  // Asthma prevalence: lower = better (HP2030 RD-04)
+  'nea_health_brfss_asthma': 'lower_better',
+  // Binge drinking rate: lower = better
+  'nea_health_brfss_binge_drinking': 'lower_better',
+  // Overweight/obese share (BMI): lower = better
+  'nea_health_brfss_bmi_categories': 'lower_better',
+  // Cardiovascular disease prevalence: lower = better (HP2030 HDS-01)
+  'nea_health_brfss_cardiovascular_disease': 'lower_better',
+  // Cholesterol screening rate: higher = better (preventive care)
+  'nea_health_brfss_cholesterol_checked': 'higher_better',
+  // High cholesterol prevalence: lower = better
+  'nea_health_brfss_cholesterol_high': 'lower_better',
+  // COPD prevalence: lower = better (HP2030 RD-01)
+  'nea_health_brfss_copd': 'lower_better',
+  // Current smoking rate: lower = better
+  'nea_health_brfss_current_smoker_status': 'lower_better',
+  // Depression prevalence: lower = better (HP2030 MHMD-07)
+  'nea_health_brfss_depression': 'lower_better',
+  // Diabetes prevalence: lower = better
+  'nea_health_brfss_diabetes': 'lower_better',
+  // Disability prevalence: lower = better
+  'nea_health_brfss_disability_status': 'lower_better',
+  // E-cigarette use rate: lower = better
+  'nea_health_brfss_e-cigarette_use': 'lower_better',
+  // Education attainment (BRFSS): higher = better
+  'nea_health_brfss_education': 'higher_better',
+  // Employment rate (BRFSS): higher = better
+  'nea_health_brfss_employment': 'higher_better',
+  // Physical exercise rate: higher = better (HP2030 PA-01)
+  'nea_health_brfss_exercise': 'higher_better',
+  // Fair/poor health rate: lower = better
+  'nea_health_brfss_fair_or_poor_health': 'lower_better',
+  // Flu vaccination rate: higher = better (HP2030 IID-12)
+  'nea_health_brfss_flu_shot': 'higher_better',
+  // Fruit consumption rate: higher = better (HP2030 NWS-07)
+  'nea_health_brfss_fruit_consumption': 'higher_better',
+  // Health care cost barrier: lower = better
+  'nea_health_brfss_health_care_cost': 'lower_better',
+  // Health care coverage rate: higher = better
+  'nea_health_brfss_health_care_coverage': 'higher_better',
+  // Healthy days per month: higher = better
+  'nea_health_brfss_healthy_days': 'higher_better',
+  // Hearing difficulty prevalence: lower = better
+  'nea_health_brfss_hearing': 'lower_better',
+  // Heavy drinking rate: lower = better
+  'nea_health_brfss_heavy_drinking': 'lower_better',
+  // High blood pressure prevalence: lower = better (HP2030 HDS-05)
+  'nea_health_brfss_high_blood_pressure': 'lower_better',
+  // HIV testing rate: higher = better (HP2030 HIVAIDS-01)
+  'nea_health_brfss_hiv_test': 'higher_better',
+  // Income level (BRFSS): higher = better
+  'nea_health_brfss_income': 'higher_better',
+  // Kidney disease prevalence: lower = better
+  'nea_health_brfss_kidney': 'lower_better',
+  // Had routine checkup: higher = better (preventive care access)
+  'nea_health_brfss_last_checkup': 'higher_better',
+  // Marital status: demographic baseline
+  'nea_health_brfss_marital_status': 'lower_better',
+  // Number of children: demographic baseline
+  'nea_health_brfss_number_of_children': 'lower_better',
+  // Other cancer prevalence: lower = better
+  'nea_health_brfss_other_cancer': 'lower_better',
+  // Overall/general health (% good or better): higher = better
+  'nea_health_brfss_overall_health': 'higher_better',
+  // Has personal care provider: higher = better (HP2030 AHS-06)
+  'nea_health_brfss_personal_care_provider': 'higher_better',
+  // Pneumonia vaccination rate: higher = better (HP2030 IID-07)
+  'nea_health_brfss_pneumonia_vaccination': 'higher_better',
+  // Sex: demographic baseline
+  'nea_health_brfss_sex': 'lower_better',
+  // Skin cancer prevalence: lower = better
+  'nea_health_brfss_skin_cancer': 'lower_better',
+  // Smokeless tobacco use: lower = better
+  'nea_health_brfss_smokeless_tobacco': 'lower_better',
+  // Smoker status: lower = better
+  'nea_health_brfss_smoker_status': 'lower_better',
+  // Under-65 insurance coverage rate: higher = better
+  'nea_health_brfss_under_65_coverage': 'higher_better',
+  // Vegetable consumption rate: higher = better (HP2030 NWS-07)
+  'nea_health_brfss_vegetable_consumption': 'higher_better',
+  // Veteran status: demographic baseline
+  'nea_health_brfss_veteran_status': 'lower_better',
+
+  // ── Housing expanded ─────────────────────────────────────────────────────
+  // CHAS housing cost burden rate: lower = better
+  'nea_housing_chas_cost_burden': 'lower_better',
+  // Eviction filing rate: lower = better
+  'nea_housing_eviction_filings': 'lower_better',
+  // PIT homelessness count/rate: lower = better
+  'nea_housing_homeless_pit': 'lower_better',
+  // Omaha homeownership rate: higher = better (wealth-building)
+  'nea_housing_omaha_homeownership': 'higher_better',
+  // Permanent supportive housing occupancy rate: higher = better
+  'nea_housing_psh_occupancy': 'higher_better',
+
+  // ── Education expanded ───────────────────────────────────────────────────
+  // College continuation rate: higher = better (HP2030 EMC-01)
+  'nea_education_college_continuation': 'higher_better',
+  // Discipline/suspension rate: lower = better
+  'nea_education_discipline_rate': 'lower_better',
+  // 4-year graduation rate: higher = better (HP2030 EMC-02)
+  'nea_education_graduation_4yr': 'higher_better',
+  // HS cohort graduation rate: higher = better
+  'nea_education_hs_cohort_grad_rate': 'higher_better',
+  // NAEP Black-White achievement gap: lower = better (smaller gap = more equity)
+  'nea_education_naep_bw_gap': 'lower_better',
+  // NAEP Grade 4 Reading mean score: higher = better
+  'nea_education_naep_reading_g4_mean': 'higher_better',
+  // NAEP Grade 4 Reading proficiency rate: higher = better
+  'nea_education_naep_reading_g4_proficient': 'higher_better',
+  // NAEP Grade 8 Reading mean score: higher = better
+  'nea_education_naep_reading_g8_mean': 'higher_better',
+  // NAEP Grade 8 Reading proficiency rate: higher = better
+  'nea_education_naep_reading_g8_proficient': 'higher_better',
+  // NSCAS proficiency rate: higher = better
+  'nea_education_nscas_proficiency': 'higher_better',
+  // Postsecondary graduation at 150% time: higher = better (HP2030 EMC-04)
+  'nea_education_postsec_grad150': 'higher_better',
+
+  // ── Economics nea_economics_* (full coverage pipeline) ───────────────────
+  // Business ownership rate: higher = better (SBA/ABS methodology)
+  'nea_economics_business_ownership': 'higher_better',
+  // Disconnected youth rate: lower = better
+  'nea_economics_disconnected_youth': 'lower_better',
+  // Future-ready jobs percentage: higher = better
+  'nea_economics_future_ready_jobs': 'higher_better',
+  // Income growth rate: higher = better
+  'nea_economics_income_growth': 'higher_better',
+  // Income inequality index: lower = better
+  'nea_economics_income_inequality': 'lower_better',
+  // Job & GDP growth: higher = better
+  'nea_economics_job_and_gdp_growth': 'higher_better',
+  // Job & wage growth: higher = better
+  'nea_economics_job_and_wage_growth': 'higher_better',
+  // Neighborhood poverty rate: lower = better
+  'nea_economics_neighborhood_poverty': 'lower_better',
+  // Poverty rate: lower = better
+  'nea_economics_poverty': 'lower_better',
+  // Racial equity in income index: higher = better (closer parity)
+  'nea_economics_racial_equity_in_income': 'higher_better',
+  // School poverty share: lower = better
+  'nea_economics_school_poverty': 'lower_better',
+  // Unemployment rate: lower = better
+  'nea_economics_unemployment': 'lower_better',
+  // Workforce participation rate: higher = better
+  'nea_economics_workforce': 'higher_better',
+  // Working poor rate: lower = better
+  'nea_economics_working_poor': 'lower_better',
+  // Quarterly earnings (QWI): higher = better
+  'nea_economics_quarterly_earnings_qwi': 'higher_better',
+  // Unbanked households rate: lower = better (HP2030 STR-01)
+  'nea_economics_unbanked_households': 'lower_better',
+  // SNAP takeup rate: lower = better (reflects poverty/need)
+  'nea_economics_snap_takeup': 'lower_better',
+
+  // ── Demographics ─────────────────────────────────────────────────────────
+  // Disability/SPED enrollment share: lower = better
+  'nea_demographics_disability_sped_2425': 'lower_better',
+  // School enrollment: demographic baseline
+  'nea_demographics_enrollment_2025': 'lower_better',
+  // PEP population estimate: demographic baseline
+  'nea_demographics_pep_population': 'lower_better',
+  // Internet access rate: higher = better (digital equity, HP2030 HC-10)
+  'nea_demographics_internet_access': 'higher_better',
+  // SAHIE uninsured 2023: lower = better
+  'nea_demographics_sahie_2023': 'lower_better',
+  // School mobility rate: lower = better (stability = better outcomes)
+  'nea_demographics_school_mobility_2024': 'lower_better',
+  // Disability rate (ACS 2024): lower = better
+  'nea_disability_pct_acs_2024': 'lower_better',
+
+  // ── ZCTA ZIP-level indicators ─────────────────────────────────────────────
+  // Bachelor's degree or higher rate (ZCTA): higher = better
+  'acs_edu_bachelors_zcta': 'higher_better',
+  // Homeownership rate (ZCTA): higher = better
+  'acs_homeownership_zcta': 'higher_better',
+  // Median household income (ZCTA): higher = better
+  'acs_mhi_zcta': 'higher_better',
+  // No internet access rate (ZCTA): lower = better
+  'acs_no_internet_zcta': 'lower_better',
+  // Poverty rate (ZCTA): lower = better
+  'acs_poverty_zcta': 'lower_better',
+  // Renter-occupied rate (ZCTA): lower = better (less forced renting)
+  'acs_renter_rate_zcta': 'lower_better',
+  // SNAP households share (ZCTA): lower = better
+  'acs_snap_zcta': 'lower_better',
+  // Racial composition share (ZCTA): demographic baseline
+  'acs_racial_composition_zcta': 'lower_better',
+  // Black share of childcare users (ZCTA): demographic baseline
+  'childcare_black_share_zcta': 'lower_better',
+  // Childcare capacity per 100 children under 5: higher = better
+  'childcare_capacity_per_100_under5_zcta': 'higher_better',
+  // COI30 employment opportunity index: higher = better
+  'coi30_employment_opp_zcta': 'higher_better',
+  // COI30 employment rate: higher = better
+  'coi30_employment_rate_zcta': 'higher_better',
+  // COI30 health resources index: higher = better
+  'coi30_health_resources_zcta': 'higher_better',
+  // COI30 housing quality index: higher = better
+  'coi30_housing_quality_zcta': 'higher_better',
+  // COI30 housing quality quintile: higher = better
+  'coi30_housing_quintile_zcta': 'higher_better',
+  // COI30 income level index: higher = better
+  'coi30_income_level_zcta': 'higher_better',
+  // COI30 income quintile: higher = better
+  'coi30_income_quintile_zcta': 'higher_better',
+  // COI30 lead exposure index: lower = better (less exposure)
+  'coi30_lead_exposure_zcta': 'lower_better',
+  // COI30 school proficiency index: higher = better
+  'coi30_school_proficiency_zcta': 'higher_better',
+  // COI30 wealth level index: higher = better
+  'coi30_wealth_level_zcta': 'higher_better',
+  // FDIC bank offices per 10k (financial access): higher = better
+  'fdic_bank_offices_per_10k_zcta': 'higher_better',
+  // Omaha code violations per 10k: lower = better (neighborhood quality)
+  'omaha_code_violations_per_10k_zcta': 'lower_better',
+
+  // ── Social Justice nea_sj_* indicators ───────────────────────────────────
+  // Poverty share indicators: lower = better
+  'nea_sj_acs_pct_child_poverty': 'lower_better',
+  'nea_sj_acs_pct_deep_poverty': 'lower_better',
+  'nea_sj_acs_pct_elder_poverty': 'lower_better',
+  'nea_sj_acs_pct_poverty': 'lower_better',
+  'nea_sj_acs_pct_poverty_60plus': 'lower_better',
+  // HUD AFFH tenant share in subsidized housing: lower = better (less overrepresentation)
+  'nea_sj_affh_tenants_all_programs': 'lower_better',
+  'nea_sj_affh_tenants_other_multifamily': 'lower_better',
+  'nea_sj_affh_tenants_project_based_section_8': 'lower_better',
+  'nea_sj_affh_tenants_public_housing': 'lower_better',
+  // ALICE threshold (asset limited, income constrained): lower = better
+  'nea_sj_alice_pct_below_threshold': 'lower_better',
+  // Incarceration rate per 100k: lower = better
+  'nea_sj_bjs_incarceration_rate_per100k': 'lower_better',
+  // Eviction filing rate: lower = better
+  'nea_sj_eviction_filing_rate': 'lower_better',
+  // Food access score: higher = better (more access = less food desert)
+  'nea_sj_food_access': 'higher_better',
+  // Jail population 2024: lower = better
+  'nea_sj_jail_population_2024': 'lower_better',
+  // Juvenile justice indicators: lower = better
+  'nea_sj_jj_motions_revoke_per100': 'lower_better',
+  'nea_sj_jj_placed_out_home_per100': 'lower_better',
+  'nea_sj_jj_probation_length_months': 'lower_better',
+  'nea_sj_jj_probation_revoked_per100': 'lower_better',
+  'nea_sj_jj_recidivism_rate': 'lower_better',
+  // Satisfactory/successful release rate: higher = better
+  'nea_sj_jj_satisfactory_release_per100': 'higher_better',
+  // Missing persons count: lower = better
+  'nea_sj_missing_persons_count': 'lower_better',
+  // NEOC discrimination charges: lower = better (fewer filed = less discrimination)
+  'nea_sj_neoc_charges_color': 'lower_better',
+  'nea_sj_neoc_charges_race': 'lower_better',
+  'nea_sj_neoc_charges_total': 'lower_better',
+  // Parole revocation rate: lower = better
+  'nea_sj_parole_revocation_rate': 'lower_better',
+  'nea_sj_parole_revocation_rate_pooled': 'lower_better',
+  // PIT homelessness: lower = better
+  'nea_sj_pit_homelessness_count': 'lower_better',
+  'nea_sj_pit_homelessness_rate_per10k': 'lower_better',
+  // SNAP takeup indicators: lower = better (reflects poverty context)
+  'nea_sj_snap_takeup_proxy': 'lower_better',
+  'nea_sj_snap_takeup_rate': 'lower_better',
+  // Traffic stop disparity index: lower = better (less racial disparity)
+  'nea_sj_traffic_stop_disparity_index': 'lower_better',
 };
 
 /**

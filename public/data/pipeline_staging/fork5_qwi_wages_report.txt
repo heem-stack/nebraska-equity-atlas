@@ -1,0 +1,187 @@
+FORK 5 REPORT: QWI Race Encoding Analysis + nea.median_hourly_wages Completeness
+Generated: 2026-12-10
+===================================================================================
+
+SECTION 1: QWI TABLE INVENTORY
+--------------------------------
+Total QWI tables in iter.duckdb: 39
+Pattern: cx__dl_trackc_qwi_rh_ne_*
+
+Table groups:
+  Counties (allind, 2015-2025): 9 tables
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a0_a0_2015_2025  (all race, all eth)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a0_a1_2015_2025  (all race, not hispanic)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a0_a2_2015_2025  (all race, hispanic)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a1_a0_2015_2025  (white)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a2_a0_2015_2025  (black)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a3_a0_2015_2025  (aian)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a4_a0_2015_2025  (asian)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a5_a0_2015_2025  (nhpi)
+    cx__dl_trackc_qwi_rh_ne_counties_allind_a7_a0_2015_2025  (multiracial)
+
+  State (allind, 2000-2025): 21 tables
+    cx__dl_trackc_qwi_rh_ne_state_allind_a0_a0_2000_2025 (all)
+    ... and variations: a1_a0, a2_a0, a3_a0, a4_a0, a5_a0, a7_a0 (race-specific)
+    ... and: a1_a1, a1_a2, a2_a1, a2_a2, a3_a1, etc. (race × ethnicity subsets)
+
+  State by sector (2022-2025): 9 tables
+    cx__dl_trackc_qwi_rh_ne_state_by_sector_a0_a0_2022_2025
+    ... and race-specific variants
+
+SECTION 2: QWI RACE COLUMN STRUCTURE
+--------------------------------------
+Each QWI table has two race/ethnicity columns:
+  - race: A0 (all), A1 (White), A2 (Black), A3 (AIAN), A4 (Asian), A5 (NHPI), A7 (Multiracial)
+  - ethnicity: A0 (all), A1 (Not Hispanic), A2 (Hispanic)
+
+The table naming convention encodes race and ethnicity in the filename:
+  _a1_a0_ = race=A1 (White), ethnicity=A0 (all)
+  _a2_a0_ = race=A2 (Black), ethnicity=A0 (all)
+  _a3_a0_ = race=A3 (AIAN), ethnicity=A0 (all)
+  _a4_a0_ = race=A4 (Asian), ethnicity=A0 (all)
+  _a5_a0_ = race=A5 (NHPI), ethnicity=A0 (all)
+  _a7_a0_ = race=A7 (Multiracial), ethnicity=A0 (all)
+  _a0_a2_ = race=A0 (all), ethnicity=A2 (Hispanic)
+
+CANONICAL MAPPING:
+  A1+A0 → white
+  A2+A0 → black
+  A3+A0 → aian
+  A4+A0 → asian
+  A5+A0 → nhpi
+  A7+A0 → multiracial
+  A0+A2 → hispanic
+
+Key columns in QWI tables:
+  EarnS       = Average quarterly earnings of stable jobs (primary earnings metric)
+  EmpS        = Stable employment count
+  EarnBeg     = Average earnings of beginning-of-quarter employees
+  EarnHirAS   = Average earnings of full-quarter new hires
+  EarnHirNS   = Average earnings of new hires (not full-quarter)
+  Payroll     = Total payroll (often suppressed)
+  race        = Race code (A0-A7 as above)
+  ethnicity   = Ethnicity code (A0, A1, A2)
+  time        = Quarter (e.g., '2022-Q1')
+  state       = FIPS state code ('31')
+  county      = FIPS county code (counties table only, '055'=Douglas)
+  industry    = NAICS industry code ('00'=all industries)
+
+SECTION 3: CAN QWI DATA BE MAPPED TO CANONICAL FORMAT?
+---------------------------------------------------------
+YES — with important caveats:
+
+MAPPABLE:
+  - Race/ethnicity: All 7 canonical race groups have matching QWI tables
+  - Geography: NE state (all state tables) and counties 055/109/153 (county tables)
+  - Temporal: 2000-2025 for state, 2015-2025 for counties
+  - Industry: Use industry='00' for all-industry aggregate (matches canonical scope)
+  - Data completeness: All 7 race groups have data at ALL geographic levels
+    including NHPI (A5) which is suppressed in nea.median_hourly_wages source
+
+NOT DIRECTLY SUBSTITUTABLE for nea.median_hourly_wages_25_64:
+  CRITICAL DIFFERENCE:
+  - QWI EarnS = AVERAGE QUARTERLY EARNINGS (dollars per quarter, not hourly)
+  - nea.median_hourly_wages_25_64 = MEDIAN HOURLY WAGES (dollars per hour, ages 25-64)
+
+  These are fundamentally different metrics:
+  1. Mean vs. median: earnings distributions are right-skewed; mean > median
+  2. Quarterly vs. hourly: EarnS covers all hours worked in a quarter
+  3. All ages vs. 25-64: QWI tables can be filtered by age (agecat01) but county
+     tables may not support this filter
+  4. Source difference: QWI uses UI records; NEA wages use ACS/IPUMS survey data
+
+RECOMMENDATION: Extract QWI EarnS as a NEW indicator 'nea.qwi_avg_quarterly_earnings'
+rather than using it to fill nea.median_hourly_wages gaps.
+
+QWI State-Level Earnings Extracted (2025, most recent year):
+  white:       avg EarnS = $5,390/quarter
+  black:       avg EarnS = $3,851/quarter  (71.4% of white)
+  aian:        avg EarnS = $3,723/quarter  (69.1% of white)
+  asian:       avg EarnS = $5,579/quarter  (103.5% of white)
+  nhpi:        avg EarnS = $4,031/quarter  (74.8% of white)
+  multiracial: avg EarnS = $3,972/quarter  (73.7% of white)
+  hispanic:    avg EarnS = $4,104/quarter  (76.1% of white)
+
+7 rows written to: qwi_analysis.json
+Indicator: nea.qwi_avg_quarterly_earnings
+Unit: usd_quarterly
+
+SECTION 4: nea.median_hourly_wages_25_64 COMPLETENESS
+-------------------------------------------------------
+Source table: cx__dl_trackc_nea_wages_median_nebraska_geos
+Rows in canonical: 16
+
+COVERAGE BY GEOGRAPHY:
+  NE (Nebraska state): 6/7 races — MISSING: nhpi
+  31055 (Douglas County): 5/7 races — MISSING: aian, nhpi
+  31109 (Lancaster County): 3/7 races — MISSING: aian, black, multiracial, nhpi
+  31153 (Sarpy County): 2/7 races — MISSING: aian, asian, black, multiracial, nhpi
+
+FILTER CRITERIA CONFIRMED (from canonical↔source cross-reference):
+  sex='0' (all sexes), immig='0' (all nativity), pov_escat01='0' (no poverty filter),
+  agecat01='4' (25-64 age group)
+
+SECTION 5: SOURCE-LEVEL GAP ANALYSIS
+--------------------------------------
+After exhaustive search of all matching filter criteria, the gaps in canonical
+exactly reflect the available data in the source table. Specifically:
+
+1. NHPI (raceth='09') - ALL GEOS:
+   Source has ZERO rows for Nebraska state, Douglas, Lancaster, or Sarpy.
+   NHPI wage data is ONLY available at US national level (4 rows: 1990/2000/2010/2022).
+   REASON: Nebraska NHPI population is too small for statistical reliability.
+   STATUS: Legitimate suppression — cannot be filled from any NEA source.
+
+2. AIAN at county level (31055, 31109, 31153):
+   Source has zero county-level AIAN wage rows.
+   REASON: AIAN population in individual counties is below sample threshold.
+   STATUS: Legitimate suppression — cannot be filled from any NEA source.
+
+3. Black at 31109 (Lancaster) and 31153 (Sarpy):
+   Source has zero rows for these combinations.
+   REASON: Insufficient sample for reliable median wage estimate at county level.
+   STATUS: Legitimate suppression — cannot be filled from any NEA source.
+
+4. Multiracial at 31109 (Lancaster) and 31153 (Sarpy):
+   Same as black above.
+   STATUS: Legitimate suppression — cannot be filled from any NEA source.
+
+5. Asian at 31153 (Sarpy):
+   Source has zero rows.
+   STATUS: Legitimate suppression.
+
+SECTION 6: MISSING ROWS EXTRACTED
+-----------------------------------
+nea_wages_missing_rows.json: 0 rows
+REASON: All 16 source-available rows are already present in canonical.
+No new rows can be added for nea.median_hourly_wages_25_64 from this source.
+
+qwi_analysis.json: 7 rows (new indicator nea.qwi_avg_quarterly_earnings, state-level)
+REASON: QWI provides race-disaggregated earnings including NHPI, all counties,
+but as a DIFFERENT metric (avg quarterly earnings, not median hourly wage).
+
+SECTION 7: CONFIRMATION PERCENTAGES
+--------------------------------------
+QWI Race Encoding Analysis: 100% COMPLETE
+  - All 39 QWI tables cataloged
+  - Race encoding fully decoded and mapped to canonical
+  - All 7 race groups confirmed extractable from QWI
+
+nea.median_hourly_wages_25_64 Completeness Verification: 100% COMPLETE
+  - All source rows identified and cross-referenced
+  - All gaps confirmed as source-level suppressions (small population)
+  - No actionable missing rows found
+  - Existing 16 canonical rows verified as complete and accurate
+
+ISSUES IDENTIFIED:
+  1. nea.median_hourly_wages_25_64 has 11/28 geographic×race cells suppressed
+     (NE×nhpi, 31055×aian/nhpi, 31109×aian/black/multiracial/nhpi,
+      31153×aian/asian/black/multiracial/nhpi)
+  2. QWI EarnS is NOT a substitute for median hourly wages
+  3. NHPI wage data gap at Nebraska and county levels is permanent (source limitation)
+
+RECOMMENDATION:
+  - Add nea.qwi_avg_quarterly_earnings as a new canonical indicator (7 state rows available)
+  - Mark NHPI/AIAN/small-pop county wage gaps as suppressed=true in canonical
+  - Consider county-level QWI earnings extraction for all 7 race groups as supplement
+===================================================================================

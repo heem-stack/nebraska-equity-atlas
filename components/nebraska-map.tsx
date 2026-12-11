@@ -181,11 +181,15 @@ export default function NebraskaMap() {
           });
 
           map.on('click', 'county-fill', (e) => {
-            const name =
-              e.features?.[0]?.properties?.NAMELSAD ||
-              e.features?.[0]?.properties?.NAME ||
-              String(e.features?.[0]?.id ?? '');
-            if (name) router.push('/results?geo=' + encodeURIComponent(name) + '&geoType=county');
+            const fips = e.features?.[0]?.properties?.FIPS;
+            const name = e.features?.[0]?.properties?.NAMELSAD || e.features?.[0]?.properties?.NAME;
+            if (fips) {
+              // FIPS code matches geo_code_long suffix in results data (e.g. "31055")
+              router.push(`/results?geo=${encodeURIComponent(fips)}&geoType=county`);
+            } else if (name) {
+              // Fallback: resolveGeoParam() in ResultsClient handles name→FIPS via crosswalk
+              router.push(`/results?geo=${encodeURIComponent(name)}&geoType=county`);
+            }
           });
         });
       } catch (err) {

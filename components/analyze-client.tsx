@@ -66,9 +66,9 @@ function wrap(...items: string[]): string {
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
 
-interface Props { data: IndicatorRow[]; toolData: ToolDataMap }
+interface Props { data: IndicatorRow[]; toolData: ToolDataMap; zctaGaps: Record<string, number> }
 
-export default function AnalyzeClient({ data, toolData }: Props) {
+export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
   const [outputs, setOutputs] = useState<Record<string, string>>({});
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [domain, setDomain] = useState('all');
@@ -260,17 +260,27 @@ export default function AnalyzeClient({ data, toolData }: Props) {
     const zip = inp('up4-zip', '68104');
     const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
     const mv = cv('acs5_2024.median_home_value');
+    const zipScore: number | undefined = zip ? zctaGaps[zip] : undefined;
+    const hasScore = zipScore !== undefined && zipScore > 0;
+    const scoreLabel = hasScore
+      ? `${zipScore}/100 — ${zipScore >= 75 ? 'HIGH' : zipScore >= 50 ? 'MODERATE' : 'LOWER'} displacement risk`
+      : zipScore === 0
+        ? 'Insufficient data for this ZIP (small population or no ZCTA match)'
+        : 'No data — enter a Nebraska ZIP code';
+    const scoreFlag = hasScore && zipScore >= 75 ? 'flag-red' : hasScore ? 'flag-gold' : '';
     out('up4', wrap(
+      row('', 'Data Scope', `ZIP-level equity gap score shown below (pre-computed ZCTA index). Home value, mortgage denial, and ALICE rows use NE statewide / Douglas Co. benchmarks — not ZIP-specific.`),
+      row(scoreFlag, `Equity Gap Score — ZIP ${zip}`, scoreLabel),
       mv
-        ? row('flag-red', 'Median Home Value — Black vs White', `Black ${fmtDollar(mv.black)} vs White ${fmtDollar(mv.white ?? 0)}`)
-        : row('flag-red', 'Black Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
+        ? row('flag-red', 'Median Home Value — Black vs White (Douglas Co. estimate)', `Black ${fmtDollar(mv.black)} vs White ${fmtDollar(mv.white ?? 0)}`)
+        : row('flag-red', 'Black Renter Cost Burden 30%+ (Douglas Co. estimate)', '<span class="out-placeholder">Data not yet available.</span>'),
       mv?.white != null
-        ? row('flag-gold', 'Home Value Gap (Wealth)', `${fmtDollar(mv.white - mv.black)}/household — compounding equity gap`)
-        : row('', 'White Renter Cost Burden 30%+', '<span class="out-placeholder">Data not yet available.</span>'),
-      row('flag-red', 'Mortgage Denial Rate — Black (2024)', hmda ? `${fmt(hmda.black)}%` : '<span class="out-placeholder">Data not yet available.</span>'),
-      row('flag-red', 'Douglas Co. Black ALICE Distress', '63% of Black households below ALICE threshold'),
-      row('flag-red', `Displacement Risk — ZIP ${zip}`, '<span style="color:#D54309;font-weight:800">HIGH — multiple high-risk factors present</span>'),
-      cite('Source: ACS 2020-2024 (median home values); HMDA 2024; ALICE 2024 NE Counties by Race.'),
+        ? row('flag-gold', 'Home Value Gap (Wealth) — Douglas Co. estimate', `${fmtDollar(mv.white - mv.black)}/household — compounding equity gap`)
+        : row('', 'White Renter Cost Burden 30%+ (Douglas Co. estimate)', '<span class="out-placeholder">Data not yet available.</span>'),
+      row('flag-red', 'Mortgage Denial Rate — Black (NE statewide, 2024)', hmda ? `${fmt(hmda.black)}%` : '<span class="out-placeholder">Data not yet available.</span>'),
+      row('flag-red', 'Douglas Co. Black ALICE Distress (2024)', '63% of Black households below ALICE threshold'),
+      row('flag-red', 'Displacement Risk — NE Statewide / Douglas Co.', '<span style="color:#D54309;font-weight:800">HIGH — multiple high-risk factors present across NE</span>'),
+      cite('Source: Equity gap index (pre-computed ZCTA scores, 0–100); ACS 2020-2024 (median home values, NE statewide); HMDA 2024 (NE statewide); ALICE 2024 (Douglas Co., NE).'),
     ));
   }
 
@@ -739,7 +749,7 @@ export default function AnalyzeClient({ data, toolData }: Props) {
       inputs: <div className="az-field"><label>Geography</label><select value={inp('up1-geo','Omaha')} onChange={e=>setInp('up1-geo',e.target.value)}><option value="Omaha">Omaha</option><option value="Lincoln">Lincoln</option><option value="Nebraska">Nebraska statewide</option></select></div> },
     { id:'up2', domain:'urban', badge:'UP-2', color:'urban', title:'Transit Equity Analyzer', desc:'Public transit dependency gap — Black vs White commuters.', onRun:runUP2, inputs:null },
     { id:'up3', domain:'urban', badge:'UP-3', color:'urban', title:'Green Space Access', desc:'Park access and poverty concentration by race in NE urban areas.', onRun:runUP3, inputs:null },
-    { id:'up4', domain:'urban', badge:'UP-4', color:'urban', title:'Displacement Risk Score', desc:'Cost burden + mortgage denial + ALICE distress composite risk.', onRun:runUP4,
+    { id:'up4', domain:'urban', badge:'UP-4', color:'urban', title:'Displacement Risk Score', desc:'NE statewide + Douglas Co. benchmarks: cost burden, mortgage denial, ALICE distress. Not ZIP-specific — see Search page for local data.', onRun:runUP4,
       inputs: <div className="az-field"><label>ZIP Code</label><input type="text" value={inp('up4-zip','68104')} onChange={e=>setInp('up4-zip',e.target.value)} style={{width:'90px'}} maxLength={5} /></div> },
     { id:'up5', domain:'urban', badge:'UP-5', color:'urban', title:'Infrastructure Investment Gap', desc:'Plumbing deficiencies, pre-1940 housing, and cost burden disparities.', onRun:runUP5, inputs:null },
     { id:'cp1', domain:'construction', badge:'CP-1', color:'cp', title:'Minority Contractor Finder', desc:'Black employer firm supply and government contracting representation.', onRun:runCP1,

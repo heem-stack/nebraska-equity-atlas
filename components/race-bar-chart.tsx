@@ -1,4 +1,9 @@
 ﻿import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
+
+function formatLabel(id: string): string {
+  const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;
+  return part.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
 import { type IndicatorRow, RACE_COLORS } from '@/lib/types';
 
 const rows = canonicalAllrace as unknown as IndicatorRow[];
@@ -17,7 +22,7 @@ export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) 
   return (
     <div className="race-bar-chart">
       <p style={{ fontSize: '0.8rem', color: '#3d4551', marginBottom: '0.5rem' }}>
-        {domain.charAt(0).toUpperCase() + domain.slice(1)} · {id.replace(/_/g, ' ')} · Nebraska
+        {domain.charAt(0).toUpperCase() + domain.slice(1)} · {formatLabel(id)} · Nebraska
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} aria-label={`Bar chart for ${id}`}>
         {slice.map((row, i) => {

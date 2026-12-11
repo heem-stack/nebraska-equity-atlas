@@ -1,6 +1,7 @@
 ﻿import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
+import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 
@@ -18,6 +19,7 @@ type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: Canonica
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
+const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
 
 export default function AnalyzePage() {
   return (
@@ -32,7 +34,7 @@ export default function AnalyzePage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} toolData={TOOL_DATA} />
+      <AnalyzeClient data={ALL_ROWS} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} />
     </main>
   );
 }

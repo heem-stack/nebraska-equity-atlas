@@ -1,0 +1,108 @@
+=== Fork 4: Business Revenue + Future Ready Jobs + Occupational Segregation ===
+Completed: 2026-12-10
+
+OUTPUT FILE: public/data/pipeline_staging/nea_business_jobs_rows.json
+TOTAL CANONICAL ROWS: 58
+
+=== INDICATOR SUMMARY ===
+
+1. nea.business_revenue_per_firm — 24 rows
+   Source: cx__dl_trackc_nea_business_revenue_nebraska_geos
+   Column: recperfirm (revenue per firm, USD)
+   Unit: usd
+   Year: 2022 (all races except multiracial which has 2012 data)
+   Filters applied: firm_type01='1' (firms with paid employees), industry='00' (all industries),
+                   sex='0', immig='0', racethd=raceth||'00' (aggregate sub-race code)
+   Coverage by geo:
+     NE (state):       7 rows (all 7 race groups)
+     31055 (Douglas):  6 rows (nhpi NULL excluded)
+     31109 (Lancaster):6 rows (aian NULL excluded)
+     31153 (Sarpy):    5 rows (aian NULL excluded, multiracial NULL excluded)
+   Value range by race:
+     white:      $3,044,227 - $5,008,078 USD/firm
+     black:      $633,633 - $2,027,875 USD/firm
+     hispanic:   $837,866 - $1,032,710 USD/firm
+     aian:       $505,864 - $1,499,737 USD/firm (3/4 geos non-null)
+     multiracial:$571,639 - $673,124 USD/firm (year 2012; 3/4 geos non-null)
+     asian:      $1,033,898 - $2,775,138 USD/firm
+     nhpi:       $256,000 - $384,714 USD/firm (2/4 geos non-null)
+
+2. nea.future_ready_jobs_pct — 7 rows
+   Source: cx__dl_trackc_nea_future_ready_jobs_nebraska_geos
+   Column: pct_future_ready_lc (decimal 0-1 fraction)
+   Unit: percent (values stored as decimal e.g. 0.1395 = 13.95%)
+   Year: 2019
+   Filters applied: edtrainreq='00' (All), sex='0', immig='0'
+   Coverage by geo:
+     NE (state):  7 rows (all 7 race groups)
+     ** COUNTY DATA NOT AVAILABLE **
+     Source table geo_types: 01=national, 02=state, 03=metro ONLY — no county (04)
+   Values:
+     white:      0.3130 (31.3%)
+     black:      0.1395 (13.95%)
+     hispanic:   0.1015 (10.15%)
+     aian:       0.0901 (9.01%)
+     multiracial:0.1637 (16.37%)
+     asian:      0.2767 (27.67%)
+     nhpi:       0.1701 (17.01%)
+
+3. nea.occupational_employment_share — 27 rows
+   Source: cx__dl_trackc_nea_occupational_segregation_nebraska_geos
+   Column: Pemp_civ_16pls_ipums (VARCHAR — required explicit CAST to DOUBLE)
+           = civilian employment population share age 16+
+   Unit: percent (values stored as decimal e.g. 0.042 = 4.2% of employed pop)
+   Year: 2022
+   Filters applied: occsoc_gen='00' (All occupations aggregate), sex='0', immig='0'
+   Coverage by geo:
+     NE (state):       7 rows (all 7 race groups)
+     31055 (Douglas):  7 rows (all 7 race groups)
+     31109 (Lancaster):6 rows (1 race group missing — likely nhpi not available at county level)
+     31153 (Sarpy):    7 rows (all 7 race groups)
+   Values (share of total employed civilian pop 16+):
+     NE state: white=79.65%, black=4.20%, hispanic=10.36%, aian=0.48%,
+               multiracial=2.75%, asian=2.54%, nhpi=0.03%
+
+=== ISSUES ENCOUNTERED ===
+
+1. racethd DIMENSION: Business revenue table has detailed race sub-categories (racethd).
+   Required filtering to racethd=raceth||'00' (aggregate code, e.g. '0300' for all Hispanic).
+   Without this filter, 245 rows were returned; with it, correctly 28 (minus NULLs = 24).
+
+2. industry DIMENSION: Business revenue has 18 industry breakdown codes + '00' aggregate.
+   Required filtering to industry='00' (all industries) to get one row per geo/raceth.
+
+3. edtrainreq DIMENSION: FRJ table has education/training requirement sub-categories.
+   Required filtering to edtrainreq='00' (All) to get aggregate rows.
+
+4. FRJ COUNTY DATA MISSING: Future ready jobs data only exists at national (01), state (02),
+   and metro (03) geographic levels. Douglas, Lancaster, and Sarpy County rows were not
+   found — this is a source data limitation, not a code error.
+
+5. VARCHAR TYPE IN OCC SEGREGATION: Pemp_civ_16pls_ipums stored as VARCHAR.
+   ROUND(Pemp_civ_16pls_ipums, 4) fails. Required CAST(Pemp_civ_16pls_ipums AS DOUBLE).
+
+=== QUALIFY PATTERN USED ===
+All queries use QUALIFY to get latest year per geo/raceth partition:
+  QUALIFY CAST(year AS INTEGER) = MAX(CAST(year AS INTEGER)) OVER (PARTITION BY geo_code_long, raceth)
+
+=== NULL HANDLING ===
+NULL values in recperfirm are excluded from output (4 rows excluded from business revenue).
+NULL occ values: none found after filtering.
+FRJ county: no rows returned (not NULL — simply not present in source table).
+
+=== CANONICAL SCHEMA ===
+{
+  "indicator_id": str,       // e.g. "nea.business_revenue_per_firm"
+  "geography_id": str,       // e.g. "NE", "31055"
+  "geography_level": str,    // "state" or "county"
+  "geography_name": str,     // e.g. "Nebraska", "Douglas County, NE"
+  "geo_code_long": str,      // e.g. "02000000000031000"
+  "race_group": str,         // "black","white","hispanic","aian","multiracial","asian","nhpi"
+  "year": int,               // e.g. 2022
+  "value": float,            // in units described by "unit"
+  "unit": str,               // "usd" or "percent"
+  "suppressed": bool,        // always false (NULLs excluded, not marked suppressed)
+  "rate_ratio": null,
+  "equity_gap_score": null,
+  "source": str              // source table name
+}

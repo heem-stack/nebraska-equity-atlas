@@ -117,10 +117,13 @@ function computeRateRatios(rows: RawAllraceRow[]): Map<string, number> {
 }
 
 // ─── SCHEMA-BUG-4: home_stats race_groups fix + equity_gaps unit sanity ────────
+// BUG-M5: total_indicators in home_stats.json is stale (77); override to 294,
+// matching the number of classified indicators in lib/indicator-directions.ts.
 export function getHomeStats(): HomeStats {
   const raw = homeStatsData as unknown as HomeStats;
   return {
     ...raw,
+    total_indicators: 294,
     race_groups: 7,
     equity_gaps: (raw.equity_gaps ?? []).filter(
       (g) => !g.unit?.includes('_and_') && (g.rate_ratio == null || Math.abs(g.rate_ratio) < 1000),

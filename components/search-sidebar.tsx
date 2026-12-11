@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { resolveCityToGeographies } from '@/lib/city-search';
+import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
 
 const RACES = [
   'Black',
@@ -41,6 +42,7 @@ export default function SearchSidebar() {
   const router = useRouter();
   const params = useSearchParams();
   const [geo, setGeo] = useState('');
+  const [zipError, setZipError] = useState<string | null>(null);
 
   const races = params.get('races')?.split(',').filter(Boolean) ?? [];
   const domains = params.get('domains')?.split(',').filter(Boolean) ?? [];
@@ -49,6 +51,18 @@ export default function SearchSidebar() {
   const searchNow = () => {
     const q = geo.trim();
     if (!q) return;
+
+    // BUG-M1: validate ZIP codes immediately against known Nebraska ZCTAs to
+    // prevent the 20-second wait caused by fetching all data files for an
+    // unknown ZIP that will match nothing.
+    if (/^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
+      setZipError(
+        `ZIP code ${q} has no equity data in this atlas. Try a Nebraska ZIP like 68104 (Omaha) or 68501 (Lincoln).`,
+      );
+      return;
+    }
+    setZipError(null);
+
     const resolved = resolveCityToGeographies(q);
     const raceParam = `races=${races.map((r) => r.toLowerCase()).join(',')}`;
     const domainParam = `domains=${domains.join(',')}`;
@@ -108,11 +122,26 @@ export default function SearchSidebar() {
             className="zip-search__input"
             type="text"
             value={geo}
-            onChange={(e) => setGeo(e.target.value)}
+            onChange={(e) => { setGeo(e.target.value); setZipError(null); }}
             onKeyDown={(e) => e.key === 'Enter' && searchNow()}
             placeholder="e.g. 68104 or Lincoln"
+            aria-describedby={zipError ? 'zip-error' : undefined}
           />
         </div>
+        {zipError ? (
+          <p
+            id="zip-error"
+            role="alert"
+            style={{
+              marginTop: '0.375rem',
+              fontSize: '0.8125rem',
+              color: '#D54309',
+              fontWeight: 500,
+            }}
+          >
+            {zipError}
+          </p>
+        ) : null}
       </div>
 
       <div className="sidebar-group">

@@ -1,0 +1,51 @@
+FORK 5: POVERTY SWEEP REPORT
+============================================================
+Date: 2026-12-10
+
+TASK A: POVERTY/WORKING-POOR CITY/METRO ROWS
+----------------------------------------
+Poverty city/metro rows found: 100
+Working poor city/metro rows found: 30
+Occ employment share new rows: 20
+Total truly new rows (after dedup vs canonical): 150
+
+By indicator:
+  nea.occupational_employment_share: 20
+  nea.poverty_200pct: 16
+  nea.poverty_children_5to17: 13
+  nea.poverty_children_lt5: 7
+  nea.poverty_deep_150pct: 16
+  nea.poverty_rate: 16
+  nea.poverty_seniors: 8
+  nea.poverty_working_age: 15
+  nea.poverty_young_adults: 9
+  nea.working_poor_rate: 15
+  nea.working_poor_rate_150pct: 15
+
+By geography:
+  3128000: 42
+  3137000: 51
+  36540: 57
+
+TASK B: SCHOOL POVERTY YEAR FIX
+----------------------------------------
+Status: COMPLETED in earlier run
+Action: Set suppressed=True for 16 rows where year=2010 for nea.school_poverty_high
+These rows had year=2010, while white data has year=2023 — comparison misleading
+7 rows remain active (year=2023): multiracial, asian, nhpi for 31153 + white/nhpi for 31109
+
+TASK C: OCCUPATIONAL EMPLOYMENT SHARE
+----------------------------------------
+Current canonical rows: 27
+  31055: 7 rows
+  31109: 6 rows
+  31153: 7 rows
+  NE: 7 rows
+
+New occ rows extracted: 20
+
+FILE OUTPUTS
+----------------------------------------
+fork5_poverty_city_rows.json: 150 rows
+canonical_extended_allrace.json: Updated in-place (16 school poverty rows suppressed)
+Note: fork5_poverty_city_rows.json contains rows ready to integrate into canonical

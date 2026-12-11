@@ -29,8 +29,11 @@ type RawBill = {
   url: string;
 };
 
+const VALID_DOMAINS = new Set(['economics', 'education', 'health', 'housing', 'social_justice', 'population', 'civic']);
+
 function inferDomains(keywordsRaw: string, existing: string[]): string[] {
-  if (existing && existing.length > 0) return existing;
+  const validExisting = (existing || []).filter(d => VALID_DOMAINS.has(d));
+  if (validExisting.length > 0) return validExisting;
   const kw = (keywordsRaw ?? '').toLowerCase();
   const domains: string[] = [];
   if (/educat|school|teacher|student|curriculum/.test(kw)) domains.push('education');
@@ -42,7 +45,6 @@ function inferDomains(keywordsRaw: string, existing: string[]): string[] {
 }
 
 const bills: Bill[] = (rawBills as unknown as RawBill[])
-  .filter((b) => b.equity_flag === true)
   .map((b) => ({
     id: b.id,
     number: b.number,
@@ -53,7 +55,7 @@ const bills: Bill[] = (rawBills as unknown as RawBill[])
     summary: b.summary || b.title,
     introduced: b.introduced || b.status_date,
     sponsor: b.sponsor || '',
-    chamber: b.chamber,
+    chamber: b.chamber === 'Legislature' ? 'Nebraska Unicameral' : b.chamber,
     lastAction: b.last_action,
   }));
 

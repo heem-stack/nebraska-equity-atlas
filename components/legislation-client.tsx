@@ -39,22 +39,19 @@ const DOMAIN_COLORS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   Introduced: '#71767a',
-  'In Committee': '#1a4480',
-  Advanced: '#005ea2',
-  Signed: '#2e8540',
-  Failed: '#d83933',
+  Passed: '#2e8540',
+  'Dead/Failed': '#d83933',
 };
 
 const ALL_DOMAINS = ['economics', 'education', 'health', 'housing', 'social_justice', 'population', 'civic'];
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
 const STATUS_TABS = [
   { id: '', label: 'All' },
-  { id: 'active', label: 'Active' },
-  { id: 'Signed', label: 'Signed' },
-  { id: 'Failed', label: 'Failed' },
+  { id: 'Introduced', label: 'Introduced' },
+  { id: 'Passed', label: 'Passed' },
+  { id: 'Dead/Failed', label: 'Failed' },
 ];
-const ACTIVE_STATUSES = ['Introduced', 'In Committee', 'Advanced'];
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 50;
 
 export default function LegislationClient({ bills }: { bills: Bill[] }) {
   const [search, setSearch] = useState('');
@@ -81,9 +78,7 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
         domainFilter.length === 0 || b.domains.some((d) => domainFilter.includes(d));
       const matchesChamber =
         chamberFilter.length === 0 || chamberFilter.includes(b.chamber);
-      const matchesStatus =
-        statusTab === '' ||
-        (statusTab === 'active' ? ACTIVE_STATUSES.includes(b.status) : b.status === statusTab);
+      const matchesStatus = statusTab === '' || b.status === statusTab;
       return matchesSearch && matchesDomain && matchesChamber && matchesStatus;
     });
   }, [bills, search, domainFilter, chamberFilter, statusTab]);
@@ -230,6 +225,12 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
                     <div className="legislation-bill-detail">
                       <p className="legislation-bill-summary">{bill.summary}</p>
                       <dl className="legislation-bill-dl">
+                        {bill.sponsor && (
+                          <>
+                            <dt>Sponsor</dt>
+                            <dd>{bill.sponsor}</dd>
+                          </>
+                        )}
                         <dt>Introduced</dt>
                         <dd>
                           {new Date(bill.introduced).toLocaleDateString('en-US', {
@@ -243,6 +244,15 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
                         <dt>Chamber</dt>
                         <dd>{bill.chamber}</dd>
                       </dl>
+                      {bill.domains.length > 0 && (
+                        <a
+                          href={`/results?domain=${bill.domains[0]}`}
+                          className="legislation-related-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          View related indicators →
+                        </a>
+                      )}
                     </div>
                   )}
                 </button>
@@ -262,17 +272,33 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
             >
               ← Prev
             </button>
-            {Array.from({ length: totalPages }, (_, i) => (
-              <button
-                key={i}
-                className={`legislation-page-btn${page === i ? ' legislation-page-btn--active' : ''}`}
-                onClick={() => setPage(i)}
-                aria-current={page === i ? 'page' : undefined}
-                aria-label={`Page ${i + 1}`}
-              >
-                {i + 1}
-              </button>
-            ))}
+            {(() => {
+              const pages: (number | 'ellipsis-start' | 'ellipsis-end')[] = [];
+              if (totalPages <= 7) {
+                for (let i = 0; i < totalPages; i++) pages.push(i);
+              } else {
+                pages.push(0);
+                if (page > 2) pages.push('ellipsis-start');
+                for (let i = Math.max(1, page - 1); i <= Math.min(totalPages - 2, page + 1); i++) pages.push(i);
+                if (page < totalPages - 3) pages.push('ellipsis-end');
+                pages.push(totalPages - 1);
+              }
+              return pages.map((p) =>
+                p === 'ellipsis-start' || p === 'ellipsis-end' ? (
+                  <span key={p} className="legislation-page-ellipsis">…</span>
+                ) : (
+                  <button
+                    key={p}
+                    className={`legislation-page-btn${page === p ? ' legislation-page-btn--active' : ''}`}
+                    onClick={() => setPage(p)}
+                    aria-current={page === p ? 'page' : undefined}
+                    aria-label={`Page ${p + 1}`}
+                  >
+                    {p + 1}
+                  </button>
+                )
+              );
+            })()}
             <button
               className="legislation-page-btn"
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}

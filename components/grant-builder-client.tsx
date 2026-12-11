@@ -5,11 +5,34 @@ import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildGrantDoc } from '@/lib/grant-doc';
 
+// --- Exported ZCTA types (used by page.tsx server component) -----------------
+
+export interface ZctaItem {
+  code: string;
+  name: string;
+  score: number;
+}
+
+export interface ZctaRacePair {
+  black: number | null;
+  white: number | null;
+}
+
+export interface ZctaStats {
+  score: number;
+  mhi: ZctaRacePair;
+  poverty: ZctaRacePair;
+  homeownership: ZctaRacePair;
+  bachelors: ZctaRacePair;
+}
+
 // --- Types -------------------------------------------------------------------
 
 interface GrantBuilderClientProps {
   data?: IndicatorRow[];
   geoData?: GeoCrosswalkEntry[];
+  zctas?: ZctaItem[];
+  zctaStats?: Record<string, ZctaStats>;
 }
 
 interface OrgProfile {
@@ -90,16 +113,101 @@ const CITATIONS = [
   'Nebraska Equity Atlas, Nebraska Equity Indicators Database',
 ];
 
+// --- Helper: build ZCTA-specific narrative from real indicator data -----------
+
+function buildZctaNarrative(displayName: string, stats: ZctaStats): string {
+  const scoreLabel =
+    stats.score >= 70 ? 'critical' :
+    stats.score >= 40 ? 'moderate' :
+    stats.score > 0  ? 'low' : null;
+
+  const dataLines: string[] = [];
+
+  // Median household income
+  if (stats.mhi.black !== null && stats.mhi.white !== null && stats.mhi.white > 0) {
+    const blackMhi = Math.round(stats.mhi.black);
+    const whiteMhi = Math.round(stats.mhi.white);
+    const pctDiff = Math.round((whiteMhi - blackMhi) / whiteMhi * 100);
+    if (pctDiff > 0) {
+      dataLines.push(
+        `Black residents in ${displayName} have a median household income of $${blackMhi.toLocaleString()}, compared to $${whiteMhi.toLocaleString()} for white residents — a ${pctDiff}% gap.`,
+      );
+    } else {
+      dataLines.push(
+        `Median household income: Black residents $${blackMhi.toLocaleString()} vs. white residents $${whiteMhi.toLocaleString()}.`,
+      );
+    }
+  }
+
+  // Poverty rate
+  if (stats.poverty.black !== null && stats.poverty.white !== null && stats.poverty.white > 0) {
+    const ratio = (stats.poverty.black / stats.poverty.white).toFixed(1);
+    dataLines.push(
+      `Black residents face a poverty rate of ${stats.poverty.black.toFixed(1)}%, compared to ${stats.poverty.white.toFixed(1)}% for white residents (${ratio}× higher).`,
+    );
+  }
+
+  // Homeownership
+  if (stats.homeownership.black !== null && stats.homeownership.white !== null) {
+    const ppGap = (stats.homeownership.white - stats.homeownership.black).toFixed(1);
+    dataLines.push(
+      `The homeownership rate among Black residents is ${stats.homeownership.black.toFixed(1)}%, versus ${stats.homeownership.white.toFixed(1)}% for white residents — a ${ppGap} percentage-point gap.`,
+    );
+  }
+
+  // Bachelor's degree
+  if (stats.bachelors.black !== null && stats.bachelors.white !== null) {
+    dataLines.push(
+      `${stats.bachelors.black.toFixed(1)}% of Black residents hold a bachelor's degree or higher, compared to ${stats.bachelors.white.toFixed(1)}% of white residents.`,
+    );
+  }
+
+  const scoreNote = stats.score > 0
+    ? ` (Nebraska Equity Index Score: ${stats.score}/100)`
+    : '';
+
+  if (dataLines.length === 0) {
+    // Tier-only fallback when no race-specific indicators are available
+    const tierDesc =
+      scoreLabel === 'critical' ? 'has a critical level of racial equity disparity' :
+      scoreLabel === 'moderate' ? 'shows moderate racial equity disparities' :
+      scoreLabel === 'low'      ? 'shows measurable racial equity disparities' :
+      'may have racial equity disparities';
+    return (
+      `According to the Nebraska Equity Atlas, ${displayName} ${tierDesc}${scoreNote}. ` +
+      `Black residents face disproportionate barriers compared to white residents across economic, housing, and social domains, ` +
+      `as documented in ACS 2019–2023 5-year estimates. ` +
+      `This project directly addresses these inequities through targeted, evidence-based interventions serving the impacted community.`
+    );
+  }
+
+  return (
+    `The following data from the Nebraska Equity Atlas (ACS 2019–2023 5-year estimates) documents ` +
+    `the need for equity-focused investment in ${displayName}${scoreNote}:\n\n` +
+    dataLines.join('\n\n') +
+    `\n\nThese evidence-based disparities, sourced from publicly available federal datasets, ` +
+    `demonstrate that targeted, equity-focused intervention is both justified and urgent. ` +
+    `The proposed project will directly address these gaps through the activities outlined in the project description.`
+  );
+}
+
 // --- Helper: build narrative from indicator data ------------------------------
 
 function buildNarrative(
   geoName: string,
   domains: string[],
   rows: IndicatorRow[],
+  stats?: ZctaStats,
 ): string {
-  if (!geoName || domains.length === 0 || rows.length === 0) {
-    return '';
+  if (!geoName || domains.length === 0) return '';
+
+  // ZCTA-specific path: use real per-ZIP indicator data
+  if (stats) {
+    return buildZctaNarrative(geoName, stats);
   }
+
+  // State/county path: derive disparities from canonical_extended_allrace rows
+  if (rows.length === 0) return '';
 
   const geoRows = rows.filter(
     (r) => r.geography_id.toLowerCase().includes(geoName.toLowerCase()) ||
@@ -198,7 +306,7 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
 
 // --- Main component -----------------------------------------------------------
 
-export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBuilderClientProps) {
+export default function GrantBuilderClient({ data = [], geoData = [], zctas = [], zctaStats = {} }: GrantBuilderClientProps) {
   const [step, setStep] = useState(1);
   const [toast, setToast] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
@@ -235,11 +343,15 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
   };
 
   const generateNarrative = useCallback(() => {
-    const narrative = buildNarrative(equityData.geography, equityData.selectedDomains, data);
+    // Use ZCTA-specific stats when a ZIP is selected and stats are available
+    const isZcta = Boolean(equityData.geography && zctaStats[equityData.geography] !== undefined);
+    const stats = isZcta ? zctaStats[equityData.geography] : undefined;
+    const displayName = isZcta ? `ZIP ${equityData.geography}` : equityData.geography;
+    const narrative = buildNarrative(displayName, equityData.selectedDomains, data, stats);
     setEquityData((prev) => ({ ...prev, generatedNarrative: narrative }));
     if (narrative) showToast('Equity narrative generated from Nebraska data.');
     else showToast('No matching data found — try a different geography or domain.');
-  }, [equityData.geography, equityData.selectedDomains, data]);
+  }, [equityData.geography, equityData.selectedDomains, data, zctaStats]);
 
   const totalBudget = budgetItems
     .reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
@@ -598,12 +710,12 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
 
           <div className="usa-form-group">
             <label className="usa-label" htmlFor="equity-geo">
-              Geography
+              ZIP Code (ZCTA)
             </label>
             <span className="usa-hint" id="equity-geo-hint">
-              Enter a county name, city, or leave blank for statewide data.
+              Select a Nebraska ZIP code, or leave blank for statewide data.
             </span>
-            {geoData.length > 0 ? (
+            {zctas.length > 0 ? (
               <select
                 id="equity-geo"
                 className="usa-select"
@@ -613,9 +725,25 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
                 style={{ maxWidth: '100%' }}
               >
                 <option value="">— Statewide (Nebraska) —</option>
-                {geoData.slice(0, 100).map((geo) => (
+                {zctas.map((z) => (
+                  <option key={z.code} value={z.code}>
+                    {z.name}{z.score > 0 ? ` · Equity Score: ${z.score}` : ''}
+                  </option>
+                ))}
+              </select>
+            ) : geoData.length > 0 ? (
+              <select
+                id="equity-geo"
+                className="usa-select"
+                aria-describedby="equity-geo-hint"
+                value={equityData.geography}
+                onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
+                style={{ maxWidth: '100%' }}
+              >
+                <option value="">— Statewide (Nebraska) —</option>
+                {geoData.filter((g) => g.geography_type === 'zcta').map((geo) => (
                   <option key={geo.geography_id} value={geo.geography_id}>
-                    {geo.name} ({geo.geography_type})
+                    ZIP {geo.geography_id}
                   </option>
                 ))}
               </select>
@@ -627,7 +755,7 @@ export default function GrantBuilderClient({ data = [], geoData = [] }: GrantBui
                 aria-describedby="equity-geo-hint"
                 value={equityData.geography}
                 onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
-                placeholder="e.g. Douglas County or NE_STATE"
+                placeholder="e.g. 68104"
                 style={{ maxWidth: '100%' }}
               />
             )}

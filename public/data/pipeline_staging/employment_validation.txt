@@ -1,0 +1,139 @@
+EMPLOYMENT INDICATORS VALIDATION REPORT
+Generated: 2026-12-10
+Source table: cx__dl_trackc_nea_employment_nebraska_geos
+Source DB: C:\Users\meeha\Desktop\State of Black Nebraska\pipeline\output\iter.duckdb
+
+======================================================================
+RACETH CODE → CANONICAL SLUG MAPPING
+======================================================================
+  raceth=00    → 'All' → slug=all
+  raceth=01    → 'White' → slug=white
+  raceth=02    → 'Black' → slug=black
+  raceth=03    → 'Latino' → slug=hispanic
+  raceth=05    → 'Native American' → slug=aian
+  raceth=06    → 'Mixed/other' → slug=multiracial
+  raceth=07    → 'People of color' → slug=None
+  raceth=08    → 'Asian American' → slug=asian
+  raceth=09    → 'Pacific Islander' → slug=nhpi
+
+======================================================================
+COVERAGE MATRIX — 7 Canonical Race Groups × 3 Indicators
+(Nebraska State, latest year, all income/sex/immigration)
+======================================================================
+  Race Group      LFPR     E/P Ratio  Joblessness 
+  --------------- -------- ---------- ------------
+  black           Y        Y          Y           
+  white           Y        Y          Y           
+  hispanic        Y        Y          Y           
+  asian           Y        Y          Y           
+  aian            Y        Y          Y           
+  nhpi            N        N          N           
+  multiracial     Y        Y          Y           
+
+  Coverage totals:
+    LFPR:        6/7 race groups
+    E/P Ratio:   6/7 race groups
+    Joblessness: 6/7 race groups
+    OVERALL:     18/21 = 85.7%
+
+======================================================================
+ACTUAL VALUES — Nebraska State 2022
+======================================================================
+
+  Labor force participation rate:
+  Race Label                Slug            Value%    
+  All                       all             84.7%     
+  White                     white           85.4%     
+  Black                     black           83.4%     
+  Latino                    hispanic        81.9%     
+  Native American           aian            74.6%     
+  Mixed/other               multiracial     82.0%     
+  People of color           None            82.1%     
+  Asian American            asian           82.4%     
+
+  Employment-to-population ratio:
+  Race Label                Slug            Value%    
+  All                       all             82.8%     
+  White                     white           83.8%     
+  Black                     black           78.0%     
+  Latino                    hispanic        79.4%     
+  Native American           aian            68.1%     
+  Mixed/other               multiracial     79.3%     
+  People of color           None            78.8%     
+  Asian American            asian           79.1%     
+
+  Joblessness rate:
+  Race Label                Slug            Value%    
+  All                       all             17.2%     
+  White                     white           16.2%     
+  Black                     black           22.0%     
+  Latino                    hispanic        20.6%     
+  Native American           aian            31.9%     
+  Mixed/other               multiracial     20.7%     
+  People of color           None            21.2%     
+  Asian American            asian           20.9%     
+
+======================================================================
+DATA QUALITY FLAGS
+======================================================================
+  None — all values in expected ranges
+
+======================================================================
+SUB-STATE GEOGRAPHY AVAILABILITY
+======================================================================
+  CBSA/Metro      Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area 7 race groups | 81 rows
+  County          Douglas County, NE                                      7 race groups | 75 rows
+  County          Lancaster County, NE                                    7 race groups | 57 rows
+  County          Sarpy County, NE                                        5 race groups | 15 rows
+  ZCTA/ZIP        Lincoln City, NE                                        7 race groups | 57 rows
+  ZCTA/ZIP        Omaha City, NE                                          7 race groups | 75 rows
+
+======================================================================
+CANONICAL ROWS EXTRACTED
+======================================================================
+  Total rows ready to merge: 18
+
+  nea.employment_population_ratio: 6 rows
+    race=aian            val=68.1
+    race=asian           val=79.09
+    race=black           val=78.04
+    race=hispanic        val=79.44
+    race=multiracial     val=79.34
+    race=white           val=83.82
+
+  nea.joblessness_rate: 6 rows
+    race=aian            val=31.9
+    race=asian           val=20.91
+    race=black           val=21.96
+    race=hispanic        val=20.56
+    race=multiracial     val=20.66
+    race=white           val=16.18
+
+  nea.labor_force_participation_rate: 6 rows
+    race=aian            val=74.59
+    race=asian           val=82.37
+    race=black           val=83.39
+    race=hispanic        val=81.94
+    race=multiracial     val=82.04
+    race=white           val=85.44
+
+======================================================================
+SCHEMA MAPPING NOTES
+======================================================================
+  pEMP_ipums column = proportion (0.xxx)
+  Multiply by 100 for percentage
+  emp_meas01='1' = LFPR, '2' = E/P ratio, '3' = Joblessness, '4' = Unemployment
+  pov_escat01='0' = All income, '1'+ = poverty thresholds
+  immig='0' = All, sex='0' = All
+  geo_type: '01'=US, '02'=State, '03'=CBSA, '04'=County, '07'=ZCTA
+
+  RACETH → SLUG MAPPING (confirmed from raceth_label):
+    '00' → 'All' → all
+    '01' → 'White' → white
+    '02' → 'Black' → black
+    '03' → 'Latino' → hispanic
+    '05' → 'Native American' → aian
+    '06' → 'Mixed/other' → multiracial
+    '07' → 'People of color' → None
+    '08' → 'Asian American' → asian
+    '09' → 'Pacific Islander' → nhpi

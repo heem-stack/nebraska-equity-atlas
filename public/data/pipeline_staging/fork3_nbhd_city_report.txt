@@ -1,0 +1,72 @@
+FORK 3: Neighborhood Poverty Exposure - City/Metro Extraction Report
+======================================================================
+Date: 2026-12-10
+Indicator: nea.neighborhood_poverty_exposure
+Source table: cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos
+Value column: phipov_acsglyt (decimal, 0-1 range)
+Year: 2022 (most recent available)
+
+GEOGRAPHIES TARGETED:
+  - geo_type=03: Omaha-Council Bluffs Metro (36540)
+  - geo_type=07: Omaha City, NE (3137000)
+  - geo_type=07: Lincoln City, NE (3128000)
+
+RACE GROUPS: white, black, hispanic, aian, multiracial, asian, nhpi
+
+RAW DATA EXTRACTED:
+----------------------------------------------------------------------
+  OK: geo=36540 (Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area), race=white, year=2022, value=0.0165
+  OK: geo=36540 (Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area), race=black, year=2022, value=0.2449
+  OK: geo=36540 (Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area), race=hispanic, year=2022, value=0.0732
+  OK: geo=36540 (Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area), race=aian, year=2022, value=0.1005
+  OK: geo=36540 (Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area), race=multiracial, year=2022, value=0.0464
+  OK: geo=36540 (Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area), race=asian, year=2022, value=0.0636
+  OK: geo=36540 (Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area), race=nhpi, year=2022, value=0.0176
+  OK: geo=3128000 (Lincoln City, NE), race=white, year=2022, value=0.0621
+  OK: geo=3128000 (Lincoln City, NE), race=black, year=2022, value=0.1118
+  OK: geo=3128000 (Lincoln City, NE), race=hispanic, year=2022, value=0.0950
+  OK: geo=3128000 (Lincoln City, NE), race=aian, year=2022, value=0.0935
+  OK: geo=3128000 (Lincoln City, NE), race=multiracial, year=2022, value=0.1088
+  OK: geo=3128000 (Lincoln City, NE), race=asian, year=2022, value=0.1682
+  OK: geo=3128000 (Lincoln City, NE), race=nhpi, year=2022, value=0.0000
+  OK: geo=3137000 (Omaha City, NE), race=white, year=2022, value=0.0376
+  OK: geo=3137000 (Omaha City, NE), race=black, year=2022, value=0.3157
+  OK: geo=3137000 (Omaha City, NE), race=hispanic, year=2022, value=0.1116
+  OK: geo=3137000 (Omaha City, NE), race=aian, year=2022, value=0.1830
+  OK: geo=3137000 (Omaha City, NE), race=multiracial, year=2022, value=0.0933
+  OK: geo=3137000 (Omaha City, NE), race=asian, year=2022, value=0.1050
+  OK: geo=3137000 (Omaha City, NE), race=nhpi, year=2022, value=0.0820
+
+SUMMARY:
+----------------------------------------------------------------------
+Total rows from DuckDB: 21
+New rows generated: 21
+Skipped (already in canonical): 0
+Null/suppressed values: 0
+
+ROWS BY GEOGRAPHY:
+  3128000 (Lincoln City): 7 rows
+  3137000 (Omaha City): 7 rows
+  36540 (Omaha Metro): 7 rows
+
+SAMPLE VALUES (Black race group):
+  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area: 0.2449
+  Lincoln City, NE: 0.1118
+  Omaha City, NE: 0.3157
+
+SAMPLE VALUES (White race group for comparison):
+  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area: 0.0165
+  Lincoln City, NE: 0.0621
+  Omaha City, NE: 0.0376
+
+NHPI DATA CHECK:
+  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area: 0.0176 (suppressed=False)
+  Lincoln City, NE: 0.0 (suppressed=False)
+  Omaha City, NE: 0.082 (suppressed=False)
+
+DUPLICATE CHECK:
+  No duplicates found - all rows are new
+
+CONFIRMATION:
+  Output file: C:\Users\meeha\Desktop\State of Black Nebraska\nebraska-equity-atlas\public\data\pipeline_staging\fork3_neighborhood_city_rows.json
+  Total new rows written: 21
