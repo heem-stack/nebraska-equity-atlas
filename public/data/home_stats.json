@@ -4,6 +4,7 @@
   "totalRaceGroups": 7,
   "totalGeoUnits": 4535,
   "totalDataRows": 343586,
+  "headline_indicators": [],
   "topEquityGaps": [
     {
       "indicator_id": "black_population",
