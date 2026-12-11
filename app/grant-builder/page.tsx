@@ -1,5 +1,5 @@
-﻿import { readFileSync } from 'fs';
-import { join } from 'path';
+﻿export const runtime = 'edge';
+
 import type { IndicatorRow } from '@/lib/types';
 import { getGeoCrosswalk } from '@/lib/data';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
@@ -54,11 +54,9 @@ const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const EQUITY_GAP = equityGapByZcta as unknown as Record<string, number>;
 const HOME_STATS = homeStatsJson as unknown as HomeStats;
 
-function buildZctaData(): { zctas: ZctaItem[]; zctaStats: Record<string, ZctaStats> } {
-  // Load large indicator file via fs to avoid TypeScript type-inference cost
-  const rawRows = JSON.parse(
-    readFileSync(join(process.cwd(), 'public/data/geo_indicators_zcta_indicators.json'), 'utf8'),
-  ) as RawZctaIndRow[];
+async function buildZctaData(): Promise<{ zctas: ZctaItem[]; zctaStats: Record<string, ZctaStats> }> {
+  const res = await fetch('https://neequityatlas.com/data/geo_indicators_zcta_indicators.json');
+  const rawRows = await res.json() as RawZctaIndRow[];
 
   // Build lookup: zcta → indicator → race → value
   const lookup = new Map<string, Map<string, Map<string, number | null>>>();
@@ -103,9 +101,8 @@ function buildZctaData(): { zctas: ZctaItem[]; zctaStats: Record<string, ZctaSta
   return { zctas, zctaStats };
 }
 
-const { zctas: ALL_ZCTAS, zctaStats: ZCTA_STATS } = buildZctaData();
-
-export default function GrantBuilderPage() {
+export default async function GrantBuilderPage() {
+  const { zctas: ALL_ZCTAS, zctaStats: ZCTA_STATS } = await buildZctaData();
   return (
     <main>
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Grant Needs Statement Builder' }]} />
