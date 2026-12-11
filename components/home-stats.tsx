@@ -3,10 +3,14 @@
 import { useState, useEffect } from 'react';
 
 interface HomeStats {
-  total_indicators: number;
-  domains: number;
-  race_groups: number;
-  geo_units: number;
+  totalIndicators?: number;
+  total_indicators?: number;
+  totalDomains?: number;
+  domains?: number;
+  totalRaceGroups?: number;
+  race_groups?: number;
+  totalGeoUnits?: number;
+  geo_units?: number;
   headline_indicators?: Array<{
     indicator_id: string;
     label: string;
@@ -40,11 +44,16 @@ export default function HomeStats() {
 
   if (!stats) return null;
 
+  const totalIndicators = stats.totalIndicators ?? stats.total_indicators ?? 0;
+  const totalDomains = stats.totalDomains ?? stats.domains ?? 0;
+  const totalRaceGroups = stats.totalRaceGroups ?? stats.race_groups ?? 0;
+  const totalGeoUnits = stats.totalGeoUnits ?? stats.geo_units ?? 0;
+
   const statTiles = [
-    { label: 'Indicators', value: stats.total_indicators.toLocaleString() },
-    { label: 'Domains', value: stats.domains.toString() },
-    { label: 'Race / Ethnicity Groups', value: stats.race_groups.toString() },
-    { label: 'Geographic Units', value: stats.geo_units.toLocaleString() },
+    { label: 'Indicators', value: totalIndicators.toLocaleString() },
+    { label: 'Domains', value: totalDomains.toString() },
+    { label: 'Race / Ethnicity Groups', value: totalRaceGroups.toString() },
+    { label: 'Geographic Units', value: totalGeoUnits.toLocaleString() },
   ];
 
   const headlines = (stats.headline_indicators ?? [])
