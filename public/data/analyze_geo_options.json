@@ -1,0 +1,745 @@
+{
+  "counties": [
+    {
+      "id": "31001",
+      "name": "Adams County",
+      "fips": "31001",
+      "type": "county",
+      "display": "Adams County, NE"
+    },
+    {
+      "id": "31003",
+      "name": "Antelope County",
+      "fips": "31003",
+      "type": "county",
+      "display": "Antelope County, NE"
+    },
+    {
+      "id": "31005",
+      "name": "Arthur County",
+      "fips": "31005",
+      "type": "county",
+      "display": "Arthur County, NE"
+    },
+    {
+      "id": "31007",
+      "name": "Banner County",
+      "fips": "31007",
+      "type": "county",
+      "display": "Banner County, NE"
+    },
+    {
+      "id": "31009",
+      "name": "Blaine County",
+      "fips": "31009",
+      "type": "county",
+      "display": "Blaine County, NE"
+    },
+    {
+      "id": "31011",
+      "name": "Boone County",
+      "fips": "31011",
+      "type": "county",
+      "display": "Boone County, NE"
+    },
+    {
+      "id": "31013",
+      "name": "Box Butte County",
+      "fips": "31013",
+      "type": "county",
+      "display": "Box Butte County, NE"
+    },
+    {
+      "id": "31015",
+      "name": "Boyd County",
+      "fips": "31015",
+      "type": "county",
+      "display": "Boyd County, NE"
+    },
+    {
+      "id": "31017",
+      "name": "Brown County",
+      "fips": "31017",
+      "type": "county",
+      "display": "Brown County, NE"
+    },
+    {
+      "id": "31019",
+      "name": "Buffalo County",
+      "fips": "31019",
+      "type": "county",
+      "display": "Buffalo County, NE"
+    },
+    {
+      "id": "31021",
+      "name": "Burt County",
+      "fips": "31021",
+      "type": "county",
+      "display": "Burt County, NE"
+    },
+    {
+      "id": "31023",
+      "name": "Butler County",
+      "fips": "31023",
+      "type": "county",
+      "display": "Butler County, NE"
+    },
+    {
+      "id": "31025",
+      "name": "Cass County",
+      "fips": "31025",
+      "type": "county",
+      "display": "Cass County, NE"
+    },
+    {
+      "id": "31027",
+      "name": "Cedar County",
+      "fips": "31027",
+      "type": "county",
+      "display": "Cedar County, NE"
+    },
+    {
+      "id": "31029",
+      "name": "Chase County",
+      "fips": "31029",
+      "type": "county",
+      "display": "Chase County, NE"
+    },
+    {
+      "id": "31031",
+      "name": "Cherry County",
+      "fips": "31031",
+      "type": "county",
+      "display": "Cherry County, NE"
+    },
+    {
+      "id": "31033",
+      "name": "Cheyenne County",
+      "fips": "31033",
+      "type": "county",
+      "display": "Cheyenne County, NE"
+    },
+    {
+      "id": "31035",
+      "name": "Clay County",
+      "fips": "31035",
+      "type": "county",
+      "display": "Clay County, NE"
+    },
+    {
+      "id": "31037",
+      "name": "Colfax County",
+      "fips": "31037",
+      "type": "county",
+      "display": "Colfax County, NE"
+    },
+    {
+      "id": "31039",
+      "name": "Cuming County",
+      "fips": "31039",
+      "type": "county",
+      "display": "Cuming County, NE"
+    },
+    {
+      "id": "31041",
+      "name": "Custer County",
+      "fips": "31041",
+      "type": "county",
+      "display": "Custer County, NE"
+    },
+    {
+      "id": "31043",
+      "name": "Dakota County",
+      "fips": "31043",
+      "type": "county",
+      "display": "Dakota County, NE"
+    },
+    {
+      "id": "31045",
+      "name": "Dawes County",
+      "fips": "31045",
+      "type": "county",
+      "display": "Dawes County, NE"
+    },
+    {
+      "id": "31047",
+      "name": "Dawson County",
+      "fips": "31047",
+      "type": "county",
+      "display": "Dawson County, NE"
+    },
+    {
+      "id": "31049",
+      "name": "Deuel County",
+      "fips": "31049",
+      "type": "county",
+      "display": "Deuel County, NE"
+    },
+    {
+      "id": "31051",
+      "name": "Dixon County",
+      "fips": "31051",
+      "type": "county",
+      "display": "Dixon County, NE"
+    },
+    {
+      "id": "31053",
+      "name": "Dodge County",
+      "fips": "31053",
+      "type": "county",
+      "display": "Dodge County, NE"
+    },
+    {
+      "id": "31055",
+      "name": "Douglas County",
+      "fips": "31055",
+      "type": "county",
+      "display": "Douglas County, NE"
+    },
+    {
+      "id": "31057",
+      "name": "Dundy County",
+      "fips": "31057",
+      "type": "county",
+      "display": "Dundy County, NE"
+    },
+    {
+      "id": "31059",
+      "name": "Fillmore County",
+      "fips": "31059",
+      "type": "county",
+      "display": "Fillmore County, NE"
+    },
+    {
+      "id": "31061",
+      "name": "Franklin County",
+      "fips": "31061",
+      "type": "county",
+      "display": "Franklin County, NE"
+    },
+    {
+      "id": "31063",
+      "name": "Frontier County",
+      "fips": "31063",
+      "type": "county",
+      "display": "Frontier County, NE"
+    },
+    {
+      "id": "31065",
+      "name": "Furnas County",
+      "fips": "31065",
+      "type": "county",
+      "display": "Furnas County, NE"
+    },
+    {
+      "id": "31067",
+      "name": "Gage County",
+      "fips": "31067",
+      "type": "county",
+      "display": "Gage County, NE"
+    },
+    {
+      "id": "31069",
+      "name": "Garden County",
+      "fips": "31069",
+      "type": "county",
+      "display": "Garden County, NE"
+    },
+    {
+      "id": "31071",
+      "name": "Garfield County",
+      "fips": "31071",
+      "type": "county",
+      "display": "Garfield County, NE"
+    },
+    {
+      "id": "31073",
+      "name": "Gosper County",
+      "fips": "31073",
+      "type": "county",
+      "display": "Gosper County, NE"
+    },
+    {
+      "id": "31075",
+      "name": "Grant County",
+      "fips": "31075",
+      "type": "county",
+      "display": "Grant County, NE"
+    },
+    {
+      "id": "31077",
+      "name": "Greeley County",
+      "fips": "31077",
+      "type": "county",
+      "display": "Greeley County, NE"
+    },
+    {
+      "id": "31079",
+      "name": "Hall County",
+      "fips": "31079",
+      "type": "county",
+      "display": "Hall County, NE"
+    },
+    {
+      "id": "31081",
+      "name": "Hamilton County",
+      "fips": "31081",
+      "type": "county",
+      "display": "Hamilton County, NE"
+    },
+    {
+      "id": "31083",
+      "name": "Harlan County",
+      "fips": "31083",
+      "type": "county",
+      "display": "Harlan County, NE"
+    },
+    {
+      "id": "31085",
+      "name": "Hayes County",
+      "fips": "31085",
+      "type": "county",
+      "display": "Hayes County, NE"
+    },
+    {
+      "id": "31087",
+      "name": "Hitchcock County",
+      "fips": "31087",
+      "type": "county",
+      "display": "Hitchcock County, NE"
+    },
+    {
+      "id": "31089",
+      "name": "Holt County",
+      "fips": "31089",
+      "type": "county",
+      "display": "Holt County, NE"
+    },
+    {
+      "id": "31091",
+      "name": "Hooker County",
+      "fips": "31091",
+      "type": "county",
+      "display": "Hooker County, NE"
+    },
+    {
+      "id": "31093",
+      "name": "Howard County",
+      "fips": "31093",
+      "type": "county",
+      "display": "Howard County, NE"
+    },
+    {
+      "id": "31095",
+      "name": "Jefferson County",
+      "fips": "31095",
+      "type": "county",
+      "display": "Jefferson County, NE"
+    },
+    {
+      "id": "31097",
+      "name": "Johnson County",
+      "fips": "31097",
+      "type": "county",
+      "display": "Johnson County, NE"
+    },
+    {
+      "id": "31099",
+      "name": "Kearney County",
+      "fips": "31099",
+      "type": "county",
+      "display": "Kearney County, NE"
+    },
+    {
+      "id": "31101",
+      "name": "Keith County",
+      "fips": "31101",
+      "type": "county",
+      "display": "Keith County, NE"
+    },
+    {
+      "id": "31103",
+      "name": "Keya Paha County",
+      "fips": "31103",
+      "type": "county",
+      "display": "Keya Paha County, NE"
+    },
+    {
+      "id": "31105",
+      "name": "Kimball County",
+      "fips": "31105",
+      "type": "county",
+      "display": "Kimball County, NE"
+    },
+    {
+      "id": "31107",
+      "name": "Knox County",
+      "fips": "31107",
+      "type": "county",
+      "display": "Knox County, NE"
+    },
+    {
+      "id": "31109",
+      "name": "Lancaster County",
+      "fips": "31109",
+      "type": "county",
+      "display": "Lancaster County, NE"
+    },
+    {
+      "id": "31111",
+      "name": "Lincoln County",
+      "fips": "31111",
+      "type": "county",
+      "display": "Lincoln County, NE"
+    },
+    {
+      "id": "31113",
+      "name": "Logan County",
+      "fips": "31113",
+      "type": "county",
+      "display": "Logan County, NE"
+    },
+    {
+      "id": "31115",
+      "name": "Loup County",
+      "fips": "31115",
+      "type": "county",
+      "display": "Loup County, NE"
+    },
+    {
+      "id": "31117",
+      "name": "Madison County",
+      "fips": "31117",
+      "type": "county",
+      "display": "Madison County, NE"
+    },
+    {
+      "id": "31119",
+      "name": "McPherson County",
+      "fips": "31119",
+      "type": "county",
+      "display": "McPherson County, NE"
+    },
+    {
+      "id": "31121",
+      "name": "Merrick County",
+      "fips": "31121",
+      "type": "county",
+      "display": "Merrick County, NE"
+    },
+    {
+      "id": "31123",
+      "name": "Morrill County",
+      "fips": "31123",
+      "type": "county",
+      "display": "Morrill County, NE"
+    },
+    {
+      "id": "31125",
+      "name": "Nance County",
+      "fips": "31125",
+      "type": "county",
+      "display": "Nance County, NE"
+    },
+    {
+      "id": "31127",
+      "name": "Nemaha County",
+      "fips": "31127",
+      "type": "county",
+      "display": "Nemaha County, NE"
+    },
+    {
+      "id": "31129",
+      "name": "Nuckolls County",
+      "fips": "31129",
+      "type": "county",
+      "display": "Nuckolls County, NE"
+    },
+    {
+      "id": "31131",
+      "name": "Otoe County",
+      "fips": "31131",
+      "type": "county",
+      "display": "Otoe County, NE"
+    },
+    {
+      "id": "31133",
+      "name": "Pawnee County",
+      "fips": "31133",
+      "type": "county",
+      "display": "Pawnee County, NE"
+    },
+    {
+      "id": "31135",
+      "name": "Perkins County",
+      "fips": "31135",
+      "type": "county",
+      "display": "Perkins County, NE"
+    },
+    {
+      "id": "31137",
+      "name": "Phelps County",
+      "fips": "31137",
+      "type": "county",
+      "display": "Phelps County, NE"
+    },
+    {
+      "id": "31139",
+      "name": "Pierce County",
+      "fips": "31139",
+      "type": "county",
+      "display": "Pierce County, NE"
+    },
+    {
+      "id": "31141",
+      "name": "Platte County",
+      "fips": "31141",
+      "type": "county",
+      "display": "Platte County, NE"
+    },
+    {
+      "id": "31143",
+      "name": "Polk County",
+      "fips": "31143",
+      "type": "county",
+      "display": "Polk County, NE"
+    },
+    {
+      "id": "31145",
+      "name": "Red Willow County",
+      "fips": "31145",
+      "type": "county",
+      "display": "Red Willow County, NE"
+    },
+    {
+      "id": "31147",
+      "name": "Richardson County",
+      "fips": "31147",
+      "type": "county",
+      "display": "Richardson County, NE"
+    },
+    {
+      "id": "31149",
+      "name": "Rock County",
+      "fips": "31149",
+      "type": "county",
+      "display": "Rock County, NE"
+    },
+    {
+      "id": "31151",
+      "name": "Saline County",
+      "fips": "31151",
+      "type": "county",
+      "display": "Saline County, NE"
+    },
+    {
+      "id": "31153",
+      "name": "Sarpy County",
+      "fips": "31153",
+      "type": "county",
+      "display": "Sarpy County, NE"
+    },
+    {
+      "id": "31155",
+      "name": "Saunders County",
+      "fips": "31155",
+      "type": "county",
+      "display": "Saunders County, NE"
+    },
+    {
+      "id": "31157",
+      "name": "Scotts Bluff County",
+      "fips": "31157",
+      "type": "county",
+      "display": "Scotts Bluff County, NE"
+    },
+    {
+      "id": "31159",
+      "name": "Seward County",
+      "fips": "31159",
+      "type": "county",
+      "display": "Seward County, NE"
+    },
+    {
+      "id": "31161",
+      "name": "Sheridan County",
+      "fips": "31161",
+      "type": "county",
+      "display": "Sheridan County, NE"
+    },
+    {
+      "id": "31163",
+      "name": "Sherman County",
+      "fips": "31163",
+      "type": "county",
+      "display": "Sherman County, NE"
+    },
+    {
+      "id": "31165",
+      "name": "Sioux County",
+      "fips": "31165",
+      "type": "county",
+      "display": "Sioux County, NE"
+    },
+    {
+      "id": "31167",
+      "name": "Stanton County",
+      "fips": "31167",
+      "type": "county",
+      "display": "Stanton County, NE"
+    },
+    {
+      "id": "31169",
+      "name": "Thayer County",
+      "fips": "31169",
+      "type": "county",
+      "display": "Thayer County, NE"
+    },
+    {
+      "id": "31171",
+      "name": "Thomas County",
+      "fips": "31171",
+      "type": "county",
+      "display": "Thomas County, NE"
+    },
+    {
+      "id": "31173",
+      "name": "Thurston County",
+      "fips": "31173",
+      "type": "county",
+      "display": "Thurston County, NE"
+    },
+    {
+      "id": "31175",
+      "name": "Valley County",
+      "fips": "31175",
+      "type": "county",
+      "display": "Valley County, NE"
+    },
+    {
+      "id": "31177",
+      "name": "Washington County",
+      "fips": "31177",
+      "type": "county",
+      "display": "Washington County, NE"
+    },
+    {
+      "id": "31179",
+      "name": "Wayne County",
+      "fips": "31179",
+      "type": "county",
+      "display": "Wayne County, NE"
+    },
+    {
+      "id": "31181",
+      "name": "Webster County",
+      "fips": "31181",
+      "type": "county",
+      "display": "Webster County, NE"
+    },
+    {
+      "id": "31183",
+      "name": "Wheeler County",
+      "fips": "31183",
+      "type": "county",
+      "display": "Wheeler County, NE"
+    },
+    {
+      "id": "31185",
+      "name": "York County",
+      "fips": "31185",
+      "type": "county",
+      "display": "York County, NE"
+    }
+  ],
+  "state": [
+    {
+      "id": "NE",
+      "name": "Nebraska",
+      "type": "state",
+      "display": "Nebraska (State)"
+    }
+  ],
+  "cities": [
+    {
+      "id": "City:Omaha",
+      "name": "Omaha",
+      "county_fips": "31055",
+      "county_name": "Douglas",
+      "type": "city",
+      "display": "Omaha, NE"
+    },
+    {
+      "id": "City:Lincoln",
+      "name": "Lincoln",
+      "county_fips": "31109",
+      "county_name": "Lancaster",
+      "type": "city",
+      "display": "Lincoln, NE"
+    },
+    {
+      "id": "City:Bellevue",
+      "name": "Bellevue",
+      "county_fips": "31153",
+      "county_name": "Sarpy",
+      "type": "city",
+      "display": "Bellevue, NE"
+    },
+    {
+      "id": "City:Grand Island",
+      "name": "Grand Island",
+      "county_fips": "31079",
+      "county_name": "Hall",
+      "type": "city",
+      "display": "Grand Island, NE"
+    },
+    {
+      "id": "City:Kearney",
+      "name": "Kearney",
+      "county_fips": "31099",
+      "county_name": "Kearney",
+      "type": "city",
+      "display": "Kearney, NE"
+    },
+    {
+      "id": "City:Norfolk",
+      "name": "Norfolk",
+      "county_fips": "31119",
+      "county_name": "Madison",
+      "type": "city",
+      "display": "Norfolk, NE"
+    },
+    {
+      "id": "City:Hastings",
+      "name": "Hastings",
+      "county_fips": "31001",
+      "county_name": "Adams",
+      "type": "city",
+      "display": "Hastings, NE"
+    },
+    {
+      "id": "City:Fremont",
+      "name": "Fremont",
+      "county_fips": "31053",
+      "county_name": "Dodge",
+      "type": "city",
+      "display": "Fremont, NE"
+    },
+    {
+      "id": "City:North Platte",
+      "name": "North Platte",
+      "county_fips": "31111",
+      "county_name": "Lincoln",
+      "type": "city",
+      "display": "North Platte, NE"
+    },
+    {
+      "id": "City:Columbus",
+      "name": "Columbus",
+      "county_fips": "31141",
+      "county_name": "Platte",
+      "type": "city",
+      "display": "Columbus, NE"
+    }
+  ]
+}

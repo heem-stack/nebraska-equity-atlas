@@ -4,7 +4,7 @@ const HIGHLIGHTS = ['median_household_income', 'unemployment_rate', 'homeownersh
 
 export default function StatsPanel({ rows }: { rows: IndicatorRow[] }) {
   const cells = HIGHLIGHTS.map((id) => {
-    const row = rows.find((r) => r.indicator_id === id && r.race_group === 'Black');
+    const row = rows.find((r) => r.indicator_id === id && r.race_group === 'black');
     return { id, value: row?.value ?? null };
   }).filter((c) => c.value !== null);
 

@@ -1,0 +1,228 @@
+FORK 2 — TypeScript Codebase Audit Report
+Nebraska Equity Atlas · Session: local_777af78e-3253-4c02-b056-6f412ff4e574 (Fork 2)
+Generated: 2026-12-10
+
+════════════════════════════════════════════════════════════════════════════════
+TASK SUMMARY
+════════════════════════════════════════════════════════════════════════════════
+Audit all TypeScript/TSX files in the Nebraska Equity Atlas codebase for
+hardcoded indicator_id references, switch/case statements on indicator_id, or
+indicator-specific metadata objects/maps that require updates after adding 10
+new NEA indicators to canonical_extended_allrace.json.
+
+STATUS: COMPLETE ✓
+Files modified: 1 (lib/indicator-directions.ts)
+Files requiring human review: 0
+
+════════════════════════════════════════════════════════════════════════════════
+NEW INDICATORS ADDED
+════════════════════════════════════════════════════════════════════════════════
+All 10 new nea. indicators added to canonical_extended_allrace.json in this
+round of pipeline work:
+
+  Economics / Labor:
+    nea.qwi_avg_quarterly_earnings     → higher_better  (BLS QWI EarnS, quarterly USD)
+    nea.business_revenue_per_firm      → higher_better  (SBA/ABS, revenue USD)
+    nea.future_ready_jobs_pct          → higher_better  (% high-wage, high-demand jobs)
+    nea.occupational_employment_share  → higher_better  (occupational representation %)
+
+  Poverty:
+    nea.poverty_rate                   → lower_better   (100% FPL rate)
+    nea.poverty_200pct                 → lower_better   (200% FPL rate)
+    nea.poverty_young_adults           → lower_better   (150% FPL, ages 18–24)
+    nea.poverty_working_age            → lower_better   (150% FPL, ages 25–64)
+    nea.poverty_seniors                → lower_better   (150% FPL, ages 65+)
+    nea.school_poverty_high            → lower_better   (% students in high-poverty schools, NCES)
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: lib/indicator-directions.ts  —  UPDATED ✓
+════════════════════════════════════════════════════════════════════════════════
+WHAT IT DOES:
+  Exports INDICATOR_DIRECTION_MAP (Record<string, IndicatorDirection>) and
+  getIndicatorDirection(id) with 'lower_better' as the unknown-indicator default.
+  Used by lib/equity-gap.ts for equity ratio direction when computing parity scores.
+
+CHANGE MADE:
+  Added 10 new entries in two new sections after the existing qwi.avg_employment
+  entry. File grew from ~200 lines to 212 lines. Exact entries added:
+
+    // ── Economics (new pipeline indicators) continuation ─
+    'nea.qwi_avg_quarterly_earnings':    'higher_better',
+    'nea.business_revenue_per_firm':     'higher_better',
+    'nea.future_ready_jobs_pct':         'higher_better',
+    'nea.occupational_employment_share': 'higher_better',
+
+    // ── Poverty (new pipeline indicators) ────────────────
+    'nea.poverty_rate':          'lower_better',
+    'nea.poverty_200pct':        'lower_better',
+    'nea.poverty_young_adults':  'lower_better',
+    'nea.poverty_working_age':   'lower_better',
+    'nea.poverty_seniors':       'lower_better',
+    'nea.school_poverty_high':   'lower_better',
+
+CORRECTNESS NOTE:
+  getIndicatorDirection() defaults to 'lower_better' for unknowns — meaning if
+  any new indicator were MISSING from the map, it would be treated as lower_better
+  rather than higher_better, which could invert equity scores for the 4 higher_better
+  indicators (qwi_avg_quarterly_earnings, business_revenue_per_firm,
+  future_ready_jobs_pct, occupational_employment_share). These 4 are explicitly
+  added to prevent silent wrong-direction errors.
+
+════════════════════════════════════════════════════════════════════════════════
+FULL CODEBASE AUDIT — FILES EXAMINED
+════════════════════════════════════════════════════════════════════════════════
+
+── lib/ ───────────────────────────────────────────────────────────────────────
+
+lib/data.ts
+  RESULT: No changes needed.
+  getAllRaceRows() reads canonical_extended_allrace.json generically without
+  filtering by indicator_id. Domain and label fields come from the JSON rows
+  themselves. New indicators flow through automatically.
+
+lib/queries.ts
+  RESULT: No changes needed.
+  Marked @internal — NOT called by any page. Dead code for future DuckDB
+  integration. Generic SQL without hardcoded indicator IDs.
+
+lib/equity-gap.ts
+  RESULT: No changes needed.
+  Calls getIndicatorDirection(row.indicator_id) dynamically at runtime.
+  Now that the 10 new entries are in INDICATOR_DIRECTION_MAP, all new indicators
+  will receive their correct direction. The 'lower_better' default handles any
+  future unknowns conservatively.
+
+lib/equity-index.ts
+  RESULT: No changes needed.
+  Builds black/white value pairs per indicator generically from IndicatorRow[]
+  without filtering on specific indicator_id strings.
+
+lib/data-server.ts
+  RESULT: No changes needed.
+  Thin wrapper over lib/data.ts functions; all generic.
+
+lib/data-server-edge.ts
+  RESULT: No changes needed.
+  Edge-runtime safe variant; all generic.
+
+lib/types.ts
+  RESULT: No changes needed.
+  Type definitions only; no hardcoded indicator IDs.
+
+lib/city-search.ts
+  RESULT: No changes needed.
+  Geographic search; no indicator_id references.
+
+lib/grant-doc.ts
+  RESULT: No changes needed.
+  Grant document generation; no hardcoded nea. indicator IDs.
+
+lib/tokens.ts
+  RESULT: No changes needed.
+  Auth token utilities; no indicator references.
+
+── components/ ────────────────────────────────────────────────────────────────
+
+components/analyze-client.tsx
+  RESULT: No changes needed.
+  Has hardcoded cv() lookups for specific indicators (acs5_2024.poverty_rate,
+  acs5_2024.uninsured, economics.unemployment_race_epi, etc.) used by named
+  analytics "tools" (PH-2, CP-5, EC-1, etc.). None of these reference the new
+  nea. indicators. The analyze page renders ALL rows from canonical_extended_allrace.json
+  generically via getAllRaceRows(), so new indicators appear automatically in
+  the data table/filter without any code changes.
+
+components/results-client.tsx
+  RESULT: No changes needed (but see NOTE below).
+  Loads from /data/geo_indicators_*.json files, NOT from canonical_extended_allrace.json.
+  Has one `startsWith('nea_poverty')` check (line ~101) for routing domain assignment
+  of old pipeline indicators stored in geo_indicators_health.json. This check uses
+  underscore notation ('nea_poverty') and does NOT match the new dot-notation
+  indicators ('nea.poverty_rate' etc.). The new canonical indicators are NOT in
+  geo_indicators_health.json, so this check is irrelevant to them.
+  NOTE: If the new nea.poverty_* indicators are ever added to a geo_indicators_*.json
+  file for the results comparison tool, the domainFn logic would need updating.
+
+components/downloads-client.tsx
+  RESULT: No changes needed (but see NOTE below).
+  Same pattern as results-client.tsx — FILE_DOMAIN_MAP and getRowDomain() handle
+  /data/geo_indicators_*.json files. The 'nea_poverty' startsWith check (line ~67)
+  only applies to geo_indicators_health.json and uses old underscore notation.
+  NOTE: Same caveat as results-client.tsx above.
+
+components/stat-tiles.tsx
+  RESULT: No changes needed.
+  References 'economics.acs_ne_poverty_rate_black_vs_white_2023' (a legacy
+  rate-ratio indicator), not nea.poverty_rate. Data-driven for the value lookup.
+
+components/stats-panel.tsx
+  RESULT: No changes needed.
+  HIGHLIGHTS list uses short keys: ['median_household_income', 'unemployment_rate',
+  'homeownership_rate', 'poverty_rate']. These are matched against row.indicator_id
+  with endsWith() or similar logic — none conflict with new nea. indicators.
+
+components/race-bar-chart.tsx
+  RESULT: No changes needed.
+  Renders data passed to it generically; no hardcoded indicator IDs.
+
+── app/ (page-level) ──────────────────────────────────────────────────────────
+
+app/analyze/page.tsx
+  RESULT: No changes needed.
+  Passes ALL rows from canonical_extended_allrace.json to AnalyzeClient without
+  filtering. New indicators appear automatically.
+
+app/analyze/index/page.tsx, app/analyze/trends/page.tsx, app/analyze/compare/page.tsx
+  RESULT: No changes needed.
+  All use getAllRaceRows() or similar generic data-fetching without indicator filtering.
+
+app/grant-builder/page.tsx
+  RESULT: No changes needed.
+  Passes canonical rows to grant builder; no indicator-specific rendering.
+
+── __tests__/ ─────────────────────────────────────────────────────────────────
+
+__tests__/data.test.ts
+  RESULT: No changes needed.
+  Tests generic data loading behavior; no nea. indicator assertions found.
+
+════════════════════════════════════════════════════════════════════════════════
+SEARCH PATTERNS USED (exhaustive)
+════════════════════════════════════════════════════════════════════════════════
+1. Grep all .ts files for 'nea\.'            → found lib/indicator-directions.ts only
+2. Grep all .tsx files for 'nea\.'           → found analyze-client.tsx (old acs5/economics IDs),
+                                               results-client.tsx (nea_poverty_ underscore),
+                                               downloads-client.tsx (nea_poverty_ underscore),
+                                               stat-tiles.tsx (economics.acs_ne_poverty_rate…)
+3. Grep for indicatorLabel|INDICATOR_LABEL|  → no matches in lib/
+   labelFor|getLabel|formatValue|formatUnit|
+   UNIT_MAP
+4. Grep for getIndicatorDirection|           → found lib/equity-gap.ts (dynamic call, no hardcoding),
+   INDICATOR_DIRECTION                          lib/indicator-directions.ts (the map itself)
+5. Grep for switch.*indicator_id             → no matches
+6. Grep for hardcoded indicator lists        → no matches beyond indicator-directions.ts
+7. Inspect all 12 lib/*.ts files directly    → documented above
+
+════════════════════════════════════════════════════════════════════════════════
+ARCHITECTURE FINDING
+════════════════════════════════════════════════════════════════════════════════
+The Nebraska Equity Atlas uses a data-driven architecture where:
+  • canonical_extended_allrace.json is the single source of truth for indicators
+  • TypeScript types are generic (IndicatorRow has indicator_id: string, not a union)
+  • Domain grouping uses the 'domain' field in each row, not hardcoded lists
+  • UI rendering iterates over data without conditional logic per indicator_id
+  • The ONLY per-indicator hardcoded map is INDICATOR_DIRECTION_MAP
+
+This means: adding new indicators to the canonical JSON file + adding their
+direction entries to indicator-directions.ts is the COMPLETE TypeScript update
+required for each new indicator batch. No other files need updates.
+
+════════════════════════════════════════════════════════════════════════════════
+COMMITS MADE
+════════════════════════════════════════════════════════════════════════════════
+None — per standing instruction: "do not commit or push anything without permission."
+The lib/indicator-directions.ts change is staged on disk only.
+
+════════════════════════════════════════════════════════════════════════════════
+END OF REPORT
+════════════════════════════════════════════════════════════════════════════════

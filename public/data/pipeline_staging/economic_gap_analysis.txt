@@ -1,0 +1,385 @@
+================================================================================
+ECONOMIC GAP ANALYSIS — Nebraska Equity Atlas
+Generated: 2026-12-10
+================================================================================
+
+OVERVIEW
+----------------------------------------
+DuckDB file: pipeline/output/iter.duckdb (30,743 tables)
+Canonical indicator IDs in canonical_extended_allrace.json: 159
+Economic cx__dl_ tables surveyed: 115
+Tables with race/ethnicity columns: 28 (all cx__dl_trackc_nea_* tables)
+Tables without race columns: 87 (PDF tables, living wage, English learner, QWI)
+
+NOTE ON QWI TABLES
+----------------------------------------
+The 18 cx__dl_trackc_qwi_rh_ne_* tables (Quarterly Workforce Indicators) do
+appear to have race data encoded in the table naming convention (rh = race/hispanic).
+However they do not have a 'raceth' column in the standard NEA format.
+See QWI section below for details.
+
+================================================================================
+NEA TABLES WITH RACE DATA — INDICATOR INVENTORY
+================================================================================
+
+TABLE: cx__dl_trackc_nea_business_ownership_nebraska_geos
+  Geo types: [('01', 186), ('07', 144), ('04', 276), ('03', 165), ('02', 168)]
+  Raceth values: ['00', '01', '02', '03', '05', '07', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'industry', 'firm_type01', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'firmper100lf', 'firm_type01_label', 'geo_code_long_label', 'industry_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_business_ownership_20230111
+    Label: Business Ownership
+    Rows: 939 | Years: 2007-2022
+    Race groups: 8 raceth | 8 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'firmper100lf']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_business_revenue_nebraska_geos
+  Geo types: [('02', 3444), ('04', 2949), ('01', 6198), ('07', 1542), ('03', 2553)]
+  Raceth values: ['00', '01', '02', '03', '05', '06', '07', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'industry', 'firm_type01', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'recperfirm', 'firm_type01_label', 'geo_code_long_label', 'industry_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_business_revenue_20230111_16ce93d
+    Label: Business Revenue
+    Rows: 16686 | Years: 2007-2022
+    Race groups: 9 raceth | 21 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'recperfirm']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_employment_nebraska_geos
+  Geo types: [('03', 296), ('02', 360), ('04', 496), ('07', 448), ('01', 432)]
+  Raceth values: ['00', '01', '02', '03', '05', '06', '07', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'raceth', 'emp_meas01', 'pov_escat01', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'geo_type', 'GEO_NAME', 'nEMP_ipums', 'pEMP_ipums', 'emp_meas01_label', 'geo_code_long_label', 'pov_escat01_label', 'raceth_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_employment_20220725
+    Label: Employment
+    Rows: 2032 | Years: 1990-2022
+    Race groups: 9 raceth | 9 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'nEMP_ipums', 'pEMP_ipums']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_future_ready_jobs_nebraska_geos
+  Geo types: [('01', 11), ('02', 11), ('03', 11)]
+  Raceth values: ['00', '01', '02', '03', '05', '06', '07', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'edtrainreq', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'pct_future_ready_lc', 'frj_employment_lc', 'edtrainreq_label', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_future_ready_jobs_20230814
+    Label: Future-ready jobs
+    Rows: 33 | Years: 2019-2019
+    Race groups: 9 raceth | 9 racethd
+    Geographies: 3 | Geo types: 3
+    Value columns: ['GEO_NAME', 'pct_future_ready_lc', 'frj_employment_lc']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_income_growth_nebraska_geos
+  Geo types: [('01', 4), ('07', 8), ('03', 4), ('02', 4), ('04', 12)]
+  Raceth values: ['00']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'ernincgro10th_ipums', 'ernincgro20th_ipums', 'ernincgro50th_ipums', 'ernincgro80th_ipums', 'ernincgro90th_ipums', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_income_growth_20230405
+    Label: Income Growth
+    Rows: 32 | Years: 1980-2022-2010-2022
+    Race groups: 1 raceth | 1 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'ernincgro10th_ipums', 'ernincgro20th_ipums', 'ernincgro50th_ipums', 'ernincgro80th_ipums', 'ernincgro90th_ipums']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_income_inequality_nebraska_geos
+  Geo types: [('01', 5), ('07', 10), ('02', 5), ('03', 5), ('04', 11)]
+  Raceth values: ['00']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'HHINC_20_CURRdlrs_ipums', 'HHINC_95_CURRdlrs_ipums', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_income_inequality_20221118
+    Label: Income Inequality
+    Rows: 36 | Years: 1980-2022
+    Race groups: 1 raceth | 1 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'HHINC_20_CURRdlrs_ipums', 'HHINC_95_CURRdlrs_ipums']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_job_and_gdp_growth_nebraska_geos
+  Geo types: [('01', 4), ('03', 4), ('02', 4), ('04', 12)]
+  Raceth values: ['00']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'comp_ann_gdp_gro', 'comp_ann_job_gro', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_job_and_gdp_growth_20230104
+    Label: Job and GDP Growth
+    Rows: 24 | Years: Covid-19 impact (2019-2020)-Pre-recession (1990-2007)
+    Race groups: 1 raceth | 1 racethd
+    Geographies: 6 | Geo types: 4
+    Value columns: ['GEO_NAME', 'comp_ann_gdp_gro', 'comp_ann_job_gro']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_job_and_wage_growth_nebraska_geos
+  Geo types: [('02', 1), ('03', 1), ('04', 3), ('01', 1)]
+  Raceth values: ['00']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'gro_emp_low', 'gro_emp_med', 'gro_emp_high', 'gro_wage_low', 'gro_wage_med', 'gro_wage_high', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_job_and_wage_growth_20230316
+    Label: Job and wage growth
+    Rows: 6 | Years: 1990-2022-1990-2022
+    Race groups: 1 raceth | 1 racethd
+    Geographies: 6 | Geo types: 4
+    Value columns: ['GEO_NAME', 'gro_emp_low', 'gro_emp_med', 'gro_emp_high', 'gro_wage_low', 'gro_wage_med', 'gro_wage_high']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_job_growth_nebraska_geos
+  Geo types: [('02', 519), ('03', 507), ('01', 525)]
+  Raceth values: ['00']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'occsoc_eri', 'occsoc_gen', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'top_30_job_growth_lc', 'good_job_lc', 'inequ_job_lc', 'geo_type', 'GEO_NAME', 'ten_year_growth_rate_lc', 'employment_growth_lc', 'geo_code_long_label', 'occsoc_eri_label', 'occsoc_gen_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=testing
+    Label: Job growth
+    Rows: 1551 | Years: 2019-2019
+    Race groups: 1 raceth | 1 racethd
+    Geographies: 3 | Geo types: 3
+    Value columns: ['occsoc_eri', 'occsoc_gen', 'top_30_job_growth_lc', 'good_job_lc', 'inequ_job_lc', 'GEO_NAME', 'ten_year_growth_rate_lc', 'employment_growth_lc', 'occsoc_eri_label', 'occsoc_gen_label']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos
+  Geo types: [('04', 108), ('01', 36), ('02', 36), ('07', 72), ('03', 36)]
+  Raceth values: ['00', '01', '02', '03', '05', '06', '07', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'phipov_acsglyt', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_neighborhood_poverty_20230105
+    Label: Neighborhood Poverty
+    Rows: 288 | Years: 1990-2022
+    Race groups: 9 raceth | 9 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'phipov_acsglyt']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_occupational_segregation_nebraska_geos
+  Geo types: [('04', 308), ('03', 137), ('07', 238), ('02', 148), ('01', 161)]
+  Raceth values: ['01', '02', '03', '05', '06', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'sex', 'year', 'immig', 'raceth', 'racethd', 'occsoc_eri', 'occsoc_gen', 'geo_code_long', 'racethdimmigsex', 'geo_type', 'GEO_NAME', 'Pemp_civ_16pls_ipums', 'Nemp_civ_16pls_ipums', 'geo_code_long_label', 'immig_label', 'occsoc_eri_label', 'occsoc_gen_label', 'raceth_label', 'racethd_label', 'sex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_occupation_segregation_20220718
+    Label: Occupational segregation
+    Rows: 992 | Years: 2022-2022
+    Race groups: 7 raceth | 7 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['occsoc_eri', 'occsoc_gen', 'GEO_NAME', 'Pemp_civ_16pls_ipums', 'Nemp_civ_16pls_ipums', 'immig_label', 'occsoc_eri_label', 'occsoc_gen_label', 'racethd_label', 'sex_label']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_poverty_nebraska_geos
+  Geo types: [('01', 45), ('04', 71), ('02', 38), ('07', 64), ('03', 38)]
+  Raceth values: ['00', '01', '02', '03', '05', '06', '07', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'geo_type', 'racethd', 'immig', 'sex', 'raceth', 'GEO_NAME', 'pPOV_100_ipums', 'pPOV_150_ipums', 'pPOV_200_ipums', 'pPOV_100_LT5_ipums', 'pPOV_150_LT5_ipums', 'pPOV_200_LT5_ipums', 'pPOV_100_5TO17_ipums', 'pPOV_150_5TO17_ipums', 'pPOV_200_5TO17_ipums', 'pPOV_100_18TO24_ipums', 'pPOV_150_18TO24_ipums', 'pPOV_200_18TO24_ipums', 'pPOV_100_25TO64_ipums', 'pPOV_150_25TO64_ipums', 'pPOV_200_25TO64_ipums', 'pPOV_100_65PLS_ipums', 'pPOV_150_65PLS_ipums', 'pPOV_200_65PLS_ipums', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_poverty_20230303
+    Label: Poverty
+    Rows: 256 | Years: 1980-2022
+    Race groups: 9 raceth | 9 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'pPOV_100_ipums', 'pPOV_150_ipums', 'pPOV_200_ipums', 'pPOV_100_LT5_ipums', 'pPOV_150_LT5_ipums', 'pPOV_200_LT5_ipums', 'pPOV_100_5TO17_ipums', 'pPOV_150_5TO17_ipums', 'pPOV_200_5TO17_ipums', 'pPOV_100_18TO24_ipums', 'pPOV_150_18TO24_ipums', 'pPOV_200_18TO24_ipums', 'pPOV_100_25TO64_ipums', 'pPOV_150_25TO64_ipums', 'pPOV_200_25TO64_ipums', 'pPOV_100_65PLS_ipums', 'pPOV_150_65PLS_ipums', 'pPOV_200_65PLS_ipums']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_racial_equity_income_nebraska_geos
+  Geo types: [('03', 2), ('02', 2), ('01', 2), ('04', 5), ('07', 4)]
+  Raceth values: ['00']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'gdp_actual_dlrs', 'gdp_nogaps_dlrs', 'diff_gdp_values_dlrs', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_racial_equity_in_income_20230418
+    Label: Racial Equity in Income
+    Rows: 15 | Years: 2010-2022
+    Race groups: 1 raceth | 1 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'gdp_actual_dlrs', 'gdp_nogaps_dlrs', 'diff_gdp_values_dlrs']
+
+--------------------------------------------------------------------------------
+
+TABLE: cx__dl_trackc_nea_school_poverty_nebraska_geos
+  Geo types: [('02', 27), ('03', 27), ('07', 54), ('01', 27), ('04', 81)]
+  Raceth values: ['00', '01', '02', '03', '05', '06', '07', '08', '09']
+  Value columns: ['source_file', 'indicator', 'indicator_id', 'scope', 'year', 'racethdimmigsex', 'geo_code_long', 'racethd', 'immig', 'sex', 'raceth', 'geo_type', 'GEO_NAME', 'pct_lowpov_allschls', 'pct_midlowpov_allschls', 'pct_midhighpov_allschls', 'pct_highpov_allschls', 'pct_lowpov_primschls', 'pct_midlowpov_primschls', 'pct_midhighpov_primschls', 'pct_highpov_primschls', 'pct_lowpov_midschls', 'pct_midlowpov_midschls', 'pct_midhighpov_midschls', 'pct_highpov_midschls', 'pct_lowpov_highschls', 'pct_midlowpov_highschls', 'pct_midhighpov_highschls', 'pct_highpov_highschls', 'geo_code_long_label', 'racethdimmigsex_label', 'year_label']
+
+  Indicators: 1 total | 1 NEW | 0 already in canonical
+
+  [*** NEW ***] indicator_id=nea_school_poverty_20230103
+    Label: School Poverty
+    Rows: 216 | Years: 2000-2023
+    Race groups: 9 raceth | 9 racethd
+    Geographies: 8 | Geo types: 5
+    Value columns: ['GEO_NAME', 'pct_lowpov_allschls', 'pct_midlowpov_allschls', 'pct_midhighpov_allschls', 'pct_highpov_allschls', 'pct_lowpov_primschls', 'pct_midlowpov_primschls', 'pct_midhighpov_primschls', 'pct_highpov_primschls', 'pct_lowpov_midschls', 'pct_midlowpov_midschls', 'pct_midhighpov_midschls', 'pct_highpov_midschls', 'pct_lowpov_highschls', 'pct_midlowpov_highschls', 'pct_midhighpov_highschls', 'pct_highpov_highschls']
+
+--------------------------------------------------------------------------------
+
+================================================================================
+SUMMARY: NEW INDICATORS NOT YET IN CANONICAL JSON
+================================================================================
+
+Found 14 new indicator(s) with race data not in canonical JSON:
+
+  indicator_id: nea_business_ownership_20230111
+  Label: Business Ownership
+  Source table: cx__dl_trackc_nea_business_ownership_nebraska_geos
+  Rows: 939 | Years: 2007-2022 | Race groups: 8
+  Value columns: ['GEO_NAME', 'firmper100lf']
+
+  indicator_id: nea_business_revenue_20230111_16ce93d
+  Label: Business Revenue
+  Source table: cx__dl_trackc_nea_business_revenue_nebraska_geos
+  Rows: 16686 | Years: 2007-2022 | Race groups: 9
+  Value columns: ['GEO_NAME', 'recperfirm']
+
+  indicator_id: nea_employment_20220725
+  Label: Employment
+  Source table: cx__dl_trackc_nea_employment_nebraska_geos
+  Rows: 2032 | Years: 1990-2022 | Race groups: 9
+  Value columns: ['GEO_NAME', 'nEMP_ipums', 'pEMP_ipums']
+
+  indicator_id: nea_future_ready_jobs_20230814
+  Label: Future-ready jobs
+  Source table: cx__dl_trackc_nea_future_ready_jobs_nebraska_geos
+  Rows: 33 | Years: 2019-2019 | Race groups: 9
+  Value columns: ['GEO_NAME', 'pct_future_ready_lc', 'frj_employment_lc']
+
+  indicator_id: nea_income_growth_20230405
+  Label: Income Growth
+  Source table: cx__dl_trackc_nea_income_growth_nebraska_geos
+  Rows: 32 | Years: 1980-2022-2010-2022 | Race groups: 1
+  Value columns: ['GEO_NAME', 'ernincgro10th_ipums', 'ernincgro20th_ipums', 'ernincgro50th_ipums', 'ernincgro80th_ipums', 'ernincgro90th_ipums']
+
+  indicator_id: nea_income_inequality_20221118
+  Label: Income Inequality
+  Source table: cx__dl_trackc_nea_income_inequality_nebraska_geos
+  Rows: 36 | Years: 1980-2022 | Race groups: 1
+  Value columns: ['GEO_NAME', 'HHINC_20_CURRdlrs_ipums', 'HHINC_95_CURRdlrs_ipums']
+
+  indicator_id: nea_job_and_gdp_growth_20230104
+  Label: Job and GDP Growth
+  Source table: cx__dl_trackc_nea_job_and_gdp_growth_nebraska_geos
+  Rows: 24 | Years: Covid-19 impact (2019-2020)-Pre-recession (1990-2007) | Race groups: 1
+  Value columns: ['GEO_NAME', 'comp_ann_gdp_gro', 'comp_ann_job_gro']
+
+  indicator_id: nea_job_and_wage_growth_20230316
+  Label: Job and wage growth
+  Source table: cx__dl_trackc_nea_job_and_wage_growth_nebraska_geos
+  Rows: 6 | Years: 1990-2022-1990-2022 | Race groups: 1
+  Value columns: ['GEO_NAME', 'gro_emp_low', 'gro_emp_med', 'gro_emp_high', 'gro_wage_low', 'gro_wage_med', 'gro_wage_high']
+
+  indicator_id: testing
+  Label: Job growth
+  Source table: cx__dl_trackc_nea_job_growth_nebraska_geos
+  Rows: 1551 | Years: 2019-2019 | Race groups: 1
+  Value columns: ['occsoc_eri', 'occsoc_gen', 'top_30_job_growth_lc', 'good_job_lc', 'inequ_job_lc', 'GEO_NAME', 'ten_year_growth_rate_lc', 'employment_growth_lc', 'occsoc_eri_label', 'occsoc_gen_label']
+
+  indicator_id: nea_neighborhood_poverty_20230105
+  Label: Neighborhood Poverty
+  Source table: cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos
+  Rows: 288 | Years: 1990-2022 | Race groups: 9
+  Value columns: ['GEO_NAME', 'phipov_acsglyt']
+
+  indicator_id: nea_occupation_segregation_20220718
+  Label: Occupational segregation
+  Source table: cx__dl_trackc_nea_occupational_segregation_nebraska_geos
+  Rows: 992 | Years: 2022-2022 | Race groups: 7
+  Value columns: ['occsoc_eri', 'occsoc_gen', 'GEO_NAME', 'Pemp_civ_16pls_ipums', 'Nemp_civ_16pls_ipums', 'immig_label', 'occsoc_eri_label', 'occsoc_gen_label', 'racethd_label', 'sex_label']
+
+  indicator_id: nea_poverty_20230303
+  Label: Poverty
+  Source table: cx__dl_trackc_nea_poverty_nebraska_geos
+  Rows: 256 | Years: 1980-2022 | Race groups: 9
+  Value columns: ['GEO_NAME', 'pPOV_100_ipums', 'pPOV_150_ipums', 'pPOV_200_ipums', 'pPOV_100_LT5_ipums', 'pPOV_150_LT5_ipums', 'pPOV_200_LT5_ipums', 'pPOV_100_5TO17_ipums', 'pPOV_150_5TO17_ipums', 'pPOV_200_5TO17_ipums', 'pPOV_100_18TO24_ipums', 'pPOV_150_18TO24_ipums', 'pPOV_200_18TO24_ipums', 'pPOV_100_25TO64_ipums', 'pPOV_150_25TO64_ipums', 'pPOV_200_25TO64_ipums', 'pPOV_100_65PLS_ipums', 'pPOV_150_65PLS_ipums', 'pPOV_200_65PLS_ipums']
+
+  indicator_id: nea_racial_equity_in_income_20230418
+  Label: Racial Equity in Income
+  Source table: cx__dl_trackc_nea_racial_equity_income_nebraska_geos
+  Rows: 15 | Years: 2010-2022 | Race groups: 1
+  Value columns: ['GEO_NAME', 'gdp_actual_dlrs', 'gdp_nogaps_dlrs', 'diff_gdp_values_dlrs']
+
+  indicator_id: nea_school_poverty_20230103
+  Label: School Poverty
+  Source table: cx__dl_trackc_nea_school_poverty_nebraska_geos
+  Rows: 216 | Years: 2000-2023 | Race groups: 9
+  Value columns: ['GEO_NAME', 'pct_lowpov_allschls', 'pct_midlowpov_allschls', 'pct_midhighpov_allschls', 'pct_highpov_allschls', 'pct_lowpov_primschls', 'pct_midlowpov_primschls', 'pct_midhighpov_primschls', 'pct_highpov_primschls', 'pct_lowpov_midschls', 'pct_midlowpov_midschls', 'pct_midhighpov_midschls', 'pct_highpov_midschls', 'pct_lowpov_highschls', 'pct_midlowpov_highschls', 'pct_midhighpov_highschls', 'pct_highpov_highschls']
+
+================================================================================
+ALREADY CAPTURED IN CANONICAL JSON
+================================================================================
+
+
+================================================================================
+KNOWN GAPS — INDICATORS BLOCKED BY SCHEMA MISMATCH
+================================================================================
+
+The following indicators were previously identified as blocked:
+
+1. LFPR (Labor Force Participation Rate)
+   Source: cx__dl_trackc_nea_employment_nebraska_geos
+   emp_meas01='lfpr' rows exist but raceth values differ from canonical race groups.
+   The table uses racethd (combined race+immigrant+sex) dimension.
+
+2. E/P Ratio (Employment-to-Population)
+   Source: cx__dl_trackc_nea_employment_nebraska_geos
+   Same schema mismatch as LFPR.
+
+3. Joblessness Rate
+   Source: cx__dl_trackc_nea_employment_nebraska_geos
+   Same schema mismatch — also uses emp_meas01='joblessness'.
+
+================================================================================
+QWI TABLE ANALYSIS
+================================================================================
+
+18 QWI tables found: cx__dl_trackc_qwi_rh_ne_*
+Naming convention: rh=race/hispanic, counties/state, allind, age groups (a0-a7)
+Year ranges: counties 2015-2025, state 2000-2025
+
+QWI column structure (non-standard, does not use raceth/racethd).
+Race is encoded in the table name and in separate columns.
+Further analysis needed to map QWI race columns to canonical format.
+
+================================================================================
+EXTRACTION PRIORITIES
+================================================================================
+
+Priority 1 (immediate): Any NEW indicators found above with Nebraska geo coverage
+Priority 2: Resolve raceth→canonical race group mapping for employment indicators
+  (LFPR, E/P ratio, joblessness) — these are high-value equity indicators
+Priority 3: QWI tables — map race encoding to canonical format for
+  employment, earnings, and job creation indicators by race
+Priority 4: Living wage tables (cx__dl_trackc_livingwage_*) — no race cols,
+  but useful as benchmarks alongside race-disaggregated wage indicators

@@ -1,0 +1,52 @@
+{
+  "PH-3": {
+    "medicaid_black": 9.29,
+    "source": "KFF Medicaid Race/Ethnicity Data NE 2024"
+  },
+  "PH-5": {
+    "food_access_limited_black": 14.4,
+    "food_access_limited_white": 10.96,
+    "source": "USDA FARA 2019 (LILA Census Tracts)"
+  },
+  "UP-1": {
+    "holc_hazardous_zones": 5,
+    "holc_total_zones": 38,
+    "black_concentration_pct": 66.2,
+    "dissimilarity_index": 65,
+    "source": "Univ. Richmond Mapping Inequality (HOLC 1935-37); ACS 2019-2023"
+  },
+  "CP-1": {
+    "govt_employment_share": 5.23,
+    "near_parity_ratio": 1.098,
+    "black_employer_firms": 440,
+    "source": "EEO-4 PUF 2023; ABS 2022 (Black-owned employer firms)"
+  },
+  "CP-2": {
+    "black_employer_firms": 440,
+    "white_employer_firms_est": 11000,
+    "black_market_share_pct": 3.8,
+    "source": "ABS 2022; USDOT DBE regulations 49 CFR Part 26"
+  },
+  "CP-3": {
+    "housing_wage": 23.08,
+    "min_wage": 15,
+    "source": "NLIHC Out of Reach 2026"
+  },
+  "EC-3": {
+    "black_employer_firms": 440,
+    "source": "ABS 2022 (NE Black-owned employer firms)"
+  },
+  "GW-4": {
+    "housing_wage": 23.08,
+    "min_wage": 15,
+    "hourly_shortfall": 8.08,
+    "annual_hours": 2080,
+    "annual_shortfall": 16806,
+    "source": "NLIHC Out of Reach 2026"
+  },
+  "CL-1": {
+    "govt_employment_black_pct": 5.23,
+    "govt_employment_white_pct": 86.3,
+    "source": "EEO-4 PUF 2023 (NE state/local govt); EEOC Uniform Guidelines on Employee Selection Procedures"
+  }
+}

@@ -1,16 +1,16 @@
-'use client';
+'use client'
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-export default function ErrorPage({
+export default function Error({
   error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState<boolean>(false);
 
   useEffect(() => {
     setLocked(false);
@@ -24,23 +24,22 @@ export default function ErrorPage({
 
   return (
     <main>
-      <header className="page-header">
+      <div className="page-header">
         <div className="page-header__inner">
           <h1>Something went wrong</h1>
           <p className="page-header__lead">{error.message.slice(0, 200)}</p>
         </div>
-      </header>
-      <div className="container" style={{ padding: '3rem 1rem', textAlign: 'center' }}>
+      </div>
+      <div className="container">
         <button
           className="btn btn--primary"
           onClick={handleReset}
           disabled={locked}
-          style={{ marginRight: '1rem' }}
         >
-          Try again
+          Reset
         </button>
         <Link href="/" className="btn btn--outline">
-          Go to Home
+          Return home
         </Link>
       </div>
     </main>

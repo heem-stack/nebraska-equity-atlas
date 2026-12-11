@@ -1,0 +1,62 @@
+FORK 4 FINAL REPORT — QWI COUNTY EARNINGS + BUSINESS REVENUE
+==============================================================
+
+TASK A: QWI Avg Quarterly Earnings (indicator: nea.qwi_avg_quarterly_earnings)
+Source: cx__dl_trackc_qwi_rh_ne_counties_allind_a{N}_a0_2015_2025 tables
+Year: 2024 (all 4 quarters, most recent complete year)
+Rows: 21 total, 0 suppressed
+
+Grid (USD quarterly, 2024 annual average):
+race_group    | 31055(Douglas) | 31109(Lancaster) | 31153(Sarpy)
+white         |          6,070 |            5,228 |        5,412
+black         |          3,706 |            3,672 |        4,060
+hispanic      |          4,065 |            3,865 |        4,154
+aian          |          3,790 |            3,536 |        3,872
+asian         |          6,079 |            4,974 |        5,195
+nhpi          |          4,096 |            3,928 |        3,958
+multiracial   |          4,176 |            3,642 |        3,999
+
+Notes:
+- EarnS column is VARCHAR in DuckDB; used TRY_CAST(EarnS AS DOUBLE) for numeric comparison
+- ownercode='A05' is the only code for industry='00' in these tables (no A00 filter needed)
+- County values are 3-digit strings (055, 109, 153); prepend '31' for FIPS
+- geo_code_long values used: 04000000000310055, 04000000000311090, 04000000000311530
+
+TASK B: Business Revenue Per Firm (indicator: nea.business_revenue_per_firm)
+Source: cx__dl_trackc_nea_business_revenue_nebraska_geos
+Year: 2022 (most recent in DB; 2021 also available)
+Filter: firm_type01='1' (firms with paid employees — firm_type01='0' returns all NULL)
+Rows: 11 total, 0 suppressed
+
+Omaha Metro (geo_id: 36540):
+  white:      ,442,308
+  black:        88,946
+  hispanic:     70,187
+  aian:         73,980
+  asian:      ,661,227
+  nhpi:         56,000
+  multiracial:  MISSING (not in DB at firm_type01=1 for this geo)
+
+Omaha City (geo_id: 3137000):
+  white:      ,423,592  [NEW — white/black/hispanic/asian already in canonical for city]
+  black:        53,614  [Already in canonical — SKIPPED]
+  hispanic:     61,157  [Already in canonical — SKIPPED]
+  asian:      ,097,228  [Already in canonical — SKIPPED]
+  nhpi:         56,000
+  aian:         MISSING (not in DB at firm_type01=1 for Omaha City)
+  multiracial:  MISSING (not in DB for this geo)
+
+CLARIFICATION NOTES FOR INTEGRATION:
+1. geo_code_long for Omaha City: script used 09000000003137000 (hardcoded) but DB stores
+   07000000003137000. Check what canonical.json currently uses for existing 3137000 rows
+   and align if needed.
+2. multiracial is missing from both Omaha Metro and Omaha City business data — source
+   data has no firm_type01=1 record for raceth=06 at these geos. These rows remain absent.
+3. aian is present for Omaha Metro but missing for Omaha City at firm_type01=1.
+4. Lincoln City (geo_code_long 07000000003128000) was excluded per original task spec.
+
+OUTPUT FILES:
+- fork4_qwi_county_rows.json: 21 rows, all with values
+- fork4_business_city_rows.json: 11 rows, all with values
+
+STATUS: COMPLETE — both files ready for integration into canonical_extended_allrace.json

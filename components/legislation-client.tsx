@@ -6,6 +6,7 @@ export interface Bill {
   id: string;
   number: string;
   title: string;
+  description: string;
   session: string;
   status: string;
   domains: string[];
@@ -14,6 +15,9 @@ export interface Bill {
   sponsor: string;
   chamber: string;
   lastAction: string;
+  equity_flagged: boolean;
+  equity_keyword: boolean;
+  url: string;
 }
 
 
@@ -39,22 +43,31 @@ const DOMAIN_COLORS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   Introduced: '#71767a',
-  'In Committee': '#1a4480',
-  Advanced: '#005ea2',
-  Signed: '#2e8540',
-  Failed: '#d83933',
+  Passed: '#2e8540',
+  'Dead/Failed': '#d83933',
 };
 
+const STATUS_DISPLAY_LABELS: Record<string, string> = {
+  Introduced: 'Introduced',
+  Passed: 'Passed',
+  'Dead/Failed': 'Failed',
+};
+
+// All possible domain keys — chips are only rendered for domains that appear in actual bill data
 const ALL_DOMAINS = ['economics', 'education', 'health', 'housing', 'social_justice', 'population', 'civic'];
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
 const STATUS_TABS = [
   { id: '', label: 'All' },
-  { id: 'active', label: 'Active' },
-  { id: 'Signed', label: 'Signed' },
-  { id: 'Failed', label: 'Failed' },
+  { id: 'Introduced', label: 'Introduced' },
+  { id: 'Passed', label: 'Passed' },
+  { id: 'Dead/Failed', label: 'Failed' },
 ];
-const ACTIVE_STATUSES = ['Introduced', 'In Committee', 'Advanced'];
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 50;
+
+function truncate(text: string, maxLen: number): string {
+  if (!text || text.length <= maxLen) return text;
+  return text.slice(0, maxLen).trimEnd() + '…';
+}
 
 export default function LegislationClient({ bills }: { bills: Bill[] }) {
   const [search, setSearch] = useState('');
@@ -63,13 +76,54 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
   const [statusTab, setStatusTab] = useState('');
   const [selectedBill, setSelectedBill] = useState<Bill | null>(null);
   const [page, setPage] = useState(0);
+  const [equityOnly, setEquityOnly] = useState(false);
 
   useEffect(() => {
     setPage(0);
-  }, [search, domainFilter, chamberFilter, statusTab]);
+  }, [search, domainFilter, chamberFilter, statusTab, equityOnly]);
+
+  // BUG-L3 fix: only show domain chips for domains that have at least 1 bill in the data
+  const availableDomains = useMemo(() => {
+    const domainSet = new Set<string>();
+    bills.forEach((b) => b.domains.forEach((d) => domainSet.add(d)));
+    return ALL_DOMAINS.filter((d) => domainSet.has(d));
+  }, [bills]);
+
+  const equityCount = useMemo(
+    () => bills.filter((b) => b.equity_flagged || b.equity_keyword).length,
+    [bills]
+  );
+
+  // Data-driven chamber chips — only show chambers that have at least one bill
+  const availableChambers = useMemo(() => {
+    const chamberSet = new Set<string>();
+    bills.forEach((b) => { if (b.chamber) chamberSet.add(b.chamber); });
+    return ALL_CHAMBERS.filter((c) => chamberSet.has(c));
+  }, [bills]);
+
+  // Per-status counts after all OTHER filters (equity/search/domain/chamber), used by tab labels
+  const statusCounts = useMemo((): Record<string, number> => {
+    const q = search.toLowerCase();
+    const base = bills.filter((b) => {
+      if (equityOnly && !b.equity_flagged && !b.equity_keyword) return false;
+      if (q && !b.title.toLowerCase().includes(q) && !b.number.toLowerCase().includes(q) && !b.summary.toLowerCase().includes(q) && !b.sponsor.toLowerCase().includes(q)) return false;
+      if (domainFilter.length > 0 && !b.domains.some((d) => domainFilter.includes(d))) return false;
+      if (chamberFilter.length > 0 && !chamberFilter.includes(b.chamber)) return false;
+      return true;
+    });
+    return {
+      '': base.length,
+      Introduced: base.filter((b) => b.status === 'Introduced').length,
+      Passed: base.filter((b) => b.status === 'Passed').length,
+      'Dead/Failed': base.filter((b) => b.status === 'Dead/Failed').length,
+    };
+  }, [bills, equityOnly, search, domainFilter, chamberFilter]);
 
   const filteredBills = useMemo(() => {
     return bills.filter((b) => {
+      // BUG-L0b fix: apply equity filter when toggle is on
+      if (equityOnly && !b.equity_flagged && !b.equity_keyword) return false;
+
       const q = search.toLowerCase();
       const matchesSearch =
         !q ||
@@ -81,12 +135,10 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
         domainFilter.length === 0 || b.domains.some((d) => domainFilter.includes(d));
       const matchesChamber =
         chamberFilter.length === 0 || chamberFilter.includes(b.chamber);
-      const matchesStatus =
-        statusTab === '' ||
-        (statusTab === 'active' ? ACTIVE_STATUSES.includes(b.status) : b.status === statusTab);
+      const matchesStatus = statusTab === '' || b.status === statusTab;
       return matchesSearch && matchesDomain && matchesChamber && matchesStatus;
     });
-  }, [bills, search, domainFilter, chamberFilter, statusTab]);
+  }, [bills, search, domainFilter, chamberFilter, statusTab, equityOnly]);
 
   const totalPages = Math.ceil(filteredBills.length / PAGE_SIZE);
   const pagedBills = filteredBills.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
@@ -101,6 +153,10 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
     setChamberFilter((prev) =>
       prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]
     );
+  }
+
+  function toggleBillExpand(bill: Bill) {
+    setSelectedBill((prev) => (prev?.id === bill.id ? null : bill));
   }
 
   return (
@@ -119,10 +175,11 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
           />
         </div>
 
+        {/* BUG-L3 fix: availableDomains is data-driven — only shows domains with actual bills */}
         <div className="legislation-filter-section">
           <h3 className="legislation-filter-heading">Equity Domain</h3>
           <div className="legislation-filter-chips">
-            {ALL_DOMAINS.map((d) => (
+            {availableDomains.map((d) => (
               <button
                 key={d}
                 onClick={() => toggleDomain(d)}
@@ -142,15 +199,19 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
         <div className="legislation-filter-section">
           <h3 className="legislation-filter-heading">Chamber</h3>
           <div className="legislation-filter-chips">
-            {ALL_CHAMBERS.map((c) => (
-              <button
-                key={c}
-                onClick={() => toggleChamber(c)}
-                className={`legislation-chip${chamberFilter.includes(c) ? ' legislation-chip--active' : ''}`}
-              >
-                {c}
-              </button>
-            ))}
+            {availableChambers.length === 0 ? (
+              <span style={{ fontSize: '0.8rem', color: '#71767a' }}>No chamber data</span>
+            ) : (
+              availableChambers.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => toggleChamber(c)}
+                  className={`legislation-chip${chamberFilter.includes(c) ? ' legislation-chip--active' : ''}`}
+                >
+                  {c}
+                </button>
+              ))
+            )}
           </div>
         </div>
 
@@ -169,6 +230,77 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
 
       {/* Bill list */}
       <main className="legislation-main">
+        {/* BUG-L0b fix: equity-only toggle */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            marginBottom: '1rem',
+            padding: '0.625rem 1rem',
+            background: equityOnly ? '#f0f7ff' : '#f9f9f9',
+            borderRadius: '8px',
+            border: `2px solid ${equityOnly ? '#005ea2' : '#dfe1e2'}`,
+            flexWrap: 'wrap',
+          }}
+        >
+          <button
+            onClick={() => setEquityOnly((v) => !v)}
+            aria-pressed={equityOnly}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              padding: 0,
+              fontFamily: 'inherit',
+            }}
+          >
+            {/* Toggle track */}
+            <span
+              style={{
+                display: 'inline-block',
+                width: 36,
+                height: 20,
+                borderRadius: 10,
+                background: equityOnly ? '#005ea2' : '#a9aeb1',
+                position: 'relative',
+                transition: 'background 0.2s',
+                flexShrink: 0,
+              }}
+            >
+              {/* Toggle thumb */}
+              <span
+                style={{
+                  position: 'absolute',
+                  top: 2,
+                  left: equityOnly ? 18 : 2,
+                  width: 16,
+                  height: 16,
+                  borderRadius: '50%',
+                  background: '#fff',
+                  transition: 'left 0.2s',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.3)',
+                }}
+              />
+            </span>
+            <span
+              style={{
+                fontWeight: 700,
+                fontSize: '0.875rem',
+                color: equityOnly ? '#162e51' : '#71767a',
+              }}
+            >
+              Show equity-relevant bills only
+            </span>
+          </button>
+          <span style={{ fontSize: '0.78rem', color: '#71767a', marginLeft: 'auto' }}>
+            {equityCount} of {bills.length} bills flagged for equity relevance
+          </span>
+        </div>
+
         {/* Status tabs */}
         <div className="legislation-status-tabs" role="tablist" aria-label="Filter by status">
           {STATUS_TABS.map((tab) => (
@@ -180,6 +312,9 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
               className={`legislation-status-tab${statusTab === tab.id ? ' legislation-status-tab--active' : ''}`}
             >
               {tab.label}
+              <span style={{ fontSize: '0.75em', opacity: 0.72, marginLeft: '0.3em' }}>
+                ({statusCounts[tab.id] ?? 0})
+              </span>
             </button>
           ))}
         </div>
@@ -195,59 +330,163 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
           <div className="legislation-empty">No bills match your filters.</div>
         ) : (
           <ul className="legislation-list">
-            {pagedBills.map((bill) => (
-              <li key={bill.id}>
-                <button
-                  className={`legislation-bill-card${selectedBill?.id === bill.id ? ' legislation-bill-card--selected' : ''}`}
-                  onClick={() => setSelectedBill(selectedBill?.id === bill.id ? null : bill)}
-                >
-                  <div className="legislation-bill-header">
-                    <span className="legislation-bill-number">{bill.number}</span>
-                    <span
-                      className="legislation-status-badge"
-                      style={{ background: STATUS_COLORS[bill.status] ?? '#71767a' }}
+            {pagedBills.map((bill) => {
+              const isEquity = bill.equity_flagged || bill.equity_keyword;
+              const isSelected = selectedBill?.id === bill.id;
+              return (
+                <li key={bill.id}>
+                  {/*
+                   * BUG-L0b fix: outer div replaces the original button wrapper so we can place
+                   * a proper <a> (LegiScan link) as a sibling to the expand toggle, avoiding
+                   * invalid <a>-inside-<button> HTML. Visual distinction via borderLeft + opacity.
+                   */}
+                  <div
+                    className={`legislation-bill-card${isSelected ? ' legislation-bill-card--selected' : ''}`}
+                    style={{
+                      // BUG-L0b: green left accent for equity bills, gray for non-equity
+                      borderLeft: isEquity ? '4px solid #2e8540' : '4px solid #dfe1e2',
+                      opacity: isEquity ? 1 : 0.72,
+                      cursor: 'default',
+                    }}
+                  >
+                    {/* Clickable region: header + title + description preview */}
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => toggleBillExpand(bill)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          toggleBillExpand(bill);
+                        }
+                      }}
+                      aria-expanded={isSelected}
+                      aria-label={`${bill.number}: ${bill.title}. Press Enter to ${isSelected ? 'collapse' : 'expand'}.`}
+                      style={{ cursor: 'pointer' }}
                     >
-                      {bill.status}
-                    </span>
-                  </div>
-                  <div className="legislation-bill-title">{bill.title}</div>
-                  <div className="legislation-bill-meta">
-                    {bill.session} · {bill.sponsor}
-                  </div>
-                  <div className="legislation-domain-tags">
-                    {bill.domains.map((d) => (
-                      <span
-                        key={d}
-                        className="legislation-domain-tag"
-                        style={{ background: DOMAIN_COLORS[d] ?? '#005ea2' }}
-                      >
-                        {DOMAIN_LABELS[d]}
-                      </span>
-                    ))}
-                  </div>
+                      <div className="legislation-bill-header">
+                        <span className="legislation-bill-number">{bill.number}</span>
+                        <span
+                          className="legislation-status-badge"
+                          style={{ background: STATUS_COLORS[bill.status] ?? '#71767a' }}
+                        >
+                          {STATUS_DISPLAY_LABELS[bill.status] ?? bill.status}
+                        </span>
+                        {bill.equity_flagged && (
+                          <span className="legislation-equity-badge legislation-equity-badge--flagged">
+                            Equity Flagged
+                          </span>
+                        )}
+                        {bill.equity_keyword && (
+                          <span className="legislation-equity-badge legislation-equity-badge--keyword">
+                            Equity Keyword
+                          </span>
+                        )}
+                      </div>
 
-                  {selectedBill?.id === bill.id && (
-                    <div className="legislation-bill-detail">
-                      <p className="legislation-bill-summary">{bill.summary}</p>
-                      <dl className="legislation-bill-dl">
-                        <dt>Introduced</dt>
-                        <dd>
-                          {new Date(bill.introduced).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric',
-                          })}
-                        </dd>
-                        <dt>Last Action</dt>
-                        <dd>{bill.lastAction}</dd>
-                        <dt>Chamber</dt>
-                        <dd>{bill.chamber}</dd>
-                      </dl>
+                      <div className="legislation-bill-title">{bill.title}</div>
+
+                      {/* BUG-L2 fix: removed `!== bill.title` guard — description and title
+                          are identical in the JSON (description falls back to title), so the
+                          old check always suppressed the preview. Now always show if present. */}
+                      {bill.description && (
+                        <div className="legislation-bill-description">
+                          {truncate(bill.description, 150)}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </button>
-              </li>
-            ))}
+
+                    {/* Meta row — always visible; LegiScan link is a proper <a> here (BUG-L2 fix) */}
+                    <div
+                      className="legislation-bill-meta"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.25rem 0.75rem',
+                        flexWrap: 'wrap',
+                        marginTop: '0.375rem',
+                      }}
+                    >
+                      <span>{bill.session}</span>
+                      {bill.sponsor ? <span>· {bill.sponsor}</span> : null}
+                      {bill.url && (
+                        <a
+                          href={bill.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="legislation-bill-link"
+                          style={{ marginLeft: 'auto', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+                        >
+                          View on LegiScan ↗
+                        </a>
+                      )}
+                    </div>
+
+                    {/* Domain tags */}
+                    <div className="legislation-domain-tags" style={{ marginTop: '0.5rem' }}>
+                      {bill.domains.map((d) => (
+                        <span
+                          key={d}
+                          className="legislation-domain-tag"
+                          style={{ background: DOMAIN_COLORS[d] ?? '#005ea2' }}
+                        >
+                          {DOMAIN_LABELS[d] ?? d}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Expanded detail */}
+                    {isSelected && (
+                      <div className="legislation-bill-detail">
+                        <p className="legislation-bill-summary">{bill.summary}</p>
+                        <dl className="legislation-bill-dl">
+                          {bill.sponsor && (
+                            <>
+                              <dt>Sponsor</dt>
+                              <dd>{bill.sponsor}</dd>
+                            </>
+                          )}
+                          <dt>Introduced</dt>
+                          <dd>
+                            {bill.introduced
+                              ? new Date(bill.introduced).toLocaleDateString('en-US', {
+                                  year: 'numeric',
+                                  month: 'long',
+                                  day: 'numeric',
+                                })
+                              : 'Unknown'}
+                          </dd>
+                          <dt>Last Action</dt>
+                          <dd>{bill.lastAction || 'None recorded'}</dd>
+                          <dt>Chamber</dt>
+                          <dd>{bill.chamber}</dd>
+                        </dl>
+                        <div className="legislation-detail-links">
+                          {bill.url && (
+                            <a
+                              href={bill.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="legislation-bill-link"
+                            >
+                              View full bill on LegiScan ↗
+                            </a>
+                          )}
+                          {bill.domains.length > 0 && (
+                            <a
+                              href={`/results?domain=${bill.domains[0]}`}
+                              className="legislation-related-link"
+                            >
+                              View related indicators →
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
 
@@ -262,17 +501,33 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
             >
               ← Prev
             </button>
-            {Array.from({ length: totalPages }, (_, i) => (
-              <button
-                key={i}
-                className={`legislation-page-btn${page === i ? ' legislation-page-btn--active' : ''}`}
-                onClick={() => setPage(i)}
-                aria-current={page === i ? 'page' : undefined}
-                aria-label={`Page ${i + 1}`}
-              >
-                {i + 1}
-              </button>
-            ))}
+            {(() => {
+              const pages: (number | 'ellipsis-start' | 'ellipsis-end')[] = [];
+              if (totalPages <= 7) {
+                for (let i = 0; i < totalPages; i++) pages.push(i);
+              } else {
+                pages.push(0);
+                if (page > 2) pages.push('ellipsis-start');
+                for (let i = Math.max(1, page - 1); i <= Math.min(totalPages - 2, page + 1); i++) pages.push(i);
+                if (page < totalPages - 3) pages.push('ellipsis-end');
+                pages.push(totalPages - 1);
+              }
+              return pages.map((p) =>
+                p === 'ellipsis-start' || p === 'ellipsis-end' ? (
+                  <span key={p} className="legislation-page-ellipsis">…</span>
+                ) : (
+                  <button
+                    key={p}
+                    className={`legislation-page-btn${page === p ? ' legislation-page-btn--active' : ''}`}
+                    onClick={() => setPage(p)}
+                    aria-current={page === p ? 'page' : undefined}
+                    aria-label={`Page ${p + 1}`}
+                  >
+                    {p + 1}
+                  </button>
+                )
+              );
+            })()}
             <button
               className="legislation-page-btn"
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}

@@ -1,5 +1,4 @@
-﻿@import '@fontsource/public-sans';
-@import 'maplibre-gl/dist/maplibre-gl.css';
+﻿@import 'maplibre-gl/dist/maplibre-gl.css';
 
 :root {
   --g-primary: #005EA2;
@@ -17,7 +16,7 @@
   --g-warning: #ffbe2e;
   --g-error: #d54309;
   --g-white: #ffffff;
-  --font-body: 'Public Sans', sans-serif;
+  --font-body: var(--font-public-sans), 'Public Sans', sans-serif;
   --font-mono: 'Roboto Mono', monospace;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -782,6 +781,25 @@ footer a { color: rgba(255,255,255,0.8); }
 .legislation-empty { padding: var(--space-16) var(--space-4); text-align: center; color: var(--g-ink-light); }
 .legislation-disclaimer { margin-top: var(--space-8); font-size: 0.8rem; color: var(--g-ink-light); }
 .legislation-disclaimer a { color: var(--g-primary); }
+.legislation-bill-description { font-size: 0.82rem; color: var(--g-ink-light); line-height: 1.5; margin-bottom: var(--space-2); }
+.legislation-equity-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; white-space: nowrap; }
+.legislation-equity-badge--flagged { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+.legislation-equity-badge--keyword { background: #ede7f6; color: #4a1d96; border: 1px solid #7c3aed; }
+.legislation-detail-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+.legislation-bill-link { font-size: 0.875rem; color: var(--g-primary); text-decoration: underline; }
+.legislation-bill-link:hover { color: var(--g-primary-darker); }
+.legislation-related-link { font-size: 0.875rem; color: var(--g-primary); text-decoration: underline; }
+.legislation-related-link:hover { color: var(--g-primary-darker); }
+.legislation-status-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); flex-wrap: wrap; }
+.legislation-status-tab { padding: var(--space-2) var(--space-4); border: 2px solid var(--g-border); border-radius: 100px; font-size: 0.85rem; font-family: var(--font-body); cursor: pointer; background: #fff; color: var(--g-ink); transition: all 0.1s; }
+.legislation-status-tab:hover { border-color: var(--g-primary); color: var(--g-primary); }
+.legislation-status-tab--active { background: var(--g-primary); border-color: var(--g-primary); color: #fff; }
+.legislation-pagination { display: flex; gap: var(--space-1); align-items: center; margin-top: var(--space-6); flex-wrap: wrap; }
+.legislation-page-btn { padding: var(--space-1) var(--space-3); border: 1px solid var(--g-border); border-radius: var(--radius-sm); font-size: 0.85rem; font-family: var(--font-body); cursor: pointer; background: #fff; color: var(--g-ink); }
+.legislation-page-btn:disabled { opacity: 0.4; cursor: default; }
+.legislation-page-btn--active { background: var(--g-primary); border-color: var(--g-primary); color: #fff; }
+.legislation-page-ellipsis { padding: var(--space-1) var(--space-2); font-size: 0.85rem; color: var(--g-ink-light); }
+.legislation-main { min-width: 0; }
 
 /* ===== GRANT BUILDER PAGE ===== */
 .grant-layout {

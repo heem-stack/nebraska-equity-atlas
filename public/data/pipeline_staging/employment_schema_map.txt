@@ -1,0 +1,119 @@
+====================================================================
+EMPLOYMENT TABLE SCHEMA MAP
+Table: cx__dl_trackc_nea_employment_nebraska_geos
+Extracted: 2026-12-10
+====================================================================
+
+TABLE OVERVIEW
+--------------
+Source file: procedure data\trackC\Economics\r9_extra\national_equity_atlas\nea_employment_nebraska_geos.csv
+Total rows: 2,032
+Columns: 23 (all VARCHAR)
+
+COLUMN SCHEMA
+-------------
+Column Name              | Type    | Description
+-------------------------|---------|--------------------------------------------------
+source_file              | VARCHAR | Source CSV file path
+indicator                | VARCHAR | Indicator category (always "Employment")
+indicator_id             | VARCHAR | Dataset ID (nea_employment_20220725)
+scope                    | VARCHAR | Geographic scope (nebraska_geos)
+year                     | VARCHAR | Year: 1990, 2000, 2010, 2022
+raceth                   | VARCHAR | Race/ethnicity code (2-char, see mapping below)
+emp_meas01               | VARCHAR | Employment measure code (see measures below)
+pov_escat01              | VARCHAR | Poverty category code (0=All, 1=<200% poverty, 2=>=200% poverty)
+racethdimmigsex          | VARCHAR | Combined race/immigrant/sex code (6-char)
+geo_code_long            | VARCHAR | 17-digit geographic code
+racethd                  | VARCHAR | Extended race code (4-char, raceth + '00')
+immig                    | VARCHAR | Immigration status (0=All, 1=Immigrant, 2=US-born)
+sex                      | VARCHAR | Sex (0=All, 1=Male, 2=Female)
+geo_type                 | VARCHAR | Geographic type (01=US, 02=State, 03=Metro, 04=County, 07=City)
+GEO_NAME                 | VARCHAR | Geographic name
+nEMP_ipums               | VARCHAR | Numerator count (labor force participants)
+pEMP_ipums               | VARCHAR | Rate as fraction 0.0-1.0 (multiply by 100 for percentage)
+emp_meas01_label         | VARCHAR | Employment measure label
+geo_code_long_label      | VARCHAR | Geographic name label
+pov_escat01_label        | VARCHAR | Poverty category label
+raceth_label             | VARCHAR | Race/ethnicity label
+racethdimmigsex_label    | VARCHAR | Combined label
+year_label               | VARCHAR | Year label
+
+
+EMPLOYMENT MEASURES (emp_meas01 codes)
+---------------------------------------
+Code | Label
+-----|------------------------------------------------
+1    | Labor force participation rate (LFPR)
+2    | Employment-to-population ratio
+3    | Joblessness rate
+4    | Unemployment rate
+
+
+GEOGRAPHIC TYPES (geo_type codes)
+-----------------------------------
+Code | Level          | Nebraska Example
+-----|----------------|-----------------------------------
+01   | National       | United States
+02   | State          | Nebraska
+03   | Metro Area     | Omaha-Council Bluffs, NE-IA MSA
+04   | County         | Douglas County, NE
+07   | City           | Omaha City, NE
+
+
+NEBRASKA GEOGRAPHIES AVAILABLE
+--------------------------------
+geo_type | GEO_NAME                                                | geo_code_long
+---------|----------------------------------------------------------|------------------
+02       | Nebraska                                                 | 02000000000031000
+04       | Douglas County, NE                                       | 04000000000031055
+04       | Lancaster County, NE                                     | 04000000000031109
+04       | Sarpy County, NE                                         | 04000000000031153
+07       | Lincoln City, NE                                         | 07000000003128000
+07       | Omaha City, NE                                           | 07000000003137000
+
+
+RACE/ETHNICITY CODE MAPPING (raceth → canonical slug)
+------------------------------------------------------
+raceth | racethd | Label             | Canonical Slug  | In 7-group?
+-------|---------|-------------------|-----------------|------------
+00     | 0000    | All               | (not a group)   | No
+01     | 0100    | White             | white           | YES
+02     | 0200    | Black             | black           | YES
+03     | 0300    | Latino            | hispanic        | YES
+05     | 0500    | Native American   | aian            | YES
+06     | 0600    | Mixed/other       | multiracial     | YES
+07     | 0700    | People of color   | (not individual)| No
+08     | 0800    | Asian American    | asian           | YES
+09     | 0900    | Pacific Islander  | nhpi            | YES (but NO DATA for Nebraska)
+
+
+FILTER COMBINATION FOR "ALL TOTALS" (avoid double-counting)
+------------------------------------------------------------
+To extract overall totals (not by sex, immigration, or poverty):
+  sex        = '0'  (All genders)
+  immig      = '0'  (All immigration statuses)
+  pov_escat01 = '0' (All income levels)
+
+
+AVAILABLE YEARS
+---------------
+1990, 2000, 2010, 2022
+(latest year: 2022)
+
+
+DATA COVERAGE NOTES
+-------------------
+- Pacific Islander (raceth=09, nhpi) has ZERO rows for Nebraska state level
+  → nhpi is a known data gap in this source dataset
+- raceth=06 (Mixed/other) only appears in 2000, 2010, 2022 (not 1990)
+- All other canonical race groups (white, black, hispanic, aian, asian) appear in all 4 years
+- pEMP_ipums values are fractions (0.0 to 1.0); multiply by 100 to get percentage
+  Example: 0.8339 = 83.39% labor force participation rate
+
+
+RACETH=09 INVESTIGATION
+-----------------------
+Pacific Islander (raceth=09) rows exist in the table (48 rows total across all geographies)
+but NONE of those rows correspond to Nebraska state level (geo_type=02, GEO_NAME=Nebraska).
+This is a data limitation of the NEA source, not a filtering error.
+Raceth=09 rows exist only for United States national level in this dataset.

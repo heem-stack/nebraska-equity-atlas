@@ -1,0 +1,39 @@
+# Cloudflare Pages headers
+
+# HTML pages — short TTL so content stays fresh; revalidate in background
+/*.html
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+
+# Root HTML
+/
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+
+# Static data JSON files — long TTL (immutable per build, versioned by pipeline)
+/data/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# JS/CSS bundles — Next.js content-hashes filenames, safe to cache forever
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Public static assets (images, fonts, icons, workers)
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.mjs
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+
+# Manifest and service worker — short TTL so changes propagate
+/manifest.json
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+
+# Sitemap and robots — short TTL
+/sitemap.xml
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+/robots.txt
+  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800

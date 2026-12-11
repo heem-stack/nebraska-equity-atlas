@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { Geometry } from 'geojson';
 
 type CountyFeature = {
   type: 'Feature';
   id?: string | number;
-  properties: { FIPS: string; NAME: string; NAMELSAD: string };
+  properties: { FIPS: string; NAME: string; NAMELSAD: string; povertyRate?: number | null };
   geometry: Geometry;
 };
 
@@ -15,8 +16,16 @@ type CountyGeoJSON = {
   features: CountyFeature[];
 };
 
+type IndicatorRow = {
+  geo_code_long: string;
+  raceth: string;
+  indicator_id: string;
+  value: number | null;
+};
+
 export default function NebraskaMap() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const [hoveredCounty, setHoveredCounty] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,10 +38,44 @@ export default function NebraskaMap() {
     async function init() {
       try {
         const maplibre = await import('maplibre-gl');
+        // @ts-ignore — CSS module import, no type declaration needed
+        await import('maplibre-gl/dist/maplibre-gl.css');
 
-        // Load GeoJSON
-        const res = await fetch('/data/nebraska-counties.geojson');
+        // Required for Cloudflare Pages / static hosting: workers cannot resolve
+        // their own bundle via importScripts without an explicit URL.
+        if (typeof maplibre.setWorkerUrl === 'function') {
+          maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
+        } else {
+          (maplibre as unknown as { workerUrl: string }).workerUrl = '/maplibre-gl-csp-worker.js';
+        }
+
+        // Load GeoJSON and county-level indicator data in parallel
+        const [res, indRes] = await Promise.all([
+          fetch('/data/nebraska-counties.geojson'),
+          fetch('/data/geo_indicators_county_allrace.json'),
+        ]);
         const geojson: CountyGeoJSON = await res.json();
+        const indData: IndicatorRow[] = await indRes.json();
+
+        // Build FIPS → poverty rate lookup (raceth=total, all-population baseline)
+        const povertyLookup = new Map<string, number>();
+        for (const row of indData) {
+          if (row.indicator_id === 'acs5_2022.poverty_rate' && row.raceth === 'total' && row.value != null) {
+            povertyLookup.set(row.geo_code_long, row.value);
+          }
+        }
+
+        // Enrich GeoJSON features with the poverty rate value
+        const enrichedGeojson: CountyGeoJSON = {
+          ...geojson,
+          features: geojson.features.map((f) => ({
+            ...f,
+            properties: {
+              ...f.properties,
+              povertyRate: povertyLookup.get(f.properties.FIPS) ?? null,
+            },
+          })),
+        };
 
         map = new maplibre.Map({
           container: containerRef.current!,
@@ -56,11 +99,53 @@ export default function NebraskaMap() {
         map.on('load', () => {
           if (!map) return;
 
-          map.addSource('counties', {
+          // Add all sources
+          map.addSource('nebraska-zips', {
             type: 'geojson',
-            data: geojson,
+            data: '/data/nebraska-zips.geojson',
           });
 
+          map.addSource('counties', {
+            type: 'geojson',
+            data: enrichedGeojson,
+          });
+
+          // Layer order (bottom to top): zip-fill → zip-outline → county-fill → county-outline
+          // ZIP fill: color-coded by equity gap score (0=low, 100=high Black population concentration)
+          map.addLayer({
+            id: 'zip-fill',
+            type: 'fill',
+            source: 'nebraska-zips',
+            paint: {
+              'fill-color': [
+                'interpolate',
+                ['linear'],
+                ['coalesce', ['get', 'equityGap'], 0],
+                0,
+                '#dbeafe',
+                25,
+                '#fef9c3',
+                50,
+                '#fed7aa',
+                75,
+                '#fecaca',
+                100,
+                '#dc2626',
+              ],
+              'fill-opacity': 0.55,
+            },
+          });
+
+          map.addLayer({
+            id: 'zip-outline',
+            type: 'line',
+            source: 'nebraska-zips',
+            paint: { 'line-color': '#94a3b8', 'line-width': 0.4 },
+          });
+
+          // County choropleth: data-driven fill by poverty rate (total population).
+          // Higher poverty rate → darker/warmer color to highlight equity concern.
+          // Falls back to grey (#d0d0d0) for counties with no data.
           map.addLayer({
             id: 'county-fill',
             type: 'fill',
@@ -68,11 +153,25 @@ export default function NebraskaMap() {
             paint: {
               'fill-color': [
                 'case',
-                ['boolean', ['feature-state', 'hovered'], false],
-                '#1a4480',
-                '#d9e8f6',
+                ['!=', ['get', 'povertyRate'], null],
+                [
+                  'interpolate',
+                  ['linear'],
+                  ['to-number', ['get', 'povertyRate'], 0],
+                  5,  '#ffffb2',
+                  10, '#fecc5c',
+                  15, '#fd8d3c',
+                  20, '#e31a1c',
+                  30, '#800026',
+                ],
+                '#d0d0d0',
               ],
-              'fill-opacity': 0.85,
+              'fill-opacity': [
+                'case',
+                ['boolean', ['feature-state', 'hovered'], false],
+                0.90,
+                0.70,
+              ],
             },
           });
 
@@ -84,6 +183,46 @@ export default function NebraskaMap() {
               'line-color': '#005ea2',
               'line-width': 0.8,
             },
+          });
+
+          // Combined click handler: ZIP takes priority over county (more specific geography).
+          // Using queryRenderedFeatures prevents both layer handlers firing when county polygons
+          // cover the same point as ZIP polygons — which always caused county to win.
+          map.on('click', (e) => {
+            if (!map) return;
+            const features = map.queryRenderedFeatures(e.point, { layers: ['zip-fill', 'county-fill'] });
+            if (!features.length) return;
+            // Prefer ZIP (more specific geography) over county
+            const zipFeature = features.find((f) => f.layer.id === 'zip-fill');
+            if (zipFeature) {
+              const zcta = zipFeature.properties?.ZCTA5CE20;
+              if (zcta) {
+                e.originalEvent.stopPropagation();
+                router.push('/results?geo=' + encodeURIComponent(zcta) + '&geoType=zcta');
+              }
+              return;
+            }
+            // Fall back to county
+            const countyFeature = features.find((f) => f.layer.id === 'county-fill');
+            if (countyFeature) {
+              const fips = countyFeature.properties?.FIPS;
+              const name = countyFeature.properties?.NAMELSAD || countyFeature.properties?.NAME;
+              if (fips) {
+                e.originalEvent.stopPropagation();
+                router.push(`/results?geo=${encodeURIComponent(fips)}&geoType=county`);
+              } else if (name) {
+                e.originalEvent.stopPropagation();
+                router.push(`/results?geo=${encodeURIComponent(name)}&geoType=county`);
+              }
+            }
+          });
+
+          map.on('mouseenter', 'zip-fill', () => {
+            if (map) map.getCanvas().style.cursor = 'pointer';
+          });
+
+          map.on('mouseleave', 'zip-fill', () => {
+            if (map) map.getCanvas().style.cursor = '';
           });
 
           let hoveredId: string | number | null = null;
@@ -111,6 +250,7 @@ export default function NebraskaMap() {
             setHoveredCounty(null);
             map.getCanvas().style.cursor = '';
           });
+
         });
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Map failed to load');
@@ -122,7 +262,7 @@ export default function NebraskaMap() {
     return () => {
       map?.remove();
     };
-  }, []);
+  }, [router]);
 
   if (error) {
     return (
@@ -153,6 +293,35 @@ export default function NebraskaMap() {
           {hoveredCounty}
         </div>
       )}
+      {/* Choropleth legend — poverty rate */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '1rem',
+          right: '1rem',
+          background: 'rgba(255,255,255,0.92)',
+          padding: '0.5rem 0.75rem',
+          borderRadius: '3px',
+          fontSize: '0.75rem',
+          border: '1px solid #c9d2dc',
+          pointerEvents: 'none',
+          lineHeight: 1.6,
+        }}
+      >
+        <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>Poverty Rate (all)</div>
+        {[
+          { color: '#ffffb2', label: '< 10%' },
+          { color: '#fecc5c', label: '10–15%' },
+          { color: '#fd8d3c', label: '15–20%' },
+          { color: '#e31a1c', label: '20–25%' },
+          { color: '#800026', label: '> 25%' },
+        ].map(({ color, label }) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

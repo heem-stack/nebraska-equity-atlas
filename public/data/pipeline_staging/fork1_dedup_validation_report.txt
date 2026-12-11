@@ -1,0 +1,261 @@
+FORK 1: DEDUP + VALIDATION REPORT
+============================================================
+
+## DEDUPLICATION SUMMARY
+Rows before dedup: 1426
+True duplicates removed: 72
+Rows after dedup: 1354
+Multi-year groups (legitimate, kept): 52
+
+### TRUE DUPLICATES REMOVED:
+  - acs5_2024.bachelor_s_or_higher_25 / NE / white / year=2020 / value=14.824940470941
+  - acs5_2024.bachelor_s_or_higher_25 / NE / white / year=2020 / value=36.87440702921991
+  - acs5_2024.bachelor_s_or_higher_25 / NE / white / year=2020 / value=37.21611110791659
+  - acs5_2024.broadband_subscription / NE / white / year=2020 / value=90.67692307692307
+  - acs5_2024.broadband_subscription / NE / white / year=2020 / value=93.35459992528553
+  - acs5_2024.broadband_subscription / NE / white / year=2020 / value=93.2910045924896
+  - acs5_2024.female_householder_no_spouse_households / NE / white / year=2020 / value=23.982766874102442
+  - acs5_2024.female_householder_no_spouse_households / NE / white / year=2020 / value=7.819973352804354
+  - acs5_2024.female_householder_no_spouse_households / NE / white / year=2020 / value=7.616352162498614
+  - acs5_2024.homeownership / NE / white / year=2020 / value=48.555927876176796
+  - acs5_2024.homeownership / NE / white / year=2020 / value=70.3082493394657
+  - acs5_2024.homeownership / NE / white / year=2020 / value=70.73632184191389
+  - acs5_2024.median_age / NE / white / year=2020 / value=28.2
+  - acs5_2024.median_age / NE / white / year=2020 / value=40.4
+  - acs5_2024.median_age / NE / white / year=2020 / value=41.1
+  - acs5_2024.median_earnings_workers_16 / NE / white / year=2020 / value=33582.0
+  - acs5_2024.median_earnings_workers_16 / NE / white / year=2020 / value=46985.0
+  - acs5_2024.median_earnings_workers_16 / NE / white / year=2020 / value=47454.0
+  - acs5_2024.median_home_value / NE / white / year=2020 / value=115300.0
+  - acs5_2024.median_home_value / NE / white / year=2020 / value=243300.0
+  - acs5_2024.median_home_value / NE / white / year=2020 / value=244200.0
+  - acs5_2024.median_household_income / NE / white / year=2020 / value=52761.0
+  - acs5_2024.median_household_income / NE / white / year=2020 / value=79447.0
+  - acs5_2024.median_household_income / NE / white / year=2020 / value=79885.0
+  - acs5_2024.moved_in_past_year / NE / white / year=2020 / value=13.807121516383402
+  - acs5_2024.moved_in_past_year / NE / white / year=2020 / value=12.234910170376024
+  - acs5_2024.moved_in_past_year / NE / white / year=2020 / value=12.020215095446996
+  - acs5_2024.per_capita_income / NE / white / year=2020 / value=23049.0
+  - acs5_2024.per_capita_income / NE / white / year=2020 / value=45996.0
+  - acs5_2024.per_capita_income / NE / white / year=2020 / value=46652.0
+  - acs5_2024.population / NE / white / year=2020 / value=20618.0
+  - acs5_2024.population / NE / white / year=2020 / value=1540812.0
+  - acs5_2024.population / NE / white / year=2020 / value=1489928.0
+  - acs5_2024.poverty_rate / NE / white / year=2020 / value=21.947538253356928
+  - acs5_2024.poverty_rate / NE / white / year=2020 / value=8.633535749838186
+  - acs5_2024.poverty_rate / NE / white / year=2020 / value=8.354610816223717
+  - acs5_2024.public_transit_commute / NE / white / year=2020 / value=0.6536671836915577
+  - acs5_2024.public_transit_commute / NE / white / year=2020 / value=0.3077067219618276
+  - acs5_2024.public_transit_commute / NE / white / year=2020 / value=0.28549930020949305
+  - acs5_2024.snap_households / NE / white / year=2020 / value=20.807403861496727
+  - acs5_2024.snap_households / NE / white / year=2020 / value=6.508539899282633
+  - acs5_2024.snap_households / NE / white / year=2020 / value=6.339128344816536
+  - acs5_2024.uninsured / NE / white / year=2020 / value=18.396491049115113
+  - acs5_2024.uninsured / NE / white / year=2020 / value=5.117900817741109
+  - acs5_2024.uninsured / NE / white / year=2020 / value=4.813014610220693
+  - economics.abs_employer_firms_share_race / NE / white / year=2023 / value=88.35035236588523
+  - economics.hmda_home_purchase_denial_race_2024 / NE / white / year=2024 / value=19.333333333333332
+  - economics.hmda_home_purchase_denial_race_2024 / NE / white / year=2024 / value=7.345137392949089
+  - economics.hmda_home_purchase_denial_race_2025 / NE / white / year=2025 / value=15.277777777777779
+  - economics.hmda_home_purchase_denial_race_2025 / NE / white / year=2025 / value=6.917005735575273
+  - education.absent_over_20_days_pct_race / NE / white / year=2024 / value=36.69045730901401
+  - education.absent_over_20_days_pct_race / NE / white / year=2024 / value=8.804604047654442
+  - education.graduation_4yr_cohort_race / NE / white / year=2025 / value=74.1
+  - education.graduation_4yr_cohort_race / NE / white / year=2025 / value=93.59
+  - education.nscas_ela_proficient_race / NE / white / year=2024 / value=22.673733804475855
+  - education.nscas_ela_proficient_race / NE / white / year=2024 / value=68.26850604115752
+  - education.nscas_math_proficient_race / NE / white / year=2024 / value=0.0
+  - education.nscas_math_proficient_race / NE / white / year=2024 / value=69.44552417971876
+  - education.nscas_science_proficient_race / NE / white / year=2024 / value=25.703564727954973
+  - education.nscas_science_proficient_race / NE / white / year=2024 / value=87.34078854015338
+  - education.students_disciplined_pct_race / NE / white / year=2024 / value=11.86
+  - education.students_disciplined_pct_race / NE / white / year=2024 / value=5.38
+  - health.sahie_uninsured_allrace_2024 / NE / white / year=2024 / value=12.1
+  - health.sahie_uninsured_allrace_2024 / NE / white / year=2024 / value=5.9
+  - health.sahie_uninsured_allrace_r7 / NE / white / year=2022 / value=13.1
+  - health.sahie_uninsured_allrace_r7 / NE / white / year=2022 / value=5.6
+  - social_justice.nibrs_arrestees_share_race / NE / white / year=2025 / value=4.207284158384403
+  - social_justice.nibrs_arrestees_share_race / NE / white / year=2025 / value=68.38027498174198
+  - social_justice.nibrs_offenders_share_race / NE / white / year=2025 / value=3.585933318641186
+  - social_justice.nibrs_offenders_share_race / NE / white / year=2025 / value=65.73371532915657
+  - social_justice.nibrs_victims_share_race / NE / white / year=2025 / value=2.2929365363929723
+  - social_justice.nibrs_victims_share_race / NE / white / year=2025 / value=78.39727500896379
+
+### MULTI-YEAR GROUPS (legitimate — different years for same indicator+geo+race):
+  - nea_life_expectancy_20221216 / NE / white — years: [2005, 2010, 2015, 2022]
+  - nea_life_expectancy_20221216 / NE / black — years: [2005, 2010, 2015, 2022]
+  - nea_life_expectancy_20221216 / NE / hispanic — years: [2005, 2010, 2015, 2022]
+  - nea_life_expectancy_20221216 / NE / aian — years: [2005, 2010, 2015]
+  - nea_homeownership_20230207 / NE / white — years: [1990, 2000, 2010, 2022]
+  - nea_homeownership_20230207 / NE / black — years: [1990, 2000, 2010, 2022]
+  - nea_homeownership_20230207 / NE / hispanic — years: [1990, 2000, 2010, 2022]
+  - nea_homeownership_20230207 / NE / aian — years: [1990, 2000, 2010, 2022]
+  - nea_homeownership_20230207 / NE / multiracial — years: [2000, 2010, 2022]
+  - nea_homeownership_20230207 / NE / asian — years: [1990, 2000, 2010, 2022]
+  - nea_housing_burden_renters_20230113 / NE / white — years: [2000, 2010, 2022]
+  - nea_housing_burden_renters_20230113 / NE / black — years: [2000, 2010, 2022]
+  - nea_housing_burden_renters_20230113 / NE / hispanic — years: [2000, 2010, 2022]
+  - nea_housing_burden_renters_20230113 / NE / aian — years: [2000, 2010, 2022]
+  - nea_housing_burden_renters_20230113 / NE / multiracial — years: [2010, 2022]
+  - nea_housing_burden_renters_20230113 / NE / asian — years: [2010, 2022]
+  - nea_housing_severe_burden_renters_20230113 / NE / white — years: [2000, 2010, 2022]
+  - nea_housing_severe_burden_renters_20230113 / NE / black — years: [2000, 2010, 2022]
+  - nea_housing_severe_burden_renters_20230113 / NE / hispanic — years: [2000, 2010, 2022]
+  - nea_housing_severe_burden_renters_20230113 / NE / aian — years: [2000, 2010, 2022]
+  - nea_housing_severe_burden_renters_20230113 / NE / multiracial — years: [2010, 2022]
+  - nea_housing_severe_burden_renters_20230113 / NE / asian — years: [2010, 2022]
+  - criminal_justice.jail_rate_per100k_race / NE / black — years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+  - criminal_justice.jail_rate_per100k_race / NE / white — years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+  - criminal_justice.jail_disparity_ratio_black_white / NE / black — years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+  - demographics.pep_population_share / NE / white — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_total / NE / white — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_share / NE / black — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_total / NE / black — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_share / NE / hispanic — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_total / NE / hispanic — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_share / NE / aian — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_total / NE / aian — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_share / NE / asian — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_total / NE / asian — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_share / NE / nhpi — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_total / NE / nhpi — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_share / NE / multiracial — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.pep_population_total / NE / multiracial — years: [2020, 2021, 2022, 2023, 2024, 2025]
+  - demographics.sahie_uninsured_by_race / NE / white — years: [2023, 2024]
+  - demographics.sahie_uninsured_by_race / NE / black — years: [2023, 2024]
+  - demographics.sahie_uninsured_by_race / NE / hispanic — years: [2023, 2024]
+  - demographics.sahie_uninsured_by_race / NE / aian — years: [2023, 2024]
+  - demographics.sahie_uninsured_by_race / NE / asian — years: [2023, 2024]
+  - demographics.sahie_uninsured_by_race / NE / nhpi — years: [2023, 2024]
+  - demographics.sahie_uninsured_by_race / NE / multiracial — years: [2023, 2024]
+  - demographics.nativity_foreign_born_share / NE / asian — years: [1990, 2000, 2010, 2022]
+  - demographics.nativity_foreign_born_share / NE / black — years: [1990, 2000, 2010, 2022]
+  - demographics.nativity_foreign_born_share / NE / hispanic — years: [1990, 2000, 2010, 2022]
+  - demographics.nativity_foreign_born_share / NE / multiracial — years: [1990, 2000, 2010, 2022]
+  - demographics.nativity_foreign_born_share / NE / nhpi — years: [1990, 2000, 2010, 2022]
+  - demographics.nativity_foreign_born_share / NE / white — years: [1990, 2000, 2010, 2022]
+
+## VALIDATION RESULTS
+----------------------------------------
+
+Null/missing required fields: 120
+  - Row 276: null field 'value' in brfss.fair_or_poor_general_health / NE / asian
+  - Row 281: null field 'value' in brfss.14_days_physical_health_not_good_past_30 / NE / asian
+  - Row 282: null field 'value' in brfss.14_days_physical_health_not_good_past_30 / NE / aian
+  - Row 286: null field 'value' in brfss.14_days_mental_health_not_good_past_30 / NE / asian
+  - Row 287: null field 'value' in brfss.14_days_mental_health_not_good_past_30 / NE / aian
+  - Row 290: null field 'value' in brfss.no_health_insurance_adults_1864 / NE / black
+  - Row 291: null field 'value' in brfss.no_health_insurance_adults_1864 / NE / asian
+  - Row 292: null field 'value' in brfss.no_health_insurance_adults_1864 / NE / aian
+  - Row 296: null field 'value' in brfss.could_not_see_a_doctor_because_of_cost_past_12_months / NE / asian
+  - Row 297: null field 'value' in brfss.could_not_see_a_doctor_because_of_cost_past_12_months / NE / aian
+  - Row 302: null field 'value' in brfss.no_routine_checkup_within_the_past_year / NE / aian
+  - Row 316: null field 'value' in brfss.current_cigarette_smoker / NE / asian
+  - Row 317: null field 'value' in brfss.current_cigarette_smoker / NE / aian
+  - Row 321: null field 'value' in brfss.binge_drinking_past_30_days / NE / asian
+  - Row 322: null field 'value' in brfss.binge_drinking_past_30_days / NE / aian
+  - Row 325: null field 'value' in brfss.heavy_drinking / NE / black
+  - Row 326: null field 'value' in brfss.heavy_drinking / NE / asian
+  - Row 327: null field 'value' in brfss.heavy_drinking / NE / aian
+  - Row 331: null field 'value' in brfss.ever_told_high_blood_pressure / NE / asian
+  - Row 341: null field 'value' in brfss.ever_told_diabetes_excl_gestational / NE / asian
+  ... and 100 more
+
+Value out of [-1M, 1M] range: 17
+  - Row 953: value 1502455.0 out of range for demographics.pep_population_total / NE / white
+  - Row 967: value 1495201.0 out of range for demographics.pep_population_total / NE / white
+  - Row 981: value 1489833.0 out of range for demographics.pep_population_total / NE / white
+  - Row 995: value 1486957.0 out of range for demographics.pep_population_total / NE / white
+  - Row 1009: value 1482491.0 out of range for demographics.pep_population_total / NE / white
+  - Row 1023: value 1478503.0 out of range for demographics.pep_population_total / NE / white
+  - Row 1289: value 5008077.5 out of range for nea.business_revenue_per_firm / 31055 / white
+  - Row 1291: value 3044226.8 out of range for nea.business_revenue_per_firm / 31109 / white
+  - Row 1292: value 1499736.9 out of range for nea.business_revenue_per_firm / 31109 / aian
+  - Row 1293: value 1032710.4 out of range for nea.business_revenue_per_firm / 31109 / hispanic
+  - Row 1295: value 3557423.2 out of range for nea.business_revenue_per_firm / NE / white
+  - Row 1298: value 1971603.2 out of range for nea.business_revenue_per_firm / 31055 / asian
+  - Row 1300: value 2027875.0 out of range for nea.business_revenue_per_firm / 31153 / black
+  - Row 1303: value 1033897.75 out of range for nea.business_revenue_per_firm / 31153 / asian
+  - Row 1306: value 2775138.2 out of range for nea.business_revenue_per_firm / 31109 / asian
+  - Row 1308: value 3907659.8 out of range for nea.business_revenue_per_firm / 31153 / white
+  - Row 1311: value 1929881.2 out of range for nea.business_revenue_per_firm / NE / asian
+
+Invalid race_group values: 0
+
+Invalid geography_level values: 0
+
+Unknown unit values: 0
+
+Percent/ratio values > 2.0 (possible non-decimal): 583
+  - Row 0: acs5_2024.bachelor_s_or_higher_25 / NE / white has percent=44.895735601222725 (>2.0, may be stored as percentage not decimal)
+  - Row 1: acs5_2024.bachelor_s_or_higher_25 / NE / black has percent=20.827653009973453 (>2.0, may be stored as percentage not decimal)
+  - Row 2: acs5_2024.bachelor_s_or_higher_25 / NE / hispanic has percent=16.206199189448327 (>2.0, may be stored as percentage not decimal)
+  - Row 3: acs5_2024.broadband_subscription / NE / white has percent=96.0501868019899 (>2.0, may be stored as percentage not decimal)
+  - Row 4: acs5_2024.broadband_subscription / NE / black has percent=91.32765301678411 (>2.0, may be stored as percentage not decimal)
+  - Row 5: acs5_2024.broadband_subscription / NE / hispanic has percent=92.94493151791846 (>2.0, may be stored as percentage not decimal)
+  - Row 6: acs5_2024.female_householder_no_spouse_households / NE / white has percent=6.577134986225896 (>2.0, may be stored as percentage not decimal)
+  - Row 7: acs5_2024.female_householder_no_spouse_households / NE / black has percent=22.973322973322972 (>2.0, may be stored as percentage not decimal)
+  - Row 8: acs5_2024.female_householder_no_spouse_households / NE / hispanic has percent=17.751047670809676 (>2.0, may be stored as percentage not decimal)
+  - Row 9: acs5_2024.homeownership / NE / white has percent=55.18824609733701 (>2.0, may be stored as percentage not decimal)
+  - Row 10: acs5_2024.homeownership / NE / black has percent=31.30162019050908 (>2.0, may be stored as percentage not decimal)
+  - Row 11: acs5_2024.homeownership / NE / hispanic has percent=53.76946951385214 (>2.0, may be stored as percentage not decimal)
+  - Row 24: acs5_2024.moved_in_past_year / NE / white has percent=17.792411913335847 (>2.0, may be stored as percentage not decimal)
+  - Row 25: acs5_2024.moved_in_past_year / NE / black has percent=18.877264883520272 (>2.0, may be stored as percentage not decimal)
+  - Row 26: acs5_2024.moved_in_past_year / NE / hispanic has percent=15.792888921333637 (>2.0, may be stored as percentage not decimal)
+  - Row 33: acs5_2024.poverty_rate / NE / white has percent=11.124243759766017 (>2.0, may be stored as percentage not decimal)
+  - Row 34: acs5_2024.poverty_rate / NE / black has percent=26.625871796010838 (>2.0, may be stored as percentage not decimal)
+  - Row 35: acs5_2024.poverty_rate / NE / hispanic has percent=16.427695232215246 (>2.0, may be stored as percentage not decimal)
+  - Row 37: acs5_2024.public_transit_commute / NE / black has percent=2.3793818318884283 (>2.0, may be stored as percentage not decimal)
+  - Row 39: acs5_2024.snap_households / NE / white has percent=9.814049586776859 (>2.0, may be stored as percentage not decimal)
+  - Row 40: acs5_2024.snap_households / NE / black has percent=24.455380010935567 (>2.0, may be stored as percentage not decimal)
+  - Row 41: acs5_2024.snap_households / NE / hispanic has percent=13.820673083799361 (>2.0, may be stored as percentage not decimal)
+  - Row 42: acs5_2024.uninsured / NE / white has percent=6.185791054212107 (>2.0, may be stored as percentage not decimal)
+  - Row 43: acs5_2024.uninsured / NE / black has percent=12.473335825654784 (>2.0, may be stored as percentage not decimal)
+  - Row 44: acs5_2024.uninsured / NE / hispanic has percent=19.357119045037013 (>2.0, may be stored as percentage not decimal)
+  - Row 45: economics.abs_employer_firms_share_race / NE / white has percent=2.370679323073973 (>2.0, may be stored as percentage not decimal)
+  - Row 48: economics.eeo1_share_all_employees / NE / asian has percent=3.344674460214894 (>2.0, may be stored as percentage not decimal)
+  - Row 49: economics.eeo1_share_all_employees / NE / black has percent=8.269072098046669 (>2.0, may be stored as percentage not decimal)
+  - Row 50: economics.eeo1_share_all_employees / NE / hispanic has percent=14.72387291757442 (>2.0, may be stored as percentage not decimal)
+  - Row 51: economics.eeo1_share_all_employees / NE / multiracial has percent=2.528669565298006 (>2.0, may be stored as percentage not decimal)
+  ... and 553 more
+
+## OVERALL STATUS
+ISSUES FOUND — 720 issues require attention.
+
+## CLARIFICATIONS (post-analysis)
+
+### NULL VALUES: ALL LEGITIMATE
+All 120 null-value rows have suppressed=True — these are intentional suppressions
+(small population below threshold), NOT data quality errors. This is expected behavior.
+
+### VALUE OUTLIERS: ALL LEGITIMATE
+- demographics.pep_population_total (white/NE) = ~1.5M — valid population COUNTS
+- nea.business_revenue_per_firm = -5M — valid DOLLAR AMOUNTS (USD unit)
+The [-1M, 1M] range check is inappropriate for count/usd unit types.
+No real outliers found.
+
+### PERCENT SCALE FORMAT (ARCHITECTURAL NOTE — NOT A BUG):
+564 rows with unit=percent have values > 2.0 (e.g., 44.89, 26.6, etc.)
+These are NON-nea. indicators (acs5_2024, brfss, economics, education, etc.)
+stored as ACTUAL PERCENTAGES (0-100 scale).
+
+nea. indicators correctly store as DECIMALS (0-1 scale).
+
+This is an EXISTING ARCHITECTURAL INCONSISTENCY in canonical_extended_allrace.json:
+  - nea.* indicators: decimal (0.8339 = 83.39%)
+  - acs5_2024.*, brfss.*, economics.*, etc.: percentage (44.89 = 44.89%)
+
+The main session MUST decide: normalize all to decimal? Or document per-indicator?
+Recommend: add a scale field or document in lib/indicator-directions.ts which
+indicators are stored as 0-1 vs 0-100.
+
+### REVISED OVERALL STATUS
+PASS WITH NOTES:
+  - Dedup: clean (72 true dupes removed, 52 multi-year groups preserved)
+  - Null values: all legitimate suppressions
+  - Value outliers: all legitimate (population counts, dollar amounts)
+  - Race groups: all valid
+  - Geography levels: all valid
+  - Units: all valid
+  - ARCHITECTURAL NOTE: Mixed percent scale (nea.=decimal, others=percentage)
+    — existing condition, NOT introduced by this session

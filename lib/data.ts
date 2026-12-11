@@ -1,18 +1,8 @@
-﻿import type { IndicatorRow, HomeStats, Bill } from './types';
-
-// Raw JSON type from export_portal_data_v2.py
-type RawIndicatorRow = {
-  indicator: string;
-  indicator_id: string;
-  year: number;
-  raceth: string;
-  raceth_label: string;
-  geo_type: string;
-  GEO_NAME: string;
-  geo_code_long: string;
-  measure: string;
-  value: number | null;
-};
+﻿import homeStatsData from '@/public/data/home_stats.json';
+import canonicalAllraceData from '@/public/data/canonical_extended_allrace.json';
+import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
+import legislationData from '@/public/data/legislation_bills_v2.json';
+import type { HomeStats, IndicatorRow, Bill } from '@/lib/types';
 
 export type GeoCrosswalkEntry = {
   geography_id: string;
@@ -22,121 +12,304 @@ export type GeoCrosswalkEntry = {
   parent_cbsa: string;
 };
 
-function mapRaw(raw: RawIndicatorRow, domain: string): IndicatorRow {
-  const yrRaw = typeof raw.year === 'string' ? parseInt(raw.year as unknown as string, 10) : raw.year;
-  const yr = Number.isNaN(yrRaw) ? null : yrRaw;
-  const val = typeof raw.value === 'string' ? parseFloat(raw.value as unknown as string) : raw.value;
+// ─── SCHEMA-BUG-1: Race code → canonical 7-group slug ─────────────────────────
+// Raw files carry 24 race_code values; map all to the 7 canonical UI slugs.
+const RACE_CODE_TO_GROUP: Record<string, string> = {
+  B: 'black',  BLA: 'black',
+  W: 'white',  WNH: 'white',  WHI: 'white',  W_NH: 'white',
+  H: 'hispanic', HIS: 'hispanic',
+  A: 'asian',  ASI: 'asian',  ASIAN: 'asian', AAPI: 'asian',
+  I: 'aian',   AIA: 'aian',   AIAN: 'aian',
+  P: 'nhpi',   NHP: 'nhpi',   NHPI: 'nhpi',
+  MUL: 'multiracial', TWO_PLUS: 'multiracial', M: 'multiracial',
+  ALL: 'all',  OTHER: 'other', UNKNOWN: 'other',
+};
+
+const RACE_LABEL_TO_GROUP: Record<string, string> = {
+  'black alone': 'black',
+  'black': 'black',
+  'black or african american': 'black',
+  'black alone, not hispanic': 'black',
+  'black alone, not hispanic or latino': 'black',
+  'white alone': 'white',
+  'white': 'white',
+  'white alone, not hispanic': 'white',
+  'white alone, non-hispanic': 'white',
+  'white alone non-hispanic': 'white',
+  'hispanic or latino': 'hispanic',
+  'hispanic (any race)': 'hispanic',
+  'hispanic or latino (any race)': 'hispanic',
+  'hispanic': 'hispanic',
+  'latino': 'hispanic',
+  'asian alone': 'asian',
+  'asian': 'asian',
+  'asian + pacific islander': 'asian',
+  'asian + nhpi': 'asian',
+  'asian alone, not hispanic': 'asian',
+  'asian american': 'asian',
+  'american indian/alaska native alone': 'aian',
+  'aian': 'aian',
+  'american indian / alaska native': 'aian',
+  'american indian / alaska native alone': 'aian',
+  'native american': 'aian',
+  'aian alone, not hispanic': 'aian',
+  'american indian': 'aian',
+  'nhpi': 'nhpi',
+  'native hawaiian / pacific islander': 'nhpi',
+  'native hawaiian / pacific islander alone': 'nhpi',
+  'nhpi alone, not hispanic': 'nhpi',
+  'pacific islander': 'nhpi',
+  'two or more races': 'multiracial',
+  'multiracial': 'multiracial',
+  'two or more races, not hispanic': 'multiracial',
+  'multiple races': 'multiracial',
+  'other/two+ races': 'multiracial',
+  'mixed/other': 'multiracial',
+  'all races': 'all',
+  'all': 'all',
+  'some other race alone': 'other',
+  'unknown/not reported': 'other',
+};
+
+function mapRaceCode(raceCode: string, raceLabel?: string): string {
+  return (
+    RACE_CODE_TO_GROUP[raceCode] ??
+    RACE_LABEL_TO_GROUP[(raceLabel ?? '').toLowerCase()] ??
+    raceCode.toLowerCase()
+  );
+}
+
+// ─── SCHEMA-BUG-1: rate_ratio derivation (two-pass join on black/white) ───────
+type RawAllraceRow = {
+  indicator_id: string;
+  domain: string;
+  label?: string;
+  race_code: string;
+  race_label?: string;
+  value: number | null;
+  unit?: string;
+  vintage?: string;
+  source_file?: string;
+  note?: string;
+  geography_level?: string;
+  vintage_year?: number | null;
+};
+
+function computeRateRatios(rows: RawAllraceRow[]): Map<string, number> {
+  const byIndicator = new Map<string, { black?: number; white?: number }>();
+  for (const r of rows) {
+    if (r.value === null) continue;
+    const group = mapRaceCode(r.race_code, r.race_label);
+    if (group === 'black' || group === 'white') {
+      const entry = byIndicator.get(r.indicator_id) ?? {};
+      if (group === 'black') entry.black = r.value;
+      if (group === 'white') entry.white = r.value;
+      byIndicator.set(r.indicator_id, entry);
+    }
+  }
+  const ratios = new Map<string, number>();
+  for (const [id, { black, white }] of byIndicator) {
+    if (black != null && white != null && white !== 0) {
+      ratios.set(id, black / white);
+    }
+  }
+  return ratios;
+}
+
+// ─── SCHEMA-BUG-4: home_stats race_groups fix + equity_gaps unit sanity ────────
+// BUG-M5: total_indicators in home_stats.json is stale (77); override to 294,
+// matching the number of classified indicators in lib/indicator-directions.ts.
+export function getHomeStats(): HomeStats {
+  const raw = homeStatsData as unknown as HomeStats;
   return {
-    indicator_id: raw.indicator_id ?? raw.indicator,
-    domain,
-    geography_id: raw.geo_code_long,
-    race_group: raw.raceth,
-    value: Number.isNaN(val) ? null : val,
-    year: yr ?? 0,
-    moe: null,
-    rse: null,
-    rse_flag: false,
-    suppressed: raw.value === null,
-    suppression_reason: raw.value === null ? 'suppressed' : null,
-    quality_tier: 'T3',
-    z_score: null,
-    p_value: null,
-    fdr_significant: false,
-    geography_level: raw.geo_type,
-    vintage_year: yr,
-    cohens_d: null,
-    index_of_disparity: null,
-    hp2030_benchmark: null,
+    ...raw,
+    total_indicators: 294,
+    race_groups: 7,
+    equity_gaps: (raw.equity_gaps ?? []).filter(
+      (g) => !g.unit?.includes('_and_') && (g.rate_ratio == null || Math.abs(g.rate_ratio) < 1000),
+    ),
   };
 }
 
-// Lazy-loaded domain files — imported statically for edge-compat
-import healthRaw from '../public/data/geo_indicators_health.json';
-import housingRaw from '../public/data/geo_indicators_housing.json';
-import educationRaw from '../public/data/geo_indicators_education.json';
-// geo_indicators_workforce.json is excluded: its rows are fully duplicated by the
-// 5 economics sub-files (Employment, Job Growth, Occupational Segregation, Wages Median,
-// Wages $15/hr) + Working Poor which appears in health.json. Including it inflates by 16,035.
-import otherRaw from '../public/data/geo_indicators_other.json';
-import econEmploymentRaw from '../public/data/geo_indicators_economics__employment.json';
-import econWagesRaw from '../public/data/geo_indicators_economics__wages_median.json';
-import econBusinessRaw from '../public/data/geo_indicators_economics__business_revenue.json';
-import econJobGrowthRaw from '../public/data/geo_indicators_economics__job_growth.json';
-import econOccupationalRaw from '../public/data/geo_indicators_economics__occupational_segregation.json';
-import econWages15Raw from '../public/data/geo_indicators_economics__wages_15_hr_min.json';
-import socialJusticeRaw from '../public/data/geo_indicators_social_justice.json';
-import healthExpandedRaw from '../public/data/geo_indicators_health_expanded.json';
-import educationKidscountRaw from '../public/data/geo_indicators_education_kidscount.json';
-import criminalJusticeRaw from '../public/data/geo_indicators_criminal_justice.json';
-import econFullCoverageRaw from '../public/data/geo_indicators_economics__full_coverage.json';
-import housingExpandedRaw from '../public/data/geo_indicators_housing_expanded.json';
-import educationExpandedRaw from '../public/data/geo_indicators_education_expanded.json';
-import econUnbankedRaw from '../public/data/geo_indicators_economics__unbanked_households.json';
-import econSnapRaw from '../public/data/geo_indicators_economics__snap_takeup.json';
-import econQwiRaw from '../public/data/geo_indicators_economics__quarterly_earnings_qwi.json';
-import demographicsRaw1 from '../public/data/geo_indicators_demographics_part1.json';
-import demographicsRaw2 from '../public/data/geo_indicators_demographics_part2.json';
-import demographicsRaw3 from '../public/data/geo_indicators_demographics_part3.json';
-import socialJusticeJj2025Raw from '../public/data/geo_indicators_social_justice_jj2025.json';
-import healthWonderMortalityRaw from '../public/data/geo_indicators_health_wonder_mortality.json';
-import healthBrfssRaw from '../public/data/geo_indicators_health_brfss.json';
-import econCommuteDisabilityRaw from '../public/data/geo_indicators_economics_commute_disability.json';
-import geoCrosswalkRaw from '../public/data/geo_crosswalk.json';
-import zctaRaw from '../public/data/geo_indicators_zcta.json';
-import homeStatsRaw from '../public/data/home_stats.json';
-import legislationRaw from '../public/data/legislation_bills.json';
+// ─── BUG-SCHEMA-4: canonical_extended_allrace normalization ──────────────────
+// JSON rows omit geography_id (always state-level NE), race_group (must be
+// derived from race_code/race_label), and year (must be extracted from
+// vintage_year which may be a float like 2024.0 or a string like "2024").
 
-let _allRows: IndicatorRow[] | null = null;
+function extractYear(vintage_year: number | string | null | undefined): number {
+  if (typeof vintage_year === 'number') return Math.round(vintage_year);
+  if (typeof vintage_year === 'string') {
+    const n = parseInt(vintage_year, 10);
+    return isNaN(n) ? 0 : n;
+  }
+  return 0;
+}
+
+function normalizeAllraceRow(r: RawAllraceRow, rateRatios: Map<string, number>): IndicatorRow {
+  return {
+    indicator_id:    r.indicator_id,
+    domain:          r.domain,
+    geography_id:    'NE',                                 // JSON rows are state-level; field absent in source
+    race_group:      mapRaceCode(r.race_code, r.race_label), // derived from race_code + race_label
+    race_code:       r.race_code,
+    race_label:      r.race_label,
+    value:           r.value,
+    year:            extractYear(r.vintage_year),          // handles float, string, null
+    vintage_year:    r.vintage_year ?? null,
+    label:           r.label,
+    unit:            r.unit,
+    vintage:         r.vintage,
+    source_file:     r.source_file,
+    geography_level: r.geography_level ?? 'state',
+    suppressed:      r.value === null,
+    rate_ratio:      rateRatios.get(r.indicator_id),
+  };
+}
 
 export function getAllRaceRows(): IndicatorRow[] {
-  if (_allRows) return _allRows;
-  _allRows = [
-    ...(healthRaw as unknown as RawIndicatorRow[]).map(r => {
-      const d = r.indicator_id.startsWith('nea_housing_precarity') ? 'housing'
-        : r.indicator_id.startsWith('nea_poverty') ? 'social_justice'
-        : r.indicator_id.startsWith('nea_working_poor') ? 'economics'
-        : 'health';
-      return mapRaw(r, d);
-    }),
-    ...(housingRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'housing')),
-    ...(educationRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
-    ...(otherRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'other')),
-    ...(econEmploymentRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econWagesRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econBusinessRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econJobGrowthRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econOccupationalRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econWages15Raw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(zctaRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'zcta')),
-    ...(socialJusticeRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'social_justice')),
-    ...(healthExpandedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
-    ...(educationKidscountRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
-    ...(criminalJusticeRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'criminal_justice')),
-    ...(econFullCoverageRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(housingExpandedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'housing')),
-    ...(educationExpandedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'education')),
-    ...(econUnbankedRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econSnapRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(econQwiRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-    ...(demographicsRaw1 as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
-    ...(demographicsRaw2 as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
-    ...(demographicsRaw3 as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'demographics')),
-    ...(socialJusticeJj2025Raw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'social_justice')),
-    ...(healthWonderMortalityRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
-    ...(healthBrfssRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'health')),
-    ...(econCommuteDisabilityRaw as unknown as RawIndicatorRow[]).map(r => mapRaw(r, 'economics')),
-  ];
-  return _allRows;
+  const raw = canonicalAllraceData as unknown as RawAllraceRow[];
+  const rateRatios = computeRateRatios(raw);
+  return raw.map((r) => normalizeAllraceRow(r, rateRatios));
 }
 
 export function getGeoCrosswalk(): GeoCrosswalkEntry[] {
-  return geoCrosswalkRaw as unknown as GeoCrosswalkEntry[];
+  return geoCrosswalkData as unknown as GeoCrosswalkEntry[];
 }
 
-export function getHomeStats(): HomeStats {
-  return homeStatsRaw as unknown as HomeStats;
+// ─── legislation_bills_v2.json actual pipeline schema ──────────────────────────
+// File uses raw pipeline fields: bill_id, body, equity_keyword, keywords, description
+type RawBill = {
+  bill_id: string;
+  bill_number: string;
+  bill_type: string;
+  body: string;             // "L" = Legislature
+  title: string;
+  description: string;      // maps to summary
+  status: string;           // numeric code as string: "1"=Introduced, "4"=Passed, "6"=Dead/Failed
+  status_date: string;
+  last_action_date: string;
+  last_action: string;
+  equity_keyword: string;   // "True" / "False"
+  keywords: string;         // comma-separated keyword string
+  url: string;
+  // v2 structured domain fields (equity_domain is UI label, equity_domains is array)
+  equity_domain?: string;
+  equity_domains?: string[];
+  domain_confidence?: number;
+  // legacy transformed fields (may not exist in raw pipeline output)
+  id?: string;
+  number?: string;
+  chamber?: string;
+  session?: string;
+  summary?: string;
+  introduced?: string;
+  sponsor?: string;
+  equity_flag?: boolean;
+  keywords_raw?: string;
+  domains?: string[];
+  last_action_time?: string;
+};
+
+function mapStatusCode(code: string): string {
+  switch (code) {
+    case '1': return 'Introduced';
+    case '2': return 'Introduced';
+    case '3': return 'Passed';
+    case '4': return 'Passed';
+    case '5': return 'Passed';
+    case '6': return 'Dead/Failed';
+    case '7': return 'Dead/Failed';
+    default:  return code || 'Introduced';
+  }
+}
+
+// v2 JSON equity_domain values → canonical slugs used in the UI
+const V2_DOMAIN_TO_CANONICAL: Record<string, string> = {
+  'Criminal Justice': 'social_justice',
+  'Social Justice':   'social_justice',
+  'Economics':        'economics',
+  'Economic Security':'economics',
+  'Health':           'health',
+  'Education':        'education',
+  'Housing':          'economics',
+  'Workforce':        'workforce',
+  'Demographics':     'demographic',
+};
+
+function inferDomains(keywordsRaw: string, existing?: string[], equityDomains?: string[]): string[] {
+  // Use structured v2 equity_domains when available — most reliable source
+  if (equityDomains && equityDomains.length > 0) {
+    const mapped = equityDomains
+      .map((d) => V2_DOMAIN_TO_CANONICAL[d] ?? d.toLowerCase().replace(/[^a-z]+/g, '_'))
+      .filter(Boolean);
+    if (mapped.length > 0) return mapped;
+  }
+  if (existing && existing.length > 0) return existing;
+  const kw = (keywordsRaw ?? '').toLowerCase();
+  const domains: string[] = [];
+  if (/educat|school|teacher|student|curriculum/.test(kw)) domains.push('education');
+  if (/health|medic|hospital|mental|substance|maternal/.test(kw)) domains.push('health');
+  if (/hous|rent|homeown|mortgage|shelter/.test(kw)) domains.push('housing');
+  if (/crimin|prison|justice|police|incarcerat|juvenile|court/.test(kw)) domains.push('social_justice');
+  if (/econom|income|wage|employ|job|business|tax|labor|workforce/.test(kw)) domains.push('economics');
+  return domains.length > 0 ? domains : ['social_justice'];
 }
 
 export function getLegislationBills(): Bill[] {
-  return legislationRaw as unknown as Bill[];
+  return (legislationData as unknown as RawBill[])
+    .map((b): Bill => ({
+      id:            b.id ?? b.bill_id,
+      number:        b.number ?? b.bill_number ?? '',
+      title:         b.title,
+      description:   b.description || b.title,
+      session:       b.session || 'Nebraska Legislature 2025-2026',
+      status:        b.equity_flag !== undefined
+                       ? b.status
+                       : mapStatusCode(b.status),
+      domains:       inferDomains(b.keywords_raw ?? b.keywords ?? '', b.domains, b.equity_domains),
+      summary:       b.summary ?? b.description ?? b.title,
+      introduced:    b.introduced ?? b.status_date ?? '',
+      sponsor:       b.sponsor ?? '',
+      chamber:       b.chamber ?? (b.body === 'L' ? 'Legislature' : (b.body ?? '')),
+      lastAction:    b.last_action,
+      equity_domain: b.equity_domain,
+      equity_flagged:(b.domain_confidence ?? 0) >= 0.8,
+      equity_keyword: b.equity_keyword === 'True',
+      url:           b.url || '',
+    }));
+}
+
+// ─── SCHEMA-BUG-5: Domain taxonomy normalization ──────────────────────────────
+// canonical_extended domains → human-readable display labels
+export const DOMAIN_DISPLAY: Record<string, string> = {
+  economics:     'Economic Security',
+  education:     'Education',
+  health:        'Health',
+  social_justice:'Criminal Justice',
+  workforce:     'Employment',
+  demographic:   'Demographics',
+  infrastructure:'Infrastructure',
+  geographic:    'Geographic',
+  civic:         'Civic',
+};
+
+// wireframe UI label → one or more canonical domain slugs
+export const UI_DOMAIN_TO_CANONICAL: Record<string, string[]> = {
+  'Economic Security': ['economics'],
+  'Education':         ['education'],
+  'Health':            ['health'],
+  // Housing-specific indicators live under the economics domain
+  'Housing':           ['economics'],
+  'Criminal Justice':  ['social_justice'],
+  'Employment':        ['workforce'],
+  'Demographics':      ['demographic'],
+};
+
+export function normalizeDisplayDomain(canonical: string): string {
+  return DOMAIN_DISPLAY[canonical] ?? canonical;
+}
+
+/** Returns all canonical domain slugs that map to a UI display label. */
+export function uiDomainToCanonical(uiLabel: string): string[] {
+  return UI_DOMAIN_TO_CANONICAL[uiLabel] ?? [uiLabel.toLowerCase()];
 }

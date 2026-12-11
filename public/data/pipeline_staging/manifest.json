@@ -1,0 +1,53 @@
+{
+  "generated": "2026-12-10",
+  "session": "forkA_health",
+  "files": [
+    {
+      "file": "forkA_health.json",
+      "rows": 376,
+      "unique_indicator_ids": 73,
+      "sources": [
+        "dl_round23_brfss_2023_2025_allrace",
+        "dl_brfss_2025_ne_prevalence_by_race",
+        "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+        "cx__dl_trackc_nea_life_expectancy_nebraska_geos"
+      ],
+      "indicator_groups": {
+        "health.*": {
+          "count": 15,
+          "source": "dl_round23_brfss_2023_2025_allrace",
+          "year": 2024,
+          "race_groups": ["white", "black", "asian", "aian", "hispanic"]
+        },
+        "brfss.*": {
+          "count": 31,
+          "source": "dl_brfss_2025_ne_prevalence_by_race",
+          "year": 2025,
+          "race_groups": ["white", "black", "asian", "aian", "hispanic"]
+        },
+        "brfss_pooled.*": {
+          "count": 26,
+          "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+          "year": 2023,
+          "race_groups": ["white", "black", "asian", "aian", "hispanic"],
+          "note": "includes rate_ratio vs White NH"
+        },
+        "nea_life_expectancy_20221216": {
+          "count": 1,
+          "source": "cx__dl_trackc_nea_life_expectancy_nebraska_geos",
+          "years": [2005, 2010, 2015, 2022],
+          "race_groups": ["white", "black", "hispanic", "aian", "asian"]
+        }
+      },
+      "geography": "NE state only (geography_level=state, geography_id=NE)",
+      "suppression_rule": "value null and suppressed=true when reportable=false OR n<10 OR value is NaN"
+    }
+  ],
+  "merge_instructions": "Load forkA_health.json rows into canonical_extended_allrace.json. These are all NEW indicator_ids not currently in canonical (0 overlaps with existing 49 indicator_ids). Deduplicate by (indicator_id, race_group, year) before merging.",
+  "schema_notes": {
+    "unit": "percent for all BRFSS indicators, years for life_expectancy",
+    "rate_ratio": "populated for brfss_pooled.* indicators only (ratio vs White NH)",
+    "equity_gap_score": "null — not computed in this fork",
+    "geo_code_long": "31 (Nebraska FIPS)"
+  }
+}

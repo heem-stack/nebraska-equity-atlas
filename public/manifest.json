@@ -1,0 +1,16 @@
+{
+  "name": "Nebraska Equity Atlas",
+  "short_name": "NE Equity Atlas",
+  "description": "Race and ethnicity equity data for Nebraska geographies — a public data tool by PPRP Innovations",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#005EA2",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

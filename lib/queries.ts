@@ -1,4 +1,5 @@
-﻿'use client'
+﻿// @internal — NOT called by any page. Targets iter.duckdb schema (future).
+'use client'
 
 import { getDb } from './db';
 import type { IndicatorRow, EquityGapRow } from './types';

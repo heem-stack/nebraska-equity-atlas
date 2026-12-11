@@ -1,11 +1,41 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
 import LegislationClient, { type Bill } from '@/components/legislation-client';
-import rawBills from '@/public/data/legislation_bills.json';
+import rawBills from '@/public/data/legislation_bills_v2.json';
 
-export const metadata = {
-  title: 'Legislation · Nebraska Equity Atlas',
+import type { Metadata } from 'next';
+
+export const runtime = 'edge';
+
+export const metadata: Metadata = {
+  title: 'Nebraska Racial Equity Legislation Tracker — State & Federal Bills',
   description:
-    'Track state and federal legislation affecting racial and ethnic equity in Nebraska across economics, education, health, housing, and social justice.',
+    'Track Nebraska state and federal legislation affecting racial and ethnic equity. Filter bills by domain (health, education, economics, housing, social justice), chamber, and status.',
+  keywords: [
+    'Nebraska racial equity legislation',
+    'Nebraska equity bills tracker',
+    'Nebraska racial justice laws',
+    'Nebraska health equity legislation',
+    'Nebraska education equity bills',
+    'Nebraska housing equity laws',
+    'Nebraska Unicameral equity bills',
+  ],
+  openGraph: {
+    title: 'Nebraska Racial Equity Legislation Tracker',
+    description:
+      'Track Nebraska state and federal legislation affecting racial equity across health, education, economics, housing, and social justice.',
+    type: 'website',
+    url: 'https://neequityatlas.com/legislation',
+    siteName: 'Nebraska Equity Atlas',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nebraska Racial Equity Legislation Tracker',
+    description: 'Track Nebraska bills affecting racial equity across health, education, economics, housing, and social justice.',
+  },
+  alternates: {
+    canonical: 'https://neequityatlas.com/legislation',
+  },
 };
 
 type RawBill = {
@@ -17,60 +47,60 @@ type RawBill = {
   description: string;
   status: string;
   status_date: string;
-  last_action_date: string;
   last_action: string;
+  last_action_date: string;
   equity_keyword: string;
   keywords: string;
   url: string;
+  equity_domain: string;
+  equity_domains: string[];
+  domain_confidence: number;
 };
 
+// Map v2 equity_domain labels to internal domain keys
+const DOMAIN_MAP: Record<string, string> = {
+  'Criminal Justice': 'social_justice',
+  'Economics': 'economics',
+  'Education': 'education',
+  'Health': 'health',
+  'Housing': 'housing',
+  'Social Justice': 'social_justice',
+  'Workforce': 'economics',
+};
+
+const VALID_DOMAINS = new Set(['economics', 'education', 'health', 'housing', 'social_justice', 'population', 'civic']);
+
 function mapStatus(code: string): string {
-  switch (code) {
-    case '1': return 'Introduced';
-    case '2': return 'In Committee';
-    case '3': return 'Advanced';
-    case '4': return 'Signed';
-    case '5': return 'Failed';
-    case '6': return 'Failed';
-    case '7': return 'Advanced';
-    case '8': return 'Signed';
-    default:  return 'Introduced';
-  }
+  if (code === '4') return 'Passed';
+  if (code === '6') return 'Dead/Failed';
+  return 'Introduced';
 }
 
-function mapDomains(keywords: string): string[] {
-  const kw = (keywords ?? '').toLowerCase();
-  const domains: string[] = [];
-  if (/educat|school|teacher|student|curriculum/.test(kw)) domains.push('education');
-  if (/health|medic|hospital|mental|substance|maternal/.test(kw)) domains.push('health');
-  if (/hous|rent|homeown|mortgage|shelter/.test(kw)) domains.push('housing');
-  if (/crimin|prison|justice|police|incarcerat|juvenile|court/.test(kw)) domains.push('social_justice');
-  if (/econom|income|wage|employ|job|business|tax|labor|workforce/.test(kw)) domains.push('economics');
-  return domains.length > 0 ? domains : ['social_justice'];
+function mapDomains(equityDomains: string[] | null | undefined, equityDomain: string): string[] {
+  const sources = (equityDomains?.length ?? 0) > 0 ? equityDomains! : [equityDomain];
+  const mapped = sources
+    .map((d) => DOMAIN_MAP[d])
+    .filter((d): d is string => !!d && VALID_DOMAINS.has(d));
+  return [...new Set(mapped)];
 }
 
-function mapChamber(body: string): string {
-  if (body === 'L') return 'Nebraska Unicameral';
-  if (body === 'S') return 'U.S. Senate';
-  if (body === 'H') return 'U.S. House';
-  return 'Nebraska Unicameral';
-}
-
-const bills: Bill[] = (rawBills as RawBill[])
-  .filter((b) => b.equity_keyword === 'True' || b.equity_keyword === 'true')
-  .map((b) => ({
-    id: b.bill_id,
-    number: b.bill_number,
-    title: b.title,
-    session: '109th NE Legislature',
-    status: mapStatus(b.status),
-    domains: mapDomains(b.keywords),
-    summary: b.description || b.title,
-    introduced: b.status_date,
-    sponsor: '',
-    chamber: mapChamber(b.body),
-    lastAction: b.last_action,
-  }));
+const bills: Bill[] = (rawBills as unknown as RawBill[]).map((b) => ({
+  id: b.bill_id,
+  number: b.bill_number,
+  title: b.title,
+  description: b.description || b.title,
+  session: 'Nebraska Legislature',
+  status: mapStatus(b.status),
+  domains: mapDomains(b.equity_domains, b.equity_domain),
+  summary: b.description || b.title,
+  introduced: b.status_date,
+  sponsor: '',
+  chamber: 'Nebraska Unicameral',
+  lastAction: b.last_action,
+  equity_flagged: (b.domain_confidence ?? 0) >= 0.8,
+  equity_keyword: b.equity_keyword === 'True',
+  url: b.url || '',
+}));
 
 export default function LegislationPage() {
   return (

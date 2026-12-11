@@ -1,0 +1,176 @@
+﻿FORK 3 POVERTY EXTRACTION REPORT
+============================================================
+Date: 2026-12-10
+Task: Extract new poverty + school poverty indicators from iter.duckdb
+
+SOURCE TABLES:
+  1. cx__dl_trackc_nea_poverty_nebraska_geos
+  2. cx__dl_trackc_nea_school_poverty_nebraska_geos
+
+OUTPUT FILE: public/data/pipeline_staging/nea_poverty_new_rows.json
+TOTAL ROWS: 107 (128 raw minus 21 suppressed NaN county-level rows)
+
+============================================================
+SCALE DETERMINATION
+============================================================
+Poverty table (pPOV_*): Values already in decimal (0-1) format.
+  Max observed pPOV_100_ipums = 0.2121 (confirms 0-1 scale, NOT 0-100)
+  Action: Stored as-is (divided by 1.0)
+
+School poverty (pct_highpov_allschls): Values also in decimal (0-1) format.
+  Max observed = 0.3482 (confirms 0-1 scale)
+  Action: Stored as-is (divided by 1.0)
+
+============================================================
+INDICATORS EXTRACTED (not previously in canonical)
+============================================================
+  nea.poverty_rate: 21 rows
+    Source column: pPOV_100_ipums (100% FPL poverty rate, all ages)
+    Year: 2022 (most recent)
+
+  nea.poverty_200pct: 21 rows
+    Source column: pPOV_200_ipums (200% FPL, all ages)
+    Year: 2022 (most recent)
+
+  nea.poverty_young_adults: 21 rows
+    Source column: pPOV_150_18TO24_ipums (150% FPL, ages 18-24)
+    Year: 2022 (most recent)
+
+  nea.poverty_working_age: 21 rows
+    Source column: pPOV_150_25TO64_ipums (150% FPL, ages 25-64)
+    Year: 2022 (most recent)
+
+  nea.poverty_seniors: 21 rows
+    Source column: pPOV_150_65PLS_ipums (150% FPL, age 65+)
+    Year: 2022 (most recent)
+
+  nea.school_poverty_high: 23 rows
+    Source column: pct_highpov_allschls (% students in high-poverty schools)
+    Year: MIXED (see below - data is sparse and cross-year)
+
+============================================================
+ROW COUNT EXPLANATION (21 per poverty indicator, not 28)
+============================================================
+Expected: 4 geos Ã— 7 race groups = 28 rows per indicator
+Actual: 21 rows per indicator
+Missing 7 rows: nhpi (raceth='09') has NO data in the poverty table
+  for ANY geography. Confirmed by sample query - nhpi completely absent.
+  This is a known source-level gap (population too small for IPUMS estimates).
+
+Race groups extracted: white, black, hispanic, aian, multiracial, asian (6 of 7)
+Race groups missing: nhpi (0 rows in source)
+
+============================================================
+VALUE RANGES (NE state level, year 2022, all races)
+============================================================
+nea.poverty_rate (pPOV_100_ipums):
+  white: 0.0704
+  black: 0.1681
+  hispanic: 0.1489
+  aian: 0.2121  <- highest poverty rate
+  multiracial: 0.1453
+  asian: 0.1019
+  Range: 0.0704 - 0.2121
+
+nea.poverty_200pct (pPOV_200_ipums):
+  white: 0.2006
+  black: 0.4603
+  hispanic: 0.4055
+  aian: 0.5093  <- highest
+  multiracial: 0.3414
+  asian: 0.3050
+  Range: 0.2006 - 0.5093
+
+nea.poverty_young_adults (pPOV_150_18TO24_ipums):
+  white: 0.2619
+  black: 0.2961
+  hispanic: 0.2691
+  aian: 0.3779  <- highest
+  multiracial: 0.2654
+  asian: 0.3612
+  Range: 0.2619 - 0.3779
+
+nea.poverty_working_age (pPOV_150_25TO64_ipums):
+  white: 0.0998
+  black: 0.2683
+  hispanic: 0.2192
+  aian: 0.2985  <- highest
+  multiracial: 0.1573
+  asian: 0.1486
+  Range: 0.0998 - 0.2985
+
+nea.poverty_seniors (pPOV_150_65PLS_ipums):
+  white: 0.1521
+  black: 0.3133
+  hispanic: 0.3175  <- highest (close to aian)
+  aian: 0.3297
+  multiracial: 0.2759
+  asian: 0.1445
+  Range: 0.1445 - 0.3297
+
+============================================================
+SCHOOL POVERTY NOTES (nea.school_poverty_high)
+============================================================
+Data sparsity: Only 3 years available: 2023, 2010, 2000
+  - 2023: Nearly all races NULL except white at state level
+  - 2010: Most complete (white, black, hispanic, aian, asian)
+  - 2000: Limited (white, black, hispanic, aian)
+
+Strategy used: Most recent non-null year per geography/race combination.
+This means MIXED YEARS in the school_poverty_high rows:
+  - white at NE state: 2023 (0.0065)
+  - black at NE state: 2010 (0.3482)
+  - hispanic at NE state: 2010 (0.3514)
+  - aian at NE state: 2010 (0.3658)
+  - asian at NE state: 2010 (0.1315)
+
+NOTE: School poverty data quality is poor for this indicator.
+The year mismatch between white (2023) and other races (2010) means
+direct comparison is misleading. Consider suppressing this indicator
+or flagging years in the UI until more consistent data is available.
+
+Race groups with school_poverty_high data at state level:
+  white (year=2023): 0.0065
+  black (year=2010): 0.3482
+  hispanic (year=2010): 0.3514
+  aian (year=2010): 0.3658
+  asian (year=2010): 0.1315
+  multiracial: NO DATA at state level (NaN in source)
+  nhpi: NO DATA at state level (NaN in source)
+
+County-level school poverty data exists for some race/geo combinations
+(23 total rows across all geos and races) but is also mixed-year.
+
+============================================================
+INDICATORS NOT EXTRACTED (already in canonical)
+============================================================
+  nea.poverty_deep_150pct (pPOV_150_ipums) - 21 rows already in canonical
+  nea.poverty_children_5to17 (pPOV_150_5TO17_ipums) - 21 rows already
+  nea.poverty_children_lt5 (pPOV_150_LT5_ipums) - 21 rows already
+  nea.neighborhood_poverty_exposure - 28 rows already in canonical
+
+============================================================
+ISSUES FOUND
+============================================================
+1. nhpi missing from all poverty metrics: Source-level gap (small population).
+   Cannot extract nhpi for nea.poverty_rate, nea.poverty_200pct,
+   nea.poverty_young_adults, nea.poverty_working_age, nea.poverty_seniors.
+
+2. School poverty year mismatch: 2023 data is almost entirely null.
+   Only white has 2023 data; all other races use 2010 data.
+   Direct racial comparison for school_poverty_high is unreliable.
+
+3. County-level school poverty very sparse: Only 23 rows total across
+   all geos/races, with mixed years 2010/2023.
+
+============================================================
+VERIFICATION
+============================================================
+All values confirmed as decimal (0.0-1.0) format.
+No values > 1.0 found (confirmed correct scale).
+All canonical geos covered where source data exists.
+No duplicate key combinations (indicator_id, geography_id, race_group, year).
+Row counts match expected structure given known nhpi gaps.
+
+DONE: 107 rows written to nea_poverty_new_rows.json (21 suppressed NaN rows excluded)
+

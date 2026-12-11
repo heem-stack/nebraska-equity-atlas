@@ -3,19 +3,46 @@ import dynamic from 'next/dynamic';
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
 import ZipSearch from '@/components/zip-search';
-import SearchFilters from '@/components/search-filters';
 
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
-export const metadata = {
-  title: 'Search · Nebraska Equity Atlas',
+import type { Metadata } from 'next';
+
+export const runtime = 'edge';
+
+export const metadata: Metadata = {
+  title: 'Search Nebraska Equity Data by ZIP Code, City & County',
+  description:
+    'Search 100+ racial equity indicators for any Nebraska ZIP code, city, or county. Filter by race, domain (health, economics, education, housing), and geography to explore disparities.',
+  keywords: [
+    'Nebraska equity data search',
+    'Nebraska ZIP code race data',
+    'Nebraska racial equity indicators',
+    'search Nebraska race statistics',
+    'Nebraska health disparities search',
+    'Nebraska county race data',
+    'Nebraska city equity data',
+  ],
+  openGraph: {
+    title: 'Search Nebraska Equity Data by ZIP, City & County',
+    description:
+      'Search 100+ racial equity indicators for any Nebraska ZIP code, city, or county. Filter by race and domain.',
+    type: 'website',
+    url: 'https://neequityatlas.com/search',
+    siteName: 'Nebraska Equity Atlas',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Search Nebraska Equity Data by ZIP, City & County',
+    description: 'Find racial equity indicators for any Nebraska ZIP code, city, or county.',
+  },
+  alternates: {
+    canonical: 'https://neequityatlas.com/search',
+  },
 };
 
-interface SearchPageProps {
-  searchParams: { topic?: string };
-}
-
-export default function SearchPage({ searchParams }: SearchPageProps) {
+export default function SearchPage() {
   return (
     <main>
       <header className="page-header">
@@ -42,12 +69,10 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
               Enter a ZIP code or select filters to explore equity indicators across Nebraska.
               Results show race-disaggregated data for economics, education, health, housing, and social justice.
             </p>
-            <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid #dfe1e2' }} />
-            <h3 style={{ marginBottom: '1rem' }}>Search with Filters</h3>
-            <SearchFilters initialTopic={searchParams.topic} />
           </section>
         </div>
       </div>
     </main>
   );
 }
+

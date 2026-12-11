@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "node -e \"process.env.CF_PAGES||require('child_process').execSync('npm run export-data',{stdio:'inherit'})\" && next build",
     "export-data": "python ../pipeline/export_portal_data_v2.py",
+    "fetch-legislation": "node --env-file=.env.local scripts/fetch-legislation.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "jest"

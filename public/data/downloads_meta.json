@@ -1,0 +1,1089 @@
+{
+  "totalRows": 343586,
+  "totalIndicators": 380,
+  "totalDomains": 10,
+  "domainBreakdown": {
+    "other": 21146,
+    "civic": 602,
+    "criminal_justice": 5119,
+    "demographics": 159283,
+    "economics": 72966,
+    "education": 17693,
+    "health": 13150,
+    "housing": 9648,
+    "zcta": 43979
+  },
+  "indicators": [
+    {
+      "id": "acs5_2022.bachelors_or_higher",
+      "domain": "education",
+      "rowCount": 93
+    },
+    {
+      "id": "acs5_2022.homeownership_rate",
+      "domain": "housing",
+      "rowCount": 552
+    },
+    {
+      "id": "acs5_2022.median_household_income",
+      "domain": "economics",
+      "rowCount": 362
+    },
+    {
+      "id": "acs5_2022.poverty_rate",
+      "domain": "economics",
+      "rowCount": 628
+    },
+    {
+      "id": "acs5_2022.total_population",
+      "domain": "demographics",
+      "rowCount": 93
+    },
+    {
+      "id": "acs5_2022.unemployment_rate",
+      "domain": "economics",
+      "rowCount": 93
+    },
+    {
+      "id": "acs_edu_bachelors_zcta",
+      "domain": "zcta",
+      "rowCount": 4688
+    },
+    {
+      "id": "acs_homeownership_zcta",
+      "domain": "zcta",
+      "rowCount": 4688
+    },
+    {
+      "id": "acs_mhi_allrace_zcta",
+      "domain": "economics",
+      "rowCount": 3516
+    },
+    {
+      "id": "acs_mhi_zcta",
+      "domain": "zcta",
+      "rowCount": 4688
+    },
+    {
+      "id": "acs_no_internet_zcta",
+      "domain": "zcta",
+      "rowCount": 4688
+    },
+    {
+      "id": "acs_poverty_zcta",
+      "domain": "zcta",
+      "rowCount": 4688
+    },
+    {
+      "id": "acs_racial_composition_zcta",
+      "domain": "zcta",
+      "rowCount": 1164
+    },
+    {
+      "id": "acs_renter_rate_zcta",
+      "domain": "zcta",
+      "rowCount": 4688
+    },
+    {
+      "id": "acs_snap_zcta",
+      "domain": "zcta",
+      "rowCount": 4688
+    },
+    {
+      "id": "bachelor_degree_rate",
+      "domain": "education",
+      "rowCount": 115
+    },
+    {
+      "id": "bachelors_degree_rate",
+      "domain": "education",
+      "rowCount": 553
+    },
+    {
+      "id": "bachelors_plus_rate",
+      "domain": "education",
+      "rowCount": 586
+    },
+    {
+      "id": "black_population",
+      "domain": "demographics",
+      "rowCount": 115
+    },
+    {
+      "id": "cdc_brfss_alcohol_consumption",
+      "domain": "health",
+      "rowCount": 102
+    },
+    {
+      "id": "cdc_brfss_all_teeth_removed",
+      "domain": "health",
+      "rowCount": 18
+    },
+    {
+      "id": "cdc_brfss_arthritis",
+      "domain": "health",
+      "rowCount": 91
+    },
+    {
+      "id": "cdc_brfss_asthma",
+      "domain": "health",
+      "rowCount": 166
+    },
+    {
+      "id": "cdc_brfss_binge_drinking",
+      "domain": "health",
+      "rowCount": 86
+    },
+    {
+      "id": "cdc_brfss_cancer",
+      "domain": "health",
+      "rowCount": 123
+    },
+    {
+      "id": "cdc_brfss_cardiovascular",
+      "domain": "health",
+      "rowCount": 130
+    },
+    {
+      "id": "cdc_brfss_copd",
+      "domain": "health",
+      "rowCount": 66
+    },
+    {
+      "id": "cdc_brfss_dental_visit",
+      "domain": "health",
+      "rowCount": 40
+    },
+    {
+      "id": "cdc_brfss_depression",
+      "domain": "health",
+      "rowCount": 88
+    },
+    {
+      "id": "cdc_brfss_diabetes",
+      "domain": "health",
+      "rowCount": 83
+    },
+    {
+      "id": "cdc_brfss_disability",
+      "domain": "health",
+      "rowCount": 353
+    },
+    {
+      "id": "cdc_brfss_flu_vaccine",
+      "domain": "health",
+      "rowCount": 68
+    },
+    {
+      "id": "cdc_brfss_health_care_cost",
+      "domain": "health",
+      "rowCount": 73
+    },
+    {
+      "id": "cdc_brfss_health_care_coverage",
+      "domain": "health",
+      "rowCount": 67
+    },
+    {
+      "id": "cdc_brfss_hearing",
+      "domain": "health",
+      "rowCount": 34
+    },
+    {
+      "id": "cdc_brfss_heavy_drinking",
+      "domain": "health",
+      "rowCount": 17
+    },
+    {
+      "id": "cdc_brfss_high_cholesterol",
+      "domain": "health",
+      "rowCount": 72
+    },
+    {
+      "id": "cdc_brfss_hiv_test",
+      "domain": "health",
+      "rowCount": 87
+    },
+    {
+      "id": "cdc_brfss_hypertension",
+      "domain": "health",
+      "rowCount": 52
+    },
+    {
+      "id": "cdc_brfss_internet",
+      "domain": "health",
+      "rowCount": 33
+    },
+    {
+      "id": "cdc_brfss_kidney_disease",
+      "domain": "health",
+      "rowCount": 44
+    },
+    {
+      "id": "cdc_brfss_mammogram",
+      "domain": "health",
+      "rowCount": 48
+    },
+    {
+      "id": "cdc_brfss_pap_test",
+      "domain": "health",
+      "rowCount": 12
+    },
+    {
+      "id": "cdc_brfss_physical_inactivity",
+      "domain": "health",
+      "rowCount": 220
+    },
+    {
+      "id": "cdc_brfss_pneumonia_vaccination",
+      "domain": "health",
+      "rowCount": 57
+    },
+    {
+      "id": "cdc_brfss_seatbelt_use",
+      "domain": "health",
+      "rowCount": 35
+    },
+    {
+      "id": "cdc_brfss_smoking",
+      "domain": "health",
+      "rowCount": 89
+    },
+    {
+      "id": "cdc_brfss_teeth_removed",
+      "domain": "health",
+      "rowCount": 47
+    },
+    {
+      "id": "cdc_brfss_under_65_coverage",
+      "domain": "health",
+      "rowCount": 66
+    },
+    {
+      "id": "cdc_brfss_veteran_status",
+      "domain": "health",
+      "rowCount": 63
+    },
+    {
+      "id": "cdc_brfss_vision",
+      "domain": "health",
+      "rowCount": 12
+    },
+    {
+      "id": "cdc_mort_all_causes",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_all_causes_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_alzheimer's_disease",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_alzheimer's_disease_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_cancer",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_cancer_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_clrd",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_clrd_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_diabetes",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_diabetes_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_heart_disease",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_heart_disease_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_influenza_and_pneumonia",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_influenza_and_pneumonia_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_kidney_disease",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_kidney_disease_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_stroke",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_stroke_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_suicide",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_suicide_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_unintentional_injuries",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "cdc_mort_unintentional_injuries_aadr",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "coi30_he_env_quality",
+      "domain": "housing",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_he_food_access",
+      "domain": "housing",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_he_health_access",
+      "domain": "housing",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_he_housing_quality",
+      "domain": "housing",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_he_overall",
+      "domain": "housing",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_se_employment",
+      "domain": "economics",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_se_hq_jobs",
+      "domain": "economics",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_se_income",
+      "domain": "economics",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_se_low_poverty",
+      "domain": "economics",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_se_overall",
+      "domain": "economics",
+      "rowCount": 609
+    },
+    {
+      "id": "coi30_se_wealth",
+      "domain": "economics",
+      "rowCount": 609
+    },
+    {
+      "id": "fdic_bank_offices_per_10k_zcta",
+      "domain": "zcta",
+      "rowCount": 582
+    },
+    {
+      "id": "health.heart_disease_mortality",
+      "domain": "health",
+      "rowCount": 837
+    },
+    {
+      "id": "health.stroke_mortality",
+      "domain": "health",
+      "rowCount": 837
+    },
+    {
+      "id": "homeownership_rate",
+      "domain": "housing",
+      "rowCount": 586
+    },
+    {
+      "id": "hs_graduation_rate",
+      "domain": "education",
+      "rowCount": 115
+    },
+    {
+      "id": "kidscount_10005",
+      "domain": "education",
+      "rowCount": 126
+    },
+    {
+      "id": "kidscount_10195",
+      "domain": "education",
+      "rowCount": 126
+    },
+    {
+      "id": "kidscount_10196",
+      "domain": "education",
+      "rowCount": 98
+    },
+    {
+      "id": "kidscount_103",
+      "domain": "education",
+      "rowCount": 416
+    },
+    {
+      "id": "kidscount_10382",
+      "domain": "education",
+      "rowCount": 336
+    },
+    {
+      "id": "kidscount_10449",
+      "domain": "education",
+      "rowCount": 180
+    },
+    {
+      "id": "kidscount_10463",
+      "domain": "education",
+      "rowCount": 144
+    },
+    {
+      "id": "kidscount_107",
+      "domain": "education",
+      "rowCount": 266
+    },
+    {
+      "id": "kidscount_11050",
+      "domain": "education",
+      "rowCount": 168
+    },
+    {
+      "id": "kidscount_11051",
+      "domain": "education",
+      "rowCount": 98
+    },
+    {
+      "id": "kidscount_11052",
+      "domain": "education",
+      "rowCount": 156
+    },
+    {
+      "id": "kidscount_11053",
+      "domain": "education",
+      "rowCount": 98
+    },
+    {
+      "id": "kidscount_11054",
+      "domain": "education",
+      "rowCount": 168
+    },
+    {
+      "id": "kidscount_11055",
+      "domain": "education",
+      "rowCount": 98
+    },
+    {
+      "id": "kidscount_11056",
+      "domain": "education",
+      "rowCount": 156
+    },
+    {
+      "id": "kidscount_11057",
+      "domain": "education",
+      "rowCount": 98
+    },
+    {
+      "id": "median_gross_rent",
+      "domain": "housing",
+      "rowCount": 1241
+    },
+    {
+      "id": "median_household_income",
+      "domain": "economics",
+      "rowCount": 3865
+    },
+    {
+      "id": "nea_air_pollution_20230309",
+      "domain": "other",
+      "rowCount": 576
+    },
+    {
+      "id": "nea_automation_risk_20230705",
+      "domain": "other",
+      "rowCount": 54
+    },
+    {
+      "id": "nea_broadband_access",
+      "domain": "civic",
+      "rowCount": 12
+    },
+    {
+      "id": "nea_business_ownership_20230111",
+      "domain": "other",
+      "rowCount": 939
+    },
+    {
+      "id": "nea_business_revenue_20230111_16ce93d",
+      "domain": "economics",
+      "rowCount": 16686
+    },
+    {
+      "id": "nea_car_access_20230113",
+      "domain": "other",
+      "rowCount": 950
+    },
+    {
+      "id": "nea_chronic_absenteeism_20250806",
+      "domain": "education",
+      "rowCount": 3852
+    },
+    {
+      "id": "nea_commmute_time_20221117",
+      "domain": "economics",
+      "rowCount": 2680
+    },
+    {
+      "id": "nea_demographics_disability_sped_2425",
+      "domain": "demographics",
+      "rowCount": 38246
+    },
+    {
+      "id": "nea_demographics_enrollment_2025",
+      "domain": "demographics",
+      "rowCount": 97818
+    },
+    {
+      "id": "nea_demographics_internet_access",
+      "domain": "demographics",
+      "rowCount": 4184
+    },
+    {
+      "id": "nea_demographics_pep_population",
+      "domain": "demographics",
+      "rowCount": 63
+    },
+    {
+      "id": "nea_demographics_sahie_2023",
+      "domain": "demographics",
+      "rowCount": 8928
+    },
+    {
+      "id": "nea_demographics_school_mobility_2024",
+      "domain": "demographics",
+      "rowCount": 6204
+    },
+    {
+      "id": "nea_disability_pct_acs_2024",
+      "domain": "economics",
+      "rowCount": 24
+    },
+    {
+      "id": "nea_disconnected_youth_20230120",
+      "domain": "other",
+      "rowCount": 812
+    },
+    {
+      "id": "nea_diversity_index_20230109",
+      "domain": "other",
+      "rowCount": 24
+    },
+    {
+      "id": "nea_economics_business_ownership",
+      "domain": "economics",
+      "rowCount": 939
+    },
+    {
+      "id": "nea_economics_disconnected_youth",
+      "domain": "economics",
+      "rowCount": 812
+    },
+    {
+      "id": "nea_economics_future_ready_jobs",
+      "domain": "economics",
+      "rowCount": 66
+    },
+    {
+      "id": "nea_economics_income_growth",
+      "domain": "economics",
+      "rowCount": 160
+    },
+    {
+      "id": "nea_economics_income_inequality",
+      "domain": "economics",
+      "rowCount": 72
+    },
+    {
+      "id": "nea_economics_job_and_gdp_growth",
+      "domain": "economics",
+      "rowCount": 48
+    },
+    {
+      "id": "nea_economics_job_and_wage_growth",
+      "domain": "economics",
+      "rowCount": 36
+    },
+    {
+      "id": "nea_economics_neighborhood_poverty",
+      "domain": "economics",
+      "rowCount": 288
+    },
+    {
+      "id": "nea_economics_poverty",
+      "domain": "economics",
+      "rowCount": 4608
+    },
+    {
+      "id": "nea_economics_quarterly_earnings_qwi",
+      "domain": "economics",
+      "rowCount": 529
+    },
+    {
+      "id": "nea_economics_racial_equity_in_income",
+      "domain": "economics",
+      "rowCount": 45
+    },
+    {
+      "id": "nea_economics_school_poverty",
+      "domain": "economics",
+      "rowCount": 3456
+    },
+    {
+      "id": "nea_economics_snap_takeup",
+      "domain": "economics",
+      "rowCount": 12
+    },
+    {
+      "id": "nea_economics_unbanked_households",
+      "domain": "economics",
+      "rowCount": 5
+    },
+    {
+      "id": "nea_economics_unemployment",
+      "domain": "economics",
+      "rowCount": 982
+    },
+    {
+      "id": "nea_economics_workforce",
+      "domain": "economics",
+      "rowCount": 990
+    },
+    {
+      "id": "nea_economics_working_poor",
+      "domain": "economics",
+      "rowCount": 1629
+    },
+    {
+      "id": "nea_education_college_continuation",
+      "domain": "education",
+      "rowCount": 11
+    },
+    {
+      "id": "nea_education_discipline_rate",
+      "domain": "education",
+      "rowCount": 7
+    },
+    {
+      "id": "nea_education_graduation_4yr",
+      "domain": "education",
+      "rowCount": 102
+    },
+    {
+      "id": "nea_education_hs_cohort_grad_rate",
+      "domain": "education",
+      "rowCount": 11
+    },
+    {
+      "id": "nea_education_naep_bw_gap",
+      "domain": "education",
+      "rowCount": 88
+    },
+    {
+      "id": "nea_education_naep_reading_g4_mean",
+      "domain": "education",
+      "rowCount": 1
+    },
+    {
+      "id": "nea_education_naep_reading_g4_proficient",
+      "domain": "education",
+      "rowCount": 1
+    },
+    {
+      "id": "nea_education_naep_reading_g8_mean",
+      "domain": "education",
+      "rowCount": 1
+    },
+    {
+      "id": "nea_education_naep_reading_g8_proficient",
+      "domain": "education",
+      "rowCount": 1
+    },
+    {
+      "id": "nea_education_nscas_proficiency",
+      "domain": "education",
+      "rowCount": 168
+    },
+    {
+      "id": "nea_education_postsec_grad150",
+      "domain": "education",
+      "rowCount": 30
+    },
+    {
+      "id": "nea_educational_attainment_20230217",
+      "domain": "education",
+      "rowCount": 3410
+    },
+    {
+      "id": "nea_eliminate_rent_burden_20221027",
+      "domain": "housing",
+      "rowCount": 44
+    },
+    {
+      "id": "nea_employment_20220725",
+      "domain": "economics",
+      "rowCount": 8128
+    },
+    {
+      "id": "nea_future_ready_jobs_20230814",
+      "domain": "other",
+      "rowCount": 66
+    },
+    {
+      "id": "nea_health_brfss_age",
+      "domain": "health",
+      "rowCount": 20
+    },
+    {
+      "id": "nea_health_brfss_alcohol_consumption",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_arthritis",
+      "domain": "health",
+      "rowCount": 9
+    },
+    {
+      "id": "nea_health_brfss_asthma",
+      "domain": "health",
+      "rowCount": 16
+    },
+    {
+      "id": "nea_health_brfss_binge_drinking",
+      "domain": "health",
+      "rowCount": 8
+    },
+    {
+      "id": "nea_health_brfss_bmi_categories",
+      "domain": "health",
+      "rowCount": 13
+    },
+    {
+      "id": "nea_health_brfss_cardiovascular_disease",
+      "domain": "health",
+      "rowCount": 22
+    },
+    {
+      "id": "nea_health_brfss_cholesterol_checked",
+      "domain": "health",
+      "rowCount": 8
+    },
+    {
+      "id": "nea_health_brfss_cholesterol_high",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_copd",
+      "domain": "health",
+      "rowCount": 7
+    },
+    {
+      "id": "nea_health_brfss_current_smoker_status",
+      "domain": "health",
+      "rowCount": 8
+    },
+    {
+      "id": "nea_health_brfss_depression",
+      "domain": "health",
+      "rowCount": 8
+    },
+    {
+      "id": "nea_health_brfss_diabetes",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_disability_status",
+      "domain": "health",
+      "rowCount": 36
+    },
+    {
+      "id": "nea_health_brfss_e-cigarette_use",
+      "domain": "health",
+      "rowCount": 16
+    },
+    {
+      "id": "nea_health_brfss_education",
+      "domain": "health",
+      "rowCount": 14
+    },
+    {
+      "id": "nea_health_brfss_employment",
+      "domain": "health",
+      "rowCount": 17
+    },
+    {
+      "id": "nea_health_brfss_exercise",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_fair_or_poor_health",
+      "domain": "health",
+      "rowCount": 9
+    },
+    {
+      "id": "nea_health_brfss_flu_shot",
+      "domain": "health",
+      "rowCount": 4
+    },
+    {
+      "id": "nea_health_brfss_fruit_consumption",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_health_care_cost",
+      "domain": "health",
+      "rowCount": 8
+    },
+    {
+      "id": "nea_health_brfss_health_care_coverage",
+      "domain": "health",
+      "rowCount": 6
+    },
+    {
+      "id": "nea_health_brfss_healthy_days",
+      "domain": "health",
+      "rowCount": 26
+    },
+    {
+      "id": "nea_health_brfss_hearing",
+      "domain": "health",
+      "rowCount": 7
+    },
+    {
+      "id": "nea_health_brfss_heavy_drinking",
+      "domain": "health",
+      "rowCount": 6
+    },
+    {
+      "id": "nea_health_brfss_high_blood_pressure",
+      "domain": "health",
+      "rowCount": 9
+    },
+    {
+      "id": "nea_health_brfss_hiv_test",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_income",
+      "domain": "health",
+      "rowCount": 18
+    },
+    {
+      "id": "nea_health_brfss_kidney",
+      "domain": "health",
+      "rowCount": 5
+    },
+    {
+      "id": "nea_health_brfss_last_checkup",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_marital_status",
+      "domain": "health",
+      "rowCount": 15
+    },
+    {
+      "id": "nea_health_brfss_number_of_children",
+      "domain": "health",
+      "rowCount": 12
+    },
+    {
+      "id": "nea_health_brfss_other_cancer",
+      "domain": "health",
+      "rowCount": 5
+    },
+    {
+      "id": "nea_health_brfss_overall_health",
+      "domain": "health",
+      "rowCount": 19
+    },
+    {
+      "id": "nea_health_brfss_personal_care_provider",
+      "domain": "health",
+      "rowCount": 13
+    },
+    {
+      "id": "nea_health_brfss_pneumonia_vaccination",
+      "domain": "health",
+      "rowCount": 4
+    },
+    {
+      "id": "nea_health_brfss_sex",
+      "domain": "health",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_brfss_skin_cancer",
+      "domain": "health",
+      "rowCount": 5
+    },
+    {
+      "id": "nea_health_brfss_smokeless_tobacco",
+      "domain": "health",
+      "rowCount": 5
+    },
+    {
+      "id": "nea_health_brfss_smoker_status",
+      "domain": "health",
+      "rowCount": 13
+    },
+    {
+      "id": "nea_health_brfss_under_65_coverage",
+      "domain": "health",
+      "rowCount": 6
+    },
+    {
+      "id": "nea_health_brfss_vegetable_consumption",
+      "domain": "health",
+      "rowCount": 8
+    },
+    {
+      "id": "nea_health_brfss_veteran_status",
+      "domain": "health",
+      "rowCount": 8
+    }
+  ],
+  "domainFiles": {
+    "health": [
+      "/data/geo_indicators_health.json",
+      "/data/geo_indicators_health_brfss.json",
+      "/data/geo_indicators_health_cdc_expanded.json",
+      "/data/geo_indicators_health_expanded.json",
+      "/data/geo_indicators_health_nchs_mortality.json",
+      "/data/geo_indicators_health_wonder_mortality.json",
+      "/data/geo_indicators_staging_health.json",
+      "/data/geo_indicators_health_allrace_county.json"
+    ],
+    "education": [
+      "/data/geo_indicators_education.json",
+      "/data/geo_indicators_education_expanded.json",
+      "/data/geo_indicators_education_kidscount.json",
+      "/data/geo_indicators_staging_edu_crim.json",
+      "/data/geo_indicators_education_allrace_county.json"
+    ],
+    "criminal_justice": [
+      "/data/geo_indicators_social_justice.json",
+      "/data/geo_indicators_social_justice_jj2025.json",
+      "/data/geo_indicators_criminal_justice_allrace.json"
+    ],
+    "civic": [
+      "/data/geo_indicators_civic.json"
+    ],
+    "demographics": [
+      "/data/geo_indicators_demographics_part1.json",
+      "/data/geo_indicators_demographics_part2.json",
+      "/data/geo_indicators_demographics_part3.json",
+      "/data/geo_indicators_staging_demographics.json",
+      "/data/geo_indicators_demographics_allrace.json"
+    ],
+    "economics": [
+      "/data/geo_indicators_economics__employment.json",
+      "/data/geo_indicators_economics__full_coverage.json",
+      "/data/geo_indicators_economics__job_growth.json",
+      "/data/geo_indicators_economics__business_revenue.json",
+      "/data/geo_indicators_economics__occupational_segregation.json",
+      "/data/geo_indicators_economics__quarterly_earnings_qwi.json",
+      "/data/geo_indicators_economics__snap_takeup.json",
+      "/data/geo_indicators_economics__unbanked_households.json",
+      "/data/geo_indicators_economics__wages_median.json",
+      "/data/geo_indicators_economics__wages_15_hr_min.json",
+      "/data/geo_indicators_economics_commute_disability.json",
+      "/data/geo_indicators_county_allrace.json",
+      "/data/geo_indicators_acs_allrace_county.json",
+      "/data/geo_indicators_staging_economic.json"
+    ],
+    "housing": [
+      "/data/geo_indicators_housing.json",
+      "/data/geo_indicators_housing_expanded.json",
+      "/data/geo_indicators_staging_housing.json"
+    ],
+    "zcta": [
+      "/data/geo_indicators_zcta.json",
+      "/data/geo_indicators_zcta_comprehensive.json",
+      "/data/geo_indicators_zcta_economics.json",
+      "/data/geo_indicators_zcta_housing.json",
+      "/data/geo_indicators_zcta_income_allrace.json",
+      "/data/geo_indicators_zcta_indicators.json"
+    ],
+    "other": [
+      "/data/geo_indicators_other.json"
+    ],
+    "social_justice": [
+      "/data/geo_indicators_social_justice.json",
+      "/data/geo_indicators_social_justice_jj2025.json",
+      "/data/geo_indicators_social_justice_allrace.json"
+    ]
+  }
+}

@@ -1,80 +1,104 @@
-export type IndicatorRow = {
-  indicator_id: string; domain: string;
-  geography_id: string; race_group: string;
-  value: number | null; year: number;
-  moe: number | null; rse: number | null; rse_flag: boolean;
-  suppressed: boolean; suppression_reason: string | null;
-  quality_tier: 'T1' | 'T2' | 'T3' | 'T4';
-  z_score: number | null; p_value: number | null; fdr_significant: boolean;
-  geography_level: string; vintage_year: number | null;
-  cohens_d: number | null; index_of_disparity: number | null;
-  hp2030_benchmark: number | null;
-};
-
-export type EquityGapRow = {
-  indicator_id: string; domain: string;
-  gap_score: number;
-  white_value: number | null; black_value: number | null;
-  rate_ratio: number | null;
-  ci_lower: number | null; ci_upper: number | null;
-};
-
-export type GeoRow = {
-  geoid: string;
-  geo_type: 'ZCTA' | 'tract' | 'county' | 'place';
-  geo_name: string; label: string;
-};
-
-export type AnalyzeToolData = {
-  tool_id: string;
-  tool_name: string;
+export interface DomainSummaryEntry {
   domain: string;
-  rows: Record<string, unknown>[];
-  generated_at: string;
-};
+  indicator_count: number;
+  avg_rate_ratio: number;
+}
 
-export type EquityGapEntry = {
-  indicator_id: string; label: string; domain: string;
-  black: number | null; white: number | null;
-  rate_ratio: number | null; unit: string;
-};
+export interface EquityGapEntry {
+  indicator_id: string;
+  label: string;
+  domain: string;
+  black: number;
+  white: number;
+  rate_ratio: number;
+  unit: string;
+}
 
-export type DomainSummary = {
-  domain: string; indicator_count: number; avg_rate_ratio: number;
-};
+export interface HeadlineIndicator extends EquityGapEntry {
+  vintage: string;
+}
 
-export type HeadlineIndicator = {
-  indicator_id: string; label: string; domain: string;
-  black: number | null; white: number | null;
-  rate_ratio: number | null; unit: string; vintage: string;
-};
-
-export type HomeStats = {
+export interface HomeStats {
   total_indicators: number;
   domains: number;
   race_groups: number;
   geo_units: number;
-  equity_gaps: EquityGapEntry[];
-  domain_summary: DomainSummary[];
-  headline_indicators: HeadlineIndicator[];
-};
+  equity_gaps?: EquityGapEntry[];
+  domain_summary?: DomainSummaryEntry[];
+  headline_indicators?: HeadlineIndicator[];
+}
 
-export type Bill = {
-  bill_id: number; bill_number: string;
-  title: string; description: string | null;
+export interface IndicatorRow {
+  indicator_id: string;
+  domain: string;
+  geography_id: string;
+  race_group: string;
+  value: number | null;
+  year: number;
+  label?: string;
+  race_code?: string;
+  race_label?: string;
+  unit?: string;
+  vintage?: string;
+  vintage_year?: number | null;
+  source_file?: string;
+  moe?: number | null;
+  rse?: number | null;
+  rse_flag?: boolean;
+  suppressed?: boolean;
+  suppression_reason?: string | null;
+  quality_tier?: string;
+  z_score?: number | null;
+  p_value?: number | null;
+  fdr_significant?: boolean;
+  geography_level?: string;
+  cohens_d?: number | null;
+  index_of_disparity?: number | null;
+  hp2030_benchmark?: number | null;
+  rate_ratio?: number;
+  equity_gap_score?: number;
+}
+
+export interface EquityGapRow {
+  indicator_id: string;
+  gap_score: number;
+  white_value: number | null;
+  black_value: number | null;
+}
+
+export interface Bill {
+  id: string;
+  number: string;
+  title: string;
+  description?: string;
+  session: string;
   status: string;
-  url: string;
-  last_action: string; last_action_date: string;
-  keywords: string[];
-  bill_type?: string; body?: string; equity_keyword?: string;
-};
+  domains: string[];
+  summary: string;
+  introduced: string;
+  sponsor: string;
+  chamber: string;
+  lastAction: string;
+  equity_domain?: string;
+  equity_flagged?: boolean;
+  equity_keyword?: boolean;
+  url?: string;
+}
 
-export const RACE_COLORS: Record<string, string> = {
-  black: '#1E3A5F',
-  white: '#6B7280',
-  hispanic: '#92400E',
-  asian: '#065F46',
-  aian: '#7C3D12',
-  nhpi: '#1E40AF',
-  multiracial: '#5B21B6',
+export interface GeoRow {
+  geography_id: string;
+  geography_type?: string;
+  name?: string;
+  parent_county?: string;
+  parent_cbsa?: string;
+}
+
+export const RACE_COLORS: { [key: string]: string } = {
+  black: '#1a4480',
+  white: '#71767a',
+  hispanic: '#d54309',
+  asian: '#00a398',
+  aian: '#8b5e0a',
+  nhpi: '#5c5c8a',
+  multiracial: '#54278f',
 };

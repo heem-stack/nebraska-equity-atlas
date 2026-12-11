@@ -1,0 +1,326 @@
+======================================================================
+FORK 1: NHPI INVESTIGATION + CANONICAL DEDUP CHECK
+Date: 2026-12-10
+======================================================================
+
+TASK A: nhpi in employment table
+--------------------------------------------------
+Employment table nhpi rows:
+  geo_type       GEO_NAME      geo_code_long raceth emp_meas01  n  avg_val
+0       01  United States  01000000000000000     09          1  4   0.7743
+1       01  United States  01000000000000000     09          2  4   0.7203
+2       01  United States  01000000000000000     09          3  4   0.2797
+
+Total rows: 3
+geo_types with nhpi data: ['01']
+NOTE: geo_type meanings: 01=US national, 02=NE state, 04=NE county, 07=NE city
+
+Employment table nhpi - ALL geo_types:
+  geo_type       GEO_NAME   n
+0       01  United States  48
+
+TASK A2: nhpi in ALL other NEA tables
+--------------------------------------------------
+
+cx__dl_trackc_nea_business_ownership_nebraska_geos:
+  geo_type       GEO_NAME   n
+0       01  United States  18
+  NE geos (02/04/07): NONE
+
+cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos:
+  geo_type                                                   GEO_NAME  n
+0       01                                              United States  4
+1       02                                                   Nebraska  4
+2       03  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area  4
+3       04                                           Sarpy County, NE  4
+4       04                                         Douglas County, NE  4
+5       04                                       Lancaster County, NE  4
+6       07                                             Omaha City, NE  4
+7       07                                           Lincoln City, NE  4
+  NE geos:   geo_type              GEO_NAME  n
+1       02              Nebraska  4
+3       04      Sarpy County, NE  4
+4       04    Douglas County, NE  4
+5       04  Lancaster County, NE  4
+6       07        Omaha City, NE  4
+7       07      Lincoln City, NE  4
+
+cx__dl_trackc_nea_poverty_nebraska_geos:
+  geo_type       GEO_NAME  n
+0       01  United States  5
+  NE geos (02/04/07): NONE
+
+cx__dl_trackc_nea_school_poverty_nebraska_geos:
+  geo_type                                                   GEO_NAME  n
+0       01                                              United States  3
+1       02                                                   Nebraska  3
+2       03  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area  3
+3       04                                       Lancaster County, NE  3
+4       04                                           Sarpy County, NE  3
+5       04                                         Douglas County, NE  3
+6       07                                             Omaha City, NE  3
+7       07                                           Lincoln City, NE  3
+  NE geos:   geo_type              GEO_NAME  n
+1       02              Nebraska  3
+3       04  Lancaster County, NE  3
+4       04      Sarpy County, NE  3
+5       04    Douglas County, NE  3
+6       07        Omaha City, NE  3
+7       07      Lincoln City, NE  3
+
+cx__dl_trackc_nea_business_revenue_nebraska_geos:
+  geo_type                                                   GEO_NAME    n
+0       01                                              United States  951
+1       02                                                   Nebraska  129
+2       03  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area   24
+3       04                                           Sarpy County, NE    3
+4       04                                       Lancaster County, NE    3
+5       04                                         Douglas County, NE    9
+6       07                                             Omaha City, NE    3
+  NE geos:   geo_type              GEO_NAME    n
+1       02              Nebraska  129
+3       04      Sarpy County, NE    3
+4       04  Lancaster County, NE    3
+5       04    Douglas County, NE    9
+6       07        Omaha City, NE    3
+
+cx__dl_trackc_nea_occupational_segregation_nebraska_geos:
+  geo_type                                                   GEO_NAME   n
+0       01                                              United States  23
+1       02                                                   Nebraska  11
+2       03  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area   8
+3       04                                         Douglas County, NE   3
+4       04                                           Sarpy County, NE   2
+5       07                                             Omaha City, NE   3
+  NE geos:   geo_type            GEO_NAME   n
+1       02            Nebraska  11
+3       04  Douglas County, NE   3
+4       04    Sarpy County, NE   2
+5       07      Omaha City, NE   3
+
+cx__dl_trackc_nea_future_ready_jobs_nebraska_geos:
+  geo_type                                                   GEO_NAME  n
+0       01                                              United States  1
+1       02                                                   Nebraska  1
+2       03  Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area  1
+  NE geos:   geo_type  GEO_NAME  n
+1       02  Nebraska  1
+
+======================================================================
+TASK B: CANONICAL DEDUP CHECK
+--------------------------------------------------
+Total canonical rows: 1209
+Total unique indicator_ids: 162
+
+Poverty-related rows in canonical: 100
+Poverty indicator_ids and sample values:
+  acs5_2024.poverty_rate: source=? | n=6 | value=11.124243759766017 | geo=NE | year=2020
+  education.children_poverty_race: source=? | n=3 | value=22.0 | geo=NE | year=2024
+  nea.neighborhood_poverty_exposure: source=cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos | n=28 | value=0.0209 | geo=NE | year=2022
+  nea.poverty_children_5to17: source=cx__dl_trackc_nea_poverty_nebraska_geos | n=21 | value=0.057 | geo=NE | year=2022
+  nea.poverty_children_lt5: source=cx__dl_trackc_nea_poverty_nebraska_geos | n=21 | value=0.0707 | geo=NE | year=2022
+  nea.poverty_deep_150pct: source=cx__dl_trackc_nea_poverty_nebraska_geos | n=21 | value=0.1296 | geo=NE | year=2022
+
+Neighborhood-related rows in canonical: 28
+  nea.neighborhood_poverty_exposure | value=0.0209 | geo=NE | race=white | year=2022
+  nea.neighborhood_poverty_exposure | value=0.2053 | geo=NE | race=black | year=2022
+  nea.neighborhood_poverty_exposure | value=0.0505 | geo=NE | race=hispanic | year=2022
+  nea.neighborhood_poverty_exposure | value=0.0268 | geo=NE | race=aian | year=2022
+  nea.neighborhood_poverty_exposure | value=0.0523 | geo=NE | race=multiracial | year=2022
+
+TASK B2: Poverty table all columns
+--------------------------------------------------
+Poverty table columns:
+              column_name column_type
+0             source_file     VARCHAR
+1               indicator     VARCHAR
+2            indicator_id     VARCHAR
+3                   scope     VARCHAR
+4                    year     VARCHAR
+5         racethdimmigsex     VARCHAR
+6           geo_code_long     VARCHAR
+7                geo_type     VARCHAR
+8                 racethd     VARCHAR
+9                   immig     VARCHAR
+10                    sex     VARCHAR
+11                 raceth     VARCHAR
+12               GEO_NAME     VARCHAR
+13         pPOV_100_ipums     VARCHAR
+14         pPOV_150_ipums     VARCHAR
+15         pPOV_200_ipums     VARCHAR
+16     pPOV_100_LT5_ipums     VARCHAR
+17     pPOV_150_LT5_ipums     VARCHAR
+18     pPOV_200_LT5_ipums     VARCHAR
+19   pPOV_100_5TO17_ipums     VARCHAR
+20   pPOV_150_5TO17_ipums     VARCHAR
+21   pPOV_200_5TO17_ipums     VARCHAR
+22  pPOV_100_18TO24_ipums     VARCHAR
+23  pPOV_150_18TO24_ipums     VARCHAR
+24  pPOV_200_18TO24_ipums     VARCHAR
+25  pPOV_100_25TO64_ipums     VARCHAR
+26  pPOV_150_25TO64_ipums     VARCHAR
+27  pPOV_200_25TO64_ipums     VARCHAR
+28   pPOV_100_65PLS_ipums     VARCHAR
+29   pPOV_150_65PLS_ipums     VARCHAR
+30   pPOV_200_65PLS_ipums     VARCHAR
+31    geo_code_long_label     VARCHAR
+32  racethdimmigsex_label     VARCHAR
+33             year_label     VARCHAR
+
+Poverty table sample (NE state, 2022):
+  raceth  year geo_type  GEO_NAME  pov100  pov150  pov200
+0     01  2022       02  Nebraska  0.0704  0.1296  0.2006
+1     02  2022       02  Nebraska  0.1681  0.3385  0.4603
+
+Poverty age-band sample:
+  raceth  year geo_type  pov150_lt5  pov150_5to17
+0     02  2022       02      0.5258        0.4592
+
+TASK B3: Neighborhood poverty table
+--------------------------------------------------
+Neighborhood poverty columns:
+              column_name column_type
+0             source_file     VARCHAR
+1               indicator     VARCHAR
+2            indicator_id     VARCHAR
+3                   scope     VARCHAR
+4                    year     VARCHAR
+5         racethdimmigsex     VARCHAR
+6           geo_code_long     VARCHAR
+7                 racethd     VARCHAR
+8                   immig     VARCHAR
+9                     sex     VARCHAR
+10                 raceth     VARCHAR
+11               geo_type     VARCHAR
+12               GEO_NAME     VARCHAR
+13         phipov_acsglyt     VARCHAR
+14    geo_code_long_label     VARCHAR
+15  racethdimmigsex_label     VARCHAR
+16             year_label     VARCHAR
+
+Neighborhood poverty sample (NE state, 2022):
+  raceth  year geo_type  GEO_NAME  phipov
+0     01  2022       02  Nebraska  0.0209
+1     02  2022       02  Nebraska  0.2053
+
+Canonical nea.neighborhood_poverty_exposure (NE state, black):
+  nea.neighborhood_poverty_exposure | value=0.2053 | year=2022
+
+TASK B4: Poverty source cross-reference
+--------------------------------------------------
+Poverty indicator_ids by source:
+  unknown: ['acs5_2024.poverty_rate', 'education.children_poverty_race']
+  cx__dl_trackc_nea_poverty_nebraska_geos: ['nea.poverty_deep_150pct', 'nea.poverty_children_lt5', 'nea.poverty_children_5to17']
+  cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos: ['nea.neighborhood_poverty_exposure']
+
+All poverty/working_poor/deep indicators in canonical:
+  acs5_2024.poverty_rate: n=6, source=?
+  education.children_poverty_race: n=3, source=?
+  nea.neighborhood_poverty_exposure: n=28, source=cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos
+  nea.poverty_children_5to17: n=21, source=cx__dl_trackc_nea_poverty_nebraska_geos
+  nea.poverty_children_lt5: n=21, source=cx__dl_trackc_nea_poverty_nebraska_geos
+  nea.poverty_deep_150pct: n=21, source=cx__dl_trackc_nea_poverty_nebraska_geos
+  nea.working_poor_rate: n=18, source=cx__dl_trackc_nea_working_poor_nebraska_geos
+  nea.working_poor_rate_150pct: n=18, source=cx__dl_trackc_nea_working_poor_nebraska_geos
+
+TASK B5: Poverty table filter column check
+--------------------------------------------------
+Poverty table filter columns (sex/immig):   sex immig
+0   0     0
+
+TASK B6: Row distribution for key tables
+--------------------------------------------------
+
+cx__dl_trackc_nea_poverty_nebraska_geos row distribution:
+   geo_type raceth   n
+0        01     00   5
+1        01     01   5
+2        01     02   5
+3        01     03   5
+4        01     05   5
+5        01     06   5
+6        01     07   5
+7        01     08   5
+8        01     09   5
+9        02     00   5
+10       02     01   5
+11       02     02   5
+12       02     03   5
+13       02     05   5
+14       02     06   3
+15       02     07   5
+16       02     08   5
+17       03     00   5
+18       03     01   5
+19       03     02   5
+20       03     03   5
+21       03     05   5
+22       03     06   3
+23       03     07   5
+24       03     08   5
+25       04     00  11
+26       04     01  11
+27       04     02  11
+28       04     03  11
+29       04     06   7
+30       04     07  11
+31       04     08   9
+32       07     00  10
+33       07     01  10
+34       07     02  10
+35       07     03  10
+36       07     06   6
+37       07     07  10
+38       07     08   8
+
+cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos row distribution:
+   geo_type raceth   n
+0        01     00   4
+1        01     01   4
+2        01     02   4
+3        01     03   4
+4        01     05   4
+5        01     06   4
+6        01     07   4
+7        01     08   4
+8        01     09   4
+9        02     00   4
+10       02     01   4
+11       02     02   4
+12       02     03   4
+13       02     05   4
+14       02     06   4
+15       02     07   4
+16       02     08   4
+17       02     09   4
+18       03     00   4
+19       03     01   4
+20       03     02   4
+21       03     03   4
+22       03     05   4
+23       03     06   4
+24       03     07   4
+25       03     08   4
+26       03     09   4
+27       04     00  12
+28       04     01  12
+29       04     02  12
+30       04     03  12
+31       04     05  12
+32       04     06  12
+33       04     07  12
+34       04     08  12
+35       04     09  12
+36       07     00   8
+37       07     01   8
+38       07     02   8
+39       07     03   8
+40       07     05   8
+41       07     06   8
+42       07     07   8
+43       07     08   8
+44       07     09   8
+
+======================================================================
+INVESTIGATION COMPLETE
+======================================================================
