@@ -4,6 +4,8 @@ import HelpClient from '@/components/help-client';
 
 import type { Metadata } from 'next';
 
+export const runtime = 'edge';
+
 export const metadata: Metadata = {
   title: 'Help Center — How to Use Nebraska Equity Atlas',
   description:

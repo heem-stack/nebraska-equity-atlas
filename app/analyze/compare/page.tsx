@@ -4,6 +4,8 @@ import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
 import Breadcrumb from '@/components/breadcrumb';
 import CompareClient from './compare-client';
 
+export const runtime = 'edge';
+
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {

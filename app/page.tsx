@@ -4,6 +4,9 @@ import dynamic from 'next/dynamic';
 import TopicPills from '@/components/topic-pills';
 
 const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
+const HomeStats = dynamic(() => import('@/components/home-stats'), { ssr: false });
+
+export const runtime = 'edge';
 
 export const metadata: Metadata = {
   title: { absolute: 'Nebraska Equity Atlas — Race & Equity Data for Nebraska' },
@@ -91,6 +94,10 @@ export default function Home() {
             <ZipSearch />
           </Suspense>
         </section>
+
+        <Suspense fallback={null}>
+          <HomeStats />
+        </Suspense>
 
         <section style={{ marginTop: '3rem' }}>
           <h2>Explore by topic</h2>

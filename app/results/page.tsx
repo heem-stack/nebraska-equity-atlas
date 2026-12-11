@@ -50,7 +50,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default function ResultsPage({ searchParams }: Props) {
-  const { geo = '', geos = '', races = 'black,white', domains = '', geoType = '' } = searchParams;
+  const { geo = '', geos = '', races = '', domains = '', geoType = '' } = searchParams;
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
 
   return (

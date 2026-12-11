@@ -6,7 +6,10 @@ type RawRow = {
   indicator?: string;
   indicator_id?: string;
   year?: number | string;
+  raceth?: string;
+  raceth_label?: string;
   race_code?: string;
+  race_label?: string;
   geo_code_long?: string;
   value?: number | string | null;
 };
@@ -72,6 +75,8 @@ const FILE_DOMAIN_MAP: Record<string, string> = {
   '/data/geo_indicators_civic.json': 'civic',
   '/data/geo_indicators_county_allrace.json': 'other',
   '/data/geo_indicators_city.json': 'other',
+  '/data/geo_indicators_economics__wages_$15_hr.json': 'economics',
+  '/data/geo_indicators_tract.json': 'other',
 };
 
 function getRowDomain(file: string, indicatorId: string): string {
@@ -93,7 +98,7 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
     indicator_name: formatLabel(id),
     domain,
     geography_id: raw.geo_code_long ?? '',
-    race_group: raw.race_code ?? '',
+    race_group: raw.raceth_label ?? raw.race_label ?? raw.raceth ?? raw.race_code ?? '',
     value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
   };
@@ -113,7 +118,7 @@ const DOMAIN_LABELS: Record<string, string> = {
   other: 'Other',
 };
 
-const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'zcta', 'population', 'civic'];
+const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'criminal_justice', 'demographics', 'zcta', 'population', 'civic', 'other'];
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;

@@ -1,1 +1,1905 @@
-{"indicators":[{"id":"acs5_2024.broadband_subscription","label":"ACS 5-year 2020â€“2024: broadband subscription %","domain":"civic","unit":"percent","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.female_householder_no_spouse_households","label":"ACS 5-year 2020â€“2024: female householder, no spouse, households %","domain":"civic","unit":"percent","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.public_transit_commute","label":"ACS 5-year 2020â€“2024: public transit commute %","domain":"civic","unit":"percent","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.median_earnings_workers_16","label":"ACS 5-year 2020â€“2024: median earnings, workers 16+ ($)","domain":"economics","unit":"dollars","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.median_household_income","label":"ACS 5-year 2020â€“2024: median household income ($)","domain":"economics","unit":"dollars","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.per_capita_income","label":"ACS 5-year 2020â€“2024: per-capita income ($)","domain":"economics","unit":"dollars","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.poverty_rate","label":"ACS 5-year 2020â€“2024: poverty rate %","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.snap_households","label":"ACS 5-year 2020â€“2024: SNAP households %","domain":"economics","unit":"percent","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"economics.abs_employer_firms_share_race","label":"Employer firms, share of all firms by race of ownership","domain":"economics","unit":"percent","direction":"higher_is_better","vintage":"2023","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census ABS 2023"},{"id":"economics.eeo1_share_all_employees","label":"EEO-1 2023: share of all private-sector employees (%)","domain":"economics","unit":"percent","direction":"higher_is_better","vintage":"2023","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"EEOC PUF"},{"id":"economics.eeo1_share_executives","label":"EEO-1 2023: share of executive/senior officials (%)","domain":"economics","unit":"percent","direction":"higher_is_better","vintage":"2023","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"EEOC PUF"},{"id":"economics.hmda_home_purchase_denial_race_2024","label":"Home-purchase denial rate (actions 1+3)","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"CFPB HMDA 2024"},{"id":"economics.hmda_home_purchase_denial_race_2025","label":"Home-purchase mortgage denial rate by race","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"CFPB HMDA 2025 (acquired from the data browser in round 15); denial = action_taken 3 of 1+3, home purchase only"},{"id":"economics.unemployment_race_epi","label":"Unemployment rate â€” 2026Q2 (EPI)","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2026Q2","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"EPI State Unemployment by Race"},{"id":"education.children_poverty_race","label":"Children in poverty â€” share by race","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"AECF KIDS COUNT; percent of children under 18 in poverty"},{"id":"acs5_2024.bachelor_s_or_higher_25","label":"ACS 5-year 2020â€“2024: bachelor's or higher, 25+ %","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"education.absent_over_20_days_pct_race","label":"Students with more than 20 days absent, % of membership","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"2024-2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NDE absence reports (suppressed cells excluded)"},{"id":"education.graduation_4yr_cohort_race","label":"Four-year cohort graduation rate","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEP data downloads"},{"id":"education.ipeds_bachelors_share","label":"IPEDS 2023: share of bachelor's degrees awarded (%)","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"2023","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Urban Institute Education Data API"},{"id":"education.naep_grade4_math_race","label":"NAEP Grade 4 Math scale score","domain":"education","unit":"scale_score","direction":"higher_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NAEP 2024 SDRACE; displayable only"},{"id":"education.naep_grade4_reading_race","label":"NAEP Grade 4 Reading scale score","domain":"education","unit":"scale_score","direction":"higher_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NAEP 2024 SDRACE; displayable only"},{"id":"education.naep_grade8_math_race","label":"NAEP Grade 8 Math scale score","domain":"education","unit":"scale_score","direction":"higher_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NAEP 2024 SDRACE; displayable only"},{"id":"education.naep_grade8_reading_race","label":"NAEP Grade 8 Reading scale score","domain":"education","unit":"scale_score","direction":"higher_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NAEP 2024 SDRACE; displayable only"},{"id":"education.nscas_ela_proficient_race","label":"NSCAS ELA proficient (On Track + Advanced), all grades","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"20242025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEP data downloads"},{"id":"education.nscas_math_proficient_race","label":"NSCAS Math proficient (On Track + Advanced), all grades","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"20242025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEP data downloads"},{"id":"education.nscas_science_proficient_race","label":"NSCAS Science proficient (On Track + Advanced), all grades","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"20242025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEP data downloads"},{"id":"education.students_disciplined_pct_race","label":"Students disciplined, % of population","domain":"education","unit":"percent","direction":"lower_is_better","vintage":"2024-25","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEP data downloads"},{"id":"education.teens_not_in_school_not_grad_race","label":"Teens 16-19 not in school and not high-school grads","domain":"education","unit":"percent","direction":"higher_is_better","vintage":"2023","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"AECF KIDS COUNT"},{"id":"acs5_2024.uninsured","label":"ACS 5-year 2020â€“2024: uninsured %","domain":"health","unit":"percent","direction":"lower_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"health.aecf_low_birthweight_race","label":"Low birth weight (KIDS COUNT) â€” share by race","domain":"health","unit":"percent","direction":"lower_is_better","vintage":"2015","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"AECF KIDS COUNT"},{"id":"health.allcause_mortality_age_adjusted","label":"All-cause mortality, age-adjusted per 100,000","domain":"health","unit":"per_100k","direction":"lower_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"CDC WONDER 6-race; pop=36090"},{"id":"health.low_birth_weight_allrace","label":"Low birth weight (<2500g) share of live births","domain":"health","unit":"percent","direction":"lower_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"CDC WONDER natality; lbw_n=21"},{"id":"health.medicaid_enrollee_race_share","label":"Medicaid enrollee share by race","domain":"health","unit":"percent","direction":"higher_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"KFF 2024 Medicaid state-level distribution"},{"id":"health.sahie_uninsured_allrace","label":"Uninsured rate â€” all ages, all incomes","domain":"health","unit":"percent","direction":"lower_is_better","vintage":"2022","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"SAHIE 2022; MOE=0.4"},{"id":"health.sahie_uninsured_allrace_2024","label":"Uninsured rate, under 65, all incomes (Small Area Health Insurance Estimates)","domain":"health","unit":"percent","direction":"lower_is_better","vintage":"2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"SAHIE 2024; uninsured share of the population under 65, all income levels; margin of error 0.9 percentage points at 90 per cent"},{"id":"health.sahie_uninsured_allrace_r7","label":"Uninsured rate, under 65, all incomes","domain":"health","unit":"percent","direction":"lower_is_better","vintage":"2022","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"SAHIE 2022"},{"id":"acs5_2024.homeownership","label":"ACS 5-year 2020â€“2024: homeownership %","domain":"housing","unit":"percent","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.median_home_value","label":"ACS 5-year 2020â€“2024: median home value ($)","domain":"housing","unit":"dollars","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.moved_in_past_year","label":"ACS 5-year 2020â€“2024: moved in past year %","domain":"housing","unit":"percent","direction":"lower_is_better","vintage":"2020-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"housing.pit_overall_homeless_representation_ratio","label":"Homelessness representation ratio â€” share of the Point-in-Time count over share of population","domain":"housing","unit":"ratio","direction":"higher_is_better","vintage":"2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"share of the 2025 Point-in-Time count (118 of 2,656 = 4.4428%) divided by the share of Nebraska population (1.0420%, ACS 2020â€“2024, refreshed in Â§7.268); restated on one stated base in Â§7.274"},{"id":"acs5_2024.median_age","label":"ACS 5-year 2020â€“2024: median age","domain":"population","unit":"count","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"acs5_2024.population","label":"ACS 5-year 2020â€“2024: population","domain":"population","unit":"count","direction":"higher_is_better","vintage":"2020-2024","available_geo_types":["state"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"Census API"},{"id":"population.nebraska_total_2023","label":"Nebraska total population (ACS 5-year 2023)","domain":"population","unit":"persons","direction":"higher_is_better","vintage":"2023","available_geo_types":["state"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"ACS 5-year 2019-2023 B02001"},{"id":"population.race_share_2023","label":"Nebraska population share by race","domain":"population","unit":"percent","direction":"higher_is_better","vintage":"2023","available_geo_types":["state"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"ACS 5-year 2019-2023 B02001"},{"id":"social_justice.jail_booking_race_share","label":"Jail booking share by race (cumulative 9-year pool)","domain":"social_justice","unit":"percent","direction":"lower_is_better","vintage":"2016-2024","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NE Crime Commission; total_bookings=332,543"},{"id":"social_justice.juvenile_placement_race_share","label":"Juveniles in residential placement â€” share by race","domain":"social_justice","unit":"percent","direction":"higher_is_better","vintage":"2023","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"OJJDP EZACJRP; total=321"},{"id":"social_justice.nibrs_arrestees_share_race","label":"NIBRS arrestees, share of persons of known race","domain":"social_justice","unit":"percent","direction":"lower_is_better","vintage":"2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"FBI CDE NIBRS state download"},{"id":"social_justice.nibrs_offenders_share_race","label":"NIBRS offenders, share of persons of known race","domain":"social_justice","unit":"percent","direction":"higher_is_better","vintage":"2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"FBI CDE NIBRS state download"},{"id":"social_justice.nibrs_victims_share_race","label":"NIBRS victims, share of persons of known race","domain":"social_justice","unit":"percent","direction":"higher_is_better","vintage":"2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"FBI CDE NIBRS state download"},{"id":"nea_health_fair_poor_health","label":"Fair or poor general health (%)","domain":"health","unit":"percent","direction":"lower_is_better","vintage":"2022-2024","available_geo_types":["state"],"available_race_groups":["Black","White"],"source_note":"CDC BRFSS 2022–2024"},{"id":"nea_housing_precarity_20250606","label":"Housing Precarity","domain":"housing","unit":"index","direction":"lower_is_better","vintage":"2025","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEA Housing Precarity Index 2025-06-06"},{"id":"nea_poverty_20230303","label":"Poverty","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2023","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEA Poverty data 2023-03-03"},{"id":"nea_working_poor_20221207","label":"Working Poor","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2022","available_geo_types":["state","county"],"available_race_groups":["Black","White","Hispanic","Asian","AIAN","NHPI","Multiracial"],"source_note":"NEA Working Poor data 2022-12-07"},{"id":"alice.pct_below_alice_threshold","label":"ALICE Threshold — Black Households Below","domain":"economics","unit":"percent","direction":"lower_is_better","vintage":"2024","available_geo_types":["state"],"available_race_groups":["Black"],"source_note":"Nebraska statewide; (Poverty + ALICE households) / Total households (ALICE 2024)"},{"id":"neoc.race_charges_fepa_annual","label":"NEOC Race-Basis Charges (FY2024-25)","domain":"social_justice","unit":"count","direction":"lower_is_better","vintage":"FY2024-25","available_geo_types":["state"],"available_race_groups":["All"],"source_note":"FEPA race-basis charge count; no racial breakdown by race group available"}],"metadata":{"total_indicators":55,"domains":["civic","economics","education","health","housing","population","social_justice"],"generated":"2026-12-10","source":"canonical_extended_allrace.json","note":"State-level indicators from canonical_extended_allrace. County/ZCTA indicators available in geo_indicators_*.json files."}}
+{
+  "indicators": [
+    {
+      "id": "acs5_2022.bachelors_or_higher",
+      "label": "Acs5 2022.Bachelors Or Higher",
+      "domain": "education"
+    },
+    {
+      "id": "acs5_2022.homeownership_rate",
+      "label": "Acs5 2022.Homeownership Rate",
+      "domain": "housing"
+    },
+    {
+      "id": "acs5_2022.median_household_income",
+      "label": "Acs5 2022.Median Household Income",
+      "domain": "economics"
+    },
+    {
+      "id": "acs5_2022.poverty_rate",
+      "label": "Acs5 2022.Poverty Rate",
+      "domain": "economics"
+    },
+    {
+      "id": "acs5_2022.total_population",
+      "label": "Acs5 2022.Total Population",
+      "domain": "demographics"
+    },
+    {
+      "id": "acs5_2022.unemployment_rate",
+      "label": "Acs5 2022.Unemployment Rate",
+      "domain": "economics"
+    },
+    {
+      "id": "acs_edu_bachelors_zcta",
+      "label": "Acs Edu Bachelors Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "acs_homeownership_zcta",
+      "label": "Acs Homeownership Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "acs_mhi_allrace_zcta",
+      "label": "Acs Mhi Allrace Zcta",
+      "domain": "economics"
+    },
+    {
+      "id": "acs_mhi_zcta",
+      "label": "Acs Mhi Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "acs_no_internet_zcta",
+      "label": "Acs No Internet Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "acs_poverty_zcta",
+      "label": "Acs Poverty Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "acs_racial_composition_zcta",
+      "label": "Acs Racial Composition Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "acs_renter_rate_zcta",
+      "label": "Acs Renter Rate Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "acs_snap_zcta",
+      "label": "Acs Snap Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "bachelor_degree_rate",
+      "label": "Bachelor Degree Rate",
+      "domain": "education"
+    },
+    {
+      "id": "bachelors_degree_rate",
+      "label": "Bachelors Degree Rate",
+      "domain": "education"
+    },
+    {
+      "id": "bachelors_plus_rate",
+      "label": "Bachelors Plus Rate",
+      "domain": "education"
+    },
+    {
+      "id": "black_population",
+      "label": "Black Population",
+      "domain": "demographics"
+    },
+    {
+      "id": "cdc_brfss_alcohol_consumption",
+      "label": "Alcohol Consumption",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_all_teeth_removed",
+      "label": "All Teeth Removed",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_arthritis",
+      "label": "Arthritis prevalence",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_asthma",
+      "label": "Asthma prevalence",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_binge_drinking",
+      "label": "Binge drinking",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_cancer",
+      "label": "Cancer history",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_cardiovascular",
+      "label": "Cardiovascular disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_copd",
+      "label": "COPD",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_dental_visit",
+      "label": "Dental visit",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_depression",
+      "label": "Depression prevalence",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_diabetes",
+      "label": "Diabetes prevalence",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_disability",
+      "label": "Disability prevalence",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_flu_vaccine",
+      "label": "Flu vaccination",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_health_care_cost",
+      "label": "Health Care Cost",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_health_care_coverage",
+      "label": "Health Care Coverage",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_hearing",
+      "label": "Hearing",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_heavy_drinking",
+      "label": "Heavy Drinking",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_high_cholesterol",
+      "label": "High cholesterol",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_hiv_test",
+      "label": "HIV Test",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_hypertension",
+      "label": "Hypertension prevalence",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_internet",
+      "label": "Internet",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_kidney_disease",
+      "label": "Kidney disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_mammogram",
+      "label": "Mammogram screening",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_pap_test",
+      "label": "Pap test screening",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_physical_inactivity",
+      "label": "Physical inactivity",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_pneumonia_vaccination",
+      "label": "Pneumonia Vaccination",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_seatbelt_use",
+      "label": "Seatbelt Use",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_smoking",
+      "label": "Current smoking",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_teeth_removed",
+      "label": "Teeth Removed",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_under_65_coverage",
+      "label": "Under 65 Coverage",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_veteran_status",
+      "label": "Veteran Status",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_brfss_vision",
+      "label": "Vision",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_all_causes",
+      "label": "Deaths: All causes",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_all_causes_aadr",
+      "label": "Age-adjusted death rate: All causes",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_alzheimer's_disease",
+      "label": "Deaths: Alzheimer's disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_alzheimer's_disease_aadr",
+      "label": "Age-adjusted death rate: Alzheimer's disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_cancer",
+      "label": "Deaths: Cancer",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_cancer_aadr",
+      "label": "Age-adjusted death rate: Cancer",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_clrd",
+      "label": "Deaths: CLRD",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_clrd_aadr",
+      "label": "Age-adjusted death rate: CLRD",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_diabetes",
+      "label": "Deaths: Diabetes",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_diabetes_aadr",
+      "label": "Age-adjusted death rate: Diabetes",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_heart_disease",
+      "label": "Deaths: Heart disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_heart_disease_aadr",
+      "label": "Age-adjusted death rate: Heart disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_influenza_and_pneumonia",
+      "label": "Deaths: Influenza and pneumonia",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_influenza_and_pneumonia_aadr",
+      "label": "Age-adjusted death rate: Influenza and pneumonia",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_kidney_disease",
+      "label": "Deaths: Kidney disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_kidney_disease_aadr",
+      "label": "Age-adjusted death rate: Kidney disease",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_stroke",
+      "label": "Deaths: Stroke",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_stroke_aadr",
+      "label": "Age-adjusted death rate: Stroke",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_suicide",
+      "label": "Deaths: Suicide",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_suicide_aadr",
+      "label": "Age-adjusted death rate: Suicide",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_unintentional_injuries",
+      "label": "Deaths: Unintentional injuries",
+      "domain": "health"
+    },
+    {
+      "id": "cdc_mort_unintentional_injuries_aadr",
+      "label": "Age-adjusted death rate: Unintentional injuries",
+      "domain": "health"
+    },
+    {
+      "id": "coi30_he_env_quality",
+      "label": "Coi30 He Env Quality",
+      "domain": "housing"
+    },
+    {
+      "id": "coi30_he_food_access",
+      "label": "Coi30 He Food Access",
+      "domain": "housing"
+    },
+    {
+      "id": "coi30_he_health_access",
+      "label": "Coi30 He Health Access",
+      "domain": "housing"
+    },
+    {
+      "id": "coi30_he_housing_quality",
+      "label": "Coi30 He Housing Quality",
+      "domain": "housing"
+    },
+    {
+      "id": "coi30_he_overall",
+      "label": "Coi30 He Overall",
+      "domain": "housing"
+    },
+    {
+      "id": "coi30_se_employment",
+      "label": "Coi30 Se Employment",
+      "domain": "economics"
+    },
+    {
+      "id": "coi30_se_hq_jobs",
+      "label": "Coi30 Se Hq Jobs",
+      "domain": "economics"
+    },
+    {
+      "id": "coi30_se_income",
+      "label": "Coi30 Se Income",
+      "domain": "economics"
+    },
+    {
+      "id": "coi30_se_low_poverty",
+      "label": "Coi30 Se Low Poverty",
+      "domain": "economics"
+    },
+    {
+      "id": "coi30_se_overall",
+      "label": "Coi30 Se Overall",
+      "domain": "economics"
+    },
+    {
+      "id": "coi30_se_wealth",
+      "label": "Coi30 Se Wealth",
+      "domain": "economics"
+    },
+    {
+      "id": "fdic_bank_offices_per_10k_zcta",
+      "label": "Fdic Bank Offices Per 10K Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "health.heart_disease_mortality",
+      "label": "Health.Heart Disease Mortality",
+      "domain": "health"
+    },
+    {
+      "id": "health.stroke_mortality",
+      "label": "Health.Stroke Mortality",
+      "domain": "health"
+    },
+    {
+      "id": "homeownership_rate",
+      "label": "Homeownership Rate",
+      "domain": "housing"
+    },
+    {
+      "id": "hs_graduation_rate",
+      "label": "Hs Graduation Rate",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_10005",
+      "label": "Kidscount 10005",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_10195",
+      "label": "Kidscount 10195",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_10196",
+      "label": "Kidscount 10196",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_103",
+      "label": "Kidscount 103",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_10382",
+      "label": "Kidscount 10382",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_10449",
+      "label": "Kidscount 10449",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_10463",
+      "label": "Kidscount 10463",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_107",
+      "label": "Kidscount 107",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11050",
+      "label": "Kidscount 11050",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11051",
+      "label": "Kidscount 11051",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11052",
+      "label": "Kidscount 11052",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11053",
+      "label": "Kidscount 11053",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11054",
+      "label": "Kidscount 11054",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11055",
+      "label": "Kidscount 11055",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11056",
+      "label": "Kidscount 11056",
+      "domain": "education"
+    },
+    {
+      "id": "kidscount_11057",
+      "label": "Kidscount 11057",
+      "domain": "education"
+    },
+    {
+      "id": "median_gross_rent",
+      "label": "Median Gross Rent",
+      "domain": "housing"
+    },
+    {
+      "id": "median_household_income",
+      "label": "Median Household Income",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_air_pollution_20230309",
+      "label": "Air Pollution 20230309",
+      "domain": "other"
+    },
+    {
+      "id": "nea_automation_risk_20230705",
+      "label": "Automation Risk 20230705",
+      "domain": "other"
+    },
+    {
+      "id": "nea_broadband_access",
+      "label": "Broadband Access",
+      "domain": "civic"
+    },
+    {
+      "id": "nea_business_ownership_20230111",
+      "label": "Business Ownership 20230111",
+      "domain": "other"
+    },
+    {
+      "id": "nea_business_revenue_20230111_16ce93d",
+      "label": "Business Revenue 20230111 16Ce93D",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_car_access_20230113",
+      "label": "Car Access 20230113",
+      "domain": "other"
+    },
+    {
+      "id": "nea_chronic_absenteeism_20250806",
+      "label": "Chronic Absenteeism 20250806",
+      "domain": "education"
+    },
+    {
+      "id": "nea_commmute_time_20221117",
+      "label": "Commmute Time 20221117",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_demographics_disability_sped_2425",
+      "label": "Demographics Disability Sped 2425",
+      "domain": "demographics"
+    },
+    {
+      "id": "nea_demographics_enrollment_2025",
+      "label": "Demographics Enrollment 2025",
+      "domain": "demographics"
+    },
+    {
+      "id": "nea_demographics_internet_access",
+      "label": "Demographics Internet Access",
+      "domain": "demographics"
+    },
+    {
+      "id": "nea_demographics_pep_population",
+      "label": "Demographics Pep Population",
+      "domain": "demographics"
+    },
+    {
+      "id": "nea_demographics_sahie_2023",
+      "label": "Demographics Sahie 2023",
+      "domain": "demographics"
+    },
+    {
+      "id": "nea_demographics_school_mobility_2024",
+      "label": "Demographics School Mobility 2024",
+      "domain": "demographics"
+    },
+    {
+      "id": "nea_disability_pct_acs_2024",
+      "label": "Disability Pct Acs 2024",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_disconnected_youth_20230120",
+      "label": "Disconnected Youth 20230120",
+      "domain": "other"
+    },
+    {
+      "id": "nea_diversity_index_20230109",
+      "label": "Diversity Index 20230109",
+      "domain": "other"
+    },
+    {
+      "id": "nea_economics_business_ownership",
+      "label": "Economics Business Ownership",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_disconnected_youth",
+      "label": "Economics Disconnected Youth",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_future_ready_jobs",
+      "label": "Economics Future Ready Jobs",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_income_growth",
+      "label": "Economics Income Growth",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_income_inequality",
+      "label": "Economics Income Inequality",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_job_and_gdp_growth",
+      "label": "Economics Job And Gdp Growth",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_job_and_wage_growth",
+      "label": "Economics Job And Wage Growth",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_neighborhood_poverty",
+      "label": "Economics Neighborhood Poverty",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_poverty",
+      "label": "Economics Poverty",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_quarterly_earnings_qwi",
+      "label": "Economics Quarterly Earnings Qwi",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_racial_equity_in_income",
+      "label": "Economics Racial Equity In Income",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_school_poverty",
+      "label": "Economics School Poverty",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_snap_takeup",
+      "label": "Economics Snap Takeup",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_unbanked_households",
+      "label": "Economics Unbanked Households",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_unemployment",
+      "label": "Economics Unemployment",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_workforce",
+      "label": "Economics Workforce",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_economics_working_poor",
+      "label": "Economics Working Poor",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_education_college_continuation",
+      "label": "Education College Continuation",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_discipline_rate",
+      "label": "Education Discipline Rate",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_graduation_4yr",
+      "label": "Education Graduation 4Yr",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_hs_cohort_grad_rate",
+      "label": "Education Hs Cohort Grad Rate",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_naep_bw_gap",
+      "label": "Education Naep Bw Gap",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_naep_reading_g4_mean",
+      "label": "Education Naep Reading G4 Mean",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_naep_reading_g4_proficient",
+      "label": "Education Naep Reading G4 Proficient",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_naep_reading_g8_mean",
+      "label": "Education Naep Reading G8 Mean",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_naep_reading_g8_proficient",
+      "label": "Education Naep Reading G8 Proficient",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_nscas_proficiency",
+      "label": "Education Nscas Proficiency",
+      "domain": "education"
+    },
+    {
+      "id": "nea_education_postsec_grad150",
+      "label": "Education Postsec Grad150",
+      "domain": "education"
+    },
+    {
+      "id": "nea_educational_attainment_20230217",
+      "label": "Educational Attainment 20230217",
+      "domain": "education"
+    },
+    {
+      "id": "nea_eliminate_rent_burden_20221027",
+      "label": "Eliminate Rent Burden 20221027",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_employment_20220725",
+      "label": "Employment 20220725",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_future_ready_jobs_20230814",
+      "label": "Future Ready Jobs 20230814",
+      "domain": "other"
+    },
+    {
+      "id": "nea_health_brfss_age",
+      "label": "Health Brfss Age",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_alcohol_consumption",
+      "label": "Health Brfss Alcohol Consumption",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_arthritis",
+      "label": "Health Brfss Arthritis",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_asthma",
+      "label": "Health Brfss Asthma",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_binge_drinking",
+      "label": "Health Brfss Binge Drinking",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_bmi_categories",
+      "label": "Health Brfss Bmi Categories",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_cardiovascular_disease",
+      "label": "Health Brfss Cardiovascular Disease",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_cholesterol_checked",
+      "label": "Health Brfss Cholesterol Checked",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_cholesterol_high",
+      "label": "Health Brfss Cholesterol High",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_copd",
+      "label": "Health Brfss Copd",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_current_smoker_status",
+      "label": "Health Brfss Current Smoker Status",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_depression",
+      "label": "Health Brfss Depression",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_diabetes",
+      "label": "Health Brfss Diabetes",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_disability_status",
+      "label": "Health Brfss Disability Status",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_e-cigarette_use",
+      "label": "Health Brfss E Cigarette Use",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_education",
+      "label": "Health Brfss Education",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_employment",
+      "label": "Health Brfss Employment",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_exercise",
+      "label": "Health Brfss Exercise",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_fair_or_poor_health",
+      "label": "Health Brfss Fair Or Poor Health",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_flu_shot",
+      "label": "Health Brfss Flu Shot",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_fruit_consumption",
+      "label": "Health Brfss Fruit Consumption",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_health_care_cost",
+      "label": "Health Brfss Health Care Cost",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_health_care_coverage",
+      "label": "Health Brfss Health Care Coverage",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_healthy_days",
+      "label": "Health Brfss Healthy Days",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_hearing",
+      "label": "Health Brfss Hearing",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_heavy_drinking",
+      "label": "Health Brfss Heavy Drinking",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_high_blood_pressure",
+      "label": "Health Brfss High Blood Pressure",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_hiv_test",
+      "label": "Health Brfss Hiv Test",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_income",
+      "label": "Health Brfss Income",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_kidney",
+      "label": "Health Brfss Kidney",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_last_checkup",
+      "label": "Health Brfss Last Checkup",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_marital_status",
+      "label": "Health Brfss Marital Status",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_number_of_children",
+      "label": "Health Brfss Number Of Children",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_other_cancer",
+      "label": "Health Brfss Other Cancer",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_overall_health",
+      "label": "Health Brfss Overall Health",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_personal_care_provider",
+      "label": "Health Brfss Personal Care Provider",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_pneumonia_vaccination",
+      "label": "Health Brfss Pneumonia Vaccination",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_sex",
+      "label": "Health Brfss Sex",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_skin_cancer",
+      "label": "Health Brfss Skin Cancer",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_smokeless_tobacco",
+      "label": "Health Brfss Smokeless Tobacco",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_smoker_status",
+      "label": "Health Brfss Smoker Status",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_under_65_coverage",
+      "label": "Health Brfss Under 65 Coverage",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_vegetable_consumption",
+      "label": "Health Brfss Vegetable Consumption",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_brfss_veteran_status",
+      "label": "Health Brfss Veteran Status",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_age_adjusted_mortality",
+      "label": "Health Chr Age Adjusted Mortality",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_average_grade_performance",
+      "label": "Health Chr Average Grade Performance",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_child_mortality_rate",
+      "label": "Health Chr Child Mortality Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_children_in_poverty",
+      "label": "Health Chr Children In Poverty",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_drive_alone",
+      "label": "Health Chr Drive Alone",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_drug_overdose_mortality_rate",
+      "label": "Health Chr Drug Overdose Mortality Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_firearm_fatalities_rate",
+      "label": "Health Chr Firearm Fatalities Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_homicide_rate",
+      "label": "Health Chr Homicide Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_household_income",
+      "label": "Health Chr Household Income",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_infant_mortality_rate",
+      "label": "Health Chr Infant Mortality Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_injury_death_rate",
+      "label": "Health Chr Injury Death Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_lbw",
+      "label": "Health Chr Lbw",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_life_expectancy",
+      "label": "Health Chr Life Expectancy",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_mv_mortality_rate",
+      "label": "Health Chr Mv Mortality Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_preventable_hosp_rate",
+      "label": "Health Chr Preventable Hosp Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_screened",
+      "label": "Health Chr Screened",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_suicide_rate",
+      "label": "Health Chr Suicide Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_teen_birth_rate",
+      "label": "Health Chr Teen Birth Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_vaccinated",
+      "label": "Health Chr Vaccinated",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_chr_ypll_rate",
+      "label": "Health Chr Ypll Rate",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_cost_barrier_care",
+      "label": "Health Cost Barrier Care",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_current_smoking",
+      "label": "Health Current Smoking",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_diabetes",
+      "label": "Health Diabetes",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_fair_poor_health",
+      "label": "Health Fair Poor Health",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_homicide",
+      "label": "Health Homicide",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_low_birth_weight",
+      "label": "Health Low Birth Weight",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_no_personal_doctor",
+      "label": "Health No Personal Doctor",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_no_physical_activity",
+      "label": "Health No Physical Activity",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_obesity",
+      "label": "Health Obesity",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_poor_mental_health",
+      "label": "Health Poor Mental Health",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_preterm_birth",
+      "label": "Health Preterm Birth",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_suicide",
+      "label": "Health Suicide",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_uninsured",
+      "label": "Health Uninsured",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_unintentional_injury",
+      "label": "Health Unintentional Injury",
+      "domain": "health"
+    },
+    {
+      "id": "nea_health_wonder_mortality_allcause",
+      "label": "Health Wonder Mortality Allcause",
+      "domain": "health"
+    },
+    {
+      "id": "nea_homeownership_20230207",
+      "label": "Homeownership 20230207",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_housing_burden_20230113",
+      "label": "Housing Burden 20230113",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_housing_chas_cost_burden",
+      "label": "Housing Chas Cost Burden",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_housing_eviction_filings",
+      "label": "Housing Eviction Filings",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_housing_homeless_pit",
+      "label": "Housing Homeless Pit",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_housing_omaha_homeownership",
+      "label": "Housing Omaha Homeownership",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_housing_precarity_20250606",
+      "label": "Housing Precarity 20250606",
+      "domain": "health"
+    },
+    {
+      "id": "nea_housing_psh_occupancy",
+      "label": "Housing Psh Occupancy",
+      "domain": "housing"
+    },
+    {
+      "id": "nea_income_growth_20230405",
+      "label": "Income Growth 20230405",
+      "domain": "other"
+    },
+    {
+      "id": "nea_income_inequality_20221118",
+      "label": "Income Inequality 20221118",
+      "domain": "other"
+    },
+    {
+      "id": "nea_jj_adult_court_2025",
+      "label": "Jj Adult Court 2025",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_jj_counsel_2025",
+      "label": "Jj Counsel 2025",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_jj_petitions_2025",
+      "label": "Jj Petitions 2025",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_jj_probation_activity_2025",
+      "label": "Jj Probation Activity 2025",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_jj_recidivism_2025",
+      "label": "Jj Recidivism 2025",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_job_and_gdp_growth_20230104",
+      "label": "Job And Gdp Growth 20230104",
+      "domain": "other"
+    },
+    {
+      "id": "nea_job_and_wage_growth_20230316",
+      "label": "Job And Wage Growth 20230316",
+      "domain": "other"
+    },
+    {
+      "id": "nea_lead_exposure_20251209",
+      "label": "Lead Exposure 20251209",
+      "domain": "other"
+    },
+    {
+      "id": "nea_life_expectancy_20221216",
+      "label": "Life Expectancy 20221216",
+      "domain": "other"
+    },
+    {
+      "id": "nea_median_age_20221117",
+      "label": "Median Age 20221117",
+      "domain": "other"
+    },
+    {
+      "id": "nea_neighborhood_poverty_20230105",
+      "label": "Neighborhood Poverty 20230105",
+      "domain": "other"
+    },
+    {
+      "id": "nea_occupation_segregation_20220718",
+      "label": "Occupation Segregation 20220718",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_people_of_color_20230621",
+      "label": "People Of Color 20230621",
+      "domain": "other"
+    },
+    {
+      "id": "nea_population_growth_20230523",
+      "label": "Population Growth 20230523",
+      "domain": "other"
+    },
+    {
+      "id": "nea_poverty_20230303",
+      "label": "Poverty 20230303",
+      "domain": "health"
+    },
+    {
+      "id": "nea_race_ethnicity_20230308",
+      "label": "Race Ethnicity 20230308",
+      "domain": "other"
+    },
+    {
+      "id": "nea_racial_equity_in_income_20230418",
+      "label": "Racial Equity In Income 20230418",
+      "domain": "other"
+    },
+    {
+      "id": "nea_racial_generation_gap_20230302",
+      "label": "Racial Generation Gap 20230302",
+      "domain": "other"
+    },
+    {
+      "id": "nea_school_discipline_20250206",
+      "label": "School Discipline 20250206",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_school_poverty_20230103",
+      "label": "School Poverty 20230103",
+      "domain": "education"
+    },
+    {
+      "id": "nea_sj_acs_pct_child_poverty",
+      "label": "Sj Acs Pct Child Poverty",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_acs_pct_deep_poverty",
+      "label": "Sj Acs Pct Deep Poverty",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_acs_pct_elder_poverty",
+      "label": "Sj Acs Pct Elder Poverty",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_acs_pct_poverty",
+      "label": "Sj Acs Pct Poverty",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_acs_pct_poverty_60plus",
+      "label": "Sj Acs Pct Poverty 60Plus",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_affh_tenants_all_programs",
+      "label": "Sj Affh Tenants All Programs",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_affh_tenants_other_multifamily",
+      "label": "Sj Affh Tenants Other Multifamily",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_affh_tenants_project_based_section_8",
+      "label": "Sj Affh Tenants Project Based Section 8",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_affh_tenants_public_housing",
+      "label": "Sj Affh Tenants Public Housing",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_alice_pct_below_threshold",
+      "label": "Sj Alice Pct Below Threshold",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_bjs_incarceration_rate_per100k",
+      "label": "Sj Bjs Incarceration Rate Per100K",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_eviction_filing_rate",
+      "label": "Sj Eviction Filing Rate",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_food_access",
+      "label": "Sj Food Access",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_jail_population_2024",
+      "label": "Sj Jail Population 2024",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_jj_motions_revoke_per100",
+      "label": "Sj Jj Motions Revoke Per100",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_jj_placed_out_home_per100",
+      "label": "Sj Jj Placed Out Home Per100",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_jj_probation_length_months",
+      "label": "Sj Jj Probation Length Months",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_jj_probation_revoked_per100",
+      "label": "Sj Jj Probation Revoked Per100",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_jj_recidivism_rate",
+      "label": "Sj Jj Recidivism Rate",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_jj_satisfactory_release_per100",
+      "label": "Sj Jj Satisfactory Release Per100",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_missing_persons_count",
+      "label": "Sj Missing Persons Count",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_neoc_charges_color",
+      "label": "Sj Neoc Charges Color",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_neoc_charges_race",
+      "label": "Sj Neoc Charges Race",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_neoc_charges_total",
+      "label": "Sj Neoc Charges Total",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_all_other_offenses",
+      "label": "Sj Nibrs Arrests All Other Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_animal_cruelty",
+      "label": "Sj Nibrs Arrests Animal Cruelty",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_arson",
+      "label": "Sj Nibrs Arrests Arson",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_assault_offenses",
+      "label": "Sj Nibrs Arrests Assault Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_all_other_offenses",
+      "label": "Sj Nibrs Arrests Black Rr All Other Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_animal_cruelty",
+      "label": "Sj Nibrs Arrests Black Rr Animal Cruelty",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_arson",
+      "label": "Sj Nibrs Arrests Black Rr Arson",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_assault_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Assault Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_bribery",
+      "label": "Sj Nibrs Arrests Black Rr Bribery",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_burglary_breaking_&_entering",
+      "label": "Sj Nibrs Arrests Black Rr Burglary Breaking & Entering",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_counterfeiting_forgery",
+      "label": "Sj Nibrs Arrests Black Rr Counterfeiting Forgery",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_curfew_loitering_vagrancy_viol",
+      "label": "Sj Nibrs Arrests Black Rr Curfew Loitering Vagrancy Viol",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_destruction_damage_vandalism_o",
+      "label": "Sj Nibrs Arrests Black Rr Destruction Damage Vandalism O",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_disorderly_conduct",
+      "label": "Sj Nibrs Arrests Black Rr Disorderly Conduct",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_driving_under_the_influence",
+      "label": "Sj Nibrs Arrests Black Rr Driving Under The Influence",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_drug_narcotic_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Drug Narcotic Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_embezzlement",
+      "label": "Sj Nibrs Arrests Black Rr Embezzlement",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_extortion_blackmail",
+      "label": "Sj Nibrs Arrests Black Rr Extortion Blackmail",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_family_offenses,_nonviolent",
+      "label": "Sj Nibrs Arrests Black Rr Family Offenses, Nonviolent",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_fraud_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Fraud Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_homicide_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Homicide Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_human_trafficking",
+      "label": "Sj Nibrs Arrests Black Rr Human Trafficking",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_kidnapping_abduction",
+      "label": "Sj Nibrs Arrests Black Rr Kidnapping Abduction",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_larceny_theft_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Larceny Theft Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_liquor_law_violations",
+      "label": "Sj Nibrs Arrests Black Rr Liquor Law Violations",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_motor_vehicle_theft",
+      "label": "Sj Nibrs Arrests Black Rr Motor Vehicle Theft",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_pornography_obscene_material",
+      "label": "Sj Nibrs Arrests Black Rr Pornography Obscene Material",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_prostitution_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Prostitution Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_robbery",
+      "label": "Sj Nibrs Arrests Black Rr Robbery",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Sex Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses,_non-forcible",
+      "label": "Sj Nibrs Arrests Black Rr Sex Offenses, Non Forcible",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_stolen_property_offenses",
+      "label": "Sj Nibrs Arrests Black Rr Stolen Property Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_trespass_of_real_property",
+      "label": "Sj Nibrs Arrests Black Rr Trespass Of Real Property",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_black_rr_weapon_law_violations",
+      "label": "Sj Nibrs Arrests Black Rr Weapon Law Violations",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_bribery",
+      "label": "Sj Nibrs Arrests Bribery",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_burglary_breaking_&_entering",
+      "label": "Sj Nibrs Arrests Burglary Breaking & Entering",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_counterfeiting_forgery",
+      "label": "Sj Nibrs Arrests Counterfeiting Forgery",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_curfew_loitering_vagrancy_viol",
+      "label": "Sj Nibrs Arrests Curfew Loitering Vagrancy Viol",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_destruction_damage_vandalism_o",
+      "label": "Sj Nibrs Arrests Destruction Damage Vandalism O",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_disorderly_conduct",
+      "label": "Sj Nibrs Arrests Disorderly Conduct",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_driving_under_the_influence",
+      "label": "Sj Nibrs Arrests Driving Under The Influence",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_drug_narcotic_offenses",
+      "label": "Sj Nibrs Arrests Drug Narcotic Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_embezzlement",
+      "label": "Sj Nibrs Arrests Embezzlement",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_extortion_blackmail",
+      "label": "Sj Nibrs Arrests Extortion Blackmail",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_family_offenses,_nonviolent",
+      "label": "Sj Nibrs Arrests Family Offenses, Nonviolent",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_fraud_offenses",
+      "label": "Sj Nibrs Arrests Fraud Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_homicide_offenses",
+      "label": "Sj Nibrs Arrests Homicide Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_human_trafficking",
+      "label": "Sj Nibrs Arrests Human Trafficking",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_kidnapping_abduction",
+      "label": "Sj Nibrs Arrests Kidnapping Abduction",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_larceny_theft_offenses",
+      "label": "Sj Nibrs Arrests Larceny Theft Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_liquor_law_violations",
+      "label": "Sj Nibrs Arrests Liquor Law Violations",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_motor_vehicle_theft",
+      "label": "Sj Nibrs Arrests Motor Vehicle Theft",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_pornography_obscene_material",
+      "label": "Sj Nibrs Arrests Pornography Obscene Material",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_prostitution_offenses",
+      "label": "Sj Nibrs Arrests Prostitution Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_robbery",
+      "label": "Sj Nibrs Arrests Robbery",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_sex_offenses",
+      "label": "Sj Nibrs Arrests Sex Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_sex_offenses,_non-forcible",
+      "label": "Sj Nibrs Arrests Sex Offenses, Non Forcible",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_stolen_property_offenses",
+      "label": "Sj Nibrs Arrests Stolen Property Offenses",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_trespass_of_real_property",
+      "label": "Sj Nibrs Arrests Trespass Of Real Property",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_nibrs_arrests_weapon_law_violations",
+      "label": "Sj Nibrs Arrests Weapon Law Violations",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_parole_revocation_rate",
+      "label": "Sj Parole Revocation Rate",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_parole_revocation_rate_pooled",
+      "label": "Sj Parole Revocation Rate Pooled",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_pit_homelessness_count",
+      "label": "Sj Pit Homelessness Count",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_pit_homelessness_rate_per10k",
+      "label": "Sj Pit Homelessness Rate Per10K",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_snap_takeup_proxy",
+      "label": "Sj Snap Takeup Proxy",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_snap_takeup_rate",
+      "label": "Sj Snap Takeup Rate",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_sj_traffic_stop_disparity_index",
+      "label": "Sj Traffic Stop Disparity Index",
+      "domain": "criminal_justice"
+    },
+    {
+      "id": "nea_test_count",
+      "label": "Test Count",
+      "domain": "demographics"
+    },
+    {
+      "id": "nea_toxic_flood_risk",
+      "label": "Toxic Flood Risk",
+      "domain": "other"
+    },
+    {
+      "id": "nea_tree_canopy_20250730",
+      "label": "Tree Canopy 20250730",
+      "domain": "other"
+    },
+    {
+      "id": "nea_unemployment_20230110",
+      "label": "Unemployment 20230110",
+      "domain": "other"
+    },
+    {
+      "id": "nea_urban_heating_20250925",
+      "label": "Urban Heating 20250925",
+      "domain": "other"
+    },
+    {
+      "id": "nea_voter_registration",
+      "label": "Voter Registration",
+      "domain": "civic"
+    },
+    {
+      "id": "nea_voter_turnout_cps",
+      "label": "Voter Turnout Cps",
+      "domain": "civic"
+    },
+    {
+      "id": "nea_wages_15hr_20221122",
+      "label": "Wages 15Hr 20221122",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_wages_median_20221021",
+      "label": "Wages Median 20221021",
+      "domain": "economics"
+    },
+    {
+      "id": "nea_workforce_20220729",
+      "label": "Workforce 20220729",
+      "domain": "other"
+    },
+    {
+      "id": "nea_working_poor_20221207",
+      "label": "Working Poor 20221207",
+      "domain": "health"
+    },
+    {
+      "id": "omaha_code_violations_per_10k_zcta",
+      "label": "Omaha Code Violations Per 10K Zcta",
+      "domain": "zcta"
+    },
+    {
+      "id": "owner_occupancy_rate",
+      "label": "Owner Occupancy Rate",
+      "domain": "housing"
+    },
+    {
+      "id": "population_aian",
+      "label": "Population Aian",
+      "domain": "demographics"
+    },
+    {
+      "id": "population_asian",
+      "label": "Population Asian",
+      "domain": "demographics"
+    },
+    {
+      "id": "population_black",
+      "label": "Population Black",
+      "domain": "demographics"
+    },
+    {
+      "id": "population_multiracial",
+      "label": "Population Multiracial",
+      "domain": "demographics"
+    },
+    {
+      "id": "population_nhpi",
+      "label": "Population Nhpi",
+      "domain": "demographics"
+    },
+    {
+      "id": "population_white",
+      "label": "Population White",
+      "domain": "demographics"
+    },
+    {
+      "id": "poverty_rate",
+      "label": "Poverty Rate",
+      "domain": "social_justice"
+    },
+    {
+      "id": "racial_composition",
+      "label": "Racial Composition",
+      "domain": "demographics"
+    },
+    {
+      "id": "testing_10yr",
+      "label": "Testing 10Yr",
+      "domain": "demographics"
+    },
+    {
+      "id": "total_population",
+      "label": "Total Population",
+      "domain": "demographics"
+    },
+    {
+      "id": "unemployment_rate",
+      "label": "Unemployment Rate",
+      "domain": "economics"
+    }
+  ],
+  "total": 380
+}

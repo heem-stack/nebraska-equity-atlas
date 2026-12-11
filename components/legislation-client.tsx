@@ -76,8 +76,7 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
   const [statusTab, setStatusTab] = useState('');
   const [selectedBill, setSelectedBill] = useState<Bill | null>(null);
   const [page, setPage] = useState(0);
-  // BUG-L0b fix: default to equity-only view since non-equity bills aren't the focus
-  const [equityOnly, setEquityOnly] = useState(true);
+  const [equityOnly, setEquityOnly] = useState(false);
 
   useEffect(() => {
     setPage(0);

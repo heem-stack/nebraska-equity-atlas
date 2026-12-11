@@ -4,6 +4,8 @@ import downloadsMeta from '@/public/data/downloads_meta.json';
 
 import type { Metadata } from 'next';
 
+export const runtime = 'edge';
+
 export const metadata: Metadata = {
   title: 'Download Nebraska Race & Equity Data — CSV & JSON Datasets',
   description:

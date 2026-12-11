@@ -84,13 +84,18 @@ function buildZctaData(): { zctas: ZctaItem[]; zctaStats: Record<string, ZctaSta
     const inds = lookup.get(zcta);
     const getVal = (ind: string, race: string): number | null =>
       inds?.get(ind)?.get(race) ?? null;
+    const buildPair = (ind: string): Record<string, number | null> => {
+      const raceMap = inds?.get(ind);
+      if (!raceMap) return {};
+      return Object.fromEntries(Array.from(raceMap.entries()).map(([race, val]) => [race, val]));
+    };
 
     zctaStats[zcta] = {
       score,
-      mhi:          { black: getVal('acs_mhi_zcta', 'black'),          white: getVal('acs_mhi_zcta', 'white') },
-      poverty:      { black: getVal('acs_poverty_zcta', 'black'),      white: getVal('acs_poverty_zcta', 'white') },
-      homeownership:{ black: getVal('acs_homeownership_zcta', 'black'),white: getVal('acs_homeownership_zcta', 'white') },
-      bachelors:    { black: getVal('acs_edu_bachelors_zcta', 'black'),white: getVal('acs_edu_bachelors_zcta', 'white') },
+      mhi:          buildPair('acs_mhi_zcta'),
+      poverty:      buildPair('acs_poverty_zcta'),
+      homeownership:buildPair('acs_homeownership_zcta'),
+      bachelors:    buildPair('acs_edu_bachelors_zcta'),
     };
   }
 

@@ -5,6 +5,23 @@ import type { IndicatorRow } from '@/lib/types';
 import DOMPurify from 'dompurify';
 import supplementalData from '@/public/data/analyze_supplemental_data.json';
 import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
+import GEO_OPTIONS from '@/public/data/analyze_geo_options.json';
+const ALL_COUNTIES = GEO_OPTIONS.counties;
+import downloadsMeta from '@/public/data/downloads_meta.json';
+import INDICATOR_OPTIONS from '@/public/data/analyze_indicator_options.json';
+
+const DOMAIN_DISPLAY: Record<string, string> = {
+  economics: 'Economics',
+  health: 'Health',
+  housing: 'Housing',
+  education: 'Education',
+  social_justice: 'Social Justice',
+  criminal_justice: 'Criminal Justice',
+  demographics: 'Demographics',
+  civic: 'Civic',
+  zcta: 'ZCTA / ZIP Code',
+  other: 'Other',
+};
 
 type CanSummary = { indicatorId: string; domain: string; black: number; white: number; rr: number; year?: number };
 
@@ -768,22 +785,22 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
 
   const TOOLS: ToolDef[] = [
     { id:'ph1', domain:'health', badge:'PH-1', color:'ph', title:'Premature Death Gap Calculator', desc:'Compute Black/White YPLL rate from CHR 2025 vs HP2030 benchmark.', onRun:runPH1,
-      inputs: <div className="az-field"><label>County</label><select value={inp('ph1-county','Douglas')} onChange={e=>setInp('ph1-county',e.target.value)}><option value="Douglas">Douglas (Omaha)</option><option value="Lancaster">Lancaster (Lincoln)</option><option value="Sarpy">Sarpy</option></select></div> },
+      inputs: <div className="az-field"><label>County</label><select value={inp('ph1-county','Douglas')} onChange={e=>setInp('ph1-county',e.target.value)}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
     { id:'ph2', domain:'health', badge:'PH-2', color:'ph', title:'Health Disparity Screener', desc:'Compare Black vs White rates for any health indicator.', onRun:runPH2,
-      inputs: <div className="az-field"><label>Indicator</label><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)}>{['acs5_2024.uninsured','health.infant_mortality_race_ne','health.diabetes_prevalence_race','health.poor_mental_health_days_race','acs5_2024.poverty_rate'].map(x=><option key={x} value={x}>{x.split('.').slice(-1)[0].replace(/_/g,' ')}</option>)}</select></div> },
+      inputs: <div className="az-field"><label>Indicator</label><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)}>{INDICATOR_OPTIONS.indicators.map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></div> },
     { id:'ph3', domain:'health', badge:'PH-3', color:'ph', title:'Uninsured Rate Access Panel', desc:'Statewide Black vs White uninsurance and Medicaid enrollment analysis.', onRun:runPH3, inputs:null },
     { id:'ph4', domain:'health', badge:'PH-4', color:'ph', title:'Mental Health Resource Gap', desc:'HPSA shortage areas combined with uninsurance as access barriers.', onRun:runPH4,
-      inputs: <div className="az-field"><label>County</label><select value={inp('ph4-county','Douglas')} onChange={e=>setInp('ph4-county',e.target.value)}><option value="Douglas">Douglas</option><option value="Lancaster">Lancaster</option><option value="Sarpy">Sarpy</option></select></div> },
+      inputs: <div className="az-field"><label>County</label><select value={inp('ph4-county','Douglas')} onChange={e=>setInp('ph4-county',e.target.value)}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
     { id:'ph5', domain:'health', badge:'PH-5', color:'ph', title:'Environmental Burden Index', desc:'Food access desert exposure and poverty concentration by race.', onRun:runPH5, inputs:null },
     { id:'up1', domain:'urban', badge:'UP-1', color:'urban', title:'Segregation Index', desc:'HOLC redlining zones and residential dissimilarity in Nebraska cities.', onRun:runUP1,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('up1-geo','Omaha')} onChange={e=>setInp('up1-geo',e.target.value)}><option value="Omaha">Omaha</option><option value="Lincoln">Lincoln</option><option value="Nebraska">Nebraska statewide</option></select></div> },
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('up1-geo','City:Omaha')} onChange={e=>setInp('up1-geo',e.target.value)}>{[...GEO_OPTIONS.state.map(s=><option key={s.id} value={s.id}>{s.display}</option>),...GEO_OPTIONS.cities.map(c=><option key={c.id} value={c.id}>{c.display}</option>)]}</select></div> },
     { id:'up2', domain:'urban', badge:'UP-2', color:'urban', title:'Transit Equity Analyzer', desc:'Public transit dependency gap — Black vs White commuters.', onRun:runUP2, inputs:null },
     { id:'up3', domain:'urban', badge:'UP-3', color:'urban', title:'Green Space Access', desc:'Park access and poverty concentration by race in NE urban areas.', onRun:runUP3, inputs:null },
     { id:'up4', domain:'urban', badge:'UP-4', color:'urban', title:'Displacement Risk Score', desc:'NE statewide + Douglas Co. benchmarks: cost burden, mortgage denial, ALICE distress. Not ZIP-specific — see Search page for local data.', onRun:runUP4,
       inputs: <div className="az-field"><label>ZIP Code</label><input type="text" value={inp('up4-zip','68104')} onChange={e=>setInp('up4-zip',e.target.value)} style={{width:'90px'}} maxLength={5} /></div> },
     { id:'up5', domain:'urban', badge:'UP-5', color:'urban', title:'Infrastructure Investment Gap', desc:'Plumbing deficiencies, pre-1940 housing, and cost burden disparities.', onRun:runUP5, inputs:null },
     { id:'cp1', domain:'construction', badge:'CP-1', color:'cp', title:'Minority Contractor Finder', desc:'Black employer firm supply and government contracting representation.', onRun:runCP1,
-      inputs: <div className="az-field"><label>County</label><select value={inp('cp1-county','Douglas')} onChange={e=>setInp('cp1-county',e.target.value)}><option value="Douglas">Douglas</option><option value="Lancaster">Lancaster</option><option value="Sarpy">Sarpy</option></select></div> },
+      inputs: <div className="az-field"><label>County</label><select value={inp('cp1-county','Douglas')} onChange={e=>setInp('cp1-county',e.target.value)}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
     { id:'cp2', domain:'construction', badge:'CP-2', color:'cp', title:'DBE Goal Calculator', desc:'Recommended DBE participation goal based on project value and market share.', onRun:runCP2,
       inputs: <div className="az-field"><label>Project Amount ($)</label><input type="text" value={inp('cp2-amt','5000000')} onChange={e=>setInp('cp2-amt',e.target.value)} style={{width:'120px'}} /></div> },
     { id:'cp3', domain:'construction', badge:'CP-3', color:'cp', title:'Prevailing Wage Checker', desc:'Wage access disparities and housing wage gap for NE workers.', onRun:runCP3, inputs:null },
@@ -791,17 +808,17 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
       inputs: <div className="az-field"><label>Project Amount ($)</label><input type="text" value={inp('cp4-amt','500000')} onChange={e=>setInp('cp4-amt',e.target.value)} style={{width:'120px'}} /></div> },
     { id:'cp5', domain:'construction', badge:'CP-5', color:'cp', title:'Community Benefit Tracker', desc:'Project baseline metrics: poverty, income gap, living wage deficit.', onRun:runCP5, inputs:null },
     { id:'ec1', domain:'economics', badge:'EC-1', color:'ec', title:'Income Inequality Decomposition', desc:'Black/White income and poverty gap with per capita breakdown.', onRun:runEC1,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec1-geo','Nebraska statewide')} onChange={e=>setInp('ec1-geo',e.target.value)}><option value="Nebraska statewide">Nebraska statewide</option><option value="Douglas County">Douglas County</option><option value="Lancaster County">Lancaster County</option></select></div> },
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec1-geo','Nebraska statewide')} onChange={e=>setInp('ec1-geo',e.target.value)}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'ec2', domain:'economics', badge:'EC-2', color:'ec', title:'Labor Market Discrimination Index', desc:'Unemployment ratio and occupational concentration — structural barriers.', onRun:runEC2, inputs:null },
     { id:'ec3', domain:'economics', badge:'EC-3', color:'ec', title:'Business Formation Gap', desc:'Black-owned firms, SBA loan data, and capital access denial rates.', onRun:runEC3, inputs:null },
     { id:'ec4', domain:'economics', badge:'EC-4', color:'ec', title:'Credit Access Disparity (HMDA)', desc:'Mortgage denial rate by year and race — Black vs White.', onRun:runEC4,
-      inputs: <div className="az-field"><label>Year</label><select value={inp('ec4-year','2024')} onChange={e=>setInp('ec4-year',e.target.value)}>{[2024,2025].map(y=><option key={y} value={String(y)}>{y}</option>)}</select></div> },
+      inputs: <div className="az-field"><label>Year</label><select value={inp('ec4-year','2024')} onChange={e=>setInp('ec4-year',e.target.value)}>{[2025,2024,2023,2022,2021,2020,2019,2018].map(y=><option key={y} value={String(y)}>{y}</option>)}</select></div> },
     { id:'ec5', domain:'economics', badge:'EC-5', color:'ec', title:'Economic Mobility Predictor', desc:'Composite mobility score: income + homeownership + education + employment.', onRun:runEC5,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec5-geo','Nebraska statewide')} onChange={e=>setInp('ec5-geo',e.target.value)}><option value="Nebraska statewide">Nebraska statewide</option><option value="Douglas County">Douglas County</option><option value="Lancaster County">Lancaster County</option></select></div> },
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec5-geo','Nebraska statewide')} onChange={e=>setInp('ec5-geo',e.target.value)}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'gw1', domain:'grants', badge:'GW-1', color:'gw', title:'Needs Statement Generator', desc:'Auto-generate a data-driven needs statement by program area.', onRun:runGW1,
-      inputs: <><div className="az-field"><label>Program Area</label><select value={inp('gw1-area','Health')} onChange={e=>setInp('gw1-area',e.target.value)}><option>Health</option><option>Employment</option><option>Housing</option><option>Education</option><option>Justice</option></select></div><div className="az-field"><label>Geography</label><input type="text" value={inp('gw1-geo','Nebraska statewide')} onChange={e=>setInp('gw1-geo',e.target.value)} style={{width:'160px'}} /></div></> },
+      inputs: <><div className="az-field"><label>Program Area</label><select value={inp('gw1-area','Health')} onChange={e=>setInp('gw1-area',e.target.value)}><option>Health</option><option>Employment</option><option>Housing</option><option>Education</option><option>Justice</option><option>Criminal Justice</option><option>Civic Engagement</option><option>Demographics</option><option>Economic Development</option></select></div><div className="az-field"><label>Geography</label><input type="text" value={inp('gw1-geo','Nebraska statewide')} onChange={e=>setInp('gw1-geo',e.target.value)} style={{width:'160px'}} /></div></> },
     { id:'gw2', domain:'grants', badge:'GW-2', color:'gw', title:'Target Population Data Pull', desc:'Pull top 8 disparity indicators for a domain — ready to paste.', onRun:runGW2,
-      inputs: <div className="az-field"><label>Domain</label><select value={inp('gw2-domain','economics')} onChange={e=>setInp('gw2-domain',e.target.value)}><option value="economics">Economics</option><option value="health">Health</option><option value="housing">Housing</option><option value="education">Education</option><option value="social_justice">Social Justice</option></select></div> },
+      inputs: <div className="az-field"><label>Domain</label><select value={inp('gw2-domain','economics')} onChange={e=>setInp('gw2-domain',e.target.value)}>{Object.keys((downloadsMeta as unknown as {domainFiles: Record<string,unknown>}).domainFiles).sort().map(d=><option key={d} value={d}>{DOMAIN_DISPLAY[d] ?? d}</option>)}</select></div> },
     { id:'gw3', domain:'grants', badge:'GW-3', color:'gw', title:'Comparable Outcomes Database', desc:'Evidence from comparable programs for outcome-based grant writing.', onRun:runGW3,
       inputs: <div className="az-field"><label>Program Type</label><select value={inp('gw3-type','Workforce Development')} onChange={e=>setInp('gw3-type',e.target.value)}><option>Workforce Development</option><option>Housing Stability</option><option>Education Access</option><option>Health Access</option></select></div> },
     { id:'gw4', domain:'grants', badge:'GW-4', color:'gw', title:'Budget Justification Builder', desc:'Cost benchmarks and wage data for HUD/ED/HRSA grant budgets.', onRun:runGW4,
@@ -821,7 +838,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
   ];
 
   const DOMAIN_LABELS: Record<string, string> = {
-    all: 'All (30)', health: 'Public Health', urban: 'Urban Planning',
+    all: `All (${TOOLS.length})`, health: 'Public Health', urban: 'Urban Planning',
     construction: 'Construction PM', economics: 'Econometrics', grants: 'Grant Writing', legal: 'Contract Law',
   };
 

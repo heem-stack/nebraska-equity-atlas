@@ -4,6 +4,8 @@ import rawBills from '@/public/data/legislation_bills_v2.json';
 
 import type { Metadata } from 'next';
 
+export const runtime = 'edge';
+
 export const metadata: Metadata = {
   title: 'Nebraska Racial Equity Legislation Tracker — State & Federal Bills',
   description:

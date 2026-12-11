@@ -7,13 +7,20 @@ import type { Geometry } from 'geojson';
 type CountyFeature = {
   type: 'Feature';
   id?: string | number;
-  properties: { FIPS: string; NAME: string; NAMELSAD: string };
+  properties: { FIPS: string; NAME: string; NAMELSAD: string; povertyRate?: number | null };
   geometry: Geometry;
 };
 
 type CountyGeoJSON = {
   type: 'FeatureCollection';
   features: CountyFeature[];
+};
+
+type IndicatorRow = {
+  geo_code_long: string;
+  raceth: string;
+  indicator_id: string;
+  value: number | null;
 };
 
 export default function NebraskaMap() {
@@ -42,9 +49,33 @@ export default function NebraskaMap() {
           (maplibre as unknown as { workerUrl: string }).workerUrl = '/maplibre-gl-csp-worker.js';
         }
 
-        // Load GeoJSON
-        const res = await fetch('/data/nebraska-counties.geojson');
+        // Load GeoJSON and county-level indicator data in parallel
+        const [res, indRes] = await Promise.all([
+          fetch('/data/nebraska-counties.geojson'),
+          fetch('/data/geo_indicators_county_allrace.json'),
+        ]);
         const geojson: CountyGeoJSON = await res.json();
+        const indData: IndicatorRow[] = await indRes.json();
+
+        // Build FIPS → poverty rate lookup (raceth=total, all-population baseline)
+        const povertyLookup = new Map<string, number>();
+        for (const row of indData) {
+          if (row.indicator_id === 'acs5_2022.poverty_rate' && row.raceth === 'total' && row.value != null) {
+            povertyLookup.set(row.geo_code_long, row.value);
+          }
+        }
+
+        // Enrich GeoJSON features with the poverty rate value
+        const enrichedGeojson: CountyGeoJSON = {
+          ...geojson,
+          features: geojson.features.map((f) => ({
+            ...f,
+            properties: {
+              ...f.properties,
+              povertyRate: povertyLookup.get(f.properties.FIPS) ?? null,
+            },
+          })),
+        };
 
         map = new maplibre.Map({
           container: containerRef.current!,
@@ -76,7 +107,7 @@ export default function NebraskaMap() {
 
           map.addSource('counties', {
             type: 'geojson',
-            data: geojson,
+            data: enrichedGeojson,
           });
 
           // Layer order (bottom to top): zip-fill → zip-outline → county-fill → county-outline
@@ -112,19 +143,34 @@ export default function NebraskaMap() {
             paint: { 'line-color': '#94a3b8', 'line-width': 0.4 },
           });
 
-          // County fill is semi-transparent so ZIP choropleth shows through;
-          // hover tint still provides county-level interactivity
+          // County choropleth: data-driven fill by poverty rate (total population).
+          // Higher poverty rate → darker/warmer color to highlight equity concern.
+          // Falls back to grey (#d0d0d0) for counties with no data.
           map.addLayer({
             id: 'county-fill',
             type: 'fill',
             source: 'counties',
             paint: {
-              'fill-color': '#1a4480',
+              'fill-color': [
+                'case',
+                ['!=', ['get', 'povertyRate'], null],
+                [
+                  'interpolate',
+                  ['linear'],
+                  ['to-number', ['get', 'povertyRate'], 0],
+                  5,  '#ffffb2',
+                  10, '#fecc5c',
+                  15, '#fd8d3c',
+                  20, '#e31a1c',
+                  30, '#800026',
+                ],
+                '#d0d0d0',
+              ],
               'fill-opacity': [
                 'case',
                 ['boolean', ['feature-state', 'hovered'], false],
-                0.35,
-                0.0,
+                0.90,
+                0.70,
               ],
             },
           });
@@ -247,6 +293,35 @@ export default function NebraskaMap() {
           {hoveredCounty}
         </div>
       )}
+      {/* Choropleth legend — poverty rate */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: '1rem',
+          right: '1rem',
+          background: 'rgba(255,255,255,0.92)',
+          padding: '0.5rem 0.75rem',
+          borderRadius: '3px',
+          fontSize: '0.75rem',
+          border: '1px solid #c9d2dc',
+          pointerEvents: 'none',
+          lineHeight: 1.6,
+        }}
+      >
+        <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>Poverty Rate (all)</div>
+        {[
+          { color: '#ffffb2', label: '< 10%' },
+          { color: '#fecc5c', label: '10–15%' },
+          { color: '#fd8d3c', label: '15–20%' },
+          { color: '#e31a1c', label: '20–25%' },
+          { color: '#800026', label: '> 25%' },
+        ].map(({ color, label }) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

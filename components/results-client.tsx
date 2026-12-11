@@ -104,20 +104,25 @@ const GEO_TYPE_MAP: Record<string, string> = {
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 type RawRow = {
-  indicator: string;
-  indicator_id: string;
+  indicator?: string;
+  indicator_id?: string;
   year: number | string;
   race_code?: string;
   race_label?: string;
-  raceth?: string;        // ZCTA files use raceth instead of race_code
-  raceth_label?: string;  // ZCTA files use raceth_label instead of race_label
-  geo_type: string;
-  GEO_NAME: string;
-  geo_code_long: string;
-  measure: string;
+  raceth?: string;          // ZCTA/county files use raceth
+  raceth_label?: string;    // ZCTA/county files use raceth_label
+  race_group?: string;      // city/pre-processed files use pre-normalized race_group
+  geo_type?: string;        // standard schema
+  geography_level?: string; // city/pre-processed files
+  GEO_NAME?: string;
+  geo_code_long?: string;   // standard schema
+  geography_id?: string;    // city/pre-processed files
+  geography_name?: string;  // city/pre-processed files — human-readable place name
+  domain?: string;          // city/pre-processed files — row-level domain
+  measure?: string;
   value: number | string | null;
-  unit?: string;        // CR-L2: raw data unit field
-  value_unit?: string;  // CR-L2: alternate raw unit field name
+  unit?: string;            // CR-L2: raw data unit field
+  value_unit?: string;      // CR-L2: alternate raw unit field name
 };
 
 /** IndicatorRow extended with fields we capture from RawRow */
@@ -218,7 +223,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_demographics_part3.json', domain: 'demographics' },
   // ALL_DATA_FILES additions — previously unwired files verified to exist in public/data/
   { url: '/data/geo_indicators_county_allrace.json', geoType: 'county', domain: 'all' },
-  { url: '/data/geo_indicators_city.json', geoType: 'city', domain: 'all' },
+  { url: '/data/geo_indicators_city.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => r.domain || 'other' },
   { url: '/data/geo_indicators_zcta_comprehensive.json', geoType: 'ZCTA', domain: 'all' },
   { url: '/data/geo_indicators_health_cdc_expanded.json', geoType: 'county', domain: 'health' },
   { url: '/data/geo_indicators_civic.json', geoType: 'county', domain: 'civic' },
@@ -234,9 +239,26 @@ const ALL_DATA_FILES: FileEntry[] = [
   },
   { url: '/data/geo_indicators_staging_demographics.json', domain: 'demographics' },
   { url: '/data/geo_indicators_tract.json', domain: 'all' },
+  // City supplemental (county proxy data for major cities) — 2026-12-10
+  { url: '/data/geo_indicators_city_supplemental.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
+  // Economics wages $15/hr (separate from 15_hr_min)
+  { url: '/data/geo_indicators_economics__wages_$15_hr.json', domain: 'economics' },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
+
+/** Numeric raceth codes from iter.duckdb → canonical slug */
+const RACETH_CODE_MAP: Record<string, string> = {
+  '0': 'all', '00': 'all',
+  '1': 'white',
+  '2': 'black',
+  '3': 'hispanic',
+  '5': 'aian',
+  '6': 'multiracial',
+  '7': 'poc',
+  '8': 'asian',
+  '9': 'nhpi',
+};
 
 function normalizeRace(raw: string): string {
   const lower = raw.toLowerCase().trim();
@@ -259,6 +281,7 @@ function normalizeGeoType(raw: string): string {
     county: 'county',
     city: 'city',
     tract: 'tract',
+    census_tract: 'tract',
     place: 'place',
     msa: 'msa',
     national: 'national',
@@ -345,10 +368,14 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     indicator_label: raw.indicator || undefined,
     measure: raw.measure || undefined,
     domain,
-    geography_id: raw.geo_code_long,
+    geography_id: raw.geo_code_long ?? raw.geography_id ?? '',
     race_group: (raw.race_label || raw.raceth_label)
       ? normalizeRace(raw.race_label || raw.raceth_label || '')
-      : normalizeRace(raw.race_code || raw.raceth || ''),
+      : (raw.race_group
+          ? normalizeRace(raw.race_group)
+          : (raw.race_code
+              ? normalizeRace(raw.race_code)
+              : (RACETH_CODE_MAP[String(raw.raceth ?? '')] ?? normalizeRace(raw.raceth || '')))),
     value:
       val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
     year: yr ?? 0,
@@ -362,7 +389,7 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     z_score: null,
     p_value: null,
     fdr_significant: false,
-    geography_level: raw.geo_type,
+    geography_level: raw.geo_type ?? raw.geography_level ?? '',
     vintage_year: yr,
     cohens_d: null, // enriched after pivot — STAT-BUG-2
     index_of_disparity: null,
@@ -1315,9 +1342,21 @@ export default function ResultsClient({
           .then(r => r.json() as Promise<RawRow[]>)
           .then(data =>
             data
-              .filter(r => geoSet
-                ? (geoSet.has(r.geo_code_long) || [...geoSet].some(g => r.geo_code_long.endsWith(g)))
-                : (r.geo_code_long === geo || r.geo_code_long.endsWith(geo) || normalizeGeoCode(r.geo_code_long) === normalizeGeoCode(geo)))
+              .filter(r => {
+                const gcl = r.geo_code_long ?? '';
+                const gid = r.geography_id ?? '';
+                const gname = (r.geography_name ?? '').toLowerCase();
+                const geoLower = geo.toLowerCase();
+                if (geoSet) {
+                  return geoSet.has(gcl) || geoSet.has(gid) ||
+                    [...geoSet].some(g => gcl.endsWith(g) || gid.endsWith(g));
+                }
+                return gcl === geo || gcl.endsWith(geo) ||
+                  gid === geo || gid.endsWith(geo) ||
+                  normalizeGeoCode(gcl) === normalizeGeoCode(geo) ||
+                  (gid && normalizeGeoCode(gid) === normalizeGeoCode(geo)) ||
+                  (gname.length > 0 && gname === geoLower);
+              })
               .map(r =>
                 mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain),
               ),
@@ -1357,7 +1396,11 @@ export default function ResultsClient({
 
   const availableRaces = useMemo(() => {
     const seen = new Set<string>();
-    for (const r of rows) seen.add(r.race_group);
+    for (const r of rows) {
+      if (r.race_group && r.race_group !== 'overall' && r.race_group !== 'all' && r.race_group !== 'total') {
+        seen.add(r.race_group);
+      }
+    }
     return [...seen].sort();
   }, [rows]);
 
@@ -1421,6 +1464,7 @@ export default function ResultsClient({
           r.race_group &&
           r.race_group !== 'overall' &&
           r.race_group !== 'all' &&
+          r.race_group !== 'total' &&
           (activeRaces.length === 0 || activeRaces.includes(r.race_group)),
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps

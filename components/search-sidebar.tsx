@@ -14,7 +14,7 @@ const RACES = [
   'Native Hawaiian / Pacific Islander',
   'Multiracial',
 ];
-const CATEGORIES = ['Economics', 'Education', 'Health', 'Housing', 'Social Justice', 'Civic'];
+const CATEGORIES = ['Economics', 'Education', 'Health', 'Housing', 'Social Justice', 'Criminal Justice', 'Civic', 'Demographics', 'ZIP Code Data', 'Other'];
 const GEO_TYPES = ['ZIP Code (ZCTA)', 'Census Tract', 'County', 'State'];
 
 const RACE_SLUG: Record<string, string> = {
@@ -35,7 +35,11 @@ const DOMAIN_SLUG: Record<string, string> = {
   Health: 'health',
   Housing: 'housing',
   'Social Justice': 'social_justice',
+  'Criminal Justice': 'criminal_justice',
   Civic: 'civic',
+  Demographics: 'demographics',
+  'ZIP Code Data': 'zcta',
+  Other: 'other',
 };
 
 export default function SearchSidebar() {

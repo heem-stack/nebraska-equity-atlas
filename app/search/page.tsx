@@ -8,6 +8,8 @@ const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: fa
 
 import type { Metadata } from 'next';
 
+export const runtime = 'edge';
+
 export const metadata: Metadata = {
   title: 'Search Nebraska Equity Data by ZIP Code, City & County',
   description:

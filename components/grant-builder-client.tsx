@@ -4,6 +4,7 @@ import { useState, useCallback } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildGrantDoc } from '@/lib/grant-doc';
+import geoOptions from '@/public/data/analyze_geo_options.json';
 
 // --- Exported ZCTA types (used by page.tsx server component) -----------------
 
@@ -13,10 +14,7 @@ export interface ZctaItem {
   score: number;
 }
 
-export interface ZctaRacePair {
-  black: number | null;
-  white: number | null;
-}
+export type ZctaRacePair = Record<string, number | null>;
 
 export interface ZctaStats {
   score: number;
@@ -127,10 +125,13 @@ const DOMAINS = [
   { key: 'economics', label: 'Economics & Employment' },
   { key: 'health', label: 'Health & Wellness' },
   { key: 'education', label: 'Education' },
-  { key: 'infrastructure', label: 'Housing & Infrastructure' },
+  { key: 'housing', label: 'Housing & Infrastructure' },
   { key: 'social_justice', label: 'Social Justice' },
   { key: 'civic', label: 'Civic Engagement' },
-  { key: 'demographic', label: 'Population & Demographics' },
+  { key: 'demographics', label: 'Population & Demographics' },
+  { key: 'criminal_justice', label: 'Criminal Justice' },
+  { key: 'other', label: 'Other' },
+  { key: 'zcta', label: 'ZIP Code Data' },
 ];
 
 const CITATIONS = [
@@ -499,8 +500,8 @@ function buildNarrative(
   }
 
   for (const [indId, indRows] of byIndicator.entries()) {
-    const black = indRows.find((r) => r.race_code === 'black' || r.race_group === 'black');
-    const white = indRows.find((r) => r.race_code === 'white' || r.race_group === 'white');
+    const black = indRows.find((r) => r.race_group === 'black');
+    const white = indRows.find((r) => r.race_group === 'white');
     if (black?.value != null && white?.value != null && white.value > 0) {
       pairs.push({
         indicator_id: indId,
@@ -541,8 +542,8 @@ function buildNarrative(
 
 function StepIndicator({ currentStep }: { currentStep: number }) {
   return (
-    <div className="usa-step-indicator usa-step-indicator--no-labels" aria-label="Grant application progress" style={{ marginBottom: '2rem' }}>
-      <ol className="usa-step-indicator__segments" style={{ display: 'flex', gap: '0.25rem', listStyle: 'none', padding: 0, margin: '0 0 1rem' }}>
+    <div aria-label="Grant application progress" style={{ marginBottom: '2rem' }}>
+      <ol style={{ display: 'flex', gap: '0.25rem', listStyle: 'none', padding: 0, margin: '0 0 1rem' }}>
         {STEPS.map((step) => {
           const status =
             step.number < currentStep ? 'complete' :
@@ -550,7 +551,6 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
           return (
             <li
               key={step.number}
-              className={`usa-step-indicator__segment usa-step-indicator__segment--${status}`}
               aria-current={status === 'current' ? 'step' : undefined}
               style={{ flex: 1, textAlign: 'center', fontSize: '0.75rem' }}
             >
@@ -666,14 +666,22 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
       {/* Toast notification */}
       {toast && (
         <div
-          className="usa-alert usa-alert--success usa-alert--slim"
           role="status"
           aria-live="polite"
-          style={{ marginBottom: '1rem', position: 'sticky', top: '1rem', zIndex: 10 }}
+          style={{
+            marginBottom: '1rem',
+            position: 'sticky',
+            top: '1rem',
+            zIndex: 10,
+            background: '#ecf3ec',
+            border: '1px solid var(--g-success)',
+            borderLeft: '4px solid var(--g-success)',
+            borderRadius: 'var(--radius-sm)',
+            padding: '0.75rem 1rem',
+            color: 'var(--g-ink)',
+          }}
         >
-          <div className="usa-alert__body">
-            <p className="usa-alert__text">{toast}</p>
-          </div>
+          <p style={{ margin: 0 }}>{toast}</p>
         </div>
       )}
 
@@ -685,36 +693,34 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
           <h2 id="step1-heading" style={{ color: '#005EA2', marginTop: 0 }}>
             Step 1: Organization Profile
           </h2>
-          <fieldset className="usa-fieldset" style={{ border: 'none', padding: 0 }}>
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="org-name">
+          <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="org-name">
                 Organization Name <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
               </label>
               <input
                 id="org-name"
-                className="usa-input"
                 type="text"
                 required
                 aria-required="true"
                 value={org.orgName}
                 onChange={(e) => setOrg({ ...org, orgName: e.target.value })}
                 placeholder="e.g. PPRP Innovations LLC"
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
               />
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="org-type">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="org-type">
                 Organization Type <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
               </label>
               <select
                 id="org-type"
-                className="usa-select"
                 required
                 aria-required="true"
                 value={org.orgType}
                 onChange={(e) => setOrg({ ...org, orgType: e.target.value })}
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
               >
                 <option value="">— Select type —</option>
                 {ORG_TYPES.map((t) => (
@@ -723,51 +729,48 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
               </select>
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="org-ein">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="org-ein">
                 EIN (Employer Identification Number)
               </label>
-              <span className="usa-hint" id="ein-hint">Format: XX-XXXXXXX</span>
+              <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--g-ink-light)', marginBottom: '0.5rem' }} id="ein-hint">Format: XX-XXXXXXX</span>
               <input
                 id="org-ein"
-                className="usa-input"
                 type="text"
                 pattern="\d{2}-\d{7}"
                 aria-describedby="ein-hint"
                 value={org.ein}
                 onChange={(e) => setOrg({ ...org, ein: e.target.value })}
                 placeholder="XX-XXXXXXX"
-                style={{ maxWidth: '240px' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '240px', boxSizing: 'border-box' }}
               />
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="org-address">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="org-address">
                 Organization Address
               </label>
               <input
                 id="org-address"
-                className="usa-input"
                 type="text"
                 value={org.address}
                 onChange={(e) => setOrg({ ...org, address: e.target.value })}
                 placeholder="Street, City, State, ZIP"
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
               />
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="org-mission">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="org-mission">
                 Organizational Mission Statement
               </label>
               <textarea
                 id="org-mission"
-                className="usa-textarea"
                 rows={3}
                 value={org.mission}
                 onChange={(e) => setOrg({ ...org, mission: e.target.value })}
                 placeholder="Briefly describe your organization's mission and primary work."
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box', resize: 'vertical' }}
               />
             </div>
           </fieldset>
@@ -780,86 +783,81 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
           <h2 id="step2-heading" style={{ color: '#005EA2', marginTop: 0 }}>
             Step 2: Project Description
           </h2>
-          <fieldset className="usa-fieldset" style={{ border: 'none', padding: 0 }}>
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="grant-title">
+          <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="grant-title">
                 Grant / Project Title <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
               </label>
               <input
                 id="grant-title"
-                className="usa-input"
                 type="text"
                 required
                 aria-required="true"
                 value={project.grantTitle}
                 onChange={(e) => setProject({ ...project, grantTitle: e.target.value })}
                 placeholder="e.g. Black Homeownership Equity Initiative"
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
               />
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="amount-requested">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="amount-requested">
                 Amount Requested ($)
               </label>
               <input
                 id="amount-requested"
-                className="usa-input"
                 type="text"
                 inputMode="numeric"
                 value={project.amountRequested}
                 onChange={(e) => setProject({ ...project, amountRequested: e.target.value })}
                 placeholder="e.g. 250000"
-                style={{ maxWidth: '240px' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '240px', boxSizing: 'border-box' }}
               />
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="need-statement">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="need-statement">
                 Statement of Need <span aria-hidden="true" style={{ color: '#e52207' }}>*</span>
               </label>
-              <span className="usa-hint" id="need-hint">
+              <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--g-ink-light)', marginBottom: '0.5rem' }} id="need-hint">
                 Describe the problem this project addresses. You can auto-populate equity data in Step 4.
               </span>
               <textarea
                 id="need-statement"
-                className="usa-textarea"
                 rows={5}
                 aria-describedby="need-hint"
                 value={project.needStatement}
                 onChange={(e) => setProject({ ...project, needStatement: e.target.value })}
                 placeholder="Describe the community need, using data to quantify the problem."
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box', resize: 'vertical' }}
               />
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="objectives">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="objectives">
                 Project Objectives
               </label>
               <textarea
                 id="objectives"
-                className="usa-textarea"
                 rows={4}
                 value={project.objectives}
                 onChange={(e) => setProject({ ...project, objectives: e.target.value })}
                 placeholder="List measurable objectives, e.g. &#10;1. Increase homeownership by 5pp in target census tracts&#10;2. Provide financial literacy training to 200 households"
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box', resize: 'vertical' }}
               />
             </div>
 
-            <div className="usa-form-group">
-              <label className="usa-label" htmlFor="population-served">
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="population-served">
                 Population Served
               </label>
               <input
                 id="population-served"
-                className="usa-input"
                 type="text"
                 value={project.populationServed}
                 onChange={(e) => setProject({ ...project, populationServed: e.target.value })}
                 placeholder="e.g. Black homebuyers in Douglas County, NE"
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
               />
             </div>
           </fieldset>
@@ -896,17 +894,15 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
                   {item.category}
                 </h3>
                 <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '1rem', alignItems: 'start' }}>
-                  <div className="usa-form-group" style={{ margin: 0 }}>
+                  <div style={{ margin: 0 }}>
                     <label
-                      className="usa-label"
                       htmlFor={`budget-amount-${idx}`}
-                      style={{ fontSize: '0.875rem' }}
+                      style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.875rem', color: 'var(--g-ink)' }}
                     >
                       Amount ($)
                     </label>
                     <input
                       id={`budget-amount-${idx}`}
-                      className="usa-input"
                       type="text"
                       inputMode="numeric"
                       value={item.amount}
@@ -916,20 +912,18 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
                         setBudgetItems(updated);
                       }}
                       placeholder="0"
-                      style={{ maxWidth: '100%' }}
+                      style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
                     />
                   </div>
-                  <div className="usa-form-group" style={{ margin: 0 }}>
+                  <div style={{ margin: 0 }}>
                     <label
-                      className="usa-label"
                       htmlFor={`budget-just-${idx}`}
-                      style={{ fontSize: '0.875rem' }}
+                      style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.875rem', color: 'var(--g-ink)' }}
                     >
                       Justification
                     </label>
                     <input
                       id={`budget-just-${idx}`}
-                      className="usa-input"
                       type="text"
                       value={item.justification}
                       onChange={(e) => {
@@ -938,7 +932,7 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
                         setBudgetItems(updated);
                       }}
                       placeholder="Brief explanation for this budget line"
-                      style={{ maxWidth: '100%' }}
+                      style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
                     />
                   </div>
                 </div>
@@ -979,67 +973,45 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
             and the domains relevant to your project.
           </p>
 
-          <div className="usa-form-group">
-            <label className="usa-label" htmlFor="equity-geo">
-              ZIP Code (ZCTA)
+          <div style={{ marginBottom: '1.25rem' }}>
+            <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }} htmlFor="equity-geo">
+              Geography
             </label>
-            <span className="usa-hint" id="equity-geo-hint">
-              Select a Nebraska ZIP code, or leave blank for statewide data.
+            <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--g-ink-light)', marginBottom: '0.5rem' }} id="equity-geo-hint">
+              Select a geography, or leave blank for statewide data.
             </span>
-            {zctas.length > 0 ? (
-              <select
-                id="equity-geo"
-                className="usa-select"
-                aria-describedby="equity-geo-hint"
-                value={equityData.geography}
-                onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
-                style={{ maxWidth: '100%' }}
-              >
-                <option value="">— Statewide (Nebraska) —</option>
-                {zctas.map((z) => (
-                  <option key={z.code} value={z.code}>
-                    {z.name}{z.score > 0 ? ` · Equity Score: ${z.score}` : ''}
-                  </option>
+            <select
+              id="equity-geo"
+              aria-describedby="equity-geo-hint"
+              value={equityData.geography}
+              onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
+              style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box' }}
+            >
+              <optgroup label="State">
+                <option value="">Nebraska (Statewide)</option>
+              </optgroup>
+              <optgroup label="Counties">
+                {(geoOptions as { counties: { name: string; fips: string }[] }).counties.map((c) => (
+                  <option key={c.fips} value={c.name}>{c.name}</option>
                 ))}
-              </select>
-            ) : geoData.length > 0 ? (
-              <select
-                id="equity-geo"
-                className="usa-select"
-                aria-describedby="equity-geo-hint"
-                value={equityData.geography}
-                onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
-                style={{ maxWidth: '100%' }}
-              >
-                <option value="">— Statewide (Nebraska) —</option>
-                {geoData.filter((g) => g.geography_type === 'zcta').map((geo) => (
-                  <option key={geo.geography_id} value={geo.geography_id}>
-                    ZIP {geo.geography_id}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input
-                id="equity-geo"
-                className="usa-input"
-                type="text"
-                aria-describedby="equity-geo-hint"
-                value={equityData.geography}
-                onChange={(e) => setEquityData({ ...equityData, geography: e.target.value })}
-                placeholder="e.g. 68104"
-                style={{ maxWidth: '100%' }}
-              />
-            )}
+              </optgroup>
+              {zctas.length > 0 && (
+                <optgroup label="ZIP Codes">
+                  {zctas.map((z) => (
+                    <option key={z.code} value={z.code}>
+                      {z.name}{z.score > 0 ? ` · Equity Score: ${z.score}` : ''}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
           </div>
 
-          <fieldset
-            className="usa-fieldset"
-            style={{ border: 'none', padding: 0, marginTop: '1rem' }}
-          >
-            <legend className="usa-label" style={{ marginBottom: '0.5rem' }}>
+          <fieldset style={{ border: 'none', padding: 0, margin: 0, marginTop: '1rem' }}>
+            <legend style={{ display: 'block', fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9375rem', color: 'var(--g-ink)' }}>
               Policy Domains
             </legend>
-            <span className="usa-hint" id="domains-hint" style={{ display: 'block', marginBottom: '0.75rem' }}>
+            <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--g-ink-light)', marginBottom: '0.75rem' }} id="domains-hint">
               Select all domains relevant to your project.
             </span>
             <div
@@ -1047,9 +1019,8 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
               aria-describedby="domains-hint"
             >
               {DOMAINS.map((d) => (
-                <label key={d.key} className="usa-checkbox" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                <label key={d.key} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.9375rem', color: 'var(--g-ink)' }}>
                   <input
-                    className="usa-checkbox__input"
                     type="checkbox"
                     name="equity-domain"
                     value={d.key}
@@ -1061,7 +1032,7 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
                       setEquityData({ ...equityData, selectedDomains: updated });
                     }}
                   />
-                  <span className="usa-checkbox__label">{d.label}</span>
+                  <span>{d.label}</span>
                 </label>
               ))}
             </div>
@@ -1078,16 +1049,15 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
 
           <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <button
-              className="usa-button"
               type="button"
               onClick={generateNarrative}
               disabled={equityData.selectedDomains.length === 0}
+              style={{ background: 'var(--g-primary)', color: 'white', border: 'none', borderRadius: 'var(--radius-sm)', padding: '0.625rem 1.25rem', fontSize: '1rem', cursor: equityData.selectedDomains.length === 0 ? 'not-allowed' : 'pointer', fontWeight: 600, opacity: equityData.selectedDomains.length === 0 ? 0.6 : 1 }}
             >
               Generate Equity Narrative
             </button>
             {equityData.generatedNarrative && (
               <button
-                className="usa-button usa-button--outline"
                 type="button"
                 onClick={() => {
                   setProject((prev) => ({
@@ -1098,6 +1068,7 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
                   }));
                   showToast('Equity narrative copied to Step 2 — Statement of Need.');
                 }}
+                style={{ background: 'transparent', color: 'var(--g-primary)', border: '2px solid var(--g-primary)', borderRadius: 'var(--radius-sm)', padding: '0.5625rem 1.25rem', fontSize: '1rem', cursor: 'pointer', fontWeight: 600 }}
               >
                 Copy to Narrative
               </button>
@@ -1132,12 +1103,11 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
                 </span>
               </div>
               <textarea
-                className="usa-textarea"
                 rows={8}
                 value={equityData.generatedNarrative}
                 onChange={(e) => setEquityData({ ...equityData, generatedNarrative: e.target.value })}
                 aria-label="Generated equity narrative — editable"
-                style={{ maxWidth: '100%' }}
+                style={{ display: 'block', width: '100%', padding: '0.5rem 0.75rem', fontSize: '1rem', border: '1px solid var(--g-border)', borderRadius: 'var(--radius-sm)', fontFamily: 'inherit', color: 'var(--g-ink)', background: 'white', maxWidth: '100%', boxSizing: 'border-box', resize: 'vertical' }}
               />
               <p style={{ fontSize: '0.8125rem', color: '#565c65', marginTop: '0.5rem' }}>
                 You can edit the generated narrative above before exporting.
@@ -1222,20 +1192,20 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
           {/* Export buttons */}
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <button
-              className="usa-button"
               type="button"
               onClick={handleExport}
               disabled={exporting || !project.grantTitle}
               aria-busy={exporting}
+              style={{ background: 'var(--g-primary)', color: 'white', border: 'none', borderRadius: 'var(--radius-sm)', padding: '0.625rem 1.25rem', fontSize: '1rem', cursor: exporting || !project.grantTitle ? 'not-allowed' : 'pointer', fontWeight: 600, opacity: exporting || !project.grantTitle ? 0.6 : 1 }}
             >
-              {exporting ? 'Generating…' : '? Download as DOCX'}
+              {exporting ? 'Generating…' : '⬇ Download as DOCX'}
             </button>
             <button
-              className="usa-button usa-button--outline"
               type="button"
               onClick={() => window.print()}
+              style={{ background: 'transparent', color: 'var(--g-primary)', border: '2px solid var(--g-primary)', borderRadius: 'var(--radius-sm)', padding: '0.5625rem 1.25rem', fontSize: '1rem', cursor: 'pointer', fontWeight: 600 }}
             >
-              ?? Print / Save as PDF
+              🖨 Print / Save as PDF
             </button>
           </div>
 
@@ -1260,11 +1230,11 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
       >
         {step > 1 ? (
           <button
-            className="usa-button usa-button--outline"
             type="button"
             onClick={() => setStep((s) => s - 1)}
+            style={{ background: 'transparent', color: 'var(--g-primary)', border: '2px solid var(--g-primary)', borderRadius: 'var(--radius-sm)', padding: '0.5625rem 1.25rem', fontSize: '1rem', cursor: 'pointer', fontWeight: 600 }}
           >
-            ? Back
+            ← Back
           </button>
         ) : (
           <span />
@@ -1272,11 +1242,11 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
 
         {step < STEPS.length ? (
           <button
-            className="usa-button"
             type="button"
             onClick={() => setStep((s) => s + 1)}
+            style={{ background: 'var(--g-primary)', color: 'white', border: 'none', borderRadius: 'var(--radius-sm)', padding: '0.625rem 1.25rem', fontSize: '1rem', cursor: 'pointer', fontWeight: 600 }}
           >
-            Next ?
+            Next →
           </button>
         ) : (
           <span />

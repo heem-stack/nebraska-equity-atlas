@@ -23,6 +23,10 @@ const DOMAINS: { value: string; label: string }[] = [
   { value: 'housing', label: 'Housing' },
   { value: 'social_justice', label: 'Social Justice' },
   { value: 'criminal_justice', label: 'Criminal Justice' },
+  { value: 'civic', label: 'Civic Engagement' },
+  { value: 'demographics', label: 'Demographics' },
+  { value: 'zcta', label: 'ZIP Code Data' },
+  { value: 'other', label: 'Other' },
 ];
 
 interface SearchFiltersProps {
@@ -33,7 +37,7 @@ interface SearchFiltersProps {
 export default function SearchFilters({ initialGeo = '', initialTopic }: SearchFiltersProps) {
   const router = useRouter();
   const [geo, setGeo] = useState(initialGeo);
-  const [selectedRaces, setSelectedRaces] = useState<string[]>(['black', 'white']);
+  const [selectedRaces, setSelectedRaces] = useState<string[]>([]);
   const [selectedDomains, setSelectedDomains] = useState<string[]>(() => {
     if (initialTopic) {
       const matched = DOMAINS.find(d => d.value === initialTopic);

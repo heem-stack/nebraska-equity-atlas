@@ -84,6 +84,49 @@ export default function ZipSearch() {
     [params, router],
   );
 
+  /**
+   * Resolve a raw user-typed string to a geography_id before navigation.
+   * ZIP codes (5 digits) pass through unchanged. City/county names are
+   * looked up in the crosswalk so we navigate with the actual geography_id
+   * (e.g. "Omaha" → "City:Omaha", "Douglas" → "31055") instead of raw text.
+   */
+  const resolveGeoId = useCallback(
+    (query: string): string => {
+      const q = query.trim();
+      if (!q) return q;
+      if (/^\d{5}$/.test(q)) return q; // 5-digit ZIP passes through
+      if (crosswalk.length === 0) return q;
+      if (crosswalk.some(e => e.geography_id === q)) return q; // already a known ID
+      const lc = q.toLowerCase();
+      const exact = crosswalk.find(e => {
+        if (e.geography_type === 'tract' || e.geography_type === 'qct') return false;
+        return (
+          e.name.toLowerCase() === lc ||
+          (e.city_name != null && e.city_name.toLowerCase() === lc)
+        );
+      });
+      if (exact) return exact.geography_id;
+      const partial = crosswalk.find(e => {
+        if (e.geography_type === 'tract' || e.geography_type === 'qct') return false;
+        return (
+          e.name.toLowerCase().startsWith(lc) ||
+          (e.city_name != null && e.city_name.toLowerCase().startsWith(lc))
+        );
+      });
+      if (partial) return partial.geography_id;
+      const contains = crosswalk.find(e => {
+        if (e.geography_type === 'tract' || e.geography_type === 'qct') return false;
+        return (
+          e.name.toLowerCase().includes(lc) ||
+          (e.city_name != null && e.city_name.toLowerCase().includes(lc))
+        );
+      });
+      if (contains) return contains.geography_id;
+      return q;
+    },
+    [crosswalk],
+  );
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = e.target.value;
     setVal(v);
@@ -97,7 +140,7 @@ export default function ZipSearch() {
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!open || suggestions.length === 0) {
-      if (e.key === 'Enter') go(val);
+      if (e.key === 'Enter') go(resolveGeoId(val));
       return;
     }
     if (e.key === 'ArrowDown') {
@@ -113,7 +156,7 @@ export default function ZipSearch() {
         setVal(getNavigationId(entry));
         go(getNavigationId(entry));
       } else {
-        go(val);
+        go(resolveGeoId(val));
       }
     } else if (e.key === 'Escape') {
       setOpen(false);
@@ -150,7 +193,7 @@ export default function ZipSearch() {
           aria-activedescendant={selectedIndex >= 0 ? `geo-opt-${selectedIndex}` : undefined}
           aria-expanded={open}
         />
-        <button className="zip-search__btn" onClick={() => go(val)}>
+        <button className="zip-search__btn" onClick={() => go(resolveGeoId(val))}>
           Search
         </button>
 
