@@ -107,8 +107,10 @@ type RawRow = {
   indicator: string;
   indicator_id: string;
   year: number | string;
-  race_code: string;
-  race_label: string;
+  race_code?: string;
+  race_label?: string;
+  raceth?: string;        // ZCTA files use raceth instead of race_code
+  raceth_label?: string;  // ZCTA files use raceth_label instead of race_label
   geo_type: string;
   GEO_NAME: string;
   geo_code_long: string;
@@ -344,9 +346,9 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     measure: raw.measure || undefined,
     domain,
     geography_id: raw.geo_code_long,
-    race_group: raw.race_label
-      ? normalizeRace(raw.race_label)
-      : normalizeRace(raw.race_code),
+    race_group: (raw.race_label || raw.raceth_label)
+      ? normalizeRace(raw.race_label || raw.raceth_label || '')
+      : normalizeRace(raw.race_code || raw.raceth || ''),
     value:
       val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
     year: yr ?? 0,
