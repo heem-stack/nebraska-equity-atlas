@@ -139,11 +139,36 @@ export default function NebraskaMap() {
             },
           });
 
-          // ZIP click handler: navigate to /results?geo=ZCTA&geoType=zcta
-          map.on('click', 'zip-fill', (e) => {
-            if (!e.features?.length) return;
-            const zcta = e.features[0].properties?.ZCTA5CE20;
-            if (zcta) router.push('/results?geo=' + encodeURIComponent(zcta) + '&geoType=zcta');
+          // Combined click handler: ZIP takes priority over county (more specific geography).
+          // Using queryRenderedFeatures prevents both layer handlers firing when county polygons
+          // cover the same point as ZIP polygons — which always caused county to win.
+          map.on('click', (e) => {
+            if (!map) return;
+            const features = map.queryRenderedFeatures(e.point, { layers: ['zip-fill', 'county-fill'] });
+            if (!features.length) return;
+            // Prefer ZIP (more specific geography) over county
+            const zipFeature = features.find((f) => f.layer.id === 'zip-fill');
+            if (zipFeature) {
+              const zcta = zipFeature.properties?.ZCTA5CE20;
+              if (zcta) {
+                e.originalEvent.stopPropagation();
+                router.push('/results?geo=' + encodeURIComponent(zcta) + '&geoType=zcta');
+              }
+              return;
+            }
+            // Fall back to county
+            const countyFeature = features.find((f) => f.layer.id === 'county-fill');
+            if (countyFeature) {
+              const fips = countyFeature.properties?.FIPS;
+              const name = countyFeature.properties?.NAMELSAD || countyFeature.properties?.NAME;
+              if (fips) {
+                e.originalEvent.stopPropagation();
+                router.push(`/results?geo=${encodeURIComponent(fips)}&geoType=county`);
+              } else if (name) {
+                e.originalEvent.stopPropagation();
+                router.push(`/results?geo=${encodeURIComponent(name)}&geoType=county`);
+              }
+            }
           });
 
           map.on('mouseenter', 'zip-fill', () => {
@@ -180,17 +205,6 @@ export default function NebraskaMap() {
             map.getCanvas().style.cursor = '';
           });
 
-          map.on('click', 'county-fill', (e) => {
-            const fips = e.features?.[0]?.properties?.FIPS;
-            const name = e.features?.[0]?.properties?.NAMELSAD || e.features?.[0]?.properties?.NAME;
-            if (fips) {
-              // FIPS code matches geo_code_long suffix in results data (e.g. "31055")
-              router.push(`/results?geo=${encodeURIComponent(fips)}&geoType=county`);
-            } else if (name) {
-              // Fallback: resolveGeoParam() in ResultsClient handles name→FIPS via crosswalk
-              router.push(`/results?geo=${encodeURIComponent(name)}&geoType=county`);
-            }
-          });
         });
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Map failed to load');

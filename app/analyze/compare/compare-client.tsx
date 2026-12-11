@@ -19,7 +19,10 @@ const DOMAIN_OPTIONS = [
   { value: 'social_justice', label: 'Social Justice' },
 ];
 
-interface Props { data: IndicatorRow[] }
+interface Props {
+  data: IndicatorRow[];
+  geoNames?: Record<string, string>;
+}
 
 function normalizeRaceCode(r: string): string {
   if (r === 'B' || r === 'BLA') return 'black';
@@ -32,18 +35,22 @@ function normalizeRaceCode(r: string): string {
   return r.toLowerCase();
 }
 
-export default function CompareClient({ data }: Props) {
+export default function CompareClient({ data, geoNames = {} }: Props) {
   const [geoA, setGeoA] = useState('');
   const [geoB, setGeoB] = useState('');
   const [domain, setDomain] = useState('');
   const [selectedIndicator, setSelectedIndicator] = useState('');
 
+  function getGeoName(id: string): string {
+    return geoNames[id] ?? id;
+  }
+
   // Unique geography IDs in the data
   const geoIds = useMemo(() => {
     const set = new Set<string>();
     for (const r of data) if (r.geography_id) set.add(r.geography_id);
-    return Array.from(set).sort();
-  }, [data]);
+    return Array.from(set).sort((a, b) => getGeoName(a).localeCompare(getGeoName(b)));
+  }, [data, geoNames]);
 
   // Indicators available for selected domain
   const indicators = useMemo(() => {
@@ -105,7 +112,7 @@ export default function CompareClient({ data }: Props) {
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
           >
             <option value="">— select —</option>
-            {geoIds.map((g) => <option key={g} value={g}>{g}</option>)}
+            {geoIds.map((g) => <option key={g} value={g}>{getGeoName(g)}</option>)}
           </select>
         </div>
         <div>
@@ -116,7 +123,7 @@ export default function CompareClient({ data }: Props) {
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
           >
             <option value="">— select —</option>
-            {geoIds.map((g) => <option key={g} value={g}>{g}</option>)}
+            {geoIds.map((g) => <option key={g} value={g}>{getGeoName(g)}</option>)}
           </select>
         </div>
       </div>
@@ -125,13 +132,17 @@ export default function CompareClient({ data }: Props) {
       {selectedIndicator && (geoA || geoB) ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', flexWrap: 'wrap' }}>
           <div>
-            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>{geoA || '(none selected)'}</h3>
+            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>
+              {geoA ? getGeoName(geoA) : '(none selected)'}
+            </h3>
             {geoA && valuesA.length > 0
               ? <RaceComparisonChart values={valuesA} indicatorLabel={indicatorLabel} />
               : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
           </div>
           <div>
-            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>{geoB || '(none selected)'}</h3>
+            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>
+              {geoB ? getGeoName(geoB) : '(none selected)'}
+            </h3>
             {geoB && valuesB.length > 0
               ? <RaceComparisonChart values={valuesB} indicatorLabel={indicatorLabel} />
               : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
@@ -152,7 +163,7 @@ export default function CompareClient({ data }: Props) {
             <table style={{ borderCollapse: 'collapse', fontSize: 12, width: '100%' }}>
               <thead>
                 <tr style={{ borderBottom: '2px solid #dfe1e2' }}>
-                  {['Race', geoA, geoB, 'Difference'].map((h) => (
+                  {['Race', getGeoName(geoA), getGeoName(geoB), 'Difference'].map((h) => (
                     <th key={h} style={{ textAlign: 'left', padding: '4px 8px', color: '#71767a' }}>{h}</th>
                   ))}
                 </tr>

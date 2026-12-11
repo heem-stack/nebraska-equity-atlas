@@ -6,7 +6,7 @@ type RawRow = {
   indicator?: string;
   indicator_id?: string;
   year?: number | string;
-  raceth?: string;
+  race_code?: string;
   geo_code_long?: string;
   value?: number | string | null;
 };
@@ -63,6 +63,15 @@ const FILE_DOMAIN_MAP: Record<string, string> = {
   '/data/geo_indicators_health_wonder_mortality.json': 'health',
   '/data/geo_indicators_health_brfss.json': 'health',
   '/data/geo_indicators_economics_commute_disability.json': 'economics',
+  // BUG-DL1: files present on disk and in results-client but previously missing from downloads
+  '/data/geo_indicators_zcta_income_allrace.json': 'economics',
+  '/data/geo_indicators_health_nchs_mortality.json': 'health',
+  '/data/geo_indicators_workforce.json': 'economics',
+  '/data/geo_indicators_zcta_comprehensive.json': 'zcta',
+  '/data/geo_indicators_health_cdc_expanded.json': 'health',
+  '/data/geo_indicators_civic.json': 'civic',
+  '/data/geo_indicators_county_allrace.json': 'other',
+  '/data/geo_indicators_city.json': 'other',
 };
 
 function getRowDomain(file: string, indicatorId: string): string {
@@ -84,7 +93,7 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
     indicator_name: formatLabel(id),
     domain,
     geography_id: raw.geo_code_long ?? '',
-    race_group: raw.raceth ?? '',
+    race_group: raw.race_code ?? '',
     value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
   };
@@ -343,6 +352,12 @@ export default function DownloadsClient() {
             : `↓ Download ${filtered.length} indicator${filtered.length !== 1 ? 's' : ''} · ${filteredRowCount.toLocaleString()} rows`}
         </button>
       </div>
+
+      {/* Data quality note */}
+      <p style={{ fontSize: '0.82rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-4)', marginBottom: 0 }}>
+        <strong>Data quality note:</strong> Data suppressed for groups with &lt;10 observations.
+        Rate ratios unavailable when denominator is &lt;1%.
+      </p>
 
       {/* Indicator table */}
       <div className="gov-table-wrap" style={{ marginTop: 'var(--space-6)' }}>

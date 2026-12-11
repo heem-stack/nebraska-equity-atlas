@@ -2,10 +2,37 @@
 import Breadcrumb from '@/components/breadcrumb';
 import HelpClient from '@/components/help-client';
 
-export const metadata = {
-  title: 'Help · Nebraska Equity Atlas',
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Help Center — How to Use Nebraska Equity Atlas',
   description:
-    'Help center for Nebraska Equity Atlas. Learn how to search, filter, download data, analyze equity gaps, and use the Grant Builder.',
+    'Help center for Nebraska Equity Atlas. Learn how to search equity data, filter by race and geography, download datasets, analyze racial disparities, and build grant needs statements.',
+  keywords: [
+    'Nebraska equity atlas help',
+    'how to use Nebraska equity data',
+    'Nebraska equity atlas guide',
+    'Nebraska race data tutorial',
+    'equity atlas methodology',
+    'Nebraska equity data sources',
+  ],
+  openGraph: {
+    title: 'Help Center — Nebraska Equity Atlas',
+    description:
+      'Learn how to search, filter, download, and analyze racial equity data for Nebraska using the Nebraska Equity Atlas.',
+    type: 'website',
+    url: 'https://neequityatlas.com/help',
+    siteName: 'Nebraska Equity Atlas',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Help Center — Nebraska Equity Atlas',
+    description: 'Learn how to use Nebraska Equity Atlas to explore racial equity data.',
+  },
+  alternates: {
+    canonical: 'https://neequityatlas.com/help',
+  },
 };
 
 const stats = getHomeStats();

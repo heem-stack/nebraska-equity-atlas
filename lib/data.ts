@@ -1,7 +1,7 @@
 ﻿import homeStatsData from '@/public/data/home_stats.json';
 import canonicalAllraceData from '@/public/data/canonical_extended_allrace.json';
 import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
-import legislationData from '@/public/data/legislation_bills.json';
+import legislationData from '@/public/data/legislation_bills_v2.json';
 import type { HomeStats, IndicatorRow, Bill } from '@/lib/types';
 
 export type GeoCrosswalkEntry = {
@@ -131,35 +131,52 @@ export function getHomeStats(): HomeStats {
   };
 }
 
-// ─── SCHEMA-BUG-1: canonical_extended_allrace.json normalization ──────────────
+// ─── BUG-SCHEMA-4: canonical_extended_allrace normalization ──────────────────
+// JSON rows omit geography_id (always state-level NE), race_group (must be
+// derived from race_code/race_label), and year (must be extracted from
+// vintage_year which may be a float like 2024.0 or a string like "2024").
+
+function extractYear(vintage_year: number | string | null | undefined): number {
+  if (typeof vintage_year === 'number') return Math.round(vintage_year);
+  if (typeof vintage_year === 'string') {
+    const n = parseInt(vintage_year, 10);
+    return isNaN(n) ? 0 : n;
+  }
+  return 0;
+}
+
+function normalizeAllraceRow(r: RawAllraceRow, rateRatios: Map<string, number>): IndicatorRow {
+  return {
+    indicator_id:    r.indicator_id,
+    domain:          r.domain,
+    geography_id:    'NE',                                 // JSON rows are state-level; field absent in source
+    race_group:      mapRaceCode(r.race_code, r.race_label), // derived from race_code + race_label
+    race_code:       r.race_code,
+    race_label:      r.race_label,
+    value:           r.value,
+    year:            extractYear(r.vintage_year),          // handles float, string, null
+    vintage_year:    r.vintage_year ?? null,
+    label:           r.label,
+    unit:            r.unit,
+    vintage:         r.vintage,
+    source_file:     r.source_file,
+    geography_level: r.geography_level ?? 'state',
+    suppressed:      r.value === null,
+    rate_ratio:      rateRatios.get(r.indicator_id),
+  };
+}
+
 export function getAllRaceRows(): IndicatorRow[] {
   const raw = canonicalAllraceData as unknown as RawAllraceRow[];
   const rateRatios = computeRateRatios(raw);
-  return raw.map((r): IndicatorRow => ({
-    indicator_id: r.indicator_id,
-    domain:         r.domain,
-    geography_id:   'NE',
-    race_group:     mapRaceCode(r.race_code, r.race_label),
-    race_code:      r.race_code,
-    race_label:     r.race_label,
-    value:          r.value,
-    year:           typeof r.vintage_year === 'number' ? Math.round(r.vintage_year) : 0,
-    vintage_year:   r.vintage_year ?? null,
-    label:          r.label,
-    unit:           r.unit,
-    vintage:        r.vintage,
-    source_file:    r.source_file,
-    geography_level: r.geography_level ?? 'state',
-    suppressed:     r.value === null,
-    rate_ratio:     rateRatios.get(r.indicator_id),
-  }));
+  return raw.map((r) => normalizeAllraceRow(r, rateRatios));
 }
 
 export function getGeoCrosswalk(): GeoCrosswalkEntry[] {
   return geoCrosswalkData as unknown as GeoCrosswalkEntry[];
 }
 
-// ─── legislation_bills.json actual pipeline schema ───────────────────────────
+// ─── legislation_bills_v2.json actual pipeline schema ──────────────────────────
 // File uses raw pipeline fields: bill_id, body, equity_keyword, keywords, description
 type RawBill = {
   bill_id: string;
@@ -175,6 +192,10 @@ type RawBill = {
   equity_keyword: string;   // "True" / "False"
   keywords: string;         // comma-separated keyword string
   url: string;
+  // v2 structured domain fields (equity_domain is UI label, equity_domains is array)
+  equity_domain?: string;
+  equity_domains?: string[];
+  domain_confidence?: number;
   // legacy transformed fields (may not exist in raw pipeline output)
   id?: string;
   number?: string;
@@ -202,7 +223,27 @@ function mapStatusCode(code: string): string {
   }
 }
 
-function inferDomains(keywordsRaw: string, existing?: string[]): string[] {
+// v2 JSON equity_domain values → canonical slugs used in the UI
+const V2_DOMAIN_TO_CANONICAL: Record<string, string> = {
+  'Criminal Justice': 'social_justice',
+  'Social Justice':   'social_justice',
+  'Economics':        'economics',
+  'Economic Security':'economics',
+  'Health':           'health',
+  'Education':        'education',
+  'Housing':          'economics',
+  'Workforce':        'workforce',
+  'Demographics':     'demographic',
+};
+
+function inferDomains(keywordsRaw: string, existing?: string[], equityDomains?: string[]): string[] {
+  // Use structured v2 equity_domains when available — most reliable source
+  if (equityDomains && equityDomains.length > 0) {
+    const mapped = equityDomains
+      .map((d) => V2_DOMAIN_TO_CANONICAL[d] ?? d.toLowerCase().replace(/[^a-z]+/g, '_'))
+      .filter(Boolean);
+    if (mapped.length > 0) return mapped;
+  }
   if (existing && existing.length > 0) return existing;
   const kw = (keywordsRaw ?? '').toLowerCase();
   const domains: string[] = [];
@@ -217,19 +258,24 @@ function inferDomains(keywordsRaw: string, existing?: string[]): string[] {
 export function getLegislationBills(): Bill[] {
   return (legislationData as unknown as RawBill[])
     .map((b): Bill => ({
-      id:         b.id ?? b.bill_id,
-      number:     b.number ?? b.bill_number ?? '',
-      title:      b.title,
-      session:    b.session || 'Nebraska Legislature 2025-2026',
-      status:     b.equity_flag !== undefined
-                    ? b.status
-                    : mapStatusCode(b.status),
-      domains:    inferDomains(b.keywords_raw ?? b.keywords ?? '', b.domains),
-      summary:    b.summary ?? b.description ?? b.title,
-      introduced: b.introduced ?? b.status_date ?? '',
-      sponsor:    b.sponsor ?? '',
-      chamber:    b.chamber ?? (b.body === 'L' ? 'Legislature' : (b.body ?? '')),
-      lastAction: b.last_action,
+      id:            b.id ?? b.bill_id,
+      number:        b.number ?? b.bill_number ?? '',
+      title:         b.title,
+      description:   b.description || b.title,
+      session:       b.session || 'Nebraska Legislature 2025-2026',
+      status:        b.equity_flag !== undefined
+                       ? b.status
+                       : mapStatusCode(b.status),
+      domains:       inferDomains(b.keywords_raw ?? b.keywords ?? '', b.domains, b.equity_domains),
+      summary:       b.summary ?? b.description ?? b.title,
+      introduced:    b.introduced ?? b.status_date ?? '',
+      sponsor:       b.sponsor ?? '',
+      chamber:       b.chamber ?? (b.body === 'L' ? 'Legislature' : (b.body ?? '')),
+      lastAction:    b.last_action,
+      equity_domain: b.equity_domain,
+      equity_flagged:(b.domain_confidence ?? 0) >= 0.8,
+      equity_keyword: b.equity_keyword === 'True',
+      url:           b.url || '',
     }));
 }
 

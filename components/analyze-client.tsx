@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import DOMPurify from 'dompurify';
 import supplementalData from '@/public/data/analyze_supplemental_data.json';
+import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
 
 type CanSummary = { indicatorId: string; domain: string; black: number; white: number; rr: number; year?: number };
 
@@ -63,15 +64,39 @@ function wrap(...items: string[]): string {
   return `<div class="az-result">${items.join('')}</div>`;
 }
 
+type HP2030Entry = { target: number; year: number; objective_id: string; direction: string; benchmark_type: string; applies_to: string };
+function bmk(key: string, unit = '%'): string {
+  const b = (HP2030_RAW as unknown as Record<string, HP2030Entry>)[key];
+  if (!b) return '';
+  const dir = b.direction === 'decrease' ? '↓' : '↑';
+  return `<div class="az-cite" style="border-left:3px solid #0071BC;margin-top:4px"><strong>HP2030 Target (${b.objective_id}):</strong> ${dir} ${b.target}${unit} by ${b.year}</div>`;
+}
+const IND_BENCHMARK: Record<string, string> = {
+  'acs5_2024.uninsured': 'health.acs_ne_uninsured_black_vs_white_nh_2023',
+  'acs5_2024.poverty_rate': 'economics.acs_ne_poverty_rate_black_vs_white_2023',
+};
+
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
 
-interface Props { data: IndicatorRow[]; toolData: ToolDataMap; zctaGaps: Record<string, number> }
+interface Props { data: IndicatorRow[]; toolData: ToolDataMap; zctaGaps: Record<string, number>; defaultDomain?: string }
 
-export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
+const INDICATOR_LABELS: Record<string, string> = {
+  'PH_2': 'Health Outcomes Score',
+  'HMDA_DENY_B': 'Mortgage Denial Rate (Black)',
+  'EMP_UNEMP': 'Unemployment Rate',
+  'acs5_2024.uninsured': 'Uninsured Rate',
+  'acs5_2024.poverty': 'Poverty Rate',
+  'acs5_2024.bachelors_or_higher': "Bachelor's Degree or Higher",
+  'acs5_2024.homeownership': 'Homeownership Rate',
+  'acs5_2024.median_household_income': 'Median Household Income',
+  'health.allcause_mortality_age_adjusted': 'All-Cause Mortality (Age-Adjusted)',
+};
+
+export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain = 'all' }: Props) {
   const [outputs, setOutputs] = useState<Record<string, string>>({});
   const [inputs, setInputs] = useState<Record<string, string>>({});
-  const [domain, setDomain] = useState('all');
+  const [domain, setDomain] = useState(defaultDomain);
 
   const canMap = useMemo(() => buildCanMap(data), [data]);
 
@@ -145,6 +170,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
       rr != null && mortality.white != null ? row('flag-red', 'Excess Deaths (NE, est.)', `${Math.round((mortality.black - mortality.white) * 74 / 100000)} excess deaths/yr (Black pop. ~74K)`) : '',
       row('flag-gold', 'County Context', `${county} County — urban concentration amplifies health inequity`),
       cite('Source: CDC WONDER All-Cause Mortality 2020-2024 (NE); HP2030 baseline.'),
+      bmk('health.life_expectancy_tract_min', ' yrs'),
     ));
   }
 
@@ -156,12 +182,13 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
     const lw = (c.rr ?? 1) < 1;
     const cls = rrClass(c.rr ?? 1, lw);
     out('ph2', wrap(
-      row('', 'Indicator', indId.replace(/_/g, ' ').replace(/\b\w/g, x => x.toUpperCase())),
+      row('', 'Indicator', INDICATOR_LABELS[indId] ?? indId.replace(/_/g, ' ').replace(/\b\w/g, x => x.toUpperCase())),
       row(cls, 'Black Value', fmt(c.black)),
       row('', 'White Value', fmt(c.white)),
       row(cls, 'Rate Ratio (Black/White)', (c.rr ?? 0).toFixed(3)),
       row(cls, 'Disparity Classification', dispFlag(c.rr ?? 1, lw)),
       cite('Source: ACS 2019-2023 5-year estimates. Vintage: 2023.'),
+      bmk(IND_BENCHMARK[indId] ?? ''),
     ));
   }
 
@@ -177,6 +204,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
       row('flag-gold', 'Black Medicaid Enrollee Share', `${medicaid_black}% (vs ~5% Black population share)`),
       row('', 'Black Medicaid Overrepresentation', `${(medicaid_black / 5).toFixed(1)}x population share`),
       cite('Source: ACS 2019-2023 5-year (B27020) + KFF Medicaid Race NE 2024.'),
+      bmk('health.acs_ne_uninsured_black_vs_white_nh_2023'),
     ));
   }
 
@@ -191,6 +219,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
       row('', 'White Uninsured Rate', `${fmt(r.white)}%`),
       row('flag-gold', 'Access Gap', `${(r.black / (r.white ?? r.black)).toFixed(2)}x higher uninsurance barrier in ${county}`),
       cite('Source: HRSA HPSA 2024 + ACS 2019-2023. County mental health data requires SAMHSA API.'),
+      bmk('health.acs_ne_uninsured_black_vs_white_nh_2023'),
     ));
   }
 
@@ -207,6 +236,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
       row('', 'Black Poverty Rate', `${pov_b} ${pov_rr}`),
       row('flag-red', 'Composite Env. Burden Score', 'High — food access + poverty intersection'),
       cite('Source: USDA FARA 2019 (LILA); ACS 2019-2023.'),
+      bmk('health.usda_lila_black_share'),
     ));
   }
 
@@ -258,7 +288,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
   // ── UP-4: Displacement Risk Score ─────────────────────────────────────────
   function runUP4() {
     const zip = inp('up4-zip', '68104');
-    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
+    const hmda = cv('economics.hmda_home_purchase_denial_race_2024');
     const mv = cv('acs5_2024.median_home_value');
     const zipScore: number | undefined = zip ? zctaGaps[zip] : undefined;
     const hasScore = zipScore !== undefined && zipScore > 0;
@@ -429,7 +459,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
 
   // ── EC-3: Business Formation Gap ──────────────────────────────────────────
   function runEC3() {
-    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
+    const hmda = cv('economics.hmda_home_purchase_denial_race_2024');
     const ratio = hmda ? (hmda.black / (hmda.white || hmda.black)).toFixed(2) : null;
     const ec3 = supplementalData['EC-3']; // ABS 2022
     out('ec3', wrap(
@@ -448,7 +478,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
   // ── EC-4: Credit Access Disparity (HMDA) ──────────────────────────────────
   function runEC4() {
     const yr = parseInt(inp('ec4-year', '2024'));
-    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
+    const hmda = cv('economics.hmda_home_purchase_denial_race_2024');
     const homeown = cv('acs5_2024.homeownership');
     if (!hmda) { out('ec4', `<span class="out-placeholder">No HMDA data for ${yr}.</span>`); return; }
     const ratio = hmda.white ? (hmda.black / hmda.white).toFixed(2) : 'N/A';
@@ -620,7 +650,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
   function runCL2() {
     const type = inp('cl2-type', 'All');
     const jj = cv('social_justice.juvenile_placement_race_share');
-    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
+    const hmda = cv('economics.hmda_home_purchase_denial_race_2024');
     const items: string[] = [];
     if (type === 'Employment' || type === 'All') {
       if (neocCharges.length > 0) {
@@ -654,7 +684,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps }: Props) {
   function runCL3() {
     const zip = inp('cl3-zip', '68104');
     const homeown = cv('acs5_2024.homeownership');
-    const hmda = cv('economics.hmda_ne_2023_denial_rate_black_vs_white');
+    const hmda = cv('economics.hmda_home_purchase_denial_race_2024');
     const alice = cv('alice.pct_below_alice_threshold');
     out('cl3', wrap(
       homeown

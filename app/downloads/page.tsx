@@ -2,10 +2,38 @@
 import DownloadsClient from '@/components/downloads-client';
 import downloadsMeta from '@/public/data/downloads_meta.json';
 
-export const metadata = {
-  title: 'Downloads · Nebraska Equity Atlas',
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Download Nebraska Race & Equity Data — CSV & JSON Datasets',
   description:
-    'Download Nebraska equity indicators in CSV or JSON format across economics, education, health, housing, and more.',
+    'Download free Nebraska racial equity datasets in CSV or JSON format. 100+ indicators across economics, education, health, housing, and social justice. Data sourced from ACS, BLS, CDC, HUD, and FBI UCR.',
+  keywords: [
+    'download Nebraska equity data',
+    'Nebraska race data CSV download',
+    'Nebraska racial equity dataset',
+    'Nebraska health disparity data download',
+    'Nebraska equity indicators CSV',
+    'free Nebraska race statistics',
+    'Nebraska public data download',
+  ],
+  openGraph: {
+    title: 'Download Nebraska Race & Equity Data — CSV & JSON',
+    description:
+      'Free Nebraska racial equity datasets in CSV or JSON format. 100+ indicators across economics, education, health, housing, and social justice.',
+    type: 'website',
+    url: 'https://neequityatlas.com/downloads',
+    siteName: 'Nebraska Equity Atlas',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Download Nebraska Race & Equity Data — CSV & JSON',
+    description: 'Free Nebraska racial equity datasets. 100+ indicators across health, economics, education, and housing.',
+  },
+  alternates: {
+    canonical: 'https://neequityatlas.com/downloads',
+  },
 };
 
 const DOMAIN_LABELS: Record<string, string> = {

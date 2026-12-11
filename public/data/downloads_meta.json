@@ -1,7 +1,7 @@
 {
   "totalRows": 288595,
   "totalIndicators": 293,
-  "totalDomains": 9,
+  "totalDomains": 10,
   "indicators": [
     {
       "id": "acs_racial_composition_zcta",
@@ -1492,7 +1492,9 @@
       "/data/geo_indicators_economics__unbanked_households.json",
       "/data/geo_indicators_economics__snap_takeup.json",
       "/data/geo_indicators_economics__quarterly_earnings_qwi.json",
-      "/data/geo_indicators_economics_commute_disability.json"
+      "/data/geo_indicators_economics_commute_disability.json",
+      "/data/geo_indicators_zcta_income_allrace.json",
+      "/data/geo_indicators_workforce.json"
     ],
     "education": [
       "/data/geo_indicators_education.json",
@@ -1500,18 +1502,23 @@
       "/data/geo_indicators_education_expanded.json"
     ],
     "other": [
-      "/data/geo_indicators_other.json"
+      "/data/geo_indicators_other.json",
+      "/data/geo_indicators_county_allrace.json",
+      "/data/geo_indicators_city.json"
     ],
     "zcta": [
       "/data/geo_indicators_zcta.json",
       "/data/geo_indicators_zcta_economics.json",
       "/data/geo_indicators_zcta_housing.json",
-      "/data/geo_indicators_zcta_indicators.json"
+      "/data/geo_indicators_zcta_indicators.json",
+      "/data/geo_indicators_zcta_comprehensive.json"
     ],
     "health": [
       "/data/geo_indicators_health_expanded.json",
       "/data/geo_indicators_health_wonder_mortality.json",
-      "/data/geo_indicators_health_brfss.json"
+      "/data/geo_indicators_health_brfss.json",
+      "/data/geo_indicators_health_nchs_mortality.json",
+      "/data/geo_indicators_health_cdc_expanded.json"
     ],
     "criminal_justice": [
       "/data/geo_indicators_criminal_justice.json"
@@ -1520,6 +1527,9 @@
       "/data/geo_indicators_demographics_part1.json",
       "/data/geo_indicators_demographics_part2.json",
       "/data/geo_indicators_demographics_part3.json"
+    ],
+    "civic": [
+      "/data/geo_indicators_civic.json"
     ]
   }
 }

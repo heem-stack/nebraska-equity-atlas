@@ -23,27 +23,65 @@ import { getIndicatorDirection } from '@/lib/indicator-directions';
 const DOMAIN_LABELS: Record<string, string> = {
   health: 'Health',
   economics: 'Economics',
+  economic: 'Economic',
   education: 'Education',
   housing: 'Housing',
   social_justice: 'Social Justice',
   criminal_justice: 'Criminal Justice',
   demographics: 'Demographics',
+  workforce: 'Workforce',
+  civic: 'Civic',
+  infrastructure: 'Infrastructure',
   zcta: 'ZIP Code',
   other: 'Other',
+  all: 'All Domains',
 };
 
-/** Map lowercase data raceth_labels + URL slugs → canonical race_group keys */
+/** Map lowercase data race_labels + URL slugs → canonical race_group keys */
 const RACE_ALIASES: Record<string, string> = {
-  // Data raceth_label (lowercased) → canonical key (matches RACE_COLORS)
+  // Black variants (BUG-RACE-NORM-1)
+  'black, non-hispanic': 'black',
+  'black alone': 'black',
+  'black or african american': 'black',
+  'african american': 'black',
+  'black/african american': 'black',
+  // White variants (BUG-RACE-NORM-1)
+  'white, non-hispanic': 'white',
+  'white alone': 'white',
+  'white alone, not hispanic': 'white',
+  'white, not hispanic': 'white',
+  'non-hispanic white': 'white',
+  // Hispanic variants (BUG-RACE-NORM-1)
+  'hispanic or latino': 'hispanic',
+  'hispanic, all races': 'hispanic',
+  'hispanic': 'hispanic',
+  'latinx': 'hispanic',
   'latino': 'hispanic',
-  'asian american': 'asian',
-  'native american': 'aian',
+  'latina': 'hispanic',
+  'latin american': 'hispanic',
+  // AIAN variants (BUG-RACE-NORM-1)
+  'american indian and alaska native': 'aian',
+  'aian alone': 'aian',
   'american indian': 'aian',
   'american indian/alaska native': 'aian',
+  'native american': 'aian',
+  'alaska native': 'aian',
+  // Asian variants (BUG-RACE-NORM-1)
+  'asian alone': 'asian',
+  'asian or pacific islander': 'asian',
+  'asian american': 'asian',
+  // NHPI variants (BUG-RACE-NORM-1)
+  'native hawaiian and other pacific islander': 'nhpi',
+  'nhpi alone': 'nhpi',
   'pacific islander': 'nhpi',
   'native hawaiian': 'nhpi',
   'native hawaiian/pacific islander': 'nhpi',
+  // Multiracial variants (BUG-RACE-NORM-1)
+  'two or more races': 'multiracial',
+  'multiracial': 'multiracial',
   'mixed/other': 'multiracial',
+  'two or more': 'multiracial',
+  'multiple races': 'multiracial',
   // URL slug aliases
   'native': 'aian',
 };
@@ -69,8 +107,8 @@ type RawRow = {
   indicator: string;
   indicator_id: string;
   year: number | string;
-  raceth: string;
-  raceth_label: string;
+  race_code: string;
+  race_label: string;
   geo_type: string;
   GEO_NAME: string;
   geo_code_long: string;
@@ -121,7 +159,7 @@ type ViewMode = 'table' | 'forest';
 
 // ─── Data files ───────────────────────────────────────────────────────────────
 
-type FileEntry = { url: string; domain: string; domainFn?: (r: RawRow) => string };
+type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r: RawRow) => string };
 
 const ALL_DATA_FILES: FileEntry[] = [
   {
@@ -176,6 +214,24 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_demographics_part1.json', domain: 'demographics' },
   { url: '/data/geo_indicators_demographics_part2.json', domain: 'demographics' },
   { url: '/data/geo_indicators_demographics_part3.json', domain: 'demographics' },
+  // ALL_DATA_FILES additions — previously unwired files verified to exist in public/data/
+  { url: '/data/geo_indicators_county_allrace.json', geoType: 'county', domain: 'all' },
+  { url: '/data/geo_indicators_city.json', geoType: 'city', domain: 'all' },
+  { url: '/data/geo_indicators_zcta_comprehensive.json', geoType: 'ZCTA', domain: 'all' },
+  { url: '/data/geo_indicators_health_cdc_expanded.json', geoType: 'county', domain: 'health' },
+  { url: '/data/geo_indicators_civic.json', geoType: 'county', domain: 'civic' },
+  // Pipeline staging files wired 2026-12-10
+  { url: '/data/geo_indicators_staging_health.json', domain: 'health' },
+  { url: '/data/geo_indicators_staging_economic.json', domain: 'economics' },
+  { url: '/data/geo_indicators_staging_housing.json', domain: 'housing' },
+  {
+    url: '/data/geo_indicators_staging_edu_crim.json',
+    domain: 'education',
+    domainFn: (r: RawRow) =>
+      r.indicator_id?.startsWith('criminal_justice.') ? 'criminal_justice' : 'education',
+  },
+  { url: '/data/geo_indicators_staging_demographics.json', domain: 'demographics' },
+  { url: '/data/geo_indicators_tract.json', domain: 'all' },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -183,6 +239,37 @@ const ALL_DATA_FILES: FileEntry[] = [
 function normalizeRace(raw: string): string {
   const lower = raw.toLowerCase().trim();
   return RACE_ALIASES[lower] ?? lower;
+}
+
+/** BUG-GEOTYPE-1 + BUG-MAP-2: Map numeric geo_type codes OR string slug names →
+ *  canonical forms, case-insensitive. Handles both IPUMS numeric codes ('4'→'county')
+ *  and URL slug case mismatches ('zcta'/'ZCTA'→'ZCTA'). */
+function normalizeGeoType(raw: string): string {
+  const map: Record<string, string> = {
+    // Numeric codes from IPUMS/data files
+    '1': 'national',
+    '2': 'state',
+    '4': 'county',
+    '7': 'ZCTA',
+    // String slug canonicalization (BUG-MAP-2)
+    zcta: 'ZCTA',
+    zip: 'ZCTA',
+    county: 'county',
+    city: 'city',
+    tract: 'tract',
+    place: 'place',
+    msa: 'msa',
+    national: 'national',
+    state: 'state',
+  };
+  return map[raw.toLowerCase()] ?? raw;
+}
+
+/** COVERAGE-BUG-4: Strip IPUMS 16-char geo_code_long to 5-char FIPS/ZCTA for matching. */
+function normalizeGeoCode(code: string): string {
+  if (!code) return code;
+  // IPUMS extended codes are 16 chars; last 5 are the actual FIPS/ZCTA
+  return code.length > 10 ? code.slice(-5) : code;
 }
 
 /** STAT-BUG-1: Infer a comparable unit dimension from measure + indicator_id.
@@ -257,9 +344,9 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     measure: raw.measure || undefined,
     domain,
     geography_id: raw.geo_code_long,
-    race_group: raw.raceth_label
-      ? normalizeRace(raw.raceth_label)
-      : normalizeRace(raw.raceth),
+    race_group: raw.race_label
+      ? normalizeRace(raw.race_label)
+      : normalizeRace(raw.race_code),
     value:
       val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
     year: yr ?? 0,
@@ -1204,7 +1291,7 @@ export default function ResultsClient({
     setLoading(true);
     const filesToFetch =
       domainFilter.length > 0
-        ? ALL_DATA_FILES.filter(f => domainFilter.includes(f.domain))
+        ? ALL_DATA_FILES.filter(f => domainFilter.includes(f.domain) || f.domain === 'zcta' || f.domain === 'all')
         : ALL_DATA_FILES.filter(f => f.domain !== 'demographics');
 
     // react-best-practices: Promise.all — no sequential waterfall
@@ -1226,7 +1313,9 @@ export default function ResultsClient({
           .then(r => r.json() as Promise<RawRow[]>)
           .then(data =>
             data
-              .filter(r => geoSet ? geoSet.has(r.geo_code_long) : r.geo_code_long === geo)
+              .filter(r => geoSet
+                ? (geoSet.has(r.geo_code_long) || [...geoSet].some(g => r.geo_code_long.endsWith(g)))
+                : (r.geo_code_long === geo || r.geo_code_long.endsWith(geo) || normalizeGeoCode(r.geo_code_long) === normalizeGeoCode(geo)))
               .map(r =>
                 mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain),
               ),
@@ -1251,8 +1340,11 @@ export default function ResultsClient({
       allGeoRows.filter(r => {
         const domainOk =
           domainFilter.length === 0 || domainFilter.includes(r.domain);
+        // BUG-GEOTYPE-1 + BUG-MAP-2: normalize both sides so numeric codes and
+        // slug case mismatches ('zcta' vs 'ZCTA') both match correctly
         const geoTypeOk =
-          !normalizedGeoType || r.geography_level === normalizedGeoType;
+          !normalizedGeoType ||
+          normalizeGeoType(r.geography_level ?? '') === normalizeGeoType(geoType);
         return domainOk && geoTypeOk;
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1301,12 +1393,36 @@ export default function ResultsClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allGeoRows, raceA]);
 
-  // Pass ALL race groups to pivotRows so the IoD can use every group present.
-  // The raceA/raceB pair still controls which columns show as focal vs. reference.
-  const rowsForPivot = useMemo(
-    () => rows.filter(r => r.race_group && r.race_group !== 'overall' && r.race_group !== 'all'),
+  /** BUG-DATA-QUALITY-WARNING: fires when Black data coverage is very thin
+   *  (fewer than 3 non-null, non-suppressed values loaded for this geography) */
+  const showDataQualityWarning = useMemo(() => {
+    if (allGeoRows.length === 0) return false;
+    const blackRows = allGeoRows.filter(r => r.race_group === 'black');
+    const nonNullBlack = blackRows.filter(r => r.value != null && !r.suppressed).length;
+    return nonNullBlack < 3;
+  }, [allGeoRows]);
+
+  /** True when the selected geography is Thurston County, NE (FIPS 31173) */
+  const isThurstonCounty = useMemo(
+    () => !!(geo?.includes('31173') || (geos ?? []).some(g => g.includes('31173'))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [rows],
+    [geo, geos?.join(',')],
+  );
+
+  // Pass ALL race groups to pivotRows so the IoD can use every group present.
+  // BUG-RG1: when activeRaces is non-empty, filter to selected races so the
+  // race group filter buttons actually change what comparison data is shown.
+  const rowsForPivot = useMemo(
+    () =>
+      rows.filter(
+        r =>
+          r.race_group &&
+          r.race_group !== 'overall' &&
+          r.race_group !== 'all' &&
+          (activeRaces.length === 0 || activeRaces.includes(r.race_group)),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rows, activeRaces],
   );
 
   // Pivot rows into comparison by selected race pair
@@ -1380,11 +1496,13 @@ export default function ResultsClient({
   }
 
   // ── Summary card computed values ──
-  const gapAbs = Math.abs(gapScore);
+  const gapAbs = gapScore != null ? Math.abs(gapScore) : null;
   const gapColor =
-    gapAbs > 25 ? (gapScore > 0 ? '#00A91C' : '#D54309') : '#FDB81E';
+    gapScore == null ? '#71767a' : gapAbs! > 25 ? (gapScore > 0 ? '#00A91C' : '#D54309') : '#FDB81E';
   const gapLabel =
-    gapScore > 25
+    gapScore == null
+      ? 'Insufficient data'
+      : gapScore > 25
       ? 'Black outcomes exceed White'
       : gapScore < -25
       ? 'Significant disparity detected'
@@ -1423,7 +1541,7 @@ export default function ResultsClient({
       <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
         <div style={cardSt}>
           <div style={cardLblSt}>Equity Gap Score</div>
-          <div style={{ ...bigNum, color: gapColor }}>{gapScore}</div>
+          <div style={{ ...bigNum, color: gapColor }}>{gapScore != null ? gapScore : '—'}</div>
           <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
             {gapLabel}
           </div>
@@ -1471,6 +1589,64 @@ export default function ResultsClient({
               This geography has a small {raceA} population or limited survey sample.
               Many estimates may be suppressed or have high margins of error.
               Use these figures with caution and avoid comparisons across small subgroups.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* ── BUG-DATA-QUALITY-WARNING: thin Black data coverage ── */}
+      {showDataQualityWarning && !smallPopWarning && (
+        <div
+          role="alert"
+          style={{
+            backgroundColor: '#FFF3CD',
+            border: '1px solid #FFC107',
+            borderLeft: '4px solid #C05600',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            borderRadius: '4px',
+            display: 'flex',
+            gap: '0.75rem',
+            alignItems: 'flex-start',
+          }}
+        >
+          <span aria-hidden="true" style={{ fontSize: '1rem', flexShrink: 0 }}>⚠</span>
+          <div>
+            <strong style={{ fontSize: '0.875rem', color: '#7A4900', display: 'block', marginBottom: '0.25rem' }}>
+              Limited data reliability:
+            </strong>
+            <p style={{ fontSize: '0.8125rem', color: '#7A4900', margin: 0 }}>
+              The Black population in this area may be too small for statistically reliable estimates.
+              Rates based on fewer than 10 observations are suppressed. Use these statistics with caution.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* ── BUG-AIAN-1: Thurston County tribal community contextual note ── */}
+      {isThurstonCounty && (
+        <div
+          role="note"
+          style={{
+            backgroundColor: '#EAF4FB',
+            border: '1px solid #97D4EA',
+            borderLeft: '4px solid #0071BB',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            borderRadius: '4px',
+            display: 'flex',
+            gap: '0.75rem',
+            alignItems: 'flex-start',
+          }}
+        >
+          <span aria-hidden="true" style={{ fontSize: '1rem', flexShrink: 0 }}>ℹ</span>
+          <div>
+            <strong style={{ fontSize: '0.875rem', color: '#003E6B', display: 'block', marginBottom: '0.25rem' }}>
+              Tribal Communities
+            </strong>
+            <p style={{ fontSize: '0.8125rem', color: '#003E6B', margin: 0 }}>
+              Thurston County is home to the Omaha Tribe and Winnebago Tribe of Nebraska.
+              AIAN data for tribal communities may be limited due to small sample sizes in federal surveys.
             </p>
           </div>
         </div>

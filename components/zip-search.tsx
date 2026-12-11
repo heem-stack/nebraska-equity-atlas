@@ -1,25 +1,131 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+
+interface GeoEntry {
+  geography_id: string;
+  geography_type: string;
+  name: string;
+  city_name?: string;
+  parent_county?: string;
+}
+
+function getDisplayLabel(entry: GeoEntry): string {
+  switch (entry.geography_type) {
+    case 'zcta':
+      return `\u{1F4EE} ZIP ${entry.geography_id}`;
+    case 'county':
+      return `\u{1F3DB}️ ${entry.name}`;
+    case 'city': {
+      const cityName = entry.city_name ?? entry.name.replace(/ city,.*$/, '').replace(/ village,.*$/, '');
+      return `\u{1F3D9}️ ${cityName}, NE`;
+    }
+    default:
+      return entry.name;
+  }
+}
+
+function getNavigationId(entry: GeoEntry): string {
+  // For cities use geography_id, for zcta use the ZIP, for county use geography_id
+  return entry.geography_id;
+}
+
+function getSuggestions(query: string, crosswalk: GeoEntry[]): GeoEntry[] {
+  const q = query.toLowerCase().trim();
+  if (q.length < 2) return [];
+  return crosswalk
+    .filter(e => {
+      if (e.geography_type === 'tract' || e.geography_type === 'qct') return false;
+      const idMatch = e.geography_id.toLowerCase().includes(q);
+      const nameMatch = e.name.toLowerCase().includes(q);
+      const cityMatch = e.city_name != null && e.city_name.toLowerCase().includes(q);
+      return idMatch || nameMatch || cityMatch;
+    })
+    .slice(0, 8);
+}
 
 const QUICK_PILLS = ['68104', '68107', '68502', '69101', '68901'];
 
 export default function ZipSearch() {
   const [val, setVal] = useState('');
+  const [crosswalk, setCrosswalk] = useState<GeoEntry[]>([]);
+  const [suggestions, setSuggestions] = useState<GeoEntry[]>([]);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const [open, setOpen] = useState(false);
   const router = useRouter();
   const params = useSearchParams();
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const go = (geo: string) => {
-    const q = geo.trim();
-    if (!q) return;
-    const next = new URLSearchParams();
-    next.set('geo', q);
-    const races = params.get('races');
-    const domains = params.get('domains');
-    if (races) next.set('races', races);
-    if (domains) next.set('domains', domains);
-    router.push(`/results?${next.toString()}`);
+  // Load geo_crosswalk.json once at mount
+  useEffect(() => {
+    fetch('/data/geo_crosswalk.json')
+      .then(r => r.json())
+      .then((data: GeoEntry[]) => setCrosswalk(data))
+      .catch(() => {
+        // silent — search still works without suggestions
+      });
+  }, []);
+
+  const go = useCallback(
+    (geo: string) => {
+      const q = geo.trim();
+      if (!q) return;
+      setSuggestions([]);
+      setOpen(false);
+      const next = new URLSearchParams();
+      next.set('geo', q);
+      const races = params.get('races');
+      const domains = params.get('domains');
+      if (races) next.set('races', races);
+      if (domains) next.set('domains', domains);
+      router.push(`/results?${next.toString()}`);
+    },
+    [params, router],
+  );
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const v = e.target.value;
+    setVal(v);
+    setSelectedIndex(-1);
+    if (crosswalk.length > 0) {
+      const s = getSuggestions(v, crosswalk);
+      setSuggestions(s);
+      setOpen(s.length > 0);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!open || suggestions.length === 0) {
+      if (e.key === 'Enter') go(val);
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedIndex(i => Math.min(i + 1, suggestions.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedIndex(i => Math.max(i - 1, -1));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (selectedIndex >= 0) {
+        const entry = suggestions[selectedIndex];
+        setVal(getNavigationId(entry));
+        go(getNavigationId(entry));
+      } else {
+        go(val);
+      }
+    } else if (e.key === 'Escape') {
+      setOpen(false);
+      setSelectedIndex(-1);
+    }
+  };
+
+  const handleSelect = (entry: GeoEntry) => {
+    setVal(getNavigationId(entry));
+    setOpen(false);
+    setSuggestions([]);
+    go(getNavigationId(entry));
   };
 
   return (
@@ -27,20 +133,74 @@ export default function ZipSearch() {
       <label className="zip-search__label" htmlFor="geo-input">
         Enter a ZIP code, city, or county
       </label>
-      <div className="zip-search__row">
+      <div className="zip-search__row" style={{ position: 'relative' }}>
         <input
           id="geo-input"
+          ref={inputRef}
           className="zip-search__input"
           type="text"
           value={val}
-          onChange={(e) => setVal(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && go(val)}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          onBlur={() => setTimeout(() => setOpen(false), 150)}
           placeholder="e.g. 68104 or Lincoln"
+          autoComplete="off"
+          aria-autocomplete="list"
+          aria-controls={open ? 'geo-suggestions' : undefined}
+          aria-activedescendant={selectedIndex >= 0 ? `geo-opt-${selectedIndex}` : undefined}
+          aria-expanded={open}
         />
         <button className="zip-search__btn" onClick={() => go(val)}>
           Search
         </button>
+
+        {open && suggestions.length > 0 && (
+          <ul
+            id="geo-suggestions"
+            role="listbox"
+            aria-label="Location suggestions"
+            style={{
+              position: 'absolute',
+              top: '100%',
+              left: 0,
+              right: 68, // align with right edge of input, not button
+              zIndex: 200,
+              listStyle: 'none',
+              margin: 0,
+              padding: 0,
+              background: '#fff',
+              border: '1px solid #c9c9c9',
+              borderTop: 'none',
+              borderRadius: '0 0 4px 4px',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+            }}
+          >
+            {suggestions.map((entry, i) => (
+              <li
+                key={entry.geography_id}
+                id={`geo-opt-${i}`}
+                role="option"
+                aria-selected={i === selectedIndex}
+                onMouseDown={() => handleSelect(entry)}
+                onMouseEnter={() => setSelectedIndex(i)}
+                onMouseLeave={() => setSelectedIndex(-1)}
+                style={{
+                  padding: '0.55rem 0.9rem',
+                  cursor: 'pointer',
+                  background: i === selectedIndex ? '#e1f3f8' : '#fff',
+                  borderBottom: i < suggestions.length - 1 ? '1px solid #f0f0f0' : 'none',
+                  fontSize: '0.9rem',
+                  color: '#1b1b1b',
+                  userSelect: 'none',
+                }}
+              >
+                {getDisplayLabel(entry)}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+
       <div className="zip-search__pills">
         {QUICK_PILLS.map((z) => (
           <button key={z} className="zip-search__pill" onClick={() => go(z)}>

@@ -31,6 +31,10 @@ export interface DirectionalEquityGap {
   absolute_gap: number;       // black - white (raw units)
   pct_gap: number;            // ((black - white) / |white|) * 100
   direction: IndicatorDirection;
+  /** BUG-INVERSE-LABEL: 'disparity' = Black is worse off given indicator direction
+   *  (e.g. lower income on a higher_better indicator); 'favorable' = Black better off;
+   *  'parity' = effectively equal; null = cannot determine (neutral direction). */
+  gapLabel: 'disparity' | 'favorable' | 'parity' | null;
 }
 
 export interface SuppressionResult {
@@ -187,7 +191,27 @@ export function computeDirectionalEquityGap(
     disadvantage_ratio = null;
   }
 
-  return { disadvantage_ratio, absolute_gap, pct_gap, direction };
+  // BUG-INVERSE-LABEL: derive gapLabel from disadvantage_ratio and direction so callers
+  // never need to re-derive direction themselves (which led to "Inverse" being shown for
+  // higher_better indicators where Black < White — a Disparity, not Black being better).
+  let gapLabel: DirectionalEquityGap['gapLabel'];
+  if (direction === 'neutral') {
+    gapLabel = null; // cannot determine disadvantage without a known direction
+  } else if (disadvantage_ratio !== null) {
+    if (disadvantage_ratio > 1) gapLabel = 'disparity';
+    else if (disadvantage_ratio < 1) gapLabel = 'favorable';
+    else gapLabel = 'parity';
+  } else {
+    // disadvantage_ratio is null (zero denominator) — derive from absolute_gap + direction
+    if (direction === 'lower_better') {
+      gapLabel = absolute_gap > 0 ? 'disparity' : absolute_gap < 0 ? 'favorable' : 'parity';
+    } else {
+      // higher_better: negative absolute_gap means Black < White → disadvantaged
+      gapLabel = absolute_gap < 0 ? 'disparity' : absolute_gap > 0 ? 'favorable' : 'parity';
+    }
+  }
+
+  return { disadvantage_ratio, absolute_gap, pct_gap, direction, gapLabel };
 }
 
 // ─── Multi-group: Index of Disparity ────────────────────────────────────────
@@ -514,7 +538,9 @@ export function computeEquityGapScore(
     ...(comp3 !== null ? [{ score: comp3, weight: 0.20 }] : []),
   ];
 
-  if (slots.length === 0) return 0;
+  // BUG-EGS-ZERO-1 (single-pair form): return null instead of 0 — no score components
+  // means we cannot distinguish "true parity" from "insufficient data to score"
+  if (slots.length === 0) return null;
 
   const totalWeight = slots.reduce((s, c) => s + c.weight, 0);
   const weightedSum = slots.reduce((s, c) => s + c.score * c.weight, 0);
@@ -535,7 +561,7 @@ export function computeEquityGapScoreFromRows(
   rows: IndicatorRow[],
   direction: IndicatorDirection = 'neutral',
   hp2030?: Record<string, HP2030Row>
-): number {
+): number | null {
   const black = rows.filter(r => r.race_group === 'black');
   const white = rows.filter(r => r.race_group === 'white');
 
@@ -548,7 +574,11 @@ export function computeEquityGapScoreFromRows(
     return computeEquityGapScore(b, w, perIndicatorDir, hp2030);
   }).filter((s): s is number => s !== null);
 
-  if (scores.length === 0) return 0;
+  // BUG-EGS-ZERO-1 + BUG-RURAL-SCORE: return null (not 0) when fewer than 2 valid
+  // Black/White pairs are found. 0 is indistinguishable from true parity and would
+  // show "Near Parity" / "Minimal disparity" for rural ZIPs with no Black population
+  // data — actively misleading. Callers must render null as "Insufficient data".
+  if (scores.length < 2) return null;
   return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
 }
 

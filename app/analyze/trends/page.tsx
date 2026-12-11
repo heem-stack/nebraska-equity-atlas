@@ -5,9 +5,37 @@ import TrendsClient from './trends-client';
 
 export const runtime = 'edge';
 
-export const metadata = {
-  title: 'Trends · Nebraska Equity Atlas',
-  description: 'Time-series view of race equity indicators over vintage years in Nebraska.',
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Nebraska Equity Trends Over Time — Race Indicator Time Series',
+  description:
+    'Explore how racial equity indicators have changed over time in Nebraska. Time-series data on health, economic, education, and housing disparities by race group from ACS, BLS, and CDC.',
+  keywords: [
+    'Nebraska equity trends over time',
+    'Nebraska race statistics time series',
+    'racial disparity trends Nebraska',
+    'Nebraska equity indicators historical',
+    'Nebraska health disparity trends',
+    'Nebraska economic equity trends',
+  ],
+  openGraph: {
+    title: 'Nebraska Equity Trends Over Time',
+    description:
+      'Explore time-series data on racial equity indicators in Nebraska across health, economics, education, and housing.',
+    type: 'website',
+    url: 'https://neequityatlas.com/analyze/trends',
+    siteName: 'Nebraska Equity Atlas',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nebraska Equity Trends Over Time',
+    description: 'Time-series data on racial equity indicators in Nebraska.',
+  },
+  alternates: {
+    canonical: 'https://neequityatlas.com/analyze/trends',
+  },
 };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];

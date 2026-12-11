@@ -1,15 +1,52 @@
-﻿import ResultsClient from '@/components/results-client';
+﻿import type { Metadata } from 'next';
+import ResultsClient from '@/components/results-client';
 import Breadcrumb from '@/components/breadcrumb';
 
 export const runtime = 'edge';
 
-export const metadata = {
-  title: 'Results · Nebraska Equity Atlas',
-  description: 'Race-disaggregated equity data for Nebraska geographies.',
-};
-
 interface Props {
   searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string };
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const geo = searchParams.geo ?? '';
+  const title = geo
+    ? `${geo} — Racial Equity Indicators`
+    : 'Nebraska Racial Equity Results';
+  const description = geo
+    ? `Race-disaggregated equity indicators for ${geo}, Nebraska. Health, economic, education, and housing disparities by race group.`
+    : 'Race-disaggregated equity indicators for Nebraska geographies. Compare health, economic, education, and housing disparities by race group.';
+
+  return {
+    title,
+    description,
+    keywords: [
+      'Nebraska equity data',
+      'racial equity indicators Nebraska',
+      ...(geo ? [`${geo} race data`, `${geo} racial disparities`] : ['Nebraska race data']),
+      'Nebraska health disparities',
+      'Nebraska economic disparities',
+      'racial disparities Nebraska',
+    ],
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: geo
+        ? `https://neequityatlas.com/results?geo=${encodeURIComponent(geo)}`
+        : 'https://neequityatlas.com/results',
+      siteName: 'Nebraska Equity Atlas',
+      locale: 'en_US',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
+    alternates: {
+      canonical: 'https://neequityatlas.com/results',
+    },
+  };
 }
 
 export default function ResultsPage({ searchParams }: Props) {

@@ -26,6 +26,33 @@ export interface ZctaStats {
   bachelors: ZctaRacePair;
 }
 
+export interface EquityGapItem {
+  indicator_id: string;
+  label: string;
+  domain: string;
+  black: number;
+  white: number;
+  rate_ratio: number;
+  unit: string;
+  vintage?: string;
+}
+
+export interface DomainSummaryItem {
+  domain: string;
+  indicator_count: number;
+  avg_rate_ratio: number;
+}
+
+export interface HomeStats {
+  total_indicators: number;
+  domains: number;
+  race_groups: number;
+  geo_units: number;
+  equity_gaps: EquityGapItem[];
+  domain_summary: DomainSummaryItem[];
+  headline_indicators: EquityGapItem[];
+}
+
 // --- Types -------------------------------------------------------------------
 
 interface GrantBuilderClientProps {
@@ -33,6 +60,7 @@ interface GrantBuilderClientProps {
   geoData?: GeoCrosswalkEntry[];
   zctas?: ZctaItem[];
   zctaStats?: Record<string, ZctaStats>;
+  homeStats?: HomeStats;
 }
 
 interface OrgProfile {
@@ -112,6 +140,249 @@ const CITATIONS = [
   'Centers for Disease Control and Prevention (CDC)',
   'Nebraska Equity Atlas, Nebraska Equity Indicators Database',
 ];
+
+// --- Stat helpers for domain stats panel -------------------------------------
+
+function formatStatValue(value: number, unit: string): string {
+  if (unit === 'percent_0_100') return `${value.toFixed(1)}%`;
+  if (unit === 'rate_per_100k') return `${Math.round(value).toLocaleString()} per 100,000`;
+  if (unit === 'usd' || unit === 'usd_per_year') return `$${Math.round(value).toLocaleString()}`;
+  if (unit === 'percent_of_AMI') return `${value.toFixed(1)}% of AMI`;
+  return value.toFixed(1);
+}
+
+function interpretRatio(ratio: number): string {
+  if (ratio > 2) return `Black Nebraskans face this at ${ratio.toFixed(1)}× the rate of white Nebraskans.`;
+  if (ratio > 1.05) return `Black Nebraskans are ${((ratio - 1) * 100).toFixed(0)}% more likely to experience this than white Nebraskans.`;
+  if (ratio < 0.95 && ratio > 0) return `Black Nebraskans have ${((1 - ratio) * 100).toFixed(0)}% less access to this compared to white Nebraskans.`;
+  return 'Rates are approximately equal across groups.';
+}
+
+function copyStatFallback(text: string, showToast: (msg: string) => void): void {
+  try {
+    const el = document.createElement('textarea');
+    el.value = text;
+    el.style.position = 'fixed';
+    el.style.opacity = '0';
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy'); // legacy fallback for browsers without Clipboard API
+    document.body.removeChild(el);
+    showToast('Statistic copied to clipboard!');
+  } catch {
+    showToast('Copy failed — please select and copy manually.');
+  }
+}
+
+function copyStatToClipboard(text: string, showToast: (msg: string) => void): void {
+  if (typeof navigator !== 'undefined' && navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(
+      () => showToast('Statistic copied to clipboard!'),
+      () => copyStatFallback(text, showToast),
+    );
+  } else {
+    copyStatFallback(text, showToast);
+  }
+}
+
+function getDomainLabel(key: string): string {
+  const d = DOMAINS.find((x) => x.key === key);
+  return d?.label ?? key;
+}
+
+function getDomainStats(homeStats: HomeStats, domains: string[]): EquityGapItem[] {
+  if (!domains.length) return [];
+
+  // equity_gaps: filter by domain, exclude mixed units and outlier ratios
+  const fromGaps = homeStats.equity_gaps.filter(
+    (g) =>
+      domains.includes(g.domain) &&
+      g.unit !== 'usd_and_count' &&
+      g.unit !== 'usd_and_percent' &&
+      g.rate_ratio > 0 &&
+      g.rate_ratio < 100 &&
+      g.black > 0 &&
+      g.white > 0,
+  );
+
+  // headline_indicators: domain extracted from indicator_id prefix
+  const fromHeadline = homeStats.headline_indicators.filter(
+    (h) =>
+      domains.some((d) => h.indicator_id.startsWith(d + '.')) &&
+      h.unit !== 'usd_and_count' &&
+      h.unit !== 'usd_and_percent' &&
+      h.rate_ratio > 0 &&
+      h.rate_ratio < 100 &&
+      h.black > 0 &&
+      h.white > 0,
+  );
+
+  const seen = new Set<string>();
+  const merged: EquityGapItem[] = [];
+  for (const item of [...fromGaps, ...fromHeadline]) {
+    if (!seen.has(item.indicator_id)) {
+      seen.add(item.indicator_id);
+      merged.push(item);
+    }
+  }
+  return merged.slice(0, 8);
+}
+
+// --- Domain stats panel component --------------------------------------------
+
+function DomainStatsPanel({
+  homeStats,
+  selectedDomains,
+  showToast,
+}: {
+  homeStats: HomeStats;
+  selectedDomains: string[];
+  showToast: (msg: string) => void;
+}) {
+  const stats = getDomainStats(homeStats, selectedDomains);
+
+  const domainSummaries = selectedDomains
+    .map((d) => homeStats.domain_summary.find((s) => s.domain === d))
+    .filter(Boolean) as DomainSummaryItem[];
+
+  const panelTitle =
+    selectedDomains.length === 1
+      ? `Nebraska Equity Statistics — ${getDomainLabel(selectedDomains[0])}`
+      : 'Nebraska Equity Statistics — Selected Domains';
+
+  return (
+    <div
+      style={{
+        marginTop: '1.5rem',
+        border: '1px solid #b1b4b6',
+        borderRadius: '4px',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Panel header */}
+      <div
+        style={{
+          background: '#f0f4f9',
+          padding: '0.75rem 1rem',
+          borderBottom: '1px solid #b1b4b6',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          gap: '1rem',
+        }}
+      >
+        <div>
+          <h3 style={{ margin: 0, fontSize: '0.9375rem', color: '#1b1b1b' }}>{panelTitle}</h3>
+          <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: '#565c65' }}>
+            Click &ldquo;Copy stat&rdquo; for a citation-ready statistic. Source: Nebraska Equity Atlas · neequityatlas.com
+          </p>
+        </div>
+        <div style={{ fontSize: '0.75rem', color: '#71767a', textAlign: 'right', flexShrink: 0 }}>
+          <div>
+            {homeStats.total_indicators.toLocaleString()} total indicators
+          </div>
+          <div>{homeStats.geo_units.toLocaleString()} geographic units</div>
+        </div>
+      </div>
+
+      {/* Stat rows */}
+      {stats.length === 0 ? (
+        <div style={{ padding: '1rem', color: '#565c65', fontSize: '0.875rem' }}>
+          Detailed indicator data not available for the selected domain(s) in the summary file.
+          Click <strong>Generate Equity Narrative</strong> below to pull full indicator data.
+        </div>
+      ) : (
+        <div>
+          {stats.map((stat) => {
+            const blackFmt = formatStatValue(stat.black, stat.unit);
+            const whiteFmt = formatStatValue(stat.white, stat.unit);
+            const ratioFmt =
+              stat.rate_ratio >= 1
+                ? `${stat.rate_ratio.toFixed(2)}×`
+                : `${(stat.rate_ratio * 100).toFixed(0)}% of white`;
+            const vintage = stat.vintage ?? 'ACS 2019–2023 5-year';
+            const citationText =
+              `${stat.label}: Black Nebraskans ${blackFmt} vs. white Nebraskans ${whiteFmt}` +
+              ` (rate ratio: ${ratioFmt}). Source: Nebraska Equity Atlas, ${vintage}. neequityatlas.com`;
+
+            return (
+              <div
+                key={stat.indicator_id}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr auto',
+                  gap: '0.75rem',
+                  padding: '0.75rem 1rem',
+                  borderBottom: '1px solid #f0f0f0',
+                  alignItems: 'start',
+                }}
+              >
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.875rem', marginBottom: '0.3rem', color: '#1b1b1b' }}>
+                    {stat.label}
+                  </div>
+                  <div style={{ fontSize: '0.8125rem', color: '#3d4551', marginBottom: '0.25rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                    <span>
+                      <strong style={{ color: '#005EA2' }}>Black:</strong> {blackFmt}
+                    </span>
+                    <span>
+                      <strong>White:</strong> {whiteFmt}
+                    </span>
+                    <span>
+                      <strong>Ratio:</strong> {ratioFmt}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.8125rem', color: '#565c65', fontStyle: 'italic' }}>
+                    {interpretRatio(stat.rate_ratio)}
+                  </div>
+                  <div style={{ fontSize: '0.75rem', color: '#71767a', marginTop: '0.2rem' }}>
+                    {vintage}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  style={{
+                    fontSize: '0.75rem',
+                    whiteSpace: 'nowrap',
+                    padding: '0.3rem 0.6rem',
+                    border: '1px solid #005EA2',
+                    borderRadius: '4px',
+                    color: '#005EA2',
+                    background: 'white',
+                    cursor: 'pointer',
+                    marginTop: '0.25rem',
+                  }}
+                  onClick={() => copyStatToClipboard(citationText, showToast)}
+                  aria-label={`Copy statistic: ${stat.label}`}
+                >
+                  📋 Copy stat
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Domain coverage footer */}
+      {domainSummaries.length > 0 && (
+        <div
+          style={{
+            padding: '0.5rem 1rem',
+            background: '#f9f9f9',
+            borderTop: '1px solid #f0f0f0',
+            fontSize: '0.75rem',
+            color: '#71767a',
+          }}
+        >
+          Coverage:{' '}
+          {domainSummaries
+            .map((d) => `${getDomainLabel(d.domain)}: ${d.indicator_count} indicators`)
+            .join(' · ')}
+        </div>
+      )}
+    </div>
+  );
+}
 
 // --- Helper: build ZCTA-specific narrative from real indicator data -----------
 
@@ -306,7 +577,7 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
 
 // --- Main component -----------------------------------------------------------
 
-export default function GrantBuilderClient({ data = [], geoData = [], zctas = [], zctaStats = {} }: GrantBuilderClientProps) {
+export default function GrantBuilderClient({ data = [], geoData = [], zctas = [], zctaStats = {}, homeStats }: GrantBuilderClientProps) {
   const [step, setStep] = useState(1);
   const [toast, setToast] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
@@ -795,6 +1066,15 @@ export default function GrantBuilderClient({ data = [], geoData = [], zctas = []
               ))}
             </div>
           </fieldset>
+
+          {/* Stats panel — shows real Nebraska equity stats for selected domains */}
+          {homeStats && equityData.selectedDomains.length > 0 && (
+            <DomainStatsPanel
+              homeStats={homeStats}
+              selectedDomains={equityData.selectedDomains}
+              showToast={showToast}
+            />
+          )}
 
           <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <button

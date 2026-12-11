@@ -70,6 +70,7 @@ export interface Bill {
   id: string;
   number: string;
   title: string;
+  description?: string;
   session: string;
   status: string;
   domains: string[];
@@ -78,6 +79,10 @@ export interface Bill {
   sponsor: string;
   chamber: string;
   lastAction: string;
+  equity_domain?: string;
+  equity_flagged?: boolean;
+  equity_keyword?: boolean;
+  url?: string;
 }
 
 export interface GeoRow {
