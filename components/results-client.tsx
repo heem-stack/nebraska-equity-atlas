@@ -359,7 +359,7 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
   const yr = Number.isNaN(yrRaw) ? null : yrRaw;
   const rawVal = raw.value;
   const val = typeof rawVal === 'string' ? parseFloat(rawVal) : rawVal;
-  const indId = raw.indicator_id ?? raw.indicator;
+  const indId = raw.indicator_id ?? raw.indicator ?? '';
   // CR-M2: detect string suppression markers in addition to null
   const isSuppressed = rawVal === null ||
     (typeof rawVal === 'string' && ['n/a', '*', 's', 'd'].includes(rawVal.toLowerCase()));
