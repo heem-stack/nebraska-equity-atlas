@@ -159,29 +159,50 @@ export function getGeoCrosswalk(): GeoCrosswalkEntry[] {
   return geoCrosswalkData as unknown as GeoCrosswalkEntry[];
 }
 
-// ─── SCHEMA-BUG-2: legislation_bills.json canonical schema (new field names) ───
+// ─── legislation_bills.json actual pipeline schema ───────────────────────────
+// File uses raw pipeline fields: bill_id, body, equity_keyword, keywords, description
 type RawBill = {
-  id: string;
-  number: string;
+  bill_id: string;
+  bill_number: string;
   bill_type: string;
-  chamber: string;
-  session: string;
+  body: string;             // "L" = Legislature
   title: string;
-  summary: string;
-  status: string;
-  status_code: string;
+  description: string;      // maps to summary
+  status: string;           // numeric code as string: "1"=Introduced, "4"=Passed, "6"=Dead/Failed
   status_date: string;
-  introduced: string;
-  sponsor: string;
-  equity_flag: boolean;
-  keywords_raw: string;
-  domains: string[];
-  last_action: string;
   last_action_date: string;
+  last_action: string;
+  equity_keyword: string;   // "True" / "False"
+  keywords: string;         // comma-separated keyword string
   url: string;
+  // legacy transformed fields (may not exist in raw pipeline output)
+  id?: string;
+  number?: string;
+  chamber?: string;
+  session?: string;
+  summary?: string;
+  introduced?: string;
+  sponsor?: string;
+  equity_flag?: boolean;
+  keywords_raw?: string;
+  domains?: string[];
+  last_action_time?: string;
 };
 
-function inferDomains(keywordsRaw: string, existing: string[]): string[] {
+function mapStatusCode(code: string): string {
+  switch (code) {
+    case '1': return 'Introduced';
+    case '2': return 'Introduced';
+    case '3': return 'Passed';
+    case '4': return 'Passed';
+    case '5': return 'Passed';
+    case '6': return 'Dead/Failed';
+    case '7': return 'Dead/Failed';
+    default:  return code || 'Introduced';
+  }
+}
+
+function inferDomains(keywordsRaw: string, existing?: string[]): string[] {
   if (existing && existing.length > 0) return existing;
   const kw = (keywordsRaw ?? '').toLowerCase();
   const domains: string[] = [];
@@ -195,18 +216,19 @@ function inferDomains(keywordsRaw: string, existing: string[]): string[] {
 
 export function getLegislationBills(): Bill[] {
   return (legislationData as unknown as RawBill[])
-    .filter((b) => b.equity_flag === true)
     .map((b): Bill => ({
-      id:         b.id,
-      number:     b.number,
+      id:         b.id ?? b.bill_id,
+      number:     b.number ?? b.bill_number ?? '',
       title:      b.title,
-      session:    b.session || 'Nebraska Legislature',
-      status:     b.status,
-      domains:    inferDomains(b.keywords_raw, b.domains),
-      summary:    b.summary || b.title,
-      introduced: b.introduced || b.status_date,
-      sponsor:    b.sponsor || '',
-      chamber:    b.chamber,
+      session:    b.session || 'Nebraska Legislature 2025-2026',
+      status:     b.equity_flag !== undefined
+                    ? b.status
+                    : mapStatusCode(b.status),
+      domains:    inferDomains(b.keywords_raw ?? b.keywords ?? '', b.domains),
+      summary:    b.summary ?? b.description ?? b.title,
+      introduced: b.introduced ?? b.status_date ?? '',
+      sponsor:    b.sponsor ?? '',
+      chamber:    b.chamber ?? (b.body === 'L' ? 'Legislature' : (b.body ?? '')),
       lastAction: b.last_action,
     }));
 }
