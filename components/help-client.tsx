@@ -18,7 +18,7 @@ const FAQS: FAQ[] = [
   {
     category: 'search',
     q: 'What does the equity gap score mean?',
-    a: 'The REI (Racial Equity Index) score measures the average percentage-point gap between a specific racial or ethnic group and the statewide average across all indicators in a domain. Higher scores indicate larger disparities. A score of 0 means perfect parity; a score of 100 means the group faces the maximum observed disparity across all indicators.',
+    a: 'The REI (Racial Equity Index) score measures the average percentage-point gap between a specific racial or ethnic group and the White (non-Hispanic) population across all indicators in a domain. Higher scores indicate larger disparities. A score of 0 means perfect parity; a score of 100 means the group faces the maximum observed disparity across all indicators.',
   },
   {
     category: 'search',
@@ -63,7 +63,7 @@ const FAQS: FAQ[] = [
   {
     category: 'analyze',
     q: 'How is the composite equity gap score calculated?',
-    a: 'The composite score averages the absolute percentage-point gaps between a target population and the statewide total across all available indicators in a domain. For example, if Black residents have a poverty rate 10 points above average and a graduation rate 8 points below average, the composite gap for those two indicators is 9 points. The score is intended as a summary signal, not a precise index.',
+    a: 'The composite score averages the absolute percentage-point gaps between a target population and the White (non-Hispanic) population across all available indicators in a domain. For example, if Black residents have a poverty rate 10 points above the White rate and a graduation rate 8 points below the White rate, the composite gap for those two indicators is 9 points. The score is intended as a summary signal, not a precise index.',
   },
   {
     category: 'analyze',
@@ -107,12 +107,12 @@ const GLOSSARY_TERMS = [
   {
     term: 'REI',
     definition:
-      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate larger average gaps between a group's outcomes and the statewide benchmark. A score of zero means perfect parity.",
+      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate larger average gaps between a group's outcomes and the White (non-Hispanic) population benchmark. A score of zero means perfect parity.",
   },
   {
     term: 'RR (Rate Ratio)',
     definition:
-      "Rate Ratio — a measure of disparity calculated by dividing a group's rate by a reference group's rate. An RR of 2.0 means the group experiences the outcome at twice the rate of the reference. RRs above 1.0 indicate the group is worse off; below 1.0 means better off.",
+      "Rate Ratio — a measure of disparity calculated by dividing a group's rate by the White (non-Hispanic) population's rate. An RR of 2.0 means the group experiences the outcome at twice the rate of White (non-Hispanic) residents. RRs above 1.0 indicate the group is worse off; below 1.0 means better off.",
   },
   {
     term: 'YPLL',
@@ -282,7 +282,8 @@ export default function HelpClient({ stats }: HelpClientProps) {
             <h3>Equity Index Methodology</h3>
             <p>
               Composite equity gap scores are calculated as the mean absolute deviation of a group&apos;s
-              indicator values from the statewide total across a domain. Indicators are not normalized or
+              indicator values from the White (non-Hispanic) population across a domain. Rate Ratios divide
+              a group&apos;s rate by the White (non-Hispanic) rate. Indicators are not normalized or
               weighted — each contributes equally to the domain composite.
             </p>
           </div>

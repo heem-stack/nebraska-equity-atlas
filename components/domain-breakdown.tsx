@@ -1,6 +1,6 @@
 import type { IndicatorRow } from '@/lib/types';
 
-const DOMAINS = ['economics', 'education', 'health', 'housing', 'social_justice', 'civic'];
+const DOMAINS = ['economics', 'education', 'health', 'housing', 'social_justice', 'civic', 'workforce', 'demographics', 'social_services'];
 
 function domainScore(rows: IndicatorRow[], domain: string): number {
   const sub = rows.filter((r) => r.domain === domain && r.value != null);

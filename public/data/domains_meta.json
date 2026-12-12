@@ -1,1 +1,100 @@
-[{"domain":"civic","indicator_count":3,"race_groups":6,"earliest_year":"2020-2024","latest_year":"2020-2024"},{"domain":"economics","indicator_count":12,"race_groups":18,"earliest_year":"2020-2024","latest_year":"2026Q2"},{"domain":"education","indicator_count":13,"race_groups":19,"earliest_year":"2020-2024","latest_year":"2025"},{"domain":"health","indicator_count":8,"race_groups":15,"earliest_year":"2015","latest_year":"2024"},{"domain":"housing","indicator_count":4,"race_groups":12,"earliest_year":"2020-2024","latest_year":"2025"},{"domain":"population","indicator_count":4,"race_groups":12,"earliest_year":"2020-2024","latest_year":"2023"},{"domain":"social_justice","indicator_count":5,"race_groups":11,"earliest_year":"2016-2024","latest_year":"2025"}]
+[
+  {
+    "domain": "civic",
+    "indicator_count": 3,
+    "race_groups": 6,
+    "earliest_year": "2020-2024",
+    "latest_year": "2020-2024"
+  },
+  {
+    "domain": "economics",
+    "indicator_count": 12,
+    "race_groups": 18,
+    "earliest_year": "2020-2024",
+    "latest_year": "2026Q2"
+  },
+  {
+    "domain": "education",
+    "indicator_count": 13,
+    "race_groups": 19,
+    "earliest_year": "2020-2024",
+    "latest_year": "2025"
+  },
+  {
+    "domain": "health",
+    "indicator_count": 8,
+    "race_groups": 15,
+    "earliest_year": "2015",
+    "latest_year": "2024"
+  },
+  {
+    "domain": "housing",
+    "indicator_count": 4,
+    "race_groups": 12,
+    "earliest_year": "2020-2024",
+    "latest_year": "2025"
+  },
+  {
+    "domain": "population",
+    "indicator_count": 4,
+    "race_groups": 12,
+    "earliest_year": "2020-2024",
+    "latest_year": "2023"
+  },
+  {
+    "domain": "social_justice",
+    "indicator_count": 5,
+    "race_groups": 11,
+    "earliest_year": "2016-2024",
+    "latest_year": "2025"
+  },
+  {
+    "domain": "workforce",
+    "indicator_count": 8,
+    "race_groups": 8,
+    "earliest_year": "2023",
+    "latest_year": "2023"
+  },
+  {
+    "domain": "demographics",
+    "indicator_count": 5,
+    "race_groups": 8,
+    "earliest_year": "2019-2023",
+    "latest_year": "2023"
+  },
+  {
+    "domain": "social_services",
+    "indicator_count": 5,
+    "race_groups": 8,
+    "earliest_year": "2019-2023",
+    "latest_year": "2023"
+  },
+  {
+    "domain": "criminal_justice",
+    "indicator_count": 4,
+    "race_groups": 5,
+    "earliest_year": "2013",
+    "latest_year": "2022"
+  },
+  {
+    "domain": "child_family_welfare",
+    "indicator_count": 16,
+    "race_groups": 20,
+    "earliest_year": "2000",
+    "latest_year": "2025"
+  },
+  {
+    "domain": "health_insurance",
+    "indicator_count": 1,
+    "race_groups": 7,
+    "earliest_year": "2023",
+    "latest_year": "2023"
+  },
+  {
+    "domain": "environmental_health",
+    "indicator_count": 0,
+    "race_groups": 0,
+    "earliest_year": null,
+    "latest_year": null
+  }
+]

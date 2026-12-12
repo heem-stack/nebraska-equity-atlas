@@ -1,10 +1,271 @@
 {
-  "totalIndicators": 512,
+  "totalIndicators": 725,
   "totalDomains": 7,
   "totalRaceGroups": 7,
   "totalGeoUnits": 3980,
-  "totalDataRows": 400450,
-  "headline_indicators": [],
+  "totalDataRows": 443606,
+  "headline_indicators": [
+    {
+      "indicator_id": "acs_poverty_rate",
+      "domain": "economics",
+      "label": "Poverty Rate",
+      "unit": "percent_0_100",
+      "black": 24.15,
+      "white": 8.31,
+      "rate_ratio": 2.91,
+      "vintage": "ACS 2019\u20132023",
+      "rates_by_race": {
+        "ne_state_avg": {
+          "label": "NE State Avg",
+          "rate": 10.41,
+          "rr": 1.0
+        },
+        "white": {
+          "label": "White",
+          "rate": 8.31,
+          "rr": 0.8
+        },
+        "black": {
+          "label": "Black",
+          "rate": 24.15,
+          "rr": 2.32
+        },
+        "hispanic": {
+          "label": "Hispanic",
+          "rate": 15.76,
+          "rr": 1.51
+        },
+        "asian": {
+          "label": "Asian",
+          "rate": 9.52,
+          "rr": 0.91
+        },
+        "aian": {
+          "label": "AIAN",
+          "rate": 23.08,
+          "rr": 2.22
+        },
+        "nhpi": {
+          "label": "NHPI",
+          "rate": 23.62,
+          "rr": 2.27
+        },
+        "multiracial": {
+          "label": "Multiracial",
+          "rate": 14.36,
+          "rr": 1.38
+        }
+      }
+    },
+    {
+      "indicator_id": "acs_unemployment_rate",
+      "domain": "workforce",
+      "label": "Unemployment Rate",
+      "unit": "percent_0_100",
+      "black": 8.82,
+      "white": 2.44,
+      "rate_ratio": 3.61,
+      "vintage": "BLS 2023",
+      "rates_by_race": {
+        "ne_state_avg": {
+          "label": "NE State Avg",
+          "rate": 3.05,
+          "rr": 1.0
+        },
+        "white": {
+          "label": "White",
+          "rate": 2.44,
+          "rr": 0.8
+        },
+        "black": {
+          "label": "Black",
+          "rate": 8.82,
+          "rr": 2.89
+        },
+        "hispanic": {
+          "label": "Hispanic",
+          "rate": 3.8,
+          "rr": 1.25
+        },
+        "asian": {
+          "label": "Asian",
+          "rate": 3.7,
+          "rr": 1.21
+        },
+        "aian": {
+          "label": "AIAN",
+          "rate": 8.73,
+          "rr": 2.86
+        },
+        "nhpi": {
+          "label": "NHPI",
+          "rate": 4.66,
+          "rr": 1.53
+        },
+        "multiracial": {
+          "label": "Multiracial",
+          "rate": 3.83,
+          "rr": 1.26
+        }
+      }
+    },
+    {
+      "indicator_id": "acs_homeownership_rate",
+      "domain": "economics",
+      "label": "Homeownership Rate",
+      "unit": "percent_0_100",
+      "black": 30.39,
+      "white": 70.63,
+      "rate_ratio": 0.43,
+      "vintage": "ACS 2019\u20132023",
+      "rates_by_race": {
+        "ne_state_avg": {
+          "label": "NE State Avg",
+          "rate": 66.55,
+          "rr": 1.0
+        },
+        "white": {
+          "label": "White",
+          "rate": 70.63,
+          "rr": 1.06
+        },
+        "black": {
+          "label": "Black",
+          "rate": 30.39,
+          "rr": 0.46
+        },
+        "hispanic": {
+          "label": "Hispanic",
+          "rate": 53.55,
+          "rr": 0.8
+        },
+        "asian": {
+          "label": "Asian",
+          "rate": 55.01,
+          "rr": 0.83
+        },
+        "aian": {
+          "label": "AIAN",
+          "rate": 46.47,
+          "rr": 0.7
+        },
+        "nhpi": {
+          "label": "NHPI",
+          "rate": 66.36,
+          "rr": 1.0
+        },
+        "multiracial": {
+          "label": "Multiracial",
+          "rate": 52.89,
+          "rr": 0.79
+        }
+      }
+    },
+    {
+      "indicator_id": "health.uninsured",
+      "domain": "health",
+      "label": "Uninsured Rate",
+      "unit": "percent_0_100",
+      "black": 9.2,
+      "white": 5.6,
+      "rate_ratio": 1.64,
+      "vintage": "SAHIE 2022",
+      "rates_by_race": {
+        "ne_state_avg": {
+          "label": "NE State Avg",
+          "rate": 7.7,
+          "rr": 1.0
+        },
+        "white": {
+          "label": "White",
+          "rate": 5.6,
+          "rr": 0.73
+        },
+        "black": {
+          "label": "Black",
+          "rate": 9.2,
+          "rr": 1.19
+        },
+        "hispanic": {
+          "label": "Hispanic",
+          "rate": 18.0,
+          "rr": 2.34
+        },
+        "asian": {
+          "label": "Asian",
+          "rate": 6.9,
+          "rr": 0.9
+        },
+        "aian": {
+          "label": "AIAN",
+          "rate": 13.1,
+          "rr": 1.7
+        },
+        "nhpi": {
+          "label": "NHPI",
+          "rate": 12.4,
+          "rr": 1.61
+        },
+        "multiracial": {
+          "label": "Multiracial",
+          "rate": 7.0,
+          "rr": 0.91
+        }
+      }
+    },
+    {
+      "indicator_id": "acs_median_household_income",
+      "domain": "economics",
+      "label": "Median Household Income",
+      "unit": "usd",
+      "black": 48201.0,
+      "white": 78072.0,
+      "rate_ratio": 0.62,
+      "vintage": "ACS 2019\u20132023",
+      "rates_by_race": {
+        "ne_state_avg": {
+          "label": "NE State Avg",
+          "rate": 72872.0,
+          "rr": 1.0
+        },
+        "white": {
+          "label": "White",
+          "rate": 78072.0,
+          "rr": 1.07
+        },
+        "black": {
+          "label": "Black",
+          "rate": 48201.0,
+          "rr": 0.66
+        },
+        "hispanic": {
+          "label": "Hispanic",
+          "rate": 65399.0,
+          "rr": 0.9
+        },
+        "asian": {
+          "label": "Asian",
+          "rate": 83105.0,
+          "rr": 1.14
+        },
+        "aian": {
+          "label": "AIAN",
+          "rate": 52121.0,
+          "rr": 0.72
+        },
+        "nhpi": {
+          "label": "NHPI",
+          "rate": null,
+          "rr": null
+        },
+        "multiracial": {
+          "label": "Multiracial",
+          "rate": 66456.0,
+          "rr": 0.91
+        }
+      }
+    }
+  ],
   "topEquityGaps": [
     {
       "indicator_id": "black_population",

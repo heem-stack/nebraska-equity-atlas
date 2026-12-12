@@ -1,10 +1,32 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { fetchSummary } from '@/lib/api';
-import type { SummaryResponse } from '@/lib/api';
 
-type HomeStats = SummaryResponse;
+interface RaceEntry {
+  label: string;
+  rate: number | null;
+  rr: number | null;
+}
+
+interface HeadlineIndicator {
+  indicator_id: string;
+  domain: string;
+  label: string;
+  unit: string;
+  black: number | null;
+  white: number | null;
+  rate_ratio: number | null;
+  vintage?: string;
+  rates_by_race?: Record<string, RaceEntry>;
+}
+
+interface HomeStats {
+  totalIndicators: number;
+  totalDomains: number;
+  totalRaceGroups: number;
+  totalGeoUnits: number;
+  headline_indicators?: HeadlineIndicator[];
+}
 
 function formatValue(value: number | null, unit: string): string {
   if (value == null) return '—';
@@ -15,32 +37,127 @@ function formatValue(value: number | null, unit: string): string {
   return Math.round(value).toLocaleString();
 }
 
+/** Color a bar by rate ratio vs state avg. */
+function rrColor(rr: number | null, unit: string): string {
+  if (rr == null) return '#ccc';
+  // For homeownership / income: lower rr = worse for minority groups (inverted)
+  const invertedMetrics = ['acs_homeownership_rate', 'acs_median_household_income'];
+  const isGoodHigh = rr >= 1;
+  if (unit === 'percent_0_100') {
+    // higher rate = higher disparity for poverty/unemployment/uninsured
+    if (rr >= 2.0) return '#b50909';
+    if (rr >= 1.5) return '#d54309';
+    if (rr >= 1.1) return '#e5a000';
+    if (rr <= 0.5) return '#1b4f72';
+    return '#6b7280';
+  }
+  // income / homeownership — lower is worse
+  if (rr <= 0.5) return '#b50909';
+  if (rr <= 0.75) return '#d54309';
+  if (rr <= 0.9) return '#e5a000';
+  if (rr >= 1.1) return '#00a91c';
+  return '#6b7280';
+}
+
+const RACE_DISPLAY_ORDER = [
+  'ne_state_avg',
+  'white',
+  'black',
+  'hispanic',
+  'asian',
+  'aian',
+  'nhpi',
+  'multiracial',
+] as const;
+
+function RaceBarChart({ indicator }: { indicator: HeadlineIndicator }) {
+  const { rates_by_race, unit } = indicator;
+  if (!rates_by_race) return null;
+
+  const entries = RACE_DISPLAY_ORDER.map(k => ({
+    key: k,
+    ...(rates_by_race[k] ?? { label: k, rate: null, rr: null }),
+  })).filter(e => e.rate != null);
+
+  const isInverted = unit === 'usd';
+  const values = entries.map(e => e.rate!).filter(v => v != null) as number[];
+  const maxVal = values.length ? Math.max(...values) : 1;
+
+  const refRate = rates_by_race['ne_state_avg']?.rate ?? null;
+
+  return (
+    <div style={{ marginTop: '0.5rem' }}>
+      {entries.map(e => {
+        const pct = maxVal > 0 ? Math.min(100, ((e.rate ?? 0) / maxVal) * 100) : 0;
+        const isRef = e.key === 'ne_state_avg';
+        const barColor = isRef ? '#5c616b' : rrColor(e.rr, unit);
+
+        return (
+          <div
+            key={e.key}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.22rem', fontSize: '0.74rem' }}
+          >
+            <span style={{ width: '5.5rem', flexShrink: 0, color: isRef ? '#3d4551' : '#1b1b1b', fontWeight: isRef ? 600 : 400 }}>
+              {e.label}
+            </span>
+            <div style={{ flex: 1, background: '#eef0f3', borderRadius: '2px', height: '10px', position: 'relative' }}>
+              <div
+                style={{
+                  width: `${pct}%`,
+                  background: barColor,
+                  height: '100%',
+                  borderRadius: '2px',
+                  opacity: isRef ? 0.6 : 0.85,
+                }}
+              />
+            </div>
+            <span style={{ width: '3.6rem', flexShrink: 0, textAlign: 'right', color: '#3d4551', fontVariantNumeric: 'tabular-nums' }}>
+              {formatValue(e.rate, unit)}
+            </span>
+            {!isRef && e.rr != null && (
+              <span
+                style={{
+                  width: '3rem',
+                  flexShrink: 0,
+                  textAlign: 'right',
+                  color: barColor,
+                  fontWeight: 600,
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {e.rr.toFixed(2)}×
+              </span>
+            )}
+          </div>
+        );
+      })}
+      <div style={{ fontSize: '0.68rem', color: '#71767a', marginTop: '0.3rem' }}>
+        × = ratio vs NE State Avg{indicator.vintage ? ` · ${indicator.vintage}` : ''}
+      </div>
+    </div>
+  );
+}
+
 export default function HomeStats() {
   const [stats, setStats] = useState<HomeStats | null>(null);
 
   useEffect(() => {
-    fetchSummary('state', 'all')
-      .then(setStats)
+    fetch('/data/home_stats.json')
+      .then(r => r.json())
+      .then((data: HomeStats) => setStats(data))
       .catch(() => null);
   }, []);
 
   if (!stats) return null;
 
-  const totalIndicators = stats.total_indicators ?? 0;
-  const totalDomains = stats.domains ?? 0;
-  const totalRaceGroups = stats.race_groups ?? 0;
-  const totalGeoUnits = stats.geo_units ?? 0;
-
   const statTiles = [
-    { label: 'Indicators', value: totalIndicators.toLocaleString() },
-    { label: 'Domains', value: totalDomains.toString() },
-    { label: 'Race / Ethnicity Groups', value: totalRaceGroups.toString() },
-    { label: 'Geographic Units', value: totalGeoUnits.toLocaleString() },
+    { label: 'Indicators', value: (stats.totalIndicators ?? 0).toLocaleString() },
+    { label: 'Domains', value: String(stats.totalDomains ?? 0) },
+    { label: 'Race / Ethnicity Groups', value: String(stats.totalRaceGroups ?? 0) },
+    { label: 'Geographic Units', value: (stats.totalGeoUnits ?? 0).toLocaleString() },
   ];
 
-  const headlines = (stats.headline_indicators ?? [])
-    .filter(h => h.rate_ratio != null && h.black != null && h.white != null)
-    .slice(0, 4);
+  const headlines = (stats.headline_indicators ?? []).slice(0, 5);
 
   return (
     <section style={{ marginTop: '3rem' }}>
@@ -72,16 +189,16 @@ export default function HomeStats() {
         ))}
       </div>
 
-      {/* Headline equity gaps */}
+      {/* Headline equity gaps — all race groups */}
       {headlines.length > 0 && (
         <>
           <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.75rem', color: '#3d4551' }}>
-            Key Equity Gaps — Black vs. White Nebraskans
+            Key Equity Gaps — All Race &amp; Ethnicity Groups
           </h3>
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
               gap: '1rem',
             }}
           >
@@ -96,36 +213,38 @@ export default function HomeStats() {
                   background: '#fff',
                 }}
               >
-                <div style={{ fontSize: '0.78rem', color: '#565c65', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                <div style={{ fontSize: '0.78rem', color: '#565c65', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
                   {h.domain}
                 </div>
-                <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '0.4rem' }}>
-                  <span>
-                    <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: '#1b1b1b' }}>
-                      {formatValue(h.black, h.unit)}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', color: '#565c65' }}>Black</span>
-                  </span>
-                  <span>
-                    <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: '#1b1b1b' }}>
-                      {formatValue(h.white, h.unit)}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', color: '#565c65' }}>White</span>
-                  </span>
-                  {h.rate_ratio != null && (
-                    <span style={{ marginLeft: 'auto', textAlign: 'right' }}>
-                      <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: h.rate_ratio < 1 ? '#d54309' : '#00a91c' }}>
-                        {h.rate_ratio.toFixed(2)}×
+                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#1b1b1b', lineHeight: 1.3, marginBottom: '0.1rem' }}>
+                  {h.label}
+                </div>
+                {h.rates_by_race ? (
+                  <RaceBarChart indicator={h} />
+                ) : (
+                  /* Fallback: Black vs White only */
+                  <div style={{ display: 'flex', gap: '1.5rem', marginTop: '0.5rem' }}>
+                    <span>
+                      <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: '#1b1b1b' }}>
+                        {formatValue(h.black, h.unit)}
                       </span>
-                      <span style={{ fontSize: '0.75rem', color: '#565c65' }}>ratio</span>
+                      <span style={{ fontSize: '0.75rem', color: '#565c65' }}>Black</span>
                     </span>
-                  )}
-                </div>
-                <div style={{ fontSize: '0.8rem', color: '#3d4551', lineHeight: 1.3 }}>
-                  {h.label.length > 80 ? h.label.slice(0, 77) + '…' : h.label}
-                </div>
-                {h.vintage && (
-                  <div style={{ fontSize: '0.72rem', color: '#71767a', marginTop: '0.3rem' }}>{h.vintage}</div>
+                    <span>
+                      <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: '#1b1b1b' }}>
+                        {formatValue(h.white, h.unit)}
+                      </span>
+                      <span style={{ fontSize: '0.75rem', color: '#565c65' }}>White</span>
+                    </span>
+                    {h.rate_ratio != null && (
+                      <span style={{ marginLeft: 'auto', textAlign: 'right' }}>
+                        <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: h.rate_ratio > 1 ? '#d54309' : '#00a91c' }}>
+                          {h.rate_ratio.toFixed(2)}×
+                        </span>
+                        <span style={{ fontSize: '0.75rem', color: '#565c65' }}>Black/White ratio</span>
+                      </span>
+                    )}
+                  </div>
                 )}
               </div>
             ))}

@@ -2,6 +2,10 @@
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
+import countyAllraceRaw from '@/public/data/geo_indicators_acs_allrace_county.json';
+import countyEducationRaw from '@/public/data/geo_indicators_education_allrace_county.json';
+import countyHealthRaw from '@/public/data/geo_indicators_health_allrace_county.json';
+import geoCityRaw from '@/public/data/geo_city_data.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
@@ -45,10 +49,30 @@ export const metadata: Metadata = {
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type CanonicalItem = { indicator_id: string; domain?: string; label?: string; black?: number | null; white?: number | null; rate_ratio?: number | null };
 type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: CanonicalItem[] }>;
+type CityRaw = { geo_id: string; geography_name: string; indicator_id: string; domain: string; year: number; raceth: string; value: number; source: string; suppressed?: boolean };
+
+const RACETH_MAP: Record<string, string> = { '00': 'ne_state_avg', '01': 'white', '02': 'black', '03': 'hispanic', '04': 'asian', '05': 'aian', '06': 'nhpi', '07': 'multiracial' };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
+const CITY_DATA: IndicatorRow[] = (geoCityRaw as unknown as CityRaw[])
+  .filter(r => !r.suppressed)
+  .map(r => ({
+    indicator_id: r.indicator_id,
+    domain: r.domain,
+    geography_id: r.geo_id,
+    race_group: RACETH_MAP[r.raceth] ?? r.raceth,
+    value: r.value,
+    year: r.year,
+    geography_level: 'city',
+  } as IndicatorRow));
+const COUNTY_DATA = [
+  ...(countyAllraceRaw as unknown as IndicatorRow[]),
+  ...(countyEducationRaw as unknown as IndicatorRow[]),
+  ...(countyHealthRaw as unknown as IndicatorRow[]),
+  ...CITY_DATA,
+].filter((r) => r.geography_id !== 'NE');
 
 const analyzeDatasetLd = datasetJsonLd({
   name: 'Nebraska Racial Equity Analysis Data',
@@ -85,7 +109,7 @@ export default function AnalyzePage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} />
     </main>
   );
 }

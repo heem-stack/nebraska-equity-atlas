@@ -3,6 +3,9 @@ import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
+import countyAllraceRaw from '@/public/data/geo_indicators_acs_allrace_county.json';
+import countyEducationRaw from '@/public/data/geo_indicators_education_allrace_county.json';
+import countyHealthRaw from '@/public/data/geo_indicators_health_allrace_county.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
@@ -50,6 +53,11 @@ type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: Canonica
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
+const COUNTY_DATA = [
+  ...(countyAllraceRaw as unknown as IndicatorRow[]),
+  ...(countyEducationRaw as unknown as IndicatorRow[]),
+  ...(countyHealthRaw as unknown as IndicatorRow[]),
+].filter((r) => r.geography_id !== 'NE');
 
 const breadcrumbLd = breadcrumbJsonLd([
   { name: 'Home', url: 'https://neequityatlas.com' },
@@ -76,16 +84,16 @@ export default function AnalyzeEducationPage() {
     <main>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={datasetLd} />
-      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Grant Writing' }]} />
+      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Education' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Education & Grant Writing Analysis</h1>
+          <h1>Education Equity Analysis</h1>
           <p className="page-header__lead">
             Generate data-driven needs statements, target population profiles, and outcome benchmarks for education and community programs in Nebraska.
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="grants" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="education" />
     </main>
   );
 }

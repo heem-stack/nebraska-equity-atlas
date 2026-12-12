@@ -180,16 +180,25 @@ export default function SearchSidebar() {
   }, []);
 
   const searchNow = () => {
-    const q = geo.trim();
+    // S-01: statewide searches use 'NE' as the geo code, no text input needed
+    let q = geoType === 'state' ? 'NE' : geo.trim();
     if (!q) return;
 
-    if (/^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
+    // S-02: skip ZIP validation for county FIPS codes (also 5 digits)
+    if (geoType !== 'county' && /^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
       setZipError(
         `ZIP code ${q} has no equity data in this atlas. Try a Nebraska ZIP like 68104 (Omaha) or 68501 (Lincoln).`,
       );
       return;
     }
     setZipError(null);
+
+    // S-04: resolve county name text input to FIPS when county type is selected
+    if (geoType === 'county' && !/^\d{5}$/.test(q)) {
+      const normalized = q.toLowerCase().replace(/\s+county\s*$/i, '').trim();
+      const match = NE_COUNTIES.find(c => c.name.toLowerCase() === normalized);
+      if (match) q = match.fips;
+    }
 
     // Build race param — omit entirely when all 8 are selected (use Results default)
     const raceParam = races.length > 0 && races.length < ALL_RACE_SLUGS.length
@@ -411,7 +420,7 @@ export default function SearchSidebar() {
         <button
           className="zip-search__btn"
           onClick={searchNow}
-          disabled={!geo.trim()}
+          disabled={geoType !== 'state' && !geo.trim()}
           style={{ width: '100%' }}
         >
           Search Now

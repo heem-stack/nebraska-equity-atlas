@@ -11,22 +11,42 @@
 import { useState, useMemo, useId } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
+import { DOMAIN_LABELS } from '@/lib/domain-constants';
+import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
+
+const IND_TO_HP2030_KEY: Record<string, string> = {
+  'acs5_2024.poverty_rate': 'economics.acs_ne_poverty_rate_black_vs_white_2023',
+  'acs5_2024.poverty': 'economics.acs_ne_poverty_rate_black_vs_white_2023',
+  'acs5_2024.uninsured': 'health.acs_ne_uninsured_black_vs_white_nh_2023',
+  'acs5_2024.homeownership': 'economics.homeownership_2023',
+  'acs5_2024.bachelors_or_higher': 'education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023',
+  'acs5_2024.bachelor_s_or_higher_25': 'education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023',
+  'acs5_2024.broadband_subscription': 'infrastructure.acs_ne_broadband_subscription_2023',
+  'economics.hmda_home_purchase_denial_race_2024': 'economics.hmda_ne_2023_denial_rate_black_vs_white',
+  'social_justice.vera_ne_jail_population_black_vs_white': 'social_justice.vera_ne_jail_population_black_vs_white',
+  'civic.voter_registration': 'civic.voter_registration',
+  'civic.voter_turnout': 'civic.voter_turnout',
+  'health.usda_lila_black_share': 'health.usda_lila_black_share',
+  'health.hud_pit_ne_black_homelessness_rate': 'health.hud_pit_ne_black_homelessness_rate',
+};
 
 const RACE_LABELS: Record<string, string> = {
+  ne_state_avg: 'NE State Avg',
   black: 'Black', white: 'White', hispanic: 'Hispanic',
   asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
 };
 
-const RACE_ORDER = ['black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
+const RACE_ORDER = ['ne_state_avg', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
 
 function normalizeRace(r: string): string {
-  if (r === 'B' || r === 'BLA') return 'black';
-  if (r === 'W' || r === 'WNH' || r === 'WHI') return 'white';
-  if (r === 'H' || r === 'HIS') return 'hispanic';
-  if (r === 'A' || r === 'ASN') return 'asian';
-  if (r === 'AIAN') return 'aian';
-  if (r === 'NHPI') return 'nhpi';
-  if (r === 'MR') return 'multiracial';
+  if (r === 'TOT' || r === 'total' || r === 'Total' || r === '00' || r === 'ne_state_avg') return 'ne_state_avg';
+  if (r === 'B' || r === 'BLA' || r === 'black') return 'black';
+  if (r === 'W' || r === 'WNH' || r === 'WHI' || r === 'white') return 'white';
+  if (r === 'H' || r === 'HIS' || r === 'hispanic') return 'hispanic';
+  if (r === 'A' || r === 'ASN' || r === 'asian') return 'asian';
+  if (r === 'AIAN' || r === 'AI' || r === 'aian') return 'aian';
+  if (r === 'NHPI' || r === 'nhpi') return 'nhpi';
+  if (r === 'MR' || r === 'multiracial') return 'multiracial';
   return r.toLowerCase();
 }
 
@@ -104,6 +124,14 @@ export default function TrendsClient({ data }: Props) {
 
   const activeSeries = RACE_ORDER.filter((r) => series.has(r));
 
+  const hp2030Target = useMemo(() => {
+    if (!indicatorId) return null;
+    const key = IND_TO_HP2030_KEY[indicatorId];
+    if (!key) return null;
+    const entry = (HP2030_RAW as unknown as Record<string, { value: number }>)[key];
+    return entry?.value ?? null;
+  }, [indicatorId]);
+
   function handleMouseMove(e: React.MouseEvent<SVGSVGElement>) {
     if (!years.length || !activeSeries.length) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -130,7 +158,7 @@ export default function TrendsClient({ data }: Props) {
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
           >
             <option value="">All domains</option>
-            {domainOptions.map((d) => <option key={d} value={d}>{d}</option>)}
+            {domainOptions.map((d) => <option key={d} value={d}>{DOMAIN_LABELS[d] ?? d}</option>)}
           </select>
         </div>
         <div style={{ flex: 1, minWidth: 200 }}>
@@ -201,6 +229,23 @@ export default function TrendsClient({ data }: Props) {
                 strokeWidth={1}
                 strokeDasharray="4 2"
               />
+            )}
+
+            {/* HP2030 target reference line */}
+            {hp2030Target != null && hp2030Target >= minVal && hp2030Target <= maxVal * 1.05 && (
+              <g>
+                <line
+                  x1={PAD.left} y1={yPos(hp2030Target)}
+                  x2={PAD.left + plotW} y2={yPos(hp2030Target)}
+                  stroke="#2e7d32" strokeWidth={1.5} strokeDasharray="6 3"
+                />
+                <text
+                  x={PAD.left + plotW - 2} y={yPos(hp2030Target) - 3}
+                  textAnchor="end" fontSize={8} fill="#2e7d32"
+                >
+                  HP2030: {hp2030Target}
+                </text>
+              </g>
             )}
 
             {/* Lines + markers */}

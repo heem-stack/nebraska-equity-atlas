@@ -101,4 +101,5 @@ export const RACE_COLORS: { [key: string]: string } = {
   aian: '#8b5e0a',
   nhpi: '#5c5c8a',
   multiracial: '#54278f',
+  ne_state_avg: '#6B7280',
 };

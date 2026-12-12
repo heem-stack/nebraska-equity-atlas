@@ -37,6 +37,10 @@ const SOURCE_PREFIXES: Array<[RegExp, string, string]> = [
   [/^housing\./, 'ACS / HUD', 'ACS 2019–2023'],
   [/^health\./, 'CDC / DHHS', '2020–2023'],
   [/^social_justice\./, 'NIBRS / State Data', '2022–2024'],
+  [/^WF0/, 'ACS / BLS', 'ACS 2019–2023'],
+  [/^DEM0/, 'ACS', 'ACS 2019–2023'],
+  [/^SS0/, 'ACS / USDA', 'ACS 2019–2023'],
+  [/^justice\./, 'FBI NIBRS / BJS / OJJDP', '2013–2024'],
   [/^alice\./, 'United Way ALICE', '2022'],
   [/^acs_/, 'ACS', 'ACS 2019–2023'],
 ]
@@ -88,6 +92,10 @@ function cleanId(id: string): string {
     .replace(/^fdic_/, '')
     .replace(/^acs_/, '')
     .replace(/^nea_/, '')
+    .replace(/^WF0\d+_/, '')
+    .replace(/^DEM0\d+_/, '')
+    .replace(/^SS0\d+_/, '')
+    .replace(/^justice\./, '')
     .replace(/_aadr$/, ' (Age-Adjusted)')
     .replace(/_zcta$/, ' (ZCTA)')
     .replace(/_rate$/, ' Rate')

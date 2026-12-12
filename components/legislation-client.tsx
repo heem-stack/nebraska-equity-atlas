@@ -35,7 +35,6 @@ const DOMAIN_LABELS: Record<string, string> = {
   demographics: 'Demographics',
   infrastructure: 'Infrastructure',
   social_services: 'Social Services',
-  population: 'Population',
 };
 
 const DOMAIN_COLORS: Record<string, string> = {
@@ -51,7 +50,6 @@ const DOMAIN_COLORS: Record<string, string> = {
   demographics: '#005ea2',
   infrastructure: '#3d6b35',
   social_services: '#6b4c7d',
-  population: '#4d2c91',
 };
 
 const STATUS_COLORS: Record<string, string> = {
@@ -66,12 +64,12 @@ const STATUS_DISPLAY_LABELS: Record<string, string> = {
   'Dead/Failed': 'Failed',
 };
 
-// L9: 13 domain keys — chips are only rendered for domains that appear in actual bill data
+// L9: 13 canonical domain keys — matches DOMAIN_MAP in page.tsx
 const ALL_DOMAINS = [
   'economics', 'education', 'health', 'housing',
   'criminal_justice', 'workforce', 'civil_rights',
   'social_justice', 'civic', 'demographics',
-  'infrastructure', 'social_services', 'population',
+  'infrastructure', 'social_services',
 ];
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
 const STATUS_TABS = [
@@ -87,7 +85,13 @@ function truncate(text: string, maxLen: number): string {
   return text.slice(0, maxLen).trimEnd() + '…';
 }
 
-export default function LegislationClient({ bills }: { bills: Bill[] }) {
+export default function LegislationClient({
+  federalBills,
+  stateBills,
+}: {
+  federalBills: Bill[];
+  stateBills: Bill[];
+}) {
   const [search, setSearch] = useState('');
   const [domainFilter, setDomainFilter] = useState<string[]>([]);
   const [chamberFilter, setChamberFilter] = useState<string[]>([]);
@@ -95,22 +99,32 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
   const [selectedBill, setSelectedBill] = useState<Bill | null>(null);
   const [page, setPage] = useState(0);
   const [equityOnly, setEquityOnly] = useState(false);
+  const [billSource, setBillSource] = useState<'federal' | 'state'>('state');
+  const bills = useMemo(
+    () => (billSource === 'federal' ? federalBills : stateBills),
+    [billSource, federalBills, stateBills]
+  );
 
   useEffect(() => {
     setPage(0);
-  }, [search, domainFilter, chamberFilter, statusTab, equityOnly]);
+  }, [search, domainFilter, chamberFilter, statusTab, equityOnly, billSource]);
 
-  // BUG-L3 fix: only show domain chips for domains that have at least 1 bill in the data
-  const availableDomains = useMemo(() => {
-    const domainSet = new Set<string>();
-    bills.forEach((b) => b.domains.forEach((d) => domainSet.add(d)));
-    return ALL_DOMAINS.filter((d) => domainSet.has(d));
-  }, [bills]);
+  // L6: always show all 12 canonical domains
+  const availableDomains = ALL_DOMAINS;
 
   const equityCount = useMemo(
     () => bills.filter((b) => b.equity_flagged || b.equity_keyword).length,
     [bills]
   );
+
+  // L4: per-domain bill counts for chip badges
+  const domainCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    bills.forEach((b) => {
+      b.domains.forEach((d) => { counts[d] = (counts[d] ?? 0) + 1; });
+    });
+    return counts;
+  }, [bills]);
 
   // Data-driven chamber chips — only show chambers that have at least one bill
   const availableChambers = useMemo(() => {
@@ -179,6 +193,26 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
 
   return (
     <div>
+      {/* Federal/State source toggle */}
+      <div className="legislation-source-tabs" role="tablist" aria-label="Select bill source">
+        {(['state', 'federal'] as const).map((src) => {
+          const count = src === 'federal' ? federalBills.length : stateBills.length;
+          const label = src === 'federal' ? 'Federal Bills (119th Congress)' : 'Nebraska Bills (109th Legislature)';
+          return (
+            <button
+              key={src}
+              role="tab"
+              aria-selected={billSource === src}
+              onClick={() => { setBillSource(src); setDomainFilter([]); setChamberFilter([]); }}
+              className={`legislation-source-tab${billSource === src ? ' legislation-source-tab--active' : ''}`}
+            >
+              {label}
+              <span style={{ fontSize: '0.8em', opacity: 0.75, marginLeft: '0.35em' }}>({count})</span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* L1: inline filter bar — replaces sidebar for 3-panel layout */}
       <div className="legislation-filter-bar">
         <input
@@ -189,7 +223,6 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
           className="legislation-search-input"
           aria-label="Search legislation"
         />
-        {/* L6/L9: data-driven domain chips */}
         {availableDomains.length > 0 && (
           <div className="legislation-filter-chips">
             {availableDomains.map((d) => (
@@ -204,6 +237,11 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
                 }
               >
                 {DOMAIN_LABELS[d] ?? d}
+                {domainCounts[d] ? (
+                  <span className="legislation-chip-count" style={{ fontSize: '0.75em', opacity: 0.72, marginLeft: '0.25em' }}>
+                    ({domainCounts[d]})
+                  </span>
+                ) : null}
               </button>
             ))}
           </div>

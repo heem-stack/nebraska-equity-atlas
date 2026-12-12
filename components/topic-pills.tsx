@@ -1,9 +1,9 @@
-const CANONICAL_DOMAINS: Array<{ domain: string; label: string }> = [
-  { domain: 'education',             label: 'Education' },
-  { domain: 'health',                label: 'Health' },
-  { domain: 'economics',             label: 'Economics' },
-  { domain: 'social_justice',        label: 'Social Justice' },
-  { domain: 'civic_engagement',      label: 'Civic Engagement' },
+const CANONICAL_DOMAINS: Array<{ domain: string; label: string; count?: number }> = [
+  { domain: 'education',             label: 'Education',                count: 16 },
+  { domain: 'health',                label: 'Health',                   count: 14 },
+  { domain: 'economics',             label: 'Economics',                count: 7  },
+  { domain: 'social_justice',        label: 'Social Justice',           count: 4  },
+  { domain: 'civic_engagement',      label: 'Civic Engagement',         count: 1  },
   { domain: 'workforce_development', label: 'Workforce Development' },
   { domain: 'demographics',          label: 'Demographics' },
   { domain: 'social_services',       label: 'Social Services' },
@@ -27,6 +27,11 @@ export default function TopicPills() {
             className={`topic-pill topic-pill--${d.domain}`}
           >
             {d.label}
+            {d.count != null && (
+              <span style={{ marginLeft: '0.35em', opacity: 0.7, fontSize: '0.85em' }}>
+                ({d.count})
+              </span>
+            )}
           </a>
         ))}
       </div>

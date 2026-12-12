@@ -2,6 +2,7 @@
 import ResultsClient from '@/components/results-client';
 import Breadcrumb from '@/components/breadcrumb';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
+import { resolveGeoName } from '@/lib/geo-name';
 
 export const runtime = 'edge';
 
@@ -11,11 +12,12 @@ interface Props {
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const geo = searchParams.geo ?? '';
-  const title = geo
-    ? `${geo} — Racial Equity Indicators`
+  const geoName = resolveGeoName(geo);
+  const title = geoName
+    ? `${geoName} — Racial Equity Indicators`
     : 'Nebraska Racial Equity Results';
-  const description = geo
-    ? `Race-disaggregated equity indicators for ${geo}, Nebraska. Health, economic, education, and housing disparities by race group.`
+  const description = geoName
+    ? `Race-disaggregated equity indicators for ${geoName}. Health, economic, education, and housing disparities by race group.`
     : 'Race-disaggregated equity indicators for Nebraska geographies. Compare health, economic, education, and housing disparities by race group.';
 
   return {
@@ -24,7 +26,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     keywords: [
       'Nebraska equity data',
       'racial equity indicators Nebraska',
-      ...(geo ? [`${geo} race data`, `${geo} racial disparities`] : ['Nebraska race data']),
+      ...(geoName ? [`${geoName} race data`, `${geoName} racial disparities`] : ['Nebraska race data']),
       'Nebraska health disparities',
       'Nebraska economic disparities',
       'racial disparities Nebraska',
@@ -34,7 +36,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       description,
       type: 'website',
       url: geo
-        ? `https://neequityatlas.com/results?geo=${encodeURIComponent(geo)}`
+        ? `https://neequityatlas.com/results?geo=${encodeURIComponent(geo)}` // keep raw geo in URL
         : 'https://neequityatlas.com/results',
       siteName: 'Nebraska Equity Atlas',
       locale: 'en_US',
@@ -74,17 +76,18 @@ const resultsBreadcrumbLd = breadcrumbJsonLd([
 export default function ResultsPage({ searchParams }: Props) {
   const { geo = '', geos = '', races = '', domains = '', geoType = '', fundingProgram = '' } = searchParams;
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
+  const geoName = resolveGeoName(geo);
 
   return (
     <main>
       <JsonLd data={resultsDatasetLd} />
       <JsonLd data={resultsBreadcrumbLd} />
-      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Search', href: '/search' }, { label: geo || 'Results' }]} />
+      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Search', href: '/search' }, { label: geoName || 'Results' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Nebraska Equity Data{geo ? ` — ${geo}` : ''}</h1>
+          <h1>Nebraska Equity Data{geoName ? ` — ${geoName}` : ''}</h1>
           <p className="page-header__lead">
-            Race-disaggregated indicators for {geo || 'selected geography'}.
+            Race-disaggregated indicators for {geoName || 'selected geography'}.
           </p>
         </div>
       </header>
