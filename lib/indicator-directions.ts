@@ -30,7 +30,7 @@
  *   - CDC WISQARS / NCHS mortality data standards
  */
 
-export type IndicatorDirection = 'higher_better' | 'lower_better';
+export type IndicatorDirection = 'higher_better' | 'lower_better' | 'neutral';
 
 export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // ── ACS 5-Year Estimates ──────────────────────────────────────────────────
@@ -636,6 +636,30 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'nea_sj_snap_takeup_rate': 'lower_better',
   // Traffic stop disparity index: lower = better (less racial disparity)
   'nea_sj_traffic_stop_disparity_index': 'lower_better',
+  // ── Canonical WF/DEM/SS/justice indicators (race_data_* exports) 2026-12-12 ──
+  'WF001': 'lower_better',
+  'WF002': 'higher_better',
+  'WF003': 'higher_better',
+  'WF004': 'higher_better',
+  'WF005': 'lower_better',
+  'WF006': 'lower_better',
+  'WF007': 'lower_better',
+  'WF008': 'lower_better',
+  'DEM001': 'neutral',
+  'DEM002': 'higher_better',
+  'DEM003': 'neutral',
+  'DEM004': 'neutral',
+  'DEM005': 'lower_better',
+  'SS001': 'lower_better',
+  'SS002': 'lower_better',
+  'SS003': 'neutral',
+  'SS005': 'neutral',
+  'SS006': 'lower_better',
+  'justice.arrests': 'lower_better',
+  'justice.jail': 'lower_better',
+  'justice.juvenile_placement_rate': 'lower_better',
+  'justice.search_rate': 'lower_better',
+  'justice.arrest_given_stop': 'lower_better',
 };
 
 /**

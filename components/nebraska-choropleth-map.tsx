@@ -15,6 +15,18 @@ type CountyGeoJSON = {
   features: CountyFeature[];
 };
 
+type ZctaFeature = {
+  type: 'Feature';
+  id?: string | number;
+  properties: { GEOID: string; ZCTA5: string; NAME: string; rate?: number | null };
+  geometry: Geometry;
+};
+
+type ZctaGeoJSON = {
+  type: 'FeatureCollection';
+  features: ZctaFeature[];
+};
+
 interface Props {
   /** Indicator to display county rates for */
   indicatorId: string;
@@ -32,9 +44,14 @@ export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: P
   const [hoveredInfo, setHoveredInfo] = useState<{ name: string; value: number | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const isZcta = _geo === 'zcta';
+
   // Treat geoId as a selected county only when it looks like a Nebraska FIPS code
   const selectedFips =
-    geoId && /^31\d{3}$/.test(geoId) ? geoId : null;
+    !isZcta && geoId && /^31\d{3}$/.test(geoId) ? geoId : null;
+  // Treat geoId as a selected ZCTA when in ZCTA mode (NE ZIPs start with 68/67/69)
+  const selectedZip =
+    isZcta && geoId && /^6[789]\d{3}$/.test(geoId) ? geoId : null;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -56,6 +73,95 @@ export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: P
             '/maplibre-gl-csp-worker.js';
         }
 
+        // P2-04: ZCTA path — color by pre-computed equity gap score from equity_gap_by_zcta.json.
+        // P2-05: equity_gap_by_zcta.json scores (0–100, pipeline-computed) differ from the live
+        // computeEquityGapScoreFromRows result on the results page. The JSON was computed with the
+        // full indicator pipeline; the live value uses only the indicators loaded in the browser.
+        if (isZcta) {
+          const [geojsonRes, scoreRes] = await Promise.all([
+            fetch('/data/nebraska-zips.geojson'),
+            fetch('/data/equity_gap_by_zcta.json'),
+          ]);
+          const zctaGeojson: ZctaGeoJSON = await geojsonRes.json();
+          const equityScores: Record<string, number> = await scoreRes.json();
+
+          // score=0 means suppressed/no data (see BUG-RURAL-SCORE note in equity-gap.ts)
+          const zctaScores = new Map<string, number>();
+          for (const [zip, score] of Object.entries(equityScores)) {
+            if (score > 0) zctaScores.set(zip, score);
+          }
+
+          const zVals = [...zctaScores.values()].sort((a, b) => a - b);
+          const zq = (pct: number) => {
+            if (zVals.length === 0) return 0;
+            return zVals[Math.min(Math.floor(zVals.length * pct), zVals.length - 1)];
+          };
+          const [zq1, zq2, zq3, zq4] = [zq(0.2), zq(0.4), zq(0.6), zq(0.8)];
+
+          const zEnriched: ZctaGeoJSON = {
+            ...zctaGeojson,
+            features: zctaGeojson.features.map((f) => ({
+              ...f,
+              properties: { ...f.properties, rate: zctaScores.get(f.properties.GEOID) ?? null },
+            })),
+          };
+
+          map = new maplibre.Map({
+            container: containerRef.current!,
+            style: { version: 8, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#f0f4f8' } }] },
+            bounds: [-104.05, 39.99, -95.3, 43.0],
+            fitBoundsOptions: { padding: 16 },
+            attributionControl: false,
+            scrollZoom: false,
+          });
+
+          map.on('load', () => {
+            if (!map) return;
+            // Build strictly ascending step stops — MapLibre requires monotonically increasing values
+            const zBreakColors = ['#fca082', '#fc5d3d', '#d12b1a', '#67000d'];
+            const zStepExpr: any[] = ['step', ['to-number', ['get', 'rate'], 0], '#fff5f0'];
+            let zPrev = -Infinity;
+            [zq1, zq2, zq3, zq4].forEach((v, i) => {
+              if (v > zPrev) { zStepExpr.push(v, zBreakColors[i]); zPrev = v; }
+            });
+            map.addSource('choropleth-zctas', { type: 'geojson', data: zEnriched, promoteId: 'GEOID' });
+            map.addLayer({
+              id: 'choropleth-fill', type: 'fill', source: 'choropleth-zctas',
+              paint: {
+                'fill-color': ['case', ['!=', ['get', 'rate'], null], zStepExpr, '#d4d4d4'] as any,
+                'fill-opacity': ['case', ['boolean', ['feature-state', 'hovered'], false], 0.95, 0.78],
+              },
+            });
+            map.addLayer({ id: 'choropleth-outline', type: 'line', source: 'choropleth-zctas', paint: { 'line-color': '#6b7280', 'line-width': 0.4 } });
+            if (selectedZip) {
+              map.addLayer({ id: 'choropleth-selected', type: 'line', source: 'choropleth-zctas',
+                filter: ['==', ['get', 'GEOID'], selectedZip],
+                paint: { 'line-color': '#005ea2', 'line-width': 3 } });
+            }
+            let hoveredZip: string | null = null;
+            map.on('mousemove', 'choropleth-fill', (e) => {
+              if (!map || !e.features?.length) return;
+              const feat = e.features[0];
+              const zip = feat.properties?.GEOID;
+              if (hoveredZip && hoveredZip !== zip) map.setFeatureState({ source: 'choropleth-zctas', id: hoveredZip }, { hovered: false });
+              hoveredZip = zip ?? null;
+              if (hoveredZip) map.setFeatureState({ source: 'choropleth-zctas', id: hoveredZip }, { hovered: true });
+              const rate = feat.properties?.rate;
+              setHoveredInfo({ name: `ZIP ${zip ?? ''}`, value: rate != null ? Number(rate) : null });
+              map.getCanvas().style.cursor = 'default';
+            });
+            map.on('mouseleave', 'choropleth-fill', () => {
+              if (!map) return;
+              if (hoveredZip) map.setFeatureState({ source: 'choropleth-zctas', id: hoveredZip }, { hovered: false });
+              hoveredZip = null;
+              setHoveredInfo(null);
+              map.getCanvas().style.cursor = '';
+            });
+          });
+          return;
+        }
+
+        // County path (default)
         // Load county boundaries
         const geojsonRes = await fetch('/data/nebraska-counties.geojson');
         const geojson: CountyGeoJSON = await geojsonRes.json();
@@ -121,7 +227,13 @@ export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: P
           if (vals.length === 0) return 0;
           return vals[Math.min(Math.floor(vals.length * pct), vals.length - 1)];
         };
-        const [q1, q2, q3, q4] = [q(0.2), q(0.4), q(0.6), q(0.8)];
+        // Build strictly ascending step stops — MapLibre requires values to be monotonically increasing
+        const breakColors = ['#fca082', '#fc5d3d', '#d12b1a', '#67000d'];
+        const stepExpr: any[] = ['step', ['to-number', ['get', 'rate'], 0], '#fff5f0'];
+        let prev = -Infinity;
+        [q(0.2), q(0.4), q(0.6), q(0.8)].forEach((v, i) => {
+          if (v > prev) { stepExpr.push(v, breakColors[i]); prev = v; }
+        });
 
         // Enrich GeoJSON features with rate values
         const enriched: CountyGeoJSON = {
@@ -170,20 +282,7 @@ export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: P
             type: 'fill',
             source: 'choropleth-counties',
             paint: {
-              'fill-color': [
-                'case',
-                ['!=', ['get', 'rate'], null],
-                [
-                  'step',
-                  ['to-number', ['get', 'rate'], 0],
-                  '#fff5f0',
-                  q1, '#fca082',
-                  q2, '#fc5d3d',
-                  q3, '#d12b1a',
-                  q4, '#67000d',
-                ],
-                '#d4d4d4', // no-data grey
-              ],
+              'fill-color': ['case', ['!=', ['get', 'rate'], null], stepExpr, '#d4d4d4'] as any,
               'fill-opacity': [
                 'case',
                 ['boolean', ['feature-state', 'hovered'], false],
@@ -269,7 +368,7 @@ export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: P
       map?.remove();
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [indicatorId, selectedFips]);
+  }, [indicatorId, isZcta, selectedFips, selectedZip]);
 
   if (error) {
     return (
@@ -332,7 +431,7 @@ export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: P
           lineHeight: 1.5,
         }}
       >
-        <div style={{ fontWeight: 700, marginBottom: '0.15rem' }}>Rate (quintiles)</div>
+        <div style={{ fontWeight: 700, marginBottom: '0.15rem' }}>{isZcta ? 'Equity Gap (quintiles)' : 'Rate (quintiles)'}</div>
         {[
           { color: '#fff5f0', label: 'Q1 (low)' },
           { color: '#fca082', label: 'Q2' },
