@@ -11,13 +11,13 @@ import type { Metadata } from 'next';
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: '109th Congress Equity Legislation Tracker — Nebraska Equity Atlas',
+  title: '119th Congress Equity Legislation Tracker — Nebraska Equity Atlas',
   description:
-    'Track 109th U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic equity. Filter by domain, chamber, or status.',
+    'Track 119th U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic equity. Filter by domain, chamber, or status.',
   keywords: [
     'Nebraska racial equity legislation',
     'Nebraska equity bills tracker',
-    '109th Congress equity bills',
+    '119th Congress equity bills',
     'Nebraska racial justice laws',
     'Nebraska health equity legislation',
     'Nebraska education equity bills',
