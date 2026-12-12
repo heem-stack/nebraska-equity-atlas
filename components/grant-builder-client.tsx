@@ -51,6 +51,37 @@ export interface HomeStats {
   headline_indicators: EquityGapItem[];
 }
 
+export interface AllRaceZctaRow {
+  indicator_id: string;
+  domain: string;
+  geography_id: string;
+  geography_name: string;
+  race_group: string;
+  value: number | null;
+  year: number;
+  source: string;
+}
+
+interface Hp2030BenchmarkEntry {
+  target: number;
+  year: number;
+  objective_id: string;
+  description: string;
+  direction: 'increase' | 'decrease';
+  benchmark_type: string;
+  applies_to: string;
+  baseline_national?: number;
+  baseline_year?: number;
+  source_url?: string;
+}
+
+interface Hp2030Match {
+  key: string;
+  entry: Hp2030BenchmarkEntry;
+  blackValue: number | null;
+  targetMet: boolean | null;
+}
+
 // ============= Grant program configuration ====================================
 
 const GRANT_PROGRAMS = [
@@ -127,20 +158,276 @@ function getDomainStats(homeStats: HomeStats, domains: string[]): EquityGapItem[
 const LEGISLATIVE_CONTEXT: Record<ProgramKey, string> = {
   hud: 'Relevant 109th Legislature legislation: Affordable housing bills, QCT designation updates, CDBG appropriations, and Community Development amendments. The 109th Legislature includes 1,847 tracked bills — use the Nebraska Equity Atlas Legislation tab to find bills related to housing equity and displacement.',
   cdc: 'Relevant 109th Legislature legislation: Medicaid expansion, community health center funding, HRSA Health Center Fund reauthorization, and health equity categorical grants. Cross-reference with Nebraska uninsured rate and health disparity data in the Atlas.',
-  doj: 'Relevant 109th Legislature legislation: Juvenile justice reform, sentencing disparity reduction, reentry program funding, and VOCA reauthorization. Cross-reference with Nebraska incarceration rates (Black rate: 2,199/100k) and arrest disparity data in the Atlas.',
-  doe: 'Relevant 109th Legislature legislation: Title I funding formula updates, early childhood education expansion, school funding equity bills, and 21st Century Community Learning Centers. Use Atlas education domain data — Black graduation rate gap, ACT scores by race — to contextualize need.',
-  dol: 'Relevant 109th Legislature legislation: WIOA reauthorization, workforce development funding, registered apprenticeship expansion, and wage equity bills. Nebraska workforce disparity: Black unemployment 3×+ white rate; $29K annual wage gap supports application needs statements.',
+  doj: 'Relevant 109th Legislature legislation: Juvenile justice reform, sentencing disparity reduction, reentry program funding, and VOCA reauthorization. Cross-reference with Nebraska incarceration rates and arrest disparity data in the Atlas (see Criminal Justice domain).',
+  doe: 'Relevant 109th Legislature legislation: Title I funding formula updates, early childhood education expansion, school funding equity bills, and 21st Century Community Learning Centers. Use Atlas education domain data — graduation rate gaps, ACT scores by race — to contextualize need.',
+  dol: 'Relevant 109th Legislature legislation: WIOA reauthorization, workforce development funding, registered apprenticeship expansion, and wage equity bills. Nebraska workforce disparity data for the selected population is available in the Economics domain of the Atlas.',
 };
 
 // ============= Program narrative templates ====================================
 
 const PROGRAM_NARRATIVE_TEMPLATES: Record<ProgramKey, string> = {
-  hud: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. As documented in the Nebraska Equity Atlas, {serviceArea} faces significant housing inequities — the LMI percentage of {lmiPct} demonstrates concentrated low-to-moderate income households requiring HUD CDBG/HOME investment. Black residents in this service area face persistent housing cost burden and homeownership gaps compared to white residents. {orgName} is uniquely positioned to deploy CDBG/HOME funds to address these documented disparities through targeted housing stabilization and community development programs.`,
-  cdc: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Health equity data from the Nebraska Equity Atlas documents persistent disparities facing Black Nebraskans — elevated uninsured rates, infant mortality gaps, and chronic disease disparities compared to statewide averages. {orgName} is positioned to deploy CDC/HRSA Health Equity funding to address these documented gaps through community health interventions, care navigation, and social determinants of health programs for {targetPopulation} in {serviceArea}.`,
-  doj: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska Equity Atlas data documents severe criminal justice disparities: Black Nebraskans are incarcerated at a rate of 2,199 per 100,000 — nearly 9× the white rate. Arrest and charging disparities compound these outcomes. {orgName} is positioned to deploy DOJ/BJA grant funding to address these disparities through {currentPrograms}, directly serving {targetPopulation} in {serviceArea}.`,
-  doe: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Education equity data from the Nebraska Equity Atlas documents persistent graduation rate and academic achievement gaps affecting Black students. Title I and Title II funding provides critical support to close these gaps. {orgName}'s programs — {currentPrograms} — directly address the documented educational disparities facing {targetPopulation} in {serviceArea}.`,
-  dol: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska workforce data from the Nebraska Equity Atlas documents a Black unemployment rate more than 3× the white rate and a $29,000 annual wage gap. WIOA funding provides a critical mechanism to address these disparities. {orgName}'s workforce programs — {currentPrograms} — are designed to serve {targetPopulation} and address documented employment and wage gaps in {serviceArea}.`,
+  hud: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. As documented in the Nebraska Equity Atlas, {serviceArea} faces significant housing inequities — the LMI percentage of {lmiPct} demonstrates concentrated low-to-moderate income households requiring HUD CDBG/HOME investment. {primaryRace} residents in this service area face persistent housing cost burden and homeownership gaps compared to the Nebraska state average. {orgName} is uniquely positioned to deploy CDBG/HOME funds to address these documented disparities through targeted housing stabilization and community development programs.`,
+  cdc: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Health equity data from the Nebraska Equity Atlas documents persistent disparities facing {primaryRace} Nebraskans — elevated uninsured rates, infant mortality gaps, and chronic disease disparities compared to statewide averages. {orgName} is positioned to deploy CDC/HRSA Health Equity funding to address these documented gaps through community health interventions, care navigation, and social determinants of health programs for {targetPopulation} in {serviceArea}.`,
+  doj: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska Equity Atlas data documents severe criminal justice disparities for {primaryRace} Nebraskans — elevated incarceration rates and arrest disparities compared to the state average compound these outcomes. {orgName} is positioned to deploy DOJ/BJA grant funding to address these disparities through {currentPrograms}, directly serving {targetPopulation} in {serviceArea}.`,
+  doe: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Education equity data from the Nebraska Equity Atlas documents persistent graduation rate and academic achievement gaps affecting {primaryRace} students. Title I and Title II funding provides critical support to close these gaps. {orgName}'s programs — {currentPrograms} — directly address the documented educational disparities facing {targetPopulation} in {serviceArea}.`,
+  dol: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska workforce data from the Nebraska Equity Atlas documents elevated unemployment and wage disparities for {primaryRace} workers compared to the state average. WIOA funding provides a critical mechanism to address these disparities. {orgName}'s workforce programs — {currentPrograms} — are designed to serve {targetPopulation} and address documented employment and wage gaps in {serviceArea}.`,
 };
+
+// ============= GB-15: Program-type narrative templates =======================
+
+const PROGRAM_TYPE_TEMPLATES: Record<string, string> = {
+  'HUD CDBG': `SECTION A — COMMUNITY NEED & LMI DOCUMENTATION
+{orgName} serves {serviceArea}, where {lmiPct} of residents qualify as low-to-moderate income per HUD CHAS data. This LMI concentration meets CDBG National Objective requirements. The Nebraska Equity Atlas documents compounding disparities: {primaryRace} residents face a homeownership gap of 30+ percentage points and elevated housing cost burden compared to the Nebraska state average. Mission: {orgMission}.
+
+SECTION B — COMMUNITY DEVELOPMENT NEED
+Target population: {targetPopulation}. Key documented needs include affordable housing, neighborhood revitalization, and public services for LMI households in {serviceArea}.
+
+SECTION C — PROJECT DESCRIPTION & SCOPE
+{orgName} proposes to deploy CDBG funds through the following activities: {currentPrograms}. These activities directly benefit LMI persons and households in {serviceArea}, consistent with CDBG National Objectives and the HUD Consolidated Plan.
+
+SECTION D — IMPACT METRICS
+Projected outputs: number of LMI households served, housing units improved or created, public facilities upgraded. Performance tracked using HUD required reporting metrics aligned with CDBG consolidated plan goals.`,
+
+  'DOL WIOA': `SECTION A — WORKFORCE NEED DOCUMENTATION
+Nebraska Equity Atlas data documents {primaryRace} unemployment at a significantly elevated rate compared to the Nebraska state average, with a documented annual wage gap. In {serviceArea}, {targetPopulation} face persistent barriers to employment and career advancement that WIOA funds are designed to address. LMI context: {lmiPct}.
+
+SECTION B — TRAINING & SERVICES PLAN
+{orgName} (mission: {orgMission}) will deploy WIOA funds to provide career readiness training, occupational skills training, supportive services, and job placement assistance for {targetPopulation}. Current programs: {currentPrograms}.
+
+SECTION C — EMPLOYER PARTNERSHIPS
+{orgName} has established relationships with regional employers to place program graduates. Sector focus includes healthcare, construction, technology, and manufacturing — industries with documented workforce demand in {serviceArea}.
+
+SECTION D — PERFORMANCE TARGETS
+Outcomes aligned with WIOA common performance measures: entered employment rate, employment retention (2nd quarter), median earnings, credential attainment, and measurable skills gains for {targetPopulation}.`,
+
+  'USDA RCDI': `SECTION A — RURAL CAPACITY NEED
+{serviceArea} faces capacity gaps limiting economic and community development. The Nebraska Equity Atlas documents inequities in income, employment, and housing disproportionately affecting {primaryRace} residents and {targetPopulation}. LMI context: {lmiPct}.
+
+SECTION B — ORGANIZATIONAL CAPACITY
+{orgName} (mission: {orgMission}) is positioned to serve as a technical assistance intermediary for community-based organizations and local governments in {serviceArea}. Current programs: {currentPrograms}.
+
+SECTION C — PROJECT SCOPE & DELIVERABLES
+RCDI funds will support organizational assessments, strategic planning, financial management capacity building, and program development for rural CDFIs and CBOs serving {targetPopulation} in {serviceArea}.
+
+SECTION D — SUSTAINABILITY
+Capacity-building activities will strengthen grantees' long-term ability to access federal and private funding, building a sustainable rural development ecosystem in {serviceArea}.`,
+
+  'ARP': `SECTION A — COVID-19 IMPACT DOCUMENTATION
+The American Rescue Plan targets communities disproportionately impacted by COVID-19. Nebraska Equity Atlas data documents that {primaryRace} residents and {targetPopulation} in {serviceArea} experienced elevated pandemic impacts including job loss, housing instability, and health disparities. LMI context: {lmiPct}.
+
+SECTION B — RECOVERY METRICS & EQUITY FOCUS
+{orgName} (mission: {orgMission}) will deploy ARP funds to address documented recovery gaps through: {currentPrograms}. Focus: economic recovery for {primaryRace} and low-income households in {serviceArea}.
+
+SECTION C — USE OF FUNDS
+ARP-eligible expenditure categories: public health, negative economic impacts, services to disproportionately impacted communities, premium pay, and infrastructure. All activities target {targetPopulation} in {serviceArea}.
+
+SECTION D — REPORTING & ACCOUNTABILITY
+Performance tracked using Treasury ARP reporting requirements: households assisted, jobs created or retained, amounts obligated by expenditure category, and equity outcomes disaggregated by race and income.`,
+
+  'Title I': `SECTION A — STUDENT DEMOGRAPHICS & ACHIEVEMENT GAP
+Nebraska Equity Atlas education data documents a persistent graduation rate gap and academic achievement disparities for {primaryRace} students compared to the Nebraska state average. In {serviceArea}, {targetPopulation} include Title I-eligible students facing documented barriers to educational equity. LMI context: {lmiPct}.
+
+SECTION B — EVIDENCE-BASED PROGRAM INTERVENTIONS
+{orgName} (mission: {orgMission}) will implement Title I-funded evidence-based interventions: {currentPrograms}. These programs target the documented achievement gap using strategies with proven efficacy for high-need student populations.
+
+SECTION C — SCHOOL IMPROVEMENT STRATEGY
+Activities include extended learning time, early literacy intervention, family engagement, educator professional development, and wraparound student support services for {targetPopulation} in {serviceArea}.
+
+SECTION D — PERFORMANCE TARGETS
+Goals aligned with ESSA accountability requirements: proficiency rates in reading and mathematics, chronic absenteeism reduction, graduation rate improvement, and growth scores for historically underserved student subgroups including {primaryRace} students.`,
+};
+
+// ============= All 13 canonical domains ======================================
+
+const ALL_DOMAINS = [
+  'education',
+  'health',
+  'economics',
+  'social_justice',
+  'civic_engagement',
+  'workforce_development',
+  'demographics',
+  'social_services',
+  'housing_infrastructure',
+  'criminal_justice',
+  'environmental_health',
+  'health_insurance',
+  'child_family_welfare',
+] as const;
+
+type DomainKey = (typeof ALL_DOMAINS)[number];
+
+const DOMAIN_LABELS: Record<DomainKey, string> = {
+  education: 'Education',
+  health: 'Health',
+  economics: 'Economics',
+  social_justice: 'Social Justice',
+  civic_engagement: 'Civic Engagement',
+  workforce_development: 'Workforce Development',
+  demographics: 'Demographics',
+  social_services: 'Social Services',
+  housing_infrastructure: 'Housing & Infrastructure',
+  criminal_justice: 'Criminal Justice',
+  environmental_health: 'Environmental Health',
+  health_insurance: 'Health Insurance',
+  child_family_welfare: 'Child & Family Welfare',
+};
+
+// All 5 selectable geography types
+const GEO_MODES = [
+  { key: 'zip', label: 'ZIP / ZCTA' },
+  { key: 'city', label: 'City or Place' },
+  { key: 'county', label: 'County' },
+  { key: 'statewide', label: 'Statewide (Nebraska)' },
+  { key: 'qct', label: 'QCT Area' },
+] as const;
+
+type GeoMode = (typeof GEO_MODES)[number]['key'];
+
+// ============= Race group key mapping (display label → data key) ==============
+
+const RACE_GROUP_KEY_MAP: Partial<Record<RaceGroup, string>> = {
+  'Nebraska State Average': 'ne_state_avg',
+  White: 'white',
+  'Black/African American': 'black',
+  'Hispanic/Latino': 'hispanic',
+  Asian: 'asian',
+  'American Indian/Alaska Native': 'aian',
+  'Native Hawaiian/Pacific Islander': 'nhpi',
+  'Two or More Races': 'multiracial',
+};
+
+// ============= Module-level data caches =======================================
+
+let _allRaceCache: AllRaceZctaRow[] | null = null;
+let _equityGapCache: Record<string, number> | null = null;
+let _hp2030Cache: Record<string, Hp2030BenchmarkEntry> | null = null;
+
+async function fetchAllRace(): Promise<AllRaceZctaRow[]> {
+  if (_allRaceCache) return _allRaceCache;
+  try {
+    const res = await fetch('/data/geo_indicators_acs_allrace_zcta.json', {
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return [];
+    _allRaceCache = (await res.json()) as AllRaceZctaRow[];
+    return _allRaceCache;
+  } catch {
+    return [];
+  }
+}
+
+async function fetchEquityGapByZcta(): Promise<Record<string, number>> {
+  if (_equityGapCache) return _equityGapCache;
+  try {
+    const res = await fetch('/data/equity_gap_by_zcta.json', {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return {};
+    _equityGapCache = (await res.json()) as Record<string, number>;
+    return _equityGapCache;
+  } catch {
+    return {};
+  }
+}
+
+async function fetchHp2030(): Promise<Record<string, Hp2030BenchmarkEntry>> {
+  if (_hp2030Cache) return _hp2030Cache;
+  try {
+    const res = await fetch('/data/hp2030_benchmarks.json', {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return {};
+    const raw = (await res.json()) as Record<string, unknown>;
+    const result: Record<string, Hp2030BenchmarkEntry> = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (k !== '_meta') result[k] = v as Hp2030BenchmarkEntry;
+    }
+    _hp2030Cache = result;
+    return _hp2030Cache;
+  } catch {
+    return {};
+  }
+}
+
+// ============= QCT static lookup (GB-04) =====================================
+
+interface QctCrosswalkEntry {
+  geography_id: string;
+  county_fips: string;
+  is_qct: boolean;
+  county_name: string;
+}
+
+let _qctCrosswalkCache: QctCrosswalkEntry[] | null = null;
+
+async function fetchQctCrosswalk(): Promise<QctCrosswalkEntry[]> {
+  if (_qctCrosswalkCache) return _qctCrosswalkCache;
+  try {
+    const res = await fetch('/data/geo_qct_crosswalk.json', { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return [];
+    _qctCrosswalkCache = (await res.json()) as QctCrosswalkEntry[];
+    return _qctCrosswalkCache;
+  } catch {
+    return [];
+  }
+}
+
+// Nebraska ZIP-to-county FIPS for QCT-designated counties only (HUD FY2024)
+function getCountyFipsFromZip(zip: string): string | null {
+  const z = parseInt(zip, 10);
+  if (isNaN(z)) return null;
+  if (z >= 68001 && z <= 68197) return '055'; // Douglas (Omaha)
+  if (z >= 68501 && z <= 68588) return '109'; // Lancaster (Lincoln)
+  if (z === 68776) return '043';               // Dakota (South Sioux City)
+  if (z >= 68801 && z <= 68815) return '079'; // Hall (Grand Island)
+  if ((z >= 68840 && z <= 68876) || z === 68901) return '047'; // Dawson (Lexington)
+  if (z >= 69301 && z <= 69367) return '157'; // Scotts Bluff
+  if (z === 68785) return '173';               // Thurston
+  return null;
+}
+
+function getZctaGaps(
+  rows: AllRaceZctaRow[],
+  zip: string,
+  domains: string[],
+  primaryRaceKey = 'black',
+  comparisonRaceKey = 'white',
+): EquityGapItem[] {
+  const zipRows = rows.filter((r) => r.geography_id === zip && domains.includes(r.domain));
+  const byIndicator = new Map<string, { target?: number; comparison?: number; domain: string }>();
+  for (const row of zipRows) {
+    if (!byIndicator.has(row.indicator_id)) {
+      byIndicator.set(row.indicator_id, { domain: row.domain });
+    }
+    const entry = byIndicator.get(row.indicator_id)!;
+    if (row.race_group === primaryRaceKey && row.value != null) entry.target = row.value;
+    if (row.race_group === comparisonRaceKey && row.value != null) entry.comparison = row.value;
+  }
+  const result: EquityGapItem[] = [];
+  for (const [id, entry] of byIndicator) {
+    if (entry.target == null || entry.comparison == null || entry.comparison === 0) continue;
+    const rr = entry.target / entry.comparison;
+    if (rr <= 0 || rr >= 100) continue;
+    result.push({
+      indicator_id: id,
+      label: id
+        .replace(/_ne_|_black_vs_white_nh_|_black_vs_white_|_black_vs_white|_black_/g, ' ')
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+        .trim(),
+      domain: entry.domain,
+      black: entry.target,
+      white: entry.comparison,
+      rate_ratio: rr,
+      unit: 'rate',
+      vintage: 'ACS 2023',
+    });
+  }
+  return result
+    .sort((a, b) => Math.abs(b.rate_ratio - 1) - Math.abs(a.rate_ratio - 1))
+    .slice(0, 8);
+}
 
 // ============= Component props ================================================
 
@@ -166,6 +453,15 @@ export default function GrantBuilderClient({
   const [selectedRaces, setSelectedRaces] = useState<RaceGroup[]>(['Black/African American']);
   const [exportFormats, setExportFormats] = useState({ docx: true, xlsx: true, pdf: false, geojson: false });
 
+  // GB-03: Federal program type (MASTER_CHANGE_LOG)
+  const [programType, setProgramType] = useState('HUD CDBG');
+
+  // All-domains selector (item 1 & 4 fix)
+  const [selectedDomains, setSelectedDomains] = useState<string[]>([...ALL_DOMAINS]);
+
+  // Geography mode selector (item 3 fix)
+  const [geoMode, setGeoMode] = useState<GeoMode>('zip');
+
   // Build state
   const [built, setBuilt] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -177,6 +473,7 @@ export default function GrantBuilderClient({
   const [resolvedCity, setResolvedCity] = useState('');
   const [qctEligible, setQctEligible] = useState<boolean | null>(null);
   const [lmiPct, setLmiPct] = useState<number | null>(null);
+  const [lmiManual, setLmiManual] = useState(''); // GB-06: manual LMI% from HUD CHAS
   const [topGaps, setTopGaps] = useState<EquityGapItem[]>([]);
 
   // Org profile fields (GB-14 fix)
@@ -186,12 +483,26 @@ export default function GrantBuilderClient({
   const [orgServiceArea, setOrgServiceArea] = useState('');
   const [currentPrograms, setCurrentPrograms] = useState('');
 
+  // GB-01 / GB-02 / GW-01 supplemental state
+  const [allRaceRows, setAllRaceRows] = useState<AllRaceZctaRow[]>([]);
+  const [zctaEquityScore, setZctaEquityScore] = useState<number | null>(null);
+  const [hp2030Matches, setHp2030Matches] = useState<Hp2030Match[]>([]);
+
   function generateNarrative(): string {
-    const template = PROGRAM_NARRATIVE_TEMPLATES[program];
+    const ptTemplate = programType ? PROGRAM_TYPE_TEMPLATES[programType] : undefined;
+    const template = ptTemplate ?? PROGRAM_NARRATIVE_TEMPLATES[program];
     const stats = resolvedZip ? zctaStats[resolvedZip] : undefined;
+    const primaryRaceLabel =
+      selectedRaces.length > 0
+        ? selectedRaces[0]
+        : 'the target population';
+    const primaryRaceKey = RACE_GROUP_KEY_MAP[primaryRaceLabel as RaceGroup] ?? 'black';
+    const compKey = primaryRaceKey === 'white' ? 'black' : 'white';
     const povertyRatio =
-      stats?.poverty?.black && stats?.poverty?.white && stats.poverty.white > 0
-        ? (stats.poverty.black / stats.poverty.white).toFixed(1)
+      stats?.poverty?.[primaryRaceKey] != null &&
+      stats?.poverty?.[compKey] != null &&
+      (stats.poverty[compKey] ?? 0) > 0
+        ? ((stats.poverty[primaryRaceKey] ?? 0) / (stats.poverty[compKey] ?? 1)).toFixed(1)
         : null;
     const effectiveServiceArea =
       orgServiceArea || resolvedCity || (resolvedZip ? `ZIP ${resolvedZip}` : '');
@@ -201,12 +512,13 @@ export default function GrantBuilderClient({
       .replace(
         /\{targetPopulation\}/g,
         targetPopulation ||
-          (selectedRaces.length > 0 ? selectedRaces.join(', ') : 'Black/African American'),
+          (selectedRaces.length > 0 ? selectedRaces.join(', ') : '[Target Population]'),
       )
       .replace(/\{serviceArea\}/g, effectiveServiceArea || '[Service Area]')
       .replace(/\{currentPrograms\}/g, currentPrograms || '[Current Programs]')
       .replace(/\{lmiPct\}/g, lmiPct != null ? `${lmiPct.toFixed(1)}%` : '[LMI%]')
-      .replace(/\{povertyRatio\}/g, povertyRatio ?? '[poverty ratio]');
+      .replace(/\{povertyRatio\}/g, povertyRatio ?? '[poverty ratio]')
+      .replace(/\{primaryRace\}/g, primaryRaceLabel);
   }
 
   const showToast = (msg: string) => {
@@ -255,6 +567,26 @@ export default function GrantBuilderClient({
     setQctEligible(null);
     setLmiPct(null);
     setTopGaps([]);
+    setAllRaceRows([]);
+    setZctaEquityScore(null);
+    setHp2030Matches([]);
+
+    // Statewide geography: skip ZIP resolution, use Nebraska-wide homeStats data
+    if (geoMode === 'statewide') {
+      setResolvedZip('');
+      setResolvedCity('Nebraska (Statewide)');
+      const prog = GRANT_PROGRAMS.find((p) => p.key === program);
+      const progDomain = prog?.domain ?? 'economics';
+      const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [progDomain];
+      const gaps = homeStats ? getDomainStats(homeStats, domainsToQuery) : [];
+      setTopGaps(gaps);
+      setQctEligible(null);
+      setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
+      setBuilt(true);
+      setLoading(false);
+      showToast('Needs statement generated from Nebraska statewide equity data.');
+      return;
+    }
 
     const resolved = resolveLocation(trimmed);
     if (!resolved) {
@@ -268,44 +600,71 @@ export default function GrantBuilderClient({
     setResolvedZip(zip);
     setResolvedCity(cityName);
 
-    // Get top equity gaps for the program domain
+    // Get top equity gaps — use selectedDomains across all 13 canonical domains (items 1 & 4)
     const prog = GRANT_PROGRAMS.find((p) => p.key === program);
     const progDomain = prog?.domain ?? 'economics';
-    const gaps = homeStats ? getDomainStats(homeStats, [progDomain]) : [];
+    const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [progDomain];
+    const gaps = homeStats ? getDomainStats(homeStats, domainsToQuery) : [];
     setTopGaps(gaps);
 
-    // Best-effort API calls for QCT and LMI
+    // GB-01, GB-02, GW-01: load supplemental ZIP data
+    const [allRace, equityGapMap, hp2030Data] = await Promise.all([
+      fetchAllRace(),
+      fetchEquityGapByZcta(),
+      fetchHp2030(),
+    ]);
+
+    const zipRows = allRace.filter((r) => r.geography_id === zip);
+    setAllRaceRows(zipRows);
+
+    const eqScore = equityGapMap[zip] ?? null;
+    setZctaEquityScore(eqScore !== 0 ? eqScore : null);
+
+    if (zipRows.length > 0) {
+      // Use selectedDomains and primary race for ZCTA gap lookup (ZCTA data covers: economics, education, demographics, housing)
+      const primaryRaceKey =
+        RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
+      const comparisonRaceKey = primaryRaceKey === 'white' ? 'black' : 'white';
+      const zctaGaps = getZctaGaps(allRace, zip, domainsToQuery, primaryRaceKey, comparisonRaceKey);
+      if (zctaGaps.length > 0) setTopGaps(zctaGaps);
+    }
+
+    // HP2030: use primary selected race for value lookup; show benchmarks for the selected race if available
+    const hp2030PrimaryKey =
+      RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
+    const hp2030Arr: Hp2030Match[] = [];
+    for (const [key, entry] of Object.entries(hp2030Data)) {
+      if (!domainsToQuery.some((d) => key.startsWith(d + '.'))) continue;
+      // Show benchmarks that apply to the selected race group OR to 'all' populations
+      if (entry.applies_to !== hp2030PrimaryKey && entry.applies_to !== 'all') continue;
+      const matchRow = zipRows.find(
+        (r) => key.includes(r.indicator_id) && r.race_group === hp2030PrimaryKey,
+      );
+      const blackVal = matchRow?.value ?? null;
+      const targetMet =
+        blackVal != null
+          ? entry.direction === 'decrease'
+            ? blackVal <= entry.target
+            : blackVal >= entry.target
+          : null;
+      hp2030Arr.push({ key, entry, blackValue: blackVal, targetMet });
+    }
+    setHp2030Matches(hp2030Arr);
+
+    // GB-04: QCT determination from static crosswalk (HUD FY2024, no live API)
     let qct: boolean | null = null;
     let lmi: number | null = null;
 
     if (zip) {
-      try {
-        const qctRes = await fetch(
-          `https://data.pprpinnovations.com/api/geo/qct?zip=${encodeURIComponent(zip)}`,
-          { signal: AbortSignal.timeout(5000) },
-        );
-        if (qctRes.ok) {
-          const qctData = (await qctRes.json()) as Record<string, unknown>;
-          qct = Boolean(qctData?.eligible ?? qctData?.qct_eligible ?? false);
-        }
-      } catch {
-        // API unavailable — omit QCT result
-      }
-
-      try {
-        const chasRes = await fetch(
-          `https://data.pprpinnovations.com/api/chas?geo_id=${encodeURIComponent(zip)}`,
-          { signal: AbortSignal.timeout(5000) },
-        );
-        if (chasRes.ok) {
-          const chasData = (await chasRes.json()) as Record<string, unknown>;
-          const raw = chasData?.lmi_pct ?? chasData?.pct_lmi;
-          lmi = raw != null ? Number(raw) : null;
-        }
-      } catch {
-        // API unavailable — omit LMI
+      const crosswalk = await fetchQctCrosswalk();
+      const countyFips = getCountyFipsFromZip(zip);
+      if (countyFips != null) {
+        qct = crosswalk.some((e) => e.is_qct && e.county_fips === countyFips);
       }
     }
+
+    // GB-06: LMI% from manual user input (HUD CHAS — no static file available)
+    lmi = lmiManual ? parseFloat(lmiManual) : null;
 
     setQctEligible(qct);
     setLmiPct(lmi);
@@ -330,16 +689,22 @@ export default function GrantBuilderClient({
           : []),
         'SECTION A — SERVICE AREA DEMOGRAPHICS',
         lmiPct != null ? `LMI Percentage: ${lmiPct.toFixed(1)}%` : '',
-        stats?.mhi?.black != null ? `Median Household Income (Black): $${Math.round(stats.mhi.black).toLocaleString()}` : '',
-        stats?.poverty?.black != null ? `Poverty Rate (Black): ${stats.poverty.black.toFixed(1)}%` : '',
-        stats?.homeownership?.black != null ? `Homeownership Rate (Black): ${stats.homeownership.black.toFixed(1)}%` : '',
+        ...((() => {
+          const exportPrimaryLabel = selectedRaces.length > 0 ? selectedRaces[0] : 'Black/African American';
+          const exportPrimaryKey = RACE_GROUP_KEY_MAP[exportPrimaryLabel as RaceGroup] ?? 'black';
+          return [
+            stats?.mhi?.[exportPrimaryKey] != null ? `Median Household Income (${exportPrimaryLabel}): $${Math.round(stats.mhi[exportPrimaryKey] as number).toLocaleString()}` : '',
+            stats?.poverty?.[exportPrimaryKey] != null ? `Poverty Rate (${exportPrimaryLabel}): ${(stats.poverty[exportPrimaryKey] as number).toFixed(1)}%` : '',
+            stats?.homeownership?.[exportPrimaryKey] != null ? `Homeownership Rate (${exportPrimaryLabel}): ${(stats.homeownership[exportPrimaryKey] as number).toFixed(1)}%` : '',
+          ];
+        })()),
         '',
         'SECTION B — QCT ELIGIBILITY',
         qctEligible === true
           ? `ZIP ${resolvedZip} IS A QUALIFIED CENSUS TRACT (QCT) — 30% LIHTC basis boost applies.`
           : qctEligible === false
             ? `ZIP ${resolvedZip} is NOT a Qualified Census Tract. LMI area determination may still apply.`
-            : 'QCT determination: not available (API offline).',
+            : 'QCT determination: county not in Nebraska QCT data (verify at huduser.gov).',
         '',
         'SECTION C — TOP EQUITY GAPS',
         ...topGaps.slice(0, 3).map(
@@ -386,7 +751,7 @@ export default function GrantBuilderClient({
     month: 'long',
     day: 'numeric',
   });
-  const compLabel = selectedRaces.length > 0 ? selectedRaces.join(', ') : 'Black/African American';
+  const compLabel = selectedRaces.length > 0 ? selectedRaces.join(', ') : '[Target Population]';
 
   return (
     <div
@@ -455,6 +820,46 @@ export default function GrantBuilderClient({
 
           {/* Input fields */}
           <div style={{ padding: '16px' }}>
+            {/* Geography type selector — all 5 levels (item 3 fix) */}
+            <div style={{ marginBottom: '12px' }}>
+              <label
+                htmlFor="gb-geo-mode"
+                style={{
+                  display: 'block',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: '#71767A',
+                  marginBottom: '4px',
+                }}
+              >
+                Geography Level
+              </label>
+              <select
+                id="gb-geo-mode"
+                value={geoMode}
+                onChange={(e) => setGeoMode(e.target.value as GeoMode)}
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  padding: '7px 10px',
+                  fontSize: '14px',
+                  border: '1px solid #b1b4b6',
+                  borderRadius: '4px',
+                  fontFamily: 'inherit',
+                  boxSizing: 'border-box',
+                  background: '#fff',
+                }}
+              >
+                {GEO_MODES.map((g) => (
+                  <option key={g.key} value={g.key}>
+                    {g.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             {/* ZIP / City input */}
             <div style={{ marginBottom: '12px' }}>
               <label
@@ -469,7 +874,15 @@ export default function GrantBuilderClient({
                   marginBottom: '4px',
                 }}
               >
-                ZIP Code or City
+                {geoMode === 'statewide'
+                  ? 'Service Area'
+                  : geoMode === 'county'
+                  ? 'County Name'
+                  : geoMode === 'city'
+                  ? 'City or Place Name'
+                  : geoMode === 'qct'
+                  ? 'QCT Area (enter ZIP in QCT county)'
+                  : 'ZIP Code or City'}
               </label>
               <input
                 id="gb-location"
@@ -479,7 +892,18 @@ export default function GrantBuilderClient({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !loading) void handleBuild();
                 }}
-                placeholder="68102 (North Omaha)"
+                placeholder={
+                  geoMode === 'statewide'
+                    ? 'Nebraska (auto-filled)'
+                    : geoMode === 'county'
+                    ? 'e.g. Douglas County'
+                    : geoMode === 'city'
+                    ? 'e.g. Omaha'
+                    : geoMode === 'qct'
+                    ? 'e.g. 68104 (North Omaha QCT)'
+                    : '68102 (North Omaha)'
+                }
+                readOnly={geoMode === 'statewide'}
                 style={{
                   display: 'block',
                   width: '100%',
@@ -489,6 +913,7 @@ export default function GrantBuilderClient({
                   borderRadius: '4px',
                   fontFamily: 'inherit',
                   boxSizing: 'border-box',
+                  background: geoMode === 'statewide' ? '#f7f7f7' : undefined,
                 }}
               />
             </div>
@@ -531,6 +956,144 @@ export default function GrantBuilderClient({
                   </option>
                 ))}
               </select>
+            </div>
+
+            {/* GB-03: Federal Program Type dropdown */}
+            <div style={{ marginBottom: '12px' }}>
+              <label
+                htmlFor="gb-program-type"
+                style={{
+                  display: 'block',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: '#71767A',
+                  marginBottom: '4px',
+                }}
+              >
+                Federal Program Type
+              </label>
+              <select
+                id="gb-program-type"
+                value={programType}
+                onChange={(e) => setProgramType(e.target.value)}
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  padding: '7px 10px',
+                  fontSize: '14px',
+                  border: '1px solid #b1b4b6',
+                  borderRadius: '4px',
+                  fontFamily: 'inherit',
+                  boxSizing: 'border-box',
+                  background: '#fff',
+                }}
+              >
+                {['HUD CDBG', 'DOL WIOA', 'USDA RCDI', 'ARP', 'Title I'].map((pt) => (
+                  <option key={pt} value={pt}>
+                    {pt}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* GB-06: Manual LMI% input (HUD CHAS — no static file available) */}
+            <div style={{ marginBottom: '12px' }}>
+              <label
+                htmlFor="gb-lmi"
+                style={{
+                  display: 'block',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: '#71767A',
+                  marginBottom: '4px',
+                }}
+              >
+                LMI % (from HUD CHAS — enter manually)
+              </label>
+              <input
+                id="gb-lmi"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                value={lmiManual}
+                onChange={(e) => setLmiManual(e.target.value)}
+                placeholder="e.g. 51.0"
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  padding: '7px 10px',
+                  fontSize: '14px',
+                  border: '1px solid #b1b4b6',
+                  borderRadius: '4px',
+                  fontFamily: 'inherit',
+                  boxSizing: 'border-box',
+                }}
+              />
+              <div style={{ fontSize: '11px', color: '#71767A', marginTop: '3px' }}>
+                Source: HUD CHAS table at huduser.gov. ≥51% = CDBG-eligible LMI area.
+              </div>
+            </div>
+
+            {/* Domain selector — all 13 canonical domains (item 1 fix) */}
+            <div style={{ marginBottom: '16px' }}>
+              <div
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: '#71767A',
+                  marginBottom: '6px',
+                }}
+              >
+                Equity Domains
+              </div>
+              <div
+                style={{
+                  border: '1px solid #b1b4b6',
+                  borderRadius: '4px',
+                  padding: '6px 10px',
+                  background: '#fff',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px',
+                  maxHeight: '180px',
+                  overflowY: 'auto',
+                }}
+              >
+                {ALL_DOMAINS.map((domain) => (
+                  <label
+                    key={domain}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      fontSize: '12px',
+                      cursor: 'pointer',
+                      color: '#3D4551',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedDomains.includes(domain)}
+                      onChange={(e) =>
+                        setSelectedDomains((prev) =>
+                          e.target.checked ? [...prev, domain] : prev.filter((d) => d !== domain),
+                        )
+                      }
+                    />
+                    {DOMAIN_LABELS[domain]}
+                  </label>
+                ))}
+              </div>
+              <div style={{ fontSize: '11px', color: '#71767A', marginTop: '3px' }}>
+                ZCTA data covers: Economics, Education, Demographics, Housing.
+              </div>
             </div>
 
             {/* Target Population Groups (race multi-select) */}
@@ -898,6 +1461,8 @@ export default function GrantBuilderClient({
                     zip={resolvedZip}
                     stats={resolvedZip ? zctaStats[resolvedZip] : undefined}
                     lmiPct={lmiPct}
+                    allRaceRows={allRaceRows}
+                    selectedRaces={selectedRaces}
                   />
                 </SectionBlock>
 
@@ -942,6 +1507,76 @@ export default function GrantBuilderClient({
                     </p>
                   )}
                 </SectionBlock>
+
+                {/* Section F — HP2030 Benchmarks (GW-01) */}
+                {hp2030Matches.length > 0 && (
+                  <SectionBlock title="F — Healthy People 2030 Benchmarks" icon="🎯">
+                    <div>
+                      {zctaEquityScore !== null && (
+                        <div style={{ marginBottom: '8px', fontSize: '12px', color: '#71767A' }}>
+                          ZIP {resolvedZip} Equity Score:{' '}
+                          <strong
+                            style={{ color: zctaEquityScore >= 70 ? '#D54309' : '#005EA2' }}
+                          >
+                            {zctaEquityScore}/100
+                          </strong>{' '}
+                          (higher = greater disparity)
+                        </div>
+                      )}
+                      {hp2030Matches.slice(0, 4).map((m) => (
+                        <div
+                          key={m.key}
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'flex-start',
+                            padding: '7px 10px',
+                            borderRadius: '4px',
+                            marginBottom: '6px',
+                            background:
+                              m.targetMet === null
+                                ? '#F0F0F0'
+                                : m.targetMet
+                                  ? '#ECFFF1'
+                                  : '#FEF0EB',
+                            borderLeft: `3px solid ${m.targetMet === null ? '#71767A' : m.targetMet ? '#00A91C' : '#D54309'}`,
+                          }}
+                        >
+                          <div style={{ flex: 1, paddingRight: 12 }}>
+                            <div
+                              style={{ fontSize: '12px', fontWeight: 600, color: '#3D4551' }}
+                            >
+                              {m.entry.objective_id}:{' '}
+                              {m.entry.description.length > 90
+                                ? m.entry.description.substring(0, 90) + '…'
+                                : m.entry.description}
+                            </div>
+                            <div style={{ fontSize: '11px', color: '#71767A', marginTop: 2 }}>
+                              HP2030 target ({m.entry.year}):{' '}
+                              {m.entry.direction === 'decrease' ? '≤' : '≥'} {m.entry.target}%
+                            </div>
+                          </div>
+                          <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                            {m.blackValue != null ? (
+                              <div
+                                style={{
+                                  fontSize: '14px',
+                                  fontWeight: 800,
+                                  color: m.targetMet ? '#00A91C' : '#D54309',
+                                }}
+                              >
+                                {m.blackValue.toFixed(1)}%
+                              </div>
+                            ) : (
+                              <div style={{ fontSize: '12px', color: '#71767A' }}>No data</div>
+                            )}
+                            <div style={{ fontSize: '11px', color: '#71767A' }}>current</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </SectionBlock>
+                )}
 
                 {/* Export buttons */}
                 <div
@@ -1164,10 +1799,14 @@ function SectionAContent({
   zip,
   stats,
   lmiPct,
+  allRaceRows,
+  selectedRaces,
 }: {
   zip: string;
   stats: ZctaStats | undefined;
   lmiPct: number | null;
+  allRaceRows: AllRaceZctaRow[];
+  selectedRaces: readonly string[];
 }) {
   if (!stats && lmiPct === null) {
     return (
@@ -1187,37 +1826,75 @@ function SectionAContent({
           flag={lmiPct >= 51 ? 'green' : lmiPct >= 40 ? 'gold' : undefined}
         />
       )}
-      {stats?.mhi?.black != null && (
-        <StatRow
-          label="Median Household Income (Black)"
-          value={`$${Math.round(stats.mhi.black).toLocaleString()}`}
-        />
-      )}
-      {stats?.mhi?.white != null && (
-        <StatRow
-          label="Median Household Income (White)"
-          value={`$${Math.round(stats.mhi.white).toLocaleString()}`}
-        />
-      )}
-      {stats?.poverty?.black != null && (
-        <StatRow
-          label="Poverty Rate (Black)"
-          value={`${stats.poverty.black.toFixed(1)}%`}
-          flag={stats.poverty.black > 20 ? 'red' : stats.poverty.black > 15 ? 'gold' : undefined}
-        />
-      )}
-      {stats?.homeownership?.black != null && (
-        <StatRow
-          label="Homeownership Rate (Black)"
-          value={`${stats.homeownership.black.toFixed(1)}%`}
-        />
-      )}
-      {stats?.bachelors?.black != null && (
-        <StatRow
-          label="Bachelor's Degree+ (Black)"
-          value={`${stats.bachelors.black.toFixed(1)}%`}
-        />
-      )}
+      {(() => {
+        // Show stats for the primary selected race (defaults to 'black' if none selected)
+        const primaryRace = selectedRaces[0] ?? 'Black/African American';
+        const primaryKey =
+          RACE_GROUP_KEY_MAP[primaryRace as RaceGroup] ?? 'black';
+        const primaryLabel = primaryRace === 'Nebraska State Average' ? 'NE State Avg' : primaryRace;
+        const mhiVal = stats?.mhi?.[primaryKey];
+        const povVal = stats?.poverty?.[primaryKey];
+        const ownVal = stats?.homeownership?.[primaryKey];
+        const bachVal = stats?.bachelors?.[primaryKey];
+        return (
+          <>
+            {mhiVal != null && (
+              <StatRow
+                label={`Median Household Income (${primaryLabel})`}
+                value={`$${Math.round(mhiVal).toLocaleString()}`}
+              />
+            )}
+            {stats?.mhi?.white != null && primaryKey !== 'white' && (
+              <StatRow
+                label="Median Household Income (NE State Avg / White)"
+                value={`$${Math.round(stats.mhi.white).toLocaleString()}`}
+              />
+            )}
+            {povVal != null && (
+              <StatRow
+                label={`Poverty Rate (${primaryLabel})`}
+                value={`${povVal.toFixed(1)}%`}
+                flag={povVal > 20 ? 'red' : povVal > 15 ? 'gold' : undefined}
+              />
+            )}
+            {ownVal != null && (
+              <StatRow
+                label={`Homeownership Rate (${primaryLabel})`}
+                value={`${ownVal.toFixed(1)}%`}
+              />
+            )}
+            {bachVal != null && (
+              <StatRow
+                label={`Bachelor's Degree+ (${primaryLabel})`}
+                value={`${bachVal.toFixed(1)}%`}
+              />
+            )}
+          </>
+        );
+      })()}
+      {selectedRaces
+        .filter(
+          (r) => {
+            const primaryRace = selectedRaces[0] ?? '';
+            return r !== primaryRace && r !== 'Nebraska State Average' && r !== 'White';
+          },
+        )
+        .map((race) => {
+          const raceKey = RACE_GROUP_KEY_MAP[race as RaceGroup];
+          if (!raceKey) return null;
+          const pov = allRaceRows.find(
+            (r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === raceKey,
+          );
+          if (!pov || pov.value == null) return null;
+          return (
+            <StatRow
+              key={race}
+              label={`Poverty Rate (${race})`}
+              value={`${pov.value.toFixed(1)}%`}
+              flag={pov.value > 20 ? 'red' : pov.value > 15 ? 'gold' : undefined}
+            />
+          );
+        })}
     </div>
   );
 }
@@ -1282,7 +1959,7 @@ function SectionBContent({
   return (
     <p style={{ fontSize: '13px', color: '#71767A', margin: 0 }}>
       {zip
-        ? `QCT lookup for ZIP ${zip} could not be completed (API offline). Check HUD's annual QCT list at huduser.gov.`
+        ? `ZIP ${zip} county not found in Nebraska QCT data. Verify eligibility at huduser.gov.`
         : 'Enter a 5-digit Nebraska ZIP code to check QCT eligibility.'}
     </p>
   );

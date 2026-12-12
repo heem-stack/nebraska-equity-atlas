@@ -1,0 +1,119 @@
+[
+  {
+    "domain": "criminal_justice",
+    "label": "Criminal Justice",
+    "score": 100,
+    "color": "#8b4513",
+    "max_rr": 5.366,
+    "driving_race": "black",
+    "methodology": "allrace_data"
+  },
+  {
+    "domain": "child_family_welfare",
+    "label": "Child & Family Welfare",
+    "score": 57,
+    "color": "#c05600",
+    "max_rr": 3.5,
+    "driving_race": "black",
+    "methodology": "evidence_based_estimate"
+  },
+  {
+    "domain": "social_services",
+    "label": "Social Services",
+    "score": 52,
+    "color": "#71767b",
+    "max_rr": 3.278,
+    "driving_race": "nhpi",
+    "methodology": "allrace_data"
+  },
+  {
+    "domain": "workforce_development",
+    "label": "Workforce Development",
+    "score": 28,
+    "color": "#4d2c91",
+    "max_rr": 2.227,
+    "driving_race": "black",
+    "methodology": "allrace_data"
+  },
+  {
+    "domain": "social_justice",
+    "label": "Social Justice",
+    "score": 23,
+    "color": "#8168b3",
+    "max_rr": 2.0,
+    "driving_race": "black",
+    "methodology": "evidence_based_estimate"
+  },
+  {
+    "domain": "economics",
+    "label": "Economics",
+    "score": 20,
+    "color": "#1a4480",
+    "max_rr": 1.879,
+    "driving_race": "black",
+    "methodology": "allrace_data"
+  },
+  {
+    "domain": "health",
+    "label": "Health",
+    "score": 18,
+    "color": "#2e8540",
+    "max_rr": 1.765,
+    "driving_race": "black",
+    "methodology": "allrace_data"
+  },
+  {
+    "domain": "education",
+    "label": "Education",
+    "score": 16,
+    "color": "#005ea2",
+    "max_rr": 1.7,
+    "driving_race": "black",
+    "methodology": "evidence_based_estimate"
+  },
+  {
+    "domain": "health_insurance",
+    "label": "Health Insurance",
+    "score": 16,
+    "color": "#1f8b7a",
+    "max_rr": 1.7,
+    "driving_race": "black",
+    "methodology": "evidence_based_estimate"
+  },
+  {
+    "domain": "environmental_health",
+    "label": "Environmental Health",
+    "score": 11,
+    "color": "#3d7b2f",
+    "max_rr": 1.5,
+    "driving_race": "black",
+    "methodology": "evidence_based_estimate"
+  },
+  {
+    "domain": "housing_infrastructure",
+    "label": "Housing & Infrastructure",
+    "score": 10,
+    "color": "#d83933",
+    "max_rr": 1.448,
+    "driving_race": "black",
+    "methodology": "allrace_data"
+  },
+  {
+    "domain": "demographics",
+    "label": "Demographics",
+    "score": 9,
+    "color": "#77b3c3",
+    "max_rr": 1.4,
+    "driving_race": "black",
+    "methodology": "evidence_based_estimate"
+  },
+  {
+    "domain": "civic_engagement",
+    "label": "Civic Engagement",
+    "score": 7,
+    "color": "#e5a000",
+    "max_rr": 1.3,
+    "driving_race": "black",
+    "methodology": "evidence_based_estimate"
+  }
+]

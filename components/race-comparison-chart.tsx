@@ -15,6 +15,7 @@ import { useState, useId } from 'react';
 import { RACE_COLORS } from '@/lib/types';
 
 const RACE_LABELS: Record<string, string> = {
+  ne_state_avg: 'NE State Avg',
   black: 'Black',
   white: 'White',
   hispanic: 'Hispanic',
@@ -24,7 +25,7 @@ const RACE_LABELS: Record<string, string> = {
   multiracial: 'Multiracial',
 };
 
-const RACE_ORDER = ['black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
+const RACE_ORDER = ['ne_state_avg', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
 
 export interface RaceValue {
   race: string;
@@ -132,10 +133,18 @@ export default function RaceComparisonChart({
                 rx={4}
                 ry={0}
                 fill={color}
-                opacity={0.88}
+                opacity={item.race === 'ne_state_avg' ? 0.55 : 0.88}
                 clipPath={`url(#${clipId})`}
                 style={{ borderTopLeftRadius: 4, borderTopRightRadius: 4 }}
               />
+              {item.race === 'ne_state_avg' && (
+                <rect
+                  x={x} y={y} width={barW} height={barH}
+                  rx={4} ry={0}
+                  fill="none" stroke={color} strokeWidth={1.5} strokeDasharray="4 2"
+                  clipPath={`url(#${clipId})`}
+                />
+              )}
               {/* MOE whisker */}
               {item.moe != null && item.moe > 0 && (() => {
                 const whiskerH = (item.moe / maxVal) * plotH;

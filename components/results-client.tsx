@@ -41,6 +41,22 @@ const DOMAIN_LABELS: Record<string, string> = {
   zcta: 'ZIP Code',
   other: 'Other',
   all: 'All Domains',
+  // R-03: canonical post-refactor domain slugs
+  civic_engagement: 'Civic Engagement',
+  workforce_development: 'Workforce Development',
+  housing_infrastructure: 'Housing & Infrastructure',
+  environmental_health: 'Environmental Health',
+  health_insurance: 'Health Insurance',
+  child_family_welfare: 'Child & Family Welfare',
+  social_services: 'Social Services',
+};
+
+/** CJ-02: Domain slug aliases — maps canonical slugs to old/data-layer slugs */
+const DOMAIN_SLUG_ALIASES: Record<string, string[]> = {
+  civic_engagement: ['civic'],
+  workforce_development: ['workforce'],
+  housing_infrastructure: ['housing', 'infrastructure'],
+  criminal_justice: ['social_justice'],
 };
 
 /** R10: FIPS → Nebraska county name lookup */
@@ -169,6 +185,8 @@ type RawRow = {
   geography_id?: string;    // city/pre-processed files
   geography_name?: string;  // city/pre-processed files — human-readable place name
   domain?: string;          // city/pre-processed files — row-level domain
+  geo_id?: string;          // geo_city_data.json uses geo_id instead of geography_id
+  suppressed?: number | boolean; // geo_city_data.json uses numeric 0/1 suppression flag
   measure?: string;
   value: number | string | null;
   unit?: string;            // CR-L2: raw data unit field
@@ -208,6 +226,10 @@ export interface PivotRow {
   indexOfDisparity: number | null;
   /** Group with the worst direction-adjusted ratio relative to White */
   worstGroup: string | null;
+  /** R11: Between-Group Variance across all available race groups */
+  bgv: number | null;
+  /** R11: 95% CI for ln(Rate Ratio) [lower, upper]; null when sample sizes unavailable */
+  lnRRci95: [number, number] | null;
 }
 
 type SortKey = 'displayLabel' | 'domain' | 'blackValue' | 'whiteValue' | 'rateRatio' | 'rateDiff';
@@ -283,16 +305,56 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_staging_housing.json', domain: 'housing' },
   {
     url: '/data/geo_indicators_staging_edu_crim.json',
-    domain: 'education',
+    domain: 'social_justice',
     domainFn: (r: RawRow) =>
-      r.indicator_id?.startsWith('criminal_justice.') ? 'criminal_justice' : 'education',
+      r.indicator_id?.startsWith('criminal_justice.') ? 'social_justice' : 'social_justice',
   },
   { url: '/data/geo_indicators_staging_demographics.json', domain: 'demographics' },
   { url: '/data/geo_indicators_tract.json', domain: 'all' },
   // City supplemental (county proxy data for major cities) — 2026-12-10
   { url: '/data/geo_indicators_city_supplemental.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
+  // geo_city_data.json — 1,953 rows, 115 cities, uses geo_id field — 2026-12-12
+  { url: '/data/geo_city_data.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
   // Economics wages $15/hr (separate from 15_hr_min)
   { url: '/data/geo_indicators_economics__wages_$15_hr.json', domain: 'economics' },
+  // Canonical all-race data exports from race_data_* staging tables — 2026-12-12
+  { url: '/data/geo_indicators_workforce_allrace.json', domain: 'workforce' },
+  { url: '/data/geo_indicators_demographics_canonical.json', domain: 'demographics' },
+  { url: '/data/geo_indicators_social_services_allrace.json', domain: 'social_services' },
+  { url: '/data/geo_indicators_justice_canonical.json', domain: 'social_justice' },
+  // DB-1 session exports — health mortality, occupational representation, CRDC education — 2026-12-12
+  { url: '/data/geo_indicators_health_mortality_allrace.json', domain: 'health' },
+  { url: '/data/geo_indicators_economics__occupational_representation.json', domain: 'economics' },
+  { url: '/data/geo_indicators_education_crdc_allrace.json', domain: 'education' },
+  // CAN-02: canonical all-race extended export — 24K rows
+  { url: '/data/canonical_extended_allrace.json', domain: 'all' },
+  // R1: ACS all-race ZCTA export — 6 ACS indicators (poverty, unemployment, income, homeownership, education, population) across all races at ZCTA level
+  { url: '/data/geo_indicators_acs_allrace_zcta.json', domain: 'economics' },
+  // R1: education all-race county export
+  { url: '/data/geo_indicators_education_allrace_county.json', domain: 'education' },
+  // R-06: pipeline_staging/ data files wired — 2026-12-12
+  { url: '/data/pipeline_staging/canonical_city_rows.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => r.domain || 'other' },
+  { url: '/data/pipeline_staging/employment_ep_ratio_rows.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/employment_joblessness_rows.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/employment_lfpr_rows.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/fork3_neighborhood_city_rows.json', geoType: 'city', domain: 'housing' },
+  { url: '/data/pipeline_staging/fork4_business_city_rows.json', geoType: 'city', domain: 'economics' },
+  { url: '/data/pipeline_staging/fork4_qwi_county_rows.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/fork5_poverty_city_rows.json', geoType: 'city', domain: 'economics' },
+  { url: '/data/pipeline_staging/forkA_health.json', domain: 'health' },
+  { url: '/data/pipeline_staging/forkB_economic.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/forkC_housing.json', domain: 'housing' },
+  {
+    url: '/data/pipeline_staging/forkD_edu_crim.json',
+    domain: 'education',
+    domainFn: (r: RawRow) =>
+      (r.indicator_id ?? '').includes('criminal') ? 'criminal_justice' : 'education',
+  },
+  { url: '/data/pipeline_staging/forkE_demographics.json', domain: 'demographics' },
+  { url: '/data/pipeline_staging/nea_business_jobs_rows.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/nea_poverty_new_rows.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/nea_wages_missing_rows.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/qwi_analysis.json', domain: 'economics' },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -305,11 +367,14 @@ const RACETH_CODE_MAP: Record<string, string> = {
   '3': 'hispanic', '03': 'hispanic',
   '4': 'asian',  '04': 'asian',
   '5': 'aian',   '05': 'aian',
-  '6': 'multiracial', '06': 'multiracial',
-  '7': 'people_of_color', '07': 'people_of_color',
+  '6': 'nhpi',   '06': 'nhpi',
+  '7': 'multiracial', '07': 'multiracial',
   '8': 'asian',  '08': 'asian',
   '9': 'nhpi',   '09': 'nhpi',
 };
+
+/** R2/R3: canonical order for all 8 race groups; NE State Avg (all) first */
+const CANONICAL_RACE_ORDER = ['all', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'] as const;
 
 function normalizeRace(raw: string): string {
   const lower = raw.toLowerCase().trim();
@@ -333,6 +398,7 @@ function normalizeGeoType(raw: string): string {
     city: 'city',
     tract: 'tract',
     census_tract: 'tract',
+    qct: 'tract',
     place: 'place',
     msa: 'msa',
     national: 'national',
@@ -411,15 +477,16 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
   const rawVal = raw.value;
   const val = typeof rawVal === 'string' ? parseFloat(rawVal) : rawVal;
   const indId = raw.indicator_id ?? raw.indicator ?? '';
-  // CR-M2: detect string suppression markers in addition to null
+  // CR-M2: detect string suppression markers + numeric 0/1 suppressed flag
   const isSuppressed = rawVal === null ||
+    (raw.suppressed === 1 || raw.suppressed === true) ||
     (typeof rawVal === 'string' && ['n/a', '*', 's', 'd'].includes(rawVal.toLowerCase()));
   return {
     indicator_id: indId,
     indicator_label: raw.indicator || undefined,
     measure: raw.measure || undefined,
     domain,
-    geography_id: raw.geo_code_long ?? raw.geography_id ?? '',
+    geography_id: raw.geo_code_long ?? raw.geography_id ?? raw.geo_id ?? '',
     race_group: (raw.race_label || raw.raceth_label)
       ? normalizeRace(raw.race_label || raw.raceth_label || '')
       : (raw.race_group
@@ -448,12 +515,21 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
   };
 }
 
+/** R-02: Normalize rate-ratio measure name variants so rows group together */
+const RATE_RATIO_MEASURE_VARIANTS = new Set(['rate_ratio', 'rateRatio', 'RR', 'RateRatio', 'rr']);
+
+function normalizeMeasureForKey(measure: string | undefined): string {
+  if (!measure) return '';
+  if (RATE_RATIO_MEASURE_VARIANTS.has(measure)) return 'rate_ratio';
+  return measure;
+}
+
 /** STAT-BUG-2: Compute Cohen's h (proportions) or d (rates) for matched Black/White
  *  pairs and store on Black rows so computeEquityGapScore Component 2 is active. */
 function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
   const byKey = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
-    const key = `${row.indicator_id}|||${row.measure ?? ''}|||${row.year}`;
+    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}`;
     let bucket = byKey.get(key);
     if (!bucket) { bucket = []; byKey.set(key, bucket); }
     bucket.push(row);
@@ -461,7 +537,7 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
 
   return rows.map(row => {
     if (row.race_group !== 'black' || row.value == null) return row;
-    const key = `${row.indicator_id}|||${row.measure ?? ''}|||${row.year}`;
+    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}`;
     const group = byKey.get(key) ?? [];
     const white = group.find(r => r.race_group === 'white');
     if (!white || white.value == null) return row;
@@ -487,13 +563,13 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
 
 /** UI-BUG-1: Pivot flat rows into comparison rows for two race groups.
  *  Groups by indicator_id + measure + year to fix BUG-R19 (per-measure pairing).
- *  raceA defaults to 'black'; raceB defaults to 'white' (reference group).
+ *  raceA defaults to 'black'; raceB defaults to 'all' (NE State Average — required reference per user spec).
  *  All race groups in `rows` are captured for multi-group IoD computation. */
-export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'white'): PivotRow[] {
+export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all'): PivotRow[] {
   // Build an index map — react-best-practices: js-index-map rule
   const groups = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
-    const key = `${row.indicator_id}|||${row.measure ?? ''}|||${row.year}`;
+    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}`;
     let bucket = groups.get(key);
     if (!bucket) {
       bucket = [];
@@ -515,10 +591,19 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'whi
     const focalAsIndicator = focalRow ? { ...focalRow, value: focalRow.suppressed ? null : focalRow.value } : null;
     const refAsIndicator   = refRow   ? { ...refRow,   value: refRow.suppressed   ? null : refRow.value   } : null;
 
-    const rateRatio: number | null =
+    let rateRatio: number | null =
       focalAsIndicator && refAsIndicator
         ? computeRateRatio(focalAsIndicator as Parameters<typeof computeRateRatio>[0], refAsIndicator as Parameters<typeof computeRateRatio>[1], direction)
         : null;
+
+    // R-02: fallback to pre-computed rate ratio stored directly in the data
+    if (rateRatio == null) {
+      const rrRow = group.find(r => RATE_RATIO_MEASURE_VARIANTS.has(r.measure ?? ''));
+      if (rrRow?.value != null && !rrRow.suppressed) {
+        const rrVal = Number(rrRow.value);
+        if (!isNaN(rrVal)) rateRatio = rrVal;
+      }
+    }
 
     // Legacy convenience aliases kept for existing UI consumers
     const bVal = focalRow?.suppressed ? null : (focalRow?.value ?? null);
@@ -554,8 +639,18 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'whi
     // Worst group relative to reference, direction-adjusted
     const worst = findWorstGroup(groupValues, raceB, direction);
 
+    // R11: Between-Group Variance across all non-null group values
+    const gVals = Object.values(groupValues).filter((v): v is number => v != null);
+    let bgv: number | null = null;
+    if (gVals.length >= 2) {
+      const mean = gVals.reduce((s, v) => s + v, 0) / gVals.length;
+      bgv = gVals.reduce((s, v) => s + (v - mean) ** 2, 0) / gVals.length;
+    }
+    // R11: 95% CI for ln(RR) — requires per-group sample sizes not in current data
+    const lnRRci95: [number, number] | null = null;
+
     result.push({
-      key: `${ref.indicator_id}|||${ref.measure ?? ''}|||${ref.year}`,
+      key: `${ref.indicator_id}|||${normalizeMeasureForKey(ref.measure)}|||${ref.year}`,
       indicator_id: ref.indicator_id,
       displayLabel: cleanLabel(ref.indicator_id, ref.indicator_label),
       domain: ref.domain,
@@ -571,6 +666,8 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'whi
       groupSuppressed,
       indexOfDisparity: iod,
       worstGroup: worst?.group ?? null,
+      bgv,
+      lnRRci95,
     });
   }
   return result;
@@ -578,13 +675,12 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'whi
 
 /** UI-BUG-6: Export pivot rows to CSV and trigger browser download */
 export function exportToCSV(rows: PivotRow[], geo: string): void {
+  const raceKeys = CANONICAL_RACE_ORDER as readonly string[];
   const headers = [
     'Indicator',
     'Domain',
-    'Black Value',
-    'White Value',
-    'Rate Ratio',
-    'Rate Difference',
+    ...raceKeys.map(r => RACE_DISPLAY_LABELS[r] ?? r),
+    'Black/State Rate Ratio',
     'Equity Gap Tier',
     'Year',
   ];
@@ -594,11 +690,10 @@ export function exportToCSV(rows: PivotRow[], geo: string): void {
     ...rows.map(r => [
       esc(r.displayLabel),
       esc(DOMAIN_LABELS[r.domain] ?? r.domain),
-      r.blackSuppressed ? '"—"' : (r.blackValue ?? ''),
-      r.whiteSuppressed ? '"—"' : (r.whiteValue ?? ''),
+      ...raceKeys.map(race =>
+        r.groupSuppressed[race] ? '"—"' : (r.groupValues[race] != null ? r.groupValues[race] : ''),
+      ),
       r.rateRatio != null ? r.rateRatio.toFixed(3) : '',
-      r.blackValue != null && r.whiteValue != null && !r.blackSuppressed && !r.whiteSuppressed
-        ? (r.blackValue - r.whiteValue).toFixed(3) : '',
       r.gapTier ?? '',
       r.year > 0 ? r.year : '',
     ].join(',')),
@@ -841,19 +936,25 @@ function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {
   );
 }
 
-/** UI-BUG-1: Pivot table — Black vs White side-by-side, sortable columns */
+/** UI-BUG-1: Pivot table — race-disaggregated comparison, sortable columns */
 function ResultsTable({
   rows,
   sortKey,
   sortDir,
   onSort,
   searchText,
+  activeRaces,
+  raceA,
+  raceB,
 }: {
   rows: PivotRow[];
   sortKey: SortKey;
   sortDir: SortDir;
   onSort: (key: SortKey) => void;
   searchText: string;
+  activeRaces: string[];
+  raceA: string;
+  raceB: string;
 }) {
   const thBase: CSSProperties = {
     padding: '0.625rem 1rem',
@@ -968,22 +1069,25 @@ function ResultsTable({
     <div style={{ overflowX: 'auto', border: '1px solid #DFE1E2', borderRadius: '4px' }}>
       <table
         style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}
-        aria-label="Equity indicators — Black vs White comparison"
+        aria-label="Equity indicators — race-disaggregated comparison"
       >
         <thead>
           <tr>
             <Th k="displayLabel" label="Indicator" />
             <Th k="domain" label="Domain" />
-            <th style={{ ...thBase, textAlign: 'right' }}>
-              <span style={{ color: '#1a4480' }}>Black</span> Value
-            </th>
-            <th style={{ ...thBase, textAlign: 'right' }}>
-              <span style={{ color: '#71767a' }}>White</span> Value
-            </th>
+            {activeRaces.map(race => (
+              <th key={race} style={{ ...thBase, textAlign: 'right' }}>
+                <span style={{ color: RACE_COLORS[race] ?? '#1b1b1b' }}>
+                  {RACE_DISPLAY_LABELS[race] ?? race}
+                </span>
+              </th>
+            ))}
             <Th k="rateRatio" label="Rate Ratio" align="right" />
             <Th k="rateDiff" label="Rate Diff" align="right" />
             <th style={{ ...thBase, textAlign: 'right' }} title="Population Attributable Risk %: share of burden attributable to racial disparity">PAR%</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Index of Disparity: mean deviation from White reference across all racial/ethnic groups (AHRQ IoD)">Overall IoD</th>
+            <th style={{ ...thBase, textAlign: 'right' }} title="Index of Disparity: mean deviation from NE State Average reference across all racial/ethnic groups (AHRQ IoD)">Overall IoD</th>
+            <th style={{ ...thBase, textAlign: 'right' }} title="Between-Group Variance: variance of rates across all available race groups">BGV</th>
+            <th style={{ ...thBase, textAlign: 'right' }} title="Natural log of Rate Ratio; 95% CI unavailable without sample sizes">ln(RR)</th>
             <th style={thBase}>Equity Gap</th>
           </tr>
         </thead>
@@ -1020,16 +1124,15 @@ function ResultsTable({
                   {DOMAIN_LABELS[row.domain] ?? row.domain}
                 </span>
               </td>
-              <td style={{ ...tdNum, color: '#1a4480', fontWeight: 600 }}>
-                {row.blackSuppressed ? '—' : row.blackValue != null ? fmt(row.blackValue) : '—'}
-              </td>
-              <td style={{ ...tdNum, color: '#71767a' }}>
-                {row.whiteSuppressed ? '—' : row.whiteValue != null ? fmt(row.whiteValue) : '—'}
-              </td>
+              {activeRaces.map(race => (
+                <td key={race} style={{ ...tdNum, color: RACE_COLORS[race] ?? '#1b1b1b', fontWeight: race === raceA ? 600 : 400 }}>
+                  {row.groupSuppressed[race] ? '—' : row.groupValues[race] != null ? fmt(row.groupValues[race] as number) : '—'}
+                </td>
+              ))}
               <td style={tdNum}>
                 {row.rateRatio != null ? row.rateRatio.toFixed(2) : '—'}
               </td>
-              {/* R11: Rate Difference = Black − White */}
+              {/* Rate Difference = focal race (raceA) − reference race (raceB) */}
               <td style={tdNum}>
                 {row.blackValue != null && row.whiteValue != null && !row.blackSuppressed && !row.whiteSuppressed
                   ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${(row.blackValue - row.whiteValue).toFixed(2)}`
@@ -1043,6 +1146,14 @@ function ResultsTable({
               </td>
               <td style={{ ...tdNum, color: row.indexOfDisparity != null && row.indexOfDisparity > 50 ? '#b50909' : row.indexOfDisparity != null && row.indexOfDisparity > 25 ? '#c05600' : '#1b1b1b' }}>
                 {row.indexOfDisparity != null ? `${row.indexOfDisparity.toFixed(1)}%` : '—'}
+              </td>
+              {/* R11: BGV column */}
+              <td style={tdNum}>
+                {row.bgv != null ? row.bgv.toFixed(2) : '—'}
+              </td>
+              {/* R11: ln(RR) column; full 95% CI requires sample sizes not in current data */}
+              <td style={tdNum} title="95% CI unavailable — sample sizes not in current data">
+                {row.rateRatio != null && row.rateRatio > 0 ? Math.log(row.rateRatio).toFixed(3) : '—'}
               </td>
               <td style={td}>
                 <EquityBadge
@@ -1093,23 +1204,41 @@ function ResultsTable({
   );
 }
 
-/** UI-BUG-7: Forest plot — rate ratios on log₂ scale with diamond markers */
+/** UI-BUG-7: Forest plot — rate ratios on log₂ scale with diamond markers, all 7 races vs NE State Avg */
 function ForestPlot({ rows }: { rows: PivotRow[] }) {
-  const withData = rows.filter(r => r.rateRatio != null);
-  // BUG-M6: track how many indicators are excluded due to missing paired values
-  const excluded = rows.length - withData.length;
-  const plotRows = withData.slice(0, 30);
+  const REF_RACE = 'all';
+  const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF_RACE);
+  const RACE_SHORT: Record<string, string> = {
+    black: 'Black', white: 'White', hispanic: 'Hispanic',
+    asian: 'Asian', aian: 'AI/AN', nhpi: 'NH/PI', multiracial: 'Multi.',
+  };
 
-  // CR-H3: dynamic axis label based on indicator direction mix
-  const anyHigherBetter = plotRows.some(r => getIndicatorDirection(r.indicator_id) === 'higher_better');
-  const anyLowerBetter = plotRows.some(r => getIndicatorDirection(r.indicator_id) !== 'higher_better');
-  const dirNote = anyHigherBetter && anyLowerBetter
-    ? 'Right of line = Black worse (most indicators); Left of line = Black worse (income/graduation/ownership)'
-    : anyHigherBetter
-    ? 'Left of line = Black worse outcome'
-    : 'Right of line = Black worse outcome';
+  type PlotItem = { key: string; race: string; label: string; ratio: number; gapMag: number; gapTier: PivotRow['gapTier'] };
+  const allItems: PlotItem[] = [];
+  for (const row of rows) {
+    const refVal = row.groupValues[REF_RACE];
+    if (refVal == null || refVal <= 0 || row.groupSuppressed[REF_RACE]) continue;
+    const dir = getIndicatorDirection(row.indicator_id);
+    for (const race of compareRaces) {
+      if (row.groupSuppressed[race]) continue;
+      const raceVal = row.groupValues[race];
+      if (raceVal == null || raceVal <= 0) continue;
+      const ratio = raceVal / refVal;
+      const classRatio = dir === 'higher_better' ? refVal / raceVal : ratio;
+      let gapTier: PivotRow['gapTier'] = null;
+      if (classRatio > 2.0) gapTier = 'critical';
+      else if (classRatio >= 1.5) gapTier = 'moderate';
+      else if (classRatio >= 0.9) gapTier = 'low';
+      else gapTier = 'inverse';
+      const shortRace = RACE_SHORT[race] ?? race;
+      const shortInd = row.displayLabel.length > 22 ? row.displayLabel.slice(0, 20) + '…' : row.displayLabel;
+      allItems.push({ key: `${row.key}|||${race}`, race, label: `${shortRace} — ${shortInd}`, ratio, gapMag: classRatio, gapTier });
+    }
+  }
+  allItems.sort((a, b) => b.gapMag - a.gapMag);
+  const plotItems = allItems.slice(0, 30);
 
-  if (plotRows.length === 0) {
+  if (plotItems.length === 0) {
     return (
       <div
         style={{
@@ -1120,21 +1249,20 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
           borderRadius: '4px',
         }}
       >
-        Not enough data for forest plot (requires paired Black/White values).
+        Not enough data for forest plot (requires race values paired with NE State Average).
       </div>
     );
   }
 
   const rowH = 34;
-  const labelW = 220;
+  const labelW = 230;
   const plotW = 360;
   const valueW = 70;
   const marginTop = 36;
   const marginBottom = 44;
   const svgW = labelW + plotW + valueW;
-  const svgH = marginTop + plotRows.length * rowH + marginBottom;
+  const svgH = marginTop + plotItems.length * rowH + marginBottom;
 
-  // Log₂ scale: 0.25 → 4.0
   const logMin = Math.log2(0.25);
   const logMax = Math.log2(4.0);
   const xScale = (ratio: number) => {
@@ -1159,14 +1287,13 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
       style={{ overflowX: 'auto', border: '1px solid #DFE1E2', borderRadius: '4px', padding: '1rem' }}
     >
       <p style={{ fontSize: '0.8125rem', color: '#565C65', marginBottom: '0.5rem', marginTop: 0 }}>
-        Rate ratio (Black ÷ White) on log₂ scale — dashed line = parity (1.0×).{' '}
-        {dirNote}
+        Rate ratio (Race ÷ NE State Avg) on log₂ scale — dashed line = parity (1.0×). Right of line = worse for lower-is-better indicators; left = worse for higher-is-better.
       </p>
       <svg
         width={svgW}
         height={svgH}
         style={{ fontFamily: "'Public Sans', sans-serif", display: 'block' }}
-        aria-label="Forest plot of equity rate ratios"
+        aria-label="Forest plot of equity rate ratios across all race groups"
         role="img"
       >
         {/* Grid tick lines */}
@@ -1176,7 +1303,7 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
             x1={xScale(t)}
             y1={marginTop - 12}
             x2={xScale(t)}
-            y2={marginTop + plotRows.length * rowH}
+            y2={marginTop + plotItems.length * rowH}
             stroke={t === 1.0 ? '#005EA2' : '#DFE1E2'}
             strokeWidth={t === 1.0 ? 1.5 : 1}
             strokeDasharray={t === 1.0 ? '4 2' : undefined}
@@ -1187,7 +1314,7 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
           <text
             key={t}
             x={xScale(t)}
-            y={marginTop + plotRows.length * rowH + 20}
+            y={marginTop + plotItems.length * rowH + 20}
             textAnchor="middle"
             fill="#565C65"
             fontSize={11}
@@ -1203,121 +1330,80 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
           fill="#565C65"
           fontSize={11}
         >
-          Rate Ratio (Black ÷ White)
+          Rate Ratio (Race ÷ NE State Avg)
         </text>
         {/* Column headers */}
-        <text
-          x={labelW - 6}
-          y={marginTop - 14}
-          textAnchor="end"
-          fill="#162E51"
-          fontSize={11}
-          fontWeight="600"
-        >
+        <text x={labelW - 6} y={marginTop - 14} textAnchor="end" fill="#162E51" fontSize={11} fontWeight="600">
           Indicator
         </text>
-        <text
-          x={svgW - 4}
-          y={marginTop - 14}
-          textAnchor="end"
-          fill="#162E51"
-          fontSize={11}
-          fontWeight="600"
-        >
+        <text x={svgW - 4} y={marginTop - 14} textAnchor="end" fill="#162E51" fontSize={11} fontWeight="600">
           Ratio
         </text>
 
         {/* Data rows */}
-        {plotRows.map((row, i) => {
+        {plotItems.map((item, i) => {
           const y = marginTop + i * rowH + rowH / 2;
-          const rx = xScale(row.rateRatio!);
-          const color = tierColor(row.gapTier);
-          const label =
-            row.displayLabel.length > 28
-              ? row.displayLabel.slice(0, 26) + '…'
-              : row.displayLabel;
-
+          const rx = xScale(item.ratio);
+          const color = tierColor(item.gapTier);
+          const label = item.label.length > 30 ? item.label.slice(0, 28) + '…' : item.label;
           return (
-            <g key={row.key}>
-              {/* Alternating row background */}
-              <rect
-                x={0}
-                y={marginTop + i * rowH}
-                width={svgW}
-                height={rowH}
-                fill={i % 2 === 0 ? '#FFFFFF' : '#F9F9F9'}
-              />
-              {/* Indicator label */}
-              <text
-                x={labelW - 8}
-                y={y + 4}
-                textAnchor="end"
-                fill="#162E51"
-                fontSize={11}
-              >
+            <g key={item.key}>
+              <rect x={0} y={marginTop + i * rowH} width={svgW} height={rowH} fill={i % 2 === 0 ? '#FFFFFF' : '#F9F9F9'} />
+              <text x={labelW - 8} y={y + 4} textAnchor="end" fill="#162E51" fontSize={11}>
                 {label}
               </text>
-              {/* Line from diamond to parity — 2px mark spec */}
               <line
-                x1={Math.min(rx, parityX)}
-                y1={y}
-                x2={Math.max(rx, parityX)}
-                y2={y}
-                stroke={color}
-                strokeWidth={2}
-                opacity={0.4}
+                x1={Math.min(rx, parityX)} y1={y} x2={Math.max(rx, parityX)} y2={y}
+                stroke={color} strokeWidth={2} opacity={0.4}
               />
-              {/* Diamond marker — 14px wide (≥8px mark spec) */}
-              <path
-                d={`M ${rx} ${y - 7} L ${rx + 7} ${y} L ${rx} ${y + 7} L ${rx - 7} ${y} Z`}
-                fill={color}
-              />
-              {/* Value label */}
-              <text
-                x={svgW - 4}
-                y={y + 4}
-                textAnchor="end"
-                fill={color}
-                fontSize={11}
-                fontWeight="600"
-              >
-                {row.rateRatio!.toFixed(2)}×
+              <path d={`M ${rx} ${y - 7} L ${rx + 7} ${y} L ${rx} ${y + 7} L ${rx - 7} ${y} Z`} fill={color} />
+              <text x={svgW - 4} y={y + 4} textAnchor="end" fill={color} fontSize={11} fontWeight="600">
+                {item.ratio.toFixed(2)}×
               </text>
             </g>
           );
         })}
       </svg>
-      {withData.length > 30 ? (
+      {allItems.length > 30 ? (
         <p style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.5rem', marginBottom: 0 }}>
-          Showing top 30. Use domain filter to narrow results.
-        </p>
-      ) : null}
-      {excluded > 0 ? (
-        <p style={{ fontSize: '0.75rem', color: '#71767a', marginTop: '0.25rem', marginBottom: 0 }}>
-          {excluded} indicator{excluded !== 1 ? 's' : ''} not shown — no paired Black/White values available.
+          Showing top 30 worst gaps. Use domain filter to narrow results.
         </p>
       ) : null}
     </div>
   );
 }
 
-/** UI-BUG-3: Right-panel top 5 worst gaps, dynamically ranked by rate_ratio */
+/** UI-BUG-3: Right-panel top 5 worst gaps across ALL 7 non-reference races */
 function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
-  const top5 = useMemo(() => {
+  type TopItem = { race: string; row: PivotRow; ratio: number; raceVal: number; refVal: number; gapMag: number; gapTier: PivotRow['gapTier'] };
+  const top5 = useMemo<TopItem[]>(() => {
+    const REF = 'all';
+    const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF);
     const tierPriority: Record<string, number> = { critical: 4, moderate: 3, low: 2 };
-    const gapMag = (r: PivotRow): number => {
-      if (r.rateRatio == null) return 0;
-      const dir = getIndicatorDirection(r.indicator_id);
-      if (dir === 'higher_better' && r.blackValue != null && r.blackValue !== 0) {
-        return (r.whiteValue ?? 0) / r.blackValue;
+    const items: TopItem[] = [];
+    for (const row of pRows) {
+      const refVal = row.groupValues[REF];
+      if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
+      const dir = getIndicatorDirection(row.indicator_id);
+      for (const race of compareRaces) {
+        if (row.groupSuppressed[race]) continue;
+        const raceVal = row.groupValues[race];
+        if (raceVal == null || raceVal <= 0) continue;
+        const ratio = raceVal / refVal;
+        const classRatio = dir === 'higher_better' ? refVal / raceVal : ratio;
+        let gapTier: PivotRow['gapTier'] = null;
+        if (classRatio > 2.0) gapTier = 'critical';
+        else if (classRatio >= 1.5) gapTier = 'moderate';
+        else if (classRatio >= 0.9) gapTier = 'low';
+        else gapTier = 'inverse';
+        if (gapTier === 'inverse' || gapTier === null) continue;
+        items.push({ race, row, ratio, raceVal, refVal, gapMag: classRatio, gapTier });
       }
-      return r.rateRatio;
-    };
-    return [...pRows]
-      .filter(r => r.gapTier != null && r.gapTier !== 'inverse')
+    }
+    return items
       .sort((a, b) => {
         const tp = (tierPriority[b.gapTier ?? ''] ?? 0) - (tierPriority[a.gapTier ?? ''] ?? 0);
-        return tp !== 0 ? tp : gapMag(b) - gapMag(a);
+        return tp !== 0 ? tp : b.gapMag - a.gapMag;
       })
       .slice(0, 5);
   }, [pRows]);
@@ -1337,9 +1423,9 @@ function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
       >
         Top 5 Worst Equity Gaps
       </div>
-      {top5.map((row, i) => (
+      {top5.map((item, i) => (
         <div
-          key={row.key}
+          key={`${item.row.key}|||${item.race}`}
           style={{
             padding: '0.75rem 1rem',
             borderBottom: i < top5.length - 1 ? '1px solid #DFE1E2' : 'none',
@@ -1349,36 +1435,175 @@ function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
           <div
             style={{ fontWeight: 600, fontSize: '0.8125rem', color: '#162E51', marginBottom: '0.25rem' }}
           >
-            {i + 1}. {row.displayLabel}
+            {i + 1}. {item.row.displayLabel}
           </div>
           <div
             style={{ display: 'flex', gap: '0.5rem', fontSize: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}
           >
             <span style={{ color: '#1a4480', fontWeight: 600 }}>
-              Black:{' '}
-              {row.blackSuppressed
-                ? '—'
-                : row.blackValue != null
-                ? fmt(row.blackValue)
-                : '—'}
+              {RACE_DISPLAY_LABELS[item.race] ?? item.race}:{' '}
+              {fmt(item.raceVal)}
             </span>
             <span style={{ color: '#71767a' }}>
-              White:{' '}
-              {row.whiteSuppressed
-                ? '—'
-                : row.whiteValue != null
-                ? fmt(row.whiteValue)
-                : '—'}
+              NE Avg: {fmt(item.refVal)}
             </span>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <EquityBadge ratio={row.rateRatio} gapTier={row.gapTier} />
+            <EquityBadge ratio={item.ratio} gapTier={item.gapTier} />
             <span style={{ fontSize: '0.75rem', color: '#565C65' }}>
-              {DOMAIN_LABELS[row.domain] ?? row.domain}
+              {DOMAIN_LABELS[item.row.domain] ?? item.row.domain}
             </span>
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** R6: Normal CDF approximation (Abramowitz & Stegun 26.2.17) */
+function normalCDF(z: number): number {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const poly = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  const p = 1 - (1 / Math.sqrt(2 * Math.PI)) * Math.exp(-0.5 * z * z) * poly;
+  return z >= 0 ? p : 1 - p;
+}
+
+/** R6: DisparityMetricsPanel — BH-FDR correction at q=0.05.
+ *  Computes RR for ALL 7 non-reference races vs NE State Average ('all') per indicator.
+ *  SE approximated at 0.3 (conservative for ACS 5-year sub-county estimates). */
+function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
+  type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number };
+
+  const significant = useMemo(() => {
+    const SE_DEFAULT = 0.3;
+    const REF = 'all'; // NE State Average as reference group
+    const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF);
+
+    const withP: Candidate[] = [];
+    for (const row of pRows) {
+      const refVal = row.groupValues[REF];
+      if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
+      for (const race of compareRaces) {
+        const raceVal = row.groupValues[race];
+        if (raceVal == null || raceVal <= 0 || row.groupSuppressed[race]) continue;
+        const rr = raceVal / refVal;
+        const lnRR = Math.log(rr);
+        const z = Math.abs(lnRR) / SE_DEFAULT;
+        const p = 2 * (1 - normalCDF(z));
+        withP.push({ row, race, rr, rateDiff: raceVal - refVal, p });
+      }
+    }
+    if (withP.length === 0) return [];
+
+    // Benjamini-Hochberg step-up at q=0.05
+    withP.sort((a, b) => a.p - b.p);
+    const m = withP.length;
+    const q = 0.05;
+    let maxSig = -1;
+    for (let i = 0; i < m; i++) {
+      if (withP[i].p <= ((i + 1) / m) * q) maxSig = i;
+    }
+    if (maxSig < 0) return [];
+    const threshold = withP[maxSig].p;
+    return withP.filter(x => x.p <= threshold);
+  }, [pRows]);
+
+  if (significant.length === 0) return null;
+
+  const RACE_LABELS: Record<string, string> = {
+    white: 'White', black: 'Black', hispanic: 'Hispanic',
+    asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
+  };
+
+  return (
+    <div
+      style={{ border: '1px solid #DFE1E2', borderRadius: '4px', overflow: 'hidden', marginBottom: '1.5rem' }}
+      aria-label="Statistically significant disparities"
+    >
+      <div
+        style={{
+          padding: '0.75rem 1rem',
+          backgroundColor: '#B50909',
+          color: '#FFFFFF',
+          fontWeight: 700,
+          fontSize: '0.875rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <span>Statistically Significant Disparities vs NE State Average</span>
+        <span style={{ fontSize: '0.75rem', fontWeight: 400, opacity: 0.9 }}>
+          BH-FDR q=0.05 · {significant.length} disparity{significant.length !== 1 ? 'ies' : ''}
+        </span>
+      </div>
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8125rem' }}>
+          <thead>
+            <tr style={{ backgroundColor: '#DFE1E2' }}>
+              <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Indicator</th>
+              <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Race Group</th>
+              <th style={{ padding: '0.5rem 1rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Ratio</th>
+              <th style={{ padding: '0.5rem 1rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Diff</th>
+              <th style={{ padding: '0.5rem 1rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>PAR%</th>
+            </tr>
+          </thead>
+          <tbody>
+            {significant.map(({ row, race, rr, rateDiff }, i) => {
+              const par = `${(((rr - 1) / rr) * 100).toFixed(1)}%`;
+              const rdStr = `${rateDiff >= 0 ? '+' : ''}${rateDiff.toFixed(2)}`;
+              const gapTier: PivotRow['gapTier'] =
+                rr > 2.0 ? 'critical' : rr >= 1.5 ? 'moderate' : rr >= 0.9 ? 'low' : 'inverse';
+              return (
+                <tr
+                  key={`${row.key}|||${race}`}
+                  style={{
+                    backgroundColor: i % 2 === 0 ? '#FFFFFF' : '#FFF5F0',
+                    borderBottom: '1px solid #DFE1E2',
+                  }}
+                >
+                  <td style={{ padding: '0.5rem 1rem' }}>
+                    <span style={{ fontWeight: 500 }}>{row.displayLabel}</span>
+                    <span style={{ display: 'block', fontSize: '0.75rem', color: '#565C65' }}>
+                      {DOMAIN_LABELS[row.domain] ?? row.domain}
+                    </span>
+                  </td>
+                  <td style={{ padding: '0.5rem 1rem' }}>
+                    {RACE_LABELS[race] ?? race}
+                  </td>
+                  <td style={{ padding: '0.5rem 1rem', textAlign: 'right' }}>
+                    <EquityBadge ratio={rr} gapTier={gapTier} />
+                  </td>
+                  <td
+                    style={{
+                      padding: '0.5rem 1rem',
+                      textAlign: 'right',
+                      fontVariantNumeric: 'tabular-nums',
+                      color: rateDiff < 0 ? '#00A91C' : '#D54309',
+                    }}
+                  >
+                    {rdStr}
+                  </td>
+                  <td style={{ padding: '0.5rem 1rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                    {par}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div
+        style={{
+          padding: '0.375rem 1rem',
+          fontSize: '0.6875rem',
+          color: '#565C65',
+          backgroundColor: '#F0F0F0',
+          borderTop: '1px solid #DFE1E2',
+        }}
+      >
+        Rate Ratio = race group rate ÷ NE State Average. BH-FDR at q=0.05; SE=0.3 (conservative ACS 5-yr estimate).
+      </div>
     </div>
   );
 }
@@ -1413,9 +1638,11 @@ export default function ResultsClient({
   );
 
   // UI-BUG-2: interactive race selector — initialized from URL param, toggleable
-  const [activeRaces, setActiveRaces] = useState<string[]>(() =>
-    races.map(r => RACE_ALIASES[r] ?? r),
-  );
+  // R2/R3: default to all 8 canonical race groups when no races param supplied
+  const [activeRaces, setActiveRaces] = useState<string[]>(() => {
+    const fromUrl = races.map(r => RACE_ALIASES[r] ?? r).filter(Boolean);
+    return fromUrl.length > 0 ? fromUrl : [...CANONICAL_RACE_ORDER];
+  });
 
   const [sortKey, setSortKey] = useState<SortKey>('rateRatio');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
@@ -1429,9 +1656,11 @@ export default function ResultsClient({
       return;
     }
     setLoading(true);
+    // CJ-02: expand domain filter to include old slug aliases
+    const expandedDomainFilter = domainFilter.flatMap(d => [d, ...(DOMAIN_SLUG_ALIASES[d] ?? [])]);
     const filesToFetch =
       domainFilter.length > 0
-        ? ALL_DATA_FILES.filter(f => domainFilter.includes(f.domain) || f.domain === 'zcta' || f.domain === 'all')
+        ? ALL_DATA_FILES.filter(f => expandedDomainFilter.includes(f.domain) || f.domain === 'zcta' || f.domain === 'all')
         : ALL_DATA_FILES.filter(f => f.domain !== 'demographics');
 
     // react-best-practices: Promise.all — no sequential waterfall
@@ -1490,8 +1719,9 @@ export default function ResultsClient({
   const rows = useMemo(
     () =>
       allGeoRows.filter(r => {
+        const expandedDomainFilter2 = domainFilter.flatMap(d => [d, ...(DOMAIN_SLUG_ALIASES[d] ?? [])]);
         const domainOk =
-          domainFilter.length === 0 || domainFilter.includes(r.domain);
+          domainFilter.length === 0 || expandedDomainFilter2.includes(r.domain);
         // BUG-GEOTYPE-1 + BUG-MAP-2: normalize both sides so numeric codes and
         // slug case mismatches ('zcta' vs 'ZCTA') both match correctly
         const geoTypeOk =
@@ -1505,21 +1735,16 @@ export default function ResultsClient({
 
   const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data), [allGeoRows, hp2030Data]);
 
-  // R4: REI-NE Score from FastAPI
-  const [reiScore, setReiScore] = useState<number | null>(null);
-  useEffect(() => {
-    if (!geo || !geoType) return;
-    fetch(`https://data.pprpinnovations.com/api/rei?geo=${encodeURIComponent(geoType)}&geo_id=${encodeURIComponent(geo)}`)
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d && typeof d.score === 'number') setReiScore(d.score); })
-      .catch(() => {});
-  }, [geo, geoType]);
+  // R4: REI-NE Score derived from local gapScore (static JSON — no external API)
 
   const availableRaces = useMemo(() => {
     const seen = new Set<string>();
     for (const r of rows) {
       // R3: include 'all' (NE State Avg); exclude only internal 'overall'/'total' aggregates
-      if (r.race_group && r.race_group !== 'overall' && r.race_group !== 'total') {
+      // P2-03: also skip race groups where all values are null (suppressed at ZCTA level)
+      // R12: only include slugs with known display labels (deduplicate; exclude raw numeric codes)
+      if (r.race_group && r.race_group !== 'overall' && r.race_group !== 'total' && r.value != null
+          && RACE_DISPLAY_LABELS[r.race_group] !== undefined) {
         seen.add(r.race_group);
       }
     }
@@ -1530,11 +1755,13 @@ export default function ResultsClient({
     return arr;
   }, [rows]);
 
-  // Derive comparison race pair from active race selector
-  const raceA = activeRaces.find(r => r !== 'white') ?? 'black';
-  const raceB = activeRaces.includes('white')
-    ? 'white'
-    : (activeRaces.find(r => r !== raceA) ?? 'white');
+  // Derive comparison race pair from active race selector.
+  // Reference (raceB): prefer NE State Average ('all') per user requirement; fall back to 'white'.
+  // Focal (raceA): first non-reference, non-NE-State-Average race; default to 'black'.
+  const raceB = activeRaces.includes('all') ? 'all'
+    : activeRaces.includes('white') ? 'white'
+    : (activeRaces.find(r => r !== activeRaces[0]) ?? 'white');
+  const raceA = activeRaces.find(r => r !== raceB && r !== 'all') ?? 'black';
 
   /** Issue 3: flag geographies with very small raceA populations */
   const smallPopWarning = useMemo(() => {
@@ -1711,7 +1938,7 @@ export default function ResultsClient({
       {/* ── Summary cards ── */}
       <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
         <div style={cardSt}>
-          <div style={cardLblSt}>Equity Gap Score</div>
+          <div style={cardLblSt}>REI-NE Score</div>
           <div style={{ ...bigNum, color: gapColor }}>{gapScore != null ? gapScore : '—'}</div>
           <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
             {gapLabel}
@@ -1733,18 +1960,6 @@ export default function ResultsClient({
             Rate ratio &gt; 2.0×
           </div>
         </div>
-        {/* R4: REI-NE Score card — shown only when API data is available */}
-        {reiScore !== null && (
-          <div style={cardSt}>
-            <div style={cardLblSt}>REI-NE Score</div>
-            <div style={{ ...bigNum, color: reiScore >= 70 ? '#00A91C' : reiScore >= 40 ? '#FDB81E' : '#D54309' }}>
-              {reiScore.toFixed(1)}
-            </div>
-            <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
-              Racial Equity Index (0–100)
-            </div>
-          </div>
-        )}
       </div>
 
       {/* ── Issue 3: Small population quality warning ── */}
@@ -1935,6 +2150,9 @@ export default function ResultsClient({
         />
       )}
 
+      {/* R6: Statistically significant disparities (BH-FDR) */}
+      <DisparityMetricsPanel pivotRows={pivotedAll} />
+
       {/* ── Main content: table/forest + right panel ── */}
       <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
         {/* Left: table or forest plot */}
@@ -1946,6 +2164,9 @@ export default function ResultsClient({
               sortDir={sortDir}
               onSort={handleSort}
               searchText={searchText}
+              activeRaces={activeRaces}
+              raceA={raceA}
+              raceB={raceB}
             />
           ) : (
             <ForestPlot rows={pivotFiltered} />

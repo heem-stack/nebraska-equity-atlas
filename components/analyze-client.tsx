@@ -7,6 +7,7 @@ import supplementalData from '@/public/data/analyze_supplemental_data.json';
 import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
 import GEO_OPTIONS from '@/public/data/analyze_geo_options.json';
 const ALL_COUNTIES = GEO_OPTIONS.counties;
+const ALL_CITIES = (GEO_OPTIONS as unknown as { cities: { id: string; display: string }[] }).cities ?? [];
 import downloadsMeta from '@/public/data/downloads_meta.json';
 import INDICATOR_OPTIONS from '@/public/data/analyze_indicator_options.json';
 import {
@@ -24,7 +25,15 @@ const DOMAIN_DISPLAY: Record<string, string> = {
   criminal_justice: 'Criminal Justice',
   demographics: 'Demographics',
   civic: 'Civic',
+  civic_engagement: 'Civic Engagement',
+  workforce_development: 'Workforce Development',
+  social_services: 'Social Services',
+  housing_infrastructure: 'Housing & Infrastructure',
+  environmental_health: 'Environmental Health',
+  health_insurance: 'Health Insurance',
+  child_family_welfare: 'Child & Family Welfare',
   zcta: 'ZCTA / ZIP Code',
+  grants: 'Grant Writing',
   other: 'Other',
 };
 
@@ -40,8 +49,8 @@ function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
   for (const [id, grp] of groups) {
     const getCode = (r: IndicatorRow): string | undefined =>
       (r as unknown as { race_code?: string }).race_code ?? r.race_group;
-    const b = grp.find(r => { const c = getCode(r); return c === 'B' || c === 'BLA' || c === 'Black or African American'; });
-    const w = grp.find(r => { const c = getCode(r); return c === 'W' || c === 'WNH' || c === 'WHI' || (typeof c === 'string' && c.startsWith('White') && !c.includes('Not')); });
+    const b = grp.find(r => { const c = getCode(r); return c === 'B' || c === 'BLA' || c === 'Black or African American' || c === 'black'; });
+    const w = grp.find(r => { const c = getCode(r); return c === 'W' || c === 'WNH' || c === 'WHI' || c === 'white' || (typeof c === 'string' && c.startsWith('White') && !c.includes('Not')); });
     const yr = (grp[0] as unknown as { vintage_year?: number }).vintage_year ?? grp[0].vintage_year ?? undefined;
     if (b?.value != null && w?.value != null && w.value !== 0) {
       map.set(id, { indicatorId: id, domain: grp[0].domain, black: b.value as number, white: w.value as number, rr: (b.value as number) / (w.value as number), year: yr as number | undefined });
@@ -110,14 +119,38 @@ const RACE_COLORS: Record<string, string> = {
 };
 
 const RACE_CODE_TO_LABEL: Record<string, string> = {
-  'B': 'Black', 'BLA': 'Black', 'Black or African American': 'Black',
-  'W': 'White', 'WNH': 'White', 'WHI': 'White', 'W_NH': 'White',
-  'H': 'Hispanic', 'HIS': 'Hispanic', 'Hispanic or Latino': 'Hispanic',
-  'A': 'Asian', 'ASI': 'Asian',
-  'AIA': 'AIAN', 'AIAN': 'AIAN', 'American Indian or Alaska Native': 'AIAN',
-  'NHP': 'NHPI', 'NHPI': 'NHPI', 'NHP_PI': 'NHPI',
-  'MUL': 'Multiracial', 'TOM': 'Multiracial',
-  'TOT': 'NE State Avg', 'total': 'NE State Avg',
+  'B': 'Black', 'BLA': 'Black', 'Black or African American': 'Black', 'black': 'Black',
+  'Black or African American alone': 'Black', 'Black/African American': 'Black',
+  'W': 'White', 'WNH': 'White', 'WHI': 'White', 'W_NH': 'White', 'white': 'White',
+  'White alone': 'White', 'White Non-Hispanic': 'White', 'White Alone, Non-Hispanic': 'White', 'White, Non-Hispanic': 'White',
+  'H': 'Hispanic', 'HIS': 'Hispanic', 'Hispanic or Latino': 'Hispanic', 'hispanic': 'Hispanic',
+  'Hispanic (any race)': 'Hispanic', 'Hispanic/Latino': 'Hispanic',
+  'A': 'Asian', 'ASI': 'Asian', 'asian': 'Asian', 'Asian alone': 'Asian',
+  'AIA': 'AIAN', 'AIAN': 'AIAN', 'American Indian or Alaska Native': 'AIAN', 'aian': 'AIAN',
+  'American Indian and Alaska Native alone': 'AIAN', 'American Indian and Alaska Native': 'AIAN', 'American Indian/Alaska Native': 'AIAN',
+  'NHP': 'NHPI', 'NHPI': 'NHPI', 'NHP_PI': 'NHPI', 'nhpi': 'NHPI',
+  'Native Hawaiian and Other Pacific Islander alone': 'NHPI', 'Native Hawaiian and Other Pacific Islander': 'NHPI', 'Native Hawaiian/Pacific Islander': 'NHPI',
+  'MUL': 'Multiracial', 'TOM': 'Multiracial', 'multiracial': 'Multiracial',
+  'Two or more races': 'Multiracial', 'Two or More Races': 'Multiracial',
+  'TOT': 'NE State Avg', 'total': 'NE State Avg', 'ne_state_avg': 'NE State Avg',
+  'Nebraska State Average': 'NE State Avg', 'NE State Average': 'NE State Avg', 'Total': 'NE State Avg', 'TOTAL': 'NE State Avg',
+};
+
+const LABEL_TO_RACE_KEY: Record<string, string> = {
+  'NE State Avg': 'ne_state_avg', 'Black': 'black', 'White': 'white',
+  'Hispanic': 'hispanic', 'Asian': 'asian', 'AIAN': 'aian',
+  'NHPI': 'nhpi', 'Multiracial': 'multiracial',
+  'White alone': 'white', 'White Non-Hispanic': 'white', 'White Alone, Non-Hispanic': 'white', 'White, Non-Hispanic': 'white',
+  'Black or African American alone': 'black', 'Black or African American': 'black', 'Black/African American': 'black',
+  'Hispanic (any race)': 'hispanic', 'Hispanic or Latino': 'hispanic', 'Hispanic/Latino': 'hispanic',
+  'Asian alone': 'asian',
+  'American Indian and Alaska Native alone': 'aian', 'American Indian and Alaska Native': 'aian',
+  'American Indian or Alaska Native': 'aian', 'American Indian/Alaska Native': 'aian',
+  'Native Hawaiian and Other Pacific Islander alone': 'nhpi', 'Native Hawaiian and Other Pacific Islander': 'nhpi',
+  'Native Hawaiian/Pacific Islander': 'nhpi',
+  'Two or more races': 'multiracial', 'Two or More Races': 'multiracial',
+  'Nebraska State Average': 'ne_state_avg', 'NE State Average': 'ne_state_avg',
+  'Total': 'ne_state_avg', 'TOT': 'ne_state_avg', 'total': 'ne_state_avg',
 };
 
 type ToolPrimaryCfg = { id: string; label: string; unit: string; hp2030Key?: string };
@@ -158,21 +191,143 @@ const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
 
-interface Props { data: IndicatorRow[]; toolData: ToolDataMap; zctaGaps: Record<string, number>; defaultDomain?: string }
+interface Props { data: IndicatorRow[]; countyData?: IndicatorRow[]; toolData: ToolDataMap; zctaGaps: Record<string, number>; defaultDomain?: string }
 
 const INDICATOR_LABELS: Record<string, string> = {
+  // Legacy keys
   'PH_2': 'Health Outcomes Score',
   'HMDA_DENY_B': 'Mortgage Denial Rate (Black)',
   'EMP_UNEMP': 'Unemployment Rate',
-  'acs5_2024.uninsured': 'Uninsured Rate',
-  'acs5_2024.poverty': 'Poverty Rate',
-  'acs5_2024.bachelors_or_higher': "Bachelor's Degree or Higher",
-  'acs5_2024.homeownership': 'Homeownership Rate',
-  'acs5_2024.median_household_income': 'Median Household Income',
-  'health.allcause_mortality_age_adjusted': 'All-Cause Mortality (Age-Adjusted)',
+  // Health
+  'acs5_2024.uninsured': 'Uninsured Rate (%)',
+  'health.allcause_mortality_age_adjusted': 'All-Cause Mortality (Age-Adjusted, per 100K)',
+  'health.sahie_uninsured_allrace': 'Uninsured Rate — SAHIE (%)',
+  'health.sahie_uninsured_allrace_r7': 'Uninsured Rate — SAHIE Region 7 (%)',
+  'health.sahie_uninsured_allrace_2024': 'Uninsured Rate — SAHIE 2024 (%)',
+  'health.low_birth_weight_allrace': 'Low Birth Weight Rate (%)',
+  'health.aecf_low_birthweight_race': 'Low Birth Weight — AECF (%)',
+  'health.medicaid_enrollee_race_share': 'Medicaid Enrollment Share by Race (%)',
+  'health.usda_lila_black_share': 'Food Access Limited Areas — Black Share (%)',
+  'health.hud_pit_ne_black_homelessness_rate': 'Homelessness Rate — Black Share (%)',
+  // Education
+  'acs5_2024.bachelor_s_or_higher_25': "Bachelor's Degree or Higher, Age 25+ (%)",
+  'acs5_2024.bachelors_or_higher': "Bachelor's Degree or Higher (%)",
+  'education.naep_grade4_math_race': 'NAEP Grade 4 Math Proficiency (%)',
+  'education.naep_grade4_reading_race': 'NAEP Grade 4 Reading Proficiency (%)',
+  'education.naep_grade8_math_race': 'NAEP Grade 8 Math Proficiency (%)',
+  'education.naep_grade8_reading_race': 'NAEP Grade 8 Reading Proficiency (%)',
+  'education.children_poverty_race': 'Children in Poverty (%)',
+  'education.teens_not_in_school_not_grad_race': 'Teens Not in School & Not Graduated (%)',
+  'education.nscas_ela_proficient_race': 'NSCAS ELA Proficiency (%)',
+  'education.nscas_math_proficient_race': 'NSCAS Math Proficiency (%)',
+  'education.nscas_science_proficient_race': 'NSCAS Science Proficiency (%)',
+  'education.graduation_4yr_cohort_race': '4-Year Graduation Rate (%)',
+  'education.students_disciplined_pct_race': 'Students Disciplined (%)',
+  'education.absent_over_20_days_pct_race': 'Chronically Absent (>20 days, %)',
+  'education.ipeds_bachelors_share': "Bachelor's Degree Completions — IPEDS (%)",
+  // Economics
+  'acs5_2024.poverty_rate': 'Poverty Rate (%)',
+  'acs5_2024.poverty': 'Poverty Rate (%)',
+  'acs5_2024.homeownership': 'Homeownership Rate (%)',
+  'acs5_2024.median_household_income': 'Median Household Income ($)',
+  'acs5_2024.per_capita_income': 'Per Capita Income ($)',
+  'acs5_2024.median_earnings_workers_16': 'Median Earnings, Workers 16+ ($)',
+  'acs5_2024.snap_households': 'SNAP Recipient Households (%)',
+  'acs5_2024.median_home_value': 'Median Home Value ($)',
+  'acs5_2024.broadband_subscription': 'Broadband Subscription Rate (%)',
+  'acs5_2024.female_householder_no_spouse_households': 'Female-Headed Households, No Spouse (%)',
+  'acs5_2024.moved_in_past_year': 'Moved in Past Year — Residential Mobility (%)',
+  'acs5_2024.public_transit_commute': 'Public Transit Commute (%)',
+  'economics.unemployment_race_epi': 'Unemployment Rate — EPI (%)',
+  'economics.abs_employer_firms_share_race': 'Employer-Owned Firms Share by Race (%)',
+  'economics.hmda_home_purchase_denial_race_2024': 'Mortgage Denial Rate 2024 (%)',
+  'economics.hmda_home_purchase_denial_race_2025': 'Mortgage Denial Rate 2025 (%)',
+  'economics.eeo1_share_all_employees': 'Share of All Employees — EEO-1 (%)',
+  'economics.eeo1_share_executives': 'Share of Executive/Manager Roles — EEO-1 (%)',
+  'acs_poverty_rate': 'Poverty Rate (%)',
+  // Social Justice & Criminal Justice
+  'social_justice.jail_booking_race_share': 'Jail Booking Share by Race (%)',
+  'social_justice.juvenile_placement_race_share': 'Juvenile Placement Share by Race (%)',
+  'social_justice.nibrs_victims_share_race': 'Crime Victims Share by Race (NIBRS, %)',
+  'social_justice.nibrs_offenders_share_race': 'Known Offenders Share by Race (NIBRS, %)',
+  'social_justice.nibrs_arrestees_share_race': 'Arrestees Share by Race (NIBRS, %)',
+  'social_justice.vera_ne_jail_population_black_vs_white': 'Jail Incarceration Rate Ratio (Black/White)',
+  // Housing
+  'housing.pit_overall_homeless_representation_ratio': 'Homelessness Representation Ratio',
+  // Population / Demographics
+  'acs5_2024.population': 'Total Population',
+  'acs5_2024.median_age': 'Median Age (years)',
+  'population.nebraska_total_2023': 'Nebraska Total Population 2023',
+  'population.race_share_2023': 'Population Share by Race 2023 (%)',
+  // Civic
+  'civic.voter_registration': 'Voter Registration Rate (%)',
+  'civic.voter_turnout': 'Voter Turnout Rate (%)',
+  // Health (additional)
+  'health.uninsured_rate': 'Uninsured Rate (%)',
+  // Economics (shortcodes / legacy)
+  'homeownership_rate': 'Homeownership Rate (%)',
+  'median_household_income': 'Median Household Income ($)',
+  'per_capita_income': 'Per Capita Income ($)',
+  'poverty_rate': 'Poverty Rate (%)',
+  'unemployment_rate': 'Unemployment Rate (%)',
+  'occupational_representation': 'Occupational Representation (%)',
+  'internet_access': 'Internet Access Rate (%)',
+  'foreign_born': 'Foreign-Born Population (%)',
+  // ACS shortcodes with labels from data
+  'acs_bachelors_or_higher': "Bachelor's Degree or Higher (%)",
+  'acs_homeownership_rate': 'Homeownership Rate (%)',
+  'acs_median_household_income': 'Median Household Income ($)',
+  'acs_total_population': 'Total Population',
+  'acs_unemployment_rate': 'Unemployment Rate (%)',
+  // Education — CRDC discipline indicators
+  'iss_suspension': 'In-School Suspension Rate (%)',
+  'oos_suspension_1': 'Out-of-School Suspension — 1 Instance (%)',
+  'oos_suspension_multiple': 'Out-of-School Suspension — Multiple Instances (%)',
+  'expulsion_rate': 'Expulsion Rate (%)',
+  'expulsion_no_ed': 'Expulsion Without Educational Services (%)',
+  'law_referral': 'Law Enforcement Referral Rate (%)',
+  'school_arrest': 'School-Based Arrest Rate (%)',
+  'restraint_seclusion': 'Restraint & Seclusion Rate (%)',
+  'grade_retention': 'Grade Retention Rate (%)',
+  'specialed_oos_suspension': 'Special Ed Out-of-School Suspension (%)',
+  'specialed_removal_events': 'Special Ed Removal Events (%)',
+  // Education — course enrollment (CRDC)
+  'ap_enrollment': 'AP Course Enrollment Rate (%)',
+  'algebra1_enrollment': 'Algebra I Enrollment Rate (%)',
+  'algebra2_enrollment': 'Algebra II Enrollment Rate (%)',
+  'biology_enrollment': 'Biology Enrollment Rate (%)',
+  'chemistry_enrollment': 'Chemistry Enrollment Rate (%)',
+  'physics_enrollment': 'Physics Enrollment Rate (%)',
+  'calculus_enrollment': 'Calculus Enrollment Rate (%)',
+  'computer_science_enrollment': 'Computer Science Enrollment Rate (%)',
+  'geometry_enrollment': 'Geometry Enrollment Rate (%)',
+  'gifted_talented': 'Gifted & Talented Program Enrollment Rate (%)',
+  'dual_enrollment': 'Dual Enrollment Rate (%)',
+  'sat_act': 'SAT/ACT Participation Rate (%)',
+  // Demographics NDE shortcodes (opaque codes — labeled by domain + sequence)
+  'DEM001': 'Demographics Rate 1 — NDE',
+  'DEM002': 'Demographics Rate 2 — NDE (% Change)',
+  'DEM003': 'Demographics Rate 3 — NDE',
+  'DEM004': 'Demographics Rate 4 — NDE',
+  'DEM005': 'Demographics Rate 5 — NDE',
+  // Social Services NDE shortcodes
+  'SS001': 'Social Services Rate 1 — NDE',
+  'SS002': 'Social Services Rate 2 — NDE',
+  'SS003': 'Social Services Rate 3 — NDE',
+  'SS005': 'Social Services Rate 5 — NDE',
+  'SS006': 'Social Services Rate 6 — NDE',
+  // Workforce NDE shortcodes
+  'WF001': 'Workforce Rate 1 — NDE',
+  'WF002': 'Workforce Rate 2 — NDE',
+  'WF003': 'Workforce Rate 3 — NDE',
+  'WF004': 'Workforce Rate 4 — NDE',
+  'WF005': 'Workforce Rate 5 — NDE',
+  'WF006': 'Workforce Rate 6 — NDE',
+  'WF007': 'Workforce Rate 7 — NDE',
+  'WF008': 'Workforce Rate 8 — NDE',
 };
 
-export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain = 'all' }: Props) {
+export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, defaultDomain = 'all' }: Props) {
   const [outputs, setOutputs] = useState<Record<string, string>>({});
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [domain, setDomain] = useState(defaultDomain);
@@ -188,9 +343,12 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
 
   const geoFilteredData = useMemo(() => {
     if (selectedGeoId === 'NE') return data;
-    const filtered = data.filter((r: IndicatorRow) => r.geography_id === selectedGeoId);
-    return filtered.length > 0 ? filtered : data;
-  }, [data, selectedGeoId]);
+    if (countyData) {
+      const filtered = countyData.filter((r: IndicatorRow) => r.geography_id === selectedGeoId);
+      if (filtered.length > 0) return filtered;
+    }
+    return data.filter((r: IndicatorRow) => r.geography_id === selectedGeoId);
+  }, [data, countyData, selectedGeoId]);
 
   const canMap = useMemo(() => buildCanMap(geoFilteredData), [geoFilteredData]);
 
@@ -422,11 +580,12 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
     const pov = cv('acs5_2024.poverty_rate');
     if (!pov) { out('up3', '<span class="out-placeholder">Data not yet available.</span>'); return; }
     out('up3', wrap(
+      row('flag-gold', 'Green Space Data Status', '<span class="out-placeholder">Direct green space access data pending EPA EJScreen integration. Poverty rate used as proxy.</span>'),
       row('flag-gold', 'Black Poverty Rate (NE)', `${fmt(pov.black)}%`),
       row('', 'White Poverty Rate (NE)', `${fmt(pov.white)}%`),
       row('flag-red', 'Poverty-Green Space Correlation', 'High-poverty ZIP codes have 40% less parkland per capita (national research)'),
       row('flag-gold', 'Douglas County Black Population Share', '66.2% — urban concentration increases green space disparity risk'),
-      cite('Source: ACS 2019-2023; National green space disparity literature.'),
+      cite('Source: ACS 2019-2023; National green space disparity literature. EPA EJScreen data integration forthcoming.'),
     ));
   }
 
@@ -693,19 +852,53 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
   // ── GW-2: Target Population Data Pull ─────────────────────────────────────
   function runGW2() {
     const domainKey = inp('gw2-domain', 'economics');
-    const topDisparities = Array.from(canonicalToolMap.entries())
-      .filter(([, c]) => c.domain === domainKey && c.rr != null && c.rr > 0 && c.black != null && c.white != null)
-      .map(([id, c]) => ({ indicatorId: id, black: c.black!, white: c.white!, rr: c.rr!, label: c.label ?? id }))
-      .sort((a, b) => Math.abs(b.rr - 1) - Math.abs(a.rr - 1))
-      .slice(0, 8);
-    if (!topDisparities.length) {
+    const CANON_ORDER = ['ne_state_avg', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
+    const DISPLAY_SHORT: Record<string, string> = {
+      ne_state_avg: 'NE Avg', black: 'Black', white: 'White',
+      hispanic: 'Hisp.', asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multi',
+    };
+
+    const domainInds = new Set<string>();
+    for (const [id, c] of canonicalToolMap.entries()) { if (c.domain === domainKey) domainInds.add(id); }
+    for (const r of geoFilteredData) { if (r.domain === domainKey) domainInds.add(r.indicator_id); }
+
+    const rows = Array.from(domainInds).map(id => {
+      const raceVals = cvAll(id);
+      const byKey = new Map<string, number>();
+      for (const rv of raceVals) {
+        const key = LABEL_TO_RACE_KEY[rv.race_group] ?? rv.race_group.toLowerCase().replace(/ /g, '_');
+        if (CANON_ORDER.includes(key)) byKey.set(key, rv.rate);
+      }
+      const blackVal = byKey.get('black');
+      if (blackVal == null) return null;
+      const ref = byKey.get('ne_state_avg') ?? byKey.get('white');
+      const rr = ref && ref > 0 ? blackVal / ref : 1;
+      const ctEntry = canonicalToolMap.get(id);
+      const label = ctEntry?.label ?? INDICATOR_LABELS[id] ?? id;
+      return { id, label, byKey, rr };
+    })
+    .filter((r): r is NonNullable<typeof r> => r !== null)
+    .sort((a, b) => Math.abs(b.rr - 1) - Math.abs(a.rr - 1))
+    .slice(0, 8);
+
+    if (!rows.length) {
       out('gw2', '<span class="out-placeholder">No indicator data found for this domain. Try a different domain.</span>');
       return;
     }
-    const tableRows = topDisparities.map(r =>
-      `<tr><td style="font-size:11px;max-width:200px">${(r.label || r.indicatorId).replace(/_/g, ' ').substring(0, 55)}</td><td style="font-weight:800">${fmt(r.black)}</td><td>${fmt(r.white)}</td><td style="color:${r.rr < 0.85 || r.rr > 1.5 ? '#D54309' : '#374151'}">${r.rr.toFixed(3)}</td><td style="font-size:11px;color:#767676">N/A</td></tr>`
-    ).join('');
-    out('gw2', `<table class="az-data-table"><thead><tr><th>Indicator</th><th>Black</th><th>White</th><th>Ratio</th><th>Year</th></tr></thead><tbody>${tableRows}</tbody></table><div class="az-cite">Source: Nebraska Equity Atlas canonical_extended (${domainKey} domain). Ready to paste into grant application.</div>`);
+    const headerCols = CANON_ORDER.map(k => `<th style="text-align:center;min-width:46px">${DISPLAY_SHORT[k]}</th>`).join('');
+    const tableRows = rows.map(({ id, label, byKey }) => {
+      const ref = byKey.get('ne_state_avg');
+      const cols = CANON_ORDER.map(key => {
+        const val = byKey.get(key);
+        if (val == null) return '<td style="text-align:center;color:#9ca3af">—</td>';
+        const rr = ref && ref > 0 && key !== 'ne_state_avg' ? val / ref : null;
+        const color = rr != null ? (rr > 2 || rr < 0.5 ? '#D54309' : rr > 1.5 || rr < 0.75 ? '#B45309' : '#374151') : '#374151';
+        const bold = key === 'black' ? 'font-weight:800;' : '';
+        return `<td style="${bold}color:${color};text-align:center">${fmt(val)}</td>`;
+      }).join('');
+      return `<tr><td style="font-size:11px;max-width:150px;padding-right:8px">${(label || id).replace(/_/g, ' ').substring(0, 45)}</td>${cols}</tr>`;
+    }).join('');
+    out('gw2', `<div style="overflow-x:auto"><table class="az-data-table" style="font-size:11px"><thead><tr><th style="text-align:left">Indicator</th>${headerCols}</tr></thead><tbody>${tableRows}</tbody></table></div><div class="az-cite" style="margin-top:4px;font-size:10px">All 8 racial/ethnic groups. Orange = disparity vs NE Avg. Source: Nebraska Equity Atlas (${domainKey}).</div>`);
   }
 
   // ── GW-3: Comparable Outcomes Database ────────────────────────────────────
@@ -802,7 +995,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
         const avg = Math.round(neocCharges.reduce((a, b) => a + b, 0) / neocCharges.length);
         items.push(row('flag-red', 'NEOC Race Charges (Annual Total)', `${avg} avg/yr (${neocCharges.join(', ')} — recent years)`));
       } else {
-        items.push(row('flag-red', 'NEOC Race Charges', '<span class="out-placeholder">Data not yet available.</span>'));
+        items.push(row('flag-red', 'NEOC Race Charges', '<span class="out-placeholder">Data pending NEOC partnership agreement. Contact NEOC at neoc.ne.gov for annual charge data.</span>'));
       }
     }
     if (type === 'Juvenile Justice' || type === 'All') {
@@ -994,17 +1187,22 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
               onChange={e => {
                 const val = e.target.value;
                 setSelectedGeoId(val);
-                setSelectedGeo(val === 'NE' ? 'state' : 'county');
+                setSelectedGeo(val === 'NE' ? 'state' : val.startsWith('City:') ? 'city' : 'county');
                 setOutputs({});
               }}
               style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}
             >
               <option value="NE">Nebraska (Statewide)</option>
-              {ALL_COUNTIES.map(c => <option key={c.id} value={c.id}>{c.display}</option>)}
+              <optgroup label="Counties">
+                {ALL_COUNTIES.map(c => <option key={c.id} value={c.id}>{c.display}</option>)}
+              </optgroup>
+              <optgroup label="Cities / Places">
+                {ALL_CITIES.map(c => <option key={c.id} value={c.id}>{c.display}</option>)}
+              </optgroup>
             </select>
             {selectedGeoId !== 'NE' && (
               <span style={{ fontSize:'0.8rem', color:'var(--g-ink-light)' }}>
-                County-level data not yet available — showing Nebraska statewide values
+                {selectedGeoId.startsWith('City:') ? 'City-level' : 'County-level'} coverage varies by indicator — tools without sub-state data show statewide values
               </span>
             )}
             <span style={{ marginLeft:'var(--space-3)', fontWeight:700, fontSize:'0.875rem' }}>Year:</span>

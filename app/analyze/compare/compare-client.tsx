@@ -4,27 +4,13 @@ import { useState, useMemo } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import RaceComparisonChart from '@/components/race-comparison-chart';
+import { DOMAIN_OPTIONS } from '@/lib/domain-constants';
 
 const RACE_LABELS: Record<string, string> = {
+  ne_state_avg: 'NE State Avg',
   black: 'Black', white: 'White', hispanic: 'Hispanic',
   asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
 };
-
-const DOMAIN_OPTIONS = [
-  { value: '', label: 'All domains' },
-  { value: 'economics', label: 'Economics' },
-  { value: 'education', label: 'Education' },
-  { value: 'health', label: 'Health' },
-  { value: 'housing', label: 'Housing' },
-  { value: 'social_justice', label: 'Social Justice' },
-  { value: 'criminal_justice', label: 'Criminal Justice' },
-  { value: 'demographics', label: 'Demographics' },
-  { value: 'civic', label: 'Civic Expansion' },
-  { value: 'infrastructure', label: 'Infrastructure' },
-  { value: 'population', label: 'Population' },
-  { value: 'zcta', label: 'ZCTA / ZIP Geography' },
-  { value: 'other', label: 'Other' },
-];
 
 interface Props {
   data: IndicatorRow[];
@@ -32,13 +18,14 @@ interface Props {
 }
 
 function normalizeRaceCode(r: string): string {
+  if (r === 'TOT' || r === 'total' || r === 'Total' || r === '00') return 'ne_state_avg';
   if (r === 'B' || r === 'BLA') return 'black';
   if (r === 'W' || r === 'WNH' || r === 'WHI') return 'white';
   if (r === 'H' || r === 'HIS' || r === 'hispanic') return 'hispanic';
   if (r === 'A' || r === 'ASN' || r === 'asian') return 'asian';
   if (r === 'AIAN' || r === 'AI' || r === 'aian') return 'aian';
   if (r === 'NHPI' || r === 'nhpi') return 'nhpi';
-  if (r === 'MR' || r === 'multiracial') return 'multiracial';
+  if (r === 'MR' || r === 'multi' || r === 'multiracial') return 'multiracial';
   return r.toLowerCase();
 }
 
@@ -184,7 +171,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
                     <tr key={race} style={{ borderBottom: '1px solid #f0f4f8' }}>
                       <td style={{ padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4 }}>
                         <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: RACE_COLORS[race] ?? '#71767a' }} />
-                        {RACE_LABELS[race] ?? race}
+                        {race === 'ne_state_avg' ? 'Total' : (RACE_LABELS[race] ?? race)}
                       </td>
                       <td style={{ padding: '4px 8px' }}>{a?.toFixed(2) ?? '—'}</td>
                       <td style={{ padding: '4px 8px' }}>{b?.toFixed(2) ?? '—'}</td>

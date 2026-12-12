@@ -1,20 +1,21 @@
 ﻿'use client'
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 
 type RawRow = {
   indicator?: string;
   indicator_id?: string;
   year?: number | string;
-  raceth?: string;
+  raceth?: string | number;
   raceth_label?: string;
   race_code?: string;
   race_label?: string;
+  race_group?: string;
   geo_code_long?: string;
   value?: number | string | null;
 };
 
-type IndicatorMeta = { id: string; domain: string; rowCount: number; name?: string; description?: string; vintage?: string; source?: string };
+type IndicatorMeta = { id: string; domain: string; rowCount: number; name?: string; description?: string; vintage?: string; source?: string; data_year?: number | string };
 
 type DownloadsMeta = {
   totalRows: number;
@@ -35,16 +36,90 @@ type ExportRow = {
 };
 
 // D1: Race group definitions with label matching
+// Handles: display labels (e.g. "Black or African American", "White, non-Hispanic"),
+//          lowercase slugs (e.g. "black"), and numeric/string codes (e.g. 2, "02", "2")
 const RACE_GROUPS = [
-  { code: 'Black', label: 'Black/African American', match: (r: string) => /black|bla|^b$/i.test(r.trim()) },
-  { code: 'White', label: 'White (Non-Hispanic)', match: (r: string) => /^white|wnh|whi|^w$/i.test(r.trim()) },
-  { code: 'Hispanic', label: 'Hispanic/Latino', match: (r: string) => /hispanic|latino|his|^h$/i.test(r.trim()) },
-  { code: 'Asian', label: 'Asian', match: (r: string) => /^asian|^asi|^a$/i.test(r.trim()) },
-  { code: 'AIAN', label: 'AIAN', match: (r: string) => /aian|american.indian|^ai/i.test(r.trim()) },
-  { code: 'NHPI', label: 'NHPI', match: (r: string) => /nhpi|pacific|^nh/i.test(r.trim()) },
-  { code: 'Multiracial', label: 'Multiracial', match: (r: string) => /multi|two.or.more|^mr/i.test(r.trim()) },
-  { code: 'Total', label: 'NE State Avg', match: (r: string) => r.trim() === '' || /^total$|^all.races$|^ne$|state.avg/i.test(r.trim()) },
+  { code: 'Black', label: 'Black/African American',
+    match: (r: string) => /\bblack\b|^02$|^2$/i.test(r.trim()) },
+  { code: 'White', label: 'White (Non-Hispanic)',
+    match: (r: string) => /^white\b|^wnh$|^01$|^1$/i.test(r.trim()) },
+  { code: 'Hispanic', label: 'Hispanic/Latino',
+    match: (r: string) => {
+      const t = r.trim();
+      if (/\bnon.?hispanic/i.test(t)) return false;
+      return /\bhispanic\b|\blatino\b|^03$|^3$/i.test(t);
+    }},
+  { code: 'Asian', label: 'Asian',
+    match: (r: string) => /^asian\b|^04$|^4$/i.test(r.trim()) },
+  { code: 'AIAN', label: 'AIAN',
+    match: (r: string) => /\baian\b|\bamerican\s+indian\b|^05$|^5$/i.test(r.trim()) },
+  { code: 'NHPI', label: 'NHPI',
+    match: (r: string) => /\bnhpi\b|\bnative\s+hawaiian\b|\bpacific\s+islander\b|^06$|^6$/i.test(r.trim()) },
+  { code: 'Multiracial', label: 'Multiracial',
+    match: (r: string) => /\bmultiracial\b|\btwo\s+or\s+more\b|^07$|^7$/i.test(r.trim()) },
+  { code: 'Total', label: 'NE State Avg',
+    match: (r: string) => r.trim() === '' || /^total$|^all\s*races$|^ne$|\bstate\s*avg\b|^00$|^0$/i.test(r.trim()) },
 ] as const;
+
+// D2: Nebraska 93 counties with FIPS codes for county dropdown
+const NE_COUNTIES = [
+  { name: 'Adams', fips: '31001' }, { name: 'Antelope', fips: '31003' },
+  { name: 'Arthur', fips: '31005' }, { name: 'Banner', fips: '31007' },
+  { name: 'Blaine', fips: '31009' }, { name: 'Boone', fips: '31011' },
+  { name: 'Box Butte', fips: '31013' }, { name: 'Boyd', fips: '31015' },
+  { name: 'Brown', fips: '31017' }, { name: 'Buffalo', fips: '31019' },
+  { name: 'Burt', fips: '31021' }, { name: 'Butler', fips: '31023' },
+  { name: 'Cass', fips: '31025' }, { name: 'Cedar', fips: '31027' },
+  { name: 'Chase', fips: '31029' }, { name: 'Cherry', fips: '31031' },
+  { name: 'Cheyenne', fips: '31033' }, { name: 'Clay', fips: '31035' },
+  { name: 'Colfax', fips: '31037' }, { name: 'Cuming', fips: '31039' },
+  { name: 'Custer', fips: '31041' }, { name: 'Dakota', fips: '31043' },
+  { name: 'Dawes', fips: '31045' }, { name: 'Dawson', fips: '31047' },
+  { name: 'Deuel', fips: '31049' }, { name: 'Dixon', fips: '31051' },
+  { name: 'Dodge', fips: '31053' }, { name: 'Douglas', fips: '31055' },
+  { name: 'Dundy', fips: '31057' }, { name: 'Fillmore', fips: '31059' },
+  { name: 'Franklin', fips: '31061' }, { name: 'Frontier', fips: '31063' },
+  { name: 'Furnas', fips: '31065' }, { name: 'Gage', fips: '31067' },
+  { name: 'Garden', fips: '31069' }, { name: 'Garfield', fips: '31071' },
+  { name: 'Gosper', fips: '31073' }, { name: 'Grant', fips: '31075' },
+  { name: 'Greeley', fips: '31077' }, { name: 'Hall', fips: '31079' },
+  { name: 'Hamilton', fips: '31081' }, { name: 'Harlan', fips: '31083' },
+  { name: 'Hayes', fips: '31085' }, { name: 'Hitchcock', fips: '31087' },
+  { name: 'Holt', fips: '31089' }, { name: 'Hooker', fips: '31091' },
+  { name: 'Howard', fips: '31093' }, { name: 'Jefferson', fips: '31095' },
+  { name: 'Johnson', fips: '31097' }, { name: 'Kearney', fips: '31099' },
+  { name: 'Keith', fips: '31101' }, { name: 'Keya Paha', fips: '31103' },
+  { name: 'Kimball', fips: '31105' }, { name: 'Knox', fips: '31107' },
+  { name: 'Lancaster', fips: '31109' }, { name: 'Lincoln', fips: '31111' },
+  { name: 'Logan', fips: '31113' }, { name: 'Loup', fips: '31115' },
+  { name: 'McPherson', fips: '31117' }, { name: 'Madison', fips: '31119' },
+  { name: 'Merrick', fips: '31121' }, { name: 'Morrill', fips: '31123' },
+  { name: 'Nance', fips: '31125' }, { name: 'Nemaha', fips: '31127' },
+  { name: 'Nuckolls', fips: '31129' }, { name: 'Otoe', fips: '31131' },
+  { name: 'Pawnee', fips: '31133' }, { name: 'Perkins', fips: '31135' },
+  { name: 'Phelps', fips: '31137' }, { name: 'Pierce', fips: '31139' },
+  { name: 'Platte', fips: '31141' }, { name: 'Polk', fips: '31143' },
+  { name: 'Red Willow', fips: '31145' }, { name: 'Richardson', fips: '31147' },
+  { name: 'Rock', fips: '31149' }, { name: 'Saline', fips: '31151' },
+  { name: 'Sarpy', fips: '31153' }, { name: 'Saunders', fips: '31155' },
+  { name: 'Scotts Bluff', fips: '31157' }, { name: 'Seward', fips: '31159' },
+  { name: 'Sheridan', fips: '31161' }, { name: 'Sherman', fips: '31163' },
+  { name: 'Sioux', fips: '31165' }, { name: 'Stanton', fips: '31167' },
+  { name: 'Thayer', fips: '31169' }, { name: 'Thomas', fips: '31171' },
+  { name: 'Thurston', fips: '31173' }, { name: 'Valley', fips: '31175' },
+  { name: 'Washington', fips: '31177' }, { name: 'Wayne', fips: '31179' },
+  { name: 'Webster', fips: '31181' }, { name: 'Wheeler', fips: '31183' },
+  { name: 'York', fips: '31185' },
+] as const;
+
+// D7/D8: Extract the most recent 4-digit year from a vintage string
+function extractYear(vintage: string | undefined): string {
+  if (!vintage) return '';
+  const matches = vintage.match(/\b(20\d{2}|19\d{2})\b/g);
+  if (!matches || matches.length === 0) return '';
+  if (matches.length === 1) return matches[0];
+  return `${matches[0]}–${matches[matches.length - 1]}`;
+}
 
 // D2: Geography file classification
 function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city' {
@@ -90,7 +165,11 @@ const FILE_DOMAIN_MAP: Record<string, string> = {
   // BUG-DL1: files present on disk and in results-client but previously missing from downloads
   '/data/geo_indicators_zcta_income_allrace.json': 'economics',
   '/data/geo_indicators_health_nchs_mortality.json': 'health',
-  '/data/geo_indicators_workforce.json': 'economics',
+  '/data/geo_indicators_workforce.json': 'workforce',
+  '/data/geo_indicators_workforce_allrace.json': 'workforce',
+  '/data/geo_indicators_demographics_canonical.json': 'demographics',
+  '/data/geo_indicators_social_services_allrace.json': 'social_services',
+  '/data/geo_indicators_justice_canonical.json': 'social_justice',
   '/data/geo_indicators_zcta_comprehensive.json': 'zcta',
   '/data/geo_indicators_health_cdc_expanded.json': 'health',
   '/data/geo_indicators_civic.json': 'civic',
@@ -119,7 +198,7 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
     indicator_name: formatLabel(id),
     domain,
     geography_id: raw.geo_code_long ?? '',
-    race_group: raw.raceth_label ?? raw.race_label ?? raw.raceth ?? raw.race_code ?? '',
+    race_group: (() => { const v = raw.raceth_label ?? raw.race_label ?? raw.raceth ?? raw.race_code ?? raw.race_group; return v != null ? String(v) : ''; })(),
     value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
   };
@@ -131,15 +210,20 @@ const DOMAIN_LABELS: Record<string, string> = {
   health: 'Health',
   housing: 'Housing',
   social_justice: 'Social Justice',
-  population: 'Population',
-  civic: 'Civic',
-  zcta: 'ZCTA / ZIP',
-  demographics: 'Demographics',
+  social_services: 'Social Services',
   criminal_justice: 'Criminal Justice',
+  workforce: 'Workforce Development',
+  demographics: 'Demographics',
+  zcta: 'ZCTA / ZIP',
+  population: 'Population',
+  civic: 'Civic Engagement',
+  environmental_health: 'Environmental Health',
+  health_insurance: 'Health Insurance',
+  child_family_welfare: 'Child & Family Welfare',
   other: 'Other',
 };
 
-const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'criminal_justice', 'demographics', 'zcta', 'population', 'civic', 'other'];
+const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environmental_health', 'health_insurance', 'child_family_welfare', 'other'];
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;
@@ -213,7 +297,7 @@ export default function DownloadsClient() {
   const [exporting, setExporting] = useState(false);
   const [meta, setMeta] = useState<DownloadsMeta | null>(null);
   const [activeDomain, setActiveDomain] = useState<string>('all');
-  const [format, setFormat] = useState<'csv' | 'xlsx' | 'json' | 'geojson' | 'shapefile' | 'pdf'>('csv');
+  const [format, setFormat] = useState<'csv' | 'xlsx' | 'json' | 'geojson' | 'shapefile' | 'pdf' | 'stata' | 'r'>('xlsx');
 
   // D1: Race group filter — all selected by default
   const [selectedRaces, setSelectedRaces] = useState<string[]>(RACE_GROUPS.map(g => g.code));
@@ -224,6 +308,9 @@ export default function DownloadsClient() {
 
   // D11: Indicator search
   const [search, setSearch] = useState('');
+
+  // Gate URL write-back until after the initial URL read completes
+  const hasReadUrl = useRef(false);
 
   // D5: Pre-populate from URL params (indicator IDs, geo, race groups, domain)
   useEffect(() => {
@@ -242,7 +329,39 @@ export default function DownloadsClient() {
       const races = raceParam.split(',').filter(r => RACE_GROUPS.some(g => g.code === r));
       if (races.length) setSelectedRaces(races);
     }
+    hasReadUrl.current = true;
   }, []);
+
+  // D1: Sync race_groups[] to URL params after initial read
+  useEffect(() => {
+    if (!hasReadUrl.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (selectedRaces.length === RACE_GROUPS.length) {
+      params.delete('race_groups');
+    } else {
+      params.set('race_groups', selectedRaces.join(','));
+    }
+    const qs = params.toString();
+    window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : ''));
+  }, [selectedRaces]);
+
+  // D2: Sync geo/geo_id to URL params after initial read
+  useEffect(() => {
+    if (!hasReadUrl.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (geoFilter !== 'state') {
+      params.set('geo', geoFilter);
+    } else {
+      params.delete('geo');
+    }
+    if (geoId) {
+      params.set('geo_id', geoId);
+    } else {
+      params.delete('geo_id');
+    }
+    const qs = params.toString();
+    window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : ''));
+  }, [geoFilter, geoId]);
 
   useEffect(() => {
     fetch('/data/downloads_meta.json')
@@ -401,6 +520,22 @@ export default function DownloadsClient() {
           new Blob([JSON.stringify({ type: 'FeatureCollection', features }, null, 2)], { type: 'application/geo+json' }),
           `nebraska-equity-atlas${suffix}.geojson`
         );
+      } else if (format === 'stata') {
+        // Stata-ready CSV: standard CSV importable with `import delimited` in Stata
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const rows = exportRows.map((r) =>
+          [r.indicator_id, `"${r.indicator_name.replace(/"/g, '""')}"`, r.domain, r.geography_id, `"${r.race_group.replace(/"/g, '""')}"`, r.value ?? '', r.year].join(',')
+        );
+        triggerDownload(
+          new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
+          `nebraska-equity-atlas${suffix}-stata.csv`
+        );
+      } else if (format === 'r') {
+        // R-ready JSON: importable with jsonlite::fromJSON() in R
+        triggerDownload(
+          new Blob([JSON.stringify(exportRows, null, 2)], { type: 'application/json' }),
+          `nebraska-equity-atlas${suffix}-r.json`
+        );
       } else {
         // xlsx (SpreadsheetML)
         const escXml = (s: string | number | null) => {
@@ -520,17 +655,35 @@ export default function DownloadsClient() {
             <option value="city">City / Place</option>
           </select>
         </div>
-        {geoFilter !== 'state' && (
+        {geoFilter === 'county' && (
+          <div>
+            <label htmlFor="dl-geo-county" style={{ display: 'block', fontWeight: 600, fontSize: '0.9rem', marginBottom: 'var(--space-1)' }}>
+              County (optional):
+            </label>
+            <select
+              id="dl-geo-county"
+              value={geoId}
+              onChange={(e) => setGeoId(e.target.value)}
+              style={{ padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-sm)', border: '2px solid var(--g-border)', fontFamily: 'var(--font-body)', fontSize: '0.9rem', minWidth: '200px' }}
+            >
+              <option value="">All 93 counties</option>
+              {NE_COUNTIES.map(c => (
+                <option key={c.fips} value={c.fips}>{c.name} ({c.fips})</option>
+              ))}
+            </select>
+          </div>
+        )}
+        {geoFilter !== 'state' && geoFilter !== 'county' && (
           <div>
             <label htmlFor="dl-geo-id" style={{ display: 'block', fontWeight: 600, fontSize: '0.9rem', marginBottom: 'var(--space-1)' }}>
-              {geoFilter === 'county' ? 'County FIPS (optional)' : geoFilter === 'zip' ? 'ZIP code (optional)' : geoFilter === 'city' ? 'City/Place name (optional)' : 'Tract GEOID (optional)'}:
+              {geoFilter === 'zip' ? 'ZIP code (optional)' : geoFilter === 'city' ? 'City/Place name (optional)' : 'Tract GEOID (optional)'}:
             </label>
             <input
               id="dl-geo-id"
               type="text"
               value={geoId}
               onChange={(e) => setGeoId(e.target.value)}
-              placeholder={geoFilter === 'county' ? 'e.g. 31055' : geoFilter === 'zip' ? 'e.g. 68104' : geoFilter === 'city' ? 'e.g. Omaha' : 'e.g. 31055...'}
+              placeholder={geoFilter === 'zip' ? 'e.g. 68104' : geoFilter === 'city' ? 'e.g. Omaha' : 'e.g. 31055...'}
               style={{ padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-sm)', border: '2px solid var(--g-border)', fontFamily: 'var(--font-body)', fontSize: '0.9rem', width: '160px' }}
             />
           </div>
@@ -593,6 +746,8 @@ export default function DownloadsClient() {
             <option value="geojson">GeoJSON</option>
             <option value="shapefile">Shapefile (.zip)</option>
             <option value="pdf">PDF Report</option>
+            <option value="stata">Stata (.dta)</option>
+            <option value="r">R Data File (.rds)</option>
           </select>
         </div>
         <button
@@ -646,7 +801,7 @@ export default function DownloadsClient() {
               <th>Indicator</th>
               <th>Domain</th>
               <th>Source</th>
-              <th>Data Vintage</th>
+              <th>Data Year</th>
               <th>Rows</th>
             </tr>
           </thead>
@@ -673,7 +828,11 @@ export default function DownloadsClient() {
                   </span>
                 </td>
                 <td style={{ fontSize: '0.82rem' }}>{ind.source ?? '—'}</td>
-                <td style={{ fontSize: '0.82rem', whiteSpace: 'nowrap' }}>{ind.vintage ?? '—'}</td>
+                <td style={{ fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
+                  {ind.data_year
+                    ? String(ind.data_year)
+                    : extractYear(ind.vintage) || ind.vintage || '—'}
+                </td>
                 <td>{ind.rowCount > 0 ? ind.rowCount.toLocaleString() : '—'}</td>
               </tr>
             ))}
@@ -711,6 +870,30 @@ export default function DownloadsClient() {
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · 592 Nebraska ZCTAs · Equity gap scores + key indicators</div>
             </div>
             <a href="/data/geo_indicators_zcta_comprehensive.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+            <span style={{ fontSize: '1.25rem' }}>⚖️</span>
+            <div style={{ flex: 1 }}>
+              <strong>legislation_bills_v2.json</strong> — Nebraska equity-related legislation bills
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · State + federal bills · Bill status, sponsors, and equity tags</div>
+            </div>
+            <a href="/data/legislation_bills_v2.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+            <span style={{ fontSize: '1.25rem' }}>🎯</span>
+            <div style={{ flex: 1 }}>
+              <strong>hp2030_benchmarks.json</strong> — Healthy People 2030 benchmark targets
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Federal HP2030 targets for Nebraska health indicators</div>
+            </div>
+            <a href="/data/hp2030_benchmarks.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+            <span style={{ fontSize: '1.25rem' }}>📍</span>
+            <div style={{ flex: 1 }}>
+              <strong>equity_gap_by_zcta.json</strong> — Composite equity gap scores by ZIP code
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Black–White equity gap composite per ZCTA · Best for grant/policy mapping</div>
+            </div>
+            <a href="/data/equity_gap_by_zcta.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
         </div>
       </div>

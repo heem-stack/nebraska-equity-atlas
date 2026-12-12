@@ -4,43 +4,45 @@ import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
 import EquityIndexBarChart from '@/components/equity-index-bar-chart';
 import DomainRadarChart from '@/components/domain-radar-chart';
-import { computeEquityIndex } from '@/lib/equity-index';
+import { computeEquityIndex, NON_REF_RACES, RACE_DISPLAY_NAMES } from '@/lib/equity-index';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Racial Equity Index — Black–White Parity Score by Domain',
+  title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    'Composite Black–White equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored for parity — see where Nebraska falls short on racial equity.',
+    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored against Nebraska state average — see where each racial group falls short on equity.',
   keywords: [
     'Nebraska racial equity index',
-    'Black White disparity score Nebraska',
+    'Black disparity score Nebraska',
     'Nebraska equity parity score',
     'racial disparity ranking Nebraska',
     'Nebraska equity composite score',
     'Nebraska race equity by domain',
     'Nebraska equity benchmark',
+    'Nebraska Hispanic equity',
+    'Nebraska AIAN equity',
+    'Nebraska multiracial equity',
   ],
   openGraph: {
-    title: 'Nebraska Racial Equity Index — Black–White Parity Score by Domain',
+    title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
     description:
-      'Composite Black–White equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice.',
+      'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice.',
   },
 };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 
 const equityIndexDatasetLd = datasetJsonLd({
-  name: 'Nebraska Racial Equity Index — Black–White Parity Scores by Domain',
+  name: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    'Composite Black–White equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — 100+ indicators scored for racial parity.',
+    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — 100+ indicators scored against Nebraska state average.',
   url: 'https://neequityatlas.com/analyze/index',
   keywords: [
     'Nebraska racial equity index',
-    'Black White disparity score Nebraska',
-    'Nebraska equity parity score',
     'racial disparity ranking Nebraska',
+    'Nebraska equity parity score',
     'Nebraska equity benchmark by domain',
   ],
 });
@@ -69,8 +71,8 @@ export default function EquityIndexPage() {
         <div className="page-header__inner">
           <h1>Nebraska Racial Equity Index</h1>
           <p className="page-header__lead">
-            Composite Black–White parity score across all domains. A score of 100 means full
-            parity; lower scores indicate greater disparity.
+            Composite multi-race parity score across all domains, relative to Nebraska state
+            average. A score of 100 means full parity; lower scores indicate greater disparity.
           </p>
         </div>
       </header>
@@ -108,7 +110,7 @@ export default function EquityIndexPage() {
             >
               {result.compositeScore.toFixed(1)}
             </div>
-            <div style={{ fontSize: 12, color: '#71767a', marginTop: 4 }}>out of 100</div>
+            <div style={{ fontSize: 12, color: '#71767a', marginTop: 4 }}>out of 100 (worst race avg)</div>
           </div>
 
           <div style={{ flex: 1, minWidth: 280 }}>
@@ -118,16 +120,19 @@ export default function EquityIndexPage() {
         </div>
 
         {/* Domain score table */}
-        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Domain Summary</h2>
+        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Domain Summary — Parity Score by Race</h2>
         <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
               <tr style={{ borderBottom: '2px solid #dfe1e2' }}>
-                {['Domain', 'Parity Score', 'Avg Rate Ratio', 'Indicators'].map((h) => (
-                  <th key={h} style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>
-                    {h}
+                <th style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>Domain</th>
+                <th style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>Overall</th>
+                {NON_REF_RACES.map((race) => (
+                  <th key={race} style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>
+                    {RACE_DISPLAY_NAMES[race]}
                   </th>
                 ))}
+                <th style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}># Ind.</th>
               </tr>
             </thead>
             <tbody>
@@ -146,7 +151,24 @@ export default function EquityIndexPage() {
                       {d.parityScore.toFixed(1)}
                     </span>
                   </td>
-                  <td style={{ padding: '6px 10px' }}>{d.avgRateRatio.toFixed(3)}</td>
+                  {NON_REF_RACES.map((race) => {
+                    const ps = d.raceParityScores[race];
+                    return (
+                      <td key={race} style={{ padding: '6px 10px' }}>
+                        {ps != null ? (
+                          <span
+                            style={{
+                              color: ps < 50 ? '#d54309' : ps < 75 ? '#8b5e0a' : '#005ea2',
+                            }}
+                          >
+                            {ps.toFixed(1)}
+                          </span>
+                        ) : (
+                          <span style={{ color: '#71767a' }}>—</span>
+                        )}
+                      </td>
+                    );
+                  })}
                   <td style={{ padding: '6px 10px', color: '#71767a' }}>{d.indicatorCount}</td>
                 </tr>
               ))}
@@ -154,7 +176,7 @@ export default function EquityIndexPage() {
           </table>
         </div>
 
-        {/* Top 20 worst indicators */}
+        {/* Top 30 worst indicators */}
         <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Worst Disparities — All Indicators</h2>
         <EquityIndexBarChart indicators={result.rankedIndicators} maxItems={30} />
       </div>

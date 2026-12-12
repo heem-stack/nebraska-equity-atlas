@@ -1,0 +1,11 @@
+[
+  {"group": "NE State Average", "population_pct": 100.0, "legislature_pct": 100.0},
+  {"group": "White / Caucasian", "population_pct": 76.2, "legislature_pct": 73.0},
+  {"group": "Black / African American", "population_pct": 5.4, "legislature_pct": 2.0},
+  {"group": "Hispanic / Latino", "population_pct": 12.3, "legislature_pct": 2.0},
+  {"group": "Asian / Asian American", "population_pct": 3.0, "legislature_pct": 0.0},
+  {"group": "Native Hawaiian / Pacific Islander", "population_pct": 0.3, "legislature_pct": 0.0},
+  {"group": "American Indian / Alaska Native", "population_pct": 1.7, "legislature_pct": 0.0},
+  {"group": "Multiracial / Other", "population_pct": 2.8, "legislature_pct": 0.0},
+  {"group": "No Data", "population_pct": 0.0, "legislature_pct": 22.0}
+]

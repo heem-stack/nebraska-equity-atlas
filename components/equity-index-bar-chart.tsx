@@ -2,7 +2,7 @@
 
 /**
  * EquityIndexBarChart
- * Horizontal bar chart ranking indicators by their parity score (0-100).
+ * Horizontal bar chart ranking indicators by their worst-race parity score (0-100).
  * Lower scores = greater disparity (shown left of center).
  *
  * Form choice: horizontal bar — the job is MAGNITUDE comparison across many
@@ -13,6 +13,7 @@
 
 import { useState, useId } from 'react';
 import type { RankedIndicator } from '@/lib/equity-index';
+import { NON_REF_RACES, RACE_DISPLAY_NAMES } from '@/lib/equity-index';
 
 interface Props {
   indicators: RankedIndicator[];
@@ -67,7 +68,7 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
 
         {/* Y-axis label */}
         <text x={W / 2} y={16} textAnchor="middle" fontSize={11} fill="#71767a">
-          Parity Score (0 = maximum disparity · 100 = full parity)
+          Parity Score (0 = maximum disparity · 100 = full parity) — worst race shown
         </text>
 
         {/* Grid lines */}
@@ -154,15 +155,26 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
             pointerEvents: 'none',
             zIndex: 999,
             boxShadow: '0 2px 8px rgba(0,0,0,.12)',
-            maxWidth: 240,
+            maxWidth: 260,
           }}
         >
-          <div style={{ fontWeight: 700, marginBottom: 2 }}>{tooltip.item.label}</div>
-          <div style={{ color: '#005ea2' }}>Domain: {tooltip.item.domain}</div>
-          <div>Black: {tooltip.item.black_value?.toFixed(2)}</div>
-          <div>White: {tooltip.item.white_value?.toFixed(2)}</div>
-          <div>Rate ratio: {tooltip.item.rate_ratio?.toFixed(3)}</div>
-          <div style={{ fontWeight: 700 }}>Parity score: {tooltip.item.parityScore.toFixed(1)}</div>
+          <div style={{ fontWeight: 700, marginBottom: 4 }}>{tooltip.item.label}</div>
+          <div style={{ color: '#005ea2', marginBottom: 4 }}>Domain: {tooltip.item.domain}</div>
+          <div style={{ marginBottom: 4 }}>Ref (NE State Avg): {tooltip.item.refValue?.toFixed(2)}</div>
+          <div style={{ borderTop: '1px solid #dfe1e2', paddingTop: 4, marginBottom: 4 }}>
+            {NON_REF_RACES.map(race => {
+              const rr = tooltip.item.raceRatios[race];
+              const ps = tooltip.item.raceParityScores[race];
+              if (rr == null) return null;
+              const isWorst = race === tooltip.item.worstRace;
+              return (
+                <div key={race} style={{ fontWeight: isWorst ? 700 : 400, color: isWorst ? '#d54309' : undefined }}>
+                  {RACE_DISPLAY_NAMES[race]}: RR {rr.toFixed(3)} (score {ps?.toFixed(0) ?? '—'}){isWorst ? ' ← worst' : ''}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{ fontWeight: 700 }}>Worst parity score: {tooltip.item.parityScore.toFixed(1)}</div>
         </div>
       )}
 
@@ -184,27 +196,40 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
       {/* Screen-reader table */}
       <details style={{ marginTop: '0.75rem' }}>
         <summary style={{ fontSize: 12, color: '#005ea2', cursor: 'pointer' }}>View data table</summary>
-        <table style={{ fontSize: 11, width: '100%', borderCollapse: 'collapse', marginTop: 4 }}>
-          <thead>
-            <tr>
-              {['Indicator', 'Domain', 'Black', 'White', 'Rate Ratio', 'Parity Score'].map((h) => (
-                <th key={h} style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((item) => (
-              <tr key={item.indicator_id}>
-                <td style={{ padding: '2px 6px' }}>{item.label}</td>
-                <td style={{ padding: '2px 6px' }}>{item.domain}</td>
-                <td style={{ padding: '2px 6px' }}>{item.black_value?.toFixed(2)}</td>
-                <td style={{ padding: '2px 6px' }}>{item.white_value?.toFixed(2)}</td>
-                <td style={{ padding: '2px 6px' }}>{item.rate_ratio?.toFixed(3)}</td>
-                <td style={{ padding: '2px 6px' }}>{item.parityScore.toFixed(1)}</td>
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ fontSize: 11, width: '100%', borderCollapse: 'collapse', marginTop: 4 }}>
+            <thead>
+              <tr>
+                <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>Indicator</th>
+                <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>Domain</th>
+                <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>NE Avg</th>
+                {NON_REF_RACES.map(r => (
+                  <th key={r} style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>
+                    {RACE_DISPLAY_NAMES[r]} RR
+                  </th>
+                ))}
+                <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>Worst Race</th>
+                <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>Parity Score</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr key={item.indicator_id}>
+                  <td style={{ padding: '2px 6px' }}>{item.label}</td>
+                  <td style={{ padding: '2px 6px' }}>{item.domain}</td>
+                  <td style={{ padding: '2px 6px' }}>{item.refValue?.toFixed(2)}</td>
+                  {NON_REF_RACES.map(r => (
+                    <td key={r} style={{ padding: '2px 6px' }}>
+                      {item.raceRatios[r]?.toFixed(3) ?? '—'}
+                    </td>
+                  ))}
+                  <td style={{ padding: '2px 6px' }}>{RACE_DISPLAY_NAMES[item.worstRace]}</td>
+                  <td style={{ padding: '2px 6px' }}>{item.parityScore.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
     </div>
   );

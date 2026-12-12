@@ -1,6 +1,10 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
 import LegislationClient, { type Bill } from '@/components/legislation-client';
 import rawBills from '@/public/data/legislation_bills_v2.json';
+import federalBillsJson from '@/public/data/legislation_federal_bills.json';
+import stateBillsCurrentJson from '@/public/data/legislation_state_bills_current.json';
+import equityGapsJson from '@/public/data/legislation_equity_gaps.json';
+import demographicsJson from '@/public/data/legislation_legislator_demographics.json';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 import type { Metadata } from 'next';
 
@@ -43,8 +47,6 @@ export const metadata: Metadata = {
   },
 };
 
-const API_BASE = 'https://data.pprpinnovations.com/api';
-
 type RawBill = {
   bill_id: string;
   bill_number: string;
@@ -83,6 +85,56 @@ const DOMAIN_MAP: Record<string, string> = {
 
 const VALID_DOMAINS = new Set(Object.values(DOMAIN_MAP));
 
+type NewBillJson = {
+  bill_id: string; bill_number: string; title: string; description: string;
+  state: string; session: string; status: string; url: string;
+  last_action: string; last_action_date: string; status_date: string;
+  equity_domain: string; equity_domains: string[]; domain_tags: string[];
+  equity_keyword: boolean; domain_confidence: number;
+  chamber: string; sponsor: string;
+};
+
+function mapNewBill(b: NewBillJson): Bill {
+  const domains = (b.equity_domains?.length ? b.equity_domains : b.domain_tags ?? [])
+    .filter((d) => VALID_DOMAINS.has(d));
+  return {
+    id: b.bill_id,
+    number: b.bill_number,
+    title: b.title,
+    description: b.description || b.title,
+    session: b.session,
+    status: b.status,
+    domains,
+    summary: b.description || b.title,
+    introduced: b.status_date || b.last_action_date || '',
+    sponsor: b.sponsor || '',
+    chamber: b.chamber || '',
+    lastAction: b.last_action || '',
+    equity_flagged: b.domain_confidence >= 0.8,
+    equity_keyword: b.equity_keyword === true,
+    url: b.url || '',
+  };
+}
+
+function fetchFederalBills(): Bill[] {
+  return (federalBillsJson as unknown as NewBillJson[]).map(mapNewBill);
+}
+
+function fetchStateBills(): Bill[] {
+  if ((stateBillsCurrentJson as unknown[]).length > 0) {
+    return (stateBillsCurrentJson as unknown as NewBillJson[]).map(mapNewBill);
+  }
+  return (rawBills as unknown as RawBill[]).map((b) => ({
+    id: b.bill_id, number: b.bill_number, title: b.title,
+    description: b.description || b.title, session: 'Nebraska Legislature',
+    status: mapStatus(b.status), domains: mapDomains(b.equity_domains, b.equity_domain),
+    summary: b.description || b.title, introduced: b.status_date, sponsor: '',
+    chamber: 'Nebraska Unicameral', lastAction: b.last_action,
+    equity_flagged: (b.domain_confidence ?? 0) >= 0.8,
+    equity_keyword: b.equity_keyword === 'True', url: b.url || '',
+  }));
+}
+
 // L3 fix: status code swap — '6' = Passed (1,004), '4' = Dead/Failed (626)
 function mapStatus(code: string): string {
   if (code === '6') return 'Passed';
@@ -98,107 +150,23 @@ function mapDomains(equityDomains: string[] | null | undefined, equityDomain: st
   return [...new Set(mapped)];
 }
 
-type EquityGapEntry = { domain: string; label: string; score: number; color: string };
+type EquityGapEntry = { domain: string; label: string; score: number; color: string; max_rr?: number; driving_race?: string; methodology?: string };
 type DemographicsEntry = { group: string; population_pct: number; legislature_pct: number };
 
-// Static fallback data until API endpoints are live
-const STATIC_EQUITY_GAPS: EquityGapEntry[] = [
-  { domain: 'economics', label: 'Economics', score: 82, color: '#1a4480' },
-  { domain: 'health', label: 'Health', score: 71, color: '#2e8540' },
-  { domain: 'education', label: 'Education', score: 68, color: '#005ea2' },
-  { domain: 'housing', label: 'Housing', score: 74, color: '#d83933' },
-  { domain: 'criminal_justice', label: 'Criminal Justice', score: 86, color: '#8b4513' },
-  { domain: 'workforce', label: 'Workforce', score: 65, color: '#4d2c91' },
-  { domain: 'civic', label: 'Civic', score: 44, color: '#e5a000' },
-];
+// L4: Equity gap scores from geo_indicators_*_allrace JSON files (max disparity across all 7 race groups vs NE State Average)
+const equityGaps = equityGapsJson as EquityGapEntry[];
 
-const STATIC_DEMOGRAPHICS: DemographicsEntry[] = [
-  { group: 'Black / African American', population_pct: 5.5, legislature_pct: 3.1 },
-  { group: 'Hispanic / Latino', population_pct: 12.3, legislature_pct: 7.4 },
-  { group: 'Asian American', population_pct: 2.9, legislature_pct: 2.0 },
-  { group: 'White (non-Hispanic)', population_pct: 76.3, legislature_pct: 85.2 },
-];
-
-// L2/L8: Fetch 109th Congress bills from API; fall back to static JSON
-async function fetchBills(): Promise<Bill[]> {
-  try {
-    const res = await fetch(`${API_BASE}/legislation/bills?congress=109`);
-    if (!res.ok) throw new Error(`API ${res.status}`);
-    const data = (await res.json()) as Array<Record<string, unknown>>;
-    return data.map((b) => ({
-      id: String(b.bill_id ?? ''),
-      number: String(b.bill_number ?? ''),
-      title: String(b.title ?? ''),
-      description: String(b.description ?? b.title ?? ''),
-      session: b.congress ? `${b.congress}th Congress` : 'Nebraska Legislature',
-      status: mapStatus(String(b.status ?? '')),
-      domains: mapDomains(
-        Array.isArray(b.equity_domains) ? (b.equity_domains as string[]) : null,
-        String(b.equity_domain ?? '')
-      ),
-      summary: String(b.description ?? b.title ?? ''),
-      introduced: String(b.status_date ?? ''),
-      sponsor: String(b.sponsor ?? ''),
-      chamber: String(b.chamber ?? b.body ?? 'Federal'),
-      lastAction: String(b.last_action ?? ''),
-      equity_flagged: Number(b.domain_confidence ?? 0) >= 0.8,
-      equity_keyword: b.equity_keyword === 'True' || b.equity_keyword === true,
-      url: String(b.url ?? ''),
-    }));
-  } catch {
-    return (rawBills as unknown as RawBill[]).map((b) => ({
-      id: b.bill_id,
-      number: b.bill_number,
-      title: b.title,
-      description: b.description || b.title,
-      session: 'Nebraska Legislature',
-      status: mapStatus(b.status),
-      domains: mapDomains(b.equity_domains, b.equity_domain),
-      summary: b.description || b.title,
-      introduced: b.status_date,
-      sponsor: '',
-      chamber: 'Nebraska Unicameral',
-      lastAction: b.last_action,
-      equity_flagged: (b.domain_confidence ?? 0) >= 0.8,
-      equity_keyword: b.equity_keyword === 'True',
-      url: b.url || '',
-    }));
-  }
-}
-
-// L4: Fetch equity gap index from API; fall back to static data
-async function fetchEquityGaps(): Promise<EquityGapEntry[]> {
-  try {
-    const res = await fetch(`${API_BASE}/equity-gaps?geo=state`);
-    if (!res.ok) return STATIC_EQUITY_GAPS;
-    return (await res.json()) as EquityGapEntry[];
-  } catch {
-    return STATIC_EQUITY_GAPS;
-  }
-}
-
-// L5: Fetch legislator demographics from API; fall back to static data
-async function fetchDemographics(): Promise<DemographicsEntry[]> {
-  try {
-    const res = await fetch(`${API_BASE}/legislators/demographics`);
-    if (!res.ok) return STATIC_DEMOGRAPHICS;
-    return (await res.json()) as DemographicsEntry[];
-  } catch {
-    return STATIC_DEMOGRAPHICS;
-  }
-}
+// L5: Representation Gap — NCSL 2020 legislator data + ACS 2023 population estimates
+const demographics = demographicsJson as DemographicsEntry[];
 
 const legislationBreadcrumbLd = breadcrumbJsonLd([
   { name: 'Home', url: 'https://neequityatlas.com' },
   { name: 'Legislation Tracker', url: 'https://neequityatlas.com/legislation' },
 ]);
 
-export default async function LegislationPage() {
-  const [bills, equityGaps, demographics] = await Promise.all([
-    fetchBills(),
-    fetchEquityGaps(),
-    fetchDemographics(),
-  ]);
+export default function LegislationPage() {
+  const federalBills = fetchFederalBills();
+  const stateBills = fetchStateBills();
 
   return (
     <main>
@@ -220,7 +188,7 @@ export default async function LegislationPage() {
         <aside className="legislation-panel legislation-panel--left">
           <div className="leg-panel-head">
             <div className="leg-panel-label">Equity Gap Index</div>
-            <div className="leg-panel-sub">Nebraska statewide · 7 domains</div>
+            <div className="leg-panel-sub">Nebraska statewide · 13 domains</div>
           </div>
           <div className="leg-gap-bars">
             {equityGaps.map((g) => (
@@ -241,7 +209,7 @@ export default async function LegislationPage() {
 
         {/* Center: bills list with filters */}
         <div className="legislation-center">
-          <LegislationClient bills={bills} />
+          <LegislationClient federalBills={federalBills} stateBills={stateBills} />
         </div>
 
         {/* L5: Representation Gap — right panel */}

@@ -46,8 +46,18 @@ export const metadata: Metadata = {
 type RawZctaIndRow = {
   indicator_id: string;
   geo_code_long: string;
-  race_label: string;
+  raceth_label: string;
   value: number | null;
+};
+
+const RACETH_LABEL_TO_SLUG: Record<string, string> = {
+  Black: 'black',
+  White: 'white',
+  Hispanic: 'hispanic',
+  Asian: 'asian',
+  AIAN: 'aian',
+  NHPI: 'nhpi',
+  Multiracial: 'multiracial',
 };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
@@ -65,7 +75,7 @@ async function buildZctaData(): Promise<{ zctas: ZctaItem[]; zctaStats: Record<s
     if (!lookup.has(zcta)) lookup.set(zcta, new Map());
     const indMap = lookup.get(zcta)!;
     if (!indMap.has(row.indicator_id)) indMap.set(row.indicator_id, new Map());
-    indMap.get(row.indicator_id)!.set((row.race_label ?? '').toLowerCase(), row.value);
+    indMap.get(row.indicator_id)!.set(RACETH_LABEL_TO_SLUG[row.raceth_label] ?? row.raceth_label.toLowerCase(), row.value);
   }
 
   const geoData = getGeoCrosswalk();
