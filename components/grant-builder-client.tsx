@@ -1623,7 +1623,7 @@ export default function GrantBuilderClient({
                         fontFamily: 'inherit',
                       }}
                     >
-                      ⬇ Download Excel (.xlsx)
+                      Excel export — coming soon
                     </button>
                   )}
                 </div>

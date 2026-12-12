@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     'racial equity bills Congress',
   ],
   openGraph: {
-    title: '109th Congress Equity Legislation Tracker',
+    title: '119th Congress Equity Legislation Tracker',
     description:
       'Track federal and Nebraska state legislation affecting racial equity across health, education, economics, housing, and social justice.',
     type: 'website',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '109th Congress Equity Legislation Tracker',
+    title: '119th Congress Equity Legislation Tracker',
     description: 'Track bills affecting racial equity across health, education, economics, housing, and social justice.',
   },
   alternates: {
@@ -142,11 +142,14 @@ function fetchStateBills(): Bill[] {
   }));
 }
 
-// L3 fix: status code swap — '6' = Passed (1,004), '4' = Dead/Failed (626)
+const STATUS_MAP: Record<string, string> = {
+  '1': 'Introduced', '2': 'Engrossed', '3': 'Enrolled',
+  '4': 'Passed', '5': 'Vetoed', '6': 'Failed/Dead',
+  '7': 'Override', '8': 'Chaptered', '9': 'Refer',
+  '10': 'Report Pass', '11': 'Report DNP', '12': 'Draft',
+};
 function mapStatus(code: string): string {
-  if (code === '6') return 'Passed';
-  if (code === '4') return 'Dead/Failed';
-  return 'Introduced';
+  return STATUS_MAP[code] ?? 'Introduced';
 }
 
 function mapDomains(equityDomains: string[] | null | undefined, equityDomain: string): string[] {
@@ -183,7 +186,7 @@ export default function LegislationPage() {
         <div className="page-header__inner">
           <h1>Nebraska Racial Equity Legislation Tracker</h1>
           <p className="page-header__lead">
-            Track 109th Congress federal bills and Nebraska state legislation affecting racial and ethnic
+            Track 119th Congress federal bills and Nebraska state legislation affecting racial and ethnic
             equity. Filter by domain, chamber, or status to find legislation relevant to your work.
           </p>
         </div>

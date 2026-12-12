@@ -33,6 +33,7 @@ const CATEGORIES: Array<{ label: string; slug: string }> = [
   { label: 'Environmental Health', slug: 'environmental_health' },
   { label: 'Health Insurance', slug: 'health_insurance' },
   { label: 'Child & Family Welfare', slug: 'child_family_welfare' },
+  { label: 'Policy & Legislation', slug: 'policy_legislation' },
 ];
 
 // S7: Added QCT; S4: County listed for sub-selector trigger

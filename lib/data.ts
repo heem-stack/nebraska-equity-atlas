@@ -23,6 +23,9 @@ const RACE_CODE_TO_GROUP: Record<string, string> = {
   P: 'nhpi',   NHP: 'nhpi',   NHPI: 'nhpi',
   MUL: 'multiracial', TWO_PLUS: 'multiracial', M: 'multiracial',
   ALL: 'all',  OTHER: 'other', UNKNOWN: 'other',
+  // geo_indicators_justice_canonical.json uses numeric codes '01'–'06'
+  '01': 'black', '02': 'white', '03': 'hispanic',
+  '04': 'asian', '05': 'aian',  '06': 'nhpi',
 };
 
 const RACE_LABEL_TO_GROUP: Record<string, string> = {
@@ -71,12 +74,43 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   'unknown/not reported': 'other',
 };
 
-function mapRaceCode(raceCode: string, raceLabel?: string): string {
+export function mapRaceCode(raceCode: string, raceLabel?: string): string {
   return (
     RACE_CODE_TO_GROUP[raceCode] ??
     RACE_LABEL_TO_GROUP[(raceLabel ?? '').toLowerCase()] ??
     raceCode.toLowerCase()
   );
+}
+
+/** Maps raceth_label (from geo_indicators_*.json) to a canonical UI slug. */
+export function mapRacethlabel(racethLabel: string): string {
+  return RACE_LABEL_TO_GROUP[racethLabel.toLowerCase()] ?? racethLabel.toLowerCase();
+}
+
+/** Maps raw geo_type numeric/string codes to canonical UI slugs. */
+export function normalizeGeoType(raw: string): string {
+  const GEO_TYPE_MAP: Record<string, string> = {
+    '1': 'us',    '01': 'us',
+    '2': 'state', '02': 'state',
+    '3': 'cbsa',  '03': 'cbsa',
+    '4': 'county','04': 'county',
+    '5': 'county_subdivision', '05': 'county_subdivision',
+    '7': 'zcta',  '07': 'zcta',
+    'ZCTA': 'zcta',
+    'county': 'county',
+    'state':  'state',
+    'school': 'school',
+    'district': 'district',
+  };
+  return GEO_TYPE_MAP[raw] ?? raw;
+}
+
+/** Normalizes geo_code_long to a 5-digit FIPS/ZIP for consistent geo lookups. */
+export function normalizeGeoCode(code: string, geoType: string): string {
+  const normalized = normalizeGeoType(geoType);
+  if (normalized === 'zcta' || normalized === 'county') return code.slice(-5);
+  if (normalized === 'state') return code.slice(-2);
+  return code;
 }
 
 // ─── SCHEMA-BUG-1: rate_ratio derivation (two-pass join on black/white) ───────
@@ -117,13 +151,10 @@ function computeRateRatios(rows: RawAllraceRow[]): Map<string, number> {
 }
 
 // ─── SCHEMA-BUG-4: home_stats race_groups fix + equity_gaps unit sanity ────────
-// BUG-M5: total_indicators in home_stats.json is stale (77); override to 512,
-// matching the full indicator count in the DuckDB pipeline output.
 export function getHomeStats(): HomeStats {
   const raw = homeStatsData as unknown as HomeStats;
   return {
     ...raw,
-    total_indicators: 512,
     race_groups: 7,
     equity_gaps: (raw.equity_gaps ?? []).filter(
       (g) => !g.unit?.includes('_and_') && (g.rate_ratio == null || Math.abs(g.rate_ratio) < 1000),

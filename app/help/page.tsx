@@ -1,4 +1,5 @@
 ﻿import { getHomeStats } from '@/lib/data';
+import homeStatsJson from '@/public/data/home_stats.json';
 import Breadcrumb from '@/components/breadcrumb';
 import HelpClient from '@/components/help-client';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
@@ -68,19 +69,19 @@ export default function HelpPage() {
       <div className="container" style={{ padding: 'var(--space-6, 1.5rem) var(--space-4, 1rem) 0' }}>
         <div className="stat-tiles">
           <div className="stat-tile">
-            <div className="stat-tile__value">{stats.total_indicators}</div>
+            <div className="stat-tile__value">{homeStatsJson.totalIndicators.toLocaleString()}</div>
             <div className="stat-tile__label">Equity indicators</div>
           </div>
           <div className="stat-tile">
-            <div className="stat-tile__value">{stats.domains}</div>
+            <div className="stat-tile__value">{homeStatsJson.totalDomains}</div>
             <div className="stat-tile__label">Domains</div>
           </div>
           <div className="stat-tile">
-            <div className="stat-tile__value">{stats.race_groups}</div>
+            <div className="stat-tile__value">{homeStatsJson.totalRaceGroups}</div>
             <div className="stat-tile__label">Race / ethnicity groups</div>
           </div>
           <div className="stat-tile">
-            <div className="stat-tile__value">{stats.geo_units}</div>
+            <div className="stat-tile__value">{homeStatsJson.totalGeoUnits.toLocaleString()}</div>
             <div className="stat-tile__label">Geographic units</div>
           </div>
         </div>

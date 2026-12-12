@@ -45,6 +45,8 @@ const RACE_COLORS: Record<string, string> = {
 };
 
 function normalizeGeo(id: string): string {
+  // Strip IPUMS 16-char prefix to 5-char FIPS/ZIP, matching normalizeGeoCode in results-client
+  if (id.length > 10) return id.slice(-5);
   return id.replace(/^0+/, '').trim();
 }
 
@@ -129,7 +131,9 @@ export default function ReiScoreCard({ geo }: Props) {
         const match =
           data.find(e => e.geo_id === geo) ??
           data.find(e => normalizeGeo(e.geo_id) === normGeo) ??
-          data.find(e => e.geo_type === 'state');
+          // Handle IPUMS long codes: "4000000006900100" vs stored "69001"
+          data.find(e => geo.endsWith(e.geo_id) || e.geo_id.endsWith(normGeo)) ??
+          null; // No statewide fallback — if no specific match, show nothing
         setEntry(match ?? null);
         setLoaded(true);
       })

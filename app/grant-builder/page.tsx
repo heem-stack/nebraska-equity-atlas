@@ -43,76 +43,33 @@ export const metadata: Metadata = {
   },
 };
 
-type RawZctaIndRow = {
-  indicator_id: string;
-  geo_code_long: string;
-  raceth_label: string;
-  value: number | null;
-};
-
-const RACETH_LABEL_TO_SLUG: Record<string, string> = {
-  Black: 'black',
-  White: 'white',
-  Hispanic: 'hispanic',
-  Asian: 'asian',
-  AIAN: 'aian',
-  NHPI: 'nhpi',
-  Multiracial: 'multiracial',
-};
-
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const EQUITY_GAP = equityGapByZcta as unknown as Record<string, number>;
 const HOME_STATS = homeStatsJson as unknown as HomeStats;
 
-async function buildZctaData(): Promise<{ zctas: ZctaItem[]; zctaStats: Record<string, ZctaStats> }> {
-  const res = await fetch('https://neequityatlas.com/data/geo_indicators_zcta_indicators.json');
-  const rawRows = await res.json() as RawZctaIndRow[];
-
-  // Build lookup: zcta → indicator → race → value
-  const lookup = new Map<string, Map<string, Map<string, number | null>>>();
-  for (const row of rawRows) {
-    const zcta = row.geo_code_long;
-    if (!lookup.has(zcta)) lookup.set(zcta, new Map());
-    const indMap = lookup.get(zcta)!;
-    if (!indMap.has(row.indicator_id)) indMap.set(row.indicator_id, new Map());
-    indMap.get(row.indicator_id)!.set(RACETH_LABEL_TO_SLUG[row.raceth_label] ?? row.raceth_label.toLowerCase(), row.value);
-  }
-
+// Build the ZIP list from already-imported equity_gap_by_zcta.json + geo crosswalk.
+// The previous version fetched geo_indicators_zcta_indicators.json (9MB) from an
+// absolute production URL — that URL is unreachable in Cloudflare edge runtime,
+// causing the entire page to throw and fire React hydration error #419.
+// zctaStats (MHI/poverty row-level stats) is now empty on the server; Section A
+// in GrantBuilderClient shows "No ZCTA-level data available" until the client loads
+// its own supplemental data via relative /data/... fetches in handleBuild().
+function buildZctaList(): ZctaItem[] {
   const geoData = getGeoCrosswalk();
   const zctas: ZctaItem[] = [];
-  const zctaStats: Record<string, ZctaStats> = {};
-
   for (const geo of geoData) {
     if (geo.geography_type !== 'zcta') continue;
     const zcta = geo.geography_id;
     const score = EQUITY_GAP[zcta] ?? 0;
-
     zctas.push({ code: zcta, name: `ZIP ${zcta}`, score });
-
-    const inds = lookup.get(zcta);
-    const getVal = (ind: string, race: string): number | null =>
-      inds?.get(ind)?.get(race) ?? null;
-    const buildPair = (ind: string): Record<string, number | null> => {
-      const raceMap = inds?.get(ind);
-      if (!raceMap) return {};
-      return Object.fromEntries(Array.from(raceMap.entries()).map(([race, val]) => [race, val]));
-    };
-
-    zctaStats[zcta] = {
-      score,
-      mhi:          buildPair('acs_mhi_zcta'),
-      poverty:      buildPair('acs_poverty_zcta'),
-      homeownership:buildPair('acs_homeownership_zcta'),
-      bachelors:    buildPair('acs_edu_bachelors_zcta'),
-    };
   }
-
   zctas.sort((a, b) => a.code.localeCompare(b.code));
-  return { zctas, zctaStats };
+  return zctas;
 }
 
-export default async function GrantBuilderPage() {
-  const { zctas: ALL_ZCTAS, zctaStats: ZCTA_STATS } = await buildZctaData();
+export default function GrantBuilderPage() {
+  const ALL_ZCTAS = buildZctaList();
+  const ZCTA_STATS: Record<string, ZctaStats> = {};
   return (
     <main>
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Grant Needs Statement Builder' }]} />

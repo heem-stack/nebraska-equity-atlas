@@ -227,8 +227,10 @@ export default function ResultsChoroplethMap({
             map.getCanvas().style.cursor = '';
           });
 
-          // Apply any rates already loaded (data effect may have run first)
-          const existing = allRatesRef.current.get(activeRaceth);
+          // Apply any rates already loaded (data effect may have run first).
+          // BUG-6: if initial race ('black') has no data, fall back to first available race
+          const existing = allRatesRef.current.get(activeRaceth) ??
+            [...allRatesRef.current.values()].find(m => m.size > 0);
           if (existing?.size) applyRates(existing);
         });
       } catch (err) {

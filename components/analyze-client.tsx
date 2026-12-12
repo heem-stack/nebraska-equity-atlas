@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import type { IndicatorRow } from '@/lib/types';
-import DOMPurify from 'dompurify';
 import supplementalData from '@/public/data/analyze_supplemental_data.json';
 import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
 import GEO_OPTIONS from '@/public/data/analyze_geo_options.json';
@@ -337,8 +336,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   const [chartData, setChartData] = useState<Record<string, Array<{ race_group: string; rate: number }>>>({});
   const [availableYears, setAvailableYears] = useState<number[]>([2018,2019,2020,2021,2022,2023,2024,2025]);
   const [selectedYear, setSelectedYear] = useState<number>(2024);
+  const [purify, setPurify] = useState<((s: string) => string) | null>(null);
   useEffect(() => {
     fetchAvailableYears().then(setAvailableYears).catch(() => {});
+  }, []);
+  useEffect(() => {
+    import('dompurify').then(m => {
+      const dp = m.default;
+      setPurify(() => (s: string) => dp.sanitize(s));
+    });
   }, []);
 
   const geoFilteredData = useMemo(() => {
@@ -1239,7 +1245,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
                     <button className="az-run" onClick={tool.onRun}>Run Analysis</button>
                   </div>
                   {outputs[tool.id]
-                    ? <div className="az-output" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(outputs[tool.id]) }} />
+                    ? <div className="az-output" dangerouslySetInnerHTML={{ __html: purify ? purify(outputs[tool.id]) : outputs[tool.id] }} />
                     : <div className="az-output"><span className="out-placeholder">Configure inputs and click Run Analysis.</span></div>
                   }
                   {rows && rows.length >= 2 && cfg && (

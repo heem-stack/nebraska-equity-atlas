@@ -28,6 +28,11 @@ import {
   type HP2030Row,
 } from '@/lib/equity-gap';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
+import {
+  mapRacethlabel,
+  normalizeGeoType as libNormalizeGeoType,
+  normalizeGeoCode as libNormalizeGeoCode,
+} from '@/lib/data';
 import ReiScoreCard from '@/components/rei-score-card';
 import DisparityMetricsTable from '@/components/disparity-metrics-table';
 
@@ -262,12 +267,12 @@ type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r:
 const ALL_DATA_FILES: FileEntry[] = [
   {
     url: '/data/geo_indicators_health.json',
-    domain: 'health',
+    domain: 'all',
     domainFn: r =>
       r.indicator_id?.startsWith('nea_housing_precarity') ? 'housing'
       : r.indicator_id?.startsWith('nea_poverty') ? 'social_justice'
       : r.indicator_id?.startsWith('nea_working_poor') ? 'economics'
-      : 'health',
+      : 'other',
   },
   { url: '/data/geo_indicators_housing.json', domain: 'housing' },
   { url: '/data/geo_indicators_education.json', domain: 'education' },
@@ -366,16 +371,6 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/pipeline_staging/fork4_business_city_rows.json', geoType: 'city', domain: 'economics' },
   { url: '/data/pipeline_staging/fork4_qwi_county_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/fork5_poverty_city_rows.json', geoType: 'city', domain: 'economics' },
-  { url: '/data/pipeline_staging/forkA_health.json', domain: 'health' },
-  { url: '/data/pipeline_staging/forkB_economic.json', domain: 'economics' },
-  { url: '/data/pipeline_staging/forkC_housing.json', domain: 'housing' },
-  {
-    url: '/data/pipeline_staging/forkD_edu_crim.json',
-    domain: 'education',
-    domainFn: (r: RawRow) =>
-      (r.indicator_id ?? '').includes('criminal') ? 'criminal_justice' : 'education',
-  },
-  { url: '/data/pipeline_staging/forkE_demographics.json', domain: 'demographics' },
   { url: '/data/pipeline_staging/nea_business_jobs_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/nea_poverty_new_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/nea_wages_missing_rows.json', domain: 'economics' },
@@ -389,6 +384,13 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_behavioral_allrace.json', domain: 'health' },
   { url: '/data/geo_indicators_justice_allrace_v2.json', domain: 'criminal_justice' },
   { url: '/data/geo_indicators_civic_allrace.json', domain: 'civic_engagement' },
+  // Bug 1: health_allrace_county — 2026-12-12
+  { url: '/data/geo_indicators_health_allrace_county.json', domain: 'health' },
+  // Bug 2: unwired allrace files — 2026-12-12
+  { url: '/data/geo_indicators_acs_allrace_county.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__poverty_allrace.json', domain: 'economics' },
+  { url: '/data/geo_indicators_economics__income_allrace.json', domain: 'economics' },
+  { url: '/data/geo_indicators_criminal_justice_allrace.json', domain: 'criminal_justice' },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -520,9 +522,9 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     indicator_label: raw.indicator || undefined,
     measure: raw.measure || undefined,
     domain,
-    geography_id: raw.geo_code_long ?? raw.geography_id ?? raw.geo_id ?? '',
+    geography_id: libNormalizeGeoCode(raw.geo_code_long ?? raw.geography_id ?? raw.geo_id ?? '', raw.geo_type ?? raw.geography_level ?? ''),
     race_group: (raw.race_label || raw.raceth_label)
-      ? normalizeRace(raw.race_label || raw.raceth_label || '')
+      ? mapRacethlabel(raw.race_label || raw.raceth_label || '')
       : (raw.race_group
           ? normalizeRace(raw.race_group)
           : (raw.race_code
@@ -541,7 +543,7 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     z_score: null,
     p_value: null,
     fdr_significant: false,
-    geography_level: raw.geo_type ?? raw.geography_level ?? '',
+    geography_level: libNormalizeGeoType(raw.geo_type ?? raw.geography_level ?? ''),
     vintage_year: yr,
     cohens_d: null, // enriched after pivot — STAT-BUG-2
     index_of_disparity: null,
@@ -1567,7 +1569,16 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
       if (a.bhSig !== b.bhSig) return a.bhSig ? -1 : 1;
       return Math.abs(Math.log(b.rr)) - Math.abs(Math.log(a.rr));
     });
-    return { allMetrics: marked, sigSet: sigKeys, iodByRow: iodMap };
+    // BUG-5: deduplicate (row.key, race) pairs that arise when multiple data files
+    // contain the same indicator (e.g. Working Poor/Asian appears twice)
+    const seenPairs = new Set<string>();
+    const deduped = marked.filter(c => {
+      const k = `${c.row.key}|||${c.race}`;
+      if (seenPairs.has(k)) return false;
+      seenPairs.add(k);
+      return true;
+    });
+    return { allMetrics: deduped, sigSet: sigKeys, iodByRow: iodMap };
   }, [pRows]);
 
   if (allMetrics.length === 0) return null;
@@ -1625,6 +1636,11 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
               const rdStr = `${rateDiff >= 0 ? '+' : ''}${rateDiff.toFixed(2)}`;
               const iod = iodByRow.get(row.key);
               const iodStr = iod != null ? iod.toFixed(1) : 'N/A';
+              // BUG-4: compute 95% CI from ln(RR) ± 1.96 × SE_DEFAULT (assumed SE = 0.30)
+              const lnRR = Math.log(rr);
+              const ciLo = Math.exp(lnRR - 1.96 * 0.30);
+              const ciHi = Math.exp(lnRR + 1.96 * 0.30);
+              const ciStr = `${ciLo.toFixed(2)}–${ciHi.toFixed(2)}`;
               const gapTier: PivotRow['gapTier'] =
                 rr > 2.0 ? 'critical' : rr >= 1.5 ? 'moderate' : rr >= 0.9 ? 'low' : 'inverse';
               return (
@@ -1667,7 +1683,7 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
                     {iodStr}
                   </td>
                   <td style={{ padding: '0.5rem 0.75rem', textAlign: 'center', color: '#565C65', fontSize: '0.75rem' }}>
-                    N/A
+                    {ciStr}
                   </td>
                   <td style={{ padding: '0.5rem 0.75rem', textAlign: 'center' }}>
                     {bhSig ? (
@@ -1718,7 +1734,7 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
           borderTop: '1px solid #DFE1E2',
         }}
       >
-        RR = race ÷ NE State Avg · RD = absolute difference · PAR% = Levin&rsquo;s formula · IoD = Index of Disparity (mean |RR−mean| ×100) · BH-FDR q=0.05, SE=0.30 · 95% CI requires n (not in current data layer).
+        RR = race ÷ NE State Avg · RD = absolute difference · PAR% = Levin&rsquo;s formula · IoD = Index of Disparity (mean |RR−mean| ×100) · BH-FDR q=0.05 · 95% CI estimated from ln(RR) ± 1.96×SE (SE=0.30 assumed; approximate).
       </div>
     </div>
   );
@@ -1784,6 +1800,22 @@ export default function ResultsClient({
     // react-best-practices: Promise.all — no sequential waterfall
     // Support city searches: geos = set of ZCTA/county IDs for one city
     const geoSet = geos && geos.length > 0 ? new Set(geos) : null;
+
+    // BUG-2: resolve county name URLs (e.g. "Douglas County") to FIPS via NE_COUNTY_FIPS
+    const geoLowerForResolve = geo.toLowerCase();
+    let countyFipsFromName: string | null = null;
+    for (const [fips, name] of Object.entries(NE_COUNTY_FIPS)) {
+      const nameLow = name.toLowerCase();
+      if (
+        nameLow === geoLowerForResolve ||
+        nameLow + ' county' === geoLowerForResolve ||
+        nameLow + ' county, nebraska' === geoLowerForResolve ||
+        nameLow + ' county, ne' === geoLowerForResolve
+      ) {
+        countyFipsFromName = fips;
+        break;
+      }
+    }
     // STAT-BUG-3: load HP2030 benchmarks alongside indicator data
     const hp2030Promise: Promise<Record<string, HP2030Row>> = fetch('/data/hp2030_benchmarks.json')
       .then(r => r.json())
@@ -1813,7 +1845,9 @@ export default function ResultsClient({
                   gid === geo || gid.endsWith(geo) ||
                   normalizeGeoCode(gcl) === normalizeGeoCode(geo) ||
                   (gid && normalizeGeoCode(gid) === normalizeGeoCode(geo)) ||
-                  (gname.length > 0 && gname === geoLower);
+                  (gname.length > 0 && (gname === geoLower || gname.startsWith(geoLower + ','))) ||
+                  // BUG-2: county name URL → FIPS match (e.g. "Douglas County" → "31055")
+                  !!(countyFipsFromName && (normalizeGeoCode(gcl) === countyFipsFromName || gcl.endsWith(countyFipsFromName)));
               })
               .map(r =>
                 mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain),
@@ -1951,7 +1985,8 @@ export default function ResultsClient({
   const availableDomains = useMemo(() => {
     const seen = new Set<string>();
     for (const r of pivotedAll) seen.add(r.domain);
-    return [...seen].sort();
+    // BUG-3: exclude 'all' so the hardcoded "All Domains" button is not duplicated
+    return [...seen].filter(d => d !== 'all').sort();
   }, [pivotedAll]);
 
   // ── R4: REI-NE Domain Scores (IoD per domain) — must be before early returns ──

@@ -65,10 +65,20 @@ const RACETH_TO_GROUP: Record<string, string> = {
   total: 'all',
 };
 
+// Normalize IPUMS/Census GEOID to 5-digit FIPS (e.g., "0500000US31055" → "31055")
+function normalizeToFips(code: string): string {
+  if (/^\d{5}$/.test(code)) return code;
+  const m = code.match(/US(\d{5})$/);
+  if (m) return m[1];
+  const tail = code.slice(-5);
+  if (/^\d{5}$/.test(tail)) return tail;
+  return code;
+}
+
 const ALL_ROWS: IndicatorRow[] = (countyAllraceData as unknown as RawCountyRow[]).map((r) => ({
   indicator_id: r.indicator_id,
   domain: r.domain,
-  geography_id: r.geo_code_long,
+  geography_id: normalizeToFips(r.geo_code_long),
   race_group: RACETH_TO_GROUP[r.raceth] ?? r.raceth,
   race_code: r.raceth,
   race_label: r.raceth_label,
