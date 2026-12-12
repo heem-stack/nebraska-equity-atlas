@@ -3,6 +3,7 @@ import countyAllraceData from '@/public/data/geo_indicators_county_allrace.json'
 import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
 import Breadcrumb from '@/components/breadcrumb';
 import CompareClient from './compare-client';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
@@ -95,9 +96,31 @@ for (const r of countyAllraceData as unknown as RawCountyRow[]) {
   }
 }
 
+const compareDatasetLd = datasetJsonLd({
+  name: 'Nebraska Geographic Equity Comparison — Side-by-Side Race Data',
+  description:
+    'Side-by-side racial equity comparison for Nebraska counties, cities, and ZIP codes: health, economic, education, and housing disparities by race group.',
+  url: 'https://neequityatlas.com/analyze/compare',
+  keywords: [
+    'Nebraska geography equity comparison',
+    'Nebraska county equity comparison',
+    'compare Nebraska race data',
+    'racial disparities comparison Nebraska',
+    'Nebraska equity side-by-side',
+  ],
+});
+
+const compareBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Analyze', url: 'https://neequityatlas.com/analyze' },
+  { name: 'Compare Geographies', url: 'https://neequityatlas.com/analyze/compare' },
+]);
+
 export default function ComparePage() {
   return (
     <main>
+      <JsonLd data={compareDatasetLd} />
+      <JsonLd data={compareBreadcrumbLd} />
       <Breadcrumb
         crumbs={[
           { label: 'Home', href: '/' },
@@ -107,7 +130,7 @@ export default function ComparePage() {
       />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Compare Geographies</h1>
+          <h1>Compare Nebraska Geographies</h1>
           <p className="page-header__lead">
             Select two geographies to view their equity indicator profiles side-by-side.
           </p>

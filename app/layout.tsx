@@ -84,6 +84,14 @@ export const metadata: Metadata = {
     title: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
     description:
       'Free public race and disparity data for Nebraska. 100+ indicators across health, economics, education, housing, and social justice — by ZIP code, city, and county. ACS, CDC, BLS, HUD sources.',
+    images: [
+      {
+        url: 'https://neequityatlas.com/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',

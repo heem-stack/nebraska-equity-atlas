@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/breadcrumb';
 import EquityIndexBarChart from '@/components/equity-index-bar-chart';
 import DomainRadarChart from '@/components/domain-radar-chart';
 import { computeEquityIndex } from '@/lib/equity-index';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
@@ -30,11 +31,33 @@ export const metadata: Metadata = {
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 
+const equityIndexDatasetLd = datasetJsonLd({
+  name: 'Nebraska Racial Equity Index — Black–White Parity Scores by Domain',
+  description:
+    'Composite Black–White equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — 100+ indicators scored for racial parity.',
+  url: 'https://neequityatlas.com/analyze/index',
+  keywords: [
+    'Nebraska racial equity index',
+    'Black White disparity score Nebraska',
+    'Nebraska equity parity score',
+    'racial disparity ranking Nebraska',
+    'Nebraska equity benchmark by domain',
+  ],
+});
+
+const equityIndexBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Analyze', url: 'https://neequityatlas.com/analyze' },
+  { name: 'Nebraska Racial Equity Index', url: 'https://neequityatlas.com/analyze/index' },
+]);
+
 export default function EquityIndexPage() {
   const result = computeEquityIndex(ALL_ROWS);
 
   return (
     <main>
+      <JsonLd data={equityIndexDatasetLd} />
+      <JsonLd data={equityIndexBreadcrumbLd} />
       <Breadcrumb
         crumbs={[
           { label: 'Home', href: '/' },
@@ -44,7 +67,7 @@ export default function EquityIndexPage() {
       />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Equity Index</h1>
+          <h1>Nebraska Racial Equity Index</h1>
           <p className="page-header__lead">
             Composite Black–White parity score across all domains. A score of 100 means full
             parity; lower scores indicate greater disparity.

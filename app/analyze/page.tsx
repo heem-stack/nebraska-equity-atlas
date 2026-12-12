@@ -4,6 +4,7 @@ import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
@@ -49,13 +50,35 @@ const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
 
+const analyzeDatasetLd = datasetJsonLd({
+  name: 'Nebraska Racial Equity Analysis Data',
+  description:
+    'Race-disaggregated equity indicators for Nebraska: compare health, economic, education, housing, and social justice outcomes across racial and ethnic groups using 100+ equity indicators.',
+  url: 'https://neequityatlas.com/analyze',
+  keywords: [
+    'Nebraska racial equity analysis',
+    'Nebraska equity gap data',
+    'racial disparity analysis Nebraska',
+    'Black White disparity Nebraska',
+    'Nebraska race outcome comparison',
+    'Nebraska equity indicators by race',
+  ],
+});
+
+const analyzeBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Analyze Nebraska Equity Data', url: 'https://neequityatlas.com/analyze' },
+]);
+
 export default function AnalyzePage() {
   return (
     <main>
+      <JsonLd data={analyzeDatasetLd} />
+      <JsonLd data={analyzeBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Analyze</h1>
+          <h1>Analyze Nebraska Racial Equity Data</h1>
           <p className="page-header__lead">
             Compare race and ethnicity outcomes across domains. Select an indicator to view a
             side-by-side comparison for all racial and ethnic groups in Nebraska.

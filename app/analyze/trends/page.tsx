@@ -2,6 +2,7 @@ import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
 import TrendsClient from './trends-client';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
@@ -40,9 +41,31 @@ export const metadata: Metadata = {
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 
+const trendsDatasetLd = datasetJsonLd({
+  name: 'Nebraska Racial Equity Trends — Historical Race Indicator Data',
+  description:
+    'Time-series data on how racial equity indicators have changed over time in Nebraska: health, economic, education, and housing disparities by race group from ACS, BLS, and CDC.',
+  url: 'https://neequityatlas.com/analyze/trends',
+  keywords: [
+    'Nebraska equity trends over time',
+    'Nebraska racial disparity trends',
+    'racial equity time series Nebraska',
+    'Nebraska health disparity trends',
+    'Nebraska race statistics historical',
+  ],
+});
+
+const trendsBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Analyze', url: 'https://neequityatlas.com/analyze' },
+  { name: 'Nebraska Racial Equity Trends', url: 'https://neequityatlas.com/analyze/trends' },
+]);
+
 export default function TrendsPage() {
   return (
     <main>
+      <JsonLd data={trendsDatasetLd} />
+      <JsonLd data={trendsBreadcrumbLd} />
       <Breadcrumb
         crumbs={[
           { label: 'Home', href: '/' },
@@ -52,7 +75,7 @@ export default function TrendsPage() {
       />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Trends</h1>
+          <h1>Nebraska Racial Equity Trends</h1>
           <p className="page-header__lead">
             Explore how race equity indicators have changed over time for Nebraska.
           </p>

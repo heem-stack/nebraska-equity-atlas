@@ -50,16 +50,39 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   };
 }
 
+const resultsDatasetLd = datasetJsonLd({
+  name: 'Nebraska Racial Equity Indicators — Results Data',
+  description:
+    'Race-disaggregated equity indicators for Nebraska geographies: health disparities, economic disparities, education outcomes, housing access, and social justice — by ZIP code, city, and county.',
+  url: 'https://neequityatlas.com/results',
+  keywords: [
+    'Nebraska equity data',
+    'racial equity indicators Nebraska',
+    'Nebraska health disparities',
+    'Nebraska economic disparities',
+    'racial disparities Nebraska',
+    'Nebraska race statistics',
+  ],
+});
+
+const resultsBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Search', url: 'https://neequityatlas.com/search' },
+  { name: 'Results', url: 'https://neequityatlas.com/results' },
+]);
+
 export default function ResultsPage({ searchParams }: Props) {
   const { geo = '', geos = '', races = '', domains = '', geoType = '', fundingProgram = '' } = searchParams;
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
 
   return (
     <main>
+      <JsonLd data={resultsDatasetLd} />
+      <JsonLd data={resultsBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Search', href: '/search' }, { label: geo || 'Results' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Equity Data{geo ? ` — ${geo}` : ''}</h1>
+          <h1>Nebraska Equity Data{geo ? ` — ${geo}` : ''}</h1>
           <p className="page-header__lead">
             Race-disaggregated indicators for {geo || 'selected geography'}.
           </p>

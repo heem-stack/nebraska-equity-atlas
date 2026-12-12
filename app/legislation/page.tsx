@@ -206,7 +206,7 @@ export default async function LegislationPage() {
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Legislation' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Legislation</h1>
+          <h1>Nebraska Racial Equity Legislation Tracker</h1>
           <p className="page-header__lead">
             Track 109th Congress federal bills and Nebraska state legislation affecting racial and ethnic
             equity. Filter by domain, chamber, or status to find legislation relevant to your work.
