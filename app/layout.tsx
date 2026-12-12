@@ -241,7 +241,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer>
           <div className="container">
-            <span>Nebraska Equity Atlas · PPRP Innovations · Data: ACS, BLS, FBI UCR, HUD, CDC</span>
+            <span>Nebraska Equity Atlas · <a href="https://www.pprpinnovations.com/" target="_blank" rel="noopener noreferrer">PPRP Innovations</a> · Data: ACS, BLS, FBI UCR, HUD, CDC</span>
             <span>neequityatlas.com</span>
           </div>
         </footer>
