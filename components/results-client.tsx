@@ -250,6 +250,8 @@ export interface PivotRow {
   indexOfDisparity: number | null;
   /** Group with the worst direction-adjusted ratio relative to White */
   worstGroup: string | null;
+  /** Direction-adjusted ratio for the worst group; null when unavailable */
+  worstGroupRR: number | null;
   /** R11: Between-Group Variance across all available race groups */
   bgv: number | null;
   /** R11: 95% CI for ln(Rate Ratio) [lower, upper]; null when sample sizes unavailable */
@@ -702,6 +704,7 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       groupSuppressed,
       indexOfDisparity: iod,
       worstGroup: worst?.group ?? null,
+      worstGroupRR: worst?.ratio ?? null,
       bgv,
       lnRRci95,
     });

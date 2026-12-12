@@ -8,13 +8,24 @@ interface Props {
   pivotRows: PivotRow[];
 }
 
-/** UI-BUG-3: Dynamic top-5 worst equity gaps panel, ranked by rate_ratio. */
+const RACE_LABELS: Record<string, string> = {
+  all: 'NE State Avg',
+  white: 'White',
+  black: 'Black/African American',
+  hispanic: 'Hispanic/Latino',
+  asian: 'Asian',
+  aian: 'AI/AN',
+  nhpi: 'NH/PI',
+  multiracial: 'Multiracial',
+};
+
+/** UI-BUG-3: Dynamic top-5 worst equity gaps panel, ranked by worst group rate ratio. */
 export default function EquityGapPanel({ pivotRows }: Props) {
   const top5 = useMemo(
     () =>
       [...pivotRows]
-        .filter(r => r.rateRatio != null && r.rateRatio > 1.0)
-        .sort((a, b) => (b.rateRatio ?? 0) - (a.rateRatio ?? 0))
+        .filter(r => (r.worstGroupRR ?? r.rateRatio ?? 0) > 1.0)
+        .sort((a, b) => (b.worstGroupRR ?? b.rateRatio ?? 0) - (a.worstGroupRR ?? a.rateRatio ?? 0))
         .slice(0, 5),
     [pivotRows],
   );
@@ -68,13 +79,21 @@ export default function EquityGapPanel({ pivotRows }: Props) {
                 whiteSpace: 'nowrap',
               }}
             >
-              {row.rateRatio!.toFixed(2)}×
+              {(row.worstGroupRR ?? row.rateRatio)!.toFixed(2)}×
             </span>
             <span style={{ fontSize: '0.75rem', color: '#1a4480', fontWeight: 600 }}>
-              Black: {row.blackSuppressed ? '—' : row.blackValue != null ? row.blackValue.toLocaleString(undefined, { maximumFractionDigits: 1 }) : '—'}
+              {RACE_LABELS[row.worstGroup ?? ''] ?? row.worstGroup ?? 'N/A'}:{' '}
+              {row.worstGroup && !row.groupSuppressed[row.worstGroup] && row.groupValues[row.worstGroup] != null
+                ? (row.groupValues[row.worstGroup] as number).toLocaleString(undefined, { maximumFractionDigits: 1 })
+                : '—'}
             </span>
             <span style={{ fontSize: '0.75rem', color: '#71767a' }}>
-              White: {row.whiteSuppressed ? '—' : row.whiteValue != null ? row.whiteValue.toLocaleString(undefined, { maximumFractionDigits: 1 }) : '—'}
+              NE Avg:{' '}
+              {row.groupSuppressed['all']
+                ? '—'
+                : row.groupValues['all'] != null
+                  ? (row.groupValues['all'] as number).toLocaleString(undefined, { maximumFractionDigits: 1 })
+                  : '—'}
             </span>
           </div>
         </div>
