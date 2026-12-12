@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
+import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
@@ -21,6 +22,13 @@ export const metadata: Metadata = {
     'Nebraska health disparities search',
     'Nebraska county race data',
     'Nebraska city equity data',
+    'Nebraska race data by ZIP code',
+    'Omaha equity data',
+    'Lincoln Nebraska race data',
+    'Douglas County disparity data',
+    'Nebraska disparity by geography',
+    'find Nebraska racial equity data',
+    'Nebraska equity data filter by race',
   ],
   openGraph: {
     title: 'Search Nebraska Equity Data by ZIP, City & County',
@@ -41,9 +49,15 @@ export const metadata: Metadata = {
   },
 };
 
+const searchBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Search Equity Data', url: 'https://neequityatlas.com/search' },
+]);
+
 export default function SearchPage() {
   return (
     <main>
+      <JsonLd data={searchBreadcrumbLd} />
       <header className="page-header">
         <div className="page-header__inner">
           <h1>Search Equity Data</h1>

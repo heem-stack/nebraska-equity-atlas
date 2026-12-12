@@ -11,20 +11,32 @@ const RaceBarChart = dynamic(() => import('@/components/race-bar-chart'), { ssr:
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Nebraska Equity Atlas — Race & Equity Data for Nebraska' },
+  title: { absolute: 'Nebraska Equity Atlas — Race, Equity & Disparity Data for Nebraska' },
   description:
-    'Free public race and equity data for Nebraska. Explore 100+ indicators across health, economics, education, housing, and social justice — by ZIP code, city, and county. Data sourced from ACS, BLS, CDC, HUD, and FBI UCR.',
+    'Nebraska Equity Atlas: free public race and disparity data for Nebraska. 100+ indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. Sourced from ACS, BLS, CDC, HUD, and FBI UCR.',
   keywords: [
     'Nebraska equity data',
     'Nebraska racial equity',
+    'Nebraska disparity data',
     'Black Nebraska',
+    'Black Nebraska data',
     'Nebraska race statistics by county',
     'Nebraska equity atlas',
     'racial disparities Nebraska',
+    'Nebraska racial disparities 2024',
     'Nebraska health disparities by race',
     'Nebraska economic disparities',
     'Nebraska equity indicators',
     'race data Nebraska ZIP code',
+    'Nebraska ACS race data',
+    'Omaha racial equity data',
+    'Lincoln Nebraska race statistics',
+    'Douglas County equity data',
+    'Nebraska poverty by race',
+    'Nebraska income disparity',
+    'Nebraska race data free',
+    'state of Black Nebraska data',
+    'Nebraska race statistics 2024',
   ],
   openGraph: {
     title: 'Nebraska Equity Atlas — Race & Equity Data for Nebraska',
@@ -47,22 +59,31 @@ export const metadata: Metadata = {
 
 const homeDatasetJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Dataset',
-  name: 'Nebraska Equity Atlas — Public Racial Equity Dataset',
+  '@type': 'DataCatalog',
+  '@id': 'https://neequityatlas.com/#datacatalog',
+  name: 'Nebraska Equity Atlas — Race & Disparity Data Catalog',
   description:
-    'Race-disaggregated equity indicators for Nebraska covering health disparities, economic disparities, education outcomes, housing access, and social justice. Data sourced from ACS, BLS, CDC, HUD, and FBI UCR.',
+    'Free public race and disparity data for Nebraska. 100+ equity indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. Sourced from U.S. Census ACS, BLS, CDC BRFSS, HUD CHAS, and FBI UCR.',
   url: 'https://neequityatlas.com',
   keywords: [
     'Nebraska racial equity',
     'racial disparities Nebraska',
+    'Nebraska disparity data',
     'Black Nebraska data',
     'Nebraska health disparities',
     'Nebraska economic disparities',
     'Nebraska race statistics',
     'equity indicators Nebraska',
+    'Nebraska poverty by race',
+    'Nebraska income by race',
+    'Nebraska graduation rate by race',
+    'Nebraska infant mortality by race',
+    'Nebraska equity data free',
+    'Omaha racial equity data',
   ],
   creator: {
     '@type': 'Organization',
+    '@id': 'https://neequityatlas.com/#organization',
     name: 'PPRP Innovations',
     url: 'https://neequityatlas.com',
   },
@@ -70,6 +91,14 @@ const homeDatasetJsonLd = {
   temporalCoverage: '2015/2024',
   isAccessibleForFree: true,
   license: 'https://creativecommons.org/licenses/by/4.0/',
+  measurementTechnique: 'U.S. Census ACS, CDC BRFSS, Bureau of Labor Statistics, HUD CHAS, FBI UCR',
+  about: [
+    'Racial equity in Nebraska',
+    'Health disparities by race',
+    'Economic disparities by race',
+    'Education outcomes by race',
+    'Housing disparities by race',
+  ],
 };
 
 export default function Home() {

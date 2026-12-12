@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import ResultsClient from '@/components/results-client';
 import Breadcrumb from '@/components/breadcrumb';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 

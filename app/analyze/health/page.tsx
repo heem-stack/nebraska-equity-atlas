@@ -1,32 +1,34 @@
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
-import type { Metadata } from 'next';
-
 export const metadata: Metadata = {
-  title: 'Nebraska Health Disparities by Race — Public Health Equity Analysis',
+  title: 'Nebraska Health Disparities by Race — Public Health Equity Data',
   description:
-    'Explore racial health disparities in Nebraska: mortality rates, uninsured rates, mental health outcomes, and environmental burden by race. Data from CDC, state health sources, and ACS.',
+    'Free data on racial health disparities in Nebraska: mortality rates, uninsured rates, life expectancy, mental health outcomes, and environmental burden by race. Compare Black, White, Hispanic, and Native American health outcomes across Nebraska geographies.',
   keywords: [
     'Nebraska health disparities by race',
     'Black Nebraska health data',
     'Nebraska public health equity',
     'racial health disparities Nebraska',
-    'Nebraska mortality race comparison',
+    'Nebraska mortality rate by race',
     'Nebraska uninsured rate by race',
     'health equity Nebraska',
     'Nebraska mental health disparities',
+    'Nebraska life expectancy by race',
+    'health disparity data Nebraska free',
   ],
   openGraph: {
-    title: 'Nebraska Health Disparities by Race',
+    title: 'Nebraska Health Disparities by Race — Public Health Equity Data',
     description:
-      'Explore racial health disparities in Nebraska: mortality, uninsurance, mental health, and environmental burden by race group.',
+      'Free data: racial health disparities in Nebraska — mortality, uninsurance, mental health, life expectancy, and environmental burden by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/health',
     siteName: 'Nebraska Equity Atlas',
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Health Disparities by Race',
-    description: 'Explore racial health disparities in Nebraska: mortality, uninsurance, mental health, and more.',
+    description: 'Free racial health disparity data for Nebraska: mortality, uninsurance, mental health, and more.',
   },
   alternates: {
     canonical: 'https://neequityatlas.com/analyze/health',
@@ -50,13 +52,35 @@ const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
 
+const breadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Analyze', url: 'https://neequityatlas.com/analyze' },
+  { name: 'Public Health Disparities', url: 'https://neequityatlas.com/analyze/health' },
+]);
+
+const datasetLd = datasetJsonLd({
+  name: 'Nebraska Public Health Disparities by Race',
+  description:
+    'Race-disaggregated public health indicators for Nebraska: mortality rates, life expectancy, uninsured rates, mental health outcomes, and environmental burden — sourced from CDC, ACS, and state health data.',
+  url: 'https://neequityatlas.com/analyze/health',
+  keywords: [
+    'Nebraska health disparities',
+    'racial health disparity Nebraska',
+    'Nebraska mortality by race',
+    'health equity Nebraska data',
+  ],
+  domain: 'Public Health Disparities',
+});
+
 export default function AnalyzeHealthPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={datasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Public Health' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Public Health Analysis</h1>
+          <h1>Public Health Disparities</h1>
           <p className="page-header__lead">
             Explore racial equity gaps in health outcomes across Nebraska — mortality, uninsurance, mental health, and environmental burden.
           </p>

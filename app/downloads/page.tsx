@@ -1,5 +1,6 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
 import DownloadsClient from '@/components/downloads-client';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 import type { Metadata } from 'next';
 
@@ -17,6 +18,13 @@ export const metadata: Metadata = {
     'Nebraska equity indicators CSV',
     'free Nebraska race statistics',
     'Nebraska public data download',
+    'Nebraska ACS race data download',
+    'Nebraska equity data open data',
+    'Nebraska race data by county download',
+    'Nebraska disparity dataset free',
+    'Black Nebraska data download',
+    'Nebraska CDC data by race',
+    'Nebraska BLS data by race',
   ],
   openGraph: {
     title: 'Download Nebraska Race & Equity Data — CSV & JSON',
@@ -37,9 +45,32 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Downloads', url: 'https://neequityatlas.com/downloads' },
+]);
+
+const downloadsDatasetLd = datasetJsonLd({
+  name: 'Nebraska Equity Atlas — Downloadable Race & Disparity Datasets',
+  description:
+    'Free downloadable racial equity datasets for Nebraska: 100+ indicators in CSV and JSON format covering health, economics, education, housing, and social justice disparities. Sourced from ACS, BLS, CDC BRFSS, HUD CHAS, and FBI UCR.',
+  url: 'https://neequityatlas.com/downloads',
+  keywords: [
+    'Nebraska equity dataset download',
+    'Nebraska race data CSV',
+    'Nebraska disparity data free',
+    'Nebraska ACS race statistics',
+    'health disparities Nebraska data',
+    'economic disparities Nebraska data',
+  ],
+  domain: 'Race & Equity Data Downloads',
+});
+
 export default function DownloadsPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={downloadsDatasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Downloads' }]} />
       <header className="page-header">
         <div className="page-header__inner">

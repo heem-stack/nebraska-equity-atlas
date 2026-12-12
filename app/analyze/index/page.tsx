@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
@@ -7,9 +8,24 @@ import { computeEquityIndex } from '@/lib/equity-index';
 
 export const runtime = 'edge';
 
-export const metadata = {
-  title: 'Equity Index · Nebraska Equity Atlas',
-  description: 'Composite equity index ranking all indicators by Black–White disparity for Nebraska.',
+export const metadata: Metadata = {
+  title: 'Nebraska Racial Equity Index — Black–White Parity Score by Domain',
+  description:
+    'Composite Black–White equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored for parity — see where Nebraska falls short on racial equity.',
+  keywords: [
+    'Nebraska racial equity index',
+    'Black White disparity score Nebraska',
+    'Nebraska equity parity score',
+    'racial disparity ranking Nebraska',
+    'Nebraska equity composite score',
+    'Nebraska race equity by domain',
+    'Nebraska equity benchmark',
+  ],
+  openGraph: {
+    title: 'Nebraska Racial Equity Index — Black–White Parity Score by Domain',
+    description:
+      'Composite Black–White equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice.',
+  },
 };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];

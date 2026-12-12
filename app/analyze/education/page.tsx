@@ -1,18 +1,18 @@
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
-import type { Metadata } from 'next';
-
 export const metadata: Metadata = {
-  title: 'Nebraska Education Equity by Race — Graduation & Achievement Analysis',
+  title: 'Nebraska Education Equity by Race — Achievement & Graduation Disparities',
   description:
-    'Analyze education equity gaps in Nebraska by race: graduation rates, educational attainment, achievement disparities. Build data-driven grant needs statements for education programs.',
+    'Free data on education equity gaps in Nebraska by race: graduation rates, educational attainment, achievement disparities, and school enrollment. Compare Black, White, Hispanic, and Native American education outcomes across Nebraska geographies.',
   keywords: [
     'Nebraska education equity by race',
     'Nebraska graduation rate by race',
@@ -20,12 +20,14 @@ export const metadata: Metadata = {
     'Nebraska educational attainment disparities',
     'education equity Nebraska',
     'Nebraska achievement gap by race',
+    'Nebraska school enrollment by race',
+    'education disparity data Nebraska free',
     'Nebraska education grant writing data',
   ],
   openGraph: {
-    title: 'Nebraska Education Equity by Race',
+    title: 'Nebraska Education Equity by Race — Achievement & Graduation Disparities',
     description:
-      'Analyze education equity gaps in Nebraska by race: graduation rates, attainment, achievement disparities, and grant writing resources.',
+      'Free data: education equity gaps in Nebraska — graduation rates, attainment, achievement disparities by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/education',
     siteName: 'Nebraska Equity Atlas',
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Education Equity by Race',
-    description: 'Analyze education equity gaps in Nebraska: graduation rates, attainment, and achievement disparities by race.',
+    description: 'Free education disparity data for Nebraska: graduation rates, attainment, and achievement gaps by race.',
   },
   alternates: {
     canonical: 'https://neequityatlas.com/analyze/education',
@@ -49,9 +51,31 @@ const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
 
+const breadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Analyze', url: 'https://neequityatlas.com/analyze' },
+  { name: 'Education Equity', url: 'https://neequityatlas.com/analyze/education' },
+]);
+
+const datasetLd = datasetJsonLd({
+  name: 'Nebraska Education Equity by Race',
+  description:
+    'Race-disaggregated education indicators for Nebraska: graduation rates, educational attainment, achievement gaps, and school enrollment — sourced from ACS, NCES, and state education data.',
+  url: 'https://neequityatlas.com/analyze/education',
+  keywords: [
+    'Nebraska education disparities',
+    'racial education disparity Nebraska',
+    'Nebraska graduation rate by race',
+    'education equity Nebraska data',
+  ],
+  domain: 'Education Disparities',
+});
+
 export default function AnalyzeEducationPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={datasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Grant Writing' }]} />
       <header className="page-header">
         <div className="page-header__inner">

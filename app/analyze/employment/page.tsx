@@ -1,18 +1,18 @@
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
 import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
+import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const runtime = 'edge';
 
-import type { Metadata } from 'next';
-
 export const metadata: Metadata = {
-  title: 'Nebraska Economic & Employment Disparities by Race',
+  title: 'Nebraska Economic & Employment Disparities by Race — Free Data',
   description:
-    'Explore racial economic disparities in Nebraska: median household income, unemployment rates, poverty, business formation, and credit access gaps between Black, White, Hispanic, and other racial groups.',
+    'Free data on racial economic disparities in Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access gaps. Compare Black, White, Hispanic, and other racial groups across Nebraska geographies.',
   keywords: [
     'Nebraska economic disparities by race',
     'Nebraska income disparity Black White',
@@ -21,11 +21,13 @@ export const metadata: Metadata = {
     'Nebraska poverty rate by race',
     'Nebraska employment equity',
     'Nebraska business formation by race',
+    'economic disparity data Nebraska free',
+    'Nebraska income inequality by race',
   ],
   openGraph: {
-    title: 'Nebraska Economic & Employment Disparities by Race',
+    title: 'Nebraska Economic & Employment Disparities by Race — Free Data',
     description:
-      'Explore racial economic disparities in Nebraska: income, unemployment, poverty, business formation, and credit access by race.',
+      'Free data: racial economic disparities in Nebraska — income, unemployment, poverty, and business formation by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/employment',
     siteName: 'Nebraska Equity Atlas',
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Economic & Employment Disparities by Race',
-    description: 'Explore racial economic disparities in Nebraska: income, unemployment, and poverty by race group.',
+    description: 'Free economic disparity data for Nebraska: income, unemployment, poverty, and business formation by race.',
   },
   alternates: {
     canonical: 'https://neequityatlas.com/analyze/employment',
@@ -49,9 +51,31 @@ const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
 
+const breadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Analyze', url: 'https://neequityatlas.com/analyze' },
+  { name: 'Economic Disparities', url: 'https://neequityatlas.com/analyze/employment' },
+]);
+
+const datasetLd = datasetJsonLd({
+  name: 'Nebraska Economic & Employment Disparities by Race',
+  description:
+    'Race-disaggregated economic indicators for Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access — sourced from ACS, BLS, and HMDA.',
+  url: 'https://neequityatlas.com/analyze/employment',
+  keywords: [
+    'Nebraska economic disparities',
+    'racial economic disparity Nebraska',
+    'Nebraska unemployment by race',
+    'economic equity Nebraska data',
+  ],
+  domain: 'Economic Disparities',
+});
+
 export default function AnalyzeEmploymentPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={datasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Economics' }]} />
       <header className="page-header">
         <div className="page-header__inner">

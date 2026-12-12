@@ -1,6 +1,7 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
 import LegislationClient, { type Bill } from '@/components/legislation-client';
 import rawBills from '@/public/data/legislation_bills_v2.json';
+import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 import type { Metadata } from 'next';
 
 export const runtime = 'edge';
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
     'Nebraska health equity legislation',
     'Nebraska education equity bills',
     'Nebraska housing equity laws',
+    'Nebraska racial equity policy',
+    'federal racial equity legislation 2025',
+    'Nebraska civil rights bills',
+    'Nebraska disparity legislation tracker',
+    'racial equity bills Congress',
   ],
   openGraph: {
     title: '109th Congress Equity Legislation Tracker',
@@ -182,6 +188,11 @@ async function fetchDemographics(): Promise<DemographicsEntry[]> {
   }
 }
 
+const legislationBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Legislation Tracker', url: 'https://neequityatlas.com/legislation' },
+]);
+
 export default async function LegislationPage() {
   const [bills, equityGaps, demographics] = await Promise.all([
     fetchBills(),
@@ -191,6 +202,7 @@ export default async function LegislationPage() {
 
   return (
     <main>
+      <JsonLd data={legislationBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Legislation' }]} />
       <header className="page-header">
         <div className="page-header__inner">

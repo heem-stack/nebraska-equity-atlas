@@ -1,6 +1,7 @@
 ﻿import { getHomeStats } from '@/lib/data';
 import Breadcrumb from '@/components/breadcrumb';
 import HelpClient from '@/components/help-client';
+import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 
 import type { Metadata } from 'next';
 
@@ -17,6 +18,10 @@ export const metadata: Metadata = {
     'Nebraska race data tutorial',
     'equity atlas methodology',
     'Nebraska equity data sources',
+    'Nebraska racial equity data methodology',
+    'Nebraska ACS data methodology',
+    'equity indicator data sources Nebraska',
+    'Nebraska disparity data FAQ',
   ],
   openGraph: {
     title: 'Help Center — Nebraska Equity Atlas',
@@ -39,9 +44,15 @@ export const metadata: Metadata = {
 
 const stats = getHomeStats();
 
+const helpBreadcrumbLd = breadcrumbJsonLd([
+  { name: 'Home', url: 'https://neequityatlas.com' },
+  { name: 'Help Center', url: 'https://neequityatlas.com/help' },
+]);
+
 export default function HelpPage() {
   return (
     <main>
+      <JsonLd data={helpBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Help' }]} />
       <header className="page-header">
         <div className="page-header__inner">

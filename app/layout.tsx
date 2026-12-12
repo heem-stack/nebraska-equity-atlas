@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import GovBanner from '@/components/gov-banner';
@@ -35,22 +35,45 @@ const publicSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://neequityatlas.com'),
   title: {
-    default: 'Nebraska Equity Atlas — Racial Equity Data for Nebraska',
+    default: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
     template: '%s | Nebraska Equity Atlas',
   },
   description:
-    'Explore race and ethnicity equity data across Nebraska ZIP codes, cities, and counties. Free public data on 100+ indicators covering health, economics, education, housing, and social justice disparities by race.',
+    'Nebraska Equity Atlas: free public race and disparity data for Nebraska ZIP codes, cities, and counties. 100+ equity indicators on health, economics, education, housing, and social justice — sourced from ACS, CDC, BLS, HUD, and FBI UCR.',
   keywords: [
+    'Nebraska equity atlas',
     'Nebraska equity data',
     'Nebraska racial equity',
-    'Black Nebraska data',
-    'Nebraska health disparities by race',
-    'Nebraska race statistics',
-    'Nebraska equity atlas',
+    'Nebraska disparity data',
+    'Nebraska racial disparities',
     'racial disparities Nebraska',
-    'Nebraska equity indicators',
-    'Nebraska race data by county',
+    'Nebraska racial gap data',
+    'Nebraska race statistics',
+    'Nebraska race data',
+    'Black Nebraska data',
+    'Black Nebraska statistics',
+    'state of Black Nebraska',
+    'Nebraska health disparities by race',
+    'Nebraska health equity data',
+    'Nebraska infant mortality by race',
+    'Nebraska uninsured rate by race',
+    'Nebraska life expectancy by race',
+    'Nebraska poverty by race',
+    'Nebraska income by race',
+    'Nebraska unemployment by race',
+    'Nebraska economic disparities race',
+    'Nebraska education gap race',
+    'Nebraska graduation rate by race',
+    'Nebraska equity data by county',
+    'Omaha racial equity data',
+    'Lincoln Nebraska race statistics',
+    'Douglas County equity data',
     'equity data Nebraska ZIP code',
+    'Nebraska equity indicators',
+    'Nebraska public data race',
+    'Nebraska ACS race data',
+    'free Nebraska equity data',
+    'Nebraska equity dataset',
   ],
   authors: [{ name: 'PPRP Innovations' }],
   openGraph: {
@@ -58,26 +81,32 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://neequityatlas.com',
     siteName: 'Nebraska Equity Atlas',
-    title: 'Nebraska Equity Atlas — Racial Equity Data for Nebraska',
+    title: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
     description:
-      'Free public race and equity data for Nebraska. Explore 100+ indicators across health, economics, education, housing, and social justice — by ZIP code, city, and county.',
+      'Free public race and disparity data for Nebraska. 100+ indicators across health, economics, education, housing, and social justice — by ZIP code, city, and county. ACS, CDC, BLS, HUD sources.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nebraska Equity Atlas — Racial Equity Data for Nebraska',
+    title: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
     description:
-      'Free public race and equity data for Nebraska. Explore 100+ indicators across health, economics, education, housing, and social justice.',
+      'Free public race and disparity data for Nebraska. 100+ indicators across health, economics, education, housing, and social justice.',
   },
   manifest: '/manifest.json',
-  themeColor: '#005EA2',
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
     },
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#005EA2',
 };
 
 const websiteJsonLd = {
@@ -115,6 +144,32 @@ const websiteJsonLd = {
       },
     },
     {
+      '@type': 'DataCatalog',
+      '@id': 'https://neequityatlas.com/#datacatalog',
+      name: 'Nebraska Equity Atlas Data Catalog',
+      description:
+        'Comprehensive catalog of race-disaggregated equity data for Nebraska — covering health, economics, education, housing, and social justice disparities across ZIP codes, cities, and counties. Sources include U.S. Census ACS, CDC BRFSS, BLS, HUD CHAS, and FBI UCR.',
+      url: 'https://neequityatlas.com',
+      creator: { '@id': 'https://neequityatlas.com/#organization' },
+      spatialCoverage: 'Nebraska, United States',
+      temporalCoverage: '2015/2024',
+      isAccessibleForFree: true,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      keywords: [
+        'Nebraska racial equity',
+        'racial disparities Nebraska',
+        'Nebraska disparity data',
+        'Nebraska race statistics',
+        'health disparities Nebraska',
+        'economic disparities Nebraska',
+        'Nebraska equity indicators',
+        'Black Nebraska data',
+        'Nebraska poverty by race',
+        'Nebraska health equity',
+      ],
+      dataset: [{ '@id': 'https://neequityatlas.com/#dataset' }],
+    },
+    {
       '@type': 'Dataset',
       '@id': 'https://neequityatlas.com/#dataset',
       name: 'Nebraska Equity Atlas Dataset',
@@ -129,12 +184,26 @@ const websiteJsonLd = {
         'health disparities Nebraska',
         'economic disparities Nebraska',
         'Nebraska equity indicators',
+        'Nebraska poverty by race',
+        'Nebraska graduation rate by race',
+        'Nebraska unemployment by race',
       ],
       creator: { '@id': 'https://neequityatlas.com/#organization' },
+      includedInDataCatalog: { '@id': 'https://neequityatlas.com/#datacatalog' },
       spatialCoverage: 'Nebraska, United States',
       temporalCoverage: '2015/2024',
       isAccessibleForFree: true,
       license: 'https://creativecommons.org/licenses/by/4.0/',
+      measurementTechnique: 'U.S. Census American Community Survey, CDC BRFSS, Bureau of Labor Statistics, HUD CHAS, FBI UCR',
+      variableMeasured: [
+        'Poverty rate by race',
+        'Unemployment rate by race',
+        'Uninsured rate by race',
+        'Graduation rate by race',
+        'Infant mortality by race',
+        'Median household income by race',
+        'Housing cost burden by race',
+      ],
       distribution: [
         {
           '@type': 'DataDownload',
