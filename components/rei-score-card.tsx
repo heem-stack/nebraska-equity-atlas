@@ -1,27 +1,241 @@
-import type { IndicatorRow } from '@/lib/types';
+'use client';
 
-function computeScore(rows: IndicatorRow[]): number {
-  if (!rows.length) return 0;
-  const vals = rows.map((r) => r.value).filter((v): v is number => v != null && v > 0);
-  if (!vals.length) return 0;
-  return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+import { useEffect, useState, type CSSProperties } from 'react';
+
+interface ReiEntry {
+  geo_id: string;
+  geo_type: string;
+  rei: number;
+  n_domains: number;
+  domain_scores: Record<string, number>;
+  race_disparity: Record<string, number>;
+  domains: Record<string, { iod: number; n_indicators: number }>;
 }
 
-export default function ReiScoreCard({ geo, rows }: { geo: string; rows: IndicatorRow[] }) {
-  const score = computeScore(rows);
+interface Props {
+  geo: string;
+}
+
+const DOMAIN_LABELS: Record<string, string> = {
+  health: 'Health',
+  economics: 'Economics',
+  education: 'Education',
+  social_justice: 'Social Justice',
+  civic: 'Civic',
+};
+
+const RACE_LABELS: Record<string, string> = {
+  black: 'Black',
+  white: 'White',
+  hispanic: 'Hispanic/Latino',
+  asian: 'Asian',
+  aian: 'AIAN',
+  nhpi: 'NHPI',
+  multiracial: 'Multiracial',
+};
+
+const RACE_COLORS: Record<string, string> = {
+  black: '#1B4F8A',
+  white: '#71767a',
+  hispanic: '#00687D',
+  asian: '#6B4FA2',
+  aian: '#B45309',
+  nhpi: '#1E7A4E',
+  multiracial: '#9B2335',
+};
+
+function normalizeGeo(id: string): string {
+  return id.replace(/^0+/, '').trim();
+}
+
+function reiColor(rei: number): string {
+  if (rei >= 70) return '#00A91C';
+  if (rei >= 50) return '#FDB81E';
+  if (rei >= 30) return '#C05600';
+  return '#D54309';
+}
+
+function reiTier(rei: number): string {
+  if (rei >= 70) return 'Strong equity';
+  if (rei >= 50) return 'Moderate equity';
+  if (rei >= 30) return 'Significant disparity';
+  return 'Severe disparity';
+}
+
+function domainColor(iod: number): string {
+  if (iod <= 10) return '#00A91C';
+  if (iod <= 25) return '#C05600';
+  return '#D54309';
+}
+
+/** SVG arc gauge for 0–100 scale */
+function Gauge({ value, color }: { value: number; color: string }) {
+  const r = 48;
+  const cx = 60;
+  const cy = 60;
+  const startAngle = 210;
+  const sweepAngle = 300;
+  const pct = Math.min(100, Math.max(0, value)) / 100;
+
+  function polar(angle: number, radius: number) {
+    const rad = ((angle - 90) * Math.PI) / 180;
+    return { x: cx + radius * Math.cos(rad), y: cy + radius * Math.sin(rad) };
+  }
+
+  function arcPath(start: number, end: number, rad: number, inner: number) {
+    const s = polar(start, rad);
+    const e = polar(end, rad);
+    const si = polar(start, inner);
+    const ei = polar(end, inner);
+    const large = end - start > 180 ? 1 : 0;
+    return `M ${s.x} ${s.y} A ${rad} ${rad} 0 ${large} 1 ${e.x} ${e.y}
+            L ${ei.x} ${ei.y} A ${inner} ${inner} 0 ${large} 0 ${si.x} ${si.y} Z`;
+  }
+
+  const endAngle = startAngle + sweepAngle * pct;
+  const trackEnd = startAngle + sweepAngle;
+
   return (
-    <div className="rei-score-card">
-      <div>
-        <div className="rei-score-card__score">{score}</div>
-        <div className="rei-score-card__label">Equity Index Score</div>
-      </div>
-      <div className="rei-score-card__info">
-        <h2>{geo || 'Nebraska'}</h2>
-        <p>
-          Composite equity index based on {rows.length} indicator{rows.length !== 1 ? 's' : ''} across
-          economics, health, education, housing, and social justice domains.
-          Higher scores indicate greater equity relative to the state average.
-        </p>
+    <svg viewBox="0 0 120 90" width={120} height={90} aria-hidden>
+      {/* Track */}
+      <path d={arcPath(startAngle, trackEnd, r, r - 12)} fill="#DFE1E2" />
+      {/* Fill */}
+      {pct > 0 && (
+        <path d={arcPath(startAngle, endAngle, r, r - 12)} fill={color} />
+      )}
+      {/* Value text */}
+      <text x={cx} y={cy + 10} textAnchor="middle" fontSize={22} fontWeight={700} fill={color}>
+        {Math.round(value)}
+      </text>
+      <text x={cx} y={cy + 24} textAnchor="middle" fontSize={9} fill="#71767a">
+        / 100
+      </text>
+      {/* Scale labels */}
+      <text x={polar(startAngle, r + 6).x} y={polar(startAngle, r + 6).y} textAnchor="middle" fontSize={7} fill="#71767a">0</text>
+      <text x={polar(trackEnd, r + 6).x} y={polar(trackEnd, r + 6).y} textAnchor="middle" fontSize={7} fill="#71767a">100</text>
+    </svg>
+  );
+}
+
+export default function ReiScoreCard({ geo }: Props) {
+  const [entry, setEntry] = useState<ReiEntry | null>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    fetch('/data/rei_scores.json')
+      .then(r => r.json())
+      .then((data: ReiEntry[]) => {
+        const normGeo = normalizeGeo(geo);
+        const match =
+          data.find(e => e.geo_id === geo) ??
+          data.find(e => normalizeGeo(e.geo_id) === normGeo) ??
+          data.find(e => e.geo_type === 'state');
+        setEntry(match ?? null);
+        setLoaded(true);
+      })
+      .catch(() => setLoaded(true));
+  }, [geo]);
+
+  if (!loaded || !entry) return null;
+
+  const rei = entry.rei;
+  const color = reiColor(rei);
+  const tier = reiTier(rei);
+
+  const domainEntries = Object.entries(entry.domain_scores)
+    .map(([d, iod]) => ({ domain: d, iod, equity: Math.round(100 - iod) }))
+    .sort((a, b) => a.iod - b.iod);
+
+  const raceEntries = Object.entries(entry.race_disparity)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 7);
+  const maxRaceDisp = raceEntries[0]?.[1] ?? 1;
+
+  const panelSt: CSSProperties = {
+    border: '1px solid #DFE1E2',
+    borderRadius: '4px',
+    backgroundColor: '#FFFFFF',
+    padding: '1rem',
+    marginBottom: '1.5rem',
+  };
+
+  const headerSt: CSSProperties = {
+    fontSize: '0.8125rem',
+    fontWeight: 700,
+    color: '#162E51',
+    textTransform: 'uppercase',
+    letterSpacing: '0.05em',
+    marginBottom: '0.75rem',
+  };
+
+  return (
+    <div style={panelSt}>
+      <div style={headerSt}>REI-NE — Race Equity Index for Nebraska</div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+
+        {/* ── Gauge ── */}
+        <div style={{ textAlign: 'center', minWidth: 120 }}>
+          <Gauge value={rei} color={color} />
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color, marginTop: '-0.25rem' }}>
+            {tier}
+          </div>
+          <div style={{ fontSize: '0.625rem', color: '#71767a', marginTop: '0.25rem' }}>
+            100 = perfect equity · {entry.n_domains} domains
+          </div>
+        </div>
+
+        {/* ── Domain bars ── */}
+        <div>
+          <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: '#565C65', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
+            Domain breakdown
+          </div>
+          {domainEntries.map(({ domain, iod, equity }) => (
+            <div key={domain} style={{ marginBottom: '0.4rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
+                <span style={{ color: '#1B1B1B' }}>{DOMAIN_LABELS[domain] ?? domain}</span>
+                <span style={{ color: domainColor(iod), fontWeight: 600 }}>{equity}</span>
+              </div>
+              <div style={{ height: 6, backgroundColor: '#DFE1E2', borderRadius: 3, overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: `${equity}%`, backgroundColor: domainColor(iod), borderRadius: 3 }} />
+              </div>
+            </div>
+          ))}
+          <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.375rem' }}>
+            Equity score per domain (100 = no disparity)
+          </div>
+        </div>
+
+        {/* ── Race disparity ranking ── */}
+        <div>
+          <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: '#565C65', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
+            Group disparity
+          </div>
+          {raceEntries.map(([race, disp]) => (
+            <div key={race} style={{ marginBottom: '0.4rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
+                <span style={{ color: RACE_COLORS[race] ?? '#1B1B1B', fontWeight: 600 }}>
+                  {RACE_LABELS[race] ?? race}
+                </span>
+                <span style={{ color: '#565C65' }}>{disp.toFixed(1)}%</span>
+              </div>
+              <div style={{ height: 6, backgroundColor: '#DFE1E2', borderRadius: 3, overflow: 'hidden' }}>
+                <div
+                  style={{
+                    height: '100%',
+                    width: `${(disp / maxRaceDisp) * 100}%`,
+                    backgroundColor: RACE_COLORS[race] ?? '#71767a',
+                    borderRadius: 3,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+          <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.375rem' }}>
+            Avg deviation from NE mean (higher = more disparity)
+          </div>
+        </div>
+
       </div>
     </div>
   );

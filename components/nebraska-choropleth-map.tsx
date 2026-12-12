@@ -34,12 +34,14 @@ interface Props {
   geo: string;
   /** FIPS code of the selected county (if any) — highlighted with a thicker outline */
   geoId?: string;
+  /** Race/ethnicity code to show ('02' = Black, '01' = White, etc.); defaults to '02' */
+  raceth?: string;
 }
 
 /** R5: MapLibre GL JS choropleth map — Nebraska counties colored by equity indicator values.
  *  Quintile color scale (white → dark red), county hover tooltip, selected county outline.
  *  Fetches from API, falls back to static geo_indicators_county_allrace.json. */
-export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: Props) {
+export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId, raceth = '02' }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredInfo, setHoveredInfo] = useState<{ name: string; value: number | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -205,15 +207,19 @@ export default function NebraskaChoropleths({ indicatorId, geo: _geo, geoId }: P
               raceth?: string | number;
               value: number | null;
             }>;
-            for (const row of staticData) {
-              const id = row.indicator_id ?? row.indicator ?? '';
-              if (id !== indicatorId) continue;
-              const raceth = String(row.raceth ?? '');
-              if (raceth !== '0' && raceth !== '00' && raceth !== 'total' && raceth !== 'all')
-                continue;
-              const fips = row.geo_code_long?.slice(-5);
-              if (fips?.startsWith('31') && row.value != null) {
-                countyRates.set(fips, row.value);
+            // Try the requested race group first; fall back to total/all if no data found
+            const targetRaceths = [raceth, '00', '0', 'total', 'all'];
+            for (const targetRaceth of targetRaceths) {
+              if (countyRates.size > 0) break;
+              for (const row of staticData) {
+                const id = row.indicator_id ?? row.indicator ?? '';
+                if (id !== indicatorId) continue;
+                const rt = String(row.raceth ?? '');
+                if (rt !== targetRaceth) continue;
+                const fips = row.geo_code_long?.slice(-5);
+                if (fips?.startsWith('31') && row.value != null) {
+                  countyRates.set(fips, row.value);
+                }
               }
             }
           } catch {

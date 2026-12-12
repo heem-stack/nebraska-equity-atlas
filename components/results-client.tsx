@@ -13,6 +13,11 @@ const NebraskaChoropleths = dynamic(
   () => import('@/components/nebraska-choropleth-map'),
   { ssr: false },
 );
+
+const ResultsChoroplethMap = dynamic(
+  () => import('@/components/results-choropleth-map'),
+  { ssr: false },
+);
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import {
@@ -23,6 +28,8 @@ import {
   type HP2030Row,
 } from '@/lib/equity-gap';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
+import ReiScoreCard from '@/components/rei-score-card';
+import DisparityMetricsTable from '@/components/disparity-metrics-table';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
@@ -128,8 +135,13 @@ const RACE_ALIASES: Record<string, string> = {
   'aian alone': 'aian',
   'american indian': 'aian',
   'american indian/alaska native': 'aian',
+  'american indian / alaska native': 'aian',
   'native american': 'aian',
   'alaska native': 'aian',
+  // Hispanic with qualifier
+  'hispanic (any race)': 'hispanic',
+  'hispanic or latino (any race)': 'hispanic',
+  'hispanic/latino': 'hispanic',
   // Asian variants (BUG-RACE-NORM-1)
   'asian alone': 'asian',
   'asian or pacific islander': 'asian',
@@ -150,6 +162,13 @@ const RACE_ALIASES: Record<string, string> = {
   'native': 'aian',
   // R6: NE State Average URL slug → 'all' race group
   'ne_state_avg': 'all',
+  // R6-FIX: aggregate/total rows in data files → 'all' (NE State Average reference group)
+  'total': 'all',
+  'tot': 'all',
+  'grand total': 'all',
+  'all races': 'all',
+  'all groups': 'all',
+  'overall total': 'all',
 };
 
 /** Map URL geoType slugs → data geography_level string values */
@@ -326,8 +345,14 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_mortality_allrace.json', domain: 'health' },
   { url: '/data/geo_indicators_economics__occupational_representation.json', domain: 'economics' },
   { url: '/data/geo_indicators_education_crdc_allrace.json', domain: 'education' },
-  // CAN-02: canonical all-race extended export — 24K rows
-  { url: '/data/canonical_extended_allrace.json', domain: 'all' },
+  // CAN-02: canonical all-race extended export — 24K rows; domainFn routes each row to its own domain
+  { url: '/data/canonical_extended_allrace.json', domain: 'all', domainFn: (r: RawRow) => r.domain || 'all' },
+  // R1: gap-fill exports from sobn.duckdb — 80 indicators (economics=16, education=26, health=24, social_justice=11, civic=3) missing from prior JSON files
+  { url: '/data/geo_indicators_economics_r1_allrace.json', domain: 'economics' },
+  { url: '/data/geo_indicators_education_r1_allrace.json', domain: 'education' },
+  { url: '/data/geo_indicators_health_r1_allrace.json', domain: 'health' },
+  { url: '/data/geo_indicators_social_justice_r1_allrace.json', domain: 'social_justice' },
+  { url: '/data/geo_indicators_civic_r1_allrace.json', domain: 'civic_engagement' },
   // R1: ACS all-race ZCTA export — 6 ACS indicators (poverty, unemployment, income, homeownership, education, population) across all races at ZCTA level
   { url: '/data/geo_indicators_acs_allrace_zcta.json', domain: 'economics' },
   // R1: education all-race county export
@@ -355,6 +380,15 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/pipeline_staging/nea_poverty_new_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/nea_wages_missing_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/qwi_analysis.json', domain: 'economics' },
+  // R1: New allrace exports from race_data_* tables — 2026-12-12
+  { url: '/data/geo_indicators_education_allrace_v2.json', domain: 'education' },
+  { url: '/data/geo_indicators_demographics_allrace_v2.json', domain: 'demographics' },
+  { url: '/data/geo_indicators_health_chronic_allrace.json', domain: 'health' },
+  { url: '/data/geo_indicators_infrastructure_allrace.json', domain: 'housing_infrastructure' },
+  { url: '/data/geo_indicators_health_insurance_allrace.json', domain: 'health_insurance' },
+  { url: '/data/geo_indicators_health_behavioral_allrace.json', domain: 'health' },
+  { url: '/data/geo_indicators_justice_allrace_v2.json', domain: 'criminal_justice' },
+  { url: '/data/geo_indicators_civic_allrace.json', domain: 'civic_engagement' },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -946,6 +980,8 @@ function ResultsTable({
   activeRaces,
   raceA,
   raceB,
+  onRowClick,
+  selectedIndicatorId,
 }: {
   rows: PivotRow[];
   sortKey: SortKey;
@@ -955,6 +991,8 @@ function ResultsTable({
   activeRaces: string[];
   raceA: string;
   raceB: string;
+  onRowClick?: (indicatorId: string) => void;
+  selectedIndicatorId?: string | null;
 }) {
   const thBase: CSSProperties = {
     padding: '0.625rem 1rem',
@@ -1095,9 +1133,13 @@ function ResultsTable({
           {paged.map((row, i) => (
             <tr
               key={row.key}
+              onClick={() => onRowClick?.(row.indicator_id)}
               style={{
-                backgroundColor: i % 2 === 0 ? '#FFFFFF' : '#F9F9F9',
+                backgroundColor: selectedIndicatorId === row.indicator_id
+                  ? '#E1F3F8'
+                  : i % 2 === 0 ? '#FFFFFF' : '#F9F9F9',
                 borderBottom: '1px solid #DFE1E2',
+                cursor: onRowClick ? 'pointer' : undefined,
               }}
             >
               <td style={td}>
@@ -1468,21 +1510,26 @@ function normalCDF(z: number): number {
   return z >= 0 ? p : 1 - p;
 }
 
-/** R6: DisparityMetricsPanel — BH-FDR correction at q=0.05.
- *  Computes RR for ALL 7 non-reference races vs NE State Average ('all') per indicator.
- *  SE approximated at 0.3 (conservative for ACS 5-year sub-county estimates). */
+/** R6: DisparityMetricsPanel — Full all-race disparity metrics table.
+ *  Shows RR, RD, PAR% for all 7 non-reference races vs NE State Average ('all').
+ *  Also applies BH-FDR correction at q=0.05 and highlights significant disparities.
+ *  SE approximated at 0.3 (conservative for ACS 5-year sub-county estimates).
+ *  95% CI shown as N/A when SE/n not available from data source. */
 function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
-  type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number };
+  type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number; bhSig: boolean };
+  const [showAll, setShowAll] = useState(false);
 
-  const significant = useMemo(() => {
+  const { allMetrics, sigSet, iodByRow } = useMemo(() => {
     const SE_DEFAULT = 0.3;
-    const REF = 'all'; // NE State Average as reference group
+    const REF = 'all';
     const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF);
 
     const withP: Candidate[] = [];
+    const iodMap = new Map<string, number>();
     for (const row of pRows) {
       const refVal = row.groupValues[REF];
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
+      const validRRs: number[] = [];
       for (const race of compareRaces) {
         const raceVal = row.groupValues[race];
         if (raceVal == null || raceVal <= 0 || row.groupSuppressed[race]) continue;
@@ -1490,12 +1537,17 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
         const lnRR = Math.log(rr);
         const z = Math.abs(lnRR) / SE_DEFAULT;
         const p = 2 * (1 - normalCDF(z));
-        withP.push({ row, race, rr, rateDiff: raceVal - refVal, p });
+        validRRs.push(rr);
+        withP.push({ row, race, rr, rateDiff: raceVal - refVal, p, bhSig: false });
+      }
+      if (validRRs.length > 0) {
+        const meanRR = validRRs.reduce((s, v) => s + v, 0) / validRRs.length;
+        const iod = (validRRs.reduce((s, v) => s + Math.abs(v - meanRR), 0) / validRRs.length) * 100;
+        iodMap.set(row.key, iod);
       }
     }
-    if (withP.length === 0) return [];
 
-    // Benjamini-Hochberg step-up at q=0.05
+    // BH step-up at q=0.05
     withP.sort((a, b) => a.p - b.p);
     const m = withP.length;
     const q = 0.05;
@@ -1503,38 +1555,54 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
     for (let i = 0; i < m; i++) {
       if (withP[i].p <= ((i + 1) / m) * q) maxSig = i;
     }
-    if (maxSig < 0) return [];
-    const threshold = withP[maxSig].p;
-    return withP.filter(x => x.p <= threshold);
+    const threshold = maxSig >= 0 ? withP[maxSig].p : -1;
+    const sigKeys = new Set<string>();
+    const marked = withP.map(c => {
+      const isSig = threshold >= 0 && c.p <= threshold;
+      if (isSig) sigKeys.add(`${c.row.key}|||${c.race}`);
+      return { ...c, bhSig: isSig };
+    });
+    // Sort: significant first, then by worst RR magnitude
+    marked.sort((a, b) => {
+      if (a.bhSig !== b.bhSig) return a.bhSig ? -1 : 1;
+      return Math.abs(Math.log(b.rr)) - Math.abs(Math.log(a.rr));
+    });
+    return { allMetrics: marked, sigSet: sigKeys, iodByRow: iodMap };
   }, [pRows]);
 
-  if (significant.length === 0) return null;
+  if (allMetrics.length === 0) return null;
 
   const RACE_LABELS: Record<string, string> = {
     white: 'White', black: 'Black', hispanic: 'Hispanic',
     asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
   };
 
+  const sigCount = sigSet.size;
+  const displayMetrics = showAll ? allMetrics : allMetrics.slice(0, 20);
+
   return (
     <div
       style={{ border: '1px solid #DFE1E2', borderRadius: '4px', overflow: 'hidden', marginBottom: '1.5rem' }}
-      aria-label="Statistically significant disparities"
+      aria-label="Disparity metrics table"
     >
       <div
         style={{
           padding: '0.75rem 1rem',
-          backgroundColor: '#B50909',
+          backgroundColor: '#162E51',
           color: '#FFFFFF',
           fontWeight: 700,
           fontSize: '0.875rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.5rem',
         }}
       >
-        <span>Statistically Significant Disparities vs NE State Average</span>
+        <span>Disparity Metrics — All Race Groups vs NE State Average</span>
         <span style={{ fontSize: '0.75rem', fontWeight: 400, opacity: 0.9 }}>
-          BH-FDR q=0.05 · {significant.length} disparity{significant.length !== 1 ? 'ies' : ''}
+          {sigCount > 0 ? `${sigCount} BH-FDR significant (q=0.05) · ` : ''}
+          {allMetrics.length} race × indicator pair{allMetrics.length !== 1 ? 's' : ''}
         </span>
       </div>
       <div style={{ overflowX: 'auto' }}>
@@ -1543,49 +1611,78 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
             <tr style={{ backgroundColor: '#DFE1E2' }}>
               <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Indicator</th>
               <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Race Group</th>
-              <th style={{ padding: '0.5rem 1rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Ratio</th>
-              <th style={{ padding: '0.5rem 1rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Diff</th>
-              <th style={{ padding: '0.5rem 1rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>PAR%</th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Ratio</th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Diff</th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>PAR%</th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>IoD</th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}>95% CI</th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}>Sig.</th>
             </tr>
           </thead>
           <tbody>
-            {significant.map(({ row, race, rr, rateDiff }, i) => {
+            {displayMetrics.map(({ row, race, rr, rateDiff, bhSig }, i) => {
               const par = `${(((rr - 1) / rr) * 100).toFixed(1)}%`;
               const rdStr = `${rateDiff >= 0 ? '+' : ''}${rateDiff.toFixed(2)}`;
+              const iod = iodByRow.get(row.key);
+              const iodStr = iod != null ? iod.toFixed(1) : 'N/A';
               const gapTier: PivotRow['gapTier'] =
                 rr > 2.0 ? 'critical' : rr >= 1.5 ? 'moderate' : rr >= 0.9 ? 'low' : 'inverse';
               return (
                 <tr
                   key={`${row.key}|||${race}`}
                   style={{
-                    backgroundColor: i % 2 === 0 ? '#FFFFFF' : '#FFF5F0',
+                    backgroundColor: bhSig
+                      ? (i % 2 === 0 ? '#FFF0F0' : '#FFE8E8')
+                      : (i % 2 === 0 ? '#FFFFFF' : '#F9F9F9'),
                     borderBottom: '1px solid #DFE1E2',
                   }}
                 >
                   <td style={{ padding: '0.5rem 1rem' }}>
                     <span style={{ fontWeight: 500 }}>{row.displayLabel}</span>
-                    <span style={{ display: 'block', fontSize: '0.75rem', color: '#565C65' }}>
+                    <span style={{ display: 'block', fontSize: '0.6875rem', color: '#565C65' }}>
                       {DOMAIN_LABELS[row.domain] ?? row.domain}
                     </span>
                   </td>
-                  <td style={{ padding: '0.5rem 1rem' }}>
+                  <td style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap' }}>
                     {RACE_LABELS[race] ?? race}
                   </td>
-                  <td style={{ padding: '0.5rem 1rem', textAlign: 'right' }}>
+                  <td style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>
                     <EquityBadge ratio={rr} gapTier={gapTier} />
                   </td>
                   <td
                     style={{
-                      padding: '0.5rem 1rem',
+                      padding: '0.5rem 0.75rem',
                       textAlign: 'right',
                       fontVariantNumeric: 'tabular-nums',
+                      whiteSpace: 'nowrap',
                       color: rateDiff < 0 ? '#00A91C' : '#D54309',
                     }}
                   >
                     {rdStr}
                   </td>
-                  <td style={{ padding: '0.5rem 1rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                  <td style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                     {par}
+                  </td>
+                  <td style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: '#565C65' }}>
+                    {iodStr}
+                  </td>
+                  <td style={{ padding: '0.5rem 0.75rem', textAlign: 'center', color: '#565C65', fontSize: '0.75rem' }}>
+                    N/A
+                  </td>
+                  <td style={{ padding: '0.5rem 0.75rem', textAlign: 'center' }}>
+                    {bhSig ? (
+                      <span style={{
+                        display: 'inline-block',
+                        padding: '0.125rem 0.375rem',
+                        borderRadius: '2px',
+                        backgroundColor: '#B50909',
+                        color: '#FFFFFF',
+                        fontSize: '0.6875rem',
+                        fontWeight: 700,
+                      }}>✓ Sig</span>
+                    ) : (
+                      <span style={{ color: '#71767a', fontSize: '0.75rem' }}>—</span>
+                    )}
                   </td>
                 </tr>
               );
@@ -1593,6 +1690,25 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
           </tbody>
         </table>
       </div>
+      {allMetrics.length > 20 && (
+        <div style={{ padding: '0.5rem 1rem', borderTop: '1px solid #DFE1E2', textAlign: 'center' }}>
+          <button
+            type="button"
+            onClick={() => setShowAll(v => !v)}
+            style={{
+              padding: '0.25rem 0.75rem',
+              border: '1px solid #005EA2',
+              borderRadius: '2px',
+              backgroundColor: '#FFFFFF',
+              color: '#005EA2',
+              cursor: 'pointer',
+              fontSize: '0.8125rem',
+            }}
+          >
+            {showAll ? 'Show fewer' : `Show all ${allMetrics.length} pairs`}
+          </button>
+        </div>
+      )}
       <div
         style={{
           padding: '0.375rem 1rem',
@@ -1602,7 +1718,7 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
           borderTop: '1px solid #DFE1E2',
         }}
       >
-        Rate Ratio = race group rate ÷ NE State Average. BH-FDR at q=0.05; SE=0.3 (conservative ACS 5-yr estimate).
+        RR = race ÷ NE State Avg · RD = absolute difference · PAR% = Levin&rsquo;s formula · IoD = Index of Disparity (mean |RR−mean| ×100) · BH-FDR q=0.05, SE=0.30 · 95% CI requires n (not in current data layer).
       </div>
     </div>
   );
@@ -1648,6 +1764,8 @@ export default function ResultsClient({
   const [sortDir, setSortDir] = useState<SortDir>('desc');
   const [viewMode, setViewMode] = useState<ViewMode>('table');
   const [searchText, setSearchText] = useState('');
+  /** R5: tracks which indicator row the user clicked — drives the county choropleth */
+  const [mapIndicatorId, setMapIndicatorId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!geo) {
@@ -1836,6 +1954,27 @@ export default function ResultsClient({
     return [...seen].sort();
   }, [pivotedAll]);
 
+  // ── R4: REI-NE Domain Scores (IoD per domain) — must be before early returns ──
+  const reiDomainScores = useMemo(() => {
+    const byDomain = new Map<string, { iodValues: number[]; criticalCount: number; worstGroups: string[] }>();
+    for (const row of pivotedAll) {
+      const d = row.domain || 'other';
+      if (!byDomain.has(d)) byDomain.set(d, { iodValues: [], criticalCount: 0, worstGroups: [] });
+      const bucket = byDomain.get(d)!;
+      if (row.indexOfDisparity != null && !isNaN(row.indexOfDisparity)) {
+        bucket.iodValues.push(row.indexOfDisparity);
+      }
+      if (row.gapTier === 'critical') bucket.criticalCount++;
+      if (row.worstGroup && row.worstGroup !== 'all') bucket.worstGroups.push(row.worstGroup);
+    }
+    return [...byDomain.entries()].map(([domain, { iodValues, criticalCount, worstGroups }]) => {
+      const avgIoD = iodValues.length > 0 ? iodValues.reduce((s, v) => s + v, 0) / iodValues.length : null;
+      const topWorse = worstGroups.reduce((acc, g) => { acc[g] = (acc[g] ?? 0) + 1; return acc; }, {} as Record<string, number>);
+      const worstGroup = Object.entries(topWorse).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+      return { domain, avgIoD, criticalCount, worstGroup, nIndicators: iodValues.length };
+    }).filter(d => d.nIndicators > 0).sort((a, b) => (b.avgIoD ?? 0) - (a.avgIoD ?? 0));
+  }, [pivotedAll]);
+
   // Domain tab filter applied to pivoted rows
   const pivotFiltered = useMemo(
     () =>
@@ -1935,10 +2074,13 @@ export default function ResultsClient({
 
   return (
     <section style={{ padding: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}>
+      {/* ── R4: REI-NE Score Card (multi-race composite gauge) ── */}
+      <ReiScoreCard geo={geo} />
+
       {/* ── Summary cards ── */}
       <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
         <div style={cardSt}>
-          <div style={cardLblSt}>REI-NE Score</div>
+          <div style={cardLblSt}>Black–White Gap</div>
           <div style={{ ...bigNum, color: gapColor }}>{gapScore != null ? gapScore : '—'}</div>
           <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
             {gapLabel}
@@ -1961,6 +2103,52 @@ export default function ResultsClient({
           </div>
         </div>
       </div>
+
+      {/* ── R4: REI-NE Domain Score Card ── */}
+      {reiDomainScores.length > 0 && (
+        <div style={{ marginBottom: '1.5rem' }}>
+          <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#162E51', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            Race Equity Index — Domain Breakdown
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '0.5rem' }}>
+            {reiDomainScores.map(({ domain, avgIoD, criticalCount, worstGroup, nIndicators }) => {
+              const iodColor = avgIoD == null ? '#71767a' : avgIoD > 25 ? '#D54309' : avgIoD > 10 ? '#C05600' : '#00A91C';
+              const tierLabel = avgIoD == null ? '—' : avgIoD > 25 ? 'High' : avgIoD > 10 ? 'Moderate' : 'Low';
+              return (
+                <div
+                  key={domain}
+                  onClick={() => setActiveDomain(domain)}
+                  style={{
+                    border: `2px solid ${activeDomain === domain ? '#005EA2' : '#DFE1E2'}`,
+                    borderRadius: '4px',
+                    padding: '0.75rem',
+                    backgroundColor: activeDomain === domain ? '#EFF6FB' : '#FFFFFF',
+                    cursor: 'pointer',
+                    transition: 'border-color 0.15s',
+                  }}
+                >
+                  <div style={{ fontSize: '0.6875rem', color: '#565C65', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {DOMAIN_LABELS[domain] ?? domain}
+                  </div>
+                  <div style={{ fontSize: '1.375rem', fontWeight: 700, color: iodColor, lineHeight: 1.1 }}>
+                    {avgIoD != null ? avgIoD.toFixed(1) : '—'}
+                  </div>
+                  <div style={{ fontSize: '0.6875rem', color: iodColor, fontWeight: 600, marginBottom: '0.25rem' }}>{tierLabel} disparity</div>
+                  <div style={{ fontSize: '0.625rem', color: '#71767a' }}>
+                    {nIndicators} indicator{nIndicators !== 1 ? 's' : ''}
+                    {criticalCount > 0 && <span style={{ color: '#D54309', marginLeft: '0.25rem' }}>· {criticalCount} critical</span>}
+                  </div>
+                  {worstGroup && (
+                    <div style={{ fontSize: '0.625rem', color: '#565C65', marginTop: '0.125rem' }}>
+                      Worst: {RACE_DISPLAY_LABELS[worstGroup] ?? worstGroup}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* ── Issue 3: Small population quality warning ── */}
       {smallPopWarning && (
@@ -2141,13 +2329,28 @@ export default function ResultsClient({
         />
       </div>
 
-      {/* R5: Nebraska choropleth map — county-level indicator overview */}
+      {/* R5: Nebraska choropleth map — driven by clicked row or first loaded indicator */}
       {pivotedAll.length > 0 && (
-        <NebraskaChoropleths
-          indicatorId={pivotedAll[0]?.indicator_id ?? 'acs5_2022.poverty_rate'}
-          geo={geoType}
-          geoId={geo}
-        />
+        <div>
+          <p style={{ margin: '0 0 0.25rem', fontSize: '0.75rem', color: '#71767A' }}>
+            Showing map for:{' '}
+            <strong style={{ color: '#162E51' }}>
+              {mapIndicatorId
+                ? (pivotedAll.find(r => r.indicator_id === mapIndicatorId)?.displayLabel ?? mapIndicatorId)
+                : (pivotedAll[0]?.displayLabel ?? 'first indicator')}
+            </strong>
+            {!mapIndicatorId && ' — click any row to update the map'}
+          </p>
+          <ResultsChoroplethMap
+            indicatorId={mapIndicatorId ?? pivotedAll[0]?.indicator_id ?? 'acs5_2022.poverty_rate'}
+            indicatorName={
+              mapIndicatorId
+                ? (pivotedAll.find(r => r.indicator_id === mapIndicatorId)?.displayLabel ?? mapIndicatorId)
+                : (pivotedAll[0]?.displayLabel ?? '')
+            }
+            raceth={raceA}
+          />
+        </div>
       )}
 
       {/* R6: Statistically significant disparities (BH-FDR) */}
@@ -2158,16 +2361,40 @@ export default function ResultsClient({
         {/* Left: table or forest plot */}
         <div style={{ flex: '1 1 580px', minWidth: 0 }}>
           {viewMode === 'table' ? (
-            <ResultsTable
-              rows={pivotFiltered}
-              sortKey={sortKey}
-              sortDir={sortDir}
-              onSort={handleSort}
-              searchText={searchText}
-              activeRaces={activeRaces}
-              raceA={raceA}
-              raceB={raceB}
-            />
+            <>
+              <ResultsTable
+                rows={pivotFiltered}
+                sortKey={sortKey}
+                sortDir={sortDir}
+                onSort={handleSort}
+                searchText={searchText}
+                activeRaces={activeRaces}
+                raceA={raceA}
+                raceB={raceB}
+                onRowClick={id => setMapIndicatorId(id)}
+                selectedIndicatorId={mapIndicatorId}
+              />
+              {/* R6: Per-row disparity drill-down — appears when a table row is clicked */}
+              {mapIndicatorId && (() => {
+                const selectedRow = pivotedAll.find(r => r.indicator_id === mapIndicatorId);
+                return selectedRow ? (
+                  <div
+                    style={{
+                      marginTop: '0.75rem',
+                      padding: '1rem',
+                      border: '2px solid #E1F3F8',
+                      borderRadius: '4px',
+                      backgroundColor: '#FFFFFF',
+                    }}
+                  >
+                    <DisparityMetricsTable
+                      row={selectedRow}
+                      onClose={() => setMapIndicatorId(null)}
+                    />
+                  </div>
+                ) : null;
+              })()}
+            </>
           ) : (
             <ForestPlot rows={pivotFiltered} />
           )}
