@@ -89,13 +89,20 @@ type NewBillJson = {
   bill_id: string; bill_number: string; title: string; description: string;
   state: string; session: string; status: string; url: string;
   last_action: string; last_action_date: string; status_date: string;
-  equity_domain: string; equity_domains: string[]; domain_tags: string[];
+  equity_domain: string; equity_domains: string[] | string; domain_tags: string[] | string;
   equity_keyword: boolean; domain_confidence: number;
   chamber: string; sponsor: string;
 };
 
+function toArr(val: string[] | string | null | undefined): string[] {
+  if (Array.isArray(val)) return val;
+  if (typeof val === 'string' && val) return [val];
+  return [];
+}
+
 function mapNewBill(b: NewBillJson): Bill {
-  const domains = (b.equity_domains?.length ? b.equity_domains : b.domain_tags ?? [])
+  const rawDomains = toArr(b.equity_domains);
+  const domains = (rawDomains.length ? rawDomains : toArr(b.domain_tags))
     .filter((d) => VALID_DOMAINS.has(d));
   return {
     id: b.bill_id,
