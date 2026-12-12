@@ -1,64 +1,188 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { resolveCityToGeographies } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
 
-const RACES = [
-  'Black',
-  'Hispanic',
-  'White',
-  'Asian',
-  'Native American',
-  'Native Hawaiian / Pacific Islander',
-  'Multiracial',
+// S6: 8 race groups including NE State Average (raceth='00')
+const RACES: Array<{ label: string; slug: string }> = [
+  { label: 'Nebraska State Average', slug: 'ne_state_avg' },
+  { label: 'Black / African American', slug: 'black' },
+  { label: 'Hispanic / Latino', slug: 'hispanic' },
+  { label: 'White', slug: 'white' },
+  { label: 'Asian', slug: 'asian' },
+  { label: 'American Indian/Alaska Native', slug: 'aian' },
+  { label: 'Native Hawaiian / Pacific Islander', slug: 'nhpi' },
+  { label: 'Two or More Races', slug: 'multiracial' },
 ];
-const CATEGORIES = ['Economics', 'Education', 'Health', 'Housing', 'Social Justice', 'Criminal Justice', 'Civic', 'Demographics', 'ZIP Code Data', 'Other'];
-const GEO_TYPES = ['ZIP Code (ZCTA)', 'Census Tract', 'County', 'State'];
+const ALL_RACE_SLUGS = RACES.map(r => r.slug);
 
-const RACE_SLUG: Record<string, string> = {
-  'Native American': 'aian',
-  'Native Hawaiian / Pacific Islander': 'nhpi',
-  'Multiracial': 'multiracial',
-};
-const GEO_TYPE_SLUG: Record<string, string> = {
-  'ZIP Code (ZCTA)': 'zcta',
-  'Census Tract': 'census_tract',
-  County: 'county',
-  State: 'state',
-};
+// S3: Full 13-domain taxonomy — ZIP Code Data and Other removed
+const CATEGORIES: Array<{ label: string; slug: string }> = [
+  { label: 'Education', slug: 'education' },
+  { label: 'Health', slug: 'health' },
+  { label: 'Economics', slug: 'economics' },
+  { label: 'Social Justice', slug: 'social_justice' },
+  { label: 'Civic Engagement', slug: 'civic_engagement' },
+  { label: 'Workforce Development', slug: 'workforce_development' },
+  { label: 'Demographics', slug: 'demographics' },
+  { label: 'Social Services', slug: 'social_services' },
+  { label: 'Housing & Infrastructure', slug: 'housing_infrastructure' },
+  { label: 'Criminal Justice', slug: 'criminal_justice' },
+  { label: 'Environmental Health', slug: 'environmental_health' },
+  { label: 'Health Insurance', slug: 'health_insurance' },
+  { label: 'Child & Family Welfare', slug: 'child_family_welfare' },
+];
 
-const DOMAIN_SLUG: Record<string, string> = {
-  Economics: 'economics',
-  Education: 'education',
-  Health: 'health',
-  Housing: 'housing',
-  'Social Justice': 'social_justice',
-  'Criminal Justice': 'criminal_justice',
-  Civic: 'civic',
-  Demographics: 'demographics',
-  'ZIP Code Data': 'zcta',
-  Other: 'other',
-};
+// S7: Added QCT; S4: County listed for sub-selector trigger
+const GEO_TYPES: Array<{ label: string; slug: string }> = [
+  { label: 'Statewide', slug: 'state' },
+  { label: 'County', slug: 'county' },
+  { label: 'City/Place', slug: 'city' },
+  { label: 'ZIP/ZCTA', slug: 'zcta' },
+  { label: 'Census Tract', slug: 'census_tract' },
+  { label: 'Qualified Census Tract (QCT)', slug: 'qct' },
+];
+
+// S5: Funding program options
+const FUNDING_PROGRAMS = [
+  'HUD CDBG',
+  'DOL WIOA',
+  'USDA RCDI',
+  'ARP',
+  'Title I',
+];
+
+// S4: 93 Nebraska counties with FIPS codes
+const NE_COUNTIES: Array<{ name: string; fips: string }> = [
+  { name: 'Adams', fips: '31001' },
+  { name: 'Antelope', fips: '31003' },
+  { name: 'Arthur', fips: '31005' },
+  { name: 'Banner', fips: '31007' },
+  { name: 'Blaine', fips: '31009' },
+  { name: 'Boone', fips: '31011' },
+  { name: 'Box Butte', fips: '31013' },
+  { name: 'Boyd', fips: '31015' },
+  { name: 'Brown', fips: '31017' },
+  { name: 'Buffalo', fips: '31019' },
+  { name: 'Burt', fips: '31021' },
+  { name: 'Butler', fips: '31023' },
+  { name: 'Cass', fips: '31025' },
+  { name: 'Cedar', fips: '31027' },
+  { name: 'Chase', fips: '31029' },
+  { name: 'Cherry', fips: '31031' },
+  { name: 'Cheyenne', fips: '31033' },
+  { name: 'Clay', fips: '31035' },
+  { name: 'Colfax', fips: '31037' },
+  { name: 'Cuming', fips: '31039' },
+  { name: 'Custer', fips: '31041' },
+  { name: 'Dakota', fips: '31043' },
+  { name: 'Dawes', fips: '31045' },
+  { name: 'Dawson', fips: '31047' },
+  { name: 'Deuel', fips: '31049' },
+  { name: 'Dixon', fips: '31051' },
+  { name: 'Dodge', fips: '31053' },
+  { name: 'Douglas', fips: '31055' },
+  { name: 'Dundy', fips: '31057' },
+  { name: 'Fillmore', fips: '31059' },
+  { name: 'Franklin', fips: '31061' },
+  { name: 'Frontier', fips: '31063' },
+  { name: 'Furnas', fips: '31065' },
+  { name: 'Gage', fips: '31067' },
+  { name: 'Garden', fips: '31069' },
+  { name: 'Garfield', fips: '31071' },
+  { name: 'Gosper', fips: '31073' },
+  { name: 'Grant', fips: '31075' },
+  { name: 'Greeley', fips: '31077' },
+  { name: 'Hall', fips: '31079' },
+  { name: 'Hamilton', fips: '31081' },
+  { name: 'Harlan', fips: '31083' },
+  { name: 'Hayes', fips: '31085' },
+  { name: 'Hitchcock', fips: '31087' },
+  { name: 'Holt', fips: '31089' },
+  { name: 'Hooker', fips: '31091' },
+  { name: 'Howard', fips: '31093' },
+  { name: 'Jefferson', fips: '31095' },
+  { name: 'Johnson', fips: '31097' },
+  { name: 'Kearney', fips: '31099' },
+  { name: 'Keith', fips: '31101' },
+  { name: 'Keya Paha', fips: '31103' },
+  { name: 'Kimball', fips: '31105' },
+  { name: 'Knox', fips: '31107' },
+  { name: 'Lancaster', fips: '31109' },
+  { name: 'Lincoln', fips: '31111' },
+  { name: 'Logan', fips: '31113' },
+  { name: 'Loup', fips: '31115' },
+  { name: 'Madison', fips: '31117' },
+  { name: 'McPherson', fips: '31119' },
+  { name: 'Merrick', fips: '31121' },
+  { name: 'Morrill', fips: '31123' },
+  { name: 'Nance', fips: '31125' },
+  { name: 'Nemaha', fips: '31127' },
+  { name: 'Nuckolls', fips: '31129' },
+  { name: 'Otoe', fips: '31131' },
+  { name: 'Pawnee', fips: '31133' },
+  { name: 'Perkins', fips: '31135' },
+  { name: 'Phelps', fips: '31137' },
+  { name: 'Pierce', fips: '31139' },
+  { name: 'Platte', fips: '31141' },
+  { name: 'Polk', fips: '31143' },
+  { name: 'Red Willow', fips: '31145' },
+  { name: 'Richardson', fips: '31147' },
+  { name: 'Rock', fips: '31149' },
+  { name: 'Saline', fips: '31151' },
+  { name: 'Sarpy', fips: '31153' },
+  { name: 'Saunders', fips: '31155' },
+  { name: 'Scotts Bluff', fips: '31157' },
+  { name: 'Seward', fips: '31159' },
+  { name: 'Sheridan', fips: '31161' },
+  { name: 'Sherman', fips: '31163' },
+  { name: 'Sioux', fips: '31165' },
+  { name: 'Stanton', fips: '31167' },
+  { name: 'Thayer', fips: '31169' },
+  { name: 'Thomas', fips: '31171' },
+  { name: 'Thurston', fips: '31173' },
+  { name: 'Valley', fips: '31175' },
+  { name: 'Washington', fips: '31177' },
+  { name: 'Wayne', fips: '31179' },
+  { name: 'Webster', fips: '31181' },
+  { name: 'Wheeler', fips: '31183' },
+  { name: 'York', fips: '31185' },
+];
 
 export default function SearchSidebar() {
   const router = useRouter();
   const params = useSearchParams();
   const [geo, setGeo] = useState('');
   const [zipError, setZipError] = useState<string | null>(null);
+  const [fundingProgram, setFundingProgram] = useState('');
+  // S9: domain count badges
+  const [domainCounts, setDomainCounts] = useState<Record<string, number>>({});
 
-  const races = params.get('races')?.split(',').filter(Boolean) ?? [];
+  // S6: default all 8 races checked when no URL param present
+  const urlRaces = params.get('races')?.split(',').filter(Boolean) ?? [];
+  const races = urlRaces.length > 0 ? urlRaces : ALL_RACE_SLUGS;
+
   const domains = params.get('domains')?.split(',').filter(Boolean) ?? [];
   const geoType = params.get('geoType') ?? '';
+
+  // S9: fetch domain counts for badges (enhancement — silent failure OK)
+  useEffect(() => {
+    fetch('https://data.pprpinnovations.com/api/domains/counts')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && typeof data === 'object') {
+          setDomainCounts(data as Record<string, number>);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const searchNow = () => {
     const q = geo.trim();
     if (!q) return;
 
-    // BUG-M1: validate ZIP codes immediately against known Nebraska ZCTAs to
-    // prevent the 20-second wait caused by fetching all data files for an
-    // unknown ZIP that will match nothing.
     if (/^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
       setZipError(
         `ZIP code ${q} has no equity data in this atlas. Try a Nebraska ZIP like 68104 (Omaha) or 68501 (Lincoln).`,
@@ -67,19 +191,22 @@ export default function SearchSidebar() {
     }
     setZipError(null);
 
-    const resolved = resolveCityToGeographies(q);
-    const raceParam = `races=${races.map((r) => r.toLowerCase()).join(',')}`;
-    const domainParam = `domains=${domains.join(',')}`;
+    // Build race param — omit entirely when all 8 are selected (use Results default)
+    const raceParam = races.length > 0 && races.length < ALL_RACE_SLUGS.length
+      ? `&races=${races.join(',')}`
+      : '';
+    const domainParam = domains.length > 0 ? `&domains=${domains.join(',')}` : '';
     const geoTypeParam = geoType ? `&geoType=${encodeURIComponent(geoType)}` : '';
+    const fundingParam = fundingProgram ? `&fundingProgram=${encodeURIComponent(fundingProgram)}` : '';
+
+    const resolved = resolveCityToGeographies(q);
     let url: string;
     if (resolved.length === 0) {
-      // Unknown input — pass raw, let results page show no data
-      url = `/results?geo=${encodeURIComponent(q)}&${raceParam}&${domainParam}${geoTypeParam}`;
+      url = `/results?geo=${encodeURIComponent(q)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
     } else if (resolved.length === 1) {
-      url = `/results?geo=${encodeURIComponent(resolved[0])}&${raceParam}&${domainParam}${geoTypeParam}`;
+      url = `/results?geo=${encodeURIComponent(resolved[0])}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
     } else {
-      // City resolves to multiple ZCTAs — pass as geos param + city label as geo
-      url = `/results?geo=${encodeURIComponent(q)}&geos=${encodeURIComponent(resolved.join(','))}&${raceParam}&${domainParam}${geoTypeParam}`;
+      url = `/results?geo=${encodeURIComponent(q)}&geos=${encodeURIComponent(resolved.join(','))}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
     }
     router.push(url);
   };
@@ -88,34 +215,52 @@ export default function SearchSidebar() {
     router.replace(`/search?${next.toString()}`, { scroll: false });
   };
 
-  const toggleRace = (val: string) => {
-    const slug = RACE_SLUG[val] ?? val.toLowerCase();
+  const toggleRace = (slug: string) => {
+    const current = urlRaces.length > 0 ? urlRaces : ALL_RACE_SLUGS;
+    const updated = current.includes(slug)
+      ? current.filter(x => x !== slug)
+      : [...current, slug];
     const next = new URLSearchParams(params.toString());
-    const updated = races.includes(slug) ? races.filter((x) => x !== slug) : [...races, slug];
-    if (updated.length) next.set('races', updated.join(','));
-    else next.delete('races');
+    // If all selected, remove param (implicit default)
+    if (updated.length === ALL_RACE_SLUGS.length || updated.length === 0) {
+      next.delete('races');
+    } else {
+      next.set('races', updated.join(','));
+    }
     push(next);
   };
 
-  const toggleDomain = (label: string) => {
-    const slug = DOMAIN_SLUG[label] ?? label.toLowerCase();
+  const toggleDomain = (slug: string) => {
     const next = new URLSearchParams(params.toString());
-    const updated = domains.includes(slug) ? domains.filter((x) => x !== slug) : [...domains, slug];
+    const updated = domains.includes(slug)
+      ? domains.filter(x => x !== slug)
+      : [...domains, slug];
     if (updated.length) next.set('domains', updated.join(','));
     else next.delete('domains');
     push(next);
   };
 
-  const setGeoType = (val: string) => {
-    const slug = GEO_TYPE_SLUG[val] ?? val.toLowerCase();
+  const setGeoTypeSlug = (slug: string) => {
     const next = new URLSearchParams(params.toString());
     if (slug) next.set('geoType', slug);
     else next.delete('geoType');
     push(next);
   };
 
+  // S8: Clear All filters
+  const clearAll = () => {
+    const next = new URLSearchParams();
+    router.replace(`/search?${next.toString()}`, { scroll: false });
+    setGeo('');
+    setZipError(null);
+    setFundingProgram('');
+  };
+
+  const hasFilters = urlRaces.length > 0 || domains.length > 0 || geoType || fundingProgram;
+
   return (
     <aside className="search-sidebar">
+      {/* Geo text input */}
       <div className="sidebar-group">
         <label className="zip-search__label" htmlFor="sidebar-geo-input">
           Enter a ZIP code, city, or county
@@ -126,73 +271,143 @@ export default function SearchSidebar() {
             className="zip-search__input"
             type="text"
             value={geo}
-            onChange={(e) => { setGeo(e.target.value); setZipError(null); }}
-            onKeyDown={(e) => e.key === 'Enter' && searchNow()}
+            onChange={e => { setGeo(e.target.value); setZipError(null); }}
+            onKeyDown={e => e.key === 'Enter' && searchNow()}
             placeholder="e.g. 68104 or Lincoln"
             aria-describedby={zipError ? 'zip-error' : undefined}
           />
         </div>
-        {zipError ? (
+        {zipError && (
           <p
             id="zip-error"
             role="alert"
-            style={{
-              marginTop: '0.375rem',
-              fontSize: '0.8125rem',
-              color: '#D54309',
-              fontWeight: 500,
-            }}
+            style={{ marginTop: '0.375rem', fontSize: '0.8125rem', color: '#D54309', fontWeight: 500 }}
           >
             {zipError}
           </p>
-        ) : null}
+        )}
       </div>
 
+      {/* Geography Type — S7: includes QCT */}
       <div className="sidebar-group">
         <div className="sidebar-group__title">Geography Type</div>
-        {GEO_TYPES.map((g) => (
-          <label key={g} className="sidebar-option">
+        {GEO_TYPES.map(({ label, slug }) => (
+          <label key={slug} className="sidebar-option">
             <input
               type="radio"
-              name="geo"
-              value={g}
-              checked={geoType === (GEO_TYPE_SLUG[g] ?? g.toLowerCase())}
-              onChange={() => setGeoType(g)}
+              name="geo-type"
+              value={slug}
+              checked={geoType === slug}
+              onChange={() => setGeoTypeSlug(slug)}
             />
-            {g}
+            {label}
           </label>
         ))}
       </div>
 
+      {/* S4: County sub-selector — shown only when County geo type active */}
+      {geoType === 'county' && (
+        <div className="sidebar-group">
+          <label className="zip-search__label" htmlFor="county-select">
+            Select a county
+          </label>
+          <select
+            id="county-select"
+            value={geo}
+            onChange={e => { setGeo(e.target.value); setZipError(null); }}
+            style={{
+              width: '100%',
+              padding: '0.375rem 0.75rem',
+              border: '1px solid #A9AEB1',
+              borderRadius: '2px',
+              fontSize: '0.875rem',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <option value="">— Select county —</option>
+            {NE_COUNTIES.map(c => (
+              <option key={c.fips} value={c.fips}>
+                {c.name} County
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {/* S5: Funding Program dropdown */}
+      <div className="sidebar-group">
+        <label className="zip-search__label" htmlFor="funding-select">
+          Funding Program <span style={{ color: '#71767a', fontWeight: 400 }}>(optional)</span>
+        </label>
+        <select
+          id="funding-select"
+          value={fundingProgram}
+          onChange={e => setFundingProgram(e.target.value)}
+          style={{
+            width: '100%',
+            padding: '0.375rem 0.75rem',
+            border: '1px solid #A9AEB1',
+            borderRadius: '2px',
+            fontSize: '0.875rem',
+            backgroundColor: '#FFFFFF',
+          }}
+        >
+          <option value="">— All programs —</option>
+          {FUNDING_PROGRAMS.map(p => (
+            <option key={p} value={p}>{p}</option>
+          ))}
+        </select>
+      </div>
+
+      {/* Race / Ethnicity — S6: 8 options, all checked by default */}
       <div className="sidebar-group">
         <div className="sidebar-group__title">Race / Ethnicity</div>
-        {RACES.map((r) => (
-          <label key={r} className="sidebar-option">
+        {RACES.map(({ label, slug }) => (
+          <label key={slug} className="sidebar-option">
             <input
               type="checkbox"
-              checked={races.includes(RACE_SLUG[r] ?? r.toLowerCase())}
-              onChange={(e) => { e.preventDefault(); toggleRace(r); }}
+              checked={races.includes(slug)}
+              onChange={e => { e.preventDefault(); toggleRace(slug); }}
             />
-            {r}
+            {label}
           </label>
         ))}
       </div>
 
+      {/* Categories — S3: 13 domains, S9: count badges */}
       <div className="sidebar-group">
         <div className="sidebar-group__title">Categories</div>
-        {CATEGORIES.map((c) => (
-          <label key={c} className="sidebar-option">
+        {CATEGORIES.map(({ label, slug }) => (
+          <label key={slug} className="sidebar-option">
             <input
               type="checkbox"
-              checked={domains.includes(DOMAIN_SLUG[c] ?? c.toLowerCase())}
-              onChange={(e) => { e.preventDefault(); toggleDomain(c); }}
+              checked={domains.includes(slug)}
+              onChange={e => { e.preventDefault(); toggleDomain(slug); }}
             />
-            {c}
+            {label}
+            {/* S9: indicator count badge */}
+            {domainCounts[slug] != null && (
+              <span
+                style={{
+                  marginLeft: '0.375rem',
+                  fontSize: '0.6875rem',
+                  backgroundColor: '#E1F3F8',
+                  color: '#005EA2',
+                  borderRadius: '99px',
+                  padding: '0.0625rem 0.375rem',
+                  fontWeight: 600,
+                  verticalAlign: 'middle',
+                }}
+              >
+                {domainCounts[slug]}
+              </span>
+            )}
           </label>
         ))}
       </div>
 
-      <div className="sidebar-group">
+      {/* Action buttons */}
+      <div className="sidebar-group" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <button
           className="zip-search__btn"
           onClick={searchNow}
@@ -201,6 +416,26 @@ export default function SearchSidebar() {
         >
           Search Now
         </button>
+        {/* S8: Clear All Filters — shown only when filters are active */}
+        {hasFilters && (
+          <button
+            type="button"
+            onClick={clearAll}
+            style={{
+              width: '100%',
+              padding: '0.5rem',
+              border: '1px solid #A9AEB1',
+              borderRadius: '2px',
+              backgroundColor: '#FFFFFF',
+              color: '#565C65',
+              cursor: 'pointer',
+              fontSize: '0.875rem',
+              fontWeight: 400,
+            }}
+          >
+            Clear All Filters
+          </button>
+        )}
       </div>
     </aside>
   );

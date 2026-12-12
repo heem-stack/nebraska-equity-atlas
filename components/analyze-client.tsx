@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import DOMPurify from 'dompurify';
 import supplementalData from '@/public/data/analyze_supplemental_data.json';
@@ -9,6 +9,11 @@ import GEO_OPTIONS from '@/public/data/analyze_geo_options.json';
 const ALL_COUNTIES = GEO_OPTIONS.counties;
 import downloadsMeta from '@/public/data/downloads_meta.json';
 import INDICATOR_OPTIONS from '@/public/data/analyze_indicator_options.json';
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell,
+  ResponsiveContainer, ReferenceLine,
+} from 'recharts';
+import { fetchAvailableYears } from '@/lib/api';
 
 const DOMAIN_DISPLAY: Record<string, string> = {
   economics: 'Economics',
@@ -93,6 +98,63 @@ const IND_BENCHMARK: Record<string, string> = {
   'acs5_2024.poverty_rate': 'economics.acs_ne_poverty_rate_black_vs_white_2023',
 };
 
+const RACE_COLORS: Record<string, string> = {
+  'NE State Avg': '#6B7280',
+  'White': '#3B82F6',
+  'Black': '#7C3AED',
+  'Hispanic': '#F59E0B',
+  'Asian': '#10B981',
+  'AIAN': '#EF4444',
+  'NHPI': '#06B6D4',
+  'Multiracial': '#F97316',
+};
+
+const RACE_CODE_TO_LABEL: Record<string, string> = {
+  'B': 'Black', 'BLA': 'Black', 'Black or African American': 'Black',
+  'W': 'White', 'WNH': 'White', 'WHI': 'White', 'W_NH': 'White',
+  'H': 'Hispanic', 'HIS': 'Hispanic', 'Hispanic or Latino': 'Hispanic',
+  'A': 'Asian', 'ASI': 'Asian',
+  'AIA': 'AIAN', 'AIAN': 'AIAN', 'American Indian or Alaska Native': 'AIAN',
+  'NHP': 'NHPI', 'NHPI': 'NHPI', 'NHP_PI': 'NHPI',
+  'MUL': 'Multiracial', 'TOM': 'Multiracial',
+  'TOT': 'NE State Avg', 'total': 'NE State Avg',
+};
+
+type ToolPrimaryCfg = { id: string; label: string; unit: string; hp2030Key?: string };
+
+const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
+  ph1: { id: 'health.allcause_mortality_age_adjusted', label: 'All-Cause Mortality (per 100K)', unit: '/100K', hp2030Key: 'health.life_expectancy_tract_min' },
+  ph2: { id: 'acs5_2024.uninsured', label: 'Uninsured Rate (%)', unit: '%', hp2030Key: 'health.acs_ne_uninsured_black_vs_white_nh_2023' },
+  ph3: { id: 'acs5_2024.uninsured', label: 'Uninsured Rate (%)', unit: '%', hp2030Key: 'health.acs_ne_uninsured_black_vs_white_nh_2023' },
+  ph4: { id: 'acs5_2024.uninsured', label: 'Uninsured Rate (%)', unit: '%', hp2030Key: 'health.acs_ne_uninsured_black_vs_white_nh_2023' },
+  ph5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  up1: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
+  up2: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
+  up3: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  up4: { id: 'acs5_2024.median_home_value', label: 'Median Home Value ($)', unit: '$' },
+  up5: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
+  cp1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cp2: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cp3: { id: 'economics.unemployment_race_epi', label: 'Unemployment Rate (%)', unit: '%' },
+  cp4: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cp5: { id: 'acs5_2024.median_household_income', label: 'Median Household Income ($)', unit: '$' },
+  ec1: { id: 'acs5_2024.median_household_income', label: 'Median Household Income ($)', unit: '$' },
+  ec2: { id: 'economics.unemployment_race_epi', label: 'Unemployment Rate (%)', unit: '%' },
+  ec3: { id: 'economics.hmda_home_purchase_denial_race_2024', label: 'Mortgage Denial Rate (%)', unit: '%' },
+  ec4: { id: 'economics.hmda_home_purchase_denial_race_2024', label: 'Mortgage Denial Rate (%)', unit: '%' },
+  ec5: { id: 'acs5_2024.median_household_income', label: 'Median Household Income ($)', unit: '$' },
+  gw1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  gw2: { id: 'acs5_2024.median_household_income', label: 'Median Household Income ($)', unit: '$' },
+  gw3: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%' },
+  gw4: { id: 'acs5_2024.median_household_income', label: 'Median Household Income ($)', unit: '$' },
+  gw5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cl1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cl2: { id: 'social_justice.juvenile_placement_race_share', label: 'Juvenile Placement Rate (%)', unit: '%' },
+  cl3: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
+  cl4: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cl5: { id: 'social_justice.juvenile_placement_race_share', label: 'Juvenile Placement Rate (%)', unit: '%' },
+};
+
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
 
@@ -114,8 +176,23 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
   const [outputs, setOutputs] = useState<Record<string, string>>({});
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [domain, setDomain] = useState(defaultDomain);
+  const [indSearch, setIndSearch] = useState('');
+  const [selectedGeo, setSelectedGeo] = useState<string>('state');
+  const [selectedGeoId, setSelectedGeoId] = useState<string>('NE');
+  const [chartData, setChartData] = useState<Record<string, Array<{ race_group: string; rate: number }>>>({});
+  const [availableYears, setAvailableYears] = useState<number[]>([2018,2019,2020,2021,2022,2023,2024,2025]);
+  const [selectedYear, setSelectedYear] = useState<number>(2024);
+  useEffect(() => {
+    fetchAvailableYears().then(setAvailableYears).catch(() => {});
+  }, []);
 
-  const canMap = useMemo(() => buildCanMap(data), [data]);
+  const geoFilteredData = useMemo(() => {
+    if (selectedGeoId === 'NE') return data;
+    const filtered = data.filter((r: IndicatorRow) => r.geography_id === selectedGeoId);
+    return filtered.length > 0 ? filtered : data;
+  }, [data, selectedGeoId]);
+
+  const canMap = useMemo(() => buildCanMap(geoFilteredData), [geoFilteredData]);
 
   const realMap = useMemo(() => {
     const map = new Map<string, { black: number | null; white: number | null; rr: number | null }>();
@@ -170,9 +247,60 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
     return null;
   }
 
+  function cvAll(indicatorId: string): Array<{ race_group: string; rate: number }> {
+    const result: Array<{ race_group: string; rate: number }> = [];
+    const seen = new Set<string>();
+    const addRow = (code: string, value: number) => {
+      if (value == null) return;
+      const label = RACE_CODE_TO_LABEL[code] ?? code;
+      if (!seen.has(label)) { seen.add(label); result.push({ race_group: label, rate: value }); }
+    };
+    for (const r of geoFilteredData) {
+      if (r.indicator_id === indicatorId) {
+        const code = (r as IndicatorRow & { race_code?: string }).race_code ?? r.race_group ?? '';
+        if (r.value != null) addRow(code, r.value as number);
+      }
+    }
+    for (const tool of Object.values(toolData)) {
+      for (const ar of tool.allrace) {
+        if (ar.indicator_id === indicatorId) addRow(ar.race_code, ar.value);
+      }
+    }
+    const ORDER = ['NE State Avg', 'Black', 'White', 'Hispanic', 'Asian', 'AIAN', 'NHPI', 'Multiracial'];
+    return result.sort((a, b) => {
+      const ia = ORDER.indexOf(a.race_group); const ib = ORDER.indexOf(b.race_group);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  }
+
   function inp(id: string, def = ''): string { return inputs[id] ?? def; }
   function setInp(id: string, v: string) { setInputs(prev => ({ ...prev, [id]: v })); }
-  function out(id: string, html: string) { setOutputs(prev => ({ ...prev, [id]: html })); }
+  function out(id: string, html: string) {
+    setOutputs(prev => ({ ...prev, [id]: html }));
+    const cfg = TOOL_PRIMARY[id];
+    if (cfg) {
+      const rows = cvAll(cfg.id);
+      if (rows.length >= 2) setChartData(prev => ({ ...prev, [id]: rows }));
+    }
+  }
+
+  function exportCsv(toolId: string, toolTitle: string) {
+    const rows = chartData[toolId];
+    if (!rows?.length) return;
+    const cfg = TOOL_PRIMARY[toolId];
+    const header = 'race_group,rate,year,geo,geo_id,indicator_id';
+    const csvRows = rows.map(r =>
+      '"' + r.race_group + '",' + r.rate + ',2023,"Nebraska statewide","31","' + (cfg?.id ?? '') + '"'
+    );
+    const csv = [header, ...csvRows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = toolId + '-analysis.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 
   // ── PH-1: Premature Death Gap Calculator ──────────────────────────────────
   function runPH1() {
@@ -494,8 +622,8 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
 
   // ── EC-4: Credit Access Disparity (HMDA) ──────────────────────────────────
   function runEC4() {
-    const yr = parseInt(inp('ec4-year', '2024'));
-    const hmda = cv('economics.hmda_home_purchase_denial_race_2024');
+    const yr = selectedYear;
+    const hmda = cv(`economics.hmda_home_purchase_denial_race_${yr}`);
     const homeown = cv('acs5_2024.homeownership');
     if (!hmda) { out('ec4', `<span class="out-placeholder">No HMDA data for ${yr}.</span>`); return; }
     const ratio = hmda.white ? (hmda.black / hmda.white).toFixed(2) : 'N/A';
@@ -787,7 +915,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
     { id:'ph1', domain:'health', badge:'PH-1', color:'ph', title:'Premature Death Gap Calculator', desc:'Compute Black/White YPLL rate from CHR 2025 vs HP2030 benchmark.', onRun:runPH1,
       inputs: <div className="az-field"><label>County</label><select value={inp('ph1-county','Douglas')} onChange={e=>setInp('ph1-county',e.target.value)}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
     { id:'ph2', domain:'health', badge:'PH-2', color:'ph', title:'Health Disparity Screener', desc:'Compare Black vs White rates for any health indicator.', onRun:runPH2,
-      inputs: <div className="az-field"><label>Indicator</label><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)}>{INDICATOR_OPTIONS.indicators.map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></div> },
+      inputs: <div className="az-field"><label>Indicator</label><input type="text" placeholder="Search 380 indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase())).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></div> },
     { id:'ph3', domain:'health', badge:'PH-3', color:'ph', title:'Uninsured Rate Access Panel', desc:'Statewide Black vs White uninsurance and Medicaid enrollment analysis.', onRun:runPH3, inputs:null },
     { id:'ph4', domain:'health', badge:'PH-4', color:'ph', title:'Mental Health Resource Gap', desc:'HPSA shortage areas combined with uninsurance as access barriers.', onRun:runPH4,
       inputs: <div className="az-field"><label>County</label><select value={inp('ph4-county','Douglas')} onChange={e=>setInp('ph4-county',e.target.value)}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
@@ -812,7 +940,7 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
     { id:'ec2', domain:'economics', badge:'EC-2', color:'ec', title:'Labor Market Discrimination Index', desc:'Unemployment ratio and occupational concentration — structural barriers.', onRun:runEC2, inputs:null },
     { id:'ec3', domain:'economics', badge:'EC-3', color:'ec', title:'Business Formation Gap', desc:'Black-owned firms, SBA loan data, and capital access denial rates.', onRun:runEC3, inputs:null },
     { id:'ec4', domain:'economics', badge:'EC-4', color:'ec', title:'Credit Access Disparity (HMDA)', desc:'Mortgage denial rate by year and race — Black vs White.', onRun:runEC4,
-      inputs: <div className="az-field"><label>Year</label><select value={inp('ec4-year','2024')} onChange={e=>setInp('ec4-year',e.target.value)}>{[2025,2024,2023,2022,2021,2020,2019,2018].map(y=><option key={y} value={String(y)}>{y}</option>)}</select></div> },
+      inputs: <div className="az-field"><label>Year</label><select value={String(selectedYear)} onChange={e=>setSelectedYear(Number(e.target.value))}>{[...availableYears].sort((a,b)=>b-a).map(y=><option key={y} value={String(y)}>{y}</option>)}</select></div> },
     { id:'ec5', domain:'economics', badge:'EC-5', color:'ec', title:'Economic Mobility Predictor', desc:'Composite mobility score: income + homeownership + education + employment.', onRun:runEC5,
       inputs: <div className="az-field"><label>Geography</label><select value={inp('ec5-geo','Nebraska statewide')} onChange={e=>setInp('ec5-geo',e.target.value)}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'gw1', domain:'grants', badge:'GW-1', color:'gw', title:'Needs Statement Generator', desc:'Auto-generate a data-driven needs statement by program area.', onRun:runGW1,
@@ -859,6 +987,35 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
 
         {/* Tool grid */}
         <div className="az-main">
+          <div className="az-geo-banner" style={{ display:'flex', alignItems:'center', gap:'var(--space-3)', marginBottom:'var(--space-4)', padding:'var(--space-3) var(--space-4)', background:'var(--g-surface-2,#f3f4f6)', borderRadius:'8px', flexWrap:'wrap' }}>
+            <span style={{ fontWeight:700, fontSize:'0.875rem' }}>Geography:</span>
+            <select
+              value={selectedGeoId}
+              onChange={e => {
+                const val = e.target.value;
+                setSelectedGeoId(val);
+                setSelectedGeo(val === 'NE' ? 'state' : 'county');
+                setOutputs({});
+              }}
+              style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}
+            >
+              <option value="NE">Nebraska (Statewide)</option>
+              {ALL_COUNTIES.map(c => <option key={c.id} value={c.id}>{c.display}</option>)}
+            </select>
+            {selectedGeoId !== 'NE' && (
+              <span style={{ fontSize:'0.8rem', color:'var(--g-ink-light)' }}>
+                County-level data not yet available — showing Nebraska statewide values
+              </span>
+            )}
+            <span style={{ marginLeft:'var(--space-3)', fontWeight:700, fontSize:'0.875rem' }}>Year:</span>
+            <select
+              value={selectedYear}
+              onChange={e => setSelectedYear(Number(e.target.value))}
+              style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}
+            >
+              {[...availableYears].sort((a,b)=>b-a).map(y=><option key={y} value={y}>{y}</option>)}
+            </select>
+          </div>
           <div className="az-tools-header">
             <h2>{DOMAIN_LABELS[domain]}</h2>
             <p style={{ fontSize: '0.875rem', color: 'var(--g-ink-light)', margin: '0 0 var(--space-4)' }}>
@@ -866,23 +1023,95 @@ export default function AnalyzeClient({ data, toolData, zctaGaps, defaultDomain 
             </p>
           </div>
           <div className="az-grid">
-            {visibleTools.map(tool => (
-              <div key={tool.id} className="az-card">
-                <div className="az-head">
-                  <span className={`az-num ${tool.color}`}>{tool.badge} · {domainLabel(tool.domain)}</span>
-                  <h3>{tool.title}</h3>
-                  <p>{tool.desc}</p>
+            {visibleTools.map(tool => {
+              const cfg = TOOL_PRIMARY[tool.id];
+              const rows = chartData[tool.id];
+              const hp2030Entry = cfg?.hp2030Key
+                ? (HP2030_RAW as unknown as Record<string, { target: number; objective_id: string }>)[cfg.hp2030Key] ?? null
+                : null;
+              return (
+                <div key={tool.id} className="az-card">
+                  <div className="az-head">
+                    <span className={`az-num ${tool.color}`}>{tool.badge} · {domainLabel(tool.domain)}</span>
+                    <h3>{tool.title}</h3>
+                    <p>{tool.desc}</p>
+                  </div>
+                  <div className="az-inputs">
+                    {tool.inputs}
+                    <button className="az-run" onClick={tool.onRun}>Run Analysis</button>
+                  </div>
+                  {outputs[tool.id]
+                    ? <div className="az-output" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(outputs[tool.id]) }} />
+                    : <div className="az-output"><span className="out-placeholder">Configure inputs and click Run Analysis.</span></div>
+                  }
+                  {rows && rows.length >= 2 && cfg && (
+                    <div className="az-chart-panel" style={{ marginTop: '8px', borderTop: '1px solid var(--g-rule, #e5e7eb)', paddingTop: '8px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--g-ink-light)' }}>{cfg.label}</span>
+                        <button
+                          onClick={() => exportCsv(tool.id, tool.title)}
+                          style={{ fontSize: '0.72rem', padding: '2px 8px', cursor: 'pointer', border: '1px solid var(--g-ink-light,#9ca3af)', borderRadius: '4px', background: 'transparent', color: 'var(--g-ink)' }}
+                        >
+                          Export CSV
+                        </button>
+                      </div>
+                      <ResponsiveContainer width="100%" height={200}>
+                        <BarChart data={rows} margin={{ top: 4, right: 8, left: 8, bottom: 4 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                          <XAxis dataKey="race_group" tick={{ fontSize: 10 }} interval={0} />
+                          <YAxis tick={{ fontSize: 10 }} />
+                          <Tooltip formatter={(v: number) => [v.toFixed(2) + cfg.unit, cfg.label] as [string, string]} />
+                          <Bar dataKey="rate" radius={[3, 3, 0, 0]}>
+                            {rows.map((entry) => (
+                              <Cell key={entry.race_group} fill={RACE_COLORS[entry.race_group] ?? '#9CA3AF'} />
+                            ))}
+                          </Bar>
+                          {hp2030Entry && (
+                            <ReferenceLine
+                              y={hp2030Entry.target}
+                              stroke="#059669"
+                              strokeDasharray="6 3"
+                              strokeWidth={2}
+                              label={{ value: 'HP2030: ' + hp2030Entry.target + cfg.unit, position: 'insideTopRight', fontSize: 10, fill: '#059669', fontWeight: 600 }}
+                            />
+                          )}
+                        </BarChart>
+                      </ResponsiveContainer>
+                      {(() => {
+                        const ref = rows.find(r => r.race_group === 'NE State Avg');
+                        const refRate = ref?.rate ?? 0;
+                        if (refRate === 0) return null;
+                        const minRate = Math.min(...rows.map(r => r.rate));
+                        const par = (refRate - minRate) / refRate * 100;
+                        const nonRef = rows.filter(r => r.race_group !== 'NE State Avg');
+                        const iod = nonRef.length > 0
+                          ? nonRef.reduce((s, r) => s + Math.abs(r.rate - refRate) / refRate * 100, 0) / nonRef.length
+                          : 0;
+                        return (
+                          <div style={{ marginTop: '8px', paddingTop: '6px', borderTop: '1px dashed var(--g-rule,#e5e7eb)', fontSize: '0.72rem' }}>
+                            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', color: 'var(--g-ink-light)', marginBottom: '4px' }}>
+                              <span><strong>IoD:</strong> {iod.toFixed(1)}%</span>
+                              <span><strong>PAR%:</strong> {par.toFixed(1)}%</span>
+                            </div>
+                            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                              {nonRef.map(r => {
+                                const rd = r.rate - refRate;
+                                const rr = r.rate / refRate;
+                                return (
+                                  <span key={r.race_group} style={{ color: rd > 0 ? '#D54309' : rd < 0 ? '#00A91C' : 'var(--g-ink-light)' }}>
+                                    <strong>{r.race_group}:</strong> RD {rd >= 0 ? '+' : ''}{rd.toFixed(1)}{cfg.unit} · RR {rr.toFixed(2)}x
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  )}
                 </div>
-                <div className="az-inputs">
-                  {tool.inputs}
-                  <button className="az-run" onClick={tool.onRun}>Run Analysis</button>
-                </div>
-                {outputs[tool.id]
-                  ? <div className="az-output" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(outputs[tool.id]) }} />
-                  : <div className="az-output"><span className="out-placeholder">Configure inputs and click Run Analysis.</span></div>
-                }
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

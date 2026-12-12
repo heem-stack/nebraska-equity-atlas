@@ -7,6 +7,12 @@ import {
   useEffect,
   type CSSProperties,
 } from 'react';
+import dynamic from 'next/dynamic';
+
+const NebraskaChoropleths = dynamic(
+  () => import('@/components/nebraska-choropleth-map'),
+  { ssr: false },
+);
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import {
@@ -35,6 +41,48 @@ const DOMAIN_LABELS: Record<string, string> = {
   zcta: 'ZIP Code',
   other: 'Other',
   all: 'All Domains',
+};
+
+/** R10: FIPS → Nebraska county name lookup */
+const NE_COUNTY_FIPS: Record<string, string> = {
+  '31001': 'Adams', '31003': 'Antelope', '31005': 'Arthur', '31007': 'Banner',
+  '31009': 'Blaine', '31011': 'Boone', '31013': 'Box Butte', '31015': 'Boyd',
+  '31017': 'Brown', '31019': 'Buffalo', '31021': 'Burt', '31023': 'Butler',
+  '31025': 'Cass', '31027': 'Cedar', '31029': 'Chase', '31031': 'Cherry',
+  '31033': 'Cheyenne', '31035': 'Clay', '31037': 'Colfax', '31039': 'Cuming',
+  '31041': 'Custer', '31043': 'Dakota', '31045': 'Dawes', '31047': 'Dawson',
+  '31049': 'Deuel', '31051': 'Dixon', '31053': 'Dodge', '31055': 'Douglas',
+  '31057': 'Dundy', '31059': 'Fillmore', '31061': 'Franklin', '31063': 'Frontier',
+  '31065': 'Furnas', '31067': 'Gage', '31069': 'Garden', '31071': 'Garfield',
+  '31073': 'Gosper', '31075': 'Grant', '31077': 'Greeley', '31079': 'Hall',
+  '31081': 'Hamilton', '31083': 'Harlan', '31085': 'Hayes', '31087': 'Hitchcock',
+  '31089': 'Holt', '31091': 'Hooker', '31093': 'Howard', '31095': 'Jefferson',
+  '31097': 'Johnson', '31099': 'Kearney', '31101': 'Keith', '31103': 'Keya Paha',
+  '31105': 'Kimball', '31107': 'Knox', '31109': 'Lancaster', '31111': 'Lincoln',
+  '31113': 'Logan', '31115': 'Loup', '31117': 'Madison', '31119': 'McPherson',
+  '31121': 'Merrick', '31123': 'Morrill', '31125': 'Nance', '31127': 'Nemaha',
+  '31129': 'Nuckolls', '31131': 'Otoe', '31133': 'Pawnee', '31135': 'Perkins',
+  '31137': 'Phelps', '31139': 'Pierce', '31141': 'Platte', '31143': 'Polk',
+  '31145': 'Red Willow', '31147': 'Richardson', '31149': 'Rock', '31151': 'Saline',
+  '31153': 'Sarpy', '31155': 'Saunders', '31157': 'Scotts Bluff', '31159': 'Seward',
+  '31161': 'Sheridan', '31163': 'Sherman', '31165': 'Sioux', '31167': 'Stanton',
+  '31169': 'Thayer', '31171': 'Thomas', '31173': 'Thurston', '31175': 'Valley',
+  '31177': 'Washington', '31179': 'Wayne', '31181': 'Webster', '31183': 'Wheeler',
+  '31185': 'York',
+};
+
+/** R12: Canonical display labels for race group slugs */
+const RACE_DISPLAY_LABELS: Record<string, string> = {
+  'all': 'NE State Avg',
+  'ne_state_avg': 'NE State Avg',
+  'black': 'Black/African American',
+  'white': 'White',
+  'hispanic': 'Hispanic/Latino',
+  'asian': 'Asian',
+  'aian': 'American Indian/Alaska Native',
+  'nhpi': 'Native Hawaiian/Pacific Islander',
+  'multiracial': 'Multiracial',
+  'people_of_color': 'People of Color',
 };
 
 /** Map lowercase data race_labels + URL slugs → canonical race_group keys */
@@ -84,6 +132,8 @@ const RACE_ALIASES: Record<string, string> = {
   'multiple races': 'multiracial',
   // URL slug aliases
   'native': 'aian',
+  // R6: NE State Average URL slug → 'all' race group
+  'ne_state_avg': 'all',
 };
 
 /** Map URL geoType slugs → data geography_level string values */
@@ -160,7 +210,7 @@ export interface PivotRow {
   worstGroup: string | null;
 }
 
-type SortKey = 'displayLabel' | 'domain' | 'blackValue' | 'whiteValue' | 'rateRatio';
+type SortKey = 'displayLabel' | 'domain' | 'blackValue' | 'whiteValue' | 'rateRatio' | 'rateDiff';
 type SortDir = 'asc' | 'desc';
 type ViewMode = 'table' | 'forest';
 
@@ -247,17 +297,18 @@ const ALL_DATA_FILES: FileEntry[] = [
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
-/** Numeric raceth codes from iter.duckdb → canonical slug */
+/** Numeric raceth codes from iter.duckdb → canonical slug — R9: zero-padded variants added */
 const RACETH_CODE_MAP: Record<string, string> = {
   '0': 'all', '00': 'all',
-  '1': 'white',
-  '2': 'black',
-  '3': 'hispanic',
-  '5': 'aian',
-  '6': 'multiracial',
-  '7': 'poc',
-  '8': 'asian',
-  '9': 'nhpi',
+  '1': 'white',  '01': 'white',
+  '2': 'black',  '02': 'black',
+  '3': 'hispanic', '03': 'hispanic',
+  '4': 'asian',  '04': 'asian',
+  '5': 'aian',   '05': 'aian',
+  '6': 'multiracial', '06': 'multiracial',
+  '7': 'people_of_color', '07': 'people_of_color',
+  '8': 'asian',  '08': 'asian',
+  '9': 'nhpi',   '09': 'nhpi',
 };
 
 function normalizeRace(raw: string): string {
@@ -495,9 +546,10 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'whi
       groupSuppressed[slug] = r.suppressed ?? false;
     }
 
-    // Index of Disparity using White as reference (direction-independent: measures
-    // absolute % deviation from White, regardless of which direction is "better")
-    const iod = computeIndexOfDisparity(groupValues, raceB);
+    // Index of Disparity — prefer Nebraska state average ('all') as reference per
+    // AHRQ IoD guidance; fall back to White when 'all' is absent.
+    const ioRef = 'all' in groupValues ? 'all' : raceB;
+    const iod = computeIndexOfDisparity(groupValues, ioRef);
 
     // Worst group relative to reference, direction-adjusted
     const worst = findWorstGroup(groupValues, raceB, direction);
@@ -532,6 +584,7 @@ export function exportToCSV(rows: PivotRow[], geo: string): void {
     'Black Value',
     'White Value',
     'Rate Ratio',
+    'Rate Difference',
     'Equity Gap Tier',
     'Year',
   ];
@@ -544,6 +597,8 @@ export function exportToCSV(rows: PivotRow[], geo: string): void {
       r.blackSuppressed ? '"—"' : (r.blackValue ?? ''),
       r.whiteSuppressed ? '"—"' : (r.whiteValue ?? ''),
       r.rateRatio != null ? r.rateRatio.toFixed(3) : '',
+      r.blackValue != null && r.whiteValue != null && !r.blackSuppressed && !r.whiteSuppressed
+        ? (r.blackValue - r.whiteValue).toFixed(3) : '',
       r.gapTier ?? '',
       r.year > 0 ? r.year : '',
     ].join(',')),
@@ -759,11 +814,11 @@ function RaceGroupSelector({
               cursor: 'pointer',
               fontSize: '0.8125rem',
               fontWeight: 600,
-              textTransform: 'capitalize',
               lineHeight: 1.4,
             }}
           >
-            {race}
+            {/* R12: canonical display label */}
+            {RACE_DISPLAY_LABELS[race] ?? race}
           </button>
         );
       })}
@@ -819,6 +874,10 @@ function ResultsTable({
     fontVariantNumeric: 'tabular-nums',
   };
 
+  // R1: pagination state (20 per page)
+  const PAGE_SIZE = 20;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const visible = useMemo(() => {
     if (!searchText.trim()) return rows;
     const q = searchText.toLowerCase();
@@ -828,6 +887,10 @@ function ResultsTable({
         (DOMAIN_LABELS[r.domain] ?? r.domain).toLowerCase().includes(q),
     );
   }, [rows, searchText]);
+
+  // Reset to page 1 when filter changes
+  const prevVisibleLen = visible.length;
+  useEffect(() => { setCurrentPage(1); }, [prevVisibleLen]);
 
   const sorted = useMemo(() => {
     return [...visible].sort((a, b) => {
@@ -843,6 +906,10 @@ function ResultsTable({
           va = a.blackValue; vb = b.blackValue; break;
         case 'whiteValue':
           va = a.whiteValue; vb = b.whiteValue; break;
+        case 'rateDiff':
+          va = a.blackValue != null && a.whiteValue != null ? a.blackValue - a.whiteValue : null;
+          vb = b.blackValue != null && b.whiteValue != null ? b.blackValue - b.whiteValue : null;
+          break;
         case 'rateRatio':
         default:
           va = a.rateRatio; vb = b.rateRatio; break;
@@ -875,6 +942,11 @@ function ResultsTable({
       <SortIcon active={sortKey === k} dir={sortDir} />
     </th>
   );
+
+  // R1: paginate sorted results
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  const pageClamped = Math.min(currentPage, totalPages);
+  const paged = sorted.slice((pageClamped - 1) * PAGE_SIZE, pageClamped * PAGE_SIZE);
 
   if (sorted.length === 0) {
     return (
@@ -909,12 +981,14 @@ function ResultsTable({
               <span style={{ color: '#71767a' }}>White</span> Value
             </th>
             <Th k="rateRatio" label="Rate Ratio" align="right" />
+            <Th k="rateDiff" label="Rate Diff" align="right" />
+            <th style={{ ...thBase, textAlign: 'right' }} title="Population Attributable Risk %: share of burden attributable to racial disparity">PAR%</th>
             <th style={{ ...thBase, textAlign: 'right' }} title="Index of Disparity: mean deviation from White reference across all racial/ethnic groups (AHRQ IoD)">Overall IoD</th>
             <th style={thBase}>Equity Gap</th>
           </tr>
         </thead>
         <tbody>
-          {sorted.map((row, i) => (
+          {paged.map((row, i) => (
             <tr
               key={row.key}
               style={{
@@ -955,6 +1029,18 @@ function ResultsTable({
               <td style={tdNum}>
                 {row.rateRatio != null ? row.rateRatio.toFixed(2) : '—'}
               </td>
+              {/* R11: Rate Difference = Black − White */}
+              <td style={tdNum}>
+                {row.blackValue != null && row.whiteValue != null && !row.blackSuppressed && !row.whiteSuppressed
+                  ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${(row.blackValue - row.whiteValue).toFixed(2)}`
+                  : '—'}
+              </td>
+              {/* R6: PAR% = ((RR-1)/RR)*100 */}
+              <td style={tdNum}>
+                {row.rateRatio != null && row.rateRatio > 0
+                  ? `${(((row.rateRatio - 1) / row.rateRatio) * 100).toFixed(1)}%`
+                  : '—'}
+              </td>
               <td style={{ ...tdNum, color: row.indexOfDisparity != null && row.indexOfDisparity > 50 ? '#b50909' : row.indexOfDisparity != null && row.indexOfDisparity > 25 ? '#c05600' : '#1b1b1b' }}>
                 {row.indexOfDisparity != null ? `${row.indexOfDisparity.toFixed(1)}%` : '—'}
               </td>
@@ -976,9 +1062,32 @@ function ResultsTable({
           color: '#565C65',
           backgroundColor: '#F0F0F0',
           borderTop: '1px solid #DFE1E2',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '0.5rem',
+          flexWrap: 'wrap',
         }}
       >
-        {sorted.length} of {rows.length} indicator{rows.length !== 1 ? 's' : ''}
+        <span>{sorted.length} of {rows.length} indicator{rows.length !== 1 ? 's' : ''}</span>
+        {/* R1: pagination controls */}
+        {totalPages > 1 && (
+          <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+            <button
+              type="button"
+              disabled={pageClamped <= 1}
+              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              style={{ padding: '0.125rem 0.5rem', cursor: pageClamped <= 1 ? 'default' : 'pointer', opacity: pageClamped <= 1 ? 0.4 : 1 }}
+            >‹ Prev</button>
+            <span>Page {pageClamped} of {totalPages}</span>
+            <button
+              type="button"
+              disabled={pageClamped >= totalPages}
+              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+              style={{ padding: '0.125rem 0.5rem', cursor: pageClamped >= totalPages ? 'default' : 'pointer', opacity: pageClamped >= totalPages ? 0.4 : 1 }}
+            >Next ›</button>
+          </span>
+        )}
       </div>
     </div>
   );
@@ -1283,6 +1392,7 @@ interface Props {
   races: string[];
   domains: string[];
   geoType: string;
+  fundingProgram?: string;
 }
 
 export default function ResultsClient({
@@ -1291,6 +1401,7 @@ export default function ResultsClient({
   races,
   domains: domainFilter,
   geoType,
+  fundingProgram,
 }: Props) {
   const domainKey = domainFilter.join(',');
 
@@ -1394,14 +1505,29 @@ export default function ResultsClient({
 
   const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data), [allGeoRows, hp2030Data]);
 
+  // R4: REI-NE Score from FastAPI
+  const [reiScore, setReiScore] = useState<number | null>(null);
+  useEffect(() => {
+    if (!geo || !geoType) return;
+    fetch(`https://data.pprpinnovations.com/api/rei?geo=${encodeURIComponent(geoType)}&geo_id=${encodeURIComponent(geo)}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && typeof d.score === 'number') setReiScore(d.score); })
+      .catch(() => {});
+  }, [geo, geoType]);
+
   const availableRaces = useMemo(() => {
     const seen = new Set<string>();
     for (const r of rows) {
-      if (r.race_group && r.race_group !== 'overall' && r.race_group !== 'all' && r.race_group !== 'total') {
+      // R3: include 'all' (NE State Avg); exclude only internal 'overall'/'total' aggregates
+      if (r.race_group && r.race_group !== 'overall' && r.race_group !== 'total') {
         seen.add(r.race_group);
       }
     }
-    return [...seen].sort();
+    // R3: sort 'all' (NE State Avg) first, then alphabetical
+    const arr = [...seen].sort();
+    const allIdx = arr.indexOf('all');
+    if (allIdx > 0) { arr.splice(allIdx, 1); arr.unshift('all'); }
+    return arr;
   }, [rows]);
 
   // Derive comparison race pair from active race selector
@@ -1463,7 +1589,6 @@ export default function ResultsClient({
         r =>
           r.race_group &&
           r.race_group !== 'overall' &&
-          r.race_group !== 'all' &&
           r.race_group !== 'total' &&
           (activeRaces.length === 0 || activeRaces.includes(r.race_group)),
       ),
@@ -1608,6 +1733,18 @@ export default function ResultsClient({
             Rate ratio &gt; 2.0×
           </div>
         </div>
+        {/* R4: REI-NE Score card — shown only when API data is available */}
+        {reiScore !== null && (
+          <div style={cardSt}>
+            <div style={cardLblSt}>REI-NE Score</div>
+            <div style={{ ...bigNum, color: reiScore >= 70 ? '#00A91C' : reiScore >= 40 ? '#FDB81E' : '#D54309' }}>
+              {reiScore.toFixed(1)}
+            </div>
+            <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
+              Racial Equity Index (0–100)
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ── Issue 3: Small population quality warning ── */}
@@ -1788,6 +1925,15 @@ export default function ResultsClient({
           }}
         />
       </div>
+
+      {/* R5: Nebraska choropleth map — county-level indicator overview */}
+      {pivotedAll.length > 0 && (
+        <NebraskaChoropleths
+          indicatorId={pivotedAll[0]?.indicator_id ?? 'acs5_2022.poverty_rate'}
+          geo={geoType}
+          geoId={geo}
+        />
+      )}
 
       {/* ── Main content: table/forest + right panel ── */}
       <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>

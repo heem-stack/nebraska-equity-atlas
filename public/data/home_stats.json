@@ -1,9 +1,9 @@
 {
-  "totalIndicators": 380,
-  "totalDomains": 10,
+  "totalIndicators": 512,
+  "totalDomains": 7,
   "totalRaceGroups": 7,
-  "totalGeoUnits": 4535,
-  "totalDataRows": 343586,
+  "totalGeoUnits": 3980,
+  "totalDataRows": 400450,
   "headline_indicators": [],
   "topEquityGaps": [
     {

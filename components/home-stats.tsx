@@ -1,27 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { fetchSummary } from '@/lib/api';
+import type { SummaryResponse } from '@/lib/api';
 
-interface HomeStats {
-  totalIndicators?: number;
-  total_indicators?: number;
-  totalDomains?: number;
-  domains?: number;
-  totalRaceGroups?: number;
-  race_groups?: number;
-  totalGeoUnits?: number;
-  geo_units?: number;
-  headline_indicators?: Array<{
-    indicator_id: string;
-    label: string;
-    domain: string;
-    black: number | null;
-    white: number | null;
-    rate_ratio: number | null;
-    unit: string;
-    vintage?: string;
-  }>;
-}
+type HomeStats = SummaryResponse;
 
 function formatValue(value: number | null, unit: string): string {
   if (value == null) return '—';
@@ -36,18 +19,17 @@ export default function HomeStats() {
   const [stats, setStats] = useState<HomeStats | null>(null);
 
   useEffect(() => {
-    fetch('/data/home_stats.json')
-      .then(r => r.json())
+    fetchSummary('state', 'all')
       .then(setStats)
       .catch(() => null);
   }, []);
 
   if (!stats) return null;
 
-  const totalIndicators = stats.totalIndicators ?? stats.total_indicators ?? 0;
-  const totalDomains = stats.totalDomains ?? stats.domains ?? 0;
-  const totalRaceGroups = stats.totalRaceGroups ?? stats.race_groups ?? 0;
-  const totalGeoUnits = stats.totalGeoUnits ?? stats.geo_units ?? 0;
+  const totalIndicators = stats.total_indicators ?? 0;
+  const totalDomains = stats.domains ?? 0;
+  const totalRaceGroups = stats.race_groups ?? 0;
+  const totalGeoUnits = stats.geo_units ?? 0;
 
   const statTiles = [
     { label: 'Indicators', value: totalIndicators.toLocaleString() },

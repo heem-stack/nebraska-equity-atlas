@@ -45,7 +45,7 @@ function getSuggestions(query: string, crosswalk: GeoEntry[]): GeoEntry[] {
     .slice(0, 8);
 }
 
-const QUICK_PILLS = ['68104', '68107', '68502', '69101', '68901'];
+const QUICK_PILLS = ['68104', '68107', '68502', '68801', '69361'];
 
 export default function ZipSearch() {
   const [val, setVal] = useState('');
@@ -174,7 +174,7 @@ export default function ZipSearch() {
   return (
     <div className="zip-search">
       <label className="zip-search__label" htmlFor="geo-input">
-        Enter a ZIP code, city, or county
+        Enter ZIP, county, city, or indicator
       </label>
       <div className="zip-search__row" style={{ position: 'relative' }}>
         <input
@@ -186,7 +186,7 @@ export default function ZipSearch() {
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder="e.g. 68104 or Lincoln"
+          placeholder="Enter ZIP, county, city, or indicator…"
           autoComplete="off"
           aria-autocomplete="list"
           aria-controls={open ? 'geo-suggestions' : undefined}
@@ -194,7 +194,7 @@ export default function ZipSearch() {
           aria-expanded={open}
         />
         <button className="zip-search__btn" onClick={() => go(resolveGeoId(val))}>
-          Search
+          Explore Data
         </button>
 
         {open && suggestions.length > 0 && (

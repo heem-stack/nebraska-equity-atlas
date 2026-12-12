@@ -5,7 +5,7 @@ import Breadcrumb from '@/components/breadcrumb';
 export const runtime = 'edge';
 
 interface Props {
-  searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string };
+  searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string; fundingProgram?: string };
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -50,7 +50,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default function ResultsPage({ searchParams }: Props) {
-  const { geo = '', geos = '', races = '', domains = '', geoType = '' } = searchParams;
+  const { geo = '', geos = '', races = '', domains = '', geoType = '', fundingProgram = '' } = searchParams;
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
 
   return (
@@ -70,6 +70,7 @@ export default function ResultsPage({ searchParams }: Props) {
         races={races.split(',').filter(Boolean)}
         domains={domains ? domains.split(',').filter(Boolean) : []}
         geoType={geoType}
+        fundingProgram={fundingProgram || undefined}
       />
     </main>
   );

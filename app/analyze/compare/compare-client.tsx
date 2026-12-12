@@ -17,6 +17,13 @@ const DOMAIN_OPTIONS = [
   { value: 'health', label: 'Health' },
   { value: 'housing', label: 'Housing' },
   { value: 'social_justice', label: 'Social Justice' },
+  { value: 'criminal_justice', label: 'Criminal Justice' },
+  { value: 'demographics', label: 'Demographics' },
+  { value: 'civic', label: 'Civic Expansion' },
+  { value: 'infrastructure', label: 'Infrastructure' },
+  { value: 'population', label: 'Population' },
+  { value: 'zcta', label: 'ZCTA / ZIP Geography' },
+  { value: 'other', label: 'Other' },
 ];
 
 interface Props {

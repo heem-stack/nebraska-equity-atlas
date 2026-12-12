@@ -5,6 +5,8 @@ import TopicPills from '@/components/topic-pills';
 
 const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
 const HomeStats = dynamic(() => import('@/components/home-stats'), { ssr: false });
+const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
+const RaceBarChart = dynamic(() => import('@/components/race-bar-chart'), { ssr: false });
 
 export const runtime = 'edge';
 
@@ -95,9 +97,29 @@ export default function Home() {
           </Suspense>
         </section>
 
+        <section style={{ marginTop: '2.5rem' }}>
+          <h2>Nebraska Equity Map</h2>
+          <p style={{ color: '#3d4551', fontSize: '0.95rem', marginBottom: '1rem' }}>
+            County-level equity data. Click a county or ZIP code to explore indicators.
+          </p>
+          <Suspense fallback={<div style={{ height: '420px', background: '#f0f4f8', borderRadius: '4px' }} aria-label="Loading map…" />}>
+            <NebraskaMap />
+          </Suspense>
+        </section>
+
         <Suspense fallback={null}>
           <HomeStats />
         </Suspense>
+
+        <section style={{ marginTop: '2.5rem' }}>
+          <h2>Statewide Snapshot</h2>
+          <p style={{ color: '#3d4551', fontSize: '0.95rem', marginBottom: '1rem' }}>
+            Poverty Rate by race group — Nebraska statewide.
+          </p>
+          <Suspense fallback={null}>
+            <RaceBarChart />
+          </Suspense>
+        </section>
 
         <section style={{ marginTop: '3rem' }}>
           <h2>Explore by topic</h2>

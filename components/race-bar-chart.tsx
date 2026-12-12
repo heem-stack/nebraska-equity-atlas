@@ -1,21 +1,49 @@
-﻿import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
+﻿'use client';
+
+import { useState, useEffect } from 'react';
+import { RACE_COLORS } from '@/lib/types';
+
+const DEFAULT_INDICATOR_ID = 'acs5_2022.poverty_rate';
+
+interface RawRow {
+  indicator_id: string;
+  domain: string;
+  race_group: string;
+  value: number | null;
+}
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;
   return part.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
-import { type IndicatorRow, RACE_COLORS } from '@/lib/types';
-
-const rows = canonicalAllrace as unknown as IndicatorRow[];
 
 export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) {
-  const id = indicatorId ?? rows[0]?.indicator_id ?? '';
-  const slice = rows.filter((r) => r.indicator_id === id);
-  if (!slice.length) return null;
+  const [rows, setRows] = useState<RawRow[]>([]);
 
+  useEffect(() => {
+    fetch('/data/canonical_extended_allrace.json')
+      .then(r => r.json())
+      .then((data: RawRow[]) => setRows(data))
+      .catch(() => null);
+  }, []);
+
+  const id = indicatorId ?? DEFAULT_INDICATOR_ID;
+  const slice = rows.filter((r) => r.indicator_id === id);
+
+  if (!slice.length) {
+    if (rows.length === 0) return null;
+    const fallback = rows[0]?.indicator_id ?? '';
+    const fallbackSlice = rows.filter(r => r.indicator_id === fallback);
+    if (!fallbackSlice.length) return null;
+    return <RaceBarContent slice={fallbackSlice} id={fallback} />;
+  }
+
+  return <RaceBarContent slice={slice} id={id} />;
+}
+
+function RaceBarContent({ slice, id }: { slice: RawRow[]; id: string }) {
   const domain = slice[0]?.domain ?? '';
   const maxVal = Math.max(...slice.map((r) => r.value ?? 0));
-
   const W = 480, H = slice.length * 36 + 40;
   const barMaxW = 280;
 
@@ -45,4 +73,3 @@ export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) 
     </div>
   );
 }
-

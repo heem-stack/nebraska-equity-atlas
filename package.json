@@ -20,7 +20,8 @@
     "maplibre-gl": "^6.21.0",
     "next": "14.2.35",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "recharts": "^2.15.4"
   },
   "devDependencies": {
     "@cloudflare/next-on-pages": "^1.13.16",

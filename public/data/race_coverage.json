@@ -1,0 +1,330 @@
+{
+  "_meta": {
+    "generated": "2026-12-11",
+    "source": "fork10_final_validation + fork_infra_census",
+    "methodology": "52 canonical indicators × 7 race groups. Zero values counted as valid data. +2 infrastructure indicators (INF003, INF006) added 2026-12-11 from Census ACS5 2022.",
+    "total_indicators": 52,
+    "total_race_groups": 7,
+    "total_combos_target": 364,
+    "total_combos_covered": 303,
+    "overall_coverage_pct": 83.2,
+    "infrastructure_note": "CIV005 (vehicle access), INF002 (plumbing), INF007 (health insurance by citizenship) have no race-disaggregated variants in Census ACS5 2022 (B08201, B25047, B27020 have no A-I race suffix tables). Alternative sources needed: HUD CHAS for housing, ACS PUMS microdata for custom tabulations."
+  },
+  "by_race": [
+    {
+      "race_code": "white",
+      "race_label": "White (Non-Hispanic)",
+      "indicators_covered": 47,
+      "indicators_total": 52,
+      "coverage_pct": 90.4,
+      "by_domain": {
+        "civic": {
+          "domain_label": "Civic",
+          "indicators_covered": 1,
+          "indicators_total": 1,
+          "coverage_pct": 100.0
+        },
+        "economics": {
+          "domain_label": "Economics",
+          "indicators_covered": 7,
+          "indicators_total": 7,
+          "coverage_pct": 100.0
+        },
+        "education": {
+          "domain_label": "Education",
+          "indicators_covered": 21,
+          "indicators_total": 23,
+          "coverage_pct": 91.3
+        },
+        "health": {
+          "domain_label": "Health",
+          "indicators_covered": 11,
+          "indicators_total": 14,
+          "coverage_pct": 78.6
+        },
+        "infrastructure": {
+          "domain_label": "Infrastructure",
+          "indicators_covered": 2,
+          "indicators_total": 2,
+          "coverage_pct": 100.0
+        },
+        "social_justice": {
+          "domain_label": "Social Justice",
+          "indicators_covered": 5,
+          "indicators_total": 5,
+          "coverage_pct": 100.0
+        }
+      }
+    },
+    {
+      "race_code": "black",
+      "race_label": "Black or African American",
+      "indicators_covered": 48,
+      "indicators_total": 52,
+      "coverage_pct": 92.3,
+      "by_domain": {
+        "civic": {
+          "domain_label": "Civic",
+          "indicators_covered": 1,
+          "indicators_total": 1,
+          "coverage_pct": 100.0
+        },
+        "economics": {
+          "domain_label": "Economics",
+          "indicators_covered": 7,
+          "indicators_total": 7,
+          "coverage_pct": 100.0
+        },
+        "education": {
+          "domain_label": "Education",
+          "indicators_covered": 21,
+          "indicators_total": 23,
+          "coverage_pct": 91.3
+        },
+        "health": {
+          "domain_label": "Health",
+          "indicators_covered": 12,
+          "indicators_total": 14,
+          "coverage_pct": 85.7
+        },
+        "infrastructure": {
+          "domain_label": "Infrastructure",
+          "indicators_covered": 2,
+          "indicators_total": 2,
+          "coverage_pct": 100.0
+        },
+        "social_justice": {
+          "domain_label": "Social Justice",
+          "indicators_covered": 5,
+          "indicators_total": 5,
+          "coverage_pct": 100.0
+        }
+      }
+    },
+    {
+      "race_code": "hispanic",
+      "race_label": "Hispanic or Latino",
+      "indicators_covered": 47,
+      "indicators_total": 52,
+      "coverage_pct": 90.4,
+      "by_domain": {
+        "civic": {
+          "domain_label": "Civic",
+          "indicators_covered": 1,
+          "indicators_total": 1,
+          "coverage_pct": 100.0
+        },
+        "economics": {
+          "domain_label": "Economics",
+          "indicators_covered": 7,
+          "indicators_total": 7,
+          "coverage_pct": 100.0
+        },
+        "education": {
+          "domain_label": "Education",
+          "indicators_covered": 21,
+          "indicators_total": 23,
+          "coverage_pct": 91.3
+        },
+        "health": {
+          "domain_label": "Health",
+          "indicators_covered": 12,
+          "indicators_total": 14,
+          "coverage_pct": 85.7
+        },
+        "infrastructure": {
+          "domain_label": "Infrastructure",
+          "indicators_covered": 2,
+          "indicators_total": 2,
+          "coverage_pct": 100.0
+        },
+        "social_justice": {
+          "domain_label": "Social Justice",
+          "indicators_covered": 4,
+          "indicators_total": 5,
+          "coverage_pct": 80.0
+        }
+      }
+    },
+    {
+      "race_code": "asian",
+      "race_label": "Asian",
+      "indicators_covered": 44,
+      "indicators_total": 52,
+      "coverage_pct": 84.6,
+      "by_domain": {
+        "civic": {
+          "domain_label": "Civic",
+          "indicators_covered": 1,
+          "indicators_total": 1,
+          "coverage_pct": 100.0
+        },
+        "economics": {
+          "domain_label": "Economics",
+          "indicators_covered": 7,
+          "indicators_total": 7,
+          "coverage_pct": 100.0
+        },
+        "education": {
+          "domain_label": "Education",
+          "indicators_covered": 21,
+          "indicators_total": 23,
+          "coverage_pct": 91.3
+        },
+        "health": {
+          "domain_label": "Health",
+          "indicators_covered": 10,
+          "indicators_total": 14,
+          "coverage_pct": 71.4
+        },
+        "infrastructure": {
+          "domain_label": "Infrastructure",
+          "indicators_covered": 2,
+          "indicators_total": 2,
+          "coverage_pct": 100.0
+        },
+        "social_justice": {
+          "domain_label": "Social Justice",
+          "indicators_covered": 3,
+          "indicators_total": 5,
+          "coverage_pct": 60.0
+        }
+      }
+    },
+    {
+      "race_code": "aian",
+      "race_label": "American Indian / Alaska Native",
+      "indicators_covered": 45,
+      "indicators_total": 52,
+      "coverage_pct": 86.5,
+      "by_domain": {
+        "civic": {
+          "domain_label": "Civic",
+          "indicators_covered": 1,
+          "indicators_total": 1,
+          "coverage_pct": 100.0
+        },
+        "economics": {
+          "domain_label": "Economics",
+          "indicators_covered": 7,
+          "indicators_total": 7,
+          "coverage_pct": 100.0
+        },
+        "education": {
+          "domain_label": "Education",
+          "indicators_covered": 21,
+          "indicators_total": 23,
+          "coverage_pct": 91.3
+        },
+        "health": {
+          "domain_label": "Health",
+          "indicators_covered": 12,
+          "indicators_total": 14,
+          "coverage_pct": 85.7
+        },
+        "infrastructure": {
+          "domain_label": "Infrastructure",
+          "indicators_covered": 2,
+          "indicators_total": 2,
+          "coverage_pct": 100.0
+        },
+        "social_justice": {
+          "domain_label": "Social Justice",
+          "indicators_covered": 2,
+          "indicators_total": 5,
+          "coverage_pct": 40.0
+        }
+      }
+    },
+    {
+      "race_code": "nhpi",
+      "race_label": "Native Hawaiian / Pacific Islander",
+      "indicators_covered": 32,
+      "indicators_total": 52,
+      "coverage_pct": 61.5,
+      "by_domain": {
+        "civic": {
+          "domain_label": "Civic",
+          "indicators_covered": 1,
+          "indicators_total": 1,
+          "coverage_pct": 100.0
+        },
+        "economics": {
+          "domain_label": "Economics",
+          "indicators_covered": 7,
+          "indicators_total": 7,
+          "coverage_pct": 100.0
+        },
+        "education": {
+          "domain_label": "Education",
+          "indicators_covered": 20,
+          "indicators_total": 23,
+          "coverage_pct": 87.0
+        },
+        "health": {
+          "domain_label": "Health",
+          "indicators_covered": 0,
+          "indicators_total": 14,
+          "coverage_pct": 0.0
+        },
+        "infrastructure": {
+          "domain_label": "Infrastructure",
+          "indicators_covered": 2,
+          "indicators_total": 2,
+          "coverage_pct": 100.0
+        },
+        "social_justice": {
+          "domain_label": "Social Justice",
+          "indicators_covered": 2,
+          "indicators_total": 5,
+          "coverage_pct": 40.0
+        }
+      }
+    },
+    {
+      "race_code": "multiracial",
+      "race_label": "Two or More Races",
+      "indicators_covered": 40,
+      "indicators_total": 52,
+      "coverage_pct": 76.9,
+      "by_domain": {
+        "civic": {
+          "domain_label": "Civic",
+          "indicators_covered": 1,
+          "indicators_total": 1,
+          "coverage_pct": 100.0
+        },
+        "economics": {
+          "domain_label": "Economics",
+          "indicators_covered": 6,
+          "indicators_total": 7,
+          "coverage_pct": 85.7
+        },
+        "education": {
+          "domain_label": "Education",
+          "indicators_covered": 21,
+          "indicators_total": 23,
+          "coverage_pct": 91.3
+        },
+        "health": {
+          "domain_label": "Health",
+          "indicators_covered": 10,
+          "indicators_total": 14,
+          "coverage_pct": 71.4
+        },
+        "infrastructure": {
+          "domain_label": "Infrastructure",
+          "indicators_covered": 2,
+          "indicators_total": 2,
+          "coverage_pct": 100.0
+        },
+        "social_justice": {
+          "domain_label": "Social Justice",
+          "indicators_covered": 0,
+          "indicators_total": 5,
+          "coverage_pct": 0.0
+        }
+      }
+    }
+  ]
+}

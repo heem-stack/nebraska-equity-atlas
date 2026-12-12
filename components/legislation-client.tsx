@@ -21,14 +21,21 @@ export interface Bill {
 }
 
 
+// L6/L9: 13 equity domains
 const DOMAIN_LABELS: Record<string, string> = {
   economics: 'Economics',
   education: 'Education',
   health: 'Health',
   housing: 'Housing',
+  criminal_justice: 'Criminal Justice',
+  workforce: 'Workforce',
+  civil_rights: 'Civil Rights',
   social_justice: 'Social Justice',
-  population: 'Population',
   civic: 'Civic',
+  demographics: 'Demographics',
+  infrastructure: 'Infrastructure',
+  social_services: 'Social Services',
+  population: 'Population',
 };
 
 const DOMAIN_COLORS: Record<string, string> = {
@@ -36,9 +43,15 @@ const DOMAIN_COLORS: Record<string, string> = {
   education: '#005ea2',
   health: '#2e8540',
   housing: '#d83933',
-  social_justice: '#8b4513',
-  population: '#4d2c91',
+  criminal_justice: '#8b4513',
+  workforce: '#4d2c91',
+  civil_rights: '#c05600',
+  social_justice: '#5c3317',
   civic: '#e5a000',
+  demographics: '#005ea2',
+  infrastructure: '#3d6b35',
+  social_services: '#6b4c7d',
+  population: '#4d2c91',
 };
 
 const STATUS_COLORS: Record<string, string> = {
@@ -53,8 +66,13 @@ const STATUS_DISPLAY_LABELS: Record<string, string> = {
   'Dead/Failed': 'Failed',
 };
 
-// All possible domain keys — chips are only rendered for domains that appear in actual bill data
-const ALL_DOMAINS = ['economics', 'education', 'health', 'housing', 'social_justice', 'population', 'civic'];
+// L9: 13 domain keys — chips are only rendered for domains that appear in actual bill data
+const ALL_DOMAINS = [
+  'economics', 'education', 'health', 'housing',
+  'criminal_justice', 'workforce', 'civil_rights',
+  'social_justice', 'civic', 'demographics',
+  'infrastructure', 'social_services', 'population',
+];
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
 const STATUS_TABS = [
   { id: '', label: 'All' },
@@ -160,24 +178,19 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
   }
 
   return (
-    <div className="container legislation-layout">
-      {/* Filters sidebar */}
-      <aside className="legislation-sidebar">
-        <div className="legislation-filter-section">
-          <h3 className="legislation-filter-heading">Search Bills</h3>
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Title, number, sponsor…"
-            className="legislation-search-input"
-            aria-label="Search legislation"
-          />
-        </div>
-
-        {/* BUG-L3 fix: availableDomains is data-driven — only shows domains with actual bills */}
-        <div className="legislation-filter-section">
-          <h3 className="legislation-filter-heading">Equity Domain</h3>
+    <div>
+      {/* L1: inline filter bar — replaces sidebar for 3-panel layout */}
+      <div className="legislation-filter-bar">
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search title, number, sponsor…"
+          className="legislation-search-input"
+          aria-label="Search legislation"
+        />
+        {/* L6/L9: data-driven domain chips */}
+        {availableDomains.length > 0 && (
           <div className="legislation-filter-chips">
             {availableDomains.map((d) => (
               <button
@@ -190,46 +203,36 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
                     : {}
                 }
               >
-                {DOMAIN_LABELS[d]}
+                {DOMAIN_LABELS[d] ?? d}
               </button>
             ))}
           </div>
-        </div>
-
-        <div className="legislation-filter-section">
-          <h3 className="legislation-filter-heading">Chamber</h3>
+        )}
+        {availableChambers.length > 1 && (
           <div className="legislation-filter-chips">
-            {availableChambers.length === 0 ? (
-              <span style={{ fontSize: '0.8rem', color: '#71767a' }}>No chamber data</span>
-            ) : (
-              availableChambers.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => toggleChamber(c)}
-                  className={`legislation-chip${chamberFilter.includes(c) ? ' legislation-chip--active' : ''}`}
-                >
-                  {c}
-                </button>
-              ))
-            )}
+            {availableChambers.map((c) => (
+              <button
+                key={c}
+                onClick={() => toggleChamber(c)}
+                className={`legislation-chip${chamberFilter.includes(c) ? ' legislation-chip--active' : ''}`}
+              >
+                {c}
+              </button>
+            ))}
           </div>
-        </div>
-
-        <button
-          onClick={() => {
-            setSearch('');
-            setDomainFilter([]);
-            setChamberFilter([]);
-            setStatusTab('');
-          }}
-          className="legislation-clear-btn"
-        >
-          Clear filters
-        </button>
-      </aside>
+        )}
+        {(search || domainFilter.length > 0 || chamberFilter.length > 0) && (
+          <button
+            onClick={() => { setSearch(''); setDomainFilter([]); setChamberFilter([]); setStatusTab(''); }}
+            className="legislation-clear-btn"
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
 
       {/* Bill list */}
-      <main className="legislation-main">
+      <div className="legislation-main">
         {/* BUG-L0b fix: equity-only toggle */}
         <div
           style={{
@@ -550,7 +553,7 @@ export default function LegislationClient({ bills }: { bills: Bill[] }) {
           </a>
           .
         </p>
-      </main>
+      </div>
     </div>
   );
 }

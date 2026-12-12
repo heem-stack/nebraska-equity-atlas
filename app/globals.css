@@ -801,6 +801,151 @@ footer a { color: rgba(255,255,255,0.8); }
 .legislation-page-ellipsis { padding: var(--space-1) var(--space-2); font-size: 0.85rem; color: var(--g-ink-light); }
 .legislation-main { min-width: 0; }
 
+/* ===== LEGISLATION 3-PANEL LAYOUT (L1) ===== */
+.legislation-three-panel {
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-4);
+  align-items: start;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+@media (max-width: 1200px) {
+  .legislation-three-panel { grid-template-columns: 220px 1fr 220px; }
+}
+@media (max-width: 1024px) {
+  .legislation-three-panel { grid-template-columns: 1fr; }
+  .legislation-panel--left { order: 2; }
+  .legislation-panel--right { order: 3; }
+  .legislation-center { order: 1; }
+}
+.legislation-center { min-width: 0; }
+
+/* Panel shell */
+.legislation-panel {
+  position: sticky;
+  top: var(--space-4);
+  background: var(--g-bg-secondary);
+  border: 1px solid var(--g-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.leg-panel-head {
+  padding: var(--space-3) var(--space-4);
+  background: var(--g-primary-darker);
+  color: #fff;
+}
+.leg-panel-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.leg-panel-sub {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.65);
+  margin-top: 2px;
+}
+.leg-panel-note {
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.68rem;
+  color: var(--g-ink-light);
+  border-top: 1px solid var(--g-border);
+  background: #fff;
+}
+
+/* Equity Gap bars (L4) */
+.leg-gap-bars {
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.leg-gap-bar-item {
+  display: grid;
+  grid-template-columns: 86px 1fr 24px;
+  align-items: center;
+  gap: var(--space-2);
+}
+.leg-gap-bar-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--g-ink-light);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.leg-gap-bar-track {
+  height: 10px;
+  background: var(--g-bg-light);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.leg-gap-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+}
+.leg-gap-bar-val {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--g-ink-light);
+  text-align: right;
+}
+
+/* Representation Gap table (L5) */
+.leg-rep-table {
+  padding: var(--space-2) var(--space-3);
+}
+.leg-rep-header {
+  display: grid;
+  grid-template-columns: 1fr 38px 38px;
+  gap: var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--g-border);
+  margin-bottom: var(--space-1);
+}
+.leg-rep-header span, .leg-rep-group-col, .leg-rep-pct-col {
+  font-size: 0.63rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--g-ink-light);
+}
+.leg-rep-pct-col { text-align: right; }
+.leg-rep-row {
+  display: grid;
+  grid-template-columns: 1fr 38px 38px;
+  gap: var(--space-1);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--g-border);
+}
+.leg-rep-group {
+  font-size: 0.7rem;
+  color: var(--g-ink);
+  line-height: 1.3;
+}
+.leg-rep-pct {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--g-ink-light);
+  text-align: right;
+}
+.leg-rep-gap--under { color: var(--g-error); }
+
+/* Inline filter bar (replaces sidebar) */
+.legislation-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--g-bg-secondary);
+  border: 1px solid var(--g-border);
+  border-radius: var(--radius-md);
+}
+
 /* ===== GRANT BUILDER PAGE ===== */
 .grant-layout {
   display: grid;

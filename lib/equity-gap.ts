@@ -582,6 +582,341 @@ export function computeEquityGapScoreFromRows(
   return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
 }
 
+// ─── 7-Race equity gap: types, constants, and calculations ──────────────────
+
+/**
+ * The nine canonical race/ethnicity groups in the Nebraska Equity Atlas.
+ *
+ * Data sources (iter.duckdb cx__dl_trackc_nea_all_indicators_nebraska_geos_long):
+ *   raceth=1  → white
+ *   raceth=2  → black
+ *   raceth=3  → hispanic  (label: "Latino")
+ *   raceth=4  → other     (unlabeled; ~280 rows; Census "other" category)
+ *   raceth=5  → aian      (label: "Native American")
+ *   raceth=6  → multiracial (label: "Mixed/other")
+ *   raceth=7  → people_of_color (label: "People of color" — PoC aggregate)
+ *   raceth=8  → asian     (label: "Asian American")
+ *   raceth=9  → nhpi      (label: "Pacific Islander")
+ *   raceth=0  → used as the Nebraska state-average reference, not a group
+ *
+ * These match the race_group values in canonical_indicators_raw / canonical_disparities
+ * and the RACE_LABEL_TO_GROUP / RACE_CODE_TO_GROUP maps in lib/data.ts.
+ */
+export type RaceGroup =
+  | 'black'
+  | 'white'
+  | 'hispanic'
+  | 'asian'
+  | 'aian'
+  | 'nhpi'
+  | 'multiracial'
+  | 'people_of_color'
+  | 'other';
+
+/** Ordered list of all 9 race groups. */
+export const RACE_GROUPS: RaceGroup[] = [
+  'black',
+  'white',
+  'hispanic',
+  'asian',
+  'aian',
+  'nhpi',
+  'multiracial',
+  'people_of_color',
+  'other',
+];
+
+/**
+ * CSS color tokens for each race group, matching the design system tokens
+ * (`--race-black`, `--race-white`, etc.) defined in globals.css.
+ */
+export const RACE_COLORS: Record<RaceGroup, string> = {
+  black:            '#1E3A5F',
+  white:            '#6B7280',
+  hispanic:         '#92400E',
+  asian:            '#065F46',
+  aian:             '#7C3D12',
+  nhpi:             '#1E40AF',
+  multiracial:      '#5B21B6',
+  people_of_color:  '#374151',
+  other:            '#9CA3AF',
+};
+
+/** Human-readable labels for each race group. */
+export const RACE_LABELS: Record<RaceGroup, string> = {
+  black:            'Black / African American',
+  white:            'White',
+  hispanic:         'Hispanic / Latino',
+  asian:            'Asian American',
+  aian:             'Native American',
+  nhpi:             'Pacific Islander',
+  multiracial:      'Mixed / Other',
+  people_of_color:  'People of Color',
+  other:            'Other',
+};
+
+/** Per-group equity metrics relative to a reference value. */
+export interface RaceGroupMetrics {
+  /** Rate Ratio: group_rate / ref_rate (flipped for higher_better so >1 = disadvantaged). */
+  rate_ratio: number | null;
+  /** Rate Difference: group_rate − ref_rate (raw units). */
+  rate_difference: number | null;
+  /**
+   * Population Attributable Risk % (Levin's formula):
+   *   PAR% = p(r−1) / [p(r−1)+1] × 100
+   * where p = group population share, r = rate_ratio.
+   * Meaningful only when rate_ratio > 1 (disadvantaged) and p is known.
+   */
+  par_pct: number | null;
+  /** Wilson score 95% CI for the group rate (for proportions only). */
+  wilson_ci: [number, number] | null;
+  /** Equity interpretation given direction. */
+  gap_label: 'disparity' | 'favorable' | 'parity' | null;
+}
+
+/** Full multi-race equity gap result for one indicator × geography. */
+export interface MultiRaceEquityGap {
+  /** Reference used: Nebraska state average preferred; White fallback. */
+  reference_group: 'nebraska_avg' | 'white';
+  reference_value: number | null;
+  direction: IndicatorDirection;
+  by_group: Partial<Record<RaceGroup, RaceGroupMetrics>>;
+  /** Index of Disparity across all groups with valid data (0–100, percent). */
+  index_of_disparity: number | null;
+  /** Between-Group Variance (population-weighted). */
+  between_group_variance: number | null;
+  /** Number of groups with valid (non-null) data included. */
+  valid_group_count: number;
+}
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+
+/**
+ * Wilson score 95% confidence interval for a proportion (0–1 scale).
+ *
+ * Wilson (1927) / Newcombe (1998): preferred over Wald CI for proportions
+ * because it stays within [0, 1] and behaves well near 0 and 1.
+ *
+ * @param p  Observed proportion (0–1)
+ * @param n  Sample size
+ * @param z  z-score for desired confidence level (default 1.96 → 95% CI)
+ */
+export function wilsonCI(p: number, n: number, z = 1.96): [number, number] | null {
+  if (n <= 0 || p < 0 || p > 1) return null;
+  const denom = 1 + (z * z) / n;
+  const centre = (p + (z * z) / (2 * n)) / denom;
+  const spread = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / denom;
+  return [Math.max(0, centre - spread), Math.min(1, centre + spread)];
+}
+
+/**
+ * 95% CI for a 2×2 table Rate Ratio via log method.
+ *   se = sqrt(1/a + 1/b + 1/c + 1/d)
+ *   CI = exp(ln(RR) ± 1.96 × se)
+ *
+ * @param a  Exposed cases
+ * @param b  Exposed non-cases
+ * @param c  Unexposed cases
+ * @param d  Unexposed non-cases
+ */
+export function rateRatioCI(
+  a: number, b: number, c: number, d: number,
+): [number, number] | null {
+  if (a <= 0 || b <= 0 || c <= 0 || d <= 0) return null;
+  const rr = (a / (a + b)) / (c / (c + d));
+  if (rr <= 0) return null;
+  const se = Math.sqrt(1 / a + 1 / b + 1 / c + 1 / d);
+  return [Math.exp(Math.log(rr) - 1.96 * se), Math.exp(Math.log(rr) + 1.96 * se)];
+}
+
+/**
+ * Compute Rate Ratio for a single group vs a reference value.
+ * Returns direction-adjusted ratio so >1 always means the group is disadvantaged.
+ */
+export function computeGroupRateRatio(
+  groupRate: number,
+  refRate: number,
+  direction: IndicatorDirection,
+): number | null {
+  if (refRate === 0) return null;
+  if (direction === 'higher_better') {
+    return groupRate > 0 ? refRate / groupRate : null;
+  }
+  return groupRate / refRate;
+}
+
+/**
+ * Compute Population Attributable Risk % using Levin's formula.
+ *
+ * PAR% = p(r−1) / [p(r−1)+1] × 100
+ *
+ * where p = proportion of total population in the race group,
+ *       r = rate_ratio (must be > 0).
+ */
+export function computePAR(
+  rateRatio: number | null,
+  populationShare: number | null,
+): number | null {
+  if (rateRatio == null || populationShare == null) return null;
+  if (rateRatio <= 0 || populationShare < 0 || populationShare > 1) return null;
+  const numerator = populationShare * (rateRatio - 1);
+  return (numerator / (numerator + 1)) * 100;
+}
+
+/**
+ * Between-Group Variance (BGV) — population-weighted variance of group rates.
+ *
+ * BGV = Σ [ p(g) × (rate(g) − rate_avg)² ]
+ *
+ * where rate_avg is the population-weighted mean of all group rates.
+ */
+export function computeBetweenGroupVariance(
+  groupRates: Partial<Record<RaceGroup, number | null>>,
+  populationShares: Partial<Record<RaceGroup, number | null>>,
+): number | null {
+  const pairs: Array<{ rate: number; share: number }> = [];
+  for (const g of RACE_GROUPS) {
+    const r = groupRates[g];
+    const p = populationShares[g];
+    if (r != null && p != null && p >= 0) {
+      pairs.push({ rate: r, share: p });
+    }
+  }
+  if (pairs.length < 2) return null;
+
+  const totalShare = pairs.reduce((s, p) => s + p.share, 0);
+  if (totalShare === 0) return null;
+
+  const weightedMean = pairs.reduce((s, p) => s + p.rate * (p.share / totalShare), 0);
+  return pairs.reduce(
+    (s, p) => s + (p.share / totalShare) * Math.pow(p.rate - weightedMean, 2),
+    0,
+  );
+}
+
+/**
+ * Benjamini-Hochberg FDR correction.
+ *
+ * @param pValues  Raw p-values for all comparisons
+ * @param fdr      Desired false discovery rate (default 0.05)
+ */
+export function benjaminiHochberg(
+  pValues: number[],
+  fdr = 0.05,
+): Array<{ pValue: number; significant: boolean }> {
+  const m = pValues.length;
+  if (m === 0) return [];
+
+  const indexed = pValues.map((p, i) => ({ p, i })).sort((a, b) => a.p - b.p);
+  const significant = new Array(m).fill(false);
+
+  let lastSig = -1;
+  for (let k = 0; k < m; k++) {
+    if (indexed[k].p <= ((k + 1) / m) * fdr) lastSig = k;
+  }
+  for (let k = 0; k <= lastSig; k++) {
+    significant[indexed[k].i] = true;
+  }
+
+  return pValues.map((p, i) => ({ pValue: p, significant: significant[i] }));
+}
+
+// ─── Main multi-race equity gap computation ───────────────────────────────────
+
+/**
+ * Compute equity gap metrics for all 7 race groups vs a reference.
+ *
+ * Reference selection:
+ *   1. If `nebraskaAvgValue` is provided and non-null, use it as the reference.
+ *   2. Otherwise fall back to the White group value.
+ *
+ * @param groupValues       Map of race group → observed rate (may be null)
+ * @param direction         Whether higher or lower values are better
+ * @param nebraskaAvgValue  Nebraska state average (preferred reference)
+ * @param populationShares  Optional: map of race group → share of total population (0–1)
+ */
+export function computeMultiRaceEquityGap(
+  groupValues: Partial<Record<RaceGroup, number | null>>,
+  direction: IndicatorDirection,
+  nebraskaAvgValue?: number | null,
+  populationShares?: Partial<Record<RaceGroup, number | null>>,
+): MultiRaceEquityGap {
+  const whiteValue = groupValues['white'] ?? null;
+  const refValue: number | null =
+    nebraskaAvgValue != null ? nebraskaAvgValue : whiteValue;
+  const reference_group: 'nebraska_avg' | 'white' =
+    nebraskaAvgValue != null ? 'nebraska_avg' : 'white';
+
+  const by_group: Partial<Record<RaceGroup, RaceGroupMetrics>> = {};
+  let valid_group_count = 0;
+
+  for (const group of RACE_GROUPS) {
+    const gVal = groupValues[group];
+    if (gVal == null || refValue == null) continue;
+
+    valid_group_count++;
+
+    const rate_ratio = computeGroupRateRatio(gVal, refValue, direction);
+    const rate_difference = gVal - refValue;
+    const pShare = populationShares?.[group] ?? null;
+    const par_pct = computePAR(rate_ratio, pShare);
+
+    let gap_label: RaceGroupMetrics['gap_label'];
+    if (direction === 'neutral') {
+      gap_label = null;
+    } else if (rate_ratio != null) {
+      if (rate_ratio > 1.0) gap_label = 'disparity';
+      else if (rate_ratio < 1.0) gap_label = 'favorable';
+      else gap_label = 'parity';
+    } else {
+      if (direction === 'lower_better') {
+        gap_label = rate_difference > 0 ? 'disparity' : rate_difference < 0 ? 'favorable' : 'parity';
+      } else {
+        gap_label = rate_difference < 0 ? 'disparity' : rate_difference > 0 ? 'favorable' : 'parity';
+      }
+    }
+
+    by_group[group] = { rate_ratio, rate_difference, par_pct, wilson_ci: null, gap_label };
+  }
+
+  // Build IoD input: use a sentinel '__ref__' key when reference is Nebraska avg
+  const iodInput: Record<string, number | null> = {};
+  if (reference_group === 'nebraska_avg') {
+    iodInput['__ref__'] = refValue;
+    for (const g of RACE_GROUPS) {
+      const v = groupValues[g];
+      if (v != null) iodInput[g] = v;
+    }
+  } else {
+    for (const g of RACE_GROUPS) {
+      const v = groupValues[g];
+      if (v != null) iodInput[g] = v;
+    }
+  }
+
+  const index_of_disparity = refValue != null
+    ? computeIndexOfDisparity(
+        iodInput,
+        reference_group === 'nebraska_avg' ? '__ref__' : 'white',
+      )
+    : null;
+
+  const between_group_variance =
+    populationShares != null
+      ? computeBetweenGroupVariance(groupValues, populationShares)
+      : null;
+
+  return {
+    reference_group,
+    reference_value: refValue,
+    direction,
+    by_group,
+    index_of_disparity,
+    between_group_variance,
+    valid_group_count,
+  };
+}
+
 // ─── Equity gap score interpretation ────────────────────────────────────────
 
 export interface ScoreInterpretation {
