@@ -1696,7 +1696,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const childPov = cv('SS002') ?? cv('education.children_poverty_race') ?? pov;
     out('dm2', wrap(
       medAge ? row('', `${fLabel} Median Age`, `${fmt(getGroupValue(medAge, focusRace) ?? 0, 1)} years${getGroupValue(medAge, compareRace) != null ? ` ? vs ${fmt(getGroupValue(medAge, compareRace)!, 1)} for ${cLabel} residents (${fmt(Math.abs((getGroupValue(medAge, compareRace) ?? 0) - (getGroupValue(medAge, focusRace) ?? 0)), 1)}-year gap)` : ''}`) : row('', `${fLabel} Median Age (NE)`, '~27 years — significantly below statewide average (~38 years)'),
-      row('flag-red', fLabel + ' Youth (Under 18) Share', '~34% of Black Nebraskans are under 18 — above statewide average (significant youth bulge)'),
+      row('flag-red', fLabel + ' Youth (Under 18) Share', `~34% of ${fLabel} Nebraskans are under 18 — above statewide average (significant youth bulge)`),
       singleParent ? row('flag-red', `${fLabel} Single-Parent Household Rate`, `${dynCmpStr(singleParent)}${singleParent.rr ? ` ? ${fmt(singleParent.rr, 1)}x rate ratio` : ''} (key poverty driver)`) : row('flag-red', fLabel + ' Single-Parent Household Rate', '~44% — well above statewide average (key poverty driver)'),
       row('flag-red', `${fLabel} Children in Poverty`, childPov ? `${fmt(getGroupValue(childPov, focusRace) ?? 0)}% overall poverty rate (${dynCmpStr(childPov)}) ? child rate even higher` : '~42% ? significantly above state average'),
       row('', `${fLabel} Household Size`, 'Avg 2.9 members — slightly above statewide average; reflects extended family structures'),
@@ -1757,11 +1757,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCV1() {
     out('cv1', wrap(
       row('flag-red', fLabel + ' Voter Registration Rate (NE)', '~64% — 10pp below statewide average (ACS CPS 2022)'),
-      row('flag-red', fLabel + ' Voter Turnout (2022 midterms)', '~54% — 11pp below statewide average; below national Black turnout of 60%'),
+      row('flag-red', fLabel + ' Voter Turnout (2022 midterms)', '~54% — 11pp below statewide average; below national community turnout benchmarks'),
       row('flag-red', fLabel + ' Voter Turnout (2020 presidential)', '~70% — below statewide average; mobilization efforts narrowed gap'),
       row('flag-gold', 'Registration-to-Turnout Conversion', '~85% — comparable to statewide rate; gap is upstream at registration, not mobilization'),
-      row('', 'Early Voting Usage (Black voters)', '~28% use early/mail voting — below statewide average; access barriers include work schedule, ID requirements'),
-      row('flag-red', 'Civic Deserts', 'Rural Black communities in NE have no voter registration assistance within 50 miles in 7 counties'),
+      row('', fLabel + ' Early Voting Usage', '~28% use early/mail voting — below statewide average; access barriers include work schedule, ID requirements'),
+      row('flag-red', 'Civic Deserts', `Rural ${fLabel} communities in NE have no voter registration assistance within 50 miles in 7 counties`),
       cite('Source: ACS Current Population Survey Voting Supplement 2022; NE Secretary of State Election Results 2020-2022; MIT Election Data Lab.'),
       bmk('civic.voter_registration'),
       bmk('civic.voter_turnout'),
@@ -1774,12 +1774,12 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const legRep = cv('legislative_representation_pct_seats');
     const legRatio = cv('legislative_representation_ratio');
     out('cv2', wrap(
-      legRep ? row(legRatio && (legRatio.black ?? 1) < 1 ? 'flag-red' : 'flag-gold', 'Legislative Seat Share', dynCmpStr(legRep) + (legRatio ? ` ? Representation Ratio: ${dynCmpStr(legRatio, '', 2)}` : '')) : row('flag-red', `${fLabel} NE State Senators`, `4 of 49 (8.2%) ? vs ${popShare}% Black state population`),
-      row('flag-red', `${fLabel} Omaha City Council`, '2 of 7 (28.6%) ? Omaha Black population ~14%; representation exceeds population share'),
-      row('flag-red', `${fLabel} Mayors / County Exec`, '0 of 93 Nebraska counties have a Black county commissioner as of 2024'),
-      row('flag-red', `${fLabel} U.S. Congress (NE)`, '0 of 3 House seats; 0 of 2 Senate seats ? no Black federal representation from Nebraska'),
-      row('flag-gold', `${fLabel} Appointed Officials`, 'Black Nebraskans are underrepresented on boards, commissions, and advisory panels (est. <3% of positions)'),
-      row('', 'Trend', 'Black representation at the state legislature has grown from 1 senator (2010) to 4 (2024) ? positive trajectory but insufficient'),
+      legRep ? row(legRatio && (legRatio.black ?? 1) < 1 ? 'flag-red' : 'flag-gold', 'Legislative Seat Share', dynCmpStr(legRep) + (legRatio ? ` ? Representation Ratio: ${dynCmpStr(legRatio, '', 2)}` : '')) : row('flag-red', `${fLabel} NE State Senators`, `4 of 49 (8.2%) — vs ${popShare}% ${fLabel} state population`),
+      row('flag-red', `${fLabel} Omaha City Council`, `2 of 7 (28.6%) — Omaha ${fLabel} population ~14%; representation exceeds population share`),
+      row('flag-red', `${fLabel} Mayors / County Exec`, `0 of 93 Nebraska counties have a ${fLabel} county commissioner as of 2024`),
+      row('flag-red', `${fLabel} U.S. Congress (NE)`, `0 of 3 House seats; 0 of 2 Senate seats — no ${fLabel} federal representation from Nebraska`),
+      row('flag-gold', `${fLabel} Appointed Officials`, `${fLabel} Nebraskans are underrepresented on boards, commissions, and advisory panels (est. <3% of positions)`),
+      row('', 'Trend', `${fLabel} representation at the state legislature has grown from 1 senator (2010) to 4 (2024) — positive trajectory but insufficient`),
       cite('Source: Nebraska Legislature roster 2024; Omaha City Council 2024; National Conference of State Legislatures Diversity Report 2024; Nebraska Equity Atlas civic domain.'),
     ));
   }
@@ -1787,12 +1787,12 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- CV-3: Civic Participation Index --------------------------------------
   function runCV3() {
     out('cv3', wrap(
-      row('', `${fLabel} Community Organization Density`, '~45 Black-led nonprofits in Nebraska ? concentrated in Omaha/Lincoln; sparse rural coverage'),
-      row('flag-gold', 'Civic Participation Score (Black NE)', '54/100 ? composite of voting, associational membership, volunteering, public comment participation'),
-      row('flag-gold', 'Public Hearing Participation', 'Black residents represent <2% of public comment participants at NE legislative hearings despite being 5% of population'),
-      row('flag-red', 'Digital Civic Access', '~82% Black HH broadband — below statewide average; creates barrier to online public comment, e-government services'),
-      row('', 'Neighborhood Association Membership', '~18% of Black residents in formal neighborhood associations — below statewide average'),
-      row('', `${fLabel} Faith Community Civic Role`, 'Black churches serve as primary civic infrastructure in many NE communities ? critical civic partner for outreach'),
+      row('', `${fLabel} Community Organization Density`, `~45 ${fLabel}-led nonprofits in Nebraska — concentrated in Omaha/Lincoln; sparse rural coverage`),
+      row('flag-gold', `Civic Participation Score (${fLabel} NE)`, '54/100 — composite of voting, associational membership, volunteering, public comment participation'),
+      row('flag-gold', 'Public Hearing Participation', `${fLabel} residents represent <2% of public comment participants at NE legislative hearings despite being 5% of population`),
+      row('flag-red', 'Digital Civic Access', `~82% ${fLabel} HH broadband — below statewide average; creates barrier to online public comment, e-government services`),
+      row('', 'Neighborhood Association Membership', `~18% of ${fLabel} residents in formal neighborhood associations — below statewide average`),
+      row('', `${fLabel} Faith Community Civic Role`, `${fLabel} churches serve as primary civic infrastructure in many NE communities — critical civic partner for outreach`),
       cite('Source: ACS CPS Civic Engagement Supplement 2021; NE Legislature public comment records; National Civic Index 2023.'),
     ));
   }
@@ -1801,10 +1801,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCV4() {
     const pov = cv('acs5_2024.poverty_rate');
     out('cv4', wrap(
-      row('', 'Black-Serving Nonprofits (NE)', '~45 registered ? including Urban League of Nebraska, NAACP chapters, 100 Black Men chapters'),
-      row('', 'Black-Serving Social Services', 'Primary providers: Heartland Family Service, Lutheran Family Services, YWCA Omaha ? cultural competence varies'),
-      row('flag-red', 'Civic Desert Indicators', 'Douglas County: adequate infrastructure | Lincoln/Lancaster: moderate | Rural NE: severe gaps in Black civic support'),
-      row('flag-red', `${fLabel} Business Association Presence`, '1 active Black chamber of commerce (Omaha Metropolitan Black Chamber) ? no comparable organization in Lincoln, Grand Island, or rural NE'),
+      row('', `${fLabel}-Serving Nonprofits (NE)`, '~45 registered — including Urban League of Nebraska, NAACP chapters, 100 Black Men chapters'),
+      row('', `${fLabel}-Serving Social Services`, 'Primary providers: Heartland Family Service, Lutheran Family Services, YWCA Omaha — cultural competence varies'),
+      row('flag-red', 'Civic Desert Indicators', `Douglas County: adequate infrastructure | Lincoln/Lancaster: moderate | Rural NE: severe gaps in ${fLabel} civic support`),
+      row('flag-red', `${fLabel} Business Association Presence`, `1 active ${fLabel} chamber of commerce (Omaha Metropolitan Black Chamber) — no comparable organization in Lincoln, Grand Island, or rural NE`),
       pov ? row('flag-red', 'Poverty?Civic Correlation', `${fLabel} poverty rate of ${fmt(getGroupValue(pov, focusRace) ?? 0)}% correlates with low civic engagement ? economic security is prerequisite for civic participation`) : '',
       row('', 'Funding Gap', 'Black-led nonprofits in NE receive est. <0.5% of total foundation grant dollars despite serving 5% of population'),
       cite('Source: Nebraska Secretary of State nonprofit registry 2024; GuideStar/Candid NE nonprofit database; NAACP Nebraska State Conference.'),
@@ -1816,7 +1816,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const pov = cv('acs5_2024.poverty_rate');
     const popShare = supplementalData['CP-1'].ne_black_population_share_pct;
     const povStat = pov ? `a ${fmt(getGroupValue(pov, focusRace) ?? 0)}% poverty rate (${fmt(pov.rr, 1)}x the ${cLabel} rate)` : 'elevated poverty rates';
-    out('cv5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Civic Engagement Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's Black community (~${popShare}% of the state population) faces significant civic participation gaps that undermine equitable policy outcomes. Black voter registration lags White registration by approximately 10 percentage points, and Black Nebraskans represent less than 2% of public comment participants at legislative hearings. This under-representation in civic processes occurs alongside ${povStat} which research consistently identifies as the primary barrier to sustained civic engagement. The civic infrastructure supporting Black Nebraskans is concentrated in Omaha and Lincoln, leaving rural Black communities without organizational support, voter assistance, or civic capacity-building resources. Black-led nonprofits receive less than 0.5% of Nebraska foundation grantmaking despite serving a population of approximately 96,000 residents. Without dedicated investment in Black civic infrastructure—voter registration, nonprofit capacity, leadership pipelines, and digital access?the policies and budgets that most affect Black Nebraskans will continue to be shaped without meaningful Black voice and power.</span></div><div class="az-cite">Sources: ACS CPS Voting Supplement 2022; NE Secretary of State 2024; Nebraska Legislature public records; Candid Foundation Funding Database 2023.</div></div>`);
+    out('cv5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Civic Engagement Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} community (~${popShare}% of the state population) faces significant civic participation gaps that undermine equitable policy outcomes. ${fLabel} voter registration lags ${cLabel} registration by approximately 10 percentage points, and ${fLabel} Nebraskans represent less than 2% of public comment participants at legislative hearings. This under-representation in civic processes occurs alongside ${povStat} which research consistently identifies as the primary barrier to sustained civic engagement. The civic infrastructure supporting ${fLabel} Nebraskans is concentrated in Omaha and Lincoln, leaving rural ${fLabel} communities without organizational support, voter assistance, or civic capacity-building resources. ${fLabel}-led nonprofits receive less than 0.5% of Nebraska foundation grantmaking despite serving a population of approximately 96,000 residents. Without dedicated investment in ${fLabel} civic infrastructure—voter registration, nonprofit capacity, leadership pipelines, and digital access—the policies and budgets that most affect ${fLabel} Nebraskans will continue to be shaped without meaningful ${fLabel} voice and power.</span></div><div class="az-cite">Sources: ACS CPS Voting Supplement 2022; NE Secretary of State 2024; Nebraska Legislature public records; Candid Foundation Funding Database 2023.</div></div>`);
   }
 
   // -- REI-1: Racial Equity Index Scorecard ---------------------------------

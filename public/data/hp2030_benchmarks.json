@@ -1,4 +1,4 @@
-{
+﻿{
   "_meta": {
     "description": "Healthy People 2030 objective targets and evidence-based benchmarks for Nebraska Equity Atlas indicators. Keyed by indicator_id. Fields: target (numeric, same unit as the indicator), year (target achievement year), objective_id (HP2030 code or evidence-based source), description (plain-language objective), direction ('decrease'=lower is better, 'increase'=higher is better), benchmark_type ('hp2030'=direct HP2030 objective, 'evidence_based'=authoritative non-HP2030 benchmark), applies_to ('black'=gap computed on the Black rate, 'rate_ratio'=gap on the ratio).",
     "primary_source": "HHS Office of Disease Prevention and Health Promotion, Healthy People 2030. https://health.gov/healthypeople",
@@ -167,7 +167,7 @@
     "target": 22.0,
     "year": 2030,
     "objective_id": "HUD-CB30-owner",
-    "description": "HUD cost-burden standard for owner households with mortgages: target ≤ 22.0% paying 30%+ (the national average for mortgaged homeowners). Nebraska 22.4%; gap = +0.4 pp. No direct HP2030 objective.",
+    "description": "HUD cost-burden standard for owner households with mortgages: target â‰¤ 22.0% paying 30%+ (the national average for mortgaged homeowners). Nebraska 22.4%; gap = +0.4 pp. No direct HP2030 objective.",
     "direction": "decrease",
     "benchmark_type": "evidence_based",
     "applies_to": "black",
@@ -206,7 +206,7 @@
     "target": 73.8,
     "year": 2030,
     "objective_id": "HUD-AllAmerican25",
-    "description": "HUD strategic goal: reduce total homelessness by 25% from the 2020 HUD PIT baseline. Nebraska White rate (~106 per 100k) used as the disparity parity reference; 73.8 per 100k approximates the national average rate (HUD PIT 2024: ~295,000 unsheltered / 335M population × 100k ≈ 88; sheltered+unsheltered ≈ 650k total ≈ 194 per 100k). Nebraska Black 670 per 100k is 6.3× above the White rate.",
+    "description": "HUD strategic goal: reduce total homelessness by 25% from the 2020 HUD PIT baseline. Nebraska White rate (~106 per 100k) used as the disparity parity reference; 73.8 per 100k approximates the national average rate (HUD PIT 2024: ~295,000 unsheltered / 335M population Ã— 100k â‰ˆ 88; sheltered+unsheltered â‰ˆ 650k total â‰ˆ 194 per 100k). Nebraska Black 670 per 100k is 6.3Ã— above the White rate.",
     "direction": "decrease",
     "benchmark_type": "evidence_based",
     "applies_to": "black",
@@ -219,7 +219,7 @@
     "target": 1.0,
     "year": 2030,
     "objective_id": "SDOH-parity-incarceration",
-    "description": "Parity benchmark for the Black/White jail-population ratio: rate_ratio = 1.00 (equal representation by population share). Nebraska Black share of jail population is 32.9% vs Black share of state population ~5%, implying ~6.6× over-representation. No HP2030 numeric target exists for incarceration rates.",
+    "description": "Parity benchmark for the racial jail-population disparity ratio: rate_ratio = 1.00 (equal representation by population share). Nebraska Black share of jail population is 32.9% vs Black share of state population ~5%, implying ~6.6Ã— over-representation. No HP2030 numeric target exists for incarceration rates.",
     "direction": "decrease",
     "benchmark_type": "evidence_based",
     "applies_to": "rate_ratio",
