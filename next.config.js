@@ -48,6 +48,7 @@ const nextConfig = {
   },
   webpack: (config) => {
     config.resolve.fallback = { ...config.resolve.fallback, fs: false };
+    config.module.rules.push({ test: /\.geojson$/, type: 'json' });
     return config;
   },
 };
