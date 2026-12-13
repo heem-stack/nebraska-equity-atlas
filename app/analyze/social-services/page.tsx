@@ -24,6 +24,11 @@ export const metadata: Metadata = {
     'Nebraska public assistance by race',
     'social services disparity data Nebraska free',
     'Nebraska housing instability by race',
+    'Poverty Rate 2030 Target Gap Nebraska',
+    'Needs Statement Generator Nebraska social services',
+    'Target Population Data Pull Nebraska poverty',
+    'Economic Mobility Predictor Nebraska',
+    'Racial Equity Index Scorecard Nebraska social',
   ],
   openGraph: {
     title: 'Nebraska Social Services Disparities by Race — Poverty & Safety Net Data',

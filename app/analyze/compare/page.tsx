@@ -9,18 +9,21 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Compare Nebraska Geographies â€” Side-by-Side Equity Analysis',
+  title: 'Compare Nebraska Geographies – Side-by-Side Equity Analysis',
   description:
-    'Compare racial equity indicators side-by-side for two Nebraska geographies â€” counties, cities, or ZIP codes. See health, economic, education, and housing disparities by race.',
+    'Compare racial equity indicators side-by-side for two Nebraska geographies – counties, cities, or ZIP codes. See health, economic, education, and housing disparities by race across all racial groups.',
   keywords: [
     'Nebraska geography comparison equity',
     'Nebraska county equity comparison',
     'compare Nebraska race data',
     'Nebraska equity side-by-side',
     'racial disparities comparison Nebraska',
+    'Nebraska county equity comparison by race',
+    'Nebraska ZIP code equity comparison',
+    'Nebraska city equity comparison by race',
   ],
   openGraph: {
-    title: 'Compare Nebraska Geographies â€” Side-by-Side Equity Analysis',
+    title: 'Compare Nebraska Geographies – Side-by-Side Equity Analysis',
     description:
       'Compare racial equity indicators for two Nebraska geographies side-by-side across health, economics, education, and housing.',
     type: 'website',
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Compare Nebraska Geographies â€” Equity Analysis',
+    title: 'Compare Nebraska Geographies – Equity Analysis',
     description: 'Compare racial equity indicators for two Nebraska geographies side-by-side.',
   },
   alternates: {

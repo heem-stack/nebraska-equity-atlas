@@ -12,18 +12,26 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Equity Forecasting — Trend Projections by Race',
+  title: 'Nebraska Racial Equity Forecasting – 2030 Target Gap & Progress Tracking',
   description:
-    'Racial equity trend projections and forecasting for Nebraska. Data coming soon — explore current equity indicators while forecasting data is being prepared.',
+    'Racial equity trend projections for Nebraska: poverty rate 2030 targets, uninsured rate progress, graduation rate goals, and incarceration parity benchmarks. Use the HP2030 Multi-Metric Scorecard, Poverty Rate 2030 Target Gap, and Graduation Rate Progress tools.',
   keywords: [
     'Nebraska equity forecasting',
     'racial equity trends Nebraska',
     'Nebraska equity projections',
     'forecasting equity data Nebraska',
+    'Poverty Rate 2030 Target Gap Nebraska',
+    'Uninsured Rate Progress Nebraska',
+    'Graduation Rate Progress Nebraska',
+    'Incarceration Parity Goal Nebraska',
+    'HP2030 Multi-Metric Scorecard Nebraska',
+    'Nebraska Healthy People 2030 equity',
+    'Nebraska equity goal tracking by race',
+    'Nebraska racial disparity 2030 benchmarks',
   ],
   openGraph: {
-    title: 'Nebraska Equity Forecasting — Trend Projections by Race',
-    description: 'Racial equity trend projections for Nebraska — data coming soon.',
+    title: 'Nebraska Racial Equity Forecasting – 2030 Target Gap & Progress Tracking',
+    description: 'Track Nebraska racial equity progress toward 2030 goals: poverty, uninsured rates, graduation, and incarceration parity benchmarks by race.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/forecasting',
     siteName: 'Nebraska Equity Atlas',

@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Education Equity by Race â€” Achievement & Graduation Disparities',
+  title: 'Nebraska Education Equity by Race – Achievement & Graduation Disparities',
   description:
-    'Free data on education equity gaps in Nebraska by race: graduation rates, educational attainment, achievement disparities, and school enrollment. Compare Black, White, Hispanic, and Native American education outcomes across Nebraska geographies.',
+    'Free data on education equity gaps in Nebraska by race: graduation rates, educational attainment, achievement disparities, and school enrollment. Use the Needs Statement Generator, Target Population Data Pull, and Comparable Outcomes Database tools.',
   keywords: [
     'Nebraska education equity by race',
     'Nebraska graduation rate by race',
@@ -25,11 +25,16 @@ export const metadata: Metadata = {
     'Nebraska school enrollment by race',
     'education disparity data Nebraska free',
     'Nebraska education grant writing data',
+    'Needs Statement Generator Nebraska education',
+    'Target Population Data Pull Nebraska',
+    'Comparable Outcomes Database Nebraska',
+    'Budget Justification Builder Nebraska education',
+    'Logic Model Validator Nebraska education',
   ],
   openGraph: {
-    title: 'Nebraska Education Equity by Race â€” Achievement & Graduation Disparities',
+    title: 'Nebraska Education Equity by Race – Achievement & Graduation Disparities',
     description:
-      'Free data: education equity gaps in Nebraska â€” graduation rates, attainment, achievement disparities by race group.',
+      'Free data: education equity gaps in Nebraska – graduation rates, attainment, achievement disparities by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/education',
     siteName: 'Nebraska Equity Atlas',

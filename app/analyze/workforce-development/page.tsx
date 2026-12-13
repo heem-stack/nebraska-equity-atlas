@@ -21,6 +21,12 @@ export const metadata: Metadata = {
     'Nebraska vocational training race gap',
     'workforce development disparities Nebraska',
     'economic mobility Nebraska race',
+    'Income Inequality Decomposition Nebraska workforce',
+    'Labor Market Discrimination Index Nebraska',
+    'Business Formation Gap Nebraska',
+    'Economic Mobility Predictor Nebraska workforce',
+    'Needs Statement Generator Nebraska workforce',
+    'Target Population Data Pull Nebraska employment',
   ],
   openGraph: {
     title: 'Nebraska Workforce Development Disparities by Race',

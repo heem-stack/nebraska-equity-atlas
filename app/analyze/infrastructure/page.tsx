@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Infrastructure Disparities by Race â€” Broadband & Transportation Data',
+  title: 'Nebraska Infrastructure Disparities by Race – Broadband & Transportation Data',
   description:
-    'Free data on racial infrastructure disparities in Nebraska: broadband access, internet subscription rates, transportation equity, and digital divide gaps. Compare Black, White, Hispanic, and Native American infrastructure access across Nebraska geographies.',
+    'Free data on racial infrastructure disparities in Nebraska: broadband access, internet subscription rates, transportation equity, and digital divide gaps. Use the Transit Equity Analyzer, Green Space Access, and Infrastructure Investment Gap tools.',
   keywords: [
     'Nebraska infrastructure disparities by race',
     'Nebraska broadband access by race',
@@ -25,11 +25,16 @@ export const metadata: Metadata = {
     'Nebraska digital divide race',
     'infrastructure disparity data Nebraska free',
     'Nebraska broadband equity',
+    'Transit Equity Analyzer Nebraska',
+    'Green Space Access Nebraska',
+    'Infrastructure Investment Gap Nebraska',
+    'Segregation Index Nebraska infrastructure',
+    'Displacement Risk Score Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Infrastructure Disparities by Race â€” Broadband & Transportation Data',
+    title: 'Nebraska Infrastructure Disparities by Race – Broadband & Transportation Data',
     description:
-      'Free data: racial infrastructure disparities in Nebraska â€” broadband access, internet subscriptions, and transportation equity by race group.',
+      'Free data: racial infrastructure disparities in Nebraska – broadband access, internet subscriptions, and transportation equity by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/infrastructure',
     siteName: 'Nebraska Equity Atlas',

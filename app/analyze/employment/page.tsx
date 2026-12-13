@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Economic & Employment Disparities by Race â€” Free Data',
+  title: 'Nebraska Economic & Employment Disparities by Race – Free Data',
   description:
-    'Free data on racial economic disparities in Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access gaps. Compare Black, White, Hispanic, and other racial groups across Nebraska geographies.',
+    'Free data on racial economic disparities in Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access gaps. Use the Income Inequality Decomposition, Labor Market Discrimination Index, and Economic Mobility Predictor.',
   keywords: [
     'Nebraska economic disparities by race',
     'Nebraska income disparity by race',
@@ -25,11 +25,16 @@ export const metadata: Metadata = {
     'Nebraska business formation by race',
     'economic disparity data Nebraska free',
     'Nebraska income inequality by race',
+    'Income Inequality Decomposition Nebraska',
+    'Labor Market Discrimination Index Nebraska',
+    'Business Formation Gap Nebraska',
+    'Credit Access Disparity HMDA Nebraska',
+    'Economic Mobility Predictor Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Economic & Employment Disparities by Race â€” Free Data',
+    title: 'Nebraska Economic & Employment Disparities by Race – Free Data',
     description:
-      'Free data: racial economic disparities in Nebraska â€” income, unemployment, poverty, and business formation by race group.',
+      'Free data: racial economic disparities in Nebraska – income, unemployment, poverty, and business formation by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/employment',
     siteName: 'Nebraska Equity Atlas',

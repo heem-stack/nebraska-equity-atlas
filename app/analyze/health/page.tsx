@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Health Disparities by Race â€” Public Health Equity Data',
+  title: 'Nebraska Health Disparities by Race – Public Health Equity Data',
   description:
-    'Free data on racial health disparities in Nebraska: mortality rates, uninsured rates, life expectancy, mental health outcomes, and environmental burden by race. Compare Black, White, Hispanic, and Native American health outcomes across Nebraska geographies.',
+    'Free data on racial health disparities in Nebraska: mortality rates, uninsured rates, life expectancy, mental health outcomes, and environmental burden by race. Use the Premature Death Gap Calculator, Health Disparity Screener, and Environmental Burden Index.',
   keywords: [
     'Nebraska health disparities by race',
     'Black Nebraska health data',
@@ -26,11 +26,16 @@ export const metadata: Metadata = {
     'Nebraska mental health disparities',
     'Nebraska life expectancy by race',
     'health disparity data Nebraska free',
+    'Premature Death Gap Calculator Nebraska',
+    'Health Disparity Screener Nebraska',
+    'Uninsured Rate Access Panel Nebraska',
+    'Mental Health Resource Gap Nebraska',
+    'Environmental Burden Index Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Health Disparities by Race â€” Public Health Equity Data',
+    title: 'Nebraska Health Disparities by Race – Public Health Equity Data',
     description:
-      'Free data: racial health disparities in Nebraska â€” mortality, uninsurance, mental health, life expectancy, and environmental burden by race group.',
+      'Free data: racial health disparities in Nebraska – mortality, uninsurance, mental health, life expectancy, and environmental burden by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/health',
     siteName: 'Nebraska Equity Atlas',

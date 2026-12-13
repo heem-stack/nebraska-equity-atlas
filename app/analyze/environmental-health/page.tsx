@@ -21,6 +21,11 @@ export const metadata: Metadata = {
     'environmental burden Nebraska race',
     'Nebraska food insecurity by race',
     'community health burden Nebraska',
+    'Environmental Burden Index Nebraska',
+    'Health Disparity Screener Nebraska environmental',
+    'Premature Death Gap Calculator Nebraska',
+    'Mental Health Resource Gap Nebraska',
+    'Uninsured Rate Access Panel Nebraska',
   ],
   openGraph: {
     title: 'Nebraska Environmental Health Disparities by Race',

@@ -12,18 +12,25 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Civic Expansion Data by Race — Civic Engagement Disparities',
+  title: 'Nebraska Civic Expansion & Engagement Data by Race – Voting, Representation & Participation',
   description:
-    'Racial equity data on civic expansion and engagement in Nebraska. Data coming soon — explore current equity indicators while civic expansion data is being prepared.',
+    'Racial equity data on civic expansion and engagement in Nebraska: voter registration gaps, political representation, civic participation index, and civic infrastructure assessment. Use the Voter Registration & Turnout Gap and Political Representation Gap tools.',
   keywords: [
     'Nebraska civic engagement by race',
     'civic expansion equity Nebraska',
     'Nebraska civic participation disparities',
     'civic equity data Nebraska',
+    'Voter Registration Turnout Gap Nebraska civic expansion',
+    'Political Representation Gap Nebraska',
+    'Civic Participation Index Nebraska',
+    'Civic Infrastructure Assessment Nebraska',
+    'Civic Engagement Needs Statement Nebraska',
+    'Nebraska voting rights equity data',
+    'Nebraska political representation by race',
   ],
   openGraph: {
-    title: 'Nebraska Civic Expansion Data by Race — Civic Engagement Disparities',
-    description: 'Racial civic engagement and expansion data for Nebraska — data coming soon.',
+    title: 'Nebraska Civic Expansion & Engagement Data by Race – Voting, Representation & Participation',
+    description: 'Racial civic engagement disparities in Nebraska: voter registration gaps, political representation, civic participation index, and civic infrastructure assessment.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/civic-expansion',
     siteName: 'Nebraska Equity Atlas',

@@ -21,6 +21,12 @@ export const metadata: Metadata = {
     'Nebraska family welfare race gap',
     'child wellbeing disparities Nebraska',
     'Nebraska family support by race',
+    'Racial Population Profile Nebraska children',
+    'Age Household Structure Nebraska',
+    'Needs Statement Generator Nebraska child welfare',
+    'Target Population Data Pull Nebraska families',
+    'Logic Model Validator Nebraska family programs',
+    'Racial Equity Index Scorecard Nebraska children',
   ],
   openGraph: {
     title: 'Nebraska Child & Family Welfare Disparities by Race',

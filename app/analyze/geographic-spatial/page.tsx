@@ -12,18 +12,26 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Geographic & Spatial Equity Data by Race',
+  title: 'Nebraska Geographic & Spatial Equity Data by Race – County & ZIP Analysis',
   description:
-    'Spatial and geographic equity data for Nebraska by race. Data coming soon — explore current equity indicators while geographic-spatial data is being prepared.',
+    'Spatial and geographic equity analysis for Nebraska by race: geographic equity profiles, housing and economic spatial analysis, education access by location, and regional health access gaps. Use the Geographic Equity Profile, Housing & Economic Spatial Analysis, and Education Access by Location tools.',
   keywords: [
     'Nebraska geographic equity data',
     'spatial equity Nebraska by race',
     'Nebraska geographic disparities',
     'spatial data equity Nebraska',
+    'Geographic Equity Profile Nebraska',
+    'Housing Economic Spatial Analysis Nebraska',
+    'Education Access by Location Nebraska',
+    'Regional Health Access Nebraska',
+    'Geographic Needs Statement Nebraska',
+    'Nebraska equity by county by race',
+    'Nebraska equity by ZIP code race',
+    'Nebraska spatial disparity analysis',
   ],
   openGraph: {
-    title: 'Nebraska Geographic & Spatial Equity Data by Race',
-    description: 'Geographic and spatial equity data for Nebraska by race — data coming soon.',
+    title: 'Nebraska Geographic & Spatial Equity Data by Race – County & ZIP Analysis',
+    description: 'Geographic equity analysis for Nebraska by race: county and ZIP-level profiles, housing spatial analysis, education access by location, and regional health access gaps.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/geographic-spatial',
     siteName: 'Nebraska Equity Atlas',

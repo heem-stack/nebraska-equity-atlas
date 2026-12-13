@@ -21,6 +21,10 @@ export const metadata: Metadata = {
     'Nebraska Medicaid enrollment by race',
     'health coverage gap Nebraska race',
     'health insurance access disparities Nebraska',
+    'Uninsured Rate Access Panel Nebraska',
+    'Health Disparity Screener Nebraska insurance',
+    'Uninsured Rate Progress Nebraska HP2030',
+    'HP2030 Multi-Metric Scorecard Nebraska health coverage',
   ],
   openGraph: {
     title: 'Nebraska Health Insurance Disparities by Race',

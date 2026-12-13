@@ -25,6 +25,11 @@ export const metadata: Metadata = {
     'Nebraska unemployment by race',
     'economic disparity data Nebraska free',
     'Nebraska financial hardship race',
+    'Income Inequality Decomposition Nebraska',
+    'Labor Market Discrimination Index Nebraska',
+    'Business Formation Gap Nebraska',
+    'Credit Access Disparity HMDA Nebraska',
+    'Economic Mobility Predictor Nebraska',
   ],
   openGraph: {
     title: 'Nebraska Economic Disparities by Race — Income & Poverty Data',

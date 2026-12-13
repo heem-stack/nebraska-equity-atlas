@@ -12,18 +12,26 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Policy & Legislation Equity Data by Race',
+  title: 'Nebraska Policy & Legislation Equity Data by Race – Civil Rights & Compliance Tools',
   description:
-    'Policy and legislation equity data for Nebraska by race. Data coming soon — explore current equity indicators while policy-legislation data is being prepared.',
+    'Policy and legislation equity data for Nebraska by race: disparate impact analysis, fair housing violations, Title VI compliance, and pattern and practice documentation. Use the Disparate Impact Calculator, Discrimination Evidence Compiler, and Fair Housing Violation Screener tools.',
   keywords: [
     'Nebraska policy equity data',
     'legislation equity Nebraska by race',
     'Nebraska policy disparities',
     'policy legislation equity Nebraska',
+    'Disparate Impact Calculator Nebraska',
+    'Discrimination Evidence Compiler Nebraska',
+    'Fair Housing Violation Screener Nebraska',
+    'Title VI Compliance Checker Nebraska',
+    'Pattern Practice Documenter Nebraska',
+    'Nebraska civil rights compliance data',
+    'Nebraska fair housing policy race',
+    'Nebraska disparate impact analysis by race',
   ],
   openGraph: {
-    title: 'Nebraska Policy & Legislation Equity Data by Race',
-    description: 'Policy and legislation equity data for Nebraska by race — data coming soon.',
+    title: 'Nebraska Policy & Legislation Equity Data by Race – Civil Rights & Compliance Tools',
+    description: 'Policy and legislation equity tools for Nebraska: disparate impact analysis, fair housing violations, Title VI compliance, and civil rights documentation by race.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/policy-legislation',
     siteName: 'Nebraska Equity Atlas',

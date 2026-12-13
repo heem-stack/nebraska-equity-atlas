@@ -19,6 +19,11 @@ export const metadata: Metadata = {
     'Nebraska equity indicators historical',
     'Nebraska health disparity trends',
     'Nebraska economic equity trends',
+    'Nebraska education equity trends by race',
+    'Nebraska housing disparity trends',
+    'Nebraska racial equity indicators ACS BLS CDC',
+    'HP2030 Multi-Metric Scorecard Nebraska trends',
+    'Nebraska racial disparity time series 2019 2023',
   ],
   openGraph: {
     title: 'Nebraska Equity Trends Over Time',
