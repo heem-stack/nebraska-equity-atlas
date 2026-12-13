@@ -2,6 +2,7 @@
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import criminalJusticeAllrace from '@/public/data/geo_indicators_criminal_justice_allrace.json';
+import socialJusticeR1Raw from '@/public/data/geo_indicators_social_justice_r1_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
 import countyAllraceRaw from '@/public/data/geo_indicators_acs_allrace_county.json';
@@ -50,9 +51,18 @@ type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type CanonicalItem = { indicator_id: string; domain?: string; label?: string; black?: number | null; white?: number | null; rate_ratio?: number | null };
 type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: CanonicalItem[] }>;
 
+type SJR1Item = { indicator_id: string; domain: string; geography_id: string; value: number; raceth_label?: string; year?: string | number };
+const socialJusticeR1 = (socialJusticeR1Raw as unknown as SJR1Item[]).map(r => ({
+  ...r,
+  race_code: r.raceth_label ?? '',
+  race_group: r.raceth_label ?? '',
+  year: typeof r.year === 'string' ? (parseInt(r.year) || 2023) : (r.year ?? 2023),
+})) as unknown as IndicatorRow[];
+
 const ALL_ROWS = [
   ...(canonicalAllrace as unknown as IndicatorRow[]),
   ...(criminalJusticeAllrace as unknown as IndicatorRow[]),
+  ...socialJusticeR1,
 ];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
