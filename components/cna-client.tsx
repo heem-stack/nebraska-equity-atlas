@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { buildGrantDoc } from '@/lib/grant-doc';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -210,6 +211,8 @@ const RACE_LABELS_CNA: Record<string, string> = {
   hispanic: 'Hispanic/Latino',
   asian: 'Asian/Pacific Islander',
   aian: 'American Indian/Alaska Native',
+  nhpi: 'Native Hawaiian/Pacific Islander',
+  multiracial: 'Two or More Races',
   ne_state_avg: 'Nebraska Average',
 };
 
@@ -403,6 +406,41 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     a.download = `CNA_${(orgName || 'Report').replace(/\s+/g, '_')}_${assessmentYear}.txt`;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  async function exportDocx() {
+    const geo = selectedGeo?.name ?? 'Nebraska';
+    const narrativeLines: string[] = [
+      orgMission ? `Mission: ${orgMission}\n` : '',
+      'SECTION 1 — BPRS PRIORITY INDICATORS',
+      ...scoredIndicators.slice(0, 5).map((ind, i) => {
+        const score = getBPRS(ind);
+        return `${i + 1}. ${ind.label} [${ind.domain}]\n   BPRS Score: ${score}\n   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`;
+      }),
+      '\nSECTION 2 — PEARL SCREENING',
+      ...selectedPriorities.map((id) => {
+        const ind = indicators.find((x) => x.id === id);
+        const p = getPEARL(id);
+        if (!ind) return '';
+        return `${ind.label}: ${pearlPasses(p) ? 'PROCEED' : 'REVIEW REQUIRED'}`;
+      }),
+      '\nSECTION 3 — LOGIC MODEL',
+      `Problem Statement: ${logicProblem || '[Not completed]'}`,
+      `Long-Term Outcomes: ${logicLongTerm || '[Not completed]'}`,
+      '\nData Source: Nebraska Equity Atlas · neequityatlas.com',
+    ];
+    const docBlob = await buildGrantDoc({
+      title: `Community Needs Assessment — ${orgName || '[Organization Name]'}`,
+      organization: orgName || '[Organization Name]',
+      amount: 0,
+      narrative: narrativeLines.filter(Boolean).join('\n'),
+    });
+    const docUrl = URL.createObjectURL(docBlob);
+    const link = document.createElement('a');
+    link.href = docUrl;
+    link.download = `CNA_${(orgName || 'Report').replace(/\s+/g, '_')}_${assessmentYear}.docx`;
+    link.click();
+    URL.revokeObjectURL(docUrl);
   }
 
   // ============= Render helpers =================================================
@@ -1129,6 +1167,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button style={{ ...btnPrimary, fontSize: '15px', padding: '12px 28px' }} onClick={exportReport}>
             ⬇ Download CNA Report (.txt)
+          </button>
+          <button
+            style={{ ...btnPrimary, fontSize: '15px', padding: '12px 28px', background: '#1B6B2B' }}
+            onClick={exportDocx}
+          >
+            ⬇ Download Word Doc (.docx)
           </button>
           <button style={btnSecondary} onClick={() => setStep('logic')}>
             ← Back to Logic Model

@@ -465,7 +465,7 @@ export default function GrantBuilderClient({
   const [location, setLocation] = useState('');
   const [program, setProgram] = useState<ProgramKey>('hud');
   const [selectedRaces, setSelectedRaces] = useState<RaceGroup[]>(['Nebraska State Average']);
-  const [exportFormats, setExportFormats] = useState({ docx: true, xlsx: true, pdf: false, geojson: false });
+  const [exportFormats, setExportFormats] = useState({ docx: true, xlsx: true, pdf: true, geojson: false });
 
   // GB-03: Federal program type (MASTER_CHANGE_LOG)
   const [programType, setProgramType] = useState('HUD CDBG');
@@ -1699,40 +1699,53 @@ export default function GrantBuilderClient({
                   )}
                   {exportFormats.pdf && (
                     <button
-                      disabled
-                      title="PDF export coming soon"
+                      onClick={() => window.print()}
                       style={{
                         padding: '8px 16px',
                         fontSize: '13px',
                         fontWeight: 700,
-                        background: '#71767A',
+                        background: '#005EA2',
                         color: '#fff',
                         border: 'none',
                         borderRadius: '4px',
-                        cursor: 'not-allowed',
+                        cursor: 'pointer',
                         fontFamily: 'inherit',
                       }}
                     >
-                      PDF export — coming soon
+                      🖨 Print / Save as PDF
                     </button>
                   )}
                   {exportFormats.geojson && (
                     <button
-                      disabled
-                      title="GeoJSON export coming soon"
+                      onClick={() => {
+                        const data = {
+                          type: 'FeatureCollection',
+                          metadata: { location: resolvedCity || resolvedZip || 'Nebraska', generated: new Date().toISOString() },
+                          features: topGaps.map((g) => ({
+                            type: 'Feature',
+                            properties: { indicator: g.label, value: g.black, benchmark: g.white, gap: g.gap },
+                            geometry: null,
+                          })),
+                        };
+                        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(blob);
+                        a.download = `equity-data-${resolvedZip || 'nebraska'}.geojson`;
+                        a.click();
+                      }}
                       style={{
                         padding: '8px 16px',
                         fontSize: '13px',
                         fontWeight: 700,
-                        background: '#71767A',
+                        background: '#1B6B2B',
                         color: '#fff',
                         border: 'none',
                         borderRadius: '4px',
-                        cursor: 'not-allowed',
+                        cursor: 'pointer',
                         fontFamily: 'inherit',
                       }}
                     >
-                      GeoJSON export — coming soon
+                      ⬇ Export GeoJSON
                     </button>
                   )}
                 </div>
