@@ -400,6 +400,7 @@ function getZctaGaps(
     result.push({
       indicator_id: id,
       label: id
+        .replace(/^(acs|bls|nde|cdc|hud|fbi|hrsa|dol)_/, '')
         .replace(/_ne_|_black_vs_white_nh_|_black_vs_white_|_black_vs_white|_black_/g, ' ')
         .replace(/_/g, ' ')
         .replace(/\b\w/g, (c) => c.toUpperCase())
@@ -625,8 +626,9 @@ export default function GrantBuilderClient({
       if (!domainsToQuery.some((d) => key.startsWith(d + '.'))) continue;
       // Show benchmarks that apply to the selected race group OR to 'all' populations
       if (entry.applies_to !== hp2030PrimaryKey && entry.applies_to !== 'all') continue;
+      const keyNormalized = key.replace(/_ne_/g, '_');
       const matchRow = zipRows.find(
-        (r) => key.includes(r.indicator_id) && r.race_group === hp2030PrimaryKey,
+        (r) => (keyNormalized.includes(r.indicator_id) || key.includes(r.indicator_id)) && r.race_group === hp2030PrimaryKey,
       );
       const blackVal = matchRow?.value ?? null;
       const targetMet =
@@ -1430,7 +1432,7 @@ export default function GrantBuilderClient({
                   Auto-Generated Needs Statement
                 </div>
                 <div style={{ fontSize: '15px', fontWeight: 700 }}>
-                  {resolvedCity && resolvedCity !== resolvedZip
+                  {resolvedCity && resolvedCity !== resolvedZip && resolvedCity !== `ZIP ${resolvedZip}`
                     ? `${resolvedCity} — ZIP ${resolvedZip}`
                     : resolvedZip
                       ? `ZIP ${resolvedZip}`

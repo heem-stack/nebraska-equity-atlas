@@ -12,6 +12,32 @@ const RACE_LABELS: Record<string, string> = {
   asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
 };
 
+const INDICATOR_DISPLAY_NAMES: Record<string, string> = {
+  oos_suspension_1: 'Out-of-School Suspension (1 day)',
+  oos_suspension_multiple: 'Out-of-School Suspension (Multiple days)',
+  iss_suspension: 'In-School Suspension',
+  sat_act: 'SAT/ACT Participation',
+  algebra1_enrollment: 'Algebra I Enrollment',
+  algebra2_enrollment: 'Algebra II Enrollment',
+  ap_enrollment: 'AP Enrollment',
+  law_referral: 'Law Enforcement Referral',
+  restraint_seclusion: 'Restraint / Seclusion',
+  specialed_oos_suspension: 'Special Ed OOS Suspension',
+  specialed_removal_events: 'Special Ed Removal Events',
+  gifted_talented: 'Gifted & Talented',
+  expulsion_no_ed: 'Expulsion (No Educational Services)',
+  expulsion_rate: 'Expulsion Rate',
+  grade_retention: 'Grade Retention',
+};
+
+function formatIndicatorLabel(indicatorId: string, rawLabel: string | null | undefined): string {
+  if (INDICATOR_DISPLAY_NAMES[indicatorId]) return INDICATOR_DISPLAY_NAMES[indicatorId];
+  if (rawLabel) return rawLabel;
+  return indicatorId
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 interface Props {
   data: IndicatorRow[];
   geoNames?: Record<string, string>;
@@ -46,16 +72,24 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
     return Array.from(set).sort((a, b) => getGeoName(a).localeCompare(getGeoName(b)));
   }, [data, geoNames]);
 
-  // Indicators available for selected domain
+  // Indicators available for selected domain (deduplicated by display label)
   const indicators = useMemo(() => {
-    const set = new Map<string, string>();
+    const byId = new Map<string, string>();
     for (const r of data) {
       if (domain && r.domain !== domain) continue;
-      if (!set.has(r.indicator_id)) {
-        set.set(r.indicator_id, r.label ?? r.indicator_id);
+      if (!byId.has(r.indicator_id)) {
+        byId.set(r.indicator_id, formatIndicatorLabel(r.indicator_id, r.label));
       }
     }
-    return Array.from(set.entries()).map(([value, label]) => ({ value, label }));
+    const seenLabels = new Set<string>();
+    const result: { value: string; label: string }[] = [];
+    for (const [value, label] of byId.entries()) {
+      if (!seenLabels.has(label)) {
+        seenLabels.add(label);
+        result.push({ value, label });
+      }
+    }
+    return result.sort((a, b) => a.label.localeCompare(b.label));
   }, [data, domain]);
 
   // Values for each geo × indicator

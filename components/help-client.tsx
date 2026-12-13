@@ -119,6 +119,21 @@ const GLOSSARY_TERMS = [
     definition:
       'Years of Potential Life Lost — a public health measure of premature mortality that weights deaths by how many years before age 75 they occurred. YPLL is higher when deaths happen at younger ages, making it sensitive to disparities in injury, violence, and preventable disease.',
   },
+  {
+    term: 'Equity Gap Score',
+    definition:
+      'A per-indicator disparity measure, expressed as an absolute percentage-point or rate-unit difference between a race/ethnicity group and the White (non-Hispanic) reference population. Larger equity gap scores indicate greater disparity. The Atlas aggregates these scores into a composite REI (Racial Equity Index) for each domain.',
+  },
+  {
+    term: 'HP2030 Benchmark',
+    definition:
+      'Healthy People 2030 Benchmark — a national health objective target set by the U.S. Department of Health and Human Services (HHS) for the decade 2020–2030. The Grant Builder uses HP2030 benchmarks to show how Nebraska racial equity indicators compare with national improvement targets, providing evidence of unmet need for grant applications.',
+  },
+  {
+    term: 'Canonical Indicator',
+    definition:
+      'A standardized equity indicator tracked consistently across geographies and race/ethnicity groups in the Nebraska Equity Atlas. Canonical indicators are drawn from authoritative federal and state data sources (ACS, BLS, NDE, BJS) and are used as the primary evidence base for equity analysis, grant writing, and legislative reporting.',
+  },
 ];
 
 interface HelpClientProps {
