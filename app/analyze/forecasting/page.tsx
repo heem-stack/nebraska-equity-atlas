@@ -68,7 +68,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Equity Forecasting',
-  description: 'Racial equity trend projections for Nebraska — data coming soon.',
+  description: 'Racial equity trend projections for Nebraska: 2030 target gaps, HP2030 scorecard, poverty rate progress, and graduation rate benchmarks by race.',
   url: 'https://neequityatlas.com/analyze/forecasting',
   keywords: ['Nebraska equity forecasting', 'racial equity trends Nebraska'],
   domain: 'Forecasting',
@@ -84,7 +84,7 @@ export default function AnalyzeForecastingPage() {
         <div className="page-header__inner">
           <h1>Equity Forecasting</h1>
           <p className="page-header__lead">
-            Trend projections and equity forecasting data for Nebraska are being prepared. Use the indicators below to explore current equity data.
+            Explore trend projections and equity forecasting data for Nebraska. Analyze historical patterns and current indicators across all racial and ethnic groups.
           </p>
         </div>
       </header>

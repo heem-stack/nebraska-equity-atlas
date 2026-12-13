@@ -38,8 +38,10 @@ export default function NebraskaMap() {
     async function init() {
       try {
         const maplibre = await import('maplibre-gl');
-        // @ts-ignore — CSS module import, no type declaration needed
-        await import('maplibre-gl/dist/maplibre-gl.css');
+        // CSS already loaded globally; this is a no-op in most environments
+        // but can throw in Cloudflare Pages edge — wrap to avoid blocking map init.
+        // @ts-ignore
+        await import('maplibre-gl/dist/maplibre-gl.css').catch(() => {});
 
         // Required for Cloudflare Pages / static hosting: workers cannot resolve
         // their own bundle via importScripts without an explicit URL.

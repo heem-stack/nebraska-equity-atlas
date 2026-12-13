@@ -504,7 +504,7 @@ export default function GrantBuilderClient({
 
   function generateNarrative(): string {
     const ptTemplate = programType ? PROGRAM_TYPE_TEMPLATES[programType] : undefined;
-    const template = ptTemplate ?? PROGRAM_NARRATIVE_TEMPLATES[program];
+    const template = PROGRAM_NARRATIVE_TEMPLATES[program] ?? ptTemplate ?? 'No narrative template available for this program.';
     const stats = resolvedZip ? zctaStats[resolvedZip] : undefined;
     const primaryRaceLabel =
       selectedRaces.length > 0
@@ -603,6 +603,22 @@ export default function GrantBuilderClient({
       return;
     }
 
+    // City and county geography: use statewide data with the entered label
+    if (geoMode === 'city' || geoMode === 'county') {
+      setResolvedZip('');
+      setResolvedCity(trimmed);
+      const progCity = GRANT_PROGRAMS.find((p) => p.key === program);
+      const progDomainCity = progCity?.domain ?? 'economics';
+      const domainsCity = selectedDomains.length > 0 ? selectedDomains : [progDomainCity];
+      setTopGaps(homeStats ? getDomainStats(homeStats, domainsCity) : []);
+      setQctEligible(null);
+      setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
+      setBuilt(true);
+      setLoading(false);
+      showToast(`Needs statement generated using Nebraska equity data for ${trimmed}.`);
+      return;
+    }
+
     const resolved = resolveLocation(trimmed);
     if (!resolved) {
       showToast('Location not found. Try a 5-digit Nebraska ZIP (e.g. 68102).');
@@ -666,8 +682,6 @@ export default function GrantBuilderClient({
           r.race_group === hp2030PrimaryKey,
       );
       const blackVal = matchRow?.value ?? null;
-      // Skip benchmarks where no ZCTA-level data is available to avoid empty rows
-      if (blackVal === null) continue;
       const targetMet =
         entry.direction === 'decrease'
           ? blackVal <= entry.target
@@ -1496,11 +1510,11 @@ export default function GrantBuilderClient({
                   Auto-Generated Needs Statement
                 </div>
                 <div style={{ fontSize: '15px', fontWeight: 700 }}>
-                  {resolvedCity && resolvedCity !== resolvedZip && resolvedCity !== `ZIP ${resolvedZip}`
+                  {resolvedCity && resolvedZip && resolvedCity !== resolvedZip && resolvedCity !== `ZIP ${resolvedZip}`
                     ? `${resolvedCity} — ZIP ${resolvedZip}`
                     : resolvedZip
                       ? `ZIP ${resolvedZip}`
-                      : 'Nebraska'}
+                      : resolvedCity || 'Nebraska'}
                 </div>
                 <div style={{ fontSize: '12px', opacity: 0.85, marginTop: 2 }}>
                   {prog?.label} Eligibility Assessment · {today} · Nebraska Equity Atlas
@@ -1903,7 +1917,7 @@ function SectionAContent({
   allRaceRows: AllRaceZctaRow[];
   selectedRaces: readonly string[];
 }) {
-  if (!stats && lmiPct === null) {
+  if (!stats && lmiPct === null && allRaceRows.length === 0) {
     return (
       <p style={{ fontSize: '13px', color: '#71767A', margin: 0 }}>
         {zip

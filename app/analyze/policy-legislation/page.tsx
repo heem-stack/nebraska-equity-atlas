@@ -68,7 +68,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Policy & Legislation Equity by Race',
-  description: 'Policy and legislation equity data for Nebraska — data coming soon.',
+  description: 'Policy and legislation equity tools for Nebraska by race: disparate impact analysis, fair housing violations, Title VI compliance, and civil rights documentation.',
   url: 'https://neequityatlas.com/analyze/policy-legislation',
   keywords: ['Nebraska policy equity', 'legislation equity Nebraska'],
   domain: 'Policy & Legislation',
@@ -84,7 +84,7 @@ export default function AnalyzePolicyLegislationPage() {
         <div className="page-header__inner">
           <h1>Policy & Legislation Equity Analysis</h1>
           <p className="page-header__lead">
-            Policy and legislation equity data for Nebraska are being prepared. Use the indicators below to explore current equity data.
+            Explore policy and legislation equity data for Nebraska. Analyze disparate impact, fair housing compliance, and civil rights indicators across racial and ethnic groups.
           </p>
         </div>
       </header>

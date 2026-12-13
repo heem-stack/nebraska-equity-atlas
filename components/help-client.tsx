@@ -64,7 +64,7 @@ const FAQS: FAQ[] = [
   {
     category: 'analyze',
     q: 'How is the composite equity gap score calculated?',
-    a: 'The composite score averages the absolute percentage-point gaps between a focal population and a reference population across all available indicators in a domain. For example, if the focal group has a poverty rate 10 points above the reference group rate and a graduation rate 8 points below, the composite gap for those two indicators is 9 points. The score is intended as a summary signal, not a precise index.',
+    a: 'The composite score averages the absolute percentage-point gaps between a focal population and the White (non-Hispanic) reference population across all available indicators in a domain. For example, if Black or African American residents have a poverty rate 10 points above the White (non-Hispanic) rate and a graduation rate 8 points below, the composite gap for those two indicators is 9 points. The White (non-Hispanic) population is used as the reference group by methodological convention — it is not a normative judgment. The score is intended as a summary signal, not a precise index.',
   },
   {
     category: 'analyze',
@@ -89,6 +89,21 @@ function CatIcon({ id }: { id: string }) {
 }
 
 const GLOSSARY_TERMS = [
+  {
+    term: 'AIAN',
+    definition:
+      'American Indian and Alaska Native — a U.S. Census Bureau race category encompassing people who have origins in any of the original peoples of North and South America (including Central America), and who maintain tribal affiliation or community attachment. In Nebraska Equity Atlas, AIAN is a focal population option for all rate-ratio and REI calculations. The largest AIAN concentrations in Nebraska are in Thurston County (Omaha Nation) and Douglas County.',
+  },
+  {
+    term: 'NHPI',
+    definition:
+      'Native Hawaiian and Other Pacific Islander — a U.S. Census Bureau race category for people who have origins in Hawaii, Guam, Samoa, or other Pacific Islands. In Nebraska Equity Atlas, NHPI is included as a focal population where sample sizes permit reliable estimation. Due to small population counts, many NHPI estimates are suppressed or carry wide margins of error at the county level.',
+  },
+  {
+    term: 'Disparity Ratio',
+    definition:
+      'A measure of relative inequality between two population groups, calculated as the ratio of a group\'s rate or outcome to the selected reference population\'s rate (White/non-Hispanic by default). A Disparity Ratio of 2.0 means the focal group experiences the outcome at twice the rate of the reference population; a ratio of 0.5 means half the rate. Also referred to as the Rate Ratio (RR) in this Atlas. Disparity Ratios above 1.0 indicate a group is worse off for negative outcomes (e.g., poverty, mortality), or better off for positive outcomes (e.g., graduation rates, median income).',
+  },
   {
     term: 'ACS',
     definition:
@@ -297,22 +312,31 @@ export default function HelpClient({ stats }: HelpClientProps) {
           <div className="help-method-card">
             <h3>ACS 5-Year Estimates</h3>
             <p>
-              Demographic and economic indicators from the U.S. Census Bureau American Community Survey,
+              Demographic and economic indicators from the{' '}
+              <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener noreferrer">U.S. Census Bureau American Community Survey</a>,
               2024 vintage (2019–2023 reference period). Race/ethnicity categories follow OMB standards.
             </p>
           </div>
           <div className="help-method-card">
             <h3>Nebraska State Data</h3>
             <p>
-              Education data from the Nebraska Department of Education (NDE) State Report Cards and NAEP.
-              Health data from DHHS vital statistics and Behavioral Risk Factor Surveillance System (BRFSS).
+              Education data from the{' '}
+              <a href="https://www.education.ne.gov/dataservices/nebraska-state-accountability-nesa/" target="_blank" rel="noopener noreferrer">Nebraska Department of Education (NDE) State Report Cards</a>{' '}
+              and <a href="https://nces.ed.gov/nationsreportcard/" target="_blank" rel="noopener noreferrer">NAEP</a>.
+              Health data from{' '}
+              <a href="https://dhhs.ne.gov/pages/vital-statistics.aspx" target="_blank" rel="noopener noreferrer">DHHS vital statistics</a>{' '}
+              and <a href="https://www.cdc.gov/brfss/" target="_blank" rel="noopener noreferrer">Behavioral Risk Factor Surveillance System (BRFSS)</a>.
             </p>
           </div>
           <div className="help-method-card">
             <h3>Federal Economic Data</h3>
             <p>
-              Employment data from EPI/BLS Current Population Survey. Home mortgage data from HMDA
-              (Consumer Financial Protection Bureau). Business ownership data from Census ABS.
+              Employment data from{' '}
+              <a href="https://www.bls.gov/cps/" target="_blank" rel="noopener noreferrer">BLS Current Population Survey</a>.
+              Home mortgage data from{' '}
+              <a href="https://www.consumerfinance.gov/data-research/hmda/" target="_blank" rel="noopener noreferrer">HMDA (Consumer Financial Protection Bureau)</a>.
+              Business ownership data from{' '}
+              <a href="https://www.census.gov/programs-surveys/abs.html" target="_blank" rel="noopener noreferrer">Census Annual Business Survey (ABS)</a>.
             </p>
           </div>
           <div className="help-method-card">
@@ -321,16 +345,18 @@ export default function HelpClient({ stats }: HelpClientProps) {
               Composite equity gap scores are calculated as the mean absolute deviation of a group&apos;s
               indicator values from the selected reference population (White/non-Hispanic by default) across a domain. Rate Ratios divide
               a group&apos;s rate by the reference population&apos;s rate. Indicators are not normalized or
-              weighted — each contributes equally to the domain composite.
+              weighted — each contributes equally to the domain composite.{' '}
+              <a href="mailto:info@pprpinnovations.com?subject=Nebraska Equity Atlas - Methodology Question">Questions about methodology?</a>
             </p>
           </div>
           <div className="help-method-card">
             <h3>HUD / CHAS Housing Data</h3>
             <p>
-              Housing affordability and cost-burden indicators from the U.S. Department of Housing and Urban
-              Development (HUD) Comprehensive Housing Affordability Strategy (CHAS) dataset, derived from ACS
-              microdata. Covers renter cost-burden, owner cost-burden, and overcrowding by race and income.
-              QCT (Qualified Census Tract) eligibility is determined from HUD&apos;s annual QCT list.
+              Housing affordability and cost-burden indicators from the{' '}
+              <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener noreferrer">U.S. Department of Housing and Urban Development (HUD) Comprehensive Housing Affordability Strategy (CHAS) dataset</a>,
+              derived from ACS microdata. Covers renter cost-burden, owner cost-burden, and overcrowding by race and income.
+              QCT eligibility is determined from{' '}
+              <a href="https://www.huduser.gov/portal/datasets/qct.html" target="_blank" rel="noopener noreferrer">HUD&apos;s annual QCT list</a>.
             </p>
           </div>
         </div>
@@ -500,12 +526,17 @@ export default function HelpClient({ stats }: HelpClientProps) {
       </section>
 
       {/* Feedback section */}
-      <section style={{ background: 'var(--g-bg-light, #f8f9fa)', borderRadius: 'var(--radius-md, 8px)', padding: '1.5rem 2rem', marginTop: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <div style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.25rem' }}>Have feedback or found an issue?</div>
-          <div style={{ fontSize: '0.88rem', color: 'var(--g-ink-light, #555)' }}>Report missing data, incorrect values, or feature requests to the PPRP Innovations team.</div>
+      <section id="feedback" style={{ background: 'var(--g-bg-light, #f8f9fa)', borderRadius: 'var(--radius-md, 8px)', padding: '1.5rem 2rem', marginTop: '2rem' }}>
+        <div style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem' }}>Have feedback or found an issue?</div>
+        <div style={{ fontSize: '0.88rem', color: 'var(--g-ink-light, #555)', marginBottom: '1rem' }}>Report missing data, incorrect values, or feature requests to the PPRP Innovations team. For accessibility accommodations, include &ldquo;Accessibility Request&rdquo; in your subject line.</div>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <a href="mailto:info@pprpinnovations.com?subject=Nebraska Equity Atlas Feedback" style={{ background: 'var(--g-blue-dark, #1a4480)', color: '#fff', fontWeight: 600, fontSize: '0.9rem', padding: '0.6rem 1.25rem', borderRadius: 4, textDecoration: 'none', whiteSpace: 'nowrap' }}>Email Feedback</a>
+          <a href="mailto:info@pprpinnovations.com?subject=Nebraska Equity Atlas - Data Issue" style={{ background: 'transparent', color: 'var(--g-blue-dark, #1a4480)', fontWeight: 600, fontSize: '0.9rem', padding: '0.6rem 1.25rem', borderRadius: 4, border: '1px solid var(--g-blue-dark, #1a4480)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Report Data Issue</a>
+          <a href="mailto:info@pprpinnovations.com?subject=Accessibility Request - Nebraska Equity Atlas" style={{ background: 'transparent', color: 'var(--g-blue-dark, #1a4480)', fontWeight: 600, fontSize: '0.9rem', padding: '0.6rem 1.25rem', borderRadius: 4, border: '1px solid var(--g-blue-dark, #1a4480)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Accessibility Request</a>
         </div>
-        <a href="mailto:info@pprpinnovations.com?subject=Nebraska Equity Atlas Feedback" style={{ background: 'var(--g-blue-dark, #1a4480)', color: '#fff', fontWeight: 600, fontSize: '0.9rem', padding: '0.6rem 1.25rem', borderRadius: 4, textDecoration: 'none', whiteSpace: 'nowrap' }}>Send Feedback</a>
+        <p style={{ fontSize: '0.78rem', color: 'var(--g-ink-light, #555)', marginTop: '0.75rem', marginBottom: 0 }}>
+          <strong>PPRP Innovations</strong> &middot; Omaha, Nebraska &middot; <a href="mailto:info@pprpinnovations.com">info@pprpinnovations.com</a>
+        </p>
       </section>
     </div>
   );

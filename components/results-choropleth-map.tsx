@@ -159,8 +159,8 @@ export default function ResultsChoroplethMap({
     async function init() {
       try {
         const maplibre = await import('maplibre-gl');
-        // @ts-ignore — CSS side-effect import
-        await import('maplibre-gl/dist/maplibre-gl.css');
+        // @ts-ignore — CSS side-effect import; already in globals.css; swallow errors from edge env
+        await import('maplibre-gl/dist/maplibre-gl.css').catch(() => {});
         if (typeof maplibre.setWorkerUrl === 'function') {
           maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
         } else {

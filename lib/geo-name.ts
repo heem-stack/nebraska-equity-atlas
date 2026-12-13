@@ -112,5 +112,24 @@ export function resolveGeoName(rawGeoId: string): string {
     const cityName = geoId.slice(5).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     return `${cityName}, Nebraska`;
   }
+  // Plain-text geo params: lowercase city names (geo=omaha) or county names (geo=douglas).
+  // These come from ?geo=omaha&geoType=city or ?geo=douglas&geoType=county URL patterns.
+  if (/^[a-z][a-z\s'-]*$/i.test(geoId)) {
+    const lowerGeoId = geoId.toLowerCase().trim();
+    // Check Nebraska county names (e.g. "douglas" → "Douglas County, Nebraska")
+    for (const countyFull of Object.values(COUNTY_NAMES)) {
+      const countyNameOnly = countyFull.split(' County')[0].toLowerCase();
+      if (
+        lowerGeoId === countyNameOnly ||
+        lowerGeoId === countyNameOnly + ' county' ||
+        lowerGeoId === countyNameOnly + ' county, nebraska'
+      ) {
+        return countyFull;
+      }
+    }
+    // Not a county — assume it is a city name, title-case it
+    const titled = geoId.trim().replace(/\b\w/g, c => c.toUpperCase());
+    return `${titled}, Nebraska`;
+  }
   return rawGeoId;
 }

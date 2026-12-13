@@ -104,7 +104,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
 
   if (!hasAnyData) {
     return (
-      <div style={{ padding: '1rem', color: '#71767a', fontSize: '0.875rem' }}>
+      <div style={{ padding: '1rem', color: '#5c636b', fontSize: '0.875rem' }}>
         No multi-race data available for this indicator.
       </div>
     );
@@ -147,7 +147,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
               border: 'none',
               cursor: 'pointer',
               fontSize: '1.25rem',
-              color: '#71767a',
+              color: '#5c636b',
               lineHeight: 1,
               padding: '0 0.25rem',
             }}
@@ -161,7 +161,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
         style={{
           margin: '0 0 0.75rem',
           fontSize: '0.8125rem',
-          color: '#71767a',
+          color: '#5c636b',
         }}
       >
         Reference: NE State Average ({fmtRate(referenceRate, refSuppressed)}).
@@ -218,7 +218,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
               >
                 {fmtRate(referenceRate, refSuppressed)}
               </td>
-              <td colSpan={6} style={{ padding: '0.4375rem 0.75rem', color: '#71767a', fontSize: '0.75rem' }}>
+              <td colSpan={6} style={{ padding: '0.4375rem 0.75rem', color: '#5c636b', fontSize: '0.75rem' }}>
                 (reference)
               </td>
             </tr>
@@ -244,7 +244,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
                   <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right' }}>
                     {fmtRate(dr.rate, suppressed)}
                   </td>
-                  <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right', color: '#71767a' }}>
+                  <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right', color: '#5c636b' }}>
                     {fmtRate(referenceRate, refSuppressed)}
                   </td>
                   <td
@@ -268,7 +268,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
                       padding: '0.4375rem 0.75rem',
                       textAlign: 'right',
                       fontSize: '0.75rem',
-                      color: '#71767a',
+                      color: '#5c636b',
                     }}
                   >
                     {suppressed ? '—' : fmtCI(dr.lnRRci95)}
@@ -303,7 +303,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
           flexWrap: 'wrap',
           marginTop: '0.625rem',
           fontSize: '0.75rem',
-          color: '#71767a',
+          color: '#5c636b',
         }}
       >
         {[

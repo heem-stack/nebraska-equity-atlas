@@ -28,7 +28,7 @@ export default function TopicPills() {
           >
             {d.label}
             {d.count != null && (
-              <span style={{ marginLeft: '0.35em', opacity: 0.7, fontSize: '0.85em' }}>
+              <span style={{ marginLeft: '0.35em', fontSize: '0.85em' }}>
                 ({d.count})
               </span>
             )}

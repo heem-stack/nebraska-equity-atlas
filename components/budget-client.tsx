@@ -215,8 +215,8 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp }: ChoroplethProp
     async function init() {
       try {
         const maplibre = await import('maplibre-gl');
-        // @ts-ignore
-        await import('maplibre-gl/dist/maplibre-gl.css');
+        // @ts-ignore — already in globals.css; swallow errors from edge env
+        await import('maplibre-gl/dist/maplibre-gl.css').catch(() => {});
         if (typeof maplibre.setWorkerUrl === 'function') {
           maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
         } else {
@@ -638,8 +638,26 @@ export default function BudgetClient() {
   // ── Render guards ────────────────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="budget-loading" style={{ padding: '3rem', textAlign: 'center', color: '#6b7280' }}>
-        Loading budget data…
+      <div className="budget-loading" aria-busy="true" aria-label="Loading budget data" style={{ padding: '1.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          {/* Header skeleton */}
+          <div style={{ height: 28, background: '#e5e7eb', borderRadius: 6, width: '40%', animation: 'pulse 1.5s ease-in-out infinite' }} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 8, padding: '1rem' }}>
+                <div style={{ height: 12, background: '#e5e7eb', borderRadius: 4, width: '60%', marginBottom: 8, animation: 'pulse 1.5s ease-in-out infinite' }} />
+                <div style={{ height: 28, background: '#e5e7eb', borderRadius: 4, width: '40%', animation: 'pulse 1.5s ease-in-out infinite' }} />
+              </div>
+            ))}
+          </div>
+          {/* Chart skeleton */}
+          <div style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 8, padding: '1rem', height: 220, display: 'flex', alignItems: 'flex-end', gap: 8 }}>
+            {[80, 50, 90, 60, 100, 70, 85, 45, 95].map((h, i) => (
+              <div key={i} style={{ flex: 1, background: '#e5e7eb', borderRadius: '4px 4px 0 0', height: `${h}%`, animation: 'pulse 1.5s ease-in-out infinite' }} />
+            ))}
+          </div>
+          <style>{`@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }`}</style>
+        </div>
       </div>
     );
   }
@@ -1037,6 +1055,20 @@ export default function BudgetClient() {
             </section>
           )}
 
+          {/* B-4: Prominent equity estimates disclaimer */}
+          <div role="note" style={{ background: '#fff8e1', border: '1px solid #f59e0b', borderRadius: 8, padding: '0.875rem 1.1rem', marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
+            <span style={{ fontSize: '1.1rem', flexShrink: 0, marginTop: 1 }}>⚠️</span>
+            <div>
+              <strong style={{ color: '#92400e', fontSize: '0.875rem' }}>About equity estimates:</strong>
+              <span style={{ fontSize: '0.85rem', color: '#78350f', marginLeft: '0.4rem' }}>
+                These are model-based approximations derived from published disparity research and Nebraska DHHS data,
+                not direct program-by-race expenditure records. Population denominators use ACS 5-year estimates.
+                Criminal justice Rate Ratios &gt; 1.0 indicate <em>over-representation in system costs</em>, not higher benefit received.
+                Figures should be interpreted as estimates with uncertainty; consult source agencies for official expenditure data.
+              </span>
+            </div>
+          </div>
+
           {/* ── Spending Equity Table ── */}
           <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Spending Equity by Domain</h2>
@@ -1090,10 +1122,6 @@ export default function BudgetClient() {
                 </table>
               </div>
             )}
-            <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
-              Equity estimates are model-based approximations using published disparity research and Nebraska DHHS data.
-              Population denominators: ACS 5-year estimates. Criminal justice RR &gt; 1.0 indicates over-representation in the system, not higher benefit.
-            </p>
           </section>
 
           {/* ── Equity Rate Ratio Trend (all years, all selected domains) ── */}

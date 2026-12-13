@@ -61,7 +61,7 @@ const DOMAIN_COLORS: Record<string, string> = {
   workforce: '#4d2c91',
   civil_rights: '#c05600',
   social_justice: '#5c3317',
-  civic: '#e5a000',
+  civic: '#7a5100',
   demographics: '#005ea2',
   infrastructure: '#3d6b35',
   social_services: '#6b4c7d',
@@ -323,6 +323,19 @@ export default function LegislationClient({
           );
         })}
       </div>
+
+      {/* L-3: Data currency note for federal bills */}
+      {billSource === 'federal' && (
+        <div style={{ background: '#f8f9fa', border: '1px solid #e5e7eb', borderRadius: 6, padding: '0.6rem 1rem', marginTop: '0.5rem', marginBottom: '0.5rem', fontSize: '0.825rem', color: '#3d4551', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+          <span style={{ fontSize: '1em', flexShrink: 0, marginTop: 1 }}>ℹ️</span>
+          <span>
+            <strong>Data currency:</strong> Federal bills reflect the 119th Congress (January 3, 2025–present).
+            Bill status is updated from{' '}
+            <a href="https://legiscan.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--g-primary, #005ea2)' }}>LegiScan</a>{' '}
+            and may lag by up to 48 hours. Bills not yet tracked may appear after the next scheduled data refresh.
+          </span>
+        </div>
+      )}
 
       {/* L1: inline filter bar — replaces sidebar for 3-panel layout */}
       <div className="legislation-filter-bar">

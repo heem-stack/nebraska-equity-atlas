@@ -88,6 +88,7 @@ p { margin: 0 0 var(--space-4) 0; }
   font-size: 0.875rem;
   padding: var(--space-2) var(--space-4);
 }
+.gov-banner a { color: #ffffff; text-decoration-color: rgba(255,255,255,0.6); }
 .gov-banner__inner {
   max-width: var(--max-w-content);
   margin: 0 auto;
@@ -303,8 +304,8 @@ p { margin: 0 0 var(--space-4) 0; }
   transition: background 0.15s, color 0.15s;
 }
 .topic-pill--economics { background: #E8F4FD; color: #005EA2; }
-.topic-pill--health { background: #E8F7E9; color: #1a7a2a; }
-.topic-pill--education { background: #FFF3E0; color: #b35900; }
+.topic-pill--health { background: #E8F7E9; color: #145e20; }
+.topic-pill--education { background: #FFF3E0; color: #9C4F00; }
 .topic-pill--housing { background: #F3E5F5; color: #6a1b9a; }
 .topic-pill--social_justice { background: #FCE4EC; color: #880e4f; }
 .topic-pill--workforce { background: #E8EAF6; color: #283593; }
@@ -1234,6 +1235,17 @@ footer a { color: rgba(255,255,255,0.8); }
 .skeleton-block--wide   { width: 100%; }
 .skeleton-block--med    { width: 65%; }
 .skeleton-block--narrow { width: 40%; }
+
+/* ResultsSkeleton (results-client.tsx) — pulse animation for nea-skel elements */
+@keyframes nea-skel-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.nea-skel {
+  background: #DFE1E2;
+  border-radius: 2px;
+  animation: nea-skel-pulse 1.5s ease-in-out infinite;
+}
 
 /* ===== USA-ACCORDION ===== */
 .usa-accordion { margin: 0; padding: 0; list-style: none; }

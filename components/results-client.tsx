@@ -74,7 +74,19 @@ const DOMAIN_SLUG_ALIASES: Record<string, string[]> = {
   demographics: ['population'],
   // Canonical data uses 'environment' slug → map to environmental_health filter
   environmental_health: ['environment'],
+  // BUG-R6: QWI rows use 'qwi' domain slug; CHR rows use 'chr' slug
+  economics: ['qwi', 'employment', 'labor'],
+  health: ['chr', 'county_health', 'chr_health', 'acs_health'],
 };
+
+/** BUG-R6: Normalize raw domain slugs from data files to canonical slugs */
+function normalizeDomainSlug(raw: string | undefined | null): string {
+  const d = (raw || '').toLowerCase().trim();
+  if (!d) return 'other';
+  if (d === 'qwi' || d === 'employment' || d === 'labor') return 'economics';
+  if (d === 'chr' || d === 'county_health' || d === 'chr_health' || d === 'acs_health') return 'health';
+  return d;
+}
 
 /** R10: FIPS → Nebraska county name lookup */
 const NE_COUNTY_FIPS: Record<string, string> = {
@@ -205,6 +217,8 @@ const RACE_ALIASES: Record<string, string> = {
   'total/all races': 'all',
   // URL slug aliases
   'native': 'aian',
+  'native_american': 'aian',
+  'pacific_islander': 'nhpi',
   // R6: NE State Average URL slug → 'all' race group
   'ne_state_avg': 'all',
   // R6-FIX: aggregate/total rows in data files → 'all' (NE State Average reference group)
@@ -397,7 +411,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_demographics_part3.json', domain: 'demographics' },
   // ALL_DATA_FILES additions — previously unwired files verified to exist in public/data/
   { url: '/data/geo_indicators_county_allrace.json', geoType: 'county', domain: 'economics', domainFn: (r: RawRow) => r.domain || 'economics' },
-  { url: '/data/geo_indicators_city.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => r.domain || 'other' },
+  { url: '/data/geo_indicators_city.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   { url: '/data/geo_indicators_zcta_comprehensive.json', geoType: 'ZCTA', domain: 'economics', domainFn: (r: RawRow) => r.domain || 'economics' },
   { url: '/data/geo_indicators_health_cdc_expanded.json', geoType: 'county', domain: 'health' },
   { url: '/data/geo_indicators_civic.json', geoType: 'county', domain: 'civic' },
@@ -414,9 +428,9 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_staging_demographics.json', domain: 'demographics' },
   { url: '/data/geo_indicators_tract.json', domain: 'economics', domainFn: (r: RawRow) => r.domain || 'economics' },
   // City supplemental (county proxy data for major cities) — 2026-12-10
-  { url: '/data/geo_indicators_city_supplemental.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
+  { url: '/data/geo_indicators_city_supplemental.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   // geo_city_data.json — 1,953 rows, 115 cities, uses geo_id field — 2026-12-12
-  { url: '/data/geo_city_data.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
+  { url: '/data/geo_city_data.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   // Canonical all-race data exports from race_data_* staging tables — 2026-12-12
   { url: '/data/geo_indicators_workforce_allrace.json', domain: 'workforce' },
   { url: '/data/geo_indicators_demographics_canonical.json', domain: 'demographics' },
@@ -441,7 +455,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   // R1: education all-race county export
   { url: '/data/geo_indicators_education_allrace_county.json', domain: 'education' },
   // R-06: pipeline_staging/ data files wired — 2026-12-12
-  { url: '/data/pipeline_staging/canonical_city_rows.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => r.domain || 'other' },
+  { url: '/data/pipeline_staging/canonical_city_rows.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   { url: '/data/pipeline_staging/employment_ep_ratio_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/employment_joblessness_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/employment_lfpr_rows.json', domain: 'economics' },
@@ -587,7 +601,16 @@ function inferUnit(measure: string, indicatorId: string): string {
 /** UI-BUG-4: Strip nea_ prefix and _YYYYMMDD suffix; prefer raw indicator label */
 export function cleanLabel(id: string, rawLabel?: string): string {
   if (rawLabel && rawLabel.trim()) {
-    return rawLabel.trim().replace(/^\w/, c => c.toUpperCase());
+    let label = rawLabel.trim();
+    // Strip internal namespace prefixes: "Acs5 2022.", "Acs ", "Health Insurance.", "Health Chr ", etc.
+    label = label
+      .replace(/^Acs5?\s+\d*\.?\s*/i, '')
+      .replace(/^Acs\s+/i, '')
+      .replace(/^Health\s+Insurance\.?\s*/i, '')
+      .replace(/^Health\s+Chr\s+/i, '')
+      .replace(/^Health\s+Ins\.?\s*/i, '');
+    if (!label) label = rawLabel.trim();
+    return label.replace(/^\w/, c => c.toUpperCase());
   }
   let s = id;
   s = s.replace(/^nea_/, '');
@@ -610,9 +633,15 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
   const val = typeof rawVal === 'string' ? parseFloat(rawVal) : rawVal;
   const indId = raw.indicator_id ?? raw.indicator ?? '';
   // CR-M2: detect string suppression markers + numeric 0/1 suppressed flag
+  // BUG-3/6: exact-zero suppression for unemployment and homeownership rate indicators —
+  // ACS 5-year ZCTA/ZIP estimates of 0.0 are small-cell artifacts (CV too high to report).
+  const isExactZeroRate =
+    val === 0 &&
+    (indId.includes('unemployment') || indId.includes('homeownership') || indId.includes('homeown'));
   const isSuppressed = rawVal === null ||
     (raw.suppressed === 1 || raw.suppressed === true) ||
-    (typeof rawVal === 'string' && ['n/a', '*', 's', 'd'].includes(rawVal.toLowerCase()));
+    (typeof rawVal === 'string' && ['n/a', '*', 's', 'd'].includes(rawVal.toLowerCase())) ||
+    isExactZeroRate;
   return {
     indicator_id: indId,
     indicator_label: raw.indicator || raw.indicator_name || undefined, // LOC-7: fall back to indicator_name field
@@ -744,6 +773,12 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     // rateRatio and gapTier for these measures.
     const ABSOLUTE_COUNT_MEASURES = new Set(['mean_employment', 'employment_count', 'emp_count', 'total_employment']);
     if (ABSOLUTE_COUNT_MEASURES.has(ref.measure ?? '')) rateRatio = null;
+    // BUG-R3: wage indicators can include worker-count rows (e.g. nWorkers) alongside
+    // dollar-amount rows. Count-based values produce absurd rate ratios (e.g. 53×) for
+    // large-county totals vs small-county totals — suppress rate ratios for these.
+    if (rateRatio != null && /^n[A-Z0-9]/.test(ref.measure ?? '') && /(wage|salary|earn)/i.test(ref.indicator_id ?? '')) {
+      rateRatio = null;
+    }
 
     // Legacy convenience aliases kept for existing UI consumers
     const bVal = focalRow?.suppressed ? null : (focalRow?.value ?? null);
@@ -943,17 +978,6 @@ function EquityBadge({
 function ResultsSkeleton() {
   return (
     <>
-      <style>{`
-        @keyframes nea-skel-pulse {
-          0%, 100% { opacity: 1 }
-          50% { opacity: 0.4 }
-        }
-        .nea-skel {
-          background: #DFE1E2;
-          border-radius: 2px;
-          animation: nea-skel-pulse 1.5s ease-in-out infinite;
-        }
-      `}</style>
       <section
         style={{ padding: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}
         aria-label="Loading equity data"
@@ -2285,23 +2309,31 @@ export default function ResultsClient({
   }
 
   // ── Summary card computed values ──
-  const gapAbs = gapScore != null ? Math.abs(gapScore) : null;
+  // A gapScore of exactly 0 is unreliable when data quality is poor (small-N ZIP).
+  // Treat it as null so the display shows "—" / "Insufficient data" rather than "0 / Near parity".
+  const reliableGapScore = (gapScore === 0 && (smallPopWarning || showDataQualityWarning)) ? null : gapScore;
+  const gapAbs = reliableGapScore != null ? Math.abs(reliableGapScore) : null;
   const gapColor =
-    gapScore == null ? '#71767a' : gapAbs! > 25 ? (gapScore > 0 ? '#00A91C' : '#D54309') : '#FDB81E';
+    reliableGapScore == null ? '#71767a' : gapAbs! > 25 ? (reliableGapScore > 0 ? '#00A91C' : '#D54309') : '#FDB81E';
   const raceALabel = RACE_DISPLAY_LABELS[raceA] ?? raceA;
   const raceBLabel = RACE_DISPLAY_LABELS[raceB] ?? raceB;
-  const gapLabel =
-    gapScore == null
-      ? 'Insufficient data'
-      : gapScore > 25
-      ? `${raceALabel} outcomes exceed ${raceBLabel}`
-      : gapScore < -25
-      ? 'Significant disparity detected'
-      : 'Near parity';
-  // R-03: gapTier is null when the NE State Avg reference row is absent from ZIP/city data.
-  // Fall back to focal-race vs White to determine whether a gap is truly critical (> 2.0×).
+  // R-01/R-03: Count critical gaps across ALL race groups vs reference (not just focal race).
+  // This catches AIAN/Hispanic critical gaps even when the focal race (Black) is near parity.
   const criticalCount = pivotedAll.filter(r => {
     if (r.gapTier === 'critical') return true;
+    // Check every race group vs the reference group for a >2× gap
+    const refVal = r.groupValues[raceB];
+    if (refVal != null && refVal > 0 && !r.groupSuppressed[raceB]) {
+      const dir = getIndicatorDirection(r.indicator_id);
+      for (const race of CANONICAL_RACE_ORDER) {
+        if (race === raceB || r.groupSuppressed[race]) continue;
+        const raceVal = r.groupValues[race];
+        if (raceVal == null || raceVal <= 0) continue;
+        const classRatio = dir === 'higher_better' ? refVal / raceVal : raceVal / refVal;
+        if (classRatio > 2.0) return true;
+      }
+    }
+    // Fallback when reference group has no data
     if (r.gapTier === null) {
       const fv = r.groupValues[raceA];
       const wv = r.groupValues[raceB];
@@ -2313,6 +2345,15 @@ export default function ResultsClient({
     }
     return false;
   }).length;
+  // R-08: Don't show "Near parity" when any race group has critical gaps.
+  const gapLabel =
+    reliableGapScore == null
+      ? 'Insufficient data'
+      : reliableGapScore > 25
+      ? `${raceALabel} outcomes exceed ${raceBLabel}`
+      : reliableGapScore < -25 || criticalCount > 0
+      ? 'Significant disparity detected'
+      : 'Near parity';
 
   const cardSt: CSSProperties = {
     border: '1px solid #DFE1E2',
@@ -2373,7 +2414,7 @@ export default function ResultsClient({
       <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
         <div style={cardSt}>
           <div style={cardLblSt}>Equity Gap</div>
-          <div style={{ ...bigNum, color: gapColor }}>{gapScore != null ? gapScore : '—'}</div>
+          <div style={{ ...bigNum, color: gapColor }}>{reliableGapScore != null ? reliableGapScore : '—'}</div>
           <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
             {gapLabel}
           </div>
@@ -2395,6 +2436,24 @@ export default function ResultsClient({
           </div>
         </div>
       </div>
+
+      {/* ── BUG-02/BUG-04: ZCTA-level data quality note ── */}
+      {isZctaLevel && (
+        <div
+          role="note"
+          style={{
+            border: '1px solid #DFE1E2',
+            borderRadius: '4px',
+            backgroundColor: '#F9F9F9',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            fontSize: '0.8125rem',
+            color: '#3D4551',
+          }}
+        >
+          <strong>ZIP/ZCTA data quality note:</strong> American Community Survey (ACS) estimates at the ZIP code level have smaller sample sizes than county or state data. For race/ethnic groups with small local populations — especially AIAN, NHPI, and other smaller groups — estimates may have high margins of error, display extreme values (e.g., 0% or 100%), or be fully absent. Use ZIP-level comparisons with caution and consider county-level data for more reliable estimates.
+        </div>
+      )}
 
       {/* ── R4: REI-NE Domain Score Card ── */}
       {reiDomainScores.length > 0 && (

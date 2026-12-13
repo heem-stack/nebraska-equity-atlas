@@ -1,229 +1,304 @@
 {
     "indicators": [
         {
-            "id": "homeownership_rate",
-            "label": "Homeownership Rate",
-            "domain": "housing"
-        },
-        {
-            "id": "median_household_income",
-            "label": "Median Household Income",
-            "domain": "economics"
-        },
-        {
-            "id": "nea_air_pollution_20230309",
-            "label": "Air Pollution 20230309",
-            "domain": "other"
-        },
-        {
-            "id": "nea_automation_risk_20230705",
-            "label": "Automation Risk 20230705",
-            "domain": "other"
-        },
-        {
-            "id": "nea_business_ownership_20230111",
-            "label": "Business Ownership 20230111",
-            "domain": "other"
-        },
-        {
-            "id": "nea_business_revenue_20230111_16ce93d",
-            "label": "Business Revenue 20230111 16ce93d",
-            "domain": "economics"
-        },
-        {
-            "id": "nea_car_access_20230113",
-            "label": "Car Access 20230113",
-            "domain": "other"
-        },
-        {
-            "id": "nea_chronic_absenteeism_20250806",
-            "label": "Chronic Absenteeism 20250806",
-            "domain": "education"
-        },
-        {
-            "id": "nea_commmute_time_20221117",
-            "label": "Commmute Time 20221117",
-            "domain": "economics"
-        },
-        {
-            "id": "nea_disconnected_youth_20230120",
-            "label": "Disconnected Youth 20230120",
-            "domain": "other"
-        },
-        {
-            "id": "nea_diversity_index_20230109",
-            "label": "Diversity Index 20230109",
-            "domain": "other"
-        },
-        {
-            "id": "nea_educational_attainment_20230217",
-            "label": "Educational Attainment 20230217",
-            "domain": "education"
-        },
-        {
-            "id": "nea_eliminate_rent_burden_20221027",
-            "label": "Eliminate Rent Burden 20221027",
-            "domain": "housing"
-        },
-        {
-            "id": "nea_employment_20220725",
-            "label": "Employment 20220725",
-            "domain": "economics"
-        },
-        {
-            "id": "nea_future_ready_jobs_20230814",
-            "label": "Future Ready Jobs 20230814",
-            "domain": "other"
-        },
-        {
-            "id": "nea_homeownership_20230207",
-            "label": "Homeownership 20230207",
-            "domain": "housing"
-        },
-        {
-            "id": "nea_housing_burden_20230113",
-            "label": "Burden 20230113",
-            "domain": "housing"
-        },
-        {
-            "id": "nea_housing_precarity_20250606",
-            "label": "Precarity 20250606",
+            "id": "acs5_2024.uninsured",
+            "label": "Uninsured Rate (ACS 2024)",
             "domain": "health"
         },
         {
-            "id": "nea_income_growth_20230405",
-            "label": "Income Growth 20230405",
-            "domain": "other"
-        },
-        {
-            "id": "nea_income_inequality_20221118",
-            "label": "Income Inequality 20221118",
-            "domain": "other"
-        },
-        {
-            "id": "nea_job_and_gdp_growth_20230104",
-            "label": "Job And Gdp Growth 20230104",
-            "domain": "other"
-        },
-        {
-            "id": "nea_job_and_wage_growth_20230316",
-            "label": "Job And Wage Growth 20230316",
-            "domain": "other"
-        },
-        {
-            "id": "nea_lead_exposure_20251209",
-            "label": "Lead Exposure 20251209",
-            "domain": "other"
-        },
-        {
-            "id": "nea_life_expectancy_20221216",
-            "label": "Life Expectancy 20221216",
-            "domain": "other"
-        },
-        {
-            "id": "nea_median_age_20221117",
-            "label": "Median Age 20221117",
-            "domain": "other"
-        },
-        {
-            "id": "nea_neighborhood_poverty_20230105",
-            "label": "Neighborhood Poverty 20230105",
-            "domain": "other"
-        },
-        {
-            "id": "nea_occupation_segregation_20220718",
-            "label": "Occupation Segregation 20220718",
-            "domain": "economics"
-        },
-        {
-            "id": "nea_people_of_color_20230621",
-            "label": "People Of Color 20230621",
-            "domain": "other"
-        },
-        {
-            "id": "nea_population_growth_20230523",
-            "label": "Population Growth 20230523",
-            "domain": "other"
-        },
-        {
-            "id": "nea_poverty_20230303",
-            "label": "Poverty 20230303",
+            "id": "health.allcause_mortality_age_adjusted",
+            "label": "All-Cause Mortality, Age-Adjusted",
             "domain": "health"
         },
         {
-            "id": "nea_race_ethnicity_20230308",
-            "label": "Race Ethnicity 20230308",
-            "domain": "other"
+            "id": "health.low_birth_weight_allrace",
+            "label": "Low Birthweight Rate",
+            "domain": "health"
         },
         {
-            "id": "nea_racial_equity_in_income_20230418",
-            "label": "Racial Equity In Income 20230418",
-            "domain": "other"
+            "id": "health.aecf_low_birthweight_race",
+            "label": "Low Birthweight Rate (AECF)",
+            "domain": "health"
         },
         {
-            "id": "nea_racial_generation_gap_20230302",
-            "label": "Racial Generation Gap 20230302",
-            "domain": "other"
+            "id": "health.medicaid_enrollee_race_share",
+            "label": "Medicaid Enrollment by Race",
+            "domain": "health"
         },
         {
-            "id": "nea_school_discipline_20250206",
-            "label": "School Discipline 20250206",
-            "domain": "criminal_justice"
+            "id": "health.sahie_uninsured_allrace",
+            "label": "Uninsured Rate (SAHIE)",
+            "domain": "health"
         },
         {
-            "id": "nea_school_poverty_20230103",
-            "label": "School Poverty 20230103",
+            "id": "health.sahie_uninsured_allrace_2024",
+            "label": "Uninsured Rate (SAHIE 2024)",
+            "domain": "health"
+        },
+        {
+            "id": "health.sahie_uninsured_allrace_r7",
+            "label": "Uninsured Rate (SAHIE, Region 7)",
+            "domain": "health"
+        },
+        {
+            "id": "acs5_2024.poverty_rate",
+            "label": "Poverty Rate (ACS 2024)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs5_2024.median_household_income",
+            "label": "Median Household Income (ACS 2024)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs5_2024.median_earnings_workers_16",
+            "label": "Median Earnings, Workers 16+ (ACS 2024)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs5_2024.per_capita_income",
+            "label": "Per Capita Income (ACS 2024)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs5_2024.snap_households",
+            "label": "SNAP/Food Stamp Recipients (ACS 2024)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs_poverty_rate",
+            "label": "Poverty Rate (ACS)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs_median_household_income",
+            "label": "Median Household Income (ACS)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs_unemployment_rate",
+            "label": "Unemployment Rate (ACS)",
+            "domain": "economics"
+        },
+        {
+            "id": "economics.unemployment_race_epi",
+            "label": "Unemployment Rate by Race (EPI)",
+            "domain": "economics"
+        },
+        {
+            "id": "economics.abs_employer_firms_share_race",
+            "label": "Employer Firm Ownership by Race (ABS)",
+            "domain": "economics"
+        },
+        {
+            "id": "economics.eeo1_share_all_employees",
+            "label": "Workforce Share, All Employees (EEO-1)",
+            "domain": "economics"
+        },
+        {
+            "id": "economics.eeo1_share_executives",
+            "label": "Executive/Manager Workforce Share (EEO-1)",
+            "domain": "economics"
+        },
+        {
+            "id": "economics.hmda_home_purchase_denial_race_2024",
+            "label": "Home Purchase Mortgage Denial Rate (HMDA 2024)",
+            "domain": "economics"
+        },
+        {
+            "id": "economics.hmda_home_purchase_denial_race_2025",
+            "label": "Home Purchase Mortgage Denial Rate (HMDA 2025)",
+            "domain": "economics"
+        },
+        {
+            "id": "acs5_2024.homeownership",
+            "label": "Homeownership Rate (ACS 2024)",
+            "domain": "housing"
+        },
+        {
+            "id": "acs5_2024.median_home_value",
+            "label": "Median Home Value (ACS 2024)",
+            "domain": "housing"
+        },
+        {
+            "id": "acs5_2024.moved_in_past_year",
+            "label": "Residents Who Moved in Past Year (ACS 2024)",
+            "domain": "housing"
+        },
+        {
+            "id": "acs_homeownership_rate",
+            "label": "Homeownership Rate (ACS)",
+            "domain": "housing"
+        },
+        {
+            "id": "housing.pit_overall_homeless_representation_ratio",
+            "label": "Homeless Representation Ratio (PIT Count)",
+            "domain": "housing"
+        },
+        {
+            "id": "acs5_2024.bachelor_s_or_higher_25",
+            "label": "Bachelor's Degree or Higher, Age 25+ (ACS 2024)",
             "domain": "education"
         },
         {
-            "id": "nea_toxic_flood_risk",
-            "label": "Toxic Flood Risk",
-            "domain": "other"
+            "id": "acs_bachelors_or_higher",
+            "label": "Bachelor's Degree or Higher (ACS)",
+            "domain": "education"
         },
         {
-            "id": "nea_tree_canopy_20250730",
-            "label": "Tree Canopy 20250730",
-            "domain": "other"
+            "id": "education.graduation_4yr_cohort_race",
+            "label": "4-Year High School Graduation Rate",
+            "domain": "education"
         },
         {
-            "id": "nea_unemployment_20230110",
-            "label": "Unemployment 20230110",
-            "domain": "other"
+            "id": "education.absent_over_20_days_pct_race",
+            "label": "Chronically Absent Students (20+ Days)",
+            "domain": "education"
         },
         {
-            "id": "nea_urban_heating_20250925",
-            "label": "Urban Heating 20250925",
-            "domain": "other"
+            "id": "education.students_disciplined_pct_race",
+            "label": "Students Disciplined (%)",
+            "domain": "education"
         },
         {
-            "id": "nea_wages_15hr_20221122",
-            "label": "Wages 15hr 20221122",
-            "domain": "economics"
+            "id": "education.children_poverty_race",
+            "label": "Children in Poverty",
+            "domain": "education"
         },
         {
-            "id": "nea_wages_median_20221021",
-            "label": "Wages Median 20221021",
-            "domain": "economics"
+            "id": "education.teens_not_in_school_not_grad_race",
+            "label": "Disconnected Youth (Not in School, Not Graduated)",
+            "domain": "education"
         },
         {
-            "id": "nea_workforce_20220729",
-            "label": "Workforce 20220729",
-            "domain": "other"
+            "id": "education.ipeds_bachelors_share",
+            "label": "Bachelor's Degree Attainment (IPEDS)",
+            "domain": "education"
         },
         {
-            "id": "nea_working_poor_20221207",
-            "label": "Working Poor 20221207",
-            "domain": "health"
+            "id": "education.naep_grade4_math_race",
+            "label": "Grade 4 Math Proficiency (NAEP)",
+            "domain": "education"
         },
         {
-            "id": "poverty_rate",
-            "label": "Poverty Rate",
+            "id": "education.naep_grade4_reading_race",
+            "label": "Grade 4 Reading Proficiency (NAEP)",
+            "domain": "education"
+        },
+        {
+            "id": "education.naep_grade8_math_race",
+            "label": "Grade 8 Math Proficiency (NAEP)",
+            "domain": "education"
+        },
+        {
+            "id": "education.naep_grade8_reading_race",
+            "label": "Grade 8 Reading Proficiency (NAEP)",
+            "domain": "education"
+        },
+        {
+            "id": "education.nscas_ela_proficient_race",
+            "label": "ELA Proficiency (NSCAS)",
+            "domain": "education"
+        },
+        {
+            "id": "education.nscas_math_proficient_race",
+            "label": "Math Proficiency (NSCAS)",
+            "domain": "education"
+        },
+        {
+            "id": "education.nscas_science_proficient_race",
+            "label": "Science Proficiency (NSCAS)",
+            "domain": "education"
+        },
+        {
+            "id": "social_justice.jail_booking_race_share",
+            "label": "Jail Booking Rate by Race",
             "domain": "social_justice"
         },
         {
-            "id": "unemployment_rate",
-            "label": "Unemployment Rate",
-            "domain": "economics"
+            "id": "social_justice.juvenile_placement_race_share",
+            "label": "Juvenile Placement Rate by Race",
+            "domain": "social_justice"
+        },
+        {
+            "id": "social_justice.nibrs_arrestees_share_race",
+            "label": "Arrestees by Race (NIBRS)",
+            "domain": "social_justice"
+        },
+        {
+            "id": "social_justice.nibrs_offenders_share_race",
+            "label": "Offenders by Race (NIBRS)",
+            "domain": "social_justice"
+        },
+        {
+            "id": "social_justice.nibrs_victims_share_race",
+            "label": "Victims by Race (NIBRS)",
+            "domain": "social_justice"
+        },
+        {
+            "id": "acs5_2024.broadband_subscription",
+            "label": "Broadband Subscription Rate (ACS 2024)",
+            "domain": "civic"
+        },
+        {
+            "id": "acs5_2024.female_householder_no_spouse_households",
+            "label": "Female-Headed Households (ACS 2024)",
+            "domain": "civic"
+        },
+        {
+            "id": "acs5_2024.public_transit_commute",
+            "label": "Public Transit Commuters (ACS 2024)",
+            "domain": "civic"
+        },
+        {
+            "id": "acs5_2024.population",
+            "label": "Total Population (ACS 2024)",
+            "domain": "population"
+        },
+        {
+            "id": "acs5_2024.median_age",
+            "label": "Median Age (ACS 2024)",
+            "domain": "population"
+        },
+        {
+            "id": "acs_total_population",
+            "label": "Total Population (ACS)",
+            "domain": "population"
+        },
+        {
+            "id": "population.nebraska_total_2023",
+            "label": "Nebraska Total Population (2023)",
+            "domain": "population"
+        },
+        {
+            "id": "population.race_share_2023",
+            "label": "Population Share by Race (2023)",
+            "domain": "population"
+        },
+        {
+            "id": "DEM001",
+            "label": "Population: Black/African American",
+            "domain": "demographics"
+        },
+        {
+            "id": "DEM002",
+            "label": "Population: Hispanic/Latino",
+            "domain": "demographics"
+        },
+        {
+            "id": "DEM003",
+            "label": "Population: White, Non-Hispanic",
+            "domain": "demographics"
+        },
+        {
+            "id": "DEM004",
+            "label": "Population: Asian",
+            "domain": "demographics"
+        },
+        {
+            "id": "DEM005",
+            "label": "Population: American Indian/Alaska Native",
+            "domain": "demographics"
         }
     ]
 }

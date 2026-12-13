@@ -68,7 +68,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Geographic & Spatial Equity by Race',
-  description: 'Geographic and spatial equity data for Nebraska — data coming soon.',
+  description: 'Geographic and spatial equity analysis for Nebraska by race: county and ZIP-level profiles, housing spatial analysis, education access by location, and regional health access gaps.',
   url: 'https://neequityatlas.com/analyze/geographic-spatial',
   keywords: ['Nebraska geographic equity', 'spatial equity Nebraska'],
   domain: 'Geographic & Spatial',
@@ -84,7 +84,7 @@ export default function AnalyzeGeographicSpatialPage() {
         <div className="page-header__inner">
           <h1>Geographic & Spatial Equity Analysis</h1>
           <p className="page-header__lead">
-            Geographic and spatial equity data for Nebraska are being prepared. Use the indicators below to explore current equity data.
+            Explore geographic and spatial equity patterns across Nebraska counties, ZIP codes, and census tracts. Map indicators by race and ethnicity.
           </p>
         </div>
       </header>

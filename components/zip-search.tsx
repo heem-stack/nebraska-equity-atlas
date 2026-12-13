@@ -17,8 +17,9 @@ function getDisplayLabel(entry: GeoEntry): string {
       return `\u{1F4EE} ZIP ${entry.geography_id}`;
     case 'county':
       return `\u{1F3DB}️ ${entry.name}`;
-    case 'city': {
-      const cityName = entry.city_name ?? entry.name.replace(/ city,.*$/, '').replace(/ village,.*$/, '');
+    case 'city':
+    case 'place': {
+      const cityName = entry.city_name ?? entry.name.replace(/,.*$/, '');
       return `\u{1F3D9}️ ${cityName}, NE`;
     }
     default:
@@ -107,21 +108,25 @@ export default function ZipSearch() {
         );
       });
       if (exact) return exact.geography_id;
-      const partial = crosswalk.find(e => {
-        if (e.geography_type === 'tract' || e.geography_type === 'qct') return false;
-        return (
-          e.name.toLowerCase().startsWith(lc) ||
-          (e.city_name != null && e.city_name.toLowerCase().startsWith(lc))
-        );
-      });
+      const startMatch = (e: GeoEntry) =>
+        e.name.toLowerCase().startsWith(lc) ||
+        (e.city_name != null && e.city_name.toLowerCase().startsWith(lc));
+      const partial =
+        crosswalk.find(e => e.geography_type === 'place' && startMatch(e)) ||
+        crosswalk.find(e => {
+          if (e.geography_type === 'tract' || e.geography_type === 'qct' || e.geography_type === 'place') return false;
+          return startMatch(e);
+        });
       if (partial) return partial.geography_id;
-      const contains = crosswalk.find(e => {
-        if (e.geography_type === 'tract' || e.geography_type === 'qct') return false;
-        return (
-          e.name.toLowerCase().includes(lc) ||
-          (e.city_name != null && e.city_name.toLowerCase().includes(lc))
-        );
-      });
+      const containsMatch = (e: GeoEntry) =>
+        e.name.toLowerCase().includes(lc) ||
+        (e.city_name != null && e.city_name.toLowerCase().includes(lc));
+      const contains =
+        crosswalk.find(e => e.geography_type === 'place' && containsMatch(e)) ||
+        crosswalk.find(e => {
+          if (e.geography_type === 'tract' || e.geography_type === 'qct' || e.geography_type === 'place') return false;
+          return containsMatch(e);
+        });
       if (contains) return contains.geography_id;
       return q;
     },
@@ -204,6 +209,7 @@ export default function ZipSearch() {
           aria-controls={open ? 'geo-suggestions' : undefined}
           aria-activedescendant={selectedIndex >= 0 ? `geo-opt-${selectedIndex}` : undefined}
           aria-expanded={open}
+          role="combobox"
         />
         <button className="zip-search__btn" onClick={() => handleSubmit(val)}>
           Explore Data

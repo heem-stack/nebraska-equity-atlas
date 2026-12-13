@@ -87,13 +87,15 @@ function RaceBarChart({ indicator }: { indicator: HeadlineIndicator }) {
   const { rates_by_race, unit } = indicator;
   if (!rates_by_race) return null;
 
+  const CORE_GROUPS = new Set(['ne_state_avg', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial']);
+
   const entries = RACE_DISPLAY_ORDER.map(k => ({
     key: k,
     ...(rates_by_race[k] ?? { label: k, rate: null, rr: null }),
-  })).filter(e => e.rate != null);
+  })).filter(e => e.rate != null || (CORE_GROUPS.has(e.key) && e.key in rates_by_race));
 
   const isInverted = unit === 'usd';
-  const values = entries.map(e => e.rate!).filter(v => v != null) as number[];
+  const values = entries.map(e => e.rate).filter((v): v is number => v != null);
   const maxVal = values.length ? Math.max(...values) : 1;
 
   const refRate = rates_by_race['ne_state_avg']?.rate ?? null;
@@ -133,7 +135,7 @@ function RaceBarChart({ indicator }: { indicator: HeadlineIndicator }) {
                   width: '3rem',
                   flexShrink: 0,
                   textAlign: 'right',
-                  color: barColor,
+                  color: barColor === '#e5a000' ? '#875300' : barColor === '#00a91c' ? '#0d6e1c' : barColor,
                   fontWeight: 600,
                   fontVariantNumeric: 'tabular-nums',
                 }}
