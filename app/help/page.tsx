@@ -22,6 +22,12 @@ export const metadata: Metadata = {
     'Nebraska ACS data methodology',
     'equity indicator data sources Nebraska',
     'Nebraska disparity data FAQ',
+    'Nebraska equity data county level guide',
+    'Nebraska equity data city level help',
+    'Nebraska equity data ZIP code tutorial',
+    'how to find Nebraska race data by county',
+    'Nebraska equity atlas data methodology county',
+    'Nebraska racial equity atlas user guide',
   ],
   openGraph: {
     title: 'Help Center — Nebraska Equity Atlas',

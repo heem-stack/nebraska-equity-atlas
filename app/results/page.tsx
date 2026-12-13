@@ -28,10 +28,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     keywords: [
       'Nebraska equity data',
       'racial equity indicators Nebraska',
-      ...(geoName ? [`${geoName} race data`, `${geoName} racial disparities`] : ['Nebraska race data']),
+      ...(geoName ? [`${geoName} race data`, `${geoName} racial disparities`, `${geoName} equity indicators`, `${geoName} Nebraska data`] : ['Nebraska race data', 'Nebraska equity data by county', 'Nebraska equity data by city', 'Nebraska equity data by ZIP code']),
       'Nebraska health disparities',
       'Nebraska economic disparities',
       'racial disparities Nebraska',
+      'Nebraska race data county level',
+      'Nebraska race data city level',
+      'Nebraska race data ZIP code level',
+      'Nebraska race data state level',
     ],
     openGraph: {
       title,

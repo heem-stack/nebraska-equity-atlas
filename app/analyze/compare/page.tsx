@@ -19,6 +19,13 @@ export const metadata: Metadata = {
     'compare Nebraska race data',
     'Nebraska equity side-by-side',
     'racial disparities comparison Nebraska',
+    'compare Douglas County Lancaster County Nebraska equity',
+    'compare Omaha Lincoln Nebraska race data',
+    'Nebraska city equity comparison',
+    'Nebraska ZIP code equity comparison',
+    'Nebraska county vs city equity data',
+    'compare Nebraska geographies by ZIP code',
+    'Nebraska equity comparison tool state county city ZIP',
   ],
   openGraph: {
     title: 'Compare Nebraska Geographies — Side-by-Side Equity Analysis',
