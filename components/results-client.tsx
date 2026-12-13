@@ -111,6 +111,7 @@ const RACE_DISPLAY_LABELS: Record<string, string> = {
   'nhpi': 'Native Hawaiian/Pacific Islander',
   'multiracial': 'Multiracial',
   'people_of_color': 'People of Color',
+  'other': 'Other',
 };
 
 /** Map lowercase data race_labels + URL slugs → canonical race_group keys */
@@ -121,12 +122,14 @@ const RACE_ALIASES: Record<string, string> = {
   'black or african american': 'black',
   'african american': 'black',
   'black/african american': 'black',
+  'black alone, not hispanic': 'black',
   // White variants (BUG-RACE-NORM-1)
   'white, non-hispanic': 'white',
   'white alone': 'white',
   'white alone, not hispanic': 'white',
   'white, not hispanic': 'white',
   'non-hispanic white': 'white',
+  'white alone, non-hispanic': 'white',
   // Hispanic variants (BUG-RACE-NORM-1)
   'hispanic or latino': 'hispanic',
   'hispanic, all races': 'hispanic',
@@ -143,6 +146,10 @@ const RACE_ALIASES: Record<string, string> = {
   'american indian / alaska native': 'aian',
   'native american': 'aian',
   'alaska native': 'aian',
+  // Alone/not-Hispanic suffixed variants from canonical data
+  'american indian/alaska native alone': 'aian',
+  'american indian / alaska native alone': 'aian',
+  'aian alone, not hispanic': 'aian',
   // Hispanic with qualifier
   'hispanic (any race)': 'hispanic',
   'hispanic or latino (any race)': 'hispanic',
@@ -151,18 +158,26 @@ const RACE_ALIASES: Record<string, string> = {
   'asian alone': 'asian',
   'asian or pacific islander': 'asian',
   'asian american': 'asian',
+  'asian alone, not hispanic': 'asian',
   // NHPI variants (BUG-RACE-NORM-1)
   'native hawaiian and other pacific islander': 'nhpi',
   'nhpi alone': 'nhpi',
   'pacific islander': 'nhpi',
   'native hawaiian': 'nhpi',
   'native hawaiian/pacific islander': 'nhpi',
+  // Spaced-slash variant — most common NHPI form in canonical data (1,192 rows)
+  'native hawaiian / pacific islander': 'nhpi',
+  'native hawaiian / pacific islander alone': 'nhpi',
+  'nhpi alone, not hispanic': 'nhpi',
   // Multiracial variants (BUG-RACE-NORM-1)
   'two or more races': 'multiracial',
   'multiracial': 'multiracial',
+  'multi': 'multiracial',
   'mixed/other': 'multiracial',
   'two or more': 'multiracial',
   'multiple races': 'multiracial',
+  'two or more races, not hispanic': 'multiracial',
+  'other/two+ races': 'multiracial',
   // URL slug aliases
   'native': 'aian',
   // R6: NE State Average URL slug → 'all' race group
@@ -174,6 +189,42 @@ const RACE_ALIASES: Record<string, string> = {
   'all races': 'all',
   'all groups': 'all',
   'overall total': 'all',
+  'overall': 'all',
+  'all students': 'all',
+  // Uppercase abbreviated raceth codes from some data sources
+  'as': 'asian',
+  'bl': 'black',
+  'wh': 'white',
+  'hi': 'hispanic',
+  'am': 'aian',
+  // Underscore variants
+  'two_or_more': 'multiracial',
+  'black_nh': 'black',
+  // People of Color aggregate
+  'people of color': 'people_of_color',
+  // FINDING-COV-3/COV-4: canonical display-label variants from canonical_extended_allrace.json
+  'nebraska average': 'all',
+  'ne average': 'all',
+  'ne state average': 'all',
+  'state average': 'all',
+  'nebraska': 'all',
+  'white/non-hispanic': 'white',
+  'white non-hispanic': 'white',
+  'white (non-hispanic)': 'white',
+  'white alone, not hispanic or latino': 'white',
+  'nhpi': 'nhpi',
+  'aian': 'aian',
+  // People of color abbreviated form (education data file)
+  'poc': 'people_of_color',
+  // "alone, not hispanic or latino" suffix variants (health data file)
+  'black or african american alone, not hispanic or latino': 'black',
+  'american indian and alaska native alone, not hispanic or latino': 'aian',
+  'asian alone, not hispanic or latino': 'asian',
+  'native hawaiian and other pacific islander alone, not hispanic or latino': 'nhpi',
+  'two or more races, not hispanic or latino': 'multiracial',
+  // Other combined/coded forms
+  'other/multiracial': 'multiracial',
+  'white_nh': 'white',
 };
 
 /** Map URL geoType slugs → data geography_level string values */
@@ -268,15 +319,7 @@ type ViewMode = 'table' | 'forest';
 type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r: RawRow) => string };
 
 const ALL_DATA_FILES: FileEntry[] = [
-  {
-    url: '/data/geo_indicators_health.json',
-    domain: 'all',
-    domainFn: r =>
-      r.indicator_id?.startsWith('nea_housing_precarity') ? 'housing'
-      : r.indicator_id?.startsWith('nea_poverty') ? 'social_justice'
-      : r.indicator_id?.startsWith('nea_working_poor') ? 'economics'
-      : 'other',
-  },
+  { url: '/data/geo_indicators_health.json', domain: 'health' },
   { url: '/data/geo_indicators_housing.json', domain: 'housing' },
   { url: '/data/geo_indicators_education.json', domain: 'education' },
   { url: '/data/geo_indicators_other.json', domain: 'other' },
@@ -302,7 +345,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_zcta_income_allrace.json', domain: 'economics' },
   { url: '/data/geo_indicators_social_justice.json', domain: 'social_justice' },
   { url: '/data/geo_indicators_health_expanded.json', domain: 'health' },
-  { url: '/data/geo_indicators_education_kidscount.json', domain: 'education' },
+  { url: '/data/geo_indicators_education_kidscount.json', domain: 'child_family_welfare' },
   { url: '/data/geo_indicators_criminal_justice.json', domain: 'criminal_justice' },
   // RES-5: school_poverty belongs in education, not economics
   { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
@@ -323,9 +366,9 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_demographics_part2.json', domain: 'demographics' },
   { url: '/data/geo_indicators_demographics_part3.json', domain: 'demographics' },
   // ALL_DATA_FILES additions — previously unwired files verified to exist in public/data/
-  { url: '/data/geo_indicators_county_allrace.json', geoType: 'county', domain: 'all' },
+  { url: '/data/geo_indicators_county_allrace.json', geoType: 'county', domain: 'economics', domainFn: (r: RawRow) => r.domain || 'economics' },
   { url: '/data/geo_indicators_city.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => r.domain || 'other' },
-  { url: '/data/geo_indicators_zcta_comprehensive.json', geoType: 'ZCTA', domain: 'all' },
+  { url: '/data/geo_indicators_zcta_comprehensive.json', geoType: 'ZCTA', domain: 'economics', domainFn: (r: RawRow) => r.domain || 'economics' },
   { url: '/data/geo_indicators_health_cdc_expanded.json', geoType: 'county', domain: 'health' },
   { url: '/data/geo_indicators_civic.json', geoType: 'county', domain: 'civic' },
   // Pipeline staging files wired 2026-12-10
@@ -334,12 +377,12 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_staging_housing.json', domain: 'housing' },
   {
     url: '/data/geo_indicators_staging_edu_crim.json',
-    domain: 'social_justice',
+    domain: 'education',
     domainFn: (r: RawRow) =>
-      r.indicator_id?.startsWith('criminal_justice.') ? 'social_justice' : 'social_justice',
+      r.indicator_id?.startsWith('criminal_justice.') ? 'social_justice' : 'education',
   },
   { url: '/data/geo_indicators_staging_demographics.json', domain: 'demographics' },
-  { url: '/data/geo_indicators_tract.json', domain: 'all' },
+  { url: '/data/geo_indicators_tract.json', domain: 'economics', domainFn: (r: RawRow) => r.domain || 'economics' },
   // City supplemental (county proxy data for major cities) — 2026-12-10
   { url: '/data/geo_indicators_city_supplemental.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
   // geo_city_data.json — 1,953 rows, 115 cities, uses geo_id field — 2026-12-12
@@ -409,6 +452,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_economics__poverty_allrace.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__income_allrace.json', domain: 'economics' },
   { url: '/data/geo_indicators_criminal_justice_allrace.json', domain: 'criminal_justice' },
+  { url: '/data/geo_indicators_environmental_health.json', domain: 'environmental_health' },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -419,16 +463,18 @@ const RACETH_CODE_MAP: Record<string, string> = {
   '1': 'white',  '01': 'white',
   '2': 'black',  '02': 'black',
   '3': 'hispanic', '03': 'hispanic',
-  '4': 'asian',  '04': 'asian',
+  // '4' (single-digit) = "Other" in NE state data; '04' (zero-padded) = Asian in Census ACS
+  '4': 'other',  '04': 'asian',
   '5': 'aian',   '05': 'aian',
   '6': 'nhpi',   '06': 'nhpi',
-  '7': 'multiracial', '07': 'multiracial',
+  // '7' (single-digit) = "People of Color" aggregate in NE state data; '07' (zero-padded) = Multiracial in Census ACS
+  '7': 'people_of_color', '07': 'multiracial',
   '8': 'asian',  '08': 'asian',
   '9': 'nhpi',   '09': 'nhpi',
 };
 
 /** R2/R3: canonical order for all 8 race groups; NE State Avg (all) first */
-const CANONICAL_RACE_ORDER = ['all', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'] as const;
+const CANONICAL_RACE_ORDER = ['all', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial', 'people_of_color', 'other'] as const;
 
 function normalizeRace(raw: string): string {
   const lower = raw.toLowerCase().trim();
@@ -453,7 +499,8 @@ function normalizeGeoType(raw: string): string {
     tract: 'tract',
     census_tract: 'tract',
     qct: 'tract',
-    place: 'place',
+    // 'place' entries in geo_crosswalk.json (city_lincoln etc.) hold the same data as 'city' rows
+    place: 'city',
     msa: 'msa',
     national: 'national',
     state: 'state',
@@ -918,10 +965,12 @@ function ResultsSkeleton() {
 function RaceGroupSelector({
   available,
   active,
+  suppressedRaces,
   onChange,
 }: {
   available: string[];
   active: string[];
+  suppressedRaces?: Set<string>;
   onChange: (races: string[]) => void;
 }) {
   const toggle = (race: string) => {
@@ -931,6 +980,10 @@ function RaceGroupSelector({
       onChange([...active, race]);
     }
   };
+
+  const suppressedList = suppressedRaces
+    ? [...suppressedRaces].filter(r => RACE_DISPLAY_LABELS[r] !== undefined && !available.includes(r))
+    : [];
 
   return (
     <div
@@ -974,6 +1027,31 @@ function RaceGroupSelector({
           </button>
         );
       })}
+      {/* FINDING-COV-1: disabled chip for race groups present in data but fully suppressed */}
+      {suppressedList.map(race => (
+        <button
+          key={`suppressed-${race}`}
+          type="button"
+          disabled
+          title="Data suppressed: insufficient sample size for reliable estimate"
+          aria-label={`${RACE_DISPLAY_LABELS[race] ?? race} — data suppressed`}
+          style={{
+            padding: '0.25rem 0.75rem',
+            border: '2px solid #A9AEB1',
+            borderRadius: '2px',
+            backgroundColor: '#F0F0F0',
+            color: '#71767A',
+            cursor: 'not-allowed',
+            fontSize: '0.8125rem',
+            fontWeight: 600,
+            lineHeight: 1.4,
+            opacity: 0.7,
+            textDecoration: 'line-through',
+          }}
+        >
+          {RACE_DISPLAY_LABELS[race] ?? race}
+        </button>
+      ))}
     </div>
   );
 }
@@ -1280,6 +1358,7 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
   const RACE_SHORT: Record<string, string> = {
     black: 'Black', white: 'White', hispanic: 'Hispanic',
     asian: 'Asian', aian: 'AI/AN', nhpi: 'NH/PI', multiracial: 'Multi.',
+    people_of_color: 'PoC', other: 'Other',
   };
 
   type PlotItem = { key: string; race: string; label: string; ratio: number; gapMag: number; gapTier: PivotRow['gapTier'] };
@@ -1611,6 +1690,7 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
   const RACE_LABELS: Record<string, string> = {
     white: 'White', black: 'Black', hispanic: 'Hispanic',
     asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
+    people_of_color: 'People of Color', other: 'Other',
   };
 
   const sigCount = sigSet.size;
@@ -1871,6 +1951,8 @@ export default function ResultsClient({
                   normalizeGeoCode(gcl) === normalizeGeoCode(geo) ||
                   (gid && normalizeGeoCode(gid) === normalizeGeoCode(geo)) ||
                   (gname.length > 0 && (gname === geoLower || gname.startsWith(geoLower + ','))) ||
+                  // CITY-FIX: 'city_lincoln' in URL ↔ 'City:Lincoln' in geo_city_data.json geo_id
+                  (gid && gid.replace(/[\s:]+/g, '_').toLowerCase() === geo.toLowerCase()) ||
                   // BUG-2: county name URL → FIPS match (e.g. "Douglas County" → "31055")
                   !!(countyFipsFromName && (normalizeGeoCode(gcl) === countyFipsFromName || gcl.endsWith(countyFipsFromName)));
               })
@@ -1939,6 +2021,26 @@ export default function ResultsClient({
     const allIdx = arr.indexOf('all');
     if (allIdx > 0) { arr.splice(allIdx, 1); arr.unshift('all'); }
     return arr;
+  }, [rows]);
+
+  // FINDING-COV-1: detect race groups that have data rows but all values are suppressed/null.
+  // Excludes 'all' (NE State Avg) and aggregate slugs that should never appear as a suppressed chip.
+  const suppressedRaces = useMemo(() => {
+    const hasData = new Set<string>();
+    const hasValue = new Set<string>();
+    for (const r of rows) {
+      if (
+        r.race_group &&
+        r.race_group !== 'overall' &&
+        r.race_group !== 'total' &&
+        r.race_group !== 'all' &&
+        RACE_DISPLAY_LABELS[r.race_group] !== undefined
+      ) {
+        hasData.add(r.race_group);
+        if (r.value != null) hasValue.add(r.race_group);
+      }
+    }
+    return new Set([...hasData].filter(rg => !hasValue.has(rg)));
   }, [rows]);
 
   // Derive comparison race pair from active race selector.
@@ -2113,7 +2215,21 @@ export default function ResultsClient({
       : gapScore < -25
       ? 'Significant disparity detected'
       : 'Near parity';
-  const criticalCount = pivotedAll.filter(r => r.gapTier === 'critical').length;
+  // R-03: gapTier is null when the NE State Avg reference row is absent from ZIP/city data.
+  // Fall back to focal-race vs White to determine whether a gap is truly critical (> 2.0×).
+  const criticalCount = pivotedAll.filter(r => {
+    if (r.gapTier === 'critical') return true;
+    if (r.gapTier === null) {
+      const fv = r.groupValues[raceA];
+      const wv = r.groupValues['white'];
+      if (fv != null && wv != null && wv !== 0) {
+        const dir = getIndicatorDirection(r.indicator_id);
+        const fallbackRatio = dir === 'higher_better' ? wv / fv : fv / wv;
+        return fallbackRatio > 2.0;
+      }
+    }
+    return false;
+  }).length;
 
   const cardSt: CSSProperties = {
     border: '1px solid #DFE1E2',
@@ -2321,6 +2437,7 @@ export default function ResultsClient({
         <RaceGroupSelector
           available={availableRaces}
           active={activeRaces}
+          suppressedRaces={suppressedRaces}
           onChange={setActiveRaces}
         />
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -2477,3 +2594,4 @@ export default function ResultsClient({
     </section>
   );
 }
+
