@@ -60,16 +60,6 @@
     "status": "partial"
   },
   {
-    "domain": "population",
-    "url_slug": "demographics",
-    "display_label": "Demographics",
-    "indicator_count": 4,
-    "race_groups": 12,
-    "earliest_year": "2020-2024",
-    "latest_year": "2023",
-    "status": "partial"
-  },
-  {
     "domain": "social_justice",
     "url_slug": "social-justice",
     "display_label": "Social Justice",
@@ -77,16 +67,6 @@
     "race_groups": 11,
     "earliest_year": "2016-2024",
     "latest_year": "2025",
-    "status": "active"
-  },
-  {
-    "domain": "workforce",
-    "url_slug": "employment",
-    "display_label": "Workforce",
-    "indicator_count": 8,
-    "race_groups": 8,
-    "earliest_year": "2023",
-    "latest_year": "2023",
     "status": "active"
   },
   {

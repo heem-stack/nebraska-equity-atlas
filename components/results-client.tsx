@@ -8,6 +8,7 @@ import {
   type CSSProperties,
 } from 'react';
 import dynamic from 'next/dynamic';
+import { AlertTriangle } from 'lucide-react';
 
 const NebraskaChoropleths = dynamic(
   () => import('@/components/nebraska-choropleth-map'),
@@ -69,6 +70,10 @@ const DOMAIN_SLUG_ALIASES: Record<string, string[]> = {
   workforce_development: ['workforce'],
   housing_infrastructure: ['housing', 'infrastructure'],
   criminal_justice: ['social_justice'],
+  // Canonical data uses legacy 'population' slug → map to demographics filter
+  demographics: ['population'],
+  // Canonical data uses 'environment' slug → map to environmental_health filter
+  environmental_health: ['environment'],
 };
 
 /** R10: FIPS → Nebraska county name lookup */
@@ -159,16 +164,22 @@ const RACE_ALIASES: Record<string, string> = {
   'asian or pacific islander': 'asian',
   'asian american': 'asian',
   'asian alone, not hispanic': 'asian',
+  'asian and pacific islander': 'asian',
+  'asian nh': 'asian',
+  'asian non-hispanic': 'asian',
   // NHPI variants (BUG-RACE-NORM-1)
   'native hawaiian and other pacific islander': 'nhpi',
   'nhpi alone': 'nhpi',
   'pacific islander': 'nhpi',
   'native hawaiian': 'nhpi',
+  'native hawaiian or pacific islander': 'nhpi',
   'native hawaiian/pacific islander': 'nhpi',
   // Spaced-slash variant — most common NHPI form in canonical data (1,192 rows)
   'native hawaiian / pacific islander': 'nhpi',
   'native hawaiian / pacific islander alone': 'nhpi',
   'nhpi alone, not hispanic': 'nhpi',
+  'nhpi nh': 'nhpi',
+  'nhpi non-hispanic': 'nhpi',
   // Multiracial variants (BUG-RACE-NORM-1)
   'two or more races': 'multiracial',
   'multiracial': 'multiracial',
@@ -178,6 +189,20 @@ const RACE_ALIASES: Record<string, string> = {
   'multiple races': 'multiracial',
   'two or more races, not hispanic': 'multiracial',
   'other/two+ races': 'multiracial',
+  'multiracial nh': 'multiracial',
+  'multiracial, non-hispanic': 'multiracial',
+  'multiracial non-hispanic': 'multiracial',
+  // AIAN non-hispanic variants
+  'aian nh': 'aian',
+  'aian non-hispanic': 'aian',
+  'american indian non-hispanic': 'aian',
+  'american indian or alaskan native, non-hispanic': 'aian',
+  'american indian or alaska native, non-hispanic': 'aian',
+  // Asian non-hispanic variants
+  'asian, non-hispanic': 'asian',
+  // All races / total variants
+  'total / all races': 'all',
+  'total/all races': 'all',
   // URL slug aliases
   'native': 'aian',
   // R6: NE State Average URL slug → 'all' race group
@@ -225,6 +250,11 @@ const RACE_ALIASES: Record<string, string> = {
   // Other combined/coded forms
   'other/multiracial': 'multiracial',
   'white_nh': 'white',
+  // canonical_extended_allrace.json race_group variants
+  'unknown/not reported': 'other',
+  'some other race alone': 'other',
+  'asian + pacific islander': 'asian',
+  'asian + nhpi': 'asian',
 };
 
 /** Map URL geoType slugs → data geography_level string values */
@@ -1806,14 +1836,16 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
                   <td style={{ padding: '0.5rem 0.75rem', textAlign: 'center' }}>
                     {bhSig ? (
                       <span style={{
-                        display: 'inline-block',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.2rem',
                         padding: '0.125rem 0.375rem',
                         borderRadius: '2px',
                         backgroundColor: '#B50909',
                         color: '#FFFFFF',
                         fontSize: '0.6875rem',
                         fontWeight: 700,
-                      }}>✓ Sig</span>
+                      }}><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="2,6 5,9 10,3"/></svg> Sig</span>
                     ) : (
                       <span style={{ color: '#71767a', fontSize: '0.75rem' }}>—</span>
                     )}
@@ -2364,7 +2396,7 @@ export default function ResultsClient({
             alignItems: 'flex-start',
           }}
         >
-          <span aria-hidden="true" style={{ fontSize: '1rem', flexShrink: 0 }}>⚠</span>
+          <AlertTriangle size={18} color="#C05600" strokeWidth={2} style={{ flexShrink: 0, marginTop: '0.1rem' }} />
           <div>
             <strong style={{ fontSize: '0.875rem', color: '#7A4900', display: 'block', marginBottom: '0.25rem' }}>
               Small Population — Estimates May Be Unreliable
@@ -2394,7 +2426,7 @@ export default function ResultsClient({
             alignItems: 'flex-start',
           }}
         >
-          <span aria-hidden="true" style={{ fontSize: '1rem', flexShrink: 0 }}>⚠</span>
+          <AlertTriangle size={18} color="#C05600" strokeWidth={2} style={{ flexShrink: 0, marginTop: '0.1rem' }} />
           <div>
             <strong style={{ fontSize: '0.875rem', color: '#7A4900', display: 'block', marginBottom: '0.25rem' }}>
               Limited data reliability:
