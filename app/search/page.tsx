@@ -82,7 +82,7 @@ export default function SearchPage() {
         <div className="page-header__inner">
           <h1>Search Equity Data</h1>
           <p className="page-header__lead">
-            Filter by geography, race, category, or topic to find the indicators you need.
+            Filter by geography, race, and category to find the indicators you need.
           </p>
         </div>
       </header>

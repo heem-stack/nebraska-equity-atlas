@@ -1,0 +1,62 @@
+SOCIAL SERVICES DATA — NOTES FOR DATA WIRING (Fork 1 / lib/data.ts)
+Generated: 2026-12-12
+Session: fix-8-domain-meta (social-services route + domain fixes)
+
+=============================================================
+FILE LOCATION
+=============================================================
+public/data/geo_indicators_social_services_allrace.json
+
+=============================================================
+FILE STATS
+=============================================================
+Total rows:  2,433
+Geo types:   state, county
+Domain key:  social_services
+
+=============================================================
+INDICATOR IDs
+=============================================================
+SS001  Poverty Rate by Race
+SS002  Child Poverty Rate by Race
+SS003  SNAP Participation Rate by Race
+SS005  Housing Instability (Renter Share) by Race
+SS006  Disability Rate by Race
+(Note: SS004 is absent — data gap in source pipeline)
+
+=============================================================
+RACE LABEL FORMAT (raceth_label field)
+=============================================================
+White NH, Black, Hispanic, Asian NH, AIAN NH, NHPI NH, Multiracial NH
+
+=============================================================
+FIELD SCHEMA (matches geo_indicators_* pattern)
+=============================================================
+indicator         (string)  — human-readable label
+indicator_id      (string)  — SS001–SS006
+year              (string)  — "2023"
+raceth            (string)  — "01"–"07" numeric codes
+raceth_label      (string)  — race label (see above)
+geo_type          (string)  — "state" or "county"
+GEO_NAME          (string)  — empty for state; county name for county
+geo_code_long     (string)  — FIPS code (e.g. "31" for NE, "31001" for county)
+measure           (string)  — same as indicator_id
+value             (number)  — rate/proportion (0–1 scale)
+domain            (string)  — "social_services"
+
+=============================================================
+WIRING ACTION NEEDED
+=============================================================
+1. Add import of geo_indicators_social_services_allrace.json in lib/data.ts
+   (similar to how geo_indicators_social_justice_allrace.json is imported)
+2. Include social_services rows in the getAllRaceRows() aggregation
+3. The /analyze/social-services route is already created and uses
+   defaultDomain="social_services" with AnalyzeClient — it will display
+   data once data.ts includes SS001-SS006 rows
+4. SS004 is missing — this may require additional pipeline run
+
+=============================================================
+ROUTE
+=============================================================
+/analyze/social-services  →  app/analyze/social-services/page.tsx
+defaultDomain: "social_services"

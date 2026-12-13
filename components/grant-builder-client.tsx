@@ -108,11 +108,11 @@ const RACE_GROUPS = [
 type RaceGroup = (typeof RACE_GROUPS)[number];
 
 const PROGRAM_REF_TABLE = [
-  { program: 'CDBG / HOME', agency: 'HUD', sections: 'LMI%, QCT, housing cost burden, displacement', db: 'cx__dl_chas_ne_*' },
-  { program: 'Health Equity', agency: 'HHS (CDC/HRSA)', sections: 'Uninsured, infant mortality, SDOH', db: 'cx__dl_chr_2025_ne_*' },
-  { program: 'DOJ / BJA Justice', agency: 'DOJ', sections: 'Incarceration, arrest disparities, recidivism', db: 'cx__dl_bjs_*' },
-  { program: 'Title I / II Education', agency: 'ED', sections: 'Graduation rates, ACT scores, enrollment gaps', db: 'cx__dl_nde_*' },
-  { program: 'WIOA Workforce', agency: 'DOL', sections: 'Unemployment gaps, wage disparities, occupation segregation', db: 'cx__dl_bls_*' },
+  { program: 'CDBG / HOME', agency: 'HUD', sections: 'LMI%, QCT, housing cost burden, displacement', db: 'HUD CHAS (Nebraska)' },
+  { program: 'Health Equity', agency: 'HHS (CDC/HRSA)', sections: 'Uninsured, infant mortality, SDOH', db: 'County Health Rankings 2025 (NE)' },
+  { program: 'DOJ / BJA Justice', agency: 'DOJ', sections: 'Incarceration, arrest disparities, recidivism', db: 'Bureau of Justice Statistics' },
+  { program: 'Title I / II Education', agency: 'ED', sections: 'Graduation rates, ACT scores, enrollment gaps', db: 'Nebraska Dept. of Education' },
+  { program: 'WIOA Workforce', agency: 'DOL', sections: 'Unemployment gaps, wage disparities, occupation segregation', db: 'Bureau of Labor Statistics' },
 ];
 
 // ============= getDomainStats (null-guarded — GB-CRASH fix) ===================
@@ -516,8 +516,8 @@ export default function GrantBuilderClient({
       )
       .replace(/\{serviceArea\}/g, effectiveServiceArea || '[Service Area]')
       .replace(/\{currentPrograms\}/g, currentPrograms || '[Current Programs]')
-      .replace(/\{lmiPct\}/g, lmiPct != null ? `${lmiPct.toFixed(1)}%` : '[LMI%]')
-      .replace(/\{povertyRatio\}/g, povertyRatio ?? '[poverty ratio]')
+      .replace(/\{lmiPct\}/g, lmiPct != null ? `${lmiPct.toFixed(1)}%` : '(LMI data unavailable)')
+      .replace(/\{povertyRatio\}/g, povertyRatio ?? '(insufficient data)')
       .replace(/\{primaryRace\}/g, primaryRaceLabel);
   }
 
@@ -716,7 +716,7 @@ export default function GrantBuilderClient({
         LEGISLATIVE_CONTEXT[program],
         '',
         '---',
-        'Source: Nebraska Equity Atlas (neequityatlas.com) · iter.duckdb',
+        'Source: Nebraska Equity Atlas (neequityatlas.com)',
         'U.S. Census Bureau, American Community Survey 5-Year Estimates (2019–2023)',
         'HUD CHAS, BLS, NDE, HMDA, Vera Institute, County Health Rankings',
       ]
@@ -1442,14 +1442,14 @@ export default function GrantBuilderClient({
                   Auto-Generated Needs Statement
                 </div>
                 <div style={{ fontSize: '15px', fontWeight: 700 }}>
-                  {resolvedCity
+                  {resolvedCity && resolvedCity !== resolvedZip
                     ? `${resolvedCity} — ZIP ${resolvedZip}`
                     : resolvedZip
                       ? `ZIP ${resolvedZip}`
                       : 'Nebraska'}
                 </div>
                 <div style={{ fontSize: '12px', opacity: 0.85, marginTop: 2 }}>
-                  {prog?.label} Eligibility Assessment · {today} · Source: iter.duckdb
+                  {prog?.label} Eligibility Assessment · {today} · Nebraska Equity Atlas
                 </div>
               </div>
 
@@ -1558,19 +1558,21 @@ export default function GrantBuilderClient({
                           </div>
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
                             {m.blackValue != null ? (
-                              <div
-                                style={{
-                                  fontSize: '14px',
-                                  fontWeight: 800,
-                                  color: m.targetMet ? '#00A91C' : '#D54309',
-                                }}
-                              >
-                                {m.blackValue.toFixed(1)}%
-                              </div>
+                              <>
+                                <div
+                                  style={{
+                                    fontSize: '14px',
+                                    fontWeight: 800,
+                                    color: m.targetMet ? '#00A91C' : '#D54309',
+                                  }}
+                                >
+                                  {m.blackValue.toFixed(1)}%
+                                </div>
+                                <div style={{ fontSize: '11px', color: '#71767A' }}>current</div>
+                              </>
                             ) : (
-                              <div style={{ fontSize: '12px', color: '#71767A' }}>No data</div>
+                              <div style={{ fontSize: '12px', color: '#71767A' }}>No data available</div>
                             )}
-                            <div style={{ fontSize: '11px', color: '#71767A' }}>current</div>
                           </div>
                         </div>
                       ))}
@@ -1626,6 +1628,44 @@ export default function GrantBuilderClient({
                       Excel export — coming soon
                     </button>
                   )}
+                  {exportFormats.pdf && (
+                    <button
+                      disabled
+                      title="PDF export coming soon"
+                      style={{
+                        padding: '8px 16px',
+                        fontSize: '13px',
+                        fontWeight: 700,
+                        background: '#71767A',
+                        color: '#fff',
+                        border: 'none',
+                        borderRadius: '4px',
+                        cursor: 'not-allowed',
+                        fontFamily: 'inherit',
+                      }}
+                    >
+                      PDF export — coming soon
+                    </button>
+                  )}
+                  {exportFormats.geojson && (
+                    <button
+                      disabled
+                      title="GeoJSON export coming soon"
+                      style={{
+                        padding: '8px 16px',
+                        fontSize: '13px',
+                        fontWeight: 700,
+                        background: '#71767A',
+                        color: '#fff',
+                        border: 'none',
+                        borderRadius: '4px',
+                        cursor: 'not-allowed',
+                        fontFamily: 'inherit',
+                      }}
+                    >
+                      GeoJSON export — coming soon
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -1651,7 +1691,7 @@ export default function GrantBuilderClient({
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
             <thead>
               <tr style={{ background: '#F0F0F0' }}>
-                {['Program', 'Agency', 'Key Data Sections', 'DB Source'].map((h) => (
+                {['Program', 'Agency', 'Key Data Sections', 'Data Source'].map((h) => (
                   <th
                     key={h}
                     style={{
@@ -1826,6 +1866,11 @@ function SectionAContent({
           flag={lmiPct >= 51 ? 'green' : lmiPct >= 40 ? 'gold' : undefined}
         />
       )}
+      {!stats && lmiPct !== null && (
+        <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 6px' }}>
+          Note: ZIP-level demographic data unavailable for this ZCTA — statewide rates shown where available.
+        </p>
+      )}
       {(() => {
         // Show stats for the primary selected race (defaults to 'black' if none selected)
         const primaryRace = selectedRaces[0] ?? 'Black/African American';
@@ -1833,7 +1878,9 @@ function SectionAContent({
           RACE_GROUP_KEY_MAP[primaryRace as RaceGroup] ?? 'black';
         const primaryLabel = primaryRace === 'Nebraska State Average' ? 'NE State Avg' : primaryRace;
         const mhiVal = stats?.mhi?.[primaryKey];
-        const povVal = stats?.poverty?.[primaryKey];
+        const povVal = stats?.poverty?.[primaryKey] ??
+          allRaceRows.find((r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === primaryKey)?.value ??
+          null;
         const ownVal = stats?.homeownership?.[primaryKey];
         const bachVal = stats?.bachelors?.[primaryKey];
         return (

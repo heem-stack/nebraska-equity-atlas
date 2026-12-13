@@ -88,8 +88,9 @@ export default function ResultsChoroplethMap({
           const rt = normalizeRaceth(String(row.raceth ?? ''));
           if (!rt) continue;
           if (!byRaceth.has(rt)) byRaceth.set(rt, new Map());
-          const fips = row.geo_code_long?.slice(-5);
-          if (fips?.startsWith('31') && row.value != null) {
+          // RES-3: normalize to 5-digit FIPS string to match GeoJSON feature IDs
+          const fips = String(row.geo_code_long?.slice(-5) ?? '').padStart(5, '0');
+          if (fips.startsWith('31') && row.value != null) {
             byRaceth.get(rt)!.set(fips, row.value);
           }
         }
@@ -126,7 +127,8 @@ export default function ResultsChoroplethMap({
       ...geojson,
       features: geojson.features.map(f => ({
         ...f,
-        properties: { ...f.properties, rate: rates.get(f.properties.FIPS) ?? null },
+        // RES-3: normalize GeoJSON FIPS to 5-digit string before lookup
+        properties: { ...f.properties, rate: rates.get(String(f.properties.FIPS).padStart(5, '0')) ?? null },
       })),
     };
 

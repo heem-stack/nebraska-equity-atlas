@@ -95,11 +95,13 @@ const COUNTY_NAMES: Record<string, string> = {
   '31185': 'York County, Nebraska',
 };
 
-export function resolveGeoName(geoId: string): string {
-  if (!geoId) return '';
-  if (geoId === 'NE' || geoId === '31') return 'Nebraska (Statewide)';
+export function resolveGeoName(rawGeoId: string): string {
+  if (!rawGeoId) return '';
+  if (rawGeoId === 'NE' || rawGeoId === '31') return 'Nebraska (Statewide)';
+  // Normalize IPUMS long FIPS (>5 all-digit chars) to standard 5-char county FIPS
+  const geoId = rawGeoId.length > 5 && /^\d+$/.test(rawGeoId) ? rawGeoId.substring(0, 5) : rawGeoId;
   const county = COUNTY_NAMES[geoId];
   if (county) return county;
   if (/^\d{5}$/.test(geoId)) return `ZIP Code ${geoId}, Nebraska`;
-  return geoId;
+  return rawGeoId;
 }

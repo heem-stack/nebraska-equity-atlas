@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { resolveCityToGeographies } from '@/lib/city-search';
+import { resolveCityToGeographies, getCityCountyFips } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
 
 // S6: 8 race groups including NE State Average (raceth='00')
@@ -19,20 +19,20 @@ const RACES: Array<{ label: string; slug: string }> = [
 const ALL_RACE_SLUGS = RACES.map(r => r.slug);
 
 // S3: Full 13-domain taxonomy — ZIP Code Data and Other removed
-const CATEGORIES: Array<{ label: string; slug: string }> = [
+const CATEGORIES: Array<{ label: string; slug: string; comingSoon?: boolean }> = [
   { label: 'Education', slug: 'education' },
   { label: 'Health', slug: 'health' },
   { label: 'Economics', slug: 'economics' },
   { label: 'Social Justice', slug: 'social_justice' },
-  { label: 'Civic Engagement', slug: 'civic_engagement' },
-  { label: 'Workforce Development', slug: 'workforce_development' },
+  { label: 'Civic Engagement', slug: 'civic' },
+  { label: 'Workforce Development', slug: 'workforce' },
   { label: 'Demographics', slug: 'demographics' },
   { label: 'Social Services', slug: 'social_services' },
-  { label: 'Housing & Infrastructure', slug: 'housing_infrastructure' },
+  { label: 'Housing & Infrastructure', slug: 'housing' },
   { label: 'Criminal Justice', slug: 'criminal_justice' },
-  { label: 'Environmental Health', slug: 'environmental_health' },
+  { label: 'Environmental Health', slug: 'environmental_health', comingSoon: true },
   { label: 'Health Insurance', slug: 'health_insurance' },
-  { label: 'Child & Family Welfare', slug: 'child_family_welfare' },
+  { label: 'Child & Family Welfare', slug: 'child_family_welfare', comingSoon: true },
   { label: 'Policy & Legislation', slug: 'policy_legislation' },
 ];
 
@@ -166,7 +166,7 @@ export default function SearchSidebar() {
   const races = urlRaces.length > 0 ? urlRaces : ALL_RACE_SLUGS;
 
   const domains = params.get('domains')?.split(',').filter(Boolean) ?? [];
-  const geoType = params.get('geoType') ?? '';
+  const geoType = params.get('geoType') ?? 'county';
 
   // S9: fetch domain counts for badges (enhancement — silent failure OK)
   useEffect(() => {
@@ -212,7 +212,12 @@ export default function SearchSidebar() {
     const resolved = resolveCityToGeographies(q);
     let url: string;
     if (resolved.length === 0) {
-      url = `/results?geo=${encodeURIComponent(q)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+      const countyFips = getCityCountyFips(q);
+      if (countyFips) {
+        url = `/results?geo=${encodeURIComponent(countyFips)}&geoType=county&cityFallback=${encodeURIComponent(q)}${raceParam}${domainParam}${fundingParam}`;
+      } else {
+        url = `/results?geo=${encodeURIComponent(q)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+      }
     } else if (resolved.length === 1) {
       url = `/results?geo=${encodeURIComponent(resolved[0])}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
     } else {
@@ -387,16 +392,22 @@ export default function SearchSidebar() {
       {/* Categories — S3: 13 domains, S9: count badges */}
       <div className="sidebar-group">
         <div className="sidebar-group__title">Categories</div>
-        {CATEGORIES.map(({ label, slug }) => (
-          <label key={slug} className="sidebar-option">
+        {CATEGORIES.map(({ label, slug, comingSoon }) => (
+          <label key={slug} className="sidebar-option" style={comingSoon ? { opacity: 0.55 } : undefined}>
             <input
               type="checkbox"
-              checked={domains.includes(slug)}
-              onChange={e => { e.preventDefault(); toggleDomain(slug); }}
+              checked={!comingSoon && domains.includes(slug)}
+              disabled={!!comingSoon}
+              onChange={e => { if (!comingSoon) { e.preventDefault(); toggleDomain(slug); } }}
             />
             {label}
+            {comingSoon && (
+              <span style={{ marginLeft: '0.375rem', fontSize: '0.6875rem', color: '#71767a', fontStyle: 'italic' }}>
+                (Coming Soon)
+              </span>
+            )}
             {/* S9: indicator count badge */}
-            {domainCounts[slug] != null && (
+            {!comingSoon && domainCounts[slug] != null && (
               <span
                 style={{
                   marginLeft: '0.375rem',

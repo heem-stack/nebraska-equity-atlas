@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Economic & Employment Disparities by Race — Free Data',
+  title: 'Nebraska Economic & Employment Disparities by Race â€” Free Data',
   description:
     'Free data on racial economic disparities in Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access gaps. Compare Black, White, Hispanic, and other racial groups across Nebraska geographies.',
   keywords: [
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
     'Nebraska income inequality by race',
   ],
   openGraph: {
-    title: 'Nebraska Economic & Employment Disparities by Race — Free Data',
+    title: 'Nebraska Economic & Employment Disparities by Race â€” Free Data',
     description:
-      'Free data: racial economic disparities in Nebraska — income, unemployment, poverty, and business formation by race group.',
+      'Free data: racial economic disparities in Nebraska â€” income, unemployment, poverty, and business formation by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/employment',
     siteName: 'Nebraska Equity Atlas',
@@ -68,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Economic & Employment Disparities by Race',
   description:
-    'Race-disaggregated economic indicators for Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access — sourced from ACS, BLS, and HMDA.',
+    'Race-disaggregated economic indicators for Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access â€” sourced from ACS, BLS, and HMDA.',
   url: 'https://neequityatlas.com/analyze/employment',
   keywords: [
     'Nebraska economic disparities',

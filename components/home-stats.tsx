@@ -20,12 +20,23 @@ interface HeadlineIndicator {
   rates_by_race?: Record<string, RaceEntry>;
 }
 
+interface TopEquityGap {
+  indicator_id: string;
+  indicator_label: string;
+  domain: string;
+  black_rate: number;
+  white_rate: number;
+  rate_ratio: number;
+  unit: string;
+}
+
 interface HomeStats {
   totalIndicators: number;
   totalDomains: number;
   totalRaceGroups: number;
   totalGeoUnits: number;
   headline_indicators?: HeadlineIndicator[];
+  topEquityGaps?: TopEquityGap[];
 }
 
 function formatValue(value: number | null, unit: string): string {
@@ -142,7 +153,7 @@ export default function HomeStats() {
   const [stats, setStats] = useState<HomeStats | null>(null);
 
   useEffect(() => {
-    fetch('/data/home_stats.json')
+    fetch('/data/home_stats.json?v=20261212')
       .then(r => r.json())
       .then((data: HomeStats) => setStats(data))
       .catch(() => null);
@@ -248,6 +259,52 @@ export default function HomeStats() {
                 )}
               </div>
             ))}
+          </div>
+        </>
+      )}
+
+      {/* Top Equity Gaps statewide — Black vs White */}
+      {(stats.topEquityGaps ?? []).length > 0 && (
+        <>
+          <h3 style={{ fontSize: '1rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.75rem', color: '#3d4551' }}>
+            Top Equity Gaps — Black vs. White (Statewide)
+          </h3>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+              <thead>
+                <tr style={{ background: '#f0f4f8', borderBottom: '2px solid #d9e2ec' }}>
+                  <th style={{ textAlign: 'left', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Indicator</th>
+                  <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Black</th>
+                  <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>White</th>
+                  <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Ratio</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(stats.topEquityGaps ?? []).map((gap, i) => (
+                  <tr key={gap.indicator_id} style={{ borderBottom: '1px solid #dfe1e2', background: i % 2 === 0 ? '#fff' : '#f9fafb' }}>
+                    <td style={{ padding: '0.5rem 0.75rem' }}>
+                      <div style={{ fontWeight: 500 }}>{gap.indicator_label}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#565c65', textTransform: 'capitalize' }}>{gap.domain}</div>
+                    </td>
+                    <td style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontVariantNumeric: 'tabular-nums' }}>
+                      {formatValue(gap.black_rate, gap.unit)}
+                    </td>
+                    <td style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontVariantNumeric: 'tabular-nums' }}>
+                      {formatValue(gap.white_rate, gap.unit)}
+                    </td>
+                    <td style={{
+                      textAlign: 'right',
+                      padding: '0.5rem 0.75rem',
+                      fontWeight: 700,
+                      fontVariantNumeric: 'tabular-nums',
+                      color: gap.rate_ratio >= 1.5 ? '#b50909' : gap.rate_ratio <= 0.7 ? '#b50909' : gap.rate_ratio >= 1.1 ? '#d54309' : '#1b1b1b',
+                    }}>
+                      {gap.rate_ratio.toFixed(2)}×
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </>
       )}

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
@@ -7,12 +7,11 @@ import DomainRadarChart from '@/components/domain-radar-chart';
 import { computeEquityIndex, NON_REF_RACES, RACE_DISPLAY_NAMES } from '@/lib/equity-index';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
+  title: 'Nebraska Racial Equity Index â€” Multi-Race Parity Scores by Domain',
   description:
-    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored against Nebraska state average — see where each racial group falls short on equity.',
+    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored against Nebraska state average â€” see where each racial group falls short on equity.',
   keywords: [
     'Nebraska racial equity index',
     'Black disparity score Nebraska',
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     'Nebraska multiracial equity',
   ],
   openGraph: {
-    title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
+    title: 'Nebraska Racial Equity Index â€” Multi-Race Parity Scores by Domain',
     description:
       'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice.',
   },
@@ -35,9 +34,9 @@ export const metadata: Metadata = {
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 
 const equityIndexDatasetLd = datasetJsonLd({
-  name: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
+  name: 'Nebraska Racial Equity Index â€” Multi-Race Parity Scores by Domain',
   description:
-    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — 100+ indicators scored against Nebraska state average.',
+    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice â€” 100+ indicators scored against Nebraska state average.',
   url: 'https://neequityatlas.com/analyze/index',
   keywords: [
     'Nebraska racial equity index',
@@ -120,7 +119,7 @@ export default function EquityIndexPage() {
         </div>
 
         {/* Domain score table */}
-        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Domain Summary — Parity Score by Race</h2>
+        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Domain Summary â€” Parity Score by Race</h2>
         <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
@@ -164,7 +163,7 @@ export default function EquityIndexPage() {
                             {ps.toFixed(1)}
                           </span>
                         ) : (
-                          <span style={{ color: '#71767a' }}>—</span>
+                          <span style={{ color: '#71767a' }}>â€”</span>
                         )}
                       </td>
                     );
@@ -177,7 +176,7 @@ export default function EquityIndexPage() {
         </div>
 
         {/* Top 30 worst indicators */}
-        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Worst Disparities — All Indicators</h2>
+        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Worst Disparities â€” All Indicators</h2>
         <EquityIndexBarChart indicators={result.rankedIndicators} maxItems={30} />
       </div>
     </main>

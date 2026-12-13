@@ -130,6 +130,48 @@ function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city'
   return 'state';
 }
 
+// DL-9: Files containing geo-specific data not listed in downloads_meta.json domainFiles
+const GEO_SUPPLEMENTAL_FILES: Partial<Record<'state' | 'county' | 'zip' | 'qct' | 'city', string[]>> = {
+  city: ['/data/geo_indicators_city.json', '/data/geo_indicators_city_supplemental.json'],
+  qct: ['/data/geo_indicators_tract.json'],
+  zip: ['/data/geo_indicators_acs_allrace_zcta.json'],
+};
+
+// DL-6: Approximate Nebraska county centroids [lng, lat] keyed by 5-digit FIPS
+const COUNTY_CENTROIDS: Record<string, [number, number]> = {
+  '31001': [-98.502, 40.524], '31003': [-98.064, 42.166], '31005': [-101.698, 41.573],
+  '31007': [-103.717, 41.556], '31009': [-99.967, 41.907], '31011': [-98.070, 41.700],
+  '31013': [-102.979, 42.219], '31015': [-98.779, 42.904], '31017': [-99.925, 42.411],
+  '31019': [-98.870, 40.845], '31021': [-96.344, 41.839], '31023': [-97.133, 41.228],
+  '31025': [-96.127, 40.898], '31027': [-97.258, 42.611], '31029': [-101.698, 40.526],
+  '31031': [-101.016, 42.549], '31033': [-102.978, 41.212], '31035': [-98.054, 40.524],
+  '31037': [-96.906, 41.577], '31039': [-96.785, 42.001], '31041': [-99.620, 41.396],
+  '31043': [-96.561, 42.330], '31045': [-103.027, 42.722], '31047': [-99.869, 40.871],
+  '31049': [-102.329, 41.112], '31051': [-96.837, 42.489], '31053': [-96.651, 41.591],
+  '31055': [-96.198, 41.313], '31057': [-101.700, 40.177], '31059': [-97.598, 40.524],
+  '31061': [-98.952, 40.182], '31063': [-100.623, 40.527], '31065': [-99.946, 40.181],
+  '31067': [-96.693, 40.274], '31069': [-102.359, 41.619], '31071': [-98.976, 41.914],
+  '31073': [-99.879, 40.521], '31075': [-101.722, 41.916], '31077': [-98.509, 41.569],
+  '31079': [-98.491, 40.874], '31081': [-98.009, 40.876], '31083': [-99.431, 40.182],
+  '31085': [-101.044, 40.521], '31087': [-101.045, 40.183], '31089': [-98.796, 42.457],
+  '31091': [-101.126, 41.916], '31093': [-98.513, 41.218], '31095': [-97.149, 40.183],
+  '31097': [-96.267, 40.389], '31099': [-99.014, 40.527], '31101': [-101.659, 41.187],
+  '31103': [-99.731, 42.883], '31105': [-103.714, 41.187], '31107': [-98.153, 42.616],
+  '31109': [-96.699, 40.784], '31111': [-100.740, 41.049], '31113': [-100.472, 41.567],
+  '31115': [-99.456, 41.918], '31117': [-101.064, 41.571], '31119': [-97.610, 41.919],
+  '31121': [-97.980, 41.172], '31123': [-103.043, 41.712], '31125': [-97.980, 41.396],
+  '31127': [-95.876, 40.360], '31129': [-98.051, 40.183], '31131': [-96.147, 40.657],
+  '31133': [-96.249, 40.132], '31135': [-101.651, 40.838], '31137': [-99.428, 40.524],
+  '31139': [-97.610, 42.265], '31141': [-97.414, 41.579], '31143': [-97.600, 41.228],
+  '31145': [-100.472, 40.179], '31147': [-95.700, 40.123], '31149': [-99.471, 42.411],
+  '31151': [-97.133, 40.527], '31153': [-96.126, 41.112], '31155': [-96.655, 41.218],
+  '31157': [-103.717, 41.845], '31159': [-97.147, 40.876], '31161': [-102.360, 42.504],
+  '31163': [-98.976, 41.219], '31165': [-103.763, 42.483], '31167': [-97.218, 41.919],
+  '31169': [-97.600, 40.183], '31171': [-100.571, 41.916], '31173': [-96.556, 42.146],
+  '31175': [-98.983, 41.571], '31177': [-96.212, 41.541], '31179': [-97.088, 42.207],
+  '31181': [-98.509, 40.179], '31183': [-98.521, 41.914], '31185': [-97.598, 40.871],
+};
+
 // Fixed domain per file
 const FILE_DOMAIN_MAP: Record<string, string> = {
   '/data/geo_indicators_housing.json': 'housing',
@@ -175,6 +217,8 @@ const FILE_DOMAIN_MAP: Record<string, string> = {
   '/data/geo_indicators_civic.json': 'civic',
   '/data/geo_indicators_county_allrace.json': 'other',
   '/data/geo_indicators_city.json': 'other',
+  '/data/geo_indicators_city_supplemental.json': 'other',
+  '/data/geo_indicators_acs_allrace_zcta.json': 'economics',
   '/data/geo_indicators_economics__wages_$15_hr.json': 'economics',
   '/data/geo_indicators_tract.json': 'other',
 };
@@ -434,6 +478,10 @@ export default function DownloadsClient() {
         }
       }
 
+      // DL-9: inject supplemental geo files not listed in meta.domainFiles
+      const supplemental = (GEO_SUPPLEMENTAL_FILES[geoFilter] ?? []).filter(f => !filesToFetch.includes(f));
+      filesToFetch = [...filesToFetch, ...supplemental];
+
       const results = await Promise.all(
         filesToFetch.map((file) =>
           fetch(file).then((r) => r.json()).then((rows: RawRow[]) => ({ file, rows }))
@@ -502,10 +550,12 @@ export default function DownloadsClient() {
           `nebraska-equity-atlas${suffix}.json`
         );
       } else if (format === 'geojson') {
-        // D4: GeoJSON — tabular data as FeatureCollection (geometry null; geography_id as property)
+        // D4: GeoJSON — tabular data as FeatureCollection; county exports get Point geometry from centroids
         const features = exportRows.map(r => ({
           type: 'Feature' as const,
-          geometry: null,
+          geometry: geoFilter === 'county' && COUNTY_CENTROIDS[r.geography_id]
+            ? { type: 'Point' as const, coordinates: COUNTY_CENTROIDS[r.geography_id] }
+            : null,
           properties: {
             indicator_id: r.indicator_id,
             indicator_name: r.indicator_name,
@@ -596,7 +646,7 @@ export default function DownloadsClient() {
         </div>
         <div className="stat-tile">
           <div className="stat-tile__value">NE</div>
-          <div className="stat-tile__label">Geography (state-level)</div>
+          <div className="stat-tile__label">Geography ({geoFilter === 'state' ? 'state-level' : geoFilter === 'county' ? 'county-level' : geoFilter === 'zip' ? 'ZIP code' : geoFilter === 'qct' ? 'census tract' : 'city-level'})</div>
         </div>
       </div>
 
@@ -741,13 +791,13 @@ export default function DownloadsClient() {
             }}
           >
             <option value="csv">CSV (comma-separated)</option>
-            <option value="xlsx">Excel (XLSX)</option>
+            <option value="xlsx">Excel (SpreadsheetML)</option>
             <option value="json">JSON</option>
             <option value="geojson">GeoJSON</option>
             <option value="shapefile">Shapefile (.zip)</option>
             <option value="pdf">PDF Report</option>
-            <option value="stata">Stata (.dta)</option>
-            <option value="r">R Data File (.rds)</option>
+            <option value="stata">Stata-compatible CSV (.csv)</option>
+            <option value="r">R JSON (jsonlite-compatible)</option>
           </select>
         </div>
         <button
@@ -760,7 +810,7 @@ export default function DownloadsClient() {
             ? '⏳ Preparing download…'
             : selectedRaces.length === 0
             ? 'Select at least one race group'
-            : `↓ Download ${filtered.length} indicator${filtered.length !== 1 ? 's' : ''} · ${filteredRowCount.toLocaleString()} rows`}
+            : `↓ Download ${filtered.length} indicator${filtered.length !== 1 ? 's' : ''} · ${(selectedRaces.length < RACE_GROUPS.length ? Math.round(filteredRowCount * selectedRaces.length / RACE_GROUPS.length) : filteredRowCount).toLocaleString()} rows`}
         </button>
       </div>
 
@@ -858,8 +908,8 @@ export default function DownloadsClient() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
             <span style={{ fontSize: '1.25rem' }}>📊</span>
             <div style={{ flex: 1 }}>
-              <strong>canonical_extended_allrace.csv</strong> — All-race statewide canonical indicators
-              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>CSV format · Black/White/Hispanic/Asian/AIAN statewide values · Best for disparity analysis</div>
+              <strong>canonical_extended_allrace.json</strong> — All-race statewide canonical indicators
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Black/White/Hispanic/Asian/AIAN statewide values · Best for disparity analysis</div>
             </div>
             <a href="/data/canonical_extended_allrace.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>

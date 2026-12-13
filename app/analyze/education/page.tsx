@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Education Equity by Race — Achievement & Graduation Disparities',
+  title: 'Nebraska Education Equity by Race â€” Achievement & Graduation Disparities',
   description:
     'Free data on education equity gaps in Nebraska by race: graduation rates, educational attainment, achievement disparities, and school enrollment. Compare Black, White, Hispanic, and Native American education outcomes across Nebraska geographies.',
   keywords: [
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
     'Nebraska education grant writing data',
   ],
   openGraph: {
-    title: 'Nebraska Education Equity by Race — Achievement & Graduation Disparities',
+    title: 'Nebraska Education Equity by Race â€” Achievement & Graduation Disparities',
     description:
-      'Free data: education equity gaps in Nebraska — graduation rates, attainment, achievement disparities by race group.',
+      'Free data: education equity gaps in Nebraska â€” graduation rates, attainment, achievement disparities by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/education',
     siteName: 'Nebraska Equity Atlas',
@@ -68,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Education Equity by Race',
   description:
-    'Race-disaggregated education indicators for Nebraska: graduation rates, educational attainment, achievement gaps, and school enrollment — sourced from ACS, NCES, and state education data.',
+    'Race-disaggregated education indicators for Nebraska: graduation rates, educational attainment, achievement gaps, and school enrollment â€” sourced from ACS, NCES, and state education data.',
   url: 'https://neequityatlas.com/analyze/education',
   keywords: [
     'Nebraska education disparities',

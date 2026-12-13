@@ -53,6 +53,7 @@ export default function ZipSearch() {
   const [suggestions, setSuggestions] = useState<GeoEntry[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [open, setOpen] = useState(false);
+  const [noMatchMsg, setNoMatchMsg] = useState('');
   const router = useRouter();
   const params = useSearchParams();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -127,10 +128,30 @@ export default function ZipSearch() {
     [crosswalk],
   );
 
+  const handleSubmit = useCallback(
+    (rawInput: string) => {
+      const q = rawInput.trim();
+      if (!q) return;
+      setNoMatchMsg('');
+      if (crosswalk.length > 0 && !/^\d{5}$/.test(q)) {
+        const resolved = resolveGeoId(q);
+        if (resolved === q && !crosswalk.some(e => e.geography_id === q)) {
+          setNoMatchMsg(`No location found for "${q}". Try a 5-digit ZIP, a city like "Omaha", or a county like "Douglas County".`);
+          return;
+        }
+        go(resolved);
+      } else {
+        go(resolveGeoId(q));
+      }
+    },
+    [crosswalk, resolveGeoId, go],
+  );
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = e.target.value;
     setVal(v);
     setSelectedIndex(-1);
+    setNoMatchMsg('');
     if (crosswalk.length > 0) {
       const s = getSuggestions(v, crosswalk);
       setSuggestions(s);
@@ -140,7 +161,7 @@ export default function ZipSearch() {
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!open || suggestions.length === 0) {
-      if (e.key === 'Enter') go(resolveGeoId(val));
+      if (e.key === 'Enter') handleSubmit(val);
       return;
     }
     if (e.key === 'ArrowDown') {
@@ -156,7 +177,7 @@ export default function ZipSearch() {
         setVal(getNavigationId(entry));
         go(getNavigationId(entry));
       } else {
-        go(resolveGeoId(val));
+        handleSubmit(val);
       }
     } else if (e.key === 'Escape') {
       setOpen(false);
@@ -174,7 +195,7 @@ export default function ZipSearch() {
   return (
     <div className="zip-search">
       <label className="zip-search__label" htmlFor="geo-input">
-        Enter ZIP, county, city, or indicator
+        Enter ZIP, county, or city
       </label>
       <div className="zip-search__row" style={{ position: 'relative' }}>
         <input
@@ -186,14 +207,14 @@ export default function ZipSearch() {
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder="Enter ZIP, county, city, or indicator…"
+          placeholder="Enter ZIP, county, or city…"
           autoComplete="off"
           aria-autocomplete="list"
           aria-controls={open ? 'geo-suggestions' : undefined}
           aria-activedescendant={selectedIndex >= 0 ? `geo-opt-${selectedIndex}` : undefined}
           aria-expanded={open}
         />
-        <button className="zip-search__btn" onClick={() => go(resolveGeoId(val))}>
+        <button className="zip-search__btn" onClick={() => handleSubmit(val)}>
           Explore Data
         </button>
 
@@ -243,6 +264,12 @@ export default function ZipSearch() {
           </ul>
         )}
       </div>
+
+      {noMatchMsg && (
+        <p role="alert" style={{ color: '#b50909', fontSize: '0.85rem', margin: '0.4rem 0 0' }}>
+          {noMatchMsg}
+        </p>
+      )}
 
       <div className="zip-search__pills">
         {QUICK_PILLS.map((z) => (

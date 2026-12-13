@@ -47,6 +47,11 @@ const SOURCE_PREFIXES: Array<[RegExp, string, string]> = [
 
 // Specific overrides for well-known indicators
 const INDICATOR_OVERRIDES: Record<string, { name: string; description: string; vintage: string; source: string }> = {
+  SS001: { name: 'Poverty Rate by Race', description: 'Population below the federal poverty level by race group', vintage: 'ACS 5-Year 2019–2023', source: 'U.S. Census Bureau ACS' },
+  SS002: { name: 'Child Poverty Rate by Race', description: 'Children under 18 below the federal poverty level by race group', vintage: 'ACS 5-Year 2019–2023', source: 'U.S. Census Bureau ACS' },
+  SS003: { name: 'SNAP Participation Rate by Race', description: 'Households receiving SNAP (food stamp) benefits by race group', vintage: 'ACS 5-Year 2019–2023', source: 'U.S. Census Bureau ACS / USDA' },
+  SS005: { name: 'Housing Instability (Renter Share) by Race', description: 'Share of households who are renters — a proxy for housing instability — by race group', vintage: 'ACS 5-Year 2019–2023', source: 'U.S. Census Bureau ACS' },
+  SS006: { name: 'Disability Rate by Race', description: 'Population with any disability by race group', vintage: 'ACS 5-Year 2019–2023', source: 'U.S. Census Bureau ACS' },
   'acs5_2022.bachelors_or_higher': { name: "Bachelor's Degree or Higher (2022)", description: "Population 25+ with bachelor's degree or higher", vintage: 'ACS 5-Year 2017–2021', source: 'U.S. Census Bureau ACS' },
   'acs5_2022.homeownership_rate': { name: 'Homeownership Rate (2022)', description: 'Owner-occupied housing units as share of occupied units', vintage: 'ACS 5-Year 2017–2021', source: 'U.S. Census Bureau ACS' },
   'acs5_2022.median_household_income': { name: 'Median Household Income (2022)', description: 'Median household income in inflation-adjusted dollars', vintage: 'ACS 5-Year 2017–2021', source: 'U.S. Census Bureau ACS' },

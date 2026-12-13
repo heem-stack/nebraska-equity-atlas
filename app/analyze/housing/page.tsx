@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Housing Disparities by Race — Homeownership & Affordability Data',
+  title: 'Nebraska Housing Disparities by Race â€” Homeownership & Affordability Data',
   description:
     'Free data on racial housing disparities in Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk. Compare Black, White, Hispanic, and Native American housing outcomes across Nebraska geographies.',
   keywords: [
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
     'Nebraska displacement risk by race',
   ],
   openGraph: {
-    title: 'Nebraska Housing Disparities by Race — Homeownership & Affordability Data',
+    title: 'Nebraska Housing Disparities by Race â€” Homeownership & Affordability Data',
     description:
-      'Free data: racial housing disparities in Nebraska — homeownership, cost burden, eviction, and displacement risk by race group.',
+      'Free data: racial housing disparities in Nebraska â€” homeownership, cost burden, eviction, and displacement risk by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/housing',
     siteName: 'Nebraska Equity Atlas',
@@ -68,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Housing Disparities by Race',
   description:
-    'Race-disaggregated housing indicators for Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk — sourced from ACS, HMDA, and HUD data.',
+    'Race-disaggregated housing indicators for Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk â€” sourced from ACS, HMDA, and HUD data.',
   url: 'https://neequityatlas.com/analyze/housing',
   keywords: [
     'Nebraska housing disparities',

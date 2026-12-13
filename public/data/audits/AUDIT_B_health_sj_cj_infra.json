@@ -1,0 +1,498 @@
+{
+  "audit_id": "AUDIT_B_health_sj_cj_infra",
+  "audit_date": "2026-12-12",
+  "auditor_session": "forkB_health_sj_cj_infra",
+  "scope": ["health", "social_justice", "criminal_justice", "infrastructure"],
+  "source_files_read": [
+    "lib/data.ts",
+    "lib/data-server-edge.ts",
+    "public/data/canonical_extended_allrace.json",
+    "public/data/downloads_meta.json",
+    "public/data/pipeline_staging/forkA_health.json",
+    "public/data/pipeline_staging/forkB_economic.json",
+    "public/data/pipeline_staging/forkC_housing.json",
+    "public/data/pipeline_staging/forkD_edu_crim.json",
+    "public/data/pipeline_staging/forkE_demographics.json",
+    "public/data/geo_indicators_social_justice.json",
+    "public/data/geo_indicators_social_justice_jj2025.json",
+    "public/data/geo_indicators_social_justice_allrace.json",
+    "public/data/geo_indicators_criminal_justice.json",
+    "public/data/geo_indicators_criminal_justice_allrace.json",
+    "public/data/geo_indicators_infrastructure_allrace.json",
+    "public/data/geo_indicators_health_allrace_county.json",
+    "app/analyze/health/page.tsx",
+    "app/analyze/justice/page.tsx",
+    "app/analyze/infrastructure/page.tsx",
+    "app/analyze/social-services/page.tsx"
+  ],
+  "architecture_note": "All analyze pages import canonical_extended_allrace.json via static import. getStagingRows() in lib/data.ts concatenates 5 staging forks but is NOT called by any analyze page. Staging data therefore does not reach the UI. Edge runtime (lib/data-server-edge.ts) uses downloads_meta.json domain file lists to serve downloads, not staging forks.",
+
+  "domains": {
+    "health": {
+      "wireframe_target": 45,
+      "production_count": 9,
+      "staging_count": 73,
+      "gap_production_only": 36,
+      "gap_if_staging_counted": -37,
+      "note_on_gap": "Production-only gap is 36 against wireframe target of 45. Staging adds 73 state-level IDs (forkA_health.json) that are wired in lib/data.ts but NOT served to analyze/health page. If staging were promoted to canonical, the target would be exceeded.",
+      "production_indicator_ids": [
+        "acs5_2024.uninsured",
+        "health.aecf_low_birthweight_race",
+        "health.allcause_mortality_age_adjusted",
+        "health.low_birth_weight_allrace",
+        "health.medicaid_enrollee_race_share",
+        "health.sahie_uninsured_allrace",
+        "health.sahie_uninsured_allrace_2024",
+        "health.sahie_uninsured_allrace_r7",
+        "health.uninsured_rate"
+      ],
+      "production_row_count": 387,
+      "production_geo_coverage": {
+        "county": true,
+        "state": false,
+        "zcta": false,
+        "note": "All 387 canonical health rows are county-level (93 unique county FIPS, format 31xxx). No state-level rows in canonical health domain."
+      },
+      "production_race_coverage": {
+        "white": 99,
+        "hispanic": 80,
+        "multiracial": 78,
+        "black": 34,
+        "asian": 33,
+        "aian": 33,
+        "nhpi": 5,
+        "note": "Row counts by race_group. NHPI coverage is sparse (5 rows). race_group labels use 'White alone', 'Hispanic', 'Two or more races', 'Black', 'Asian', 'AIAN', 'NHPI' format."
+      },
+      "staging_files_found": [
+        {
+          "file": "pipeline_staging/forkA_health.json",
+          "rows": 376,
+          "unique_indicator_ids": 73,
+          "id_prefixes": ["health.*", "brfss.*", "brfss_pooled.*", "nea_life_expectancy_20221216.*"],
+          "geo_level": "state",
+          "geo_code_long_sample": "31",
+          "race_groups": ["aian", "asian", "black", "hispanic", "white"],
+          "race_groups_missing": ["nhpi", "multiracial"],
+          "race_group_format": "lowercase_slug",
+          "wired_in_lib_data_ts": true,
+          "served_to_analyze_page": false,
+          "note": "Wired via getStagingRows() in lib/data.ts, but analyze/health/page.tsx does NOT call getStagingRows(). These rows are unavailable in the UI."
+        }
+      ],
+      "county_data_wired": {
+        "file": "public/data/geo_indicators_health_allrace_county.json",
+        "rows": 260,
+        "unique_ids": 3,
+        "ids": ["", "health.sahie_uninsured_allrace_2024", "nea_chronic_absenteeism_20250806"],
+        "imported_in_analyze_page": true,
+        "note": "Imported directly in app/analyze/health/page.tsx as countyData. One ID is blank (data quality issue)."
+      },
+      "analyze_route_exists": true,
+      "analyze_route_path": "app/analyze/health",
+      "analyze_default_domain": "health",
+      "downloads_meta_domain_files": [
+        "geo_indicators_health.json",
+        "geo_indicators_health_brfss.json",
+        "geo_indicators_health_cdc_expanded.json",
+        "geo_indicators_health_expanded.json",
+        "geo_indicators_health_nchs_mortality.json",
+        "geo_indicators_health_wonder_mortality.json",
+        "geo_indicators_staging_health.json",
+        "geo_indicators_health_allrace_county.json"
+      ],
+      "downloads_meta_row_count": 13150,
+      "flags": [
+        "STAGING_NOT_SERVED: forkA_health.json (73 staging IDs, 376 rows) is wired in lib/data.ts but NOT served to analyze/health page. Production UI shows only 9 canonical IDs.",
+        "RACE_COVERAGE_GAP: forkA staging missing nhpi and multiracial race groups.",
+        "GEO_GAP: forkA staging is state-level only; canonical health is county-level. No overlap in geography between staging and canonical health data.",
+        "BLANK_ID: geo_indicators_health_allrace_county.json contains a row with blank indicator_id."
+      ]
+    },
+
+    "social_justice": {
+      "wireframe_target": 28,
+      "production_count": 5,
+      "staging_count": 0,
+      "gap_production_only": 23,
+      "note_on_gap": "No dedicated social_justice staging file exists. geo_indicators_social_justice.json (92 IDs) and geo_indicators_social_justice_jj2025.json (5 IDs) exist in public/data/ but are NOT imported in analyze/justice/page.tsx and NOT in lib/data.ts.",
+      "production_indicator_ids": [
+        "social_justice.jail_booking_race_share",
+        "social_justice.juvenile_placement_race_share",
+        "social_justice.nibrs_arrestees_share_race",
+        "social_justice.nibrs_offenders_share_race",
+        "social_justice.nibrs_victims_share_race"
+      ],
+      "production_row_count": 29,
+      "production_geo_coverage": {
+        "county": false,
+        "state": true,
+        "zcta": false,
+        "note": "All 29 canonical social_justice rows are state-level (geography_id=NE)."
+      },
+      "production_race_coverage": {
+        "note": "29 rows across 5 indicators. Approximately 5-6 race groups per indicator. AIAN-variant labels present (race_group values: 'AIAN' x3, 'Native American' x1, 'American Indian' x1 = 5 AIAN-variant rows total). Coverage is uneven across indicators.",
+        "aian_rows_total": 5,
+        "aian_variant_labels": ["AIAN", "Native American", "American Indian"],
+        "aian_indicator_coverage_note": "5 AIAN-variant rows distributed across up to 5 of 5 indicators (exact per-indicator breakdown unreliable due to race_group label normalization differences)."
+      },
+      "aian_indicator_count": 5,
+      "aian_note": "5 rows with AIAN-variant race labels exist in canonical social_justice. These 5 rows are spread across the 5 indicator IDs. mapRaceCode() in lib/data.ts normalizes 'AIAN', 'Native American', 'American Indian' all to 'aian', so UI coverage should be consistent once normalization runs.",
+      "staging_files_found": [],
+      "available_but_not_wired": [
+        {
+          "file": "public/data/geo_indicators_social_justice.json",
+          "rows": 1156,
+          "unique_indicator_ids": 92,
+          "id_prefix": "nea_sj_*",
+          "in_lib_data_ts": false,
+          "in_downloads_meta": true,
+          "downloads_meta_domains": ["criminal_justice", "social_justice"],
+          "in_analyze_page_imports": false,
+          "aian_indicator_coverage": "52 of 92 indicators (56.5%) have AIAN data",
+          "geo_type_field": "empty",
+          "note": "Available via edge runtime downloads, not via analyze page. Contains 92 expanded social-justice indicators."
+        },
+        {
+          "file": "public/data/geo_indicators_social_justice_jj2025.json",
+          "rows": 141,
+          "unique_indicator_ids": 5,
+          "ids": [
+            "nea_jj_adult_court_2025",
+            "nea_jj_counsel_2025",
+            "nea_jj_petitions_2025",
+            "nea_jj_probation_activity_2025",
+            "nea_jj_recidivism_2025"
+          ],
+          "in_lib_data_ts": false,
+          "in_downloads_meta": true,
+          "downloads_meta_domains": ["criminal_justice", "social_justice"],
+          "in_analyze_page_imports": false,
+          "note": "Juvenile justice 2025 data. Available via edge runtime downloads only."
+        },
+        {
+          "file": "public/data/geo_indicators_social_justice_allrace.json",
+          "rows": 17876,
+          "unique_indicator_ids": 4,
+          "ids": [
+            "nea_neighborhood_poverty_20230105",
+            "nea_poverty_20230303",
+            "nea_school_poverty_20230103",
+            "(one additional)"
+          ],
+          "in_lib_data_ts": false,
+          "in_downloads_meta": true,
+          "downloads_meta_domains": ["social_justice"],
+          "in_analyze_page_imports": false,
+          "note": "County-level poverty indicators. Available via edge runtime downloads only."
+        }
+      ],
+      "analyze_route_exists": false,
+      "analyze_route_path": null,
+      "ui_route_note": "No /analyze/social-justice or /analyze/social_justice route exists. The /analyze/justice page (Criminal Justice in UI) uses defaultDomain='social_justice'. There is a /analyze/social-services page that uses defaultDomain='social_services' (different domain).",
+      "flags": [
+        "NO_DEDICATED_ROUTE: No /analyze/social-justice route. Social justice data is exposed under /analyze/justice (the Criminal Justice UI page).",
+        "LOW_PRODUCTION_COUNT: Only 5 indicator_ids in canonical vs wireframe target of 28 (gap of 23).",
+        "DATA_NOT_WIRED: geo_indicators_social_justice.json (92 IDs) and geo_indicators_social_justice_jj2025.json (5 IDs) exist and are in downloads_meta but are NOT imported in any analyze page.",
+        "AIAN_LABEL_INCONSISTENCY: Canonical uses mixed AIAN labels ('AIAN', 'Native American', 'American Indian'); mapRaceCode() normalization handles this but raw labels are inconsistent."
+      ]
+    },
+
+    "criminal_justice": {
+      "wireframe_target": 22,
+      "production_count": 0,
+      "staging_count": 8,
+      "gap_production_only": 22,
+      "gap_if_staging_counted": 14,
+      "note_on_gap": "CRITICAL: domain='criminal_justice' has ZERO rows in canonical_extended_allrace.json. The analyze/justice page uses defaultDomain='social_justice', not 'criminal_justice'. The 8 staging IDs in forkD_edu_crim.json are wired in lib/data.ts but not served to any analyze page.",
+      "production_indicator_ids": [],
+      "production_row_count": 0,
+      "production_geo_coverage": {
+        "county": false,
+        "state": false,
+        "zcta": false,
+        "note": "No rows exist in canonical for criminal_justice domain."
+      },
+      "county_level_rows": 0,
+      "county_level_critical": true,
+      "staging_files_found": [
+        {
+          "file": "pipeline_staging/forkD_edu_crim.json",
+          "total_rows": 76,
+          "cj_rows": 64,
+          "edu_rows": 12,
+          "unique_cj_indicator_ids": 8,
+          "cj_indicator_ids": [
+            "criminal_justice.arrest_representation_ratio_black",
+            "criminal_justice.arrest_share_race",
+            "criminal_justice.jail_disparity_ratio_black_white",
+            "criminal_justice.jail_rate_per100k_race",
+            "criminal_justice.juvenile_probation_revocation_rate_race",
+            "criminal_justice.juvenile_probation_share_race",
+            "criminal_justice.prison_disparity_ratio_black_white",
+            "criminal_justice.prison_rate_per100k_race"
+          ],
+          "geo_level": "state",
+          "county_rows": 0,
+          "race_groups": ["aian", "all", "asian", "black", "hispanic", "multiracial", "nhpi", "other", "white"],
+          "race_group_format": "lowercase_slug",
+          "aian_rows_in_cj": 4,
+          "aian_indicator_ids": [
+            "criminal_justice.arrest_share_race",
+            "criminal_justice.juvenile_probation_share_race",
+            "criminal_justice.juvenile_probation_revocation_rate_race",
+            "criminal_justice.prison_rate_per100k_race"
+          ],
+          "wired_in_lib_data_ts": true,
+          "served_to_analyze_page": false,
+          "note": "normalizeStagingRow() in lib/data.ts derives domain='criminal_justice' from indicator_id prefix 'criminal_justice.*'. getStagingRows() concatenates this but analyze pages do NOT call getStagingRows()."
+        }
+      ],
+      "available_but_not_wired": [
+        {
+          "file": "public/data/geo_indicators_criminal_justice.json",
+          "rows": 18,
+          "unique_indicator_ids": 4,
+          "ids": ["justice.arrest_given_stop", "justice.arrests", "justice.jail", "justice.search_rate"],
+          "in_lib_data_ts": false,
+          "in_downloads_meta": false,
+          "in_analyze_page_imports": false,
+          "geo_type_field": "empty",
+          "note": "Orphaned file: not referenced anywhere in the codebase."
+        },
+        {
+          "file": "public/data/geo_indicators_criminal_justice_allrace.json",
+          "rows": 18,
+          "unique_indicator_ids": 4,
+          "ids": ["justice.arrest_given_stop", "justice.arrests", "justice.jail", "justice.search_rate"],
+          "in_lib_data_ts": false,
+          "in_downloads_meta": true,
+          "downloads_meta_domains": ["criminal_justice"],
+          "in_analyze_page_imports": false,
+          "note": "Available via edge runtime downloads for criminal_justice domain. Same 4 IDs as geo_indicators_criminal_justice.json."
+        }
+      ],
+      "analyze_route_exists": true,
+      "analyze_route_path": "app/analyze/justice",
+      "analyze_default_domain": "social_justice",
+      "analyze_domain_mismatch": true,
+      "analyze_domain_mismatch_note": "app/analyze/justice/page.tsx uses defaultDomain='social_justice' (NOT 'criminal_justice'). The UI Criminal Justice page shows social_justice domain data (5 IDs, 29 rows). The criminal_justice domain is completely absent from production.",
+      "downloads_meta_row_count": 5119,
+      "downloads_meta_domain_files": [
+        "geo_indicators_social_justice.json",
+        "geo_indicators_social_justice_jj2025.json",
+        "geo_indicators_criminal_justice_allrace.json"
+      ],
+      "flags": [
+        "CRITICAL: domain='criminal_justice' has ZERO rows in canonical_extended_allrace.json. This domain does not exist in production.",
+        "CRITICAL: app/analyze/justice/page.tsx uses defaultDomain='social_justice' not 'criminal_justice'. Criminal Justice UI page shows social_justice data.",
+        "CRITICAL_GEO_GAP: ALL staging CJ data (forkD) is state-level only. Zero county-level rows exist for criminal_justice domain across all data files.",
+        "STAGING_NOT_SERVED: forkD_edu_crim.json CJ rows are wired in lib/data.ts but NOT served to any analyze page.",
+        "AIAN_SPARSE: Only 4 of 64 CJ staging rows have race_group='aian', covering 4 of 8 indicator_ids.",
+        "ORPHANED_FILE: geo_indicators_criminal_justice.json is not referenced in lib/data.ts or downloads_meta."
+      ]
+    },
+
+    "infrastructure": {
+      "wireframe_target": 55,
+      "production_count": 2,
+      "staging_count": 0,
+      "gap_production_only": 53,
+      "note_on_gap": "Only 2 canonical indicator_ids exist for infrastructure domain. No staging files for infrastructure. The geo_indicators_infrastructure_allrace.json file exists but is NOT in downloads_meta and NOT in lib/data.ts.",
+      "production_indicator_ids": [
+        "foreign_born",
+        "internet_access"
+      ],
+      "production_row_count": 1075,
+      "production_geo_coverage": {
+        "county": true,
+        "state": false,
+        "zcta": false,
+        "note": "All 1,075 canonical infrastructure rows are county-level (93 unique county FIPS). Both indicators have strong county coverage."
+      },
+      "production_race_coverage": {
+        "white_alone": 186,
+        "multiracial": 184,
+        "hispanic": 182,
+        "aian": 163,
+        "black": 157,
+        "asian": 145,
+        "nhpi": 58,
+        "note": "Row counts by race_group. All 7 race groups represented. NHPI coverage lower (58 rows vs ~160-186 for others). AIAN coverage is good (163 rows, comparable to Black at 157)."
+      },
+      "staging_files_found": [],
+      "available_but_not_wired": [
+        {
+          "file": "public/data/geo_indicators_infrastructure_allrace.json",
+          "rows": 1075,
+          "unique_indicator_ids": 2,
+          "ids": ["INF003", "INF006"],
+          "in_lib_data_ts": false,
+          "in_downloads_meta": false,
+          "in_analyze_page_imports": false,
+          "schema_mismatch": true,
+          "schema_mismatch_note": "Uses non-standard field names: geo_id (not geography_id), race_label (not raceth_label or race_group), geography_type field empty. Cannot be served by edge runtime without schema normalization.",
+          "note": "CRITICAL: Not in downloads_meta domainFiles for 'infrastructure'. Edge runtime (getRowsByDomainEdge) cannot serve infrastructure data at all. IDs INF003/INF006 do not match canonical format (foreign_born, internet_access) — may be the same data with different ID scheme."
+        }
+      ],
+      "analyze_route_exists": true,
+      "analyze_route_path": "app/analyze/infrastructure",
+      "analyze_default_domain": "infrastructure",
+      "downloads_meta_infrastructure_present": false,
+      "downloads_meta_note": "The 'infrastructure' domain is completely absent from downloads_meta.json domainFiles mapping (12 domains listed, infrastructure not among them). Edge runtime download feature cannot serve infrastructure data.",
+      "flags": [
+        "CRITICAL_BREADTH_GAP: Only 2 indicator_ids in production vs wireframe target of 55 (gap of 53). Infrastructure is the most underbuilt domain.",
+        "DOWNLOADS_META_MISSING: 'infrastructure' domain is absent from downloads_meta.json domainFiles. Edge runtime cannot serve infrastructure downloads.",
+        "SCHEMA_MISMATCH: geo_indicators_infrastructure_allrace.json uses non-standard field names (geo_id, race_label) with empty geography_type. Incompatible with pipeline schema.",
+        "ID_FORMAT_MISMATCH: Canonical uses 'foreign_born'/'internet_access' IDs; geo_indicators_infrastructure_allrace.json uses 'INF003'/'INF006'. May be duplicated data with inconsistent ID scheme.",
+        "NO_STAGING_PIPELINE: No infrastructure staging files exist in pipeline_staging/. Infrastructure data pipeline has not been built."
+      ]
+    }
+  },
+
+  "staging_wiring_gaps": [
+    {
+      "file": "pipeline_staging/forkA_health.json",
+      "domain": "health",
+      "indicator_count": 73,
+      "row_count": 376,
+      "in_lib_data_ts": true,
+      "served_to_analyze_pages": false,
+      "severity": "HIGH",
+      "description": "73 health indicator IDs (all state-level) wired in lib/data.ts getStagingRows() but analyze/health/page.tsx does not call getStagingRows(). Data is loaded but unreachable in UI.",
+      "fix_required": "Analyze pages must include staging rows or staging data must be promoted to canonical_extended_allrace.json."
+    },
+    {
+      "file": "pipeline_staging/forkD_edu_crim.json (CJ portion)",
+      "domain": "criminal_justice",
+      "indicator_count": 8,
+      "row_count": 64,
+      "in_lib_data_ts": true,
+      "served_to_analyze_pages": false,
+      "severity": "CRITICAL",
+      "description": "8 criminal_justice indicator IDs wired in lib/data.ts but: (1) analyze pages don't call getStagingRows(), (2) the analyze/justice page uses defaultDomain='social_justice' not 'criminal_justice', (3) all data is state-level with zero county coverage.",
+      "fix_required": "Three separate fixes needed: promote to canonical, fix analyze/justice defaultDomain, and add county-level CJ data pipeline."
+    },
+    {
+      "file": "public/data/geo_indicators_social_justice.json",
+      "domain": "social_justice",
+      "indicator_count": 92,
+      "row_count": 1156,
+      "in_lib_data_ts": false,
+      "in_downloads_meta": true,
+      "served_to_analyze_pages": false,
+      "severity": "HIGH",
+      "description": "92 social_justice indicator IDs exist in a geo_indicators file, available via edge runtime downloads, but NOT imported in analyze/justice/page.tsx. UI shows only 5 canonical IDs.",
+      "fix_required": "Import geo_indicators_social_justice.json in analyze/justice/page.tsx as a data source, or add IDs to canonical."
+    },
+    {
+      "file": "public/data/geo_indicators_infrastructure_allrace.json",
+      "domain": "infrastructure",
+      "indicator_count": 2,
+      "row_count": 1075,
+      "in_lib_data_ts": false,
+      "in_downloads_meta": false,
+      "served_to_analyze_pages": false,
+      "severity": "HIGH",
+      "description": "Infrastructure geo_indicators file exists but is not wired anywhere and not in downloads_meta. Schema uses non-standard field names (geo_id, race_label) incompatible with other pipeline files. Edge runtime download feature cannot serve infrastructure at all.",
+      "fix_required": "Add infrastructure to downloads_meta domainFiles, normalize schema field names, and import in analyze/infrastructure/page.tsx."
+    },
+    {
+      "file": "public/data/geo_indicators_criminal_justice.json",
+      "domain": "criminal_justice",
+      "indicator_count": 4,
+      "row_count": 18,
+      "in_lib_data_ts": false,
+      "in_downloads_meta": false,
+      "served_to_analyze_pages": false,
+      "severity": "MEDIUM",
+      "description": "Orphaned criminal_justice geo_indicators file with 4 IDs (justice.arrest_given_stop, justice.arrests, justice.jail, justice.search_rate). Not referenced in lib/data.ts or downloads_meta. geo_type field is empty.",
+      "fix_required": "Determine if IDs should be added to canonical or downloads_meta, normalize schema, then wire appropriately."
+    }
+  ],
+
+  "critical_domain_mapping_issue": {
+    "severity": "CRITICAL",
+    "description": "app/analyze/justice/page.tsx uses defaultDomain='social_justice'. The 'Criminal Justice' UI section shows data from canonical domain='social_justice' (5 IDs). The canonical domain='criminal_justice' has ZERO rows and is never shown in the UI. The normalizeStagingRow() function maps 'criminal_justice.*' IDs to domain='criminal_justice', but this domain value is never queried by any analyze page.",
+    "affected_domains": ["criminal_justice", "social_justice"],
+    "ui_behavior": "Criminal Justice UI page at /analyze/justice shows social_justice domain data only",
+    "fix_required": "Decide whether to: (a) rename 'criminal_justice' domain to 'social_justice' in all data files, (b) change analyze/justice page to use defaultDomain='criminal_justice', or (c) merge both domains in the UI page."
+  },
+
+  "sourcing_recommendations": [
+    {
+      "domain": "health",
+      "priority": "HIGH",
+      "action": "Promote forkA_health.json to canonical",
+      "detail": "73 staged health IDs (brfss.*, brfss_pooled.*, nea_life_expectancy_*) are ready but blocked by the getStagingRows() disconnection from analyze pages. Promoting to canonical_extended_allrace.json would bring production count from 9 to 82, well past the wireframe target of 45.",
+      "caveat": "forkA is state-level only; the existing 9 canonical health IDs are county-level. After promotion the UI will mix state and county rows — verify that the analyze page handles both geo levels correctly."
+    },
+    {
+      "domain": "health",
+      "priority": "MEDIUM",
+      "action": "Add multi-race groups to forkA before promoting",
+      "detail": "forkA_health.json lacks nhpi and multiracial race groups (only: aian, asian, black, hispanic, white). Add NHPI and multiracial rows to reach the 7-race-group wireframe spec before canonical promotion."
+    },
+    {
+      "domain": "social_justice",
+      "priority": "HIGH",
+      "action": "Import geo_indicators_social_justice.json in analyze/justice page",
+      "detail": "geo_indicators_social_justice.json has 92 indicator IDs (1,156 rows) with 56.5% AIAN coverage. This file is already in downloads_meta. Adding it as a direct import in app/analyze/justice/page.tsx (like geo_indicators_health_allrace_county.json is imported in the health page) would increase production SJ count from 5 to 97 and close the wireframe gap of 23."
+    },
+    {
+      "domain": "social_justice",
+      "priority": "MEDIUM",
+      "action": "Import geo_indicators_social_justice_jj2025.json in analyze/justice page",
+      "detail": "5 juvenile justice 2025 IDs (nea_jj_*) exist in a separate file and are in downloads_meta. Adding them to the analyze page import list brings additional topical coverage."
+    },
+    {
+      "domain": "criminal_justice",
+      "priority": "CRITICAL",
+      "action": "Resolve domain mapping: choose between 'social_justice' and 'criminal_justice' canonical domain",
+      "detail": "The analyze/justice page uses defaultDomain='social_justice'. All staging CJ rows use domain='criminal_justice'. These never meet in the UI. Either: (1) change forkD_edu_crim.json indicator_id prefixes to 'social_justice.*' so normalizeStagingRow() assigns them to social_justice domain, or (2) change defaultDomain in analyze/justice to 'criminal_justice' and ensure canonical data uses that domain."
+    },
+    {
+      "domain": "criminal_justice",
+      "priority": "CRITICAL",
+      "action": "Build county-level criminal justice data pipeline",
+      "detail": "ALL available CJ data (forkD staging + geo_indicators_criminal_justice_allrace.json) is state-level. Wireframe spec implies county-level coverage. Need Nebraska county-level criminal justice data from NE Crime Commission, ACLU, or Nebraska Dept of Corrections to meet geographic breadth requirements."
+    },
+    {
+      "domain": "criminal_justice",
+      "priority": "HIGH",
+      "action": "Promote forkD CJ rows to canonical after resolving domain mapping",
+      "detail": "Once domain mapping is resolved, the 8 forkD criminal_justice indicator IDs can be promoted to canonical. This brings CJ production count from 0 to 8, leaving a gap of 14 against the wireframe target of 22."
+    },
+    {
+      "domain": "infrastructure",
+      "priority": "CRITICAL",
+      "action": "Add 'infrastructure' to downloads_meta.json domainFiles",
+      "detail": "Infrastructure is completely absent from downloads_meta.json. The edge runtime getRowsByDomainEdge() cannot serve infrastructure data for downloads. Add geo_indicators_infrastructure_allrace.json (after schema normalization) to the infrastructure domain entry."
+    },
+    {
+      "domain": "infrastructure",
+      "priority": "CRITICAL",
+      "action": "Build infrastructure data pipeline — 53-indicator gap",
+      "detail": "Infrastructure has only 2 production IDs against a wireframe target of 55 (gap of 53). No staging pipeline exists. Priority source categories: broadband/internet access (ACS B28001, FCC), transportation (ACS commute data), housing quality (ACS B25053 plumbing, B25048 kitchen), environmental (EPA EJScreen), food access (USDA Food Atlas), energy (EIA RECS), and water/sewer utilities."
+    },
+    {
+      "domain": "infrastructure",
+      "priority": "HIGH",
+      "action": "Normalize geo_indicators_infrastructure_allrace.json schema",
+      "detail": "geo_indicators_infrastructure_allrace.json uses non-standard field names (geo_id instead of geography_id, race_label instead of raceth_label/race_group, empty geography_type). Normalize to match pipeline schema before wiring. Also resolve ID format mismatch (INF003/INF006 vs canonical foreign_born/internet_access)."
+    }
+  ],
+
+  "summary": {
+    "total_production_indicators_across_domains": 16,
+    "total_production_rows_across_domains": 1491,
+    "total_wireframe_target": 150,
+    "total_gap": 134,
+    "critical_issues_count": 5,
+    "domain_status": {
+      "health": "PARTIAL — 9 of 45 canonical indicators wired; 73-indicator staging file blocked from UI",
+      "social_justice": "PARTIAL — 5 of 28 canonical indicators; 97 additional IDs available but not wired to analyze page",
+      "criminal_justice": "CRITICAL — 0 of 22 canonical indicators; domain absent from canonical; analyze page uses wrong domain; all staging data state-level only",
+      "infrastructure": "CRITICAL — 2 of 55 canonical indicators; no staging pipeline; not in downloads_meta; schema mismatch in geo_indicators file"
+    }
+  }
+}

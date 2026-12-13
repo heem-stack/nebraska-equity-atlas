@@ -1,8 +1,8 @@
 {
   "totalIndicators": 105,
-  "totalDomains": 13,
+  "totalDomains": 11,
   "totalRaceGroups": 7,
-  "totalGeoUnits": 3980,
+  "totalGeoUnits": 1252,
   "totalDataRows": 443606,
   "headline_indicators": [
     {
@@ -268,28 +268,49 @@
   ],
   "topEquityGaps": [
     {
-      "indicator_id": "black_population",
-      "geo": "City:Omaha",
-      "black_value": 58246.0,
-      "indicator_label": "black_population"
+      "indicator_id": "acs_unemployment_rate",
+      "indicator_label": "Unemployment Rate",
+      "domain": "workforce",
+      "black_rate": 8.82,
+      "white_rate": 2.44,
+      "rate_ratio": 3.61,
+      "unit": "percent_0_100"
     },
     {
-      "indicator_id": "median_household_income",
-      "geo": "City:Omaha",
-      "black_value": 38217.0,
-      "indicator_label": "median_household_income"
+      "indicator_id": "acs_poverty_rate",
+      "indicator_label": "Poverty Rate",
+      "domain": "economics",
+      "black_rate": 24.15,
+      "white_rate": 8.31,
+      "rate_ratio": 2.91,
+      "unit": "percent_0_100"
     },
     {
-      "indicator_id": "poverty_rate",
-      "geo": "City:Omaha",
-      "black_value": 26.56,
-      "indicator_label": "poverty_rate"
+      "indicator_id": "health.uninsured",
+      "indicator_label": "Uninsured Rate",
+      "domain": "health",
+      "black_rate": 9.2,
+      "white_rate": 5.6,
+      "rate_ratio": 1.64,
+      "unit": "percent_0_100"
     },
     {
-      "indicator_id": "black_population",
-      "geo": "City:Lincoln",
-      "black_value": 11978.0,
-      "indicator_label": "black_population"
+      "indicator_id": "acs_homeownership_rate",
+      "indicator_label": "Homeownership Rate",
+      "domain": "housing",
+      "black_rate": 30.39,
+      "white_rate": 70.63,
+      "rate_ratio": 0.43,
+      "unit": "percent_0_100"
+    },
+    {
+      "indicator_id": "acs_median_household_income",
+      "indicator_label": "Median Household Income",
+      "domain": "economics",
+      "black_rate": 48201.0,
+      "white_rate": 78072.0,
+      "rate_ratio": 0.62,
+      "unit": "usd"
     }
   ]
 }

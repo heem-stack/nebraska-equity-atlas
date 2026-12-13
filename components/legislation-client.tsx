@@ -54,12 +54,14 @@ const DOMAIN_COLORS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   Introduced: '#71767a',
+  Engrossed: '#c05600',
   Passed: '#2e8540',
   'Dead/Failed': '#d83933',
 };
 
 const STATUS_DISPLAY_LABELS: Record<string, string> = {
   Introduced: 'Introduced',
+  Engrossed: 'Engrossed',
   Passed: 'Passed',
   'Dead/Failed': 'Failed',
 };
@@ -75,6 +77,7 @@ const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
 const STATUS_TABS = [
   { id: '', label: 'All' },
   { id: 'Introduced', label: 'Introduced' },
+  { id: 'Engrossed', label: 'Engrossed' },
   { id: 'Passed', label: 'Passed' },
   { id: 'Dead/Failed', label: 'Failed' },
 ];
@@ -146,6 +149,7 @@ export default function LegislationClient({
     return {
       '': base.length,
       Introduced: base.filter((b) => b.status === 'Introduced').length,
+      Engrossed: base.filter((b) => b.status === 'Engrossed').length,
       Passed: base.filter((b) => b.status === 'Passed').length,
       'Dead/Failed': base.filter((b) => b.status === 'Dead/Failed').length,
     };
@@ -171,6 +175,12 @@ export default function LegislationClient({
       return matchesSearch && matchesDomain && matchesChamber && matchesStatus;
     });
   }, [bills, search, domainFilter, chamberFilter, statusTab, equityOnly]);
+
+  // LEG-9: reactive equity count — updates as other filters change
+  const filteredEquityCount = useMemo(
+    () => filteredBills.filter((b) => b.equity_flagged || b.equity_keyword).length,
+    [filteredBills]
+  );
 
   const totalPages = Math.ceil(filteredBills.length / PAGE_SIZE);
   const pagedBills = filteredBills.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
@@ -338,7 +348,7 @@ export default function LegislationClient({
             </span>
           </button>
           <span style={{ fontSize: '0.78rem', color: '#71767a', marginLeft: 'auto' }}>
-            {equityCount} of {bills.length} bills flagged for equity relevance
+            {filteredEquityCount} of {filteredBills.length} bills flagged for equity relevance
           </span>
         </div>
 
@@ -427,10 +437,8 @@ export default function LegislationClient({
 
                       <div className="legislation-bill-title">{bill.title}</div>
 
-                      {/* BUG-L2 fix: removed `!== bill.title` guard — description and title
-                          are identical in the JSON (description falls back to title), so the
-                          old check always suppressed the preview. Now always show if present. */}
-                      {bill.description && (
+                      {/* LEG-5: only show description when it differs from the title */}
+                      {bill.description && bill.description !== bill.title && (
                         <div className="legislation-bill-description">
                           {truncate(bill.description, 150)}
                         </div>

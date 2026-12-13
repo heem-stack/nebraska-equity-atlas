@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Demographics by Race — Population & Community Profile Data',
+  title: 'Nebraska Demographics by Race â€” Population & Community Profile Data',
   description:
     'Free demographic data for Nebraska by race: population size, age distribution, household composition, language spoken at home, and nativity. Compare Black, White, Hispanic, Asian, Native American, and other racial groups across Nebraska geographies.',
   keywords: [
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
     'Nebraska community profile by race',
   ],
   openGraph: {
-    title: 'Nebraska Demographics by Race — Population & Community Profile Data',
+    title: 'Nebraska Demographics by Race â€” Population & Community Profile Data',
     description:
-      'Free data: Nebraska demographics by race — population, age distribution, household composition, and language by race group.',
+      'Free data: Nebraska demographics by race â€” population, age distribution, household composition, and language by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/demographics',
     siteName: 'Nebraska Equity Atlas',
@@ -68,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Demographics by Race',
   description:
-    'Race-disaggregated demographic indicators for Nebraska: population size, age distribution, household composition, language spoken at home, and nativity — sourced from ACS 5-Year Estimates.',
+    'Race-disaggregated demographic indicators for Nebraska: population size, age distribution, household composition, language spoken at home, and nativity â€” sourced from ACS 5-Year Estimates.',
   url: 'https://neequityatlas.com/analyze/demographics',
   keywords: [
     'Nebraska demographics by race',

@@ -202,12 +202,12 @@ export default function LegislationPage() {
           </div>
           <div className="leg-gap-bars">
             {equityGaps.map((g) => (
-              <div key={g.domain} className="leg-gap-bar-item">
+              <div key={g.domain} className="leg-gap-bar-item" style={{ pointerEvents: 'none' }}>
                 <div className="leg-gap-bar-label">{g.label}</div>
                 <div className="leg-gap-bar-track">
                   <div
                     className="leg-gap-bar-fill"
-                    style={{ width: `${g.score}%`, background: g.color }}
+                    style={{ width: `${g.score}%`, background: g.color, pointerEvents: 'none' }}
                   />
                 </div>
                 <div className="leg-gap-bar-val">{g.score}</div>
@@ -236,9 +236,12 @@ export default function LegislationPage() {
             </div>
             {demographics.map((d) => {
               const gap = d.population_pct - d.legislature_pct;
+              const isNoData = d.group === 'No Data';
               return (
                 <div key={d.group} className="leg-rep-row">
-                  <span className="leg-rep-group">{d.group}</span>
+                  <span className="leg-rep-group">
+                    {d.group}{isNoData ? '*' : ''}
+                  </span>
                   <span className="leg-rep-pct">{d.population_pct.toFixed(1)}%</span>
                   <span className={`leg-rep-pct${gap > 2 ? ' leg-rep-gap--under' : ''}`}>
                     {d.legislature_pct.toFixed(1)}%
@@ -247,7 +250,12 @@ export default function LegislationPage() {
               );
             })}
           </div>
-          <div className="leg-panel-note">Source: ACS 2023 · NE Legislature</div>
+          <div className="leg-panel-note" style={{ marginTop: '0.5rem' }}>
+            Source: ACS 2023 · NE Legislature
+          </div>
+          <div className="leg-panel-note" style={{ marginTop: '0.25rem', fontSize: '0.7rem', opacity: 0.75 }}>
+            * Demographic data not publicly disclosed for some legislators.
+          </div>
         </aside>
       </div>
     </main>

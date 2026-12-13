@@ -1243,6 +1243,40 @@ footer a { color: rgba(255,255,255,0.8); }
 .usa-accordion__button[aria-expanded="true"]::after { content: '\2212'; }
 .usa-accordion__content { padding: 0 var(--space-6) var(--space-4); font-size: 0.9rem; color: var(--g-ink); line-height: 1.65; margin: 0; border-bottom: 1px solid var(--g-border); }
 
+/* ===== LEGISLATION SOURCE TABS (Federal / State toggle) ===== */
+.legislation-source-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.25rem;
+  border: 2px solid var(--g-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+}
+.legislation-source-tab {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  background: #fff;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--g-primary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  text-align: center;
+}
+.legislation-source-tab + .legislation-source-tab {
+  border-left: 2px solid var(--g-primary);
+}
+.legislation-source-tab:hover:not(.legislation-source-tab--active) {
+  background: #e8f1f9;
+}
+.legislation-source-tab--active {
+  background: var(--g-primary);
+  color: #fff;
+}
+
 /* ===== LEGISLATION STATUS TABS & PAGINATION ===== */
 .legislation-status-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; border-bottom: 2px solid var(--g-border); }
 .legislation-status-tab { padding: 0.5rem 1rem; background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; font-weight: 600; font-size: 0.875rem; color: var(--g-ink-light); cursor: pointer; }

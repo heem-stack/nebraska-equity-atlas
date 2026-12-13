@@ -1,0 +1,420 @@
+{
+  "_meta": {
+    "audit_id": "AUDIT_C",
+    "generated": "2026-12-12",
+    "auditor": "data-wiring-audit-session",
+    "scope": "Demographics, Civic, Social Services, Forecasting, Geographic & Spatial",
+    "source_files_checked": ["lib/data.ts", "components/results-client.tsx"],
+    "total_json_files_on_disk": 121,
+    "total_wired_files": 97,
+    "total_unwired_files": 24,
+    "stale_references": 0
+  },
+
+  "domains": {
+
+    "demographics": {
+      "wireframe_target": 32,
+      "wired_indicator_count": 17,
+      "gap": 15,
+      "coverage_pct": 53,
+      "status": "PARTIAL",
+
+      "wired_files": [
+        {
+          "file": "geo_indicators_demographics_allrace_v2.json",
+          "indicator_ids": ["DEM001", "DEM002", "DEM003", "DEM004", "DEM005"],
+          "row_count": 2817,
+          "geo_types": ["state", "county", "city", "zcta"],
+          "notes": "Primary demographics geo file; wired via ALL_DATA_FILES"
+        },
+        {
+          "file": "geo_indicators_demographics_canonical.json",
+          "indicator_ids": ["DEM001", "DEM002", "DEM003", "DEM004", "DEM005"],
+          "row_count": 2817,
+          "geo_types": ["state", "county", "city", "zcta"],
+          "notes": "Duplicate source for DEM001-DEM005; wired via ALL_DATA_FILES"
+        },
+        {
+          "file": "geo_indicators_demographics_part1.json",
+          "indicator_ids": [
+            "nea_demographics_disability_sped_2425",
+            "nea_demographics_enrollment_2025",
+            "nea_demographics_pep_population",
+            "nea_test",
+            "nea_test_count",
+            "testing",
+            "testing_10yr"
+          ],
+          "prod_indicator_ids": [
+            "nea_demographics_disability_sped_2425",
+            "nea_demographics_enrollment_2025",
+            "nea_demographics_pep_population"
+          ],
+          "test_indicator_ids": ["nea_test", "nea_test_count", "testing", "testing_10yr"],
+          "row_count": 53095,
+          "notes": "Contains 4 test/dev indicator IDs that should be removed before production"
+        },
+        {
+          "file": "geo_indicators_demographics_part2.json",
+          "indicator_ids": ["nea_demographics_enrollment_2025"],
+          "row_count": 53095,
+          "notes": "Duplicate enrollment data; may overlap with part1"
+        },
+        {
+          "file": "geo_indicators_demographics_part3.json",
+          "indicator_ids": [
+            "nea_demographics_enrollment_2025",
+            "nea_demographics_internet_access",
+            "nea_demographics_sahie_2023",
+            "nea_demographics_school_mobility_2024"
+          ],
+          "row_count": 53093,
+          "notes": "Additional NEA demographic indicators"
+        },
+        {
+          "file": "geo_indicators_staging_demographics.json",
+          "indicator_ids": [
+            "demographics.nativity_foreign_born_share",
+            "demographics.pep_pct_65plus_by_race",
+            "demographics.pep_pct_under18_by_race",
+            "demographics.pep_population_share",
+            "demographics.pep_population_total",
+            "demographics.sahie_uninsured_by_race"
+          ],
+          "row_count": 128,
+          "notes": "Staging file; same data as forkE_demographics"
+        },
+        {
+          "file": "pipeline_staging/forkE_demographics.json",
+          "indicator_ids": [
+            "demographics.nativity_foreign_born_share",
+            "demographics.pep_pct_65plus_by_race",
+            "demographics.pep_pct_under18_by_race",
+            "demographics.pep_population_share",
+            "demographics.pep_population_total",
+            "demographics.sahie_uninsured_by_race"
+          ],
+          "row_count": 128,
+          "notes": "Pipeline staging forkE; wired via lib/data.ts getStagingRows()"
+        },
+        {
+          "file": "canonical_extended_allrace.json",
+          "indicator_ids": [
+            "DEM001", "DEM002", "DEM003", "DEM004", "DEM005",
+            "acs5_2024.median_age", "acs5_2024.population",
+            "population.nebraska_total_2023", "population.race_share_2023"
+          ],
+          "row_count_demographics": 2789,
+          "row_count_population": 21,
+          "geo_types": ["state"],
+          "notes": "State-level only; 24,393 total rows across all domains"
+        }
+      ],
+
+      "unique_production_indicator_ids": [
+        "DEM001", "DEM002", "DEM003", "DEM004", "DEM005",
+        "nea_demographics_disability_sped_2425",
+        "nea_demographics_enrollment_2025",
+        "nea_demographics_pep_population",
+        "nea_demographics_internet_access",
+        "nea_demographics_sahie_2023",
+        "nea_demographics_school_mobility_2024",
+        "demographics.nativity_foreign_born_share",
+        "demographics.pep_pct_65plus_by_race",
+        "demographics.pep_pct_under18_by_race",
+        "demographics.pep_population_share",
+        "demographics.pep_population_total",
+        "demographics.sahie_uninsured_by_race"
+      ],
+
+      "test_indicator_ids_to_remove": ["nea_test", "nea_test_count", "testing", "testing_10yr"],
+
+      "blocking_issues": [
+        {
+          "issue": "Test indicator IDs in production data",
+          "file": "geo_indicators_demographics_part1.json",
+          "affected_ids": ["nea_test", "nea_test_count", "testing", "testing_10yr"],
+          "action": "Remove test rows from part1 file or filter them in ALL_DATA_FILES domainFn"
+        },
+        {
+          "issue": "geo_indicators_demographics_allrace.json (old version, 8 rows) is not wired but exists on disk",
+          "file": "geo_indicators_demographics_allrace.json",
+          "action": "Delete or archive this near-empty file to avoid confusion"
+        }
+      ],
+
+      "gap_actions": [
+        "Need ~15 more indicator IDs to reach target of 32",
+        "Potential sources: ACS 5-year extended demographic variables (nativity, language, disability, housing tenure by race)",
+        "Consider adding: age distribution by race, household composition, nativity/citizenship by race, disability prevalence",
+        "Wireframe domains: population pyramid, age cohorts, nativity breakdown, school enrollment by race"
+      ]
+    },
+
+    "civic": {
+      "wireframe_target_engagement": 18,
+      "wireframe_target_expansion": 44,
+      "wireframe_target_total": 62,
+      "wired_indicator_count": 13,
+      "gap_engagement": 5,
+      "gap_expansion": 44,
+      "gap_total": 49,
+      "coverage_pct_engagement": 72,
+      "coverage_pct_expansion": 0,
+      "status": "PARTIAL — Civic Expansion has ZERO coverage",
+
+      "wired_files": [
+        {
+          "file": "geo_indicators_civic.json",
+          "indicator_ids": ["nea_broadband_access", "nea_voter_registration", "nea_voter_turnout_cps"],
+          "row_count": 602,
+          "notes": "County and state-level civic indicators; NEA source"
+        },
+        {
+          "file": "geo_indicators_civic_allrace.json",
+          "indicator_ids": [
+            "civic.elected_officials",
+            "civic.volunteering_rate",
+            "civic.voter_registration_rate",
+            "civic.voter_turnout_rate"
+          ],
+          "row_count": 5,
+          "notes": "Only 5 rows — sparse coverage; state-level only"
+        },
+        {
+          "file": "geo_indicators_civic_r1_allrace.json",
+          "indicator_ids": [
+            "civic.representation",
+            "legislative_representation_pct_seats",
+            "legislative_representation_ratio"
+          ],
+          "row_count": 21,
+          "notes": "Legislative representation indicators; wired as domain civic_engagement"
+        },
+        {
+          "file": "canonical_extended_allrace.json",
+          "indicator_ids": ["broadband", "female_householder", "public_transit"],
+          "row_count_civic": 18,
+          "notes": "State-level civic indicators from canonical; broadband may overlap with nea_broadband_access"
+        }
+      ],
+
+      "unique_indicator_ids": [
+        "nea_broadband_access",
+        "nea_voter_registration",
+        "nea_voter_turnout_cps",
+        "civic.elected_officials",
+        "civic.volunteering_rate",
+        "civic.voter_registration_rate",
+        "civic.voter_turnout_rate",
+        "civic.representation",
+        "legislative_representation_pct_seats",
+        "legislative_representation_ratio",
+        "broadband",
+        "female_householder",
+        "public_transit"
+      ],
+
+      "civic_expansion_coverage": {
+        "status": "ZERO",
+        "target": 44,
+        "wired": 0,
+        "note": "No files matching civic expansion indicators exist on disk. Civic Expansion is a full ETL gap."
+      },
+
+      "blocking_issues": [
+        {
+          "issue": "geo_indicators_civic_allrace.json has only 5 rows",
+          "action": "Re-run ETL to populate county/ZCTA/city level data for civic indicators"
+        },
+        {
+          "issue": "Civic Expansion (44 indicators) has no data files at all",
+          "action": "Create new ETL pipeline for civic expansion indicators (participatory budget, community orgs, etc.)"
+        }
+      ],
+
+      "gap_actions": [
+        "5 more civic engagement indicators needed (of 18 target)",
+        "Full 44 civic expansion indicators need new ETL — no data exists",
+        "Consider: community organization membership, nonprofit density, participatory budget engagement, local election turnout by precinct"
+      ]
+    },
+
+    "social_services": {
+      "wireframe_target": 42,
+      "wired_indicator_count": 5,
+      "gap": 37,
+      "coverage_pct": 12,
+      "status": "CRITICAL — only 5 of 42 indicators wired",
+
+      "wired_files": [
+        {
+          "file": "geo_indicators_social_services_allrace.json",
+          "indicator_ids": ["SS001", "SS002", "SS003", "SS005", "SS006"],
+          "row_count": 2433,
+          "notes": "Primary SS geo file. SS004 is MISSING from this file and from all data"
+        },
+        {
+          "file": "canonical_extended_allrace.json",
+          "indicator_ids": ["SS001", "SS002", "SS003", "SS005", "SS006"],
+          "row_count_social_services": 2398,
+          "notes": "State-level duplicate of SS data; SS004 also absent here"
+        }
+      ],
+
+      "unique_indicator_ids": ["SS001", "SS002", "SS003", "SS005", "SS006"],
+
+      "missing_indicator_id": {
+        "id": "SS004",
+        "status": "MISSING FROM ALL DATA — not in geo file, not in canonical",
+        "action": "Investigate SS004 source; re-run SS ETL to populate it"
+      },
+
+      "blocking_issues": [
+        {
+          "issue": "SS004 missing from all data files",
+          "action": "Re-run social services ETL and verify SS004 source data"
+        },
+        {
+          "issue": "Only 5 of 42 target indicators have data",
+          "action": "Create ETL pipelines for 37 additional social services indicators"
+        }
+      ],
+
+      "gap_actions": [
+        "37 social services indicators need new ETL pipelines",
+        "SS004 specifically needs investigation — may be a data source issue",
+        "Potential sources: SNAP enrollment by race, Medicaid/CHIP coverage, childcare subsidy, housing assistance, food bank access, foster care, domestic violence services",
+        "HUD, USDA FNS, ACF, state DHHS data would cover most of this gap"
+      ]
+    },
+
+    "forecasting": {
+      "wireframe_target": 18,
+      "wired_indicator_count": 0,
+      "gap": 18,
+      "coverage_pct": 0,
+      "status": "CRITICAL — ZERO coverage, no data files exist",
+
+      "wired_files": [],
+
+      "canonical_rows_forecast": 0,
+      "canonical_rows_checked": "canonical_extended_allrace.json — 0 rows with domain=forecast or domain=forecasting",
+
+      "blocking_issues": [
+        {
+          "issue": "No forecasting data exists anywhere in public/data/",
+          "action": "Build complete ETL pipeline for forecasting indicators"
+        },
+        {
+          "issue": "No app/analyze/forecasting route exists",
+          "action": "Create forecasting analyze route after data is available"
+        }
+      ],
+
+      "gap_actions": [
+        "Full 18-indicator ETL pipeline required from scratch",
+        "Suggested approach: Census population projections, BLS employment projections, NAEP education trend projections",
+        "Consider: 5-year/10-year demographic projections by race, educational attainment trajectories, economic mobility forecasts",
+        "Output file suggestion: geo_indicators_forecasting_allrace.json following standard schema"
+      ]
+    },
+
+    "geographic_spatial": {
+      "wireframe_target": 43,
+      "wired_indicator_count_estimated": 8,
+      "gap_estimated": 35,
+      "coverage_pct_estimated": 19,
+      "status": "PARTIAL — geospatial infrastructure exists but geo-specific indicators sparse",
+
+      "wired_files_contributing": [
+        {
+          "file": "geo_indicators_infrastructure_allrace.json",
+          "indicator_ids": ["INF003", "INF006"],
+          "row_count": 1075,
+          "domain": "infrastructure",
+          "notes": "Geographic infrastructure indicators (INF003=broadband, INF006=internet access)"
+        },
+        {
+          "file": "geo_indicators_acs_allrace_county.json",
+          "row_count": 3948,
+          "notes": "ACS county-level geospatial coverage (acs_ prefixed indicators)"
+        },
+        {
+          "file": "geo_indicators_acs_allrace_zcta.json",
+          "row_count": 24612,
+          "notes": "ACS ZCTA-level geospatial coverage"
+        },
+        {
+          "file": "geo_indicators_county_allrace.json",
+          "row_count": 13211,
+          "notes": "County-level acs5_2022 indicators (economics-type)"
+        },
+        {
+          "file": "geo_indicators_zcta_comprehensive.json",
+          "row_count": 9376,
+          "notes": "ZCTA-level comprehensive: bachelors_plus_rate, homeownership_rate, etc."
+        },
+        {
+          "file": "geo_indicators_tract.json",
+          "notes": "Tract-level geospatial indicators (census tract granularity)"
+        }
+      ],
+
+      "blocking_issues": [
+        {
+          "issue": "No geo_indicators_geographic_spatial_allrace.json exists",
+          "action": "Create dedicated geographic & spatial domain file"
+        },
+        {
+          "issue": "app/analyze/geographic-spatial route does not exist",
+          "action": "Create analyze route for this domain"
+        },
+        {
+          "issue": "Current geo files serve as infrastructure/ACS carriers, not dedicated spatial analysis",
+          "action": "Identify 35+ geographic spatial indicators and ETL them specifically"
+        }
+      ],
+
+      "gap_actions": [
+        "Need ~35 more geo-spatial indicators to reach target of 43",
+        "Potential sources: QCT/opportunity zone boundaries, food desert/access zones, environmental justice indices, transit access scores, hospital/school/park proximity",
+        "geo_qct_crosswalk.json and qct_crosswalk.json are on disk but unwired — could serve as geographic reference",
+        "rei_scores.json (94 rows, REI scores) is on disk but unwired — could serve as geo-level score aggregation"
+      ]
+    }
+  },
+
+  "analyze_route_coverage": {
+    "existing_routes": [
+      "app/analyze/civic",
+      "app/analyze/compare",
+      "app/analyze/demographics",
+      "app/analyze/education",
+      "app/analyze/employment",
+      "app/analyze/health",
+      "app/analyze/housing",
+      "app/analyze/index",
+      "app/analyze/infrastructure",
+      "app/analyze/justice",
+      "app/analyze/social-services",
+      "app/analyze/trends"
+    ],
+    "missing_routes": [
+      "app/analyze/forecasting",
+      "app/analyze/civic-expansion",
+      "app/analyze/geographic-spatial",
+      "app/analyze/policy-legislation"
+    ],
+    "edge_runtime_status": "CLEAN — no export const runtime declarations found in any analyze route"
+  },
+
+  "domain_coverage_summary": {
+    "demographics":    { "target": 32, "wired": 17, "gap": 15, "pct": 53 },
+    "civic":           { "target": 62, "wired": 13, "gap": 49, "pct": 21 },
+    "social_services": { "target": 42, "wired": 5,  "gap": 37, "pct": 12 },
+    "forecasting":     { "target": 18, "wired": 0,  "gap": 18, "pct": 0  },
+    "geographic_spatial": { "target": 43, "wired": 8, "gap": 35, "pct": 19 }
+  }
+}

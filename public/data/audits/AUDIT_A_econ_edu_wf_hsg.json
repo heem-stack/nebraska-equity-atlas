@@ -1,0 +1,618 @@
+{
+  "generated": "2026-12-12",
+  "audit_scope": "Economics, Education, Workforce, Housing domains — wiring, coverage, and gap analysis",
+  "methodology": "Read canonical_extended_allrace.json (24393 rows) + wired staging forks (forkA–forkE) + inventory of all public/data files vs lib/data.ts imports",
+
+  "wired_files": [
+    "public/data/home_stats.json",
+    "public/data/canonical_extended_allrace.json",
+    "public/data/geo_crosswalk.json",
+    "public/data/legislation_bills_v2.json",
+    "public/data/pipeline_staging/forkA_health.json",
+    "public/data/pipeline_staging/forkB_economic.json",
+    "public/data/pipeline_staging/forkC_housing.json",
+    "public/data/pipeline_staging/forkD_edu_crim.json",
+    "public/data/pipeline_staging/forkE_demographics.json"
+  ],
+
+  "unwired_files": [
+    "public/data/analyze_geo_options.json",
+    "public/data/analyze_indicator_options.json",
+    "public/data/analyze_supplemental_data.json",
+    "public/data/analyze_tools_config.json",
+    "public/data/analyze_tools_data.json",
+    "public/data/canonical_extended.json",
+    "public/data/domains_meta.json",
+    "public/data/downloads_meta.json",
+    "public/data/equity_gap_by_zcta.json",
+    "public/data/geo_city_data.json",
+    "public/data/geo_indicators_acs_allrace_county.json",
+    "public/data/geo_indicators_acs_allrace_zcta.json",
+    "public/data/geo_indicators_city.json",
+    "public/data/geo_indicators_city_supplemental.json",
+    "public/data/geo_indicators_civic.json",
+    "public/data/geo_indicators_civic_allrace.json",
+    "public/data/geo_indicators_civic_r1_allrace.json",
+    "public/data/geo_indicators_county_allrace.json",
+    "public/data/geo_indicators_criminal_justice.json",
+    "public/data/geo_indicators_criminal_justice_allrace.json",
+    "public/data/geo_indicators_demographics_allrace.json",
+    "public/data/geo_indicators_demographics_allrace_v2.json",
+    "public/data/geo_indicators_demographics_canonical.json",
+    "public/data/geo_indicators_demographics_part1.json",
+    "public/data/geo_indicators_demographics_part2.json",
+    "public/data/geo_indicators_demographics_part3.json",
+    "public/data/geo_indicators_economics__business_revenue.json",
+    "public/data/geo_indicators_economics__employment.json",
+    "public/data/geo_indicators_economics__full_coverage.json",
+    "public/data/geo_indicators_economics__income_allrace.json",
+    "public/data/geo_indicators_economics__job_growth.json",
+    "public/data/geo_indicators_economics__occupational_representation.json",
+    "public/data/geo_indicators_economics__occupational_segregation.json",
+    "public/data/geo_indicators_economics__poverty_allrace.json",
+    "public/data/geo_indicators_economics__quarterly_earnings_qwi.json",
+    "public/data/geo_indicators_economics__snap_takeup.json",
+    "public/data/geo_indicators_economics__unbanked_households.json",
+    "public/data/geo_indicators_economics__wages_$15_hr.json",
+    "public/data/geo_indicators_economics__wages_15_hr_min.json",
+    "public/data/geo_indicators_economics__wages_median.json",
+    "public/data/geo_indicators_economics_commute_disability.json",
+    "public/data/geo_indicators_economics_r1_allrace.json",
+    "public/data/geo_indicators_education.json",
+    "public/data/geo_indicators_education_allrace_county.json",
+    "public/data/geo_indicators_education_allrace_v2.json",
+    "public/data/geo_indicators_education_crdc_allrace.json",
+    "public/data/geo_indicators_education_expanded.json",
+    "public/data/geo_indicators_education_kidscount.json",
+    "public/data/geo_indicators_education_r1_allrace.json",
+    "public/data/geo_indicators_health.json",
+    "public/data/geo_indicators_health_allrace_county.json",
+    "public/data/geo_indicators_health_behavioral_allrace.json",
+    "public/data/geo_indicators_health_brfss.json",
+    "public/data/geo_indicators_health_cdc_expanded.json",
+    "public/data/geo_indicators_health_chronic_allrace.json",
+    "public/data/geo_indicators_health_expanded.json",
+    "public/data/geo_indicators_health_insurance_allrace.json",
+    "public/data/geo_indicators_health_mortality_allrace.json",
+    "public/data/geo_indicators_health_nchs_mortality.json",
+    "public/data/geo_indicators_health_r1_allrace.json",
+    "public/data/geo_indicators_health_wonder_mortality.json",
+    "public/data/geo_indicators_housing.json",
+    "public/data/geo_indicators_housing_expanded.json",
+    "public/data/geo_indicators_infrastructure_allrace.json",
+    "public/data/geo_indicators_justice_allrace_v2.json",
+    "public/data/geo_indicators_justice_canonical.json",
+    "public/data/geo_indicators_other.json",
+    "public/data/geo_indicators_social_justice.json",
+    "public/data/geo_indicators_social_justice_allrace.json",
+    "public/data/geo_indicators_social_justice_jj2025.json",
+    "public/data/geo_indicators_social_justice_r1_allrace.json",
+    "public/data/geo_indicators_social_services_allrace.json",
+    "public/data/geo_indicators_staging_demographics.json",
+    "public/data/geo_indicators_staging_economic.json",
+    "public/data/geo_indicators_staging_edu_crim.json",
+    "public/data/geo_indicators_staging_health.json",
+    "public/data/geo_indicators_staging_housing.json",
+    "public/data/geo_indicators_tract.json",
+    "public/data/geo_indicators_workforce.json",
+    "public/data/geo_indicators_workforce_allrace.json",
+    "public/data/geo_indicators_zcta.json",
+    "public/data/geo_indicators_zcta_comprehensive.json",
+    "public/data/geo_indicators_zcta_economics.json",
+    "public/data/geo_indicators_zcta_housing.json",
+    "public/data/geo_indicators_zcta_income_allrace.json",
+    "public/data/geo_indicators_zcta_indicators.json",
+    "public/data/geo_qct_crosswalk.json",
+    "public/data/geo_summary.json",
+    "public/data/health_zcta.json",
+    "public/data/hp2030_benchmarks.json",
+    "public/data/legislation_bills_v1_deprecated.json",
+    "public/data/legislation_equity_gaps.json",
+    "public/data/legislation_federal_bills.json",
+    "public/data/legislation_legislator_demographics.json",
+    "public/data/legislation_state_bills_current.json",
+    "public/data/qct_crosswalk.json",
+    "public/data/race_coverage.json",
+    "public/data/rei_scores.json",
+    "public/data/pipeline_staging/canonical_city_rows.json",
+    "public/data/pipeline_staging/employment_ep_ratio_rows.json",
+    "public/data/pipeline_staging/employment_joblessness_rows.json",
+    "public/data/pipeline_staging/employment_lfpr_rows.json",
+    "public/data/pipeline_staging/fork3_neighborhood_city_rows.json",
+    "public/data/pipeline_staging/fork4_business_city_rows.json",
+    "public/data/pipeline_staging/fork4_qwi_county_rows.json",
+    "public/data/pipeline_staging/fork5_poverty_city_rows.json",
+    "public/data/pipeline_staging/manifest.json",
+    "public/data/pipeline_staging/merge_manifest.json",
+    "public/data/pipeline_staging/nea_business_jobs_rows.json",
+    "public/data/pipeline_staging/nea_poverty_new_rows.json",
+    "public/data/pipeline_staging/nea_wages_missing_rows.json",
+    "public/data/pipeline_staging/qwi_analysis.json"
+  ],
+
+  "domain_specific_unwired": {
+    "economics": [
+      "geo_indicators_economics__business_revenue.json",
+      "geo_indicators_economics__employment.json",
+      "geo_indicators_economics__full_coverage.json",
+      "geo_indicators_economics__income_allrace.json",
+      "geo_indicators_economics__job_growth.json",
+      "geo_indicators_economics__occupational_representation.json",
+      "geo_indicators_economics__occupational_segregation.json",
+      "geo_indicators_economics__poverty_allrace.json",
+      "geo_indicators_economics__quarterly_earnings_qwi.json",
+      "geo_indicators_economics__snap_takeup.json",
+      "geo_indicators_economics__unbanked_households.json",
+      "geo_indicators_economics__wages_$15_hr.json",
+      "geo_indicators_economics__wages_15_hr_min.json",
+      "geo_indicators_economics__wages_median.json",
+      "geo_indicators_economics_commute_disability.json",
+      "geo_indicators_economics_r1_allrace.json",
+      "geo_indicators_staging_economic.json",
+      "geo_indicators_zcta_economics.json",
+      "pipeline_staging/nea_wages_missing_rows.json",
+      "pipeline_staging/nea_poverty_new_rows.json",
+      "pipeline_staging/nea_business_jobs_rows.json",
+      "pipeline_staging/fork4_qwi_county_rows.json",
+      "pipeline_staging/canonical_city_rows.json"
+    ],
+    "education": [
+      "geo_indicators_education.json",
+      "geo_indicators_education_allrace_county.json",
+      "geo_indicators_education_allrace_v2.json",
+      "geo_indicators_education_crdc_allrace.json",
+      "geo_indicators_education_expanded.json",
+      "geo_indicators_education_kidscount.json",
+      "geo_indicators_education_r1_allrace.json",
+      "geo_indicators_staging_edu_crim.json"
+    ],
+    "workforce": [
+      "geo_indicators_workforce.json",
+      "geo_indicators_workforce_allrace.json",
+      "pipeline_staging/employment_ep_ratio_rows.json",
+      "pipeline_staging/employment_joblessness_rows.json",
+      "pipeline_staging/employment_lfpr_rows.json"
+    ],
+    "housing": [
+      "geo_indicators_housing.json",
+      "geo_indicators_housing_expanded.json",
+      "geo_indicators_zcta_housing.json",
+      "geo_indicators_staging_housing.json",
+      "pipeline_staging/fork5_poverty_city_rows.json"
+    ]
+  },
+
+  "domains": {
+    "economics": {
+      "wireframe_target": 38,
+      "production_count": 19,
+      "staging_count_correctly_domained": 0,
+      "staging_count_needs_domain_fix": 18,
+      "available_total_strict": 19,
+      "available_total_with_domain_fix": 37,
+      "gap_strict": 19,
+      "gap_with_domain_fix": 1,
+      "domain_fix_needed": "forkB_economic.json uses 'nea.*' and 'qwi.*' indicator prefixes — normalizeStagingRow() derives domain from prefix, so these appear as domain='nea'/'qwi' not 'economics'. Renaming indicators to 'economics.*' OR adding 'nea'/'qwi' to UI_DOMAIN_TO_CANONICAL would fix.",
+      "analyze_route_exists": false,
+      "analyze_route_note": "No /app/analyze/economics page exists. The analyze directory has: civic, compare, demographics, education, employment, health, housing, index, infrastructure, justice, social-services, trends. Economics is MISSING.",
+      "production_indicator_ids": [
+        "acs_median_household_income",
+        "acs_poverty_rate",
+        "acs_unemployment_rate",
+        "acs5_2024.median_earnings_workers_16",
+        "acs5_2024.median_household_income",
+        "acs5_2024.per_capita_income",
+        "acs5_2024.poverty_rate",
+        "acs5_2024.snap_households",
+        "economics.abs_employer_firms_share_race",
+        "economics.eeo1_share_all_employees",
+        "economics.eeo1_share_executives",
+        "economics.hmda_home_purchase_denial_race_2024",
+        "economics.hmda_home_purchase_denial_race_2025",
+        "economics.unemployment_race_epi",
+        "median_household_income",
+        "occupational_representation",
+        "per_capita_income",
+        "poverty_rate",
+        "unemployment_rate"
+      ],
+      "staging_indicator_ids_forkB": [
+        "nea.business_ownership_per_100lf",
+        "nea.gdp_racial_equity_gap_usd",
+        "nea.household_income_p20",
+        "nea.household_income_p95",
+        "nea.income_growth_p20_2000_2022",
+        "nea.income_growth_p50_2000_2022",
+        "nea.income_growth_p80_2000_2022",
+        "nea.median_hourly_wages_25_64",
+        "nea.neighborhood_poverty_exposure",
+        "nea.poverty_children_5to17",
+        "nea.poverty_children_lt5",
+        "nea.poverty_deep_150pct",
+        "nea.unemployment_rate",
+        "nea.workers_earning_above_15hr",
+        "nea.working_poor_rate",
+        "nea.working_poor_rate_150pct",
+        "qwi.avg_annual_earnings",
+        "qwi.avg_employment"
+      ],
+      "race_coverage": {
+        "black": 19,
+        "white": 19,
+        "hispanic": 16,
+        "asian": 19,
+        "aian": 17,
+        "nhpi": 12,
+        "multiracial": 10
+      },
+      "race_coverage_pct": {
+        "black": 100,
+        "white": 100,
+        "hispanic": 84,
+        "asian": 100,
+        "aian": 89,
+        "nhpi": 63,
+        "multiracial": 53
+      },
+      "race_coverage_flags": {
+        "nhpi": "63% — below 75% threshold, 7 indicators missing NHPI data",
+        "multiracial": "53% — below 75% threshold, 9 indicators missing multiracial data"
+      },
+      "geo_coverage": {
+        "state": 83,
+        "county": 2246,
+        "city": 0,
+        "zip": 0
+      },
+      "geo_coverage_note": "City and ZIP-level economics data are absent from canonical production data. 23 unwired files likely contain city/ZCTA economics data (geo_indicators_economics__*.json, geo_indicators_zcta_economics.json)."
+    },
+
+    "education": {
+      "wireframe_target": 42,
+      "production_count": 38,
+      "staging_count_correctly_domained": 2,
+      "staging_count_needs_domain_fix": 0,
+      "available_total_strict": 40,
+      "available_total_with_domain_fix": 40,
+      "gap_strict": 2,
+      "gap_with_domain_fix": 2,
+      "domain_fix_needed": "None — forkD education indicators correctly use 'education.*' prefix",
+      "analyze_route_exists": true,
+      "analyze_route_note": "/app/analyze/education page exists",
+      "production_indicator_ids": [
+        "acs_bachelors_or_higher",
+        "acs5_2024.bachelor_s_or_higher_25",
+        "algebra1_enrollment",
+        "algebra2_enrollment",
+        "ap_enrollment",
+        "biology_enrollment",
+        "calculus_enrollment",
+        "chemistry_enrollment",
+        "computer_science_enrollment",
+        "dual_enrollment",
+        "education.absent_over_20_days_pct_race",
+        "education.children_poverty_race",
+        "education.graduation_4yr_cohort_race",
+        "education.ipeds_bachelors_share",
+        "education.naep_grade4_math_race",
+        "education.naep_grade4_reading_race",
+        "education.naep_grade8_math_race",
+        "education.naep_grade8_reading_race",
+        "education.nscas_ela_proficient_race",
+        "education.nscas_math_proficient_race",
+        "education.nscas_science_proficient_race",
+        "education.students_disciplined_pct_race",
+        "education.teens_not_in_school_not_grad_race",
+        "expulsion_no_ed",
+        "expulsion_rate",
+        "geometry_enrollment",
+        "gifted_talented",
+        "grade_retention",
+        "iss_suspension",
+        "law_referral",
+        "oos_suspension_1",
+        "oos_suspension_multiple",
+        "physics_enrollment",
+        "restraint_seclusion",
+        "sat_act",
+        "school_arrest",
+        "specialed_oos_suspension",
+        "specialed_removal_events"
+      ],
+      "staging_indicator_ids_forkD": [
+        "education.preschool_enrollment_race",
+        "education.school_discipline_rate_race"
+      ],
+      "race_coverage": {
+        "black": 36,
+        "white": 38,
+        "hispanic": 38,
+        "asian": 32,
+        "aian": 36,
+        "nhpi": 30,
+        "multiracial": 37
+      },
+      "race_coverage_pct": {
+        "black": 95,
+        "white": 100,
+        "hispanic": 100,
+        "asian": 84,
+        "aian": 95,
+        "nhpi": 79,
+        "multiracial": 97
+      },
+      "race_coverage_flags": {},
+      "geo_coverage": {
+        "state": 94,
+        "county": 11106,
+        "city": 0,
+        "zip": 0
+      },
+      "geo_coverage_note": "State and all 93 counties covered. City and ZIP-level education data absent. 8 unwired education files likely contain expanded geo coverage."
+    },
+
+    "workforce": {
+      "wireframe_target": 36,
+      "production_count": 8,
+      "staging_count_correctly_domained": 0,
+      "staging_count_needs_domain_fix": 0,
+      "available_total_strict": 8,
+      "available_total_with_domain_fix": 8,
+      "gap_strict": 28,
+      "gap_with_domain_fix": 28,
+      "domain_fix_needed": "None currently staged — but geo_indicators_workforce.json and geo_indicators_workforce_allrace.json (UNWIRED) likely contain additional workforce indicators. pipeline_staging employment files are also unwired.",
+      "analyze_route_exists": true,
+      "analyze_route_note": "/app/analyze/employment page exists (workforce domain maps to 'employment' in UI). Note: lib/data.ts maps UI label 'Employment' to canonical domain slug 'workforce'.",
+      "production_indicator_ids": [
+        "WF001",
+        "WF002",
+        "WF003",
+        "WF004",
+        "WF005",
+        "WF006",
+        "WF007",
+        "WF008"
+      ],
+      "staging_indicator_ids": [],
+      "race_coverage": {
+        "black": 8,
+        "white": 8,
+        "hispanic": 8,
+        "asian": 8,
+        "aian": 8,
+        "nhpi": 8,
+        "multiracial": 8
+      },
+      "race_coverage_pct": {
+        "black": 100,
+        "white": 100,
+        "hispanic": 100,
+        "asian": 100,
+        "aian": 100,
+        "nhpi": 100,
+        "multiracial": 100
+      },
+      "race_coverage_flags": {},
+      "geo_coverage": {
+        "state": 0,
+        "county": 3657,
+        "city": 0,
+        "zip": 0
+      },
+      "geo_coverage_note": "CRITICAL: No state-level workforce rows in canonical data — only county level (WF001–WF008 across 93 counties). City and ZIP-level data absent. This domain has the largest absolute gap (28 of 36 target indicators missing). Unwired employment_*.json staging files contain LFPR, EP ratio, joblessness — these need wiring."
+    },
+
+    "housing": {
+      "wireframe_target": 28,
+      "production_count": 6,
+      "staging_count_correctly_domained": 0,
+      "staging_count_needs_domain_fix": 10,
+      "available_total_strict": 6,
+      "available_total_with_domain_fix": 16,
+      "gap_strict": 22,
+      "gap_with_domain_fix": 12,
+      "domain_fix_needed": "forkC_housing.json indicator_ids use non-standard prefixes (acs5_2023_b25003_*, nea_*, cfpb_*) with no dot separating domain from indicator — normalizeStagingRow() assigns each full prefix as the domain. Renaming to 'housing.*' format would fix 10 staging indicators.",
+      "analyze_route_exists": true,
+      "analyze_route_note": "/app/analyze/housing page exists",
+      "production_indicator_ids": [
+        "acs_homeownership_rate",
+        "acs5_2024.homeownership",
+        "acs5_2024.median_home_value",
+        "acs5_2024.moved_in_past_year",
+        "homeownership_rate",
+        "housing.pit_overall_homeless_representation_ratio"
+      ],
+      "staging_indicator_ids_forkC": [
+        "acs5_2023_b25003_homeownership_rate",
+        "acs5_2023_b25003_renter_rate",
+        "cfpb_hmda_mortgage_denial_rate_ne_2024",
+        "nea_displacement_risk_elevated_20250606",
+        "nea_displacement_risk_high_20250606",
+        "nea_eviction_risk_elevated_20250606",
+        "nea_eviction_risk_high_20250606",
+        "nea_homeownership_20230207",
+        "nea_housing_burden_renters_20230113",
+        "nea_housing_severe_burden_renters_20230113"
+      ],
+      "race_coverage": {
+        "black": 6,
+        "white": 6,
+        "hispanic": 5,
+        "asian": 6,
+        "aian": 6,
+        "nhpi": 3,
+        "multiracial": 3
+      },
+      "race_coverage_pct": {
+        "black": 100,
+        "white": 100,
+        "hispanic": 83,
+        "asian": 100,
+        "aian": 100,
+        "nhpi": 50,
+        "multiracial": 50
+      },
+      "race_coverage_flags": {
+        "nhpi": "50% — only 3 of 6 housing indicators have NHPI data",
+        "multiracial": "50% — only 3 of 6 housing indicators have multiracial data"
+      },
+      "geo_coverage": {
+        "state": 31,
+        "county": 459,
+        "city": 0,
+        "zip": 0
+      },
+      "geo_coverage_note": "State + county coverage, but only 6 indicators. ZCTA/ZIP housing data absent in production. geo_indicators_zcta_housing.json and geo_indicators_housing_expanded.json are UNWIRED — likely contain expanded coverage."
+    }
+  },
+
+  "summary_table": {
+    "domain":           ["economics", "education", "workforce", "housing"],
+    "wireframe_target": [38,          42,          36,          28],
+    "production_count": [19,          38,          8,           6],
+    "staging_wired":    [0,           2,           0,           0],
+    "available_strict": [19,          40,          8,           6],
+    "gap_strict":       [19,          2,           28,          22],
+    "staging_domain_fix_available": [18, 0,       0,           10],
+    "gap_with_domain_fix":          [1,  2,       28,          12],
+    "analyze_route":    ["MISSING",   "EXISTS",    "EXISTS (employment)", "EXISTS"]
+  },
+
+  "critical_issues": [
+    {
+      "severity": "CRITICAL",
+      "domain": "workforce",
+      "issue": "28 of 36 workforce indicators missing from all wired data sources. Only WF001–WF008 exist (county-level, no state). This domain is 78% under target.",
+      "recommendation": "Wire geo_indicators_workforce.json and geo_indicators_workforce_allrace.json. Wire pipeline_staging employment_ep_ratio_rows.json, employment_joblessness_rows.json, employment_lfpr_rows.json via lib/data.ts."
+    },
+    {
+      "severity": "CRITICAL",
+      "domain": "economics",
+      "issue": "No /app/analyze/economics route exists. Users cannot access the economics analysis page.",
+      "recommendation": "Create /app/analyze/economics/page.tsx (or alias /app/analyze/economic-security). The route exists for all other domains."
+    },
+    {
+      "severity": "HIGH",
+      "domain": "economics",
+      "issue": "18 staged economics indicators in forkB_economic.json use 'nea.*'/'qwi.*' domain prefixes. lib/data.ts derives domain from indicator_id prefix, so these appear as domain='nea'/'qwi' — not served under Economics filters.",
+      "recommendation": "Either: (a) rename indicator_ids to 'economics.*' in forkB pipeline, or (b) add 'nea' and 'qwi' to UI_DOMAIN_TO_CANONICAL['Economic Security'] in lib/data.ts."
+    },
+    {
+      "severity": "HIGH",
+      "domain": "housing",
+      "issue": "10 staged housing indicators in forkC_housing.json use unprefixed indicator_ids with no dot-separator. Each becomes its own domain ('nea_homeownership_20230207' as domain). These are invisible to Housing domain filters.",
+      "recommendation": "Rename forkC indicator_ids to 'housing.*' format in the pipeline output."
+    },
+    {
+      "severity": "HIGH",
+      "domain": "all",
+      "issue": "Zero city-level and zero ZIP-level (ZCTA) data for any of the 4 target domains in production or wired staging.",
+      "recommendation": "Wire the 23+ domain-specific geo_indicators files that contain city/ZCTA coverage: geo_indicators_zcta_economics.json, geo_indicators_zcta_housing.json, geo_indicators_workforce_allrace.json, geo_indicators_education_allrace_county.json, geo_indicators_city.json, etc."
+    },
+    {
+      "severity": "MEDIUM",
+      "domain": "economics",
+      "issue": "16+ economics-specific geo_indicator JSON files are on disk but unwired (not imported in lib/data.ts or any component). These likely contain city/ZIP/county data not in canonical.",
+      "recommendation": "Audit file contents and wire via getAllRaceRows() or a new getEconomicsGeoRows() function in lib/data.ts."
+    }
+  ],
+
+  "sourcing_recommendations": {
+    "economics": {
+      "gap_count": 1,
+      "note": "With forkB domain fix, only 1 indicator gap remains. Without fix, 19 indicators needed.",
+      "sources_for_remaining_gap": [
+        "ACS B19001: Household income distribution brackets by race — covers income quintile/decile splits not in current data",
+        "BLS OES National/State: Occupation-level wages by race, sector concentration",
+        "Census Annual Business Survey (ABS): Minority-owned business characteristics",
+        "FDIC National Survey of Unbanked and Underbanked Households: By race/ethnicity, by state",
+        "BLS QCEW: Quarterly employment and wages by industry and geography",
+        "Federal Reserve Survey of Consumer Finances: Asset/wealth distribution by race",
+        "USDA ERS Food Security Survey: Household food insecurity rates by race",
+        "ACS B28003/B28009: Internet access and remote work capability by race"
+      ]
+    },
+    "education": {
+      "gap_count": 2,
+      "note": "Only 2 indicators needed to reach 42-indicator target.",
+      "sources_for_remaining_gap": [
+        "NCES IPEDS Completion Survey: 6-year bachelor's completion rates by race (postsecondary outcome not currently wired)",
+        "NAEP Long-term Trend (LTT): Historical reading/math proficiency 1990-present by race (trend data for NAEP indicators already present)",
+        "NCES Early Childhood Longitudinal Study (ECLS): Kindergarten readiness by race",
+        "Annie E. Casey Foundation KIDS COUNT: Extended early childhood indicators (geo_indicators_education_kidscount.json is UNWIRED)"
+      ]
+    },
+    "workforce": {
+      "gap_count": 28,
+      "note": "LARGEST GAP — 28 of 36 indicators needed. This domain requires the most pipeline work.",
+      "sources_for_remaining_gap": [
+        "ACS B23001: Sex by age by employment status for population 16+ by race (LFPR, EP ratio, unemployment across age groups)",
+        "ACS C24010: Occupation by sex by race — occupation-level employment share by race",
+        "ACS C24030: Industry by sex by race — industry concentration and segregation",
+        "BLS Local Area Unemployment Statistics (LAUS): Monthly state/county LFPR by race",
+        "BLS QCEW: Private sector employment by industry and county by race",
+        "BLS OES: Occupational wages at state/metro level disaggregated by race",
+        "BLS Mass Layoffs/Business Employment Dynamics: Job displacement by industry/race",
+        "Census LEHD OnTheMap: Longitudinal employment origins by race and place",
+        "DOL UI Claims: Unemployment insurance recipiency by race (equity of access)",
+        "ACS B24040/B24041: Class of worker by industry (self-employment/gig by race)",
+        "BLS CPS ASEC: Union membership, benefit coverage by race",
+        "BLS NLSY97: Youth employment transitions by race (ages 14-30)",
+        "DOL VETS: Veteran employment and unemployment by race",
+        "ACS B28002: Presence and types of internet subscription (remote work readiness by race)",
+        "ACS B99072: Commute time by race (transportation equity)"
+      ]
+    },
+    "housing": {
+      "gap_count": 12,
+      "note": "With forkC domain fix, gap is 12. Without fix, gap is 22.",
+      "sources_for_remaining_gap": [
+        "ACS B25070: Gross rent as percentage of household income by race (rent burden quartiles)",
+        "ACS B25003: Tenure (owner/renter) by race across county + ZCTA geographies",
+        "HUD AHAR: Annual Homeless Assessment Report Point-in-Time count by race (state and CoC level)",
+        "Eviction Lab: Eviction filing and judgment rates by race and ZIP code",
+        "HUD FHFA: House Price Index changes by race of neighborhood (equity/appreciation gap)",
+        "CFPB HMDA: Mortgage origination rates, denial rates, and loan terms by race (expanded from current)",
+        "ACS B25048/B25049: Plumbing and kitchen facilities completeness by race (housing quality)",
+        "HUD LIHTC: Low-Income Housing Tax Credit unit availability by race of occupants",
+        "ACS B25081/B25082: Mortgage holders and terms by race (home equity access)",
+        "HUD PIC/TRACS: Public housing and Section 8 voucher utilization by race",
+        "Census Survey of Market Absorption: New housing supply by affordability tier and geography",
+        "FHFA Neighborhood Stabilization: Foreclosure and REO rates by race post-2008 recovery"
+      ]
+    }
+  },
+
+  "quick_wins": [
+    {
+      "action": "Fix forkB domain mapping",
+      "impact": "Closes economics gap from 19 to 1",
+      "effort": "Low — add 'nea' and 'qwi' to UI_DOMAIN_TO_CANONICAL in lib/data.ts, or rename in pipeline",
+      "files_affected": ["lib/data.ts", "public/data/pipeline_staging/forkB_economic.json"]
+    },
+    {
+      "action": "Fix forkC domain mapping",
+      "impact": "Makes 10 housing staging indicators discoverable, closes gap from 22 to 12",
+      "effort": "Low — rename indicator_ids in forkC to use 'housing.*' prefix",
+      "files_affected": ["public/data/pipeline_staging/forkC_housing.json"]
+    },
+    {
+      "action": "Create /app/analyze/economics page",
+      "impact": "Enables economics domain on the Analyze page",
+      "effort": "Low — copy structure from /app/analyze/education/page.tsx",
+      "files_affected": ["app/analyze/economics/page.tsx (new)"]
+    },
+    {
+      "action": "Wire workforce staging files",
+      "impact": "Adds 3+ workforce indicators (LFPR, EP ratio, joblessness) with city-level coverage",
+      "effort": "Medium — add imports in lib/data.ts, add normalization",
+      "files_affected": ["lib/data.ts", "pipeline_staging/employment_*.json"]
+    },
+    {
+      "action": "Wire geo_indicators_workforce.json and geo_indicators_workforce_allrace.json",
+      "impact": "Likely adds many workforce indicators to reach closer to 36 target",
+      "effort": "Medium — audit file schema, add wiring in lib/data.ts or separate loader",
+      "files_affected": ["lib/data.ts", "geo_indicators_workforce.json", "geo_indicators_workforce_allrace.json"]
+    }
+  ]
+}

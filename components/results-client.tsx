@@ -215,6 +215,7 @@ type RawRow = {
   value: number | string | null;
   unit?: string;            // CR-L2: raw data unit field
   value_unit?: string;      // CR-L2: alternate raw unit field name
+  indicator_name?: string;  // LOC-7: canonical_extended_allrace.json uses this field name
 };
 
 /** IndicatorRow extended with fields we capture from RawRow */
@@ -303,7 +304,9 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_expanded.json', domain: 'health' },
   { url: '/data/geo_indicators_education_kidscount.json', domain: 'education' },
   { url: '/data/geo_indicators_criminal_justice.json', domain: 'criminal_justice' },
-  { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics' },
+  // RES-5: school_poverty belongs in education, not economics
+  { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
+    domainFn: (r: RawRow) => (r.indicator_id ?? '').includes('school_poverty') ? 'education' : 'economics' },
   { url: '/data/geo_indicators_housing_expanded.json', domain: 'housing' },
   { url: '/data/geo_indicators_education_expanded.json', domain: 'education' },
   { url: '/data/geo_indicators_economics__unbanked_households.json', domain: 'economics' },
@@ -355,7 +358,9 @@ const ALL_DATA_FILES: FileEntry[] = [
   // CAN-02: canonical all-race extended export — 24K rows; domainFn routes each row to its own domain
   { url: '/data/canonical_extended_allrace.json', domain: 'all', domainFn: (r: RawRow) => r.domain || 'all' },
   // R1: gap-fill exports from sobn.duckdb — 80 indicators (economics=16, education=26, health=24, social_justice=11, civic=3) missing from prior JSON files
-  { url: '/data/geo_indicators_economics_r1_allrace.json', domain: 'economics' },
+  // RES-6: homeownership indicators belong in housing, not economics
+  { url: '/data/geo_indicators_economics_r1_allrace.json', domain: 'economics',
+    domainFn: (r: RawRow) => (r.indicator_id ?? '').toLowerCase().includes('homeowner') ? 'housing' : 'economics' },
   { url: '/data/geo_indicators_education_r1_allrace.json', domain: 'education' },
   { url: '/data/geo_indicators_health_r1_allrace.json', domain: 'health' },
   { url: '/data/geo_indicators_social_justice_r1_allrace.json', domain: 'social_justice' },
@@ -377,6 +382,17 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/pipeline_staging/nea_poverty_new_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/nea_wages_missing_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/qwi_analysis.json', domain: 'economics' },
+  // Fix-15: forkA-E staging pipeline files (getStagingRows() data) — 2026-12-12
+  { url: '/data/pipeline_staging/forkA_health.json', domain: 'health' },
+  { url: '/data/pipeline_staging/forkB_economic.json', domain: 'economics' },
+  { url: '/data/pipeline_staging/forkC_housing.json', domain: 'housing' },
+  {
+    url: '/data/pipeline_staging/forkD_edu_crim.json',
+    domain: 'education',
+    domainFn: (r: RawRow) =>
+      r.indicator_id?.startsWith('criminal_justice.') ? 'social_justice' : 'education',
+  },
+  { url: '/data/pipeline_staging/forkE_demographics.json', domain: 'demographics' },
   // R1: New allrace exports from race_data_* tables — 2026-12-12
   { url: '/data/geo_indicators_education_allrace_v2.json', domain: 'education' },
   { url: '/data/geo_indicators_demographics_allrace_v2.json', domain: 'demographics' },
@@ -521,7 +537,7 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     (typeof rawVal === 'string' && ['n/a', '*', 's', 'd'].includes(rawVal.toLowerCase()));
   return {
     indicator_id: indId,
-    indicator_label: raw.indicator || undefined,
+    indicator_label: raw.indicator || raw.indicator_name || undefined, // LOC-7: fall back to indicator_name field
     measure: raw.measure || undefined,
     domain,
     geography_id: libNormalizeGeoCode(raw.geo_code_long ?? raw.geography_id ?? raw.geo_id ?? '', raw.geo_type ?? raw.geography_level ?? ''),
@@ -567,7 +583,8 @@ function normalizeMeasureForKey(measure: string | undefined): string {
 function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
   const byKey = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}`;
+    // RES-4: include unit in key to prevent cross-unit comparisons (e.g. annual salary vs hourly wage)
+    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     let bucket = byKey.get(key);
     if (!bucket) { bucket = []; byKey.set(key, bucket); }
     bucket.push(row);
@@ -575,7 +592,7 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
 
   return rows.map(row => {
     if (row.race_group !== 'black' || row.value == null) return row;
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}`;
+    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     const group = byKey.get(key) ?? [];
     const white = group.find(r => r.race_group === 'white');
     if (!white || white.value == null) return row;
@@ -607,7 +624,8 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
   // Build an index map — react-best-practices: js-index-map rule
   const groups = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}`;
+    // RES-4: include unit in key to prevent cross-unit rate ratio computation (annual $ vs hourly $)
+    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     let bucket = groups.get(key);
     if (!bucket) {
       bucket = [];
@@ -688,7 +706,7 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     const lnRRci95: [number, number] | null = null;
 
     result.push({
-      key: `${ref.indicator_id}|||${normalizeMeasureForKey(ref.measure)}|||${ref.year}`,
+      key: `${ref.indicator_id}|||${normalizeMeasureForKey(ref.measure)}|||${ref.year}|||${ref.unit ?? ''}`,
       indicator_id: ref.indicator_id,
       displayLabel: cleanLabel(ref.indicator_id, ref.indicator_label),
       domain: ref.domain,
@@ -1173,7 +1191,7 @@ function ResultsTable({
               </td>
               {activeRaces.map(race => (
                 <td key={race} style={{ ...tdNum, color: RACE_COLORS[race] ?? '#1b1b1b', fontWeight: race === raceA ? 600 : 400 }}>
-                  {row.groupSuppressed[race] ? '—' : row.groupValues[race] != null ? fmt(row.groupValues[race] as number) : '—'}
+                  {row.groupSuppressed[race] ? '—†' : row.groupValues[race] != null ? fmt(row.groupValues[race] as number) : '—'}
                 </td>
               ))}
               <td style={tdNum}>
@@ -1228,6 +1246,10 @@ function ResultsTable({
         }}
       >
         <span>{sorted.length} of {rows.length} indicator{rows.length !== 1 ? 's' : ''}</span>
+        {/* LOC-4: footnote for suppressed values */}
+        {rows.some(r => Object.values(r.groupSuppressed).some(Boolean)) && (
+          <span style={{ fontSize: '0.7rem', color: '#71767a' }}>† Suppressed (small sample or unreliable estimate)</span>
+        )}
         {/* R1: pagination controls */}
         {totalPages > 1 && (
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -1862,7 +1884,16 @@ export default function ResultsClient({
       setHp2030Data(hp2030 as Record<string, HP2030Row>);
       // STAT-BUG-2: enrich Black rows with computed Cohen's d
       const enriched = enrichCohensD((rowArrays as ExtIndicatorRow[][]).flat());
-      setAllGeoRows(enriched);
+      // LOC-6: deduplicate by (indicator_id, geography_id, year, race_group, measure) to prevent
+      // duplicate rows from the same indicator appearing in multiple data files
+      const _dedupSeen = new Set<string>();
+      const deduped = enriched.filter(row => {
+        const k = `${row.indicator_id}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}`;
+        if (_dedupSeen.has(k)) return false;
+        _dedupSeen.add(k);
+        return true;
+      });
+      setAllGeoRows(deduped);
       setLoading(false);
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps

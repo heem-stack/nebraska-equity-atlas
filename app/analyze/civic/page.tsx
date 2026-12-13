@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Civic Engagement Disparities by Race — Voter Registration & Participation Data',
+  title: 'Nebraska Civic Engagement Disparities by Race â€” Voter Registration & Participation Data',
   description:
     'Free data on racial civic engagement disparities in Nebraska: voter registration rates, voter turnout, political representation, and civic participation gaps. Compare Black, White, Hispanic, and Native American civic outcomes across Nebraska geographies.',
   keywords: [
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
     'Nebraska voting rights data',
   ],
   openGraph: {
-    title: 'Nebraska Civic Engagement Disparities by Race — Voter Registration & Participation Data',
+    title: 'Nebraska Civic Engagement Disparities by Race â€” Voter Registration & Participation Data',
     description:
-      'Free data: racial civic engagement disparities in Nebraska — voter registration, voter turnout, and political representation by race group.',
+      'Free data: racial civic engagement disparities in Nebraska â€” voter registration, voter turnout, and political representation by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/civic',
     siteName: 'Nebraska Equity Atlas',
@@ -68,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Civic Engagement Disparities by Race',
   description:
-    'Race-disaggregated civic engagement indicators for Nebraska: voter registration rates, voter turnout, political representation, and civic participation gaps — sourced from election data and community surveys.',
+    'Race-disaggregated civic engagement indicators for Nebraska: voter registration rates, voter turnout, political representation, and civic participation gaps â€” sourced from election data and community surveys.',
   url: 'https://neequityatlas.com/analyze/civic',
   keywords: [
     'Nebraska civic disparities',

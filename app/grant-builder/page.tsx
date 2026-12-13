@@ -1,5 +1,4 @@
-﻿export const runtime = 'edge';
-
+﻿
 import type { IndicatorRow } from '@/lib/types';
 import { getGeoCrosswalk } from '@/lib/data';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';

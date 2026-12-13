@@ -3,8 +3,8 @@ import ResultsClient from '@/components/results-client';
 import Breadcrumb from '@/components/breadcrumb';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 import { resolveGeoName } from '@/lib/geo-name';
+import ReiScoreBadge from '@/components/rei-score-badge';
 
-export const runtime = 'edge';
 
 interface Props {
   searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string; fundingProgram?: string };
@@ -85,7 +85,10 @@ export default function ResultsPage({ searchParams }: Props) {
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Search', href: '/search' }, { label: geoName || 'Results' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Nebraska Equity Data{geoName ? ` — ${geoName}` : ''}</h1>
+          <h1>
+            Nebraska Equity Data{geoName ? ` — ${geoName}` : ''}{' '}
+            {geo && <ReiScoreBadge geo={geo} />}
+          </h1>
           <p className="page-header__lead">
             Race-disaggregated indicators for {geoName || 'selected geography'}.
           </p>

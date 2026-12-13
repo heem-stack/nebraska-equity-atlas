@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Criminal Justice Disparities by Race — Incarceration & Policing Data',
+  title: 'Nebraska Criminal Justice Disparities by Race â€” Incarceration & Policing Data',
   description:
     'Free data on racial criminal justice disparities in Nebraska: incarceration rates, jail population by race, arrest rates, pretrial detention, and probation/parole disparities. Compare Black, White, Hispanic, and other racial groups across Nebraska geographies.',
   keywords: [
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
     'Nebraska racial profiling data',
   ],
   openGraph: {
-    title: 'Nebraska Criminal Justice Disparities by Race — Incarceration & Policing Data',
+    title: 'Nebraska Criminal Justice Disparities by Race â€” Incarceration & Policing Data',
     description:
-      'Free data: racial criminal justice disparities in Nebraska — incarceration, jail population, arrest rates, and pretrial detention by race group.',
+      'Free data: racial criminal justice disparities in Nebraska â€” incarceration, jail population, arrest rates, and pretrial detention by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/justice',
     siteName: 'Nebraska Equity Atlas',
@@ -68,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Criminal Justice Disparities by Race',
   description:
-    'Race-disaggregated criminal justice indicators for Nebraska: incarceration rates, jail population by race, arrest rates, pretrial detention, and probation/parole disparities — sourced from BJS, Vera Institute, and FBI UCR data.',
+    'Race-disaggregated criminal justice indicators for Nebraska: incarceration rates, jail population by race, arrest rates, pretrial detention, and probation/parole disparities â€” sourced from BJS, Vera Institute, and FBI UCR data.',
   url: 'https://neequityatlas.com/analyze/justice',
   keywords: [
     'Nebraska criminal justice disparities',
@@ -93,7 +92,7 @@ export default function AnalyzeJusticePage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="social_justice" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="criminal_justice" />
     </main>
   );
 }

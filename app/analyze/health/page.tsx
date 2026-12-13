@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Health Disparities by Race — Public Health Equity Data',
+  title: 'Nebraska Health Disparities by Race â€” Public Health Equity Data',
   description:
     'Free data on racial health disparities in Nebraska: mortality rates, uninsured rates, life expectancy, mental health outcomes, and environmental burden by race. Compare Black, White, Hispanic, and Native American health outcomes across Nebraska geographies.',
   keywords: [
@@ -29,9 +28,9 @@ export const metadata: Metadata = {
     'health disparity data Nebraska free',
   ],
   openGraph: {
-    title: 'Nebraska Health Disparities by Race — Public Health Equity Data',
+    title: 'Nebraska Health Disparities by Race â€” Public Health Equity Data',
     description:
-      'Free data: racial health disparities in Nebraska — mortality, uninsurance, mental health, life expectancy, and environmental burden by race group.',
+      'Free data: racial health disparities in Nebraska â€” mortality, uninsurance, mental health, life expectancy, and environmental burden by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/health',
     siteName: 'Nebraska Equity Atlas',
@@ -69,7 +68,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Public Health Disparities by Race',
   description:
-    'Race-disaggregated public health indicators for Nebraska: mortality rates, life expectancy, uninsured rates, mental health outcomes, and environmental burden — sourced from CDC, ACS, and state health data.',
+    'Race-disaggregated public health indicators for Nebraska: mortality rates, life expectancy, uninsured rates, mental health outcomes, and environmental burden â€” sourced from CDC, ACS, and state health data.',
   url: 'https://neequityatlas.com/analyze/health',
   keywords: [
     'Nebraska health disparities',
@@ -90,7 +89,7 @@ export default function AnalyzeHealthPage() {
         <div className="page-header__inner">
           <h1>Public Health Disparities</h1>
           <p className="page-header__lead">
-            Explore racial equity gaps in health outcomes across Nebraska — mortality, uninsurance, mental health, and environmental burden.
+            Explore racial equity gaps in health outcomes across Nebraska â€” mortality, uninsurance, mental health, and environmental burden.
           </p>
         </div>
       </header>

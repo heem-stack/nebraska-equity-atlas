@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -10,10 +10,9 @@ import Breadcrumb from '@/components/breadcrumb';
 import AnalyzeClient from '@/components/analyze-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Infrastructure Disparities by Race — Broadband & Transportation Data',
+  title: 'Nebraska Infrastructure Disparities by Race â€” Broadband & Transportation Data',
   description:
     'Free data on racial infrastructure disparities in Nebraska: broadband access, internet subscription rates, transportation equity, and digital divide gaps. Compare Black, White, Hispanic, and Native American infrastructure access across Nebraska geographies.',
   keywords: [
@@ -28,9 +27,9 @@ export const metadata: Metadata = {
     'Nebraska broadband equity',
   ],
   openGraph: {
-    title: 'Nebraska Infrastructure Disparities by Race — Broadband & Transportation Data',
+    title: 'Nebraska Infrastructure Disparities by Race â€” Broadband & Transportation Data',
     description:
-      'Free data: racial infrastructure disparities in Nebraska — broadband access, internet subscriptions, and transportation equity by race group.',
+      'Free data: racial infrastructure disparities in Nebraska â€” broadband access, internet subscriptions, and transportation equity by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/infrastructure',
     siteName: 'Nebraska Equity Atlas',
@@ -68,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Infrastructure Disparities by Race',
   description:
-    'Race-disaggregated infrastructure indicators for Nebraska: broadband access rates, internet subscriptions, and transportation equity — sourced from ACS and FCC data.',
+    'Race-disaggregated infrastructure indicators for Nebraska: broadband access rates, internet subscriptions, and transportation equity â€” sourced from ACS and FCC data.',
   url: 'https://neequityatlas.com/analyze/infrastructure',
   keywords: [
     'Nebraska infrastructure disparities',

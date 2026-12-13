@@ -18,12 +18,12 @@ const FAQS: FAQ[] = [
   {
     category: 'search',
     q: 'What does the equity gap score mean?',
-    a: 'The REI (Racial Equity Index) score measures the average percentage-point gap between a specific racial or ethnic group and the White (non-Hispanic) population across all indicators in a domain. Higher scores indicate larger disparities. A score of 0 means perfect parity; a score of 100 means the group faces the maximum observed disparity across all indicators.',
+    a: 'The REI (Racial Equity Index) score measures parity between a specific racial or ethnic group and the White (non-Hispanic) population across all indicators in a domain. Higher scores indicate less disparity — scores closer to 100 mean the group\'s outcomes align more closely with the White non-Hispanic benchmark. A score of 100 represents perfect parity; a score of 0 represents the maximum observed disparity. Scores are capped at 100.',
   },
   {
     category: 'search',
     q: 'Can I filter results by race or ethnicity group?',
-    a: 'Yes. On the Results page, use the race/ethnicity filter in the sidebar to compare outcomes for Black or African American, Hispanic or Latino, American Indian and Alaska Native, Asian, and other groups. All comparisons are shown against the Nebraska statewide average.',
+    a: 'Yes. On the Results page, use the race/ethnicity filter in the sidebar to compare outcomes for Black or African American, Hispanic or Latino, American Indian and Alaska Native, Asian, and other groups. All comparisons are shown against the White non-Hispanic population rate.',
   },
   {
     category: 'search',
@@ -107,7 +107,7 @@ const GLOSSARY_TERMS = [
   {
     term: 'REI',
     definition:
-      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate larger average gaps between a group's outcomes and the White (non-Hispanic) population benchmark. A score of zero means perfect parity.",
+      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate closer alignment with the White (non-Hispanic) population benchmark — less disparity. A score of 100 represents perfect parity; a score of zero represents the maximum observed disparity. Scores are capped at 100 — when a group's outcomes exceed the White non-Hispanic benchmark for a given indicator, that indicator's parity contribution is treated as 100.",
   },
   {
     term: 'RR (Rate Ratio)',

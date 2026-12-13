@@ -1,18 +1,17 @@
-import type { IndicatorRow } from '@/lib/types';
+﻿import type { IndicatorRow } from '@/lib/types';
 import countyAllraceData from '@/public/data/geo_indicators_county_allrace.json';
 import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
 import Breadcrumb from '@/components/breadcrumb';
 import CompareClient from './compare-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
-export const runtime = 'edge';
 
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Compare Nebraska Geographies — Side-by-Side Equity Analysis',
+  title: 'Compare Nebraska Geographies â€” Side-by-Side Equity Analysis',
   description:
-    'Compare racial equity indicators side-by-side for two Nebraska geographies — counties, cities, or ZIP codes. See health, economic, education, and housing disparities by race.',
+    'Compare racial equity indicators side-by-side for two Nebraska geographies â€” counties, cities, or ZIP codes. See health, economic, education, and housing disparities by race.',
   keywords: [
     'Nebraska geography comparison equity',
     'Nebraska county equity comparison',
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
     'racial disparities comparison Nebraska',
   ],
   openGraph: {
-    title: 'Compare Nebraska Geographies — Side-by-Side Equity Analysis',
+    title: 'Compare Nebraska Geographies â€” Side-by-Side Equity Analysis',
     description:
       'Compare racial equity indicators for two Nebraska geographies side-by-side across health, economics, education, and housing.',
     type: 'website',
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Compare Nebraska Geographies — Equity Analysis',
+    title: 'Compare Nebraska Geographies â€” Equity Analysis',
     description: 'Compare racial equity indicators for two Nebraska geographies side-by-side.',
   },
   alternates: {
@@ -65,7 +64,7 @@ const RACETH_TO_GROUP: Record<string, string> = {
   total: 'all',
 };
 
-// Normalize IPUMS/Census GEOID to 5-digit FIPS (e.g., "0500000US31055" → "31055")
+// Normalize IPUMS/Census GEOID to 5-digit FIPS (e.g., "0500000US31055" â†’ "31055")
 function normalizeToFips(code: string): string {
   if (/^\d{5}$/.test(code)) return code;
   const m = code.match(/US(\d{5})$/);
@@ -107,7 +106,7 @@ for (const r of countyAllraceData as unknown as RawCountyRow[]) {
 }
 
 const compareDatasetLd = datasetJsonLd({
-  name: 'Nebraska Geographic Equity Comparison — Side-by-Side Race Data',
+  name: 'Nebraska Geographic Equity Comparison â€” Side-by-Side Race Data',
   description:
     'Side-by-side racial equity comparison for Nebraska counties, cities, and ZIP codes: health, economic, education, and housing disparities by race group.',
   url: 'https://neequityatlas.com/analyze/compare',

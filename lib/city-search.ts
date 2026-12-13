@@ -44,6 +44,15 @@ const CITY_COUNTY_MAP: Record<string, string> = {
   columbus: '31141',    // Platte County
 };
 
+/**
+ * Returns the county FIPS for a city name, or null if not found.
+ * Used as a fallback when ZCTA-level data is unavailable for a city search.
+ */
+export function getCityCountyFips(cityName: string): string | null {
+  const q = cityName.trim().toLowerCase();
+  return CITY_COUNTY_MAP[q] ?? null;
+}
+
 export interface GeoEntry {
   geography_id: string;
   geography_type?: string;

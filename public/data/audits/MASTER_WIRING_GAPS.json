@@ -1,0 +1,348 @@
+{
+  "_meta": {
+    "audit_id": "MASTER_WIRING_GAPS",
+    "generated": "2026-12-12",
+    "auditor": "data-wiring-audit-session",
+    "wiring_sources": [
+      "lib/data.ts (9 direct imports)",
+      "components/results-client.tsx ALL_DATA_FILES (89 file entries)"
+    ],
+    "totals": {
+      "json_files_on_disk": 121,
+      "root_level_json": 102,
+      "pipeline_staging_json": 19,
+      "wired_files": 97,
+      "unwired_files": 24,
+      "stale_references": 0
+    }
+  },
+
+  "wired_files": {
+    "count": 97,
+    "note": "89 files in ALL_DATA_FILES + 3 wired only via lib/data.ts (home_stats, geo_crosswalk, legislation_bills_v2) + 5 pipeline_staging forks already counted in ALL_DATA_FILES",
+    "wired_via_lib_data_ts_only": [
+      "home_stats.json",
+      "geo_crosswalk.json",
+      "legislation_bills_v2.json"
+    ],
+    "wired_via_all_data_files_sample": [
+      "canonical_extended_allrace.json",
+      "geo_indicators_health_allrace.json",
+      "geo_indicators_health_allrace_v2.json",
+      "geo_indicators_health_r1_allrace.json",
+      "geo_indicators_economics_allrace.json",
+      "geo_indicators_housing_allrace.json",
+      "geo_indicators_housing_allrace_r1.json",
+      "geo_indicators_education_allrace.json",
+      "geo_indicators_education_allrace_v2.json",
+      "geo_indicators_justice_allrace_v2.json",
+      "geo_indicators_justice_r1_allrace.json",
+      "geo_indicators_workforce_allrace.json",
+      "geo_indicators_social_services_allrace.json",
+      "geo_indicators_civic.json",
+      "geo_indicators_civic_allrace.json",
+      "geo_indicators_civic_r1_allrace.json",
+      "geo_indicators_infrastructure_allrace.json",
+      "geo_indicators_demographics_allrace_v2.json",
+      "geo_indicators_demographics_canonical.json",
+      "geo_indicators_demographics_part1.json",
+      "geo_indicators_demographics_part2.json",
+      "geo_indicators_demographics_part3.json",
+      "geo_indicators_staging_demographics.json",
+      "geo_indicators_county_allrace.json",
+      "geo_indicators_zcta_comprehensive.json",
+      "geo_indicators_acs_allrace_county.json",
+      "geo_indicators_acs_allrace_zcta.json",
+      "geo_indicators_tract.json",
+      "geo_indicators_city.json",
+      "pipeline_staging/forkA_health.json",
+      "pipeline_staging/forkB_economic.json",
+      "pipeline_staging/forkC_housing.json",
+      "pipeline_staging/forkD_edu_crim.json",
+      "pipeline_staging/forkE_demographics.json"
+    ]
+  },
+
+  "unwired_files": [
+    {
+      "file": "analyze_geo_options.json",
+      "category": "config",
+      "row_type": "object/config",
+      "action": "SKIP — UI configuration, not indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "analyze_indicator_options.json",
+      "category": "config",
+      "row_type": "object/config",
+      "action": "SKIP — UI configuration, not indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "analyze_supplemental_data.json",
+      "category": "config",
+      "row_type": "supplemental",
+      "action": "REVIEW — may contain data used by analyze page directly",
+      "blocking_issues": []
+    },
+    {
+      "file": "analyze_tools_config.json",
+      "category": "config",
+      "row_type": "object/config",
+      "action": "SKIP — UI configuration, not indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "analyze_tools_data.json",
+      "category": "config",
+      "row_type": "object/config",
+      "action": "SKIP — may need review if it contains supplemental indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "canonical_extended.json",
+      "category": "deprecated",
+      "row_count": 77,
+      "schema": "black/white equity gap pair format (black_value, white_value fields)",
+      "superseded_by": "canonical_extended_allrace.json",
+      "action": "ARCHIVE — superseded by allrace version; different schema incompatible with current mapRaw()",
+      "blocking_issues": ["Schema mismatch: uses black_value/white_value pair format, not raceth_label rows"]
+    },
+    {
+      "file": "domains_meta.json",
+      "category": "metadata",
+      "row_type": "domain metadata",
+      "action": "SKIP — domain metadata, not indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "downloads_meta.json",
+      "category": "metadata",
+      "row_type": "download metadata",
+      "action": "SKIP — download page metadata",
+      "blocking_issues": []
+    },
+    {
+      "file": "equity_gap_by_zcta.json",
+      "category": "data",
+      "row_type": "object (not array)",
+      "action": "INVESTIGATE — equity gap data at ZCTA level; schema mismatch may prevent use in ALL_DATA_FILES (which expects array)",
+      "blocking_issues": ["File is an object, not an array — cannot be used directly in ALL_DATA_FILES without adapter"]
+    },
+    {
+      "file": "geo_indicators_demographics_allrace.json",
+      "category": "deprecated",
+      "row_count": 8,
+      "action": "DELETE OR ARCHIVE — near-empty old version; v2 (2817 rows) is wired and supersedes it",
+      "blocking_issues": ["Only 8 rows — almost empty; confusingly named relative to v2"]
+    },
+    {
+      "file": "geo_indicators_social_justice_allrace.json",
+      "category": "data",
+      "row_count": 17876,
+      "action": "INVESTIGATE — large file (17,876 rows); v2 and r1 are wired; check if this contains unique indicators not in v2/r1",
+      "blocking_issues": [
+        "Naming collision risk with wired geo_indicators_justice_allrace_v2.json",
+        "Need to diff indicator_ids against v2 to determine if any unique indicators exist here"
+      ],
+      "indicator_ids_check_needed": true
+    },
+    {
+      "file": "geo_qct_crosswalk.json",
+      "category": "utility",
+      "row_type": "crosswalk",
+      "action": "SKIP — QCT crosswalk utility; used for geographic lookups, not indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "geo_summary.json",
+      "category": "metadata",
+      "row_type": "geographic summary",
+      "action": "SKIP — geographic summary metadata",
+      "blocking_issues": []
+    },
+    {
+      "file": "hp2030_benchmarks.json",
+      "category": "data",
+      "row_type": "object (benchmark config)",
+      "action": "REVIEW — HP2030 health benchmarks could enrich health indicator display; schema is object not array",
+      "blocking_issues": ["File is an object — needs adapter to integrate with indicator display"]
+    },
+    {
+      "file": "legislation_bills_v1_deprecated.json",
+      "category": "deprecated",
+      "action": "DELETE — explicitly named deprecated; legislation_bills_v2.json is wired",
+      "blocking_issues": []
+    },
+    {
+      "file": "legislation_equity_gaps.json",
+      "category": "data",
+      "row_count": 13,
+      "action": "WIRE — 13 rows of equity gap data could complement legislation display; needs getLegislationEquityGaps() accessor in lib/data.ts",
+      "blocking_issues": ["No accessor function in lib/data.ts", "No ALL_DATA_FILES entry"]
+    },
+    {
+      "file": "legislation_federal_bills.json",
+      "category": "data",
+      "row_count": 1225,
+      "action": "WIRE — large dataset of federal bills; needs getLegislationFederalBills() accessor and schema check vs legislation_bills_v2",
+      "blocking_issues": [
+        "No accessor function in lib/data.ts",
+        "Schema may differ from legislation_bills_v2.json (federal vs state bill fields)",
+        "No ALL_DATA_FILES entry"
+      ]
+    },
+    {
+      "file": "legislation_legislator_demographics.json",
+      "category": "data",
+      "action": "WIRE — legislator demographic data; could power civic representation displays",
+      "blocking_issues": ["No accessor or wiring; schema unknown — needs investigation"]
+    },
+    {
+      "file": "legislation_state_bills_current.json",
+      "category": "data",
+      "action": "INVESTIGATE — may overlap with legislation_bills_v2.json; check if it adds unique current-session bills",
+      "blocking_issues": ["Potential duplicate of legislation_bills_v2.json content"]
+    },
+    {
+      "file": "qct_crosswalk.json",
+      "category": "utility",
+      "row_type": "crosswalk",
+      "action": "SKIP — QCT crosswalk utility; used for geographic lookups, not indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "race_coverage.json",
+      "category": "metadata",
+      "row_type": "diagnostic metadata",
+      "action": "SKIP — race coverage diagnostics; dev/audit use only",
+      "blocking_issues": []
+    },
+    {
+      "file": "rei_scores.json",
+      "category": "data",
+      "row_count": 94,
+      "schema_fields": ["domains", "domain_scores", "geo_id", "geo_type", "n_domains", "race_disparity", "rei"],
+      "action": "WIRE — REI (Racial Equity Index) scores by geography; could power home page and overview displays; needs new getReiScores() accessor",
+      "blocking_issues": [
+        "Different schema from IndicatorRow — not compatible with ALL_DATA_FILES mapRaw()",
+        "No accessor function in lib/data.ts",
+        "Would need dedicated rendering component or adapter"
+      ]
+    },
+    {
+      "file": "pipeline_staging/manifest.json",
+      "category": "metadata",
+      "row_type": "pipeline manifest",
+      "action": "SKIP — pipeline build manifest, not indicator data",
+      "blocking_issues": []
+    },
+    {
+      "file": "pipeline_staging/merge_manifest.json",
+      "category": "metadata",
+      "row_type": "pipeline manifest",
+      "action": "SKIP — pipeline merge manifest, not indicator data",
+      "blocking_issues": []
+    }
+  ],
+
+  "stale_references": {
+    "count": 0,
+    "note": "All 89+ files referenced in ALL_DATA_FILES were verified to exist on disk. Zero stale references found.",
+    "checked_at": "2026-12-12"
+  },
+
+  "high_priority_wiring_actions": [
+    {
+      "priority": 1,
+      "action": "Wire legislation_federal_bills.json (1225 rows)",
+      "effort": "medium",
+      "blocker": "Needs getLegislationFederalBills() in lib/data.ts + schema verification"
+    },
+    {
+      "priority": 2,
+      "action": "Wire rei_scores.json (94 rows, geo-level REI scores)",
+      "effort": "medium",
+      "blocker": "Needs getReiScores() accessor + dedicated rendering — different schema than IndicatorRow"
+    },
+    {
+      "priority": 3,
+      "action": "Investigate geo_indicators_social_justice_allrace.json (17876 rows) for unique indicators",
+      "effort": "low",
+      "blocker": "Need to diff indicator_ids against wired justice_allrace_v2.json"
+    },
+    {
+      "priority": 4,
+      "action": "Wire legislation_equity_gaps.json (13 rows)",
+      "effort": "low",
+      "blocker": "Needs getLegislationEquityGaps() accessor in lib/data.ts"
+    },
+    {
+      "priority": 5,
+      "action": "Wire legislation_legislator_demographics.json",
+      "effort": "low",
+      "blocker": "Schema investigation needed first"
+    },
+    {
+      "priority": 6,
+      "action": "Delete legislation_bills_v1_deprecated.json",
+      "effort": "trivial",
+      "blocker": "None — safe to delete"
+    },
+    {
+      "priority": 7,
+      "action": "Archive/delete geo_indicators_demographics_allrace.json (8 rows, superseded)",
+      "effort": "trivial",
+      "blocker": "None — not wired, safe to delete"
+    }
+  ],
+
+  "new_etl_required": [
+    {
+      "domain": "forecasting",
+      "gap": 18,
+      "note": "Zero data exists; full ETL pipeline needed from scratch"
+    },
+    {
+      "domain": "civic_expansion",
+      "gap": 44,
+      "note": "Zero data exists; full ETL pipeline needed"
+    },
+    {
+      "domain": "social_services",
+      "gap": 37,
+      "note": "5 of 42 indicators exist; 37 more need ETL (HUD, USDA FNS, ACF, state DHHS)"
+    },
+    {
+      "domain": "geographic_spatial",
+      "gap": 35,
+      "note": "~8 of 43 indicators exist; 35 more need ETL (opportunity zones, transit, food access, environmental justice)"
+    },
+    {
+      "domain": "demographics",
+      "gap": 15,
+      "note": "17 of 32 indicators exist; 15 more need ETL (extended ACS demographic variables)"
+    }
+  ],
+
+  "missing_analyze_routes": [
+    "app/analyze/forecasting",
+    "app/analyze/civic-expansion",
+    "app/analyze/geographic-spatial",
+    "app/analyze/policy-legislation"
+  ],
+
+  "domain_coverage_all": {
+    "health":            { "note": "forkA + multiple health files wired; audit A covers this" },
+    "economics":         { "note": "forkB + economics files wired; audit B covers this" },
+    "housing":           { "note": "forkC + housing files wired; audit B covers this" },
+    "education":         { "note": "forkD + education files wired; audit B covers this" },
+    "social_justice":    { "note": "justice_allrace_v2 + r1 wired; audit B covers this" },
+    "workforce":         { "note": "WF001-WF008 (4050 rows) wired; audit B covers this" },
+    "demographics":      { "target": 32, "wired": 17, "gap": 15, "pct": 53 },
+    "civic":             { "target": 62, "wired": 13, "gap": 49, "pct": 21 },
+    "social_services":   { "target": 42, "wired": 5,  "gap": 37, "pct": 12 },
+    "forecasting":       { "target": 18, "wired": 0,  "gap": 18, "pct": 0  },
+    "geographic_spatial":{ "target": 43, "wired": 8,  "gap": 35, "pct": 19 }
+  }
+}
