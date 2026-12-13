@@ -61,15 +61,15 @@ function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
   for (const [id, grp] of groups) {
     const getCode = (r: IndicatorRow): string | undefined =>
       (r as unknown as { race_code?: string }).race_code ?? r.race_group;
-    const b = grp.find(r => { const c = getCode(r); return c === 'B' || c === 'BLA' || c === 'Black or African American' || c === 'black'; });
+    const b = grp.find(r => { const c = getCode(r); return c === 'B' || c === 'BLA' || c === 'Black or African American' || c === 'black' || c === 'Black' || c === 'Black alone' || c === 'Black or African American alone'; });
     const w = grp.find(r => { const c = getCode(r); return c === 'W' || c === 'WNH' || c === 'WHI' || c === 'W_NH' || c === 'white' || (typeof c === 'string' && c.startsWith('White') && !c.includes('Not')); });
-    const h = grp.find(r => { const c = getCode(r); return c === 'H' || c === 'HIS' || c === 'Hispanic or Latino' || c === 'hispanic' || c === 'Hispanic (any race)' || c === 'Hispanic/Latino'; });
-    const a = grp.find(r => { const c = getCode(r); return c === 'A' || c === 'ASI' || c === 'asian' || c === 'Asian alone'; });
-    const n = grp.find(r => { const c = getCode(r); return c === 'AIA' || c === 'AIAN' || c === 'American Indian or Alaska Native' || c === 'aian' || c === 'American Indian and Alaska Native alone' || c === 'American Indian and Alaska Native'; });
-    const p = grp.find(r => { const c = getCode(r); return c === 'NHP' || c === 'NHPI' || c === 'nhpi' || c === 'Native Hawaiian and Other Pacific Islander alone' || c === 'Native Hawaiian and Other Pacific Islander'; });
-    const m = grp.find(r => { const c = getCode(r); return c === 'MUL' || c === 'TOM' || c === 'Two or more races' || c === 'Two or More Races' || c === 'multiracial'; });
+    const h = grp.find(r => { const c = getCode(r); return c === 'H' || c === 'HIS' || c === 'Hispanic or Latino' || c === 'hispanic' || c === 'Hispanic (any race)' || c === 'Hispanic/Latino' || c === 'Hispanic' || c === 'Hispanic or Latino (any race)'; });
+    const a = grp.find(r => { const c = getCode(r); return c === 'A' || c === 'ASI' || c === 'asian' || c === 'Asian alone' || c === 'Asian'; });
+    const n = grp.find(r => { const c = getCode(r); return c === 'AIA' || c === 'AIAN' || c === 'American Indian or Alaska Native' || c === 'aian' || c === 'American Indian and Alaska Native alone' || c === 'American Indian and Alaska Native' || c === 'American Indian/Alaska Native alone' || c === 'American Indian / Alaska Native alone' || c === 'American Indian / Alaska Native'; });
+    const p = grp.find(r => { const c = getCode(r); return c === 'NHP' || c === 'NHPI' || c === 'nhpi' || c === 'Native Hawaiian and Other Pacific Islander alone' || c === 'Native Hawaiian and Other Pacific Islander' || c === 'Native Hawaiian / Pacific Islander alone' || c === 'Native Hawaiian/Pacific Islander'; });
+    const m = grp.find(r => { const c = getCode(r); return c === 'MUL' || c === 'TOM' || c === 'Two or more races' || c === 'Two or More Races' || c === 'multiracial' || c === 'Multiracial' || c === 'Two or more races alone'; });
     const oth = grp.find(r => { const c = getCode(r); return c === 'O' || c === 'OTH' || c === 'OTHER' || c === 'other' || c === 'Other' || c === 'Some other race alone' || c === 'Other race'; });
-    const tot = grp.find(r => { const c = getCode(r); return c === 'TOT' || c === 'total' || c === 'Total' || c === 'Nebraska State Average' || c === 'NE State Average'; });
+    const tot = grp.find(r => { const c = getCode(r); return c === 'TOT' || c === 'total' || c === 'Total' || c === 'Nebraska State Average' || c === 'NE State Average' || c === 'All' || c === 'All races'; });
     const yr = (grp[0] as unknown as { vintage_year?: number }).vintage_year ?? grp[0].vintage_year ?? undefined;
     const anyRacePresent = [b, w, h, a, n, p, m, oth, tot].some(x => x?.value != null);
     if (anyRacePresent) {
@@ -193,6 +193,13 @@ const RACE_CODE_TO_LABEL: Record<string, string> = {
   'O': 'Other', 'OTH': 'Other', 'OTHER': 'Other', 'other': 'Other', 'Other': 'Other',
   'Some other race alone': 'Other', 'Other race': 'Other',
   'ASIAN': 'Asian', 'American Indian / Alaska Native': 'AIAN',
+  'Black alone': 'Black', 'Black alone, not Hispanic': 'Black',
+  'White alone, not Hispanic': 'White',
+  'American Indian / Alaska Native alone': 'AIAN',
+  'All races': 'NE State Avg',
+  'Multiple races': 'Multiracial',
+  'Native Hawaiian / Pacific Islander': 'NHPI', 'Native Hawaiian / Pacific Islander alone': 'NHPI',
+  'Asian + Pacific Islander': 'Asian', 'AAPI': 'Asian',
   'TOT': 'NE State Avg', 'total': 'NE State Avg', 'ne_state_avg': 'NE State Avg',
   'Nebraska State Average': 'NE State Avg', 'NE State Average': 'NE State Avg', 'Total': 'NE State Avg', 'TOTAL': 'NE State Avg',
   I: 'AIAN', M: 'Multiracial', P: 'NHPI', ALL: 'NE State Avg', POC: 'People of Color',
@@ -238,9 +245,9 @@ type ToolPrimaryCfg = { id: string; label: string; unit: string; hp2030Key?: str
 
 const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
   ph1: { id: 'health.allcause_mortality_age_adjusted', label: 'All-Cause Mortality (per 100K)', unit: '/100K' },
-  ph2: { id: 'health.allcause_mortality_age_adjusted', label: 'All-Cause Mortality (age-adjusted, per 100K)', unit: '/100K' },
+  ph2: { id: 'acs5_2024.uninsured', label: 'Uninsured Rate (%)', unit: '%', hp2030Key: 'health.acs_ne_uninsured_black_vs_white_nh_2023' },
   ph3: { id: 'acs5_2024.uninsured', label: 'Uninsured Rate (%)', unit: '%', hp2030Key: 'health.acs_ne_uninsured_black_vs_white_nh_2023' },
-  ph4: { id: 'cost_barrier_care', label: 'Could Not See Doctor Due to Cost (%)', unit: '%' },
+  ph4: { id: 'acs5_2024.uninsured', label: 'Uninsured Rate — Healthcare Access Proxy (%)', unit: '%', hp2030Key: 'health.acs_ne_uninsured_black_vs_white_nh_2023' },
   ph5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   up1: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
   up2: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
@@ -288,7 +295,7 @@ const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
   // Demographics
   dm1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   dm2: { id: 'acs5_2024.median_household_income', label: 'Median Household Income ($)', unit: '$' },
-  dm3: { id: 'education.graduation_4yr_cohort_race', label: '4-Year Graduation Rate (%)', unit: '%' },
+  dm3: { id: 'education.graduation_4yr_cohort_race', label: 'Educational Attainment by Race (%)', unit: '%' },
   dm4: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%' },
   dm5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   // Civic Engagement
@@ -656,15 +663,17 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       const label = RACE_CODE_TO_LABEL[code] ?? code;
       if (!seen.has(label)) { seen.add(label); result.push({ race_group: label, rate: value }); }
     };
+    // Process toolData FIRST so curated tool values take priority over raw geo data
+    for (const tool of Object.values(toolData)) {
+      for (const ar of tool.allrace) {
+        if (ar.indicator_id === indicatorId) addRow(ar.race_code, ar.value);
+      }
+    }
+    // Then geoFilteredData (supplements with race groups not already captured)
     for (const r of geoFilteredData) {
       if (r.indicator_id === indicatorId) {
         const code = (r as IndicatorRow & { race_code?: string }).race_code ?? r.race_group ?? '';
         if (r.value != null) addRow(code, r.value as number);
-      }
-    }
-    for (const tool of Object.values(toolData)) {
-      for (const ar of tool.allrace) {
-        if (ar.indicator_id === indicatorId) addRow(ar.race_code, ar.value);
       }
     }
     const ORDER = ['NE State Avg', 'Black', 'White', 'Hispanic', 'Asian', 'AIAN', 'NHPI', 'Multiracial'];
@@ -745,6 +754,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       cite('Source: ACS 2019-2023 5-year estimates. Vintage: 2023.'),
       bmk(IND_BENCHMARK[indId] ?? ''),
     ));
+    // Override chart to show the selected indicator, not TOOL_PRIMARY default
+    const indRows = cvAll(indId);
+    if (indRows.length >= 2) setChartData(prev => ({ ...prev, ph2: indRows }));
   }
 
   // -- PH-3: Uninsured Rate Access Panel -------------------------------------
@@ -772,16 +784,18 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- PH-4: Mental Health Resource Gap --------------------------------------
   function runPH4() {
     const county = inp('ph4-county', 'Douglas');
-    const r = cv('cost_barrier_care');
-    if (!r) { out('ph4', '<span class="out-placeholder">Data not yet available.</span>'); return; }
+    const r = cv('acs5_2024.uninsured');
     out('ph4', wrap(
       row('flag-red', 'NE Primary Care Shortage Areas', `${supplementalData['PH-4'].hpsa_count} HPSA designations (HRSA 2024)`),
-      row('flag-red', `${fLabel}: Could Not See Doctor Due to Cost`, `${fmt(getGroupValue(r, focusRace) ?? 0)}%`),
-      getGroupValue(r, compareRace) != null ? row('', `${cLabel}: Could Not See Doctor Due to Cost`, `${fmt(getGroupValue(r, compareRace)!)}%`) : '',
-      r.hispanic != null && focusRace !== 'hispanic' && compareRace !== 'hispanic' ? row('', 'Hispanic: Could Not See Doctor Due to Cost', `${fmt(r.hispanic)}%`) : '',
-      r.asian != null && focusRace !== 'asian' && compareRace !== 'asian' ? row('', 'Asian: Could Not See Doctor Due to Cost', `${fmt(r.asian)}%`) : '',
-      (() => { const fv = getGroupValue(r, focusRace) ?? 0; const cv2 = getGroupValue(r, compareRace); return cv2 != null && cv2 > 0 ? row('flag-gold', 'Cost Access Gap', `${(fv / cv2).toFixed(2)}x higher cost barrier for ${fLabel} Nebraskans vs ${cLabel} in ${county}`) : ''; })(),
-      cite('Source: HRSA HPSA 2024 + BRFSS/BRFSS Pooled. County cost-barrier data requires BRFSS county estimates.'),
+      r
+        ? row('flag-red', `${fLabel}: Uninsured Rate (Healthcare Access Proxy)`, `${fmt(getGroupValue(r, focusRace) ?? 0)}%`)
+        : row('flag-gold', 'Healthcare Access Proxy', '<span class="out-placeholder">Data not yet available.</span>'),
+      r && getGroupValue(r, compareRace) != null ? row('', `${cLabel}: Uninsured Rate (Healthcare Access Proxy)`, `${fmt(getGroupValue(r, compareRace)!)}%`) : '',
+      r && r.hispanic != null && focusRace !== 'hispanic' && compareRace !== 'hispanic' ? row('', 'Hispanic: Uninsured Rate (Proxy)', `${fmt(r.hispanic)}%`) : '',
+      r && r.asian != null && focusRace !== 'asian' && compareRace !== 'asian' ? row('', 'Asian: Uninsured Rate (Proxy)', `${fmt(r.asian)}%`) : '',
+      (() => { if (!r) return ''; const fv = getGroupValue(r, focusRace) ?? 0; const cv2 = getGroupValue(r, compareRace); return cv2 != null && cv2 > 0 ? row('flag-gold', 'Cost Access Gap', `${(fv / cv2).toFixed(2)}x higher uninsured rate for ${fLabel} vs ${cLabel} Nebraskans in ${county}`) : ''; })(),
+      row('flag-gold', 'Note', 'Race-disaggregated cost-barrier-to-care data not yet available. HPSA count and uninsured rate are shown as healthcare access proxy indicators.'),
+      cite('Source: HRSA HPSA 2024 + ACS 2020–2024 5-year (B27020).'),
     ));
   }
 
@@ -1906,15 +1920,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const foreignBorn = cv('DEM004');
     const lingIso = cv('DEM005');
     const hown = cv('economics.homeownership_2023') ?? cv('acs5_2024.homeownership');
-    const popShareD = cv('DEM001');
-    const popSharePct = popShareD ? `${fmt((getGroupValue(popShareD, focusRace) ?? 0) * 100, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popShareD = cv('population.race_share_2023');
+    const popSharePct = popShareD ? `${fmt(getGroupValue(popShareD, focusRace) ?? 0, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     const gw1s = supplementalData['GW-1'];
     const povStat = pov ? `a ${dynCmpStr(pov)} poverty rate${pov.rr ? ' (' + fmt(pov.rr, 1) + 'x rate ratio)' : ''}` : `a poverty rate nearly 3x the state average`;
     const incStat = inc ? `a median household income of ${fmtDollar(inc.focal ?? 0)}${inc.ref != null ? ` (vs ${fmtDollar(inc.ref)} ${cLabel})` : ''}` : `a significantly lower median household income than other groups`;
     const hownStat = hown ? `${dynCmpStr(hown)} homeownership rate` : `a homeownership rate of only ~31% — well below the statewide average`;
     const foreignStat = foreignBorn ? `${fmt((getGroupValue(foreignBorn, focusRace) ?? 0) * 100, 1)}% of the ${fLabel} community are foreign-born (${dynCmpStr(foreignBorn)})` : `approximately 15% of the ${fLabel} community are foreign-born`;
     const lingStat = lingIso ? ` Linguistic isolation affects ${fmt((getGroupValue(lingIso, focusRace) ?? 0) * 100, 1)}% of ${fLabel} households.` : '';
-    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's Black population of approximately ${gw1s.ne_black_total_pop.toLocaleString()} residents (${popSharePct} of the state) faces compounding demographic disadvantages that require targeted investment. Black Nebraskans experience ${povStat} and ${incStat}. The population is notably young (median age ~27, well below the statewide average), with ~44% of households headed by single parents — a structure that amplifies poverty risk and limits intergenerational wealth-building. ${foreignStat.charAt(0).toUpperCase() + foreignStat.slice(1)}, primarily from East Africa, creating additional barriers around language access, credential recognition, and benefit eligibility.${lingStat} With ${hownStat}, Black Nebraskans are systematically excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2019-2023 (B02001, B17001, S1901, B25003, B11001); DEM/SS domain indicators (geo_indicators).</div></div>`);
+    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population (${popSharePct} of the state) faces compounding demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat} and ${incStat}. The population is notably young, with elevated rates of single-parent households — a structure that amplifies poverty risk and limits intergenerational wealth-building. ${foreignStat.charAt(0).toUpperCase() + foreignStat.slice(1)}, creating additional barriers around language access, credential recognition, and benefit eligibility.${lingStat} With ${hownStat}, ${fLabel} Nebraskans are systematically excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2019-2023 (B02001, B17001, S1901, B25003, B11001); DEM/SS domain indicators (geo_indicators).</div></div>`);
   }
 
   // -- CV-1: Voter Registration & Turnout Gap --------------------------------
@@ -2187,7 +2201,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   }
 
   function runED4() {
-    const disc = cv('nea_school_discipline_20250206') ?? cv('education.acs_ne_less_than_hs_black_vs_white_nh_2023');
+    const disc = cv('nea_school_discipline_20250206') ?? cv('education.students_disciplined_pct_race') ?? cv('education.acs_ne_less_than_hs_black_vs_white_nh_2023');
     const bach = cv('acs5_2024.bachelor_s_or_higher_25');
     if (!disc && !bach) { out('ed4', '<span class="out-placeholder">School discipline data not yet available.</span>'); return; }
     out('ed4', wrap(
