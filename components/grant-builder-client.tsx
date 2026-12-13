@@ -2095,7 +2095,7 @@ function SectionBContent({
     <p style={{ fontSize: '13px', color: '#71767A', margin: 0 }}>
       {zip
         ? `ZIP ${zip} county not found in Nebraska QCT data. Verify eligibility at huduser.gov.`
-        : 'Enter a 5-digit Nebraska ZIP code to check QCT eligibility.'}
+        : 'QCT eligibility is determined at the ZIP code level. Select "ZIP Code" geography and enter a 5-digit Nebraska ZIP to check eligibility.'}
     </p>
   );
 }

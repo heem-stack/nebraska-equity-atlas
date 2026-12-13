@@ -1849,13 +1849,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runDM1() {
     const pov = cv('SS001') ?? cv('acs5_2024.poverty_rate');
     const inc = cv('acs5_2024.median_household_income');
-    const popShare = cv('DEM001');
+    const popShare = cv('population.race_share_2023');
     const popGrowth = cv('DEM002');
-    const popSharePct = popShare ? `${fmt((getGroupValue(popShare, focusRace) ?? 0) * 100, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct = popShare ? `${fmt(getGroupValue(popShare, focusRace) ?? 0, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     out('dm1', wrap(
-      row('', `Nebraska ${fLabel} Population`, `~${supplementalData['GW-1'].ne_black_total_pop.toLocaleString()} residents (${popSharePct} of state)`),
+      row('', `Nebraska ${fLabel} Population`, focusRace === 'black' ? `~${supplementalData['GW-1'].ne_black_total_pop.toLocaleString()} residents (${popSharePct} of state)` : `${popSharePct} of state population`),
       popShare ? row('', 'Population Share by Race', dynCmpStr(popShare)) : '',
-      row('', `${fLabel} Population — Metro Omaha`, `~${supplementalData['GW-1'].ne_black_urban_pop.toLocaleString()} (largest concentration; Douglas + Sarpy counties)`),
+      row('', `${fLabel} Population — Metro Omaha`, focusRace === 'black' ? `~${supplementalData['GW-1'].ne_black_urban_pop.toLocaleString()} (largest concentration; Douglas + Sarpy counties)` : `Highest concentration in Douglas/Lancaster counties`),
       pov ? row('flag-red', `${fLabel} Poverty Rate`, `${dynCmpStr(pov)}${pov.rr ? ` — ${fmt(pov.rr, 1)}x rate ratio` : ''}`) : row('flag-red', 'Poverty Rate', '<span class="out-placeholder">Data not yet available.</span>'),
       inc ? row('flag-red', `${fLabel} Median Household Income`, `${fmtDollar(getGroupValue(inc, focusRace) ?? 0)}${getGroupValue(inc, compareRace) != null ? ` — vs ${fmtDollar(getGroupValue(inc, compareRace)!)} ${cLabel} (${((inc.rr ?? 1) * 100).toFixed(0)}\xA2 per ${cLabel} dollar)` : ''}`) : '',
       popGrowth ? row('', 'Population Growth Rate by Race', dynCmpStr(popGrowth)) : row('', `${fLabel} Population Growth (2010–2020)`, 'Approx. +12% — driven by refugee resettlement and domestic migration'),

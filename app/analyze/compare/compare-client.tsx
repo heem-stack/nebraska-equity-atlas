@@ -10,7 +10,7 @@ import { AlertTriangle } from 'lucide-react';
 const RACE_LABELS: Record<string, string> = {
   ne_state_avg: 'NE State Avg',
   black: 'Black', white: 'White', hispanic: 'Hispanic',
-  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
+  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial', all: 'Total',
 };
 
 const INDICATOR_DISPLAY_NAMES: Record<string, string> = {
@@ -46,14 +46,26 @@ interface Props {
 
 function normalizeRaceCode(r: string): string {
   if (r === 'TOT' || r === 'total' || r === 'Total' || r === '00') return 'ne_state_avg';
-  if (r === 'B' || r === 'BLA') return 'black';
-  if (r === 'W' || r === 'WNH' || r === 'WHI') return 'white';
+  if (r === 'all' || r === 'All') return 'ne_state_avg';
+  if (r === 'B' || r === 'BLA' || r === 'black') return 'black';
+  if (r === '02') return 'black';
+  if (r === 'W' || r === 'WNH' || r === 'WHI' || r === 'white') return 'white';
+  if (r === '01') return 'white';
   if (r === 'H' || r === 'HIS' || r === 'hispanic') return 'hispanic';
+  if (r === '03') return 'hispanic';
   if (r === 'A' || r === 'ASN' || r === 'asian') return 'asian';
+  if (r === '04') return 'asian';
   if (r === 'AIAN' || r === 'AI' || r === 'aian') return 'aian';
+  if (r === '05') return 'aian';
   if (r === 'NHPI' || r === 'nhpi') return 'nhpi';
+  if (r === '06') return 'nhpi';
   if (r === 'MR' || r === 'multi' || r === 'multiracial') return 'multiracial';
+  if (r === '07') return 'multiracial';
   return r.toLowerCase();
+}
+
+function getRaceLabel(normalized: string, rawLabel?: string): string {
+  return RACE_LABELS[normalized] ?? rawLabel ?? normalized;
 }
 
 function detectOutliers(values: { race: string; value: number | null }[]): Set<string> {
@@ -89,6 +101,12 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
     return geoNames[id] ?? id;
   }
 
+  // Only show domains that exist in the data
+  const availableDomains = useMemo(() => {
+    const domainsInData = new Set(data.map((r) => r.domain).filter(Boolean));
+    return DOMAIN_OPTIONS.filter((o) => o.value === '' || domainsInData.has(o.value));
+  }, [data]);
+
   // Unique geography IDs in the data
   const geoIds = useMemo(() => {
     const set = new Set<string>();
@@ -120,11 +138,17 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
   function buildValues(geoId: string) {
     if (!geoId || !selectedIndicator) return [];
     const rows = data.filter((r) => r.geography_id === geoId && r.indicator_id === selectedIndicator);
-    return rows.map((r) => ({
-      race: normalizeRaceCode((r as unknown as { race_code?: string }).race_code ?? r.race_group ?? ''),
-      value: r.value as number | null,
-      moe: r.moe,
-    })).filter((v) => v.value != null);
+    return rows.map((r) => {
+      const rawCode = (r as unknown as { race_code?: string }).race_code ?? r.race_group ?? '';
+      const normalized = normalizeRaceCode(rawCode);
+      const rawLabel = (r as unknown as { race_label?: string }).race_label;
+      return {
+        race: normalized,
+        raceLabel: getRaceLabel(normalized, rawLabel),
+        value: r.value as number | null,
+        moe: r.moe,
+      };
+    }).filter((v) => v.value != null);
   }
 
   const valuesA = useMemo(() => buildValues(geoA), [geoA, selectedIndicator, data]);
@@ -145,7 +169,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
             onChange={(e) => { setDomain(e.target.value); setSelectedIndicator(''); }}
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
           >
-            {DOMAIN_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            {availableDomains.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
         </div>
         <div style={{ flex: 1, minWidth: 200 }}>
@@ -198,7 +222,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
               onClick={() => {
                 const races = Array.from(new Set([...valuesA.map((v) => v.race), ...valuesB.map((v) => v.race)]));
                 const rows = races.map((race) => ({
-                  race: race === 'ne_state_avg' ? 'Total' : (RACE_LABELS[race] ?? race),
+                  race: RACE_LABELS[race] ?? race,
                   a: valuesA.find((v) => v.race === race)?.value ?? null,
                   b: valuesB.find((v) => v.race === race)?.value ?? null,
                 }));
@@ -253,11 +277,13 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
                   const a = valuesA.find((v) => v.race === race)?.value ?? null;
                   const b = valuesB.find((v) => v.race === race)?.value ?? null;
                   const diff = a != null && b != null ? (a - b).toFixed(2) : 'N/A';
+                  const entryA = valuesA.find((v) => v.race === race);
+                  const displayLabel = entryA?.raceLabel ?? (RACE_LABELS[race] ?? race);
                   return (
                     <tr key={race} style={{ borderBottom: '1px solid #f0f4f8' }}>
                       <td style={{ padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 4 }}>
                         <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: RACE_COLORS[race] ?? '#71767a' }} />
-                        {race === 'ne_state_avg' ? 'Total' : (RACE_LABELS[race] ?? race)}
+                        {displayLabel}
                       </td>
                       <td style={{ padding: '4px 8px' }}>{a?.toFixed(2) ?? '—'}</td>
                       <td style={{ padding: '4px 8px' }}>{b?.toFixed(2) ?? '—'}</td>
