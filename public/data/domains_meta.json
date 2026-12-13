@@ -1,7 +1,7 @@
 [
   {
     "domain": "civic",
-    "url_slug": "civic",
+    "url_slug": "civic_engagement",
     "display_label": "Civic Engagement",
     "indicator_count": 3,
     "race_groups": 6,
@@ -48,6 +48,16 @@
     "earliest_year": "2020-2024",
     "latest_year": "2025",
     "status": "active"
+  },
+  {
+    "domain": "infrastructure",
+    "url_slug": "housing_infrastructure",
+    "display_label": "Infrastructure",
+    "indicator_count": 2,
+    "race_groups": 7,
+    "earliest_year": "2019-2023",
+    "latest_year": "2023",
+    "status": "partial"
   },
   {
     "domain": "population",
