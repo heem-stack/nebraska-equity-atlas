@@ -14,38 +14,31 @@ function findInd(id: string): HeadlineIndicator | undefined {
 }
 
 export default function StatTiles() {
-  const poverty = findInd('economics.acs_ne_poverty_rate_black_vs_white_2023');
-  const homeownership = findInd('economics.homeownership_2023');
-  const income = findInd('economics.median_household_income_2023');
-  const mortgage = findInd('economics.hmda_ne_2023_denial_rate_black_vs_white');
+  const poverty = findInd('acs_poverty_rate');
+  const homeownership = findInd('acs_homeownership_rate');
+  const income = findInd('acs_median_household_income');
+  const unemployment = findInd('acs_unemployment_rate');
 
-  const povertyVal = poverty ? `${poverty.rate_ratio.toFixed(1)}×` : '2.9×';
-  const homeGap = homeownership
-    ? `${Math.round(homeownership.white - homeownership.black)}pp`
-    : '40pp';
-  const incomeVal = income
-    ? `${Math.round(income.rate_ratio * 100)}¢/$1`
-    : '62¢/$1';
-  const mortgageVal = mortgage ? `${mortgage.rate_ratio.toFixed(1)}×` : '1.9×';
+  const tiles = [
+    poverty && {
+      value: `${poverty.rate_ratio.toFixed(1)}×`,
+      label: `Black Nebraskans are ${poverty.rate_ratio.toFixed(1)}× more likely to live in poverty than white Nebraskans`,
+    },
+    homeownership && {
+      value: `${Math.round(homeownership.white - homeownership.black)}pp`,
+      label: `${Math.round(homeownership.white - homeownership.black)}pp homeownership gap between Black and white Nebraskans`,
+    },
+    income && {
+      value: `${Math.round(income.rate_ratio * 100)}¢/$1`,
+      label: `Black families earn ${Math.round(income.rate_ratio * 100)}¢/$1 compared to white Nebraska families`,
+    },
+    unemployment && {
+      value: `${unemployment.rate_ratio.toFixed(1)}×`,
+      label: `Black Nebraskans face ${unemployment.rate_ratio.toFixed(1)}× higher unemployment rates than white Nebraskans`,
+    },
+  ].filter(Boolean) as { value: string; label: string }[];
 
-  const TILES = [
-    {
-      value: povertyVal,
-      label: `Black Nebraskans are ${povertyVal} more likely to live in poverty than white Nebraskans`,
-    },
-    {
-      value: homeGap,
-      label: `${homeGap} homeownership gap between Black and white Nebraskans`,
-    },
-    {
-      value: incomeVal,
-      label: `Black families earn ${incomeVal} compared to white Nebraska families`,
-    },
-    {
-      value: mortgageVal,
-      label: `Black applicants face ${mortgageVal} higher mortgage denial rates than white applicants`,
-    },
-  ];
+  const TILES = tiles;
 
   return (
     <div className="stat-tiles">
