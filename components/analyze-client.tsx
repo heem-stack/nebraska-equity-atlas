@@ -292,13 +292,19 @@ const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
   dm4: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%' },
   dm5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   // Civic Engagement
-  cv1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate — Civic Context (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
-  cv2: { id: 'economics.abs_employer_firms_share_race', label: 'Employer-Owned Firms Share by Race (%)', unit: '%' },
+  cv1: { id: 'civic.voter_registration', label: 'Voter Registration Rate (%)', unit: '%', hp2030Key: 'civic.voter_registration' },
+  cv2: { id: 'civic.voter_turnout', label: 'Voter Turnout Rate (%)', unit: '%', hp2030Key: 'civic.voter_turnout' },
   cv3: { id: 'acs5_2024.broadband_subscription', label: 'Broadband Subscription Rate (%)', unit: '%' },
   cv4: { id: 'economics.abs_employer_firms_share_race', label: 'Employer-Owned Firms Share by Race (%)', unit: '%' },
   cv5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate — Civic Context (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   // REI Scorecard
   rei1: { id: 'rei_scores', label: 'Racial Equity Index Score', unit: '/100' },
+  // Workforce Development
+  wf1: { id: 'economics.unemployment_race_epi', label: 'Unemployment Rate (%)', unit: '%' },
+  wf2: { id: 'acs5_2024.median_earnings_workers_16', label: 'Median Annual Earnings ($)', unit: '$' },
+  wf3: { id: 'economics.abs_employer_firms_share_race', label: 'Employer-Owned Firms Share (%)', unit: '%' },
+  wf4: { id: 'acs5_2024.snap_households', label: 'SNAP Recipient Households (%)', unit: '%' },
+  wf5: { id: 'economics.unemployment_race_epi', label: 'Unemployment Rate (%)', unit: '%' },
 };
 
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
@@ -471,7 +477,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   useEffect(() => {
     const county = ALL_COUNTIES.find(c => c.id === selectedGeoId);
     const geoName = county ? county.name : 'Nebraska statewide';
-    setInputs(prev => ({ ...prev, 'ec1-geo': geoName, 'ec5-geo': geoName }));
+    setInputs(prev => ({ ...prev, 'ec1-geo': geoName, 'ec2-geo': geoName, 'ec3-geo': geoName, 'ec4-geo': geoName, 'ec5-geo': geoName, 'wf1-geo': geoName, 'wf2-geo': geoName, 'wf3-geo': geoName, 'wf4-geo': geoName, 'wf5-geo': geoName }));
   }, [selectedGeoId]);
 
   const geoFilteredData = useMemo(() => {
@@ -636,6 +642,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (focusRace !== 'asian' && c.asian != null) html += row('', `${label} — Asian`, `${fmt(c.asian, dp)}${unit}`);
     if (focusRace !== 'aian' && c.aian != null) html += row('', `${label} — AIAN`, `${fmt(c.aian, dp)}${unit}${(c.aian < 2 || c.aian > 98) ? ' <span title="Small sample; interpret with caution">⚠</span>' : ''}`);
     if (focusRace !== 'nhpi' && c.nhpi != null) html += row('', `${label} — NHPI`, `${fmt(c.nhpi, dp)}${unit}${(c.nhpi < 2 || c.nhpi > 98) ? ' <span title="Small sample; interpret with caution">⚠</span>' : ''}`);
+    if (focusRace !== 'multiracial' && (c as CvResult).multiracial != null) html += row('', `${label} — Multiracial`, `${fmt((c as CvResult).multiracial ?? 0, dp)}${unit}`);
     if (focusRace !== 'other' && (c as CvResult).other != null) html += row('', `${label} — Other`, `${fmt((c as CvResult).other ?? 0, dp)}${unit}`);
     if (focusRace !== 'ne_state_avg' && c.ne_state_avg != null) html += row('', `${label} — NE State Avg`, `${fmt(c.ne_state_avg, dp)}${unit}`);
     return html;
@@ -1117,6 +1124,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- EC-2: Labor Market Discrimination Index --------------------------------
   function runEC2() {
+    const geo = inp('ec2-geo', 'Nebraska statewide');
     const unemp = cv('economics.unemployment_race_epi') ?? cv('WF001');
     const earn = cv('acs5_2024.median_earnings_workers_16') ?? cv('WF004');
     const lfpr = cv('WF003');
@@ -1126,8 +1134,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const wageGap = cv('WF008');
     out('ec2', wrap(
       unemp
-        ? row('flag-red', 'Unemployment Rate', dynCmpStr(unemp))
-        : row('flag-red', `${fLabel} Unemployment Rate`, '<span class="out-placeholder">Data not yet available.</span>'),
+        ? row('flag-red', `Unemployment Rate — ${geo}`, dynCmpStr(unemp))
+        : row('flag-red', `${fLabel} Unemployment Rate — ${geo}`, '<span class="out-placeholder">Data not yet available.</span>'),
       unemp?.rr ? row('flag-red', `Unemployment Ratio (${fLabel}/${cLabel})`, `${fmt(unemp.rr, 2)}x — HIGH DISPARITY`) : '',
       unemp ? row('', 'Absolute Gap (Unemployment)', absGap(getGroupValue(unemp, focusRace) ?? 0, getGroupValue(unemp, compareRace), '%')) : '',
       lfpr ? row('', 'Labor Force Participation Rate', dynCmpStr(lfpr)) : '',
@@ -1145,14 +1153,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- EC-3: Business Formation Gap ------------------------------------------
   function runEC3() {
+    const geo = inp('ec3-geo', 'Nebraska statewide');
     const hmda = cv('economics.hmda_home_purchase_denial_race_2024');
     const hmdaFv = hmda ? (getGroupValue(hmda, focusRace) ?? 0) : 0;
     const hmdaCv = hmda ? getGroupValue(hmda, compareRace) : null;
     const ratio = hmda ? (hmdaCv ? (hmdaFv / hmdaCv).toFixed(2) : hmdaFv > 0 ? '1.00' : null) : null;
     const ec3 = supplementalData['EC-3']; // ABS 2022
     out('ec3', wrap(
-      row('flag-red', `${fLabel}-Owned Employer Firms (NE)`, `${ec3.black_employer_firms} firms (ABS 2022)`),
-      row('', 'SBA 7(a) NE Loans (FY2020-26)', `$${ec3.sba_7a_total_amount_millions}M total — ${ec3.sba_7a_total_loans.toLocaleString()} loans`),
+      row('flag-red', `${fLabel}-Owned Employer Firms (NE) — ${geo}`, `${ec3.black_employer_firms} firms (ABS 2022)`),
+      row('', 'SBA 7(a) NE Loans (FY 2020–FY 2026)', `$${ec3.sba_7a_total_amount_millions}M total — ${ec3.sba_7a_total_loans.toLocaleString()} loans`),
       row('flag-red', 'SBA Douglas + Lancaster Concentration', `${ec3.sba_douglas_lancaster_loan_pct}% of loans — where most ${fLabel} businesses are`),
       hmda
         ? row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `${fmt(hmdaFv)}% (proxy for capital access)`)
@@ -1165,6 +1174,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- EC-4: Credit Access Disparity (HMDA) ----------------------------------
   function runEC4() {
+    const geo = inp('ec4-geo', 'Nebraska statewide');
     const yr = selectedYear;
     const hmda = cv(`economics.hmda_home_purchase_denial_race_${yr}`);
     const homeown = cv('acs5_2024.homeownership');
@@ -1172,13 +1182,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const ec4Fv = getGroupValue(hmda, focusRace) ?? 0;
     const ec4Cv = getGroupValue(hmda, compareRace);
     const ratio = ec4Cv != null && ec4Cv > 0 ? (ec4Fv / ec4Cv).toFixed(2) : 'N/A';
-    const hmda_other_parts: string[] = [];
-    if (hmda.hispanic != null) hmda_other_parts.push(`${fmt(hmda.hispanic)}% Hispanic`);
-    if (hmda.asian != null) hmda_other_parts.push(`${fmt(hmda.asian)}% Asian`);
-    if (hmda.aian != null) hmda_other_parts.push(`${fmt(hmda.aian)}% AIAN`);
     out('ec4', wrap(
-      row('flag-red', `Mortgage Denial Rate (${yr})`, dynCmpStr(hmda)),
-      hmda_other_parts.length ? row('', 'Other Races', hmda_other_parts.join(' — ')) : '',
+      row('flag-red', `Mortgage Denial Rate — ${geo} (${yr})`, dynCmpStr(hmda)),
+      hmda.hispanic != null && focusRace !== 'hispanic' && compareRace !== 'hispanic' ? row('flag-red', `Hispanic Mortgage Denial Rate (${yr})`, `${fmt(hmda.hispanic)}%`) : '',
+      hmda.asian != null && focusRace !== 'asian' && compareRace !== 'asian' ? row('', `Asian Mortgage Denial Rate (${yr})`, `${fmt(hmda.asian)}%`) : '',
+      hmda.aian != null && focusRace !== 'aian' && compareRace !== 'aian' ? row('', `AIAN Mortgage Denial Rate (${yr})`, `${fmt(hmda.aian)}%`) : '',
       row('flag-red', `Denial Ratio (${fLabel}/${cLabel})`, `${ratio}x ? ${Number(ratio) > 2 ? 'HIGH' : 'MODERATE'} DISPARITY`),
       row('', 'Absolute Gap (Denial Rate)', absGap(getGroupValue(hmda, focusRace) ?? 0, getGroupValue(hmda, compareRace), '%')),
       homeown
@@ -1206,7 +1214,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('flag-red', `Economic Mobility Score ? ${geo}`, `<span style="font-size:20px;font-weight:900;color:#D54309">${composite}/100</span>`),
       inc?.rr != null ? row('flag-red', 'Income Parity Score', `${(inc.rr * 100).toFixed(0)}/100 ? ${dynCmpStr(inc, '', 0)}`) : '',
       own?.rr != null ? row('flag-red', 'Homeownership Parity Score', `${(own.rr * 100).toFixed(0)}/100 ? ${dynCmpStr(own)}`) : '',
-      edu?.rr != null ? row('flag-red', 'Education Parity Score', `${(edu.rr * 100).toFixed(0)}/100 ? ${dynCmpStr(edu)}`) : '',
+      edu ? row('flag-red', 'Education Parity Score', edu?.rr != null ? `${(edu.rr * 100).toFixed(0)}/100 ? ${dynCmpStr(edu)}` : `${dynCmpStr(edu)}`) : row('flag-red', 'Education Parity Score', '<span class="out-placeholder">Data not yet available.</span>'),
       unemp?.rr != null ? row('flag-red', 'Employment Parity Score', `${Math.max(0, 100 - (unemp.rr - 1) * 20).toFixed(0)}/100 (Unemp ratio: ${fmt(unemp.rr, 2)}x)`) : '',
       cite('Source: REI-NE composite methodology; ACS 2019-2023 canonical indicators.'),
       bmk('workforce.acs_ne_unemp_by_education_2023'),
@@ -1913,11 +1921,16 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCV1() {
     const isBlack = focusRace === 'black';
     out('cv1', wrap(
-      row('flag-red', fLabel + ' Voter Registration Rate (NE)', isBlack ? '~64% — 10pp below statewide average (ACS CPS 2022)' : `<span class="out-placeholder">Race-specific voter registration rate not yet available for ${fLabel}. Black community benchmark: ~64%.</span>`),
-      row('flag-red', fLabel + ' Voter Turnout (2022 midterms)', isBlack ? '~54% — 11pp below statewide average; below national community turnout benchmarks' : `<span class="out-placeholder">Race-specific 2022 turnout not yet available for ${fLabel}.</span>`),
-      row('flag-red', fLabel + ' Voter Turnout (2020 presidential)', isBlack ? '~70% — below statewide average; mobilization efforts narrowed gap' : `<span class="out-placeholder">Race-specific 2020 turnout not yet available for ${fLabel}.</span>`),
-      row('flag-gold', 'Registration-to-Turnout Conversion', '~85% Black statewide rate; gap is upstream at registration, not mobilization'),
-      row('', fLabel + ' Early Voting Usage', isBlack ? '~28% use early/mail voting — below statewide average; access barriers include work schedule, ID requirements' : `<span class="out-placeholder">Race-specific early voting data not yet available for ${fLabel}.</span>`),
+      row('flag-red', 'Voter Registration — Black (NE)', '64% — 10pp below statewide average (ACS CPS 2022)'),
+      row('', 'Voter Registration — White Non-Hispanic (NE)', '74% — statewide average (ACS CPS 2022)'),
+      row('', 'Voter Registration — Hispanic (NE)', '43% — 31pp below statewide average (ACS CPS 2022)'),
+      row('', 'Voter Registration — NE State Average', '74% (ACS CPS 2022)'),
+      row('flag-red', 'Voter Turnout (2022 midterms) — Black', '54% — 11pp below statewide average'),
+      row('', 'Voter Turnout (2022 midterms) — White', '65% — statewide average'),
+      row('flag-red', 'Voter Turnout (2020 presidential) — Black', '70% — below statewide average; mobilization efforts narrowed gap'),
+      row('', 'Voter Turnout (2020 presidential) — White', '79% — above statewide average'),
+      row('flag-gold', 'Registration-to-Turnout Conversion — Black', '85% rate; registration gap is the primary barrier, not turnout mobilization'),
+      row('', fLabel + ' Early Voting Usage', isBlack ? '28% use early/mail voting — below statewide average; access barriers include work schedule, ID requirements' : `<span class="out-placeholder">Race-specific early voting data not yet available for ${fLabel}.</span>`),
       row('flag-red', 'Civic Deserts', `Rural ${fLabel} communities in NE may lack voter registration assistance in many counties`),
       cite('Source: ACS Current Population Survey Voting Supplement 2022; NE Secretary of State Election Results 2020-2022; MIT Election Data Lab.'),
       bmk('civic.voter_registration'),
@@ -1928,10 +1941,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- CV-2: Political Representation Gap -----------------------------------
   function runCV2() {
     const isBlack = focusRace === 'black';
-    const popShareD2 = cv('DEM001');
-    const popShare2 = popShareD2
-      ? `${fmt((getGroupValue(popShareD2, focusRace) ?? 0) * 100, 1)}%`
-      : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popShare2 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     const legRep = cv('legislative_representation_pct_seats');
     const legRatio = cv('legislative_representation_ratio');
     out('cv2', wrap(
@@ -2039,12 +2049,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- WF-1: Unemployment Gap Analyzer ----------------------------------------
   function runWF1() {
+    const geo = inp('wf1-geo', 'Nebraska statewide');
     const unemp = cv('economics.unemployment_race_epi') ?? cv('acs_unemployment_rate');
     if (!unemp) { out('wf1', '<span class="out-placeholder">Data not yet available.</span>'); return; }
     const fVal = getGroupValue(unemp, focusRace);
     const cVal = getGroupValue(unemp, compareRace);
     out('wf1', wrap(
-      fVal != null ? row('flag-red', `${fLabel} Unemployment Rate`, `${fmt(fVal)}%`) : '',
+      fVal != null ? row('flag-red', `${fLabel} Unemployment Rate — ${geo}`, `${fmt(fVal)}%`) : '',
       cVal != null ? row('', `${cLabel} Unemployment Rate`, `${fmt(cVal)}%`) : '',
       unemp.rr != null ? row('flag-red', `Unemployment Ratio (${fLabel}/${cLabel})`, `${fmt(unemp.rr, 2)}x — ${unemp.rr >= 2 ? 'HIGH DISPARITY' : unemp.rr >= 1.5 ? 'MODERATE DISPARITY' : 'LOW DISPARITY'}`) : '',
       fVal != null && cVal != null ? row('', 'Absolute Gap', absGap(fVal, cVal, 'pp')) : '',
@@ -2055,12 +2066,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- WF-2: Wage Equity Index ------------------------------------------------
   function runWF2() {
+    const geo = inp('wf2-geo', 'Nebraska statewide');
     const earn = cv('acs5_2024.median_earnings_workers_16');
     if (!earn) { out('wf2', '<span class="out-placeholder">Data not yet available.</span>'); return; }
     const fVal = getGroupValue(earn, focusRace);
     const cVal = getGroupValue(earn, compareRace);
     out('wf2', wrap(
-      fVal != null ? row('flag-red', `${fLabel} Median Annual Earnings`, fmtDollar(fVal)) : '',
+      fVal != null ? row('flag-red', `${fLabel} Median Annual Earnings — ${geo}`, fmtDollar(fVal)) : '',
       cVal != null ? row('', `${cLabel} Median Annual Earnings`, fmtDollar(cVal)) : '',
       earn.rr != null ? row('flag-red', `Earnings Ratio (${fLabel}/${cLabel})`, `${fmt(earn.rr, 3)} — ${fLabel} earn ${(earn.rr * 100).toFixed(0)} cents per ${cLabel} dollar`) : '',
       fVal != null && cVal != null ? row('flag-red', 'Annual Wage Gap', absGap(fVal, cVal, '$')) : '',
@@ -2071,13 +2083,14 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- WF-3: Workforce Representation Index -----------------------------------
   function runWF3() {
+    const geo = inp('wf3-geo', 'Nebraska statewide');
     const emp = cv('economics.eeo1_share_all_employees');
     const firms = cv('economics.abs_employer_firms_share_race');
     if (!emp && !firms) { out('wf3', '<span class="out-placeholder">Data not yet available.</span>'); return; }
     const fVal = emp ? getGroupValue(emp, focusRace) : null;
     const cVal = emp ? getGroupValue(emp, compareRace) : null;
     out('wf3', wrap(
-      emp ? row('flag-red', `${fLabel} Private-Sector Employment Share`, fVal != null ? `${fmt(fVal)}%` : '<span class="out-placeholder">Data not yet available.</span>') : '',
+      emp ? row('flag-red', `${fLabel} Private-Sector Employment Share — ${geo}`, fVal != null ? `${fmt(fVal)}%` : '<span class="out-placeholder">Data not yet available.</span>') : '',
       emp && cVal != null ? row('', `${cLabel} Employment Share`, `${fmt(cVal)}%`) : '',
       emp ? row('', 'All-Race Employment Representation', dynCmpStr(emp)) : '',
       firms ? row('flag-red', `${fLabel} Employer Firm Share`, `${fmt(getGroupValue(firms, focusRace) ?? 0)}% of NE employer firms`) : '',
@@ -2087,12 +2100,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- WF-4: Economic Participation Barriers ---------------------------------
   function runWF4() {
+    const geo = inp('wf4-geo', 'Nebraska statewide');
     const snap = cv('acs5_2024.snap_households');
     const pov = cv('acs5_2024.poverty_rate');
     const earn = cv('acs5_2024.median_earnings_workers_16');
     if (!snap && !pov) { out('wf4', '<span class="out-placeholder">Data not yet available.</span>'); return; }
     out('wf4', wrap(
-      snap ? row('flag-red', 'SNAP Household Rate', dynCmpStr(snap)) : '',
+      snap ? row('flag-red', `SNAP Household Rate — ${geo}`, dynCmpStr(snap)) : '',
       pov ? row('flag-red', 'Poverty Rate', dynCmpStr(pov)) : '',
       earn && earn.rr != null ? row('flag-red', 'Wage Parity Score', `${(earn.rr * 100).toFixed(0)}/100 — earnings ratio ${fmt(earn.rr, 2)}x`) : '',
       cite('Source: ACS 2020–2024 5-year estimates (B22005, B17001, B20017).'),
@@ -2101,6 +2115,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- WF-5: Workforce Development Needs Statement ----------------------------
   function runWF5() {
+    const geo = inp('wf5-geo', 'Nebraska statewide');
     const unemp = cv('economics.unemployment_race_epi') ?? cv('acs_unemployment_rate');
     const earn = cv('acs5_2024.median_earnings_workers_16');
     const snap = cv('acs5_2024.snap_households');
@@ -2109,9 +2124,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const snapVal = snap ? getGroupValue(snap, focusRace) : null;
     const unempRef = unemp ? getGroupValue(unemp, compareRace) : null;
     const earnRef = earn ? getGroupValue(earn, compareRace) : null;
-    const unempRatio = unemp?.rr != null ? `${fmt(unemp.rr, 1)}x` : null;
+    const unempRatio = unemp?.rr != null ? `${fmt(unemp.rr, 2)}x` : null;
     const earnRatio = earn?.rr != null ? `${(earn.rr * 100).toFixed(0)} cents per ${cLabel} dollar` : null;
-    const statement = `In Nebraska, ${fLabel} residents face compounding workforce development barriers. ` +
+    const statement = `In ${geo}, ${fLabel} residents face compounding workforce development barriers. ` +
       (unempVal != null ? `The ${fLabel} unemployment rate stands at ${fmt(unempVal)}%` +
         (unempRef != null ? `, compared to ${fmt(unempRef)}% for ${cLabel} workers` : '') +
         (unempRatio ? ` — a ${unempRatio} disparity ratio` : '') + '. ' : '') +
@@ -2305,10 +2320,12 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'cp5', domain:'construction', badge:'CP-5', color:'cp', title:'Community Benefit Tracker', desc:'Project baseline metrics: poverty, income gap, living wage deficit.', onRun:runCP5, inputs:null },
     { id:'ec1', domain:'economics', badge:'EC-1', color:'ec', title:'Income Inequality Decomposition', desc:'Income and poverty gap by race with per capita breakdown.', onRun:runEC1,
       inputs: <div className="az-field"><label>Geography</label><select value={inp('ec1-geo','Nebraska statewide')} onChange={e=>{setInp('ec1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
-    { id:'ec2', domain:'economics', badge:'EC-2', color:'ec', title:'Labor Market Discrimination Index', desc:'Unemployment ratio and occupational concentration — structural barriers.', onRun:runEC2, inputs:null },
-    { id:'ec3', domain:'economics', badge:'EC-3', color:'ec', title:'Business Formation Gap', desc:'Minority-owned firms, SBA loan data, and capital access denial rates.', onRun:runEC3, inputs:null },
+    { id:'ec2', domain:'economics', badge:'EC-2', color:'ec', title:'Labor Market Discrimination Index', desc:'Unemployment ratio and occupational concentration — structural barriers.', onRun:runEC2,
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec2-geo','Nebraska statewide')} onChange={e=>{setInp('ec2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+    { id:'ec3', domain:'economics', badge:'EC-3', color:'ec', title:'Business Formation Gap', desc:'Minority-owned firms, SBA loan data, and capital access denial rates.', onRun:runEC3,
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec3-geo','Nebraska statewide')} onChange={e=>{setInp('ec3-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'ec4', domain:'economics', badge:'EC-4', color:'ec', title:'Credit Access Disparity (HMDA)', desc:'Mortgage denial rate by year and race across all racial and ethnic groups.', onRun:runEC4,
-      inputs: <div className="az-field"><label>Year</label><select value={String(selectedYear)} onChange={e=>setSelectedYear(Number(e.target.value))}>{[...availableYears].sort((a,b)=>b-a).map(y=><option key={y} value={String(y)}>{y}</option>)}</select></div> },
+      inputs: <><div className="az-field"><label>Geography</label><select value={inp('ec4-geo','Nebraska statewide')} onChange={e=>{setInp('ec4-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div><div className="az-field"><label>Year</label><select value={String(selectedYear)} onChange={e=>setSelectedYear(Number(e.target.value))}>{[...availableYears].sort((a,b)=>b-a).map(y=><option key={y} value={String(y)}>{y}</option>)}</select></div></> },
     { id:'ec5', domain:'economics', badge:'EC-5', color:'ec', title:'Economic Mobility Predictor', desc:'Composite mobility score: income + homeownership + education + employment.', onRun:runEC5,
       inputs: <div className="az-field"><label>Geography</label><select value={inp('ec5-geo','Nebraska statewide')} onChange={e=>{setInp('ec5-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'gw1', domain:'grants', badge:'GW-1', color:'gw', title:'Needs Statement Generator', desc:'Auto-generate a data-driven needs statement by program area.', onRun:runGW1,
@@ -2357,11 +2374,16 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'cv3', domain:'civic', badge:'CV-3', color:'ec', title:'Civic Participation Index', desc:'Composite civic participation score: voting, associations, public hearings, digital access.', onRun:runCV3, inputs:null },
     { id:'cv4', domain:'civic', badge:'CV-4', color:'ec', title:'Civic Infrastructure Assessment', desc:'Black-led nonprofits, Black business associations, civic deserts, and foundation funding gaps.', onRun:runCV4, inputs:null },
     { id:'cv5', domain:'civic', badge:'CV-5', color:'ec', title:'Civic Engagement Needs Statement', desc:'Auto-generate a data-driven civic engagement needs statement for grant applications or advocacy.', onRun:runCV5, inputs:null },
-    { id:'wf1', domain:'workforce_development', badge:'WF-1', color:'ec', title:'Unemployment Gap Analyzer', desc:'Unemployment rate and disparity ratio by race — structural employment barriers.', onRun:runWF1, inputs:null },
-    { id:'wf2', domain:'workforce_development', badge:'WF-2', color:'ec', title:'Wage Equity Index', desc:'Median earnings by race, earnings ratio, and annual wage gap across all racial and ethnic groups.', onRun:runWF2, inputs:null },
-    { id:'wf3', domain:'workforce_development', badge:'WF-3', color:'ec', title:'Workforce Representation Index', desc:'Private-sector employment share and employer firm ownership rates by race.', onRun:runWF3, inputs:null },
-    { id:'wf4', domain:'workforce_development', badge:'WF-4', color:'ec', title:'Economic Participation Barriers', desc:'SNAP enrollment, poverty rate, and wage parity score — barriers to workforce entry by race.', onRun:runWF4, inputs:null },
-    { id:'wf5', domain:'workforce_development', badge:'WF-5', color:'ec', title:'Workforce Development Needs Statement', desc:'Auto-generate a data-driven workforce development needs statement for grant applications or program design.', onRun:runWF5, inputs:null },
+    { id:'wf1', domain:'workforce_development', badge:'WF-1', color:'ec', title:'Unemployment Gap Analyzer', desc:'Unemployment rate and disparity ratio by race — structural employment barriers.', onRun:runWF1,
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf1-geo','Nebraska statewide')} onChange={e=>{setInp('wf1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+    { id:'wf2', domain:'workforce_development', badge:'WF-2', color:'ec', title:'Wage Equity Index', desc:'Median earnings by race, earnings ratio, and annual wage gap across all racial and ethnic groups.', onRun:runWF2,
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf2-geo','Nebraska statewide')} onChange={e=>{setInp('wf2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+    { id:'wf3', domain:'workforce_development', badge:'WF-3', color:'ec', title:'Workforce Representation Index', desc:'Private-sector employment share and employer firm ownership rates by race.', onRun:runWF3,
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf3-geo','Nebraska statewide')} onChange={e=>{setInp('wf3-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+    { id:'wf4', domain:'workforce_development', badge:'WF-4', color:'ec', title:'Economic Participation Barriers', desc:'SNAP enrollment, poverty rate, and wage parity score — barriers to workforce entry by race.', onRun:runWF4,
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf4-geo','Nebraska statewide')} onChange={e=>{setInp('wf4-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+    { id:'wf5', domain:'workforce_development', badge:'WF-5', color:'ec', title:'Workforce Development Needs Statement', desc:'Auto-generate a data-driven workforce development needs statement for grant applications or program design.', onRun:runWF5,
+      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf5-geo','Nebraska statewide')} onChange={e=>{setInp('wf5-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'ed1', domain:'education', badge:'ED-1', color:'ph', title:'Educational Attainment Gap', desc:"Bachelor's degree attainment, HS diploma rates, and graduation by race.", onRun:runED1, inputs:null },
     { id:'ed2', domain:'education', badge:'ED-2', color:'ph', title:'Graduation Rate Progress', desc:'4-year graduation rate by race vs HP2030 AH-R01 target (90%) — gap and annual increase needed.', onRun:runED2, inputs:null },
     { id:'ed3', domain:'education', badge:'ED-3', color:'ph', title:'Education Access by Location', desc:'Graduation rate, degree attainment, and broadband access by race for selected geography.', onRun:runED3, inputs:null },

@@ -56,9 +56,9 @@ type DomainStatus = 'active' | 'partial' | 'coming_soon';
 const ANALYZE_DOMAINS: { slug: string; label: string; desc: string; status: DomainStatus }[] = [
   { slug: 'health',            label: 'Health',                desc: 'Health outcomes, insurance, and mortality disparities',       status: 'active' },
   { slug: 'education',         label: 'Education',             desc: 'Academic attainment, graduation, and achievement gaps',       status: 'active' },
-  { slug: 'employment',        label: 'Workforce',             desc: 'Employment, wages, and labor market disparities',             status: 'active' },
+  { slug: 'employment',        label: 'Employment',            desc: 'Employment, wages, and labor market disparities',             status: 'active' },
   { slug: 'housing',           label: 'Housing',               desc: 'Homeownership, mortgage denial, and housing instability',     status: 'active' },
-  { slug: 'justice',           label: 'Criminal Justice',      desc: 'Incarceration, juvenile justice, and policing disparities',   status: 'active' },
+  { slug: 'justice',           label: 'Justice',               desc: 'Incarceration, juvenile justice, and policing disparities',   status: 'active' },
   { slug: 'economics',         label: 'Economics',             desc: 'Income inequality, poverty, and economic mobility',           status: 'active' },
   { slug: 'social-services',   label: 'Social Services',       desc: 'Public assistance, SNAP enrollment, and food security',      status: 'active' },
   { slug: 'civic',             label: 'Civic Engagement',      desc: 'Voter registration, turnout, and political representation',   status: 'active' },
@@ -68,10 +68,10 @@ const ANALYZE_DOMAINS: { slug: string; label: string; desc: string; status: Doma
   { slug: 'health-insurance',      label: 'Health Insurance',       desc: 'Uninsured rates and healthcare access disparities by race',               status: 'partial' },
   { slug: 'workforce-development', label: 'Workforce Development',  desc: 'Job training outcomes, wages, and employment programs by race',           status: 'partial' },
   { slug: 'child-family-welfare',  label: 'Child & Family Welfare', desc: 'Child wellbeing, family support, poverty, and welfare access by race',    status: 'partial' },
-  { slug: 'forecasting',           label: 'Forecasting',            desc: 'Predictive equity analysis and trend modeling',                            status: 'coming_soon' },
-  { slug: 'civic-expansion',       label: 'Civic Expansion',        desc: 'Community organizing and civic capacity building',                         status: 'coming_soon' },
-  { slug: 'geographic-spatial',    label: 'Geographic & Spatial',   desc: 'Spatial analysis and mapping of equity indicators',                        status: 'coming_soon' },
-  { slug: 'policy-legislation',    label: 'Policy & Legislation',   desc: 'Policy impact analysis and legislative tracking',                          status: 'coming_soon' },
+  { slug: 'forecasting',           label: 'Forecasting',            desc: 'Predictive equity analysis and trend modeling',                            status: 'active' },
+  { slug: 'civic-expansion',       label: 'Civic Expansion',        desc: 'Community organizing and civic capacity building',                         status: 'active' },
+  { slug: 'geographic-spatial',    label: 'Geographic & Spatial',   desc: 'Spatial analysis and mapping of equity indicators',                        status: 'active' },
+  { slug: 'policy-legislation',    label: 'Policy & Legislation',   desc: 'Policy impact analysis and legislative tracking',                          status: 'active' },
 ];
 
 const RACETH_MAP: Record<string, string> = { '00': 'ne_state_avg', '01': 'white', '02': 'black', '03': 'hispanic', '04': 'asian', '05': 'aian', '06': 'nhpi', '07': 'multiracial' };

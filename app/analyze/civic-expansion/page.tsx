@@ -83,11 +83,11 @@ export default function AnalyzeCivicExpansionPage() {
         <div className="page-header__inner">
           <h1>Civic Expansion Analysis</h1>
           <p className="page-header__lead">
-            Civic engagement and expansion data for Nebraska are being prepared. Use the indicators below to explore current equity data.
+            Explore voter registration gaps, political representation, civic participation, and civic infrastructure data for Nebraska by race and ethnicity.
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="legal" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="civic" />
     </main>
   );
 }

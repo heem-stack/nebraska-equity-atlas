@@ -59,6 +59,14 @@ a:hover {
   color: var(--g-primary-dark);
 }
 
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--g-accent-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 h1, h2, h3, h4, h5, h6 {
   margin: 0 0 var(--space-4) 0;
   font-family: var(--font-body);
