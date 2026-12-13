@@ -13,7 +13,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 export const metadata: Metadata = {
   title: 'Nebraska Environmental Health Disparities by Race — Food Access & Community Burden Data',
   description:
-    'Free data on environmental health disparities in Nebraska by race: food access deserts, environmental hazards, and community health burdens. Compare Black, White, Hispanic, and other racial groups across Nebraska.',
+    'Free data on environmental health disparities in Nebraska by race: food access deserts, environmental hazards, and community health burdens. Compare racial and ethnic groups across Nebraska.',
   keywords: [
     'Nebraska environmental health by race',
     'Nebraska food access desert by race',

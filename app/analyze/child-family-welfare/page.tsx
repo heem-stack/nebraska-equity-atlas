@@ -13,7 +13,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 export const metadata: Metadata = {
   title: 'Nebraska Child & Family Welfare Disparities by Race — Foster Care, Child Poverty & Family Data',
   description:
-    'Free data on child and family welfare disparities in Nebraska by race: foster care rates, child poverty, family support, and child wellbeing gaps. Compare Black, White, Hispanic, and other racial groups using AECF and ACS data.',
+    'Free data on child and family welfare disparities in Nebraska by race: foster care rates, child poverty, family support, and child wellbeing gaps. Compare racial and ethnic groups across Nebraska using AECF and ACS data.',
   keywords: [
     'Nebraska child welfare by race',
     'Nebraska foster care disparities',

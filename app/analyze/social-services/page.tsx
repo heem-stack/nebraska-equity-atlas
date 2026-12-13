@@ -13,7 +13,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 export const metadata: Metadata = {
   title: 'Nebraska Social Services Disparities by Race — Poverty & Safety Net Data',
   description:
-    'Free data on racial social services disparities in Nebraska: poverty rates, SNAP enrollment, housing instability, food insecurity, and public assistance access by race. Compare Black, White, Hispanic, and Native American outcomes across Nebraska geographies.',
+    'Free data on racial social services disparities in Nebraska: poverty rates, SNAP enrollment, housing instability, food insecurity, and public assistance access by race. Compare all racial and ethnic group outcomes across Nebraska geographies.',
   keywords: [
     'Nebraska social services disparities by race',
     'Nebraska poverty rate by race',

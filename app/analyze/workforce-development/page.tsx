@@ -13,7 +13,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 export const metadata: Metadata = {
   title: 'Nebraska Workforce Development Disparities by Race — Jobs, Training & Employment Data',
   description:
-    'Free data on workforce development disparities in Nebraska by race: job training participation, employment programs, and economic mobility gaps. Compare Black, White, Hispanic, and other racial groups using NSWERS and BLS data.',
+    'Free data on workforce development disparities in Nebraska by race: job training participation, employment programs, and economic mobility gaps. Compare all racial and ethnic groups using NSWERS and BLS data.',
   keywords: [
     'Nebraska workforce development by race',
     'Nebraska job training disparities',

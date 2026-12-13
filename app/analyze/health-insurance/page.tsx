@@ -13,7 +13,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 export const metadata: Metadata = {
   title: 'Nebraska Health Insurance Disparities by Race — Uninsured Rate & Coverage Data',
   description:
-    'Free data on health insurance disparities in Nebraska by race: uninsured rates, Medicaid enrollment, and healthcare access gaps. Compare Black, White, Hispanic, and other racial groups using SAHIE and ACS data.',
+    'Free data on health insurance disparities in Nebraska by race: uninsured rates, Medicaid enrollment, and healthcare access gaps. Compare all racial and ethnic groups using SAHIE and ACS data.',
   keywords: [
     'Nebraska uninsured rate by race',
     'Nebraska health insurance disparities',

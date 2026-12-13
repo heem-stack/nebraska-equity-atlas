@@ -14,7 +14,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 export const metadata: Metadata = {
   title: 'Nebraska Economic Disparities by Race — Income & Poverty Data',
   description:
-    'Free data on racial economic disparities in Nebraska: household income, poverty rates, wealth gaps, unemployment, and financial hardship by race. Compare Black, White, Hispanic, and Native American economic outcomes across Nebraska geographies.',
+    'Free data on racial economic disparities in Nebraska: household income, poverty rates, wealth gaps, unemployment, and financial hardship by race. Compare all racial and ethnic group economic outcomes across Nebraska geographies.',
   keywords: [
     'Nebraska economic disparities by race',
     'Nebraska income inequality by race',
