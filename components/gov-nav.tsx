@@ -13,6 +13,7 @@ const TABS = [
   { label: 'Budget', href: '/budget' },
   { label: 'Legislation', href: '/legislation' },
   { label: 'Grant Builder', href: '/grant-builder' },
+  { label: 'CNA Builder', href: '/cna' },
   { label: 'Help', href: '/help' },
 ];
 
