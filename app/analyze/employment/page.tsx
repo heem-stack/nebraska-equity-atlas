@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'Free data on racial economic disparities in Nebraska: median household income, unemployment rates, poverty rates, business formation, and credit access gaps. Compare Black, White, Hispanic, and other racial groups across Nebraska geographies.',
   keywords: [
     'Nebraska economic disparities by race',
-    'Nebraska income disparity Black White',
+    'Nebraska income disparity by race',
     'Nebraska unemployment rate by race',
     'Black Nebraska economic data',
     'Nebraska poverty rate by race',

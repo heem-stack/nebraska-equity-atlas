@@ -22,19 +22,19 @@ export default function StatTiles() {
   const tiles = [
     poverty && {
       value: `${poverty.rate_ratio.toFixed(1)}×`,
-      label: `Black Nebraskans are ${poverty.rate_ratio.toFixed(1)}× more likely to live in poverty than white Nebraskans`,
+      label: `Black Nebraskans are ${poverty.rate_ratio.toFixed(1)}× more likely to live in poverty than the statewide average`,
     },
     homeownership && {
       value: `${Math.round(homeownership.white - homeownership.black)}pp`,
-      label: `${Math.round(homeownership.white - homeownership.black)}pp homeownership gap between Black and white Nebraskans`,
+      label: `${Math.round(homeownership.white - homeownership.black)}pp homeownership gap for Black Nebraskans vs statewide rate`,
     },
     income && {
       value: `${Math.round(income.rate_ratio * 100)}¢/$1`,
-      label: `Black families earn ${Math.round(income.rate_ratio * 100)}¢/$1 compared to white Nebraska families`,
+      label: `Black families earn ${Math.round(income.rate_ratio * 100)}¢/$1 compared to the Nebraska median`,
     },
     unemployment && {
       value: `${unemployment.rate_ratio.toFixed(1)}×`,
-      label: `Black Nebraskans face ${unemployment.rate_ratio.toFixed(1)}× higher unemployment rates than white Nebraskans`,
+      label: `Black Nebraskans face ${unemployment.rate_ratio.toFixed(1)}× higher unemployment rates than the statewide average`,
     },
   ].filter(Boolean) as { value: string; label: string }[];
 

@@ -669,7 +669,7 @@ export default function GrantBuilderClient({
     const prog = GRANT_PROGRAMS.find((p) => p.key === program)?.label ?? 'Grant';
     const loc = resolvedCity ? `${resolvedCity} (${resolvedZip})` : resolvedZip || 'Nebraska';
     const rows: string[][] = [
-      ['Indicator', 'Black/AA Value', 'White (NH) Value', 'Rate Ratio', 'Vintage', 'Source'],
+      ['Indicator', 'Focal Race Value', 'Reference Race Value', 'Rate Ratio', 'Vintage', 'Source'],
     ];
     for (const g of topGaps) {
       rows.push([

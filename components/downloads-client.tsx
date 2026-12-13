@@ -910,7 +910,7 @@ export default function DownloadsClient() {
             <span style={{ fontSize: '1.25rem' }}>📊</span>
             <div style={{ flex: 1 }}>
               <strong>canonical_extended_allrace.json</strong> — All-race statewide canonical indicators
-              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Black/White/Hispanic/Asian/AIAN statewide values · Best for disparity analysis</div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Multi-race statewide values (Black, White, Hispanic, Asian, AIAN) · Best for disparity analysis</div>
             </div>
             <a href="/data/canonical_extended_allrace.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
@@ -942,7 +942,7 @@ export default function DownloadsClient() {
             <span style={{ fontSize: '1.25rem' }}>📍</span>
             <div style={{ flex: 1 }}>
               <strong>equity_gap_by_zcta.json</strong> — Composite equity gap scores by ZIP code
-              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Black–White equity gap composite per ZCTA · Best for grant/policy mapping</div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Racial equity gap composite per ZCTA · Best for grant/policy mapping</div>
             </div>
             <a href="/data/equity_gap_by_zcta.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>

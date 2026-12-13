@@ -2313,7 +2313,7 @@ export default function ResultsClient({
       {/* ── Summary cards ── */}
       <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
         <div style={cardSt}>
-          <div style={cardLblSt}>Black–White Gap</div>
+          <div style={cardLblSt}>Equity Gap</div>
           <div style={{ ...bigNum, color: gapColor }}>{gapScore != null ? gapScore : '—'}</div>
           <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
             {gapLabel}

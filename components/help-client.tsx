@@ -24,7 +24,7 @@ const FAQS: FAQ[] = [
   {
     category: 'search',
     q: 'Can I filter results by race or ethnicity group?',
-    a: 'Yes. On the Results page, use the race/ethnicity filter in the sidebar to compare outcomes for Black or African American, Hispanic or Latino, American Indian and Alaska Native, Asian, and other groups. All comparisons are shown against the White non-Hispanic population rate.',
+    a: 'Yes. On the Results page, use the race/ethnicity filter in the sidebar to compare outcomes for Black or African American, Hispanic or Latino, American Indian and Alaska Native, Asian, and other groups. You can select any group as the focal or reference population for comparison.',
   },
   {
     category: 'search',
@@ -64,7 +64,7 @@ const FAQS: FAQ[] = [
   {
     category: 'analyze',
     q: 'How is the composite equity gap score calculated?',
-    a: 'The composite score averages the absolute percentage-point gaps between a target population and the White (non-Hispanic) population across all available indicators in a domain. For example, if Black residents have a poverty rate 10 points above the White rate and a graduation rate 8 points below the White rate, the composite gap for those two indicators is 9 points. The score is intended as a summary signal, not a precise index.',
+    a: 'The composite score averages the absolute percentage-point gaps between a focal population and a reference population across all available indicators in a domain. For example, if the focal group has a poverty rate 10 points above the reference group rate and a graduation rate 8 points below, the composite gap for those two indicators is 9 points. The score is intended as a summary signal, not a precise index.',
   },
   {
     category: 'analyze',

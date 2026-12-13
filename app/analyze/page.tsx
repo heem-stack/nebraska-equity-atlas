@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     'racial disparity analysis Nebraska',
     'Nebraska equity indicators by race',
     'Nebraska race outcome comparison',
-    'Black White disparity Nebraska',
+    'Nebraska race disparity comparison',
   ],
   openGraph: {
     title: 'Analyze Nebraska Race & Equity Gaps',
@@ -103,7 +103,7 @@ const analyzeDatasetLd = datasetJsonLd({
     'Nebraska racial equity analysis',
     'Nebraska equity gap data',
     'racial disparity analysis Nebraska',
-    'Black White disparity Nebraska',
+    'Nebraska racial equity gap analysis',
     'Nebraska race outcome comparison',
     'Nebraska equity indicators by race',
   ],

@@ -791,7 +791,7 @@ export default function LegislationClient({
                 </>
               )}
               <span style={{ marginLeft: 'auto', fontSize: '0.72rem', opacity: 0.7 }}>
-                Index = percentile rank of median symmetric rate ratio across races vs. white · ACS 2022 economic indicators
+                Index = percentile rank of median symmetric rate ratio across racial groups vs. reference · ACS 2022 economic indicators
               </span>
             </div>
 
