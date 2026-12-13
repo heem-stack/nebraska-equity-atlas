@@ -682,6 +682,7 @@ export default function GrantBuilderClient({
           r.race_group === hp2030PrimaryKey,
       );
       const blackVal = matchRow?.value ?? null;
+      if (blackVal === null) continue;
       const targetMet =
         entry.direction === 'decrease'
           ? blackVal <= entry.target
