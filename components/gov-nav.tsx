@@ -10,6 +10,7 @@ const TABS = [
   { label: 'Results', href: '/results' },
   { label: 'Downloads', href: '/downloads' },
   { label: 'Analyze', href: '/analyze' },
+  { label: 'Budget', href: '/budget' },
   { label: 'Legislation', href: '/legislation' },
   { label: 'Grant Builder', href: '/grant-builder' },
   { label: 'Help', href: '/help' },
