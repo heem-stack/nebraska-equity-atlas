@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 
@@ -15,7 +15,7 @@ const TABS = [
   { label: 'Help', href: '/help' },
 ];
 
-export default function GovNav() {
+function GovNavContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -106,5 +106,13 @@ export default function GovNav() {
         )}
       </nav>
     </>
+  );
+}
+
+export default function GovNav() {
+  return (
+    <Suspense fallback={null}>
+      <GovNavContent />
+    </Suspense>
   );
 }
