@@ -65,9 +65,9 @@ function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
     const w = grp.find(r => { const c = getCode(r); return c === 'W' || c === 'WNH' || c === 'WHI' || c === 'W_NH' || c === 'white' || (typeof c === 'string' && c.startsWith('White') && !c.includes('Not')); });
     const h = grp.find(r => { const c = getCode(r); return c === 'H' || c === 'HIS' || c === 'Hispanic or Latino' || c === 'hispanic' || c === 'Hispanic (any race)' || c === 'Hispanic/Latino' || c === 'Hispanic' || c === 'Hispanic or Latino (any race)'; });
     const a = grp.find(r => { const c = getCode(r); return c === 'A' || c === 'ASI' || c === 'asian' || c === 'Asian alone' || c === 'Asian'; });
-    const n = grp.find(r => { const c = getCode(r); return c === 'AIA' || c === 'AIAN' || c === 'American Indian or Alaska Native' || c === 'aian' || c === 'American Indian and Alaska Native alone' || c === 'American Indian and Alaska Native' || c === 'American Indian/Alaska Native alone' || c === 'American Indian / Alaska Native alone' || c === 'American Indian / Alaska Native'; });
+    const n = grp.find(r => { const c = getCode(r); return c === 'AIA' || c === 'AIAN' || c === 'American Indian or Alaska Native' || c === 'aian' || c === 'American Indian and Alaska Native alone' || c === 'American Indian and Alaska Native' || c === 'American Indian/Alaska Native alone' || c === 'American Indian / Alaska Native alone' || c === 'American Indian / Alaska Native' || c === 'Native American' || c === 'American Indian'; });
     const p = grp.find(r => { const c = getCode(r); return c === 'NHP' || c === 'NHPI' || c === 'nhpi' || c === 'Native Hawaiian and Other Pacific Islander alone' || c === 'Native Hawaiian and Other Pacific Islander' || c === 'Native Hawaiian / Pacific Islander alone' || c === 'Native Hawaiian/Pacific Islander'; });
-    const m = grp.find(r => { const c = getCode(r); return c === 'MUL' || c === 'TOM' || c === 'Two or more races' || c === 'Two or More Races' || c === 'multiracial' || c === 'Multiracial' || c === 'Two or more races alone'; });
+    const m = grp.find(r => { const c = getCode(r); return c === 'MUL' || c === 'TOM' || c === 'Two or more races' || c === 'Two or More Races' || c === 'multiracial' || c === 'Multiracial' || c === 'Two or more races alone' || c === 'Other/Two+ races'; });
     const oth = grp.find(r => { const c = getCode(r); return c === 'O' || c === 'OTH' || c === 'OTHER' || c === 'other' || c === 'Other' || c === 'Some other race alone' || c === 'Other race'; });
     const tot = grp.find(r => { const c = getCode(r); return c === 'TOT' || c === 'total' || c === 'Total' || c === 'Nebraska State Average' || c === 'NE State Average' || c === 'All' || c === 'All races'; });
     const yr = (grp[0] as unknown as { vintage_year?: number }).vintage_year ?? grp[0].vintage_year ?? undefined;
@@ -200,6 +200,11 @@ const RACE_CODE_TO_LABEL: Record<string, string> = {
   'Multiple races': 'Multiracial',
   'Native Hawaiian / Pacific Islander': 'NHPI', 'Native Hawaiian / Pacific Islander alone': 'NHPI',
   'Asian + Pacific Islander': 'Asian', 'AAPI': 'Asian',
+  'Native American': 'AIAN', 'American Indian': 'AIAN',
+  'Other/Two+ races': 'Multiracial',
+  'American Indian/Alaska Native alone': 'AIAN',
+  'Asian + NHPI': 'Asian',
+  'Hispanic or Latino (any race)': 'Hispanic',
   'TOT': 'NE State Avg', 'total': 'NE State Avg', 'ne_state_avg': 'NE State Avg',
   'Nebraska State Average': 'NE State Avg', 'NE State Average': 'NE State Avg', 'Total': 'NE State Avg', 'TOTAL': 'NE State Avg',
   I: 'AIAN', M: 'Multiracial', P: 'NHPI', ALL: 'NE State Avg', POC: 'People of Color',
@@ -278,8 +283,9 @@ const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
   cj1: { id: 'social_justice.juvenile_placement_race_share', label: 'Juvenile Placement Share by Race (%)', unit: '%' },
   cj2: { id: 'social_justice.jail_booking_race_share', label: 'Jail Booking Share by Race (%)', unit: '%' },
   cj3: { id: 'social_justice.nibrs_arrestees_share_race', label: 'Arrestees Share by Race (NIBRS, %)', unit: '%' },
-  cj4: { id: 'social_justice.juvenile_placement_race_share', label: 'Juvenile Placement Share by Race (%)', unit: '%' },
   cj5: { id: 'social_justice.juvenile_placement_race_share', label: 'Juvenile Placement Share by Race (%)', unit: '%' },
+  bb1: { id: 'acs5_2024.broadband_subscription', label: 'Broadband Subscription Rate (%)', unit: '%' },
+  tr1: { id: 'acs5_2024.public_transit_commute', label: 'Public Transit Commute Rate (%)', unit: '%' },
   // Forecasting
   fc1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   fc2: { id: 'acs5_2024.uninsured', label: 'Uninsured Rate (%)', unit: '%', hp2030Key: 'health.acs_ne_uninsured_black_vs_white_nh_2023' },
@@ -1112,6 +1118,44 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     ));
   }
 
+  // -- BB-1: Broadband Access Equity -------------------------------------------
+  function runBB1() {
+    const bb = cv('acs5_2024.broadband_subscription');
+    if (!bb) { out('bb1', '<span class="out-placeholder">Data not yet available.</span>'); return; }
+    const bbF = getGroupValue(bb, focusRace) ?? 0;
+    const bbC = getGroupValue(bb, compareRace) ?? 0;
+    const bbN = bb.ne_state_avg;
+    const rr = bbC > 0 ? bbF / bbC : null;
+    out('bb1', wrap(
+      row(bbF < 70 ? 'flag-red' : bbF < 80 ? 'flag-gold' : '', `${fLabel} Broadband Subscription Rate`, `${fmt(bbF)}%`),
+      row('', `${cLabel} Broadband Subscription Rate`, `${fmt(bbC)}%`),
+      bbN != null ? row('', 'Nebraska State Average', `${fmt(bbN)}%`) : '',
+      rr != null ? row(rr < 0.95 ? 'flag-red' : '', `Subscription Rate Ratio (${fLabel}/${cLabel})`, `${fmt(rr, 2)}x — ${rr < 0.95 ? 'Digital access disparity present' : 'Near parity'}`) : '',
+      bbF > 0 && bbC > 0 ? row('flag-gold', 'Absolute Gap', absGap(bbF, bbC, '%') + ` — ${fLabel} vs ${cLabel}`) : '',
+      row('', 'Policy Context', 'Broadband gaps limit remote work, telehealth, and educational access in underserved communities'),
+      cite('Source: ACS 5-Year 2024 (Table B28009); U.S. Census Bureau.'),
+    ));
+  }
+
+  // -- TR-1: Public Transit Access Equity ---------------------------------------
+  function runTR1() {
+    const tr = cv('acs5_2024.public_transit_commute');
+    if (!tr) { out('tr1', '<span class="out-placeholder">Data not yet available.</span>'); return; }
+    const trF = getGroupValue(tr, focusRace) ?? 0;
+    const trC = getGroupValue(tr, compareRace) ?? 0;
+    const trN = tr.ne_state_avg;
+    const rr = trC > 0 ? trF / trC : null;
+    out('tr1', wrap(
+      row('', `${fLabel} Public Transit Commute Rate`, `${fmt(trF)}%`),
+      row('', `${cLabel} Public Transit Commute Rate`, `${fmt(trC)}%`),
+      trN != null ? row('', 'Nebraska State Average', `${fmt(trN)}%`) : '',
+      rr != null ? row(rr > 1.2 ? 'flag-gold' : '', `Transit Use Ratio (${fLabel}/${cLabel})`, `${fmt(rr, 2)}x — ${rr > 1.2 ? `${fLabel} commuters more transit-dependent` : 'Similar transit use rates'}`) : '',
+      trF > 0 && trC > 0 ? row('', 'Absolute Gap', absGap(trF, trC, '%') + ` — ${fLabel} vs ${cLabel} transit commute rate`) : '',
+      row('', 'Policy Context', 'Higher transit dependency signals infrastructure gaps — lower car ownership rates and limited transit routes in rural NE affect access to employment and services'),
+      cite('Source: ACS 5-Year 2024 (Table B08301); U.S. Census Bureau.'),
+    ));
+  }
+
   // -- EC-1: Income Inequality Decomposition ---------------------------------
   function runEC1() {
     const geo = inp('ec1-geo', 'Nebraska statewide');
@@ -1518,10 +1562,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCJ1() {
     const jj = cv('social_justice.juvenile_placement_race_share');
     if (!jj) { out('cj1', '<span class="out-placeholder">Data not yet available.</span>'); return; }
-    const popShareD1 = cv('DEM001');
-    const popSharePct1 = popShareD1
-      ? `${fmt((getGroupValue(popShareD1, focusRace) ?? 0) * 100, 1)}%`
-      : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct1 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     out('cj1', wrap(
       row('flag-red', 'Juvenile Placement Share', dynCmpStr(jj) + ` — vs ~${popSharePct1} NE state population`),
       row('flag-red', `Representation Ratio (${fLabel}/${cLabel})`, `${fmt(jj.rr, 2)}x ? ${(jj.rr ?? 1) > 2 ? 'HIGH DISPARITY' : 'MODERATE DISPARITY'}`),
@@ -1537,10 +1578,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const veraRaw2 = cv('social_justice.vera_ne_jail_population_black_vs_white');
     const jailV2 = cv('jail_rate_vera');
     const vera = veraRaw2 ?? (jailV2?.rr != null ? { black: jailV2.rr, white: 1 as number | null, rr: jailV2.rr, focal: jailV2.rr, ref: 1 as number | null } : null);
-    const popShareD2b = cv('DEM001');
-    const popSharePct2b = popShareD2b
-      ? `${fmt((getGroupValue(popShareD2b, focusRace) ?? 0) * 100, 1)}%`
-      : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct2b = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     out('cj2', wrap(
       jail
         ? row('flag-red', `${fLabel} Jail Booking Share`, `${fmt(getGroupValue(jail, focusRace) ?? 0)}% — disproportionate to ~${popSharePct2b} state population`)
@@ -1559,10 +1597,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const victims = cv('social_justice.nibrs_victims_share_race');
     const offenders = cv('social_justice.nibrs_offenders_share_race');
     const arrestees = cv('social_justice.nibrs_arrestees_share_race');
-    const popShareD3 = cv('DEM001');
-    const popSharePct3 = popShareD3
-      ? `${fmt((getGroupValue(popShareD3, focusRace) ?? 0) * 100, 1)}%`
-      : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct3 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     out('cj3', wrap(
       victims
         ? row('flag-red', `${fLabel} Crime Victimization Share (NIBRS)`, `${fmt(getGroupValue(victims, focusRace) ?? 0)}% — vs ~${popSharePct3} NE state population`)
@@ -1597,6 +1632,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       jj ? row('flag-red', 'Related: Juvenile Placement Ratio', `${fmt(jj.rr, 2)}x — same disparity pattern across all justice touchpoints`) : '',
       cite('Source: Nebraska Crime Commission Traffic Stop Report 2020; ACS 2019-2023.'),
     ));
+    setChartData(prev => ({ ...prev, cj4: [
+      { race_group: 'Black', rate: (cj4.black_disparity_min + cj4.black_disparity_max) / 2 },
+      { race_group: 'AIAN',  rate: (cj4.aian_disparity_min + cj4.aian_disparity_max) / 2 },
+      { race_group: 'White', rate: cj4.white_disparity },
+    ]}));
   }
 
   // -- CJ-5: Criminal Justice Needs Statement -------------------------------
@@ -1605,10 +1645,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const jail = cv('social_justice.jail_booking_race_share');
     const pov = cv('acs5_2024.poverty_rate');
     const unemp = cv('economics.unemployment_race_epi');
-    const popShareDcj5 = cv('DEM001');
-    const popSharePctCJ5 = popShareDcj5
-      ? `${fmt((getGroupValue(popShareDcj5, focusRace) ?? 0) * 100, 1)}`
-      : `${supplementalData['CP-1'].ne_black_population_share_pct}`;
+    const popSharePctCJ5 = `${supplementalData['CP-1'].ne_black_population_share_pct}`;
     const cj4s = supplementalData['CJ-4'];
     const cj4RaceDisp2: Record<string, { min: number; max: number }> = {
       black: { min: cj4s.black_disparity_min, max: cj4s.black_disparity_max },
@@ -2002,10 +2039,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCV5() {
     const isBlack = focusRace === 'black';
     const pov = cv('acs5_2024.poverty_rate');
-    const popShareD5 = cv('DEM001');
-    const popSharePct5 = popShareD5
-      ? `${fmt((getGroupValue(popShareD5, focusRace) ?? 0) * 100, 1)}%`
-      : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct5 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     const povStat = pov ? `a ${fmt(getGroupValue(pov, focusRace) ?? 0)}% poverty rate (${fmt(pov.rr, 1)}x the ${cLabel} rate)` : 'elevated poverty rates';
     const civicStats = isBlack
       ? `${fLabel} voter registration lags ${cLabel} registration by approximately 10 percentage points, and ${fLabel} Nebraskans represent less than 2% of public comment participants at legislative hearings.`
@@ -2332,6 +2366,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'cp4', domain:'construction', badge:'CP-4', color:'cp', title:'Section 3 Workforce Requirements', desc:'HUD Section 3 trigger analysis and local hire requirement calculation.', onRun:runCP4,
       inputs: <div className="az-field"><label>Project Amount ($)</label><input type="text" value={inp('cp4-amt','500000')} onChange={e=>setInp('cp4-amt',e.target.value)} style={{width:'120px'}} /></div> },
     { id:'cp5', domain:'construction', badge:'CP-5', color:'cp', title:'Community Benefit Tracker', desc:'Project baseline metrics: poverty, income gap, living wage deficit.', onRun:runCP5, inputs:null },
+    { id:'bb1', domain:'infrastructure', badge:'BB-1', color:'cp', title:'Broadband Access Equity', desc:'Broadband subscription rates by race — digital divide analysis across Nebraska.', onRun:runBB1, inputs:null },
+    { id:'tr1', domain:'infrastructure', badge:'TR-1', color:'cp', title:'Public Transit Access Equity', desc:'Public transit commute rates by race — transportation access disparity analysis.', onRun:runTR1, inputs:null },
     { id:'ec1', domain:'economics', badge:'EC-1', color:'ec', title:'Income Inequality Decomposition', desc:'Income and poverty gap by race with per capita breakdown.', onRun:runEC1,
       inputs: <div className="az-field"><label>Geography</label><select value={inp('ec1-geo','Nebraska statewide')} onChange={e=>{setInp('ec1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'ec2', domain:'economics', badge:'EC-2', color:'ec', title:'Labor Market Discrimination Index', desc:'Unemployment ratio and occupational concentration — structural barriers.', onRun:runEC2,

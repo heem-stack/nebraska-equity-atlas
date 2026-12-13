@@ -773,6 +773,11 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     // rateRatio and gapTier for these measures.
     const ABSOLUTE_COUNT_MEASURES = new Set(['mean_employment', 'employment_count', 'emp_count', 'total_employment']);
     if (ABSOLUTE_COUNT_MEASURES.has(ref.measure ?? '')) rateRatio = null;
+    // BUG-R3b: population count indicators (total_population, pep_population) are absolute
+    // headcounts — a large county will always have a bigger number. Suppress rate ratios.
+    if (rateRatio != null && /(total_population|acs_total_pop|pep_population|population_count)/i.test(ref.indicator_id ?? '')) {
+      rateRatio = null;
+    }
     // BUG-R3: wage indicators can include worker-count rows (e.g. nWorkers) alongside
     // dollar-amount rows. Count-based values produce absurd rate ratios (e.g. 53×) for
     // large-county totals vs small-county totals — suppress rate ratios for these.

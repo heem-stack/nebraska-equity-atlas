@@ -67,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Civic Expansion by Race',
-  description: 'Racial civic engagement and expansion data for Nebraska — data coming soon.',
+  description: 'Racial civic engagement and expansion data for Nebraska — voter registration, legislative representation, civic participation, and institutional infrastructure gaps by race.',
   url: 'https://neequityatlas.com/analyze/civic-expansion',
   keywords: ['Nebraska civic engagement', 'civic expansion Nebraska'],
   domain: 'Civic Expansion',

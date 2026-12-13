@@ -92,10 +92,7 @@ export default function AnalyzeInfrastructurePage() {
           </p>
         </div>
       </header>
-      <div className="page-notice" style={{background:'var(--color-bg-secondary,#F0F4F8)',border:'1px solid var(--color-border,#D0D7DE)',borderLeft:'4px solid var(--color-brand,#0071BC)',borderRadius:'4px',padding:'10px 16px',margin:'0 0 12px',fontSize:'0.875rem',lineHeight:'1.5'}}>
-        <strong>These tools assess construction project equity</strong> — contractor participation, DBE goal-setting, prevailing wages, Section 3 workforce requirements, and community benefit tracking.
-      </div>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="construction" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="infrastructure" />
     </main>
   );
 }

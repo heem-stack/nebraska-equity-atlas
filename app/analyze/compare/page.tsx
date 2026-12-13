@@ -1,5 +1,6 @@
 ﻿import type { IndicatorRow } from '@/lib/types';
 import countyAllraceData from '@/public/data/geo_indicators_county_allrace.json';
+import cityData from '@/public/data/geo_indicators_city.json';
 import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
 import Breadcrumb from '@/components/breadcrumb';
 import CompareClient from './compare-client';
@@ -53,6 +54,22 @@ type RawCountyRow = {
   vintage: string;
 };
 
+type RawCityRow = {
+  indicator_id: string;
+  domain: string;
+  geography_id: string;
+  geography_level: string;
+  geography_name: string;
+  race_group: string;
+  value: number | null;
+  year: number;
+  unit: string;
+  suppressed: boolean;
+  source: string;
+  label: string;
+  raceth_label: string;
+};
+
 const RACETH_TO_GROUP: Record<string, string> = {
   black: 'black',
   white: 'white',
@@ -64,7 +81,7 @@ const RACETH_TO_GROUP: Record<string, string> = {
   total: 'all',
 };
 
-// Normalize IPUMS/Census GEOID to 5-digit FIPS (e.g., "0500000US31055" â†’ "31055")
+// Normalize IPUMS/Census GEOID to 5-digit FIPS (e.g., "0500000US31055" → "31055")
 function normalizeToFips(code: string): string {
   if (/^\d{5}$/.test(code)) return code;
   const m = code.match(/US(\d{5})$/);
@@ -74,7 +91,7 @@ function normalizeToFips(code: string): string {
   return code;
 }
 
-const ALL_ROWS: IndicatorRow[] = (countyAllraceData as unknown as RawCountyRow[]).map((r) => ({
+const COUNTY_ROWS: IndicatorRow[] = (countyAllraceData as unknown as RawCountyRow[]).map((r) => ({
   indicator_id: r.indicator_id,
   domain: r.domain,
   geography_id: normalizeToFips(r.geo_code_long),
@@ -88,8 +105,26 @@ const ALL_ROWS: IndicatorRow[] = (countyAllraceData as unknown as RawCountyRow[]
   geography_level: r.geo_type,
 }));
 
+const CITY_ROWS: IndicatorRow[] = (cityData as unknown as RawCityRow[])
+  .filter((r) => !r.suppressed)
+  .map((r) => ({
+    indicator_id: r.indicator_id,
+    domain: r.domain,
+    geography_id: r.geography_id,
+    race_group: RACETH_TO_GROUP[r.race_group] ?? r.race_group,
+    race_code: r.race_group,
+    race_label: r.raceth_label,
+    value: r.value,
+    year: r.year,
+    label: r.label,
+    geography_level: r.geography_level,
+  }));
+
+const ALL_ROWS: IndicatorRow[] = [...COUNTY_ROWS, ...CITY_ROWS];
+
 // Build geography name lookup: seed from geo_crosswalk.json, then override with
-// GEO_NAME from the county data (which already has "Douglas County, NE" format).
+// GEO_NAME from the county data (which already has "Douglas County, NE" format),
+// then add city names.
 type CrosswalkEntry = { geography_id: string; geography_type: string; name: string };
 const GEO_NAMES: Record<string, string> = {};
 for (const entry of geoCrosswalkData as unknown as CrosswalkEntry[]) {
@@ -102,6 +137,11 @@ for (const entry of geoCrosswalkData as unknown as CrosswalkEntry[]) {
 for (const r of countyAllraceData as unknown as RawCountyRow[]) {
   if (r.geo_code_long && r.GEO_NAME) {
     GEO_NAMES[normalizeToFips(r.geo_code_long)] = r.GEO_NAME;
+  }
+}
+for (const r of cityData as unknown as RawCityRow[]) {
+  if (r.geography_id && r.geography_name) {
+    GEO_NAMES[r.geography_id] = `${r.geography_name} (City)`;
   }
 }
 
@@ -141,7 +181,7 @@ export default function ComparePage() {
         <div className="page-header__inner">
           <h1>Compare Nebraska Geographies</h1>
           <p className="page-header__lead">
-            Select two geographies to view their equity indicator profiles side-by-side.
+            Select two geographies — counties or cities — to view their equity indicator profiles side-by-side.
           </p>
         </div>
       </header>

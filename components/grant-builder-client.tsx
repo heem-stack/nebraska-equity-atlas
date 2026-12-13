@@ -1723,7 +1723,7 @@ export default function GrantBuilderClient({
                           metadata: { location: resolvedCity || resolvedZip || 'Nebraska', generated: new Date().toISOString() },
                           features: topGaps.map((g) => ({
                             type: 'Feature',
-                            properties: { indicator: g.label, value: g.black, benchmark: g.white, gap: g.gap },
+                            properties: { indicator: g.label, black_rate: g.black, white_rate: g.white, rate_ratio: g.rate_ratio, domain: g.domain },
                             geometry: null,
                           })),
                         };

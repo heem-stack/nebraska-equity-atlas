@@ -37,8 +37,44 @@ function barColor(score: number): string {
   return '#1a4480';                 // near parity → navy
 }
 
-function shortenLabel(label: string, max = 28): string {
-  const s = label.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const DEM_LABELS: Record<string, string> = {
+  DEM001: 'White Population Share',
+  DEM002: 'Black Population Share',
+  DEM003: 'Hispanic Population Share',
+  DEM004: 'Asian Population Share',
+  DEM005: 'AIAN Population Share',
+};
+
+function cleanIndicatorId(id: string): string {
+  if (DEM_LABELS[id]) return DEM_LABELS[id];
+  // acs5_2024.poverty_rate → "Poverty Rate (ACS5 2024)"
+  const acsMatch = id.match(/^(acs5?_?\d{4})\.(.*)/);
+  if (acsMatch) {
+    const source = acsMatch[1].replace(/_/g, ' ').toUpperCase();
+    const metric = acsMatch[2]
+      .replace(/_s_/g, "'s ")
+      .replace(/_/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+    return `${metric} (${source})`;
+  }
+  // economics.hmda_home_purchase_denial → "HMDA Home Purchase Denial"
+  const domainDotMatch = id.match(/^[a-z_]+\.(.*)/);
+  if (domainDotMatch) {
+    return domainDotMatch[1].replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+  return id.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function humanLabel(raw: string): string {
+  if (!raw || raw === raw.match(/^[A-Z]{2,}\d+$/)?.input) {
+    return cleanIndicatorId(raw);
+  }
+  return raw;
+}
+
+function shortenLabel(label: string, indicatorId: string, max = 28): string {
+  const readable = humanLabel(label) || cleanIndicatorId(indicatorId);
+  const s = readable.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 }
 
@@ -100,7 +136,7 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
                 fontSize={10}
                 fill="#1b1b1b"
               >
-                {shortenLabel(item.label)}
+                {shortenLabel(item.label, item.indicator_id)}
               </text>
               {/* Bar */}
               <rect
@@ -158,7 +194,7 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
             maxWidth: 260,
           }}
         >
-          <div style={{ fontWeight: 700, marginBottom: 4 }}>{tooltip.item.label}</div>
+          <div style={{ fontWeight: 700, marginBottom: 4 }}>{humanLabel(tooltip.item.label) || cleanIndicatorId(tooltip.item.indicator_id)}</div>
           <div style={{ color: '#005ea2', marginBottom: 4 }}>Domain: {tooltip.item.domain}</div>
           <div style={{ marginBottom: 4 }}>Ref (NE State Avg): {tooltip.item.refValue?.toFixed(2)}</div>
           <div style={{ borderTop: '1px solid #dfe1e2', paddingTop: 4, marginBottom: 4 }}>
@@ -215,7 +251,7 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
             <tbody>
               {items.map((item) => (
                 <tr key={item.indicator_id}>
-                  <td style={{ padding: '2px 6px' }}>{item.label}</td>
+                  <td style={{ padding: '2px 6px' }}>{humanLabel(item.label) || cleanIndicatorId(item.indicator_id)}</td>
                   <td style={{ padding: '2px 6px' }}>{item.domain}</td>
                   <td style={{ padding: '2px 6px' }}>{item.refValue?.toFixed(2)}</td>
                   {NON_REF_RACES.map(r => (

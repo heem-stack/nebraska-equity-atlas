@@ -20,7 +20,7 @@ const RACES: Array<{ label: string; slug: string }> = [
 const ALL_RACE_SLUGS = RACES.map(r => r.slug);
 
 // S3: Full 13-domain taxonomy — ZIP Code Data and Other removed
-const CATEGORIES: Array<{ label: string; slug: string; comingSoon?: boolean }> = [
+const CATEGORIES: Array<{ label: string; slug: string }> = [
   { label: 'Education', slug: 'education' },
   { label: 'Health', slug: 'health' },
   { label: 'Economics', slug: 'economics' },
@@ -31,9 +31,9 @@ const CATEGORIES: Array<{ label: string; slug: string; comingSoon?: boolean }> =
   { label: 'Social Services', slug: 'social_services' },
   { label: 'Housing & Infrastructure', slug: 'housing' },
   { label: 'Criminal Justice', slug: 'criminal_justice' },
-  { label: 'Environmental Health', slug: 'environmental_health', comingSoon: true },
+  { label: 'Environmental Health', slug: 'environmental_health' },
   { label: 'Health Insurance', slug: 'health_insurance' },
-  { label: 'Child & Family Welfare', slug: 'child_family_welfare', comingSoon: true },
+  { label: 'Child & Family Welfare', slug: 'child_family_welfare' },
   { label: 'Policy & Legislation', slug: 'policy_legislation' },
 ];
 
@@ -399,22 +399,16 @@ export default function SearchSidebar() {
       {/* Categories — S3: 13 domains, S9: count badges */}
       <div className="sidebar-group">
         <div className="sidebar-group__title">Categories</div>
-        {CATEGORIES.map(({ label, slug, comingSoon }) => (
-          <label key={slug} className="sidebar-option" style={comingSoon ? { opacity: 0.55 } : undefined}>
+        {CATEGORIES.map(({ label, slug }) => (
+          <label key={slug} className="sidebar-option">
             <input
               type="checkbox"
-              checked={!comingSoon && domains.includes(slug)}
-              disabled={!!comingSoon}
-              onChange={e => { if (!comingSoon) { e.preventDefault(); toggleDomain(slug); } }}
+              checked={domains.includes(slug)}
+              onChange={e => { e.preventDefault(); toggleDomain(slug); }}
             />
             {label}
-            {comingSoon && (
-              <span style={{ marginLeft: '0.375rem', fontSize: '0.6875rem', color: '#71767a', fontStyle: 'italic' }}>
-                (Coming Soon)
-              </span>
-            )}
             {/* S9: indicator count badge */}
-            {!comingSoon && domainCounts[slug] != null && (
+            {domainCounts[slug] != null && (
               <span
                 style={{
                   marginLeft: '0.375rem',

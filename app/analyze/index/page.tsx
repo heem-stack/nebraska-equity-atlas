@@ -163,7 +163,12 @@ export default function EquityIndexPage() {
                             {ps.toFixed(1)}
                           </span>
                         ) : (
-                          <span style={{ color: '#71767a' }}>—</span>
+                          <span
+                            style={{ color: '#71767a', cursor: 'help', textDecoration: 'underline dotted' }}
+                            title="No indicators available for this race group in this domain"
+                          >
+                            —
+                          </span>
                         )}
                       </td>
                     );

@@ -51,27 +51,25 @@ type CanonicalItem = { indicator_id: string; domain?: string; label?: string; bl
 type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: CanonicalItem[] }>;
 type CityRaw = { geo_id: string; geography_name: string; indicator_id: string; domain: string; year: number; raceth: string; value: number; source: string; suppressed?: boolean };
 
-type DomainStatus = 'active' | 'partial' | 'coming_soon';
-
-const ANALYZE_DOMAINS: { slug: string; label: string; desc: string; status: DomainStatus }[] = [
-  { slug: 'health',            label: 'Health',                desc: 'Health outcomes, insurance, and mortality disparities',       status: 'active' },
-  { slug: 'education',         label: 'Education',             desc: 'Academic attainment, graduation, and achievement gaps',       status: 'active' },
-  { slug: 'employment',        label: 'Employment',            desc: 'Employment, wages, and labor market disparities',             status: 'active' },
-  { slug: 'housing',           label: 'Housing',               desc: 'Homeownership, mortgage denial, and housing instability',     status: 'active' },
-  { slug: 'justice',           label: 'Justice',               desc: 'Incarceration, juvenile justice, and policing disparities',   status: 'active' },
-  { slug: 'economics',         label: 'Economics',             desc: 'Income inequality, poverty, and economic mobility',           status: 'active' },
-  { slug: 'social-services',   label: 'Social Services',       desc: 'Public assistance, SNAP enrollment, and food security',      status: 'active' },
-  { slug: 'civic',             label: 'Civic Engagement',      desc: 'Voter registration, turnout, and political representation',   status: 'active' },
-  { slug: 'demographics',      label: 'Demographics',          desc: 'Population composition and community characteristics',        status: 'partial' },
-  { slug: 'infrastructure',    label: 'Infrastructure',        desc: 'Broadband access, internet connectivity, and transportation', status: 'active' },
-  { slug: 'environmental-health',  label: 'Environmental Health',   desc: 'Environmental hazards, food access, and community health burdens by race', status: 'partial' },
-  { slug: 'health-insurance',      label: 'Health Insurance',       desc: 'Uninsured rates and healthcare access disparities by race',               status: 'partial' },
-  { slug: 'workforce-development', label: 'Workforce Development',  desc: 'Job training outcomes, wages, and employment programs by race',           status: 'partial' },
-  { slug: 'child-family-welfare',  label: 'Child & Family Welfare', desc: 'Child wellbeing, family support, poverty, and welfare access by race',    status: 'partial' },
-  { slug: 'forecasting',           label: 'Forecasting',            desc: 'Predictive equity analysis and trend modeling',                            status: 'active' },
-  { slug: 'civic-expansion',       label: 'Civic Expansion',        desc: 'Community organizing and civic capacity building',                         status: 'active' },
-  { slug: 'geographic-spatial',    label: 'Geographic & Spatial',   desc: 'Spatial analysis and mapping of equity indicators',                        status: 'active' },
-  { slug: 'policy-legislation',    label: 'Policy & Legislation',   desc: 'Policy impact analysis and legislative tracking',                          status: 'active' },
+const ANALYZE_DOMAINS: { slug: string; label: string; desc: string }[] = [
+  { slug: 'health',            label: 'Health',                desc: 'Health outcomes, insurance, and mortality disparities' },
+  { slug: 'education',         label: 'Education',             desc: 'Academic attainment, graduation, and achievement gaps' },
+  { slug: 'employment',        label: 'Employment',            desc: 'Employment, wages, and labor market disparities' },
+  { slug: 'housing',           label: 'Housing',               desc: 'Homeownership, mortgage denial, and housing instability' },
+  { slug: 'justice',           label: 'Justice',               desc: 'Incarceration, juvenile justice, and policing disparities' },
+  { slug: 'economics',         label: 'Economics',             desc: 'Income inequality, poverty, and economic mobility' },
+  { slug: 'social-services',   label: 'Social Services',       desc: 'Public assistance, SNAP enrollment, and food security' },
+  { slug: 'civic',             label: 'Civic Engagement',      desc: 'Voter registration, turnout, and political representation' },
+  { slug: 'demographics',      label: 'Demographics',          desc: 'Population composition and community characteristics' },
+  { slug: 'infrastructure',    label: 'Infrastructure',        desc: 'Broadband access, internet connectivity, and transportation' },
+  { slug: 'environmental-health',  label: 'Environmental Health',   desc: 'Environmental hazards, food access, and community health burdens by race' },
+  { slug: 'health-insurance',      label: 'Health Insurance',       desc: 'Uninsured rates and healthcare access disparities by race' },
+  { slug: 'workforce-development', label: 'Workforce Development',  desc: 'Job training outcomes, wages, and employment programs by race' },
+  { slug: 'child-family-welfare',  label: 'Child & Family Welfare', desc: 'Child wellbeing, family support, poverty, and welfare access by race' },
+  { slug: 'forecasting',           label: 'Forecasting',            desc: 'Predictive equity analysis and trend modeling' },
+  { slug: 'civic-expansion',       label: 'Civic Expansion',        desc: 'Community organizing and civic capacity building' },
+  { slug: 'geographic-spatial',    label: 'Geographic & Spatial',   desc: 'Spatial analysis and mapping of equity indicators' },
+  { slug: 'policy-legislation',    label: 'Policy & Legislation',   desc: 'Policy impact analysis and legislative tracking' },
 ];
 
 const RACETH_MAP: Record<string, string> = { '00': 'ne_state_avg', '01': 'white', '02': 'black', '03': 'hispanic', '04': 'asian', '05': 'aian', '06': 'nhpi', '07': 'multiracial' };
@@ -141,11 +139,9 @@ export default function AnalyzePage() {
             Select a domain to explore racial equity indicators and analysis tools.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem' }}>
-            {ANALYZE_DOMAINS.map((d) => {
-              const isComingSoon = d.status === 'coming_soon';
-              const card = (
+            {ANALYZE_DOMAINS.map((d) => (
+              <Link key={d.slug} href={`/analyze/${d.slug}`} style={{ textDecoration: 'none' }}>
                 <div
-                  key={d.slug}
                   style={{
                     background: 'var(--g-surface-2)',
                     border: '1px solid var(--g-border)',
@@ -154,47 +150,20 @@ export default function AnalyzePage() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '0.4rem',
-                    opacity: isComingSoon ? 0.7 : 1,
-                    cursor: isComingSoon ? 'default' : 'pointer',
+                    cursor: 'pointer',
                     textDecoration: 'none',
                     color: 'inherit',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--g-primary-darker)' }}>
-                      {d.label}
-                    </span>
-                    {isComingSoon && (
-                      <span
-                        style={{
-                          fontSize: '0.65rem',
-                          fontWeight: 700,
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.05em',
-                          background: 'var(--g-primary-darker)',
-                          color: '#fff',
-                          borderRadius: '3px',
-                          padding: '2px 6px',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        Coming Soon
-                      </span>
-                    )}
-                  </div>
+                  <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--g-primary-darker)' }}>
+                    {d.label}
+                  </span>
                   <p style={{ fontSize: '0.85rem', color: 'var(--g-ink-light)', margin: 0, lineHeight: 1.4 }}>
                     {d.desc}
                   </p>
                 </div>
-              );
-              return isComingSoon ? (
-                <div key={d.slug}>{card}</div>
-              ) : (
-                <Link key={d.slug} href={`/analyze/${d.slug}`} style={{ textDecoration: 'none' }}>
-                  {card}
-                </Link>
-              );
-            })}
+              </Link>
+            ))}
           </div>
         </div>
       </section>

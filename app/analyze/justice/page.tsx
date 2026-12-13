@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
+import criminalJusticeAllrace from '@/public/data/geo_indicators_criminal_justice_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
 import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
 import countyAllraceRaw from '@/public/data/geo_indicators_acs_allrace_county.json';
@@ -49,7 +50,10 @@ type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type CanonicalItem = { indicator_id: string; domain?: string; label?: string; black?: number | null; white?: number | null; rate_ratio?: number | null };
 type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: CanonicalItem[] }>;
 
-const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
+const ALL_ROWS = [
+  ...(canonicalAllrace as unknown as IndicatorRow[]),
+  ...(criminalJusticeAllrace as unknown as IndicatorRow[]),
+];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
 const COUNTY_DATA = [
@@ -92,7 +96,7 @@ export default function AnalyzeJusticePage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="legal" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="criminal_justice" />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
@@ -21,6 +21,10 @@ const TABS = [
 export default function GovNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // Use null pre-mount so server and client initial renders match (no active class during SSR)
+  const activePath = mounted ? pathname : null;
 
   return (
     <>
@@ -41,10 +45,10 @@ export default function GovNav() {
                 className={
                   'gov-nav__link' +
                   (tab.href === '/analyze'
-                    ? pathname.startsWith('/analyze') ? ' gov-nav__link--active' : ''
+                    ? activePath?.startsWith('/analyze') ? ' gov-nav__link--active' : ''
                     : tab.href === '/cna'
-                    ? pathname.startsWith('/cna') ? ' gov-nav__link--active' : ''
-                    : pathname === tab.href ? ' gov-nav__link--active' : '')
+                    ? activePath?.startsWith('/cna') ? ' gov-nav__link--active' : ''
+                    : activePath === tab.href ? ' gov-nav__link--active' : '')
                 }
               >
                 {tab.label}
@@ -95,10 +99,10 @@ export default function GovNav() {
                 className={
                   'gov-nav__link' +
                   (tab.href === '/analyze'
-                    ? pathname.startsWith('/analyze') ? ' gov-nav__link--active' : ''
+                    ? activePath?.startsWith('/analyze') ? ' gov-nav__link--active' : ''
                     : tab.href === '/cna'
-                    ? pathname.startsWith('/cna') ? ' gov-nav__link--active' : ''
-                    : pathname === tab.href ? ' gov-nav__link--active' : '')
+                    ? activePath?.startsWith('/cna') ? ' gov-nav__link--active' : ''
+                    : activePath === tab.href ? ' gov-nav__link--active' : '')
                 }
                 style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f0f0f0', color: '#1b1b1b' }}
                 onClick={() => setMenuOpen(false)}
