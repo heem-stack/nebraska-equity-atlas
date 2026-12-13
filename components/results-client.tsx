@@ -627,7 +627,7 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
           ? normalizeRace(raw.race_group)
           : (raw.race_code
               ? normalizeRace(raw.race_code)
-              : (RACETH_CODE_MAP[String(raw.raceth ?? '')] ?? normalizeRace(raw.raceth || '')))),
+              : (RACETH_CODE_MAP[String(raw.raceth ?? '').trim()] ?? normalizeRace(raw.raceth || '')))),
     value:
       val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
     year: yr ?? 0,
@@ -740,12 +740,22 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       }
     }
 
+    // BUG-QWI: QWI employment-count rows are absolute headcounts, not rates.
+    // Rate ratios across counties are meaningless for absolute counts (a large
+    // county will always have a bigger number regardless of disparity). Suppress
+    // rateRatio and gapTier for these measures.
+    const ABSOLUTE_COUNT_MEASURES = new Set(['mean_employment', 'employment_count', 'emp_count', 'total_employment']);
+    if (ABSOLUTE_COUNT_MEASURES.has(ref.measure ?? '')) rateRatio = null;
+
     // Legacy convenience aliases kept for existing UI consumers
     const bVal = focalRow?.suppressed ? null : (focalRow?.value ?? null);
     const wVal = refRow?.suppressed   ? null : (refRow?.value   ?? null);
 
     let gapTier: PivotRow['gapTier'] = null;
-    if (rateRatio != null) {
+    // BUG-RN5: suppress tier when focal race has no actual value — pre-computed
+    // rate_ratio rows can make rateRatio non-null even when the selected race has
+    // no data at this geography, producing spurious "Low"/"Near parity" labels.
+    if (rateRatio != null && bVal !== null) {
       const classRatio =
         direction === 'higher_better' && bVal != null && bVal !== 0
           ? (wVal ?? 0) / bVal
@@ -1271,8 +1281,8 @@ function ResultsTable({
             ))}
             <Th k="rateRatio" label="Rate Ratio" align="right" />
             <Th k="rateDiff" label="Rate Diff" align="right" />
-            <th style={{ ...thBase, textAlign: 'right' }} title="Population Attributable Risk %: share of burden attributable to racial disparity">PAR%</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Index of Disparity: mean deviation from NE State Average reference across all racial/ethnic groups (AHRQ IoD)">Overall IoD</th>
+            <th style={{ ...thBase, textAlign: 'right' }} title="Population Attributable Risk % (PAR%): share of disparity burden attributable to racial inequality. Formula: ((RR−1)/RR)×100. Mathematically bounded at 100%. Shows — when focal group rate ≤ reference rate.">PAR%</th>
+            <th style={{ ...thBase, textAlign: 'right' }} title="Index of Disparity (IoD): mean absolute deviation from NE State Average across all race groups, expressed as % of the reference rate. Can exceed 100% when group rates differ greatly from the state average. (AHRQ method)">Overall IoD</th>
             <th style={{ ...thBase, textAlign: 'right' }} title="Between-Group Variance: variance of rates across all available race groups">BGV</th>
             <th style={{ ...thBase, textAlign: 'right' }} title="Natural log of Rate Ratio; 95% CI unavailable without sample sizes">ln(RR)</th>
             <th style={thBase}>Equity Gap</th>
@@ -2120,6 +2130,15 @@ export default function ResultsClient({
     if (allGeoRows.length === 0) return false;
     const raceARows = allGeoRows.filter(r => r.race_group === raceA);
     if (raceARows.length === 0) return false;
+
+    // BUG-RN7: At ZIP/ZCTA level, ACS sample sizes are inherently small for minority
+    // subgroups. Trigger a reliability warning when:
+    //   - geo looks like a 5-digit ZIP (all ZCTA geo params are bare 5-digit strings), AND
+    //   - the selected race is a small-subgroup category (not Black, White, Hispanic, or Total)
+    const isZcta = /^\d{5}$/.test(geo ?? '');
+    const SMALL_MINORITY_RACES = new Set(['aian', 'nhpi', 'multiracial', 'multi', 'asian', 'other', 'people_of_color']);
+    if (isZcta && SMALL_MINORITY_RACES.has(raceA)) return true;
+
     // Check for a population count row to compute share
     const raceAPopRow = raceARows.find(
       r =>
@@ -2141,7 +2160,7 @@ export default function ResultsClient({
     const suppressedCount = raceARows.filter(r => r.suppressed).length;
     return raceARows.length > 3 && suppressedCount / raceARows.length > 0.5;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allGeoRows, raceA]);
+  }, [allGeoRows, raceA, geo]);
 
   /** Fires when the selected primary race group (raceA) has very thin data coverage
    *  (fewer than 3 non-null, non-suppressed values loaded for this geography) */
@@ -2614,16 +2633,16 @@ export default function ResultsClient({
             <strong style={{ color: '#162E51' }}>
               {mapIndicatorId
                 ? (pivotedAll.find(r => r.indicator_id === mapIndicatorId)?.displayLabel ?? mapIndicatorId)
-                : (pivotedAll[0]?.displayLabel ?? 'first indicator')}
+                : ((pivotedAll.find(r => r.domain && r.domain.toLowerCase() !== 'other') ?? pivotedAll[0])?.displayLabel ?? 'first indicator')}
             </strong>
             {!mapIndicatorId && ' — click any row to update the map'}
           </p>
           <ResultsChoroplethMap
-            indicatorId={mapIndicatorId ?? pivotedAll[0]?.indicator_id ?? 'acs5_2022.poverty_rate'}
+            indicatorId={mapIndicatorId ?? (pivotedAll.find(r => r.domain && r.domain.toLowerCase() !== 'other') ?? pivotedAll[0])?.indicator_id ?? 'acs5_2022.poverty_rate'}
             indicatorName={
               mapIndicatorId
                 ? (pivotedAll.find(r => r.indicator_id === mapIndicatorId)?.displayLabel ?? mapIndicatorId)
-                : (pivotedAll[0]?.displayLabel ?? '')
+                : ((pivotedAll.find(r => r.domain && r.domain.toLowerCase() !== 'other') ?? pivotedAll[0])?.displayLabel ?? '')
             }
             raceth={raceA}
           />
