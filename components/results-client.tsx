@@ -417,8 +417,6 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_city_supplemental.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
   // geo_city_data.json — 1,953 rows, 115 cities, uses geo_id field — 2026-12-12
   { url: '/data/geo_city_data.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => r.domain || 'other' },
-  // Economics wages $15/hr (separate from 15_hr_min)
-  { url: '/data/geo_indicators_economics__wages_$15_hr.json', domain: 'economics' },
   // Canonical all-race data exports from race_data_* staging tables — 2026-12-12
   { url: '/data/geo_indicators_workforce_allrace.json', domain: 'workforce' },
   { url: '/data/geo_indicators_demographics_canonical.json', domain: 'demographics' },
@@ -2342,6 +2340,13 @@ export default function ResultsClient({
     fontWeight: active ? 700 : 400,
   });
 
+  // DG-OM5/DG-OM3/DG-OM4/BUG-OM1: ZCTA-level context flags
+  const isZctaLevel = normalizedGeoType === 'ZCTA' || /^\d{5}$/.test(geo ?? '');
+  const hasUnemploymentIndicator = pivotedAll.some(
+    r => r.indicator_id?.toLowerCase().includes('unemployment') || r.displayLabel?.toLowerCase().includes('unemployment'),
+  );
+  const hasLimitedDomains = isZctaLevel && availableDomains.length > 0 && availableDomains.length < 6;
+
   return (
     <section style={{ padding: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}>
       {/* ── R4: REI-NE Score Card (multi-race composite gauge) ── */}
@@ -2525,6 +2530,90 @@ export default function ResultsClient({
         </div>
       )}
 
+      {/* ── DG-OM5: ZCTA-level unemployment unavailability note ── */}
+      {isZctaLevel && !hasUnemploymentIndicator && (
+        <div
+          role="note"
+          style={{
+            backgroundColor: '#EAF4FB',
+            border: '1px solid #97D4EA',
+            borderLeft: '4px solid #0071BB',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            borderRadius: '4px',
+            display: 'flex',
+            gap: '0.75rem',
+            alignItems: 'flex-start',
+          }}
+        >
+          <span aria-hidden="true" style={{ fontSize: '1rem', flexShrink: 0 }}>ℹ</span>
+          <div>
+            <strong style={{ fontSize: '0.875rem', color: '#003E6B', display: 'block', marginBottom: '0.25rem' }}>
+              Unemployment Rate Not Available at ZIP Level
+            </strong>
+            <p style={{ fontSize: '0.8125rem', color: '#003E6B', margin: 0 }}>
+              The American Community Survey (ACS) does not publish unemployment rates at the ZIP Code Tabulation Area (ZCTA) level. For unemployment data, search a nearby county instead.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* ── DG-OM3/DG-OM4: ZCTA suppression context note ── */}
+      {isZctaLevel && suppressedRaces.size > 0 && (
+        <div
+          role="note"
+          style={{
+            backgroundColor: '#F0F0F0',
+            border: '1px solid #A9AEB1',
+            borderLeft: '4px solid #71767A',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            borderRadius: '4px',
+            display: 'flex',
+            gap: '0.75rem',
+            alignItems: 'flex-start',
+          }}
+        >
+          <span aria-hidden="true" style={{ fontSize: '1rem', flexShrink: 0 }}>ℹ</span>
+          <div>
+            <strong style={{ fontSize: '0.875rem', color: '#3D4551', display: 'block', marginBottom: '0.25rem' }}>
+              Some Race Group Data Suppressed
+            </strong>
+            <p style={{ fontSize: '0.8125rem', color: '#3D4551', margin: 0 }}>
+              Data for {[...suppressedRaces].map(r => RACE_DISPLAY_LABELS[r] ?? r).join(', ')} {suppressedRaces.size === 1 ? 'is' : 'are'} suppressed across all indicators at this ZIP code. This occurs when the ACS sample size is too small for reliable estimates. Values shown as &quot;—†&quot; in the table are suppressed.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* ── BUG-OM1/OM7: Limited domain coverage at ZCTA level ── */}
+      {hasLimitedDomains && (
+        <div
+          role="note"
+          style={{
+            backgroundColor: '#FFF9E6',
+            border: '1px solid #FDB81E',
+            borderLeft: '4px solid #C05600',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            borderRadius: '4px',
+            display: 'flex',
+            gap: '0.75rem',
+            alignItems: 'flex-start',
+          }}
+        >
+          <span aria-hidden="true" style={{ fontSize: '1rem', flexShrink: 0 }}>⚠</span>
+          <div>
+            <strong style={{ fontSize: '0.875rem', color: '#7A4900', display: 'block', marginBottom: '0.25rem' }}>
+              Partial Domain Coverage ({availableDomains.length} of 7 domains)
+            </strong>
+            <p style={{ fontSize: '0.8125rem', color: '#7A4900', margin: 0 }}>
+              Some domains (such as Criminal Justice or Civic Engagement) are not published at the ZIP code level. Federal datasets for these areas are available at the county level or higher. For full domain coverage, search the corresponding county instead.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* ── Race group selector + toolbar ── */}
       <div
         style={{
@@ -2616,13 +2705,18 @@ export default function ResultsClient({
           aria-label="Search indicators by name or domain"
           style={{
             width: '100%',
-            maxWidth: '360px',
+            maxWidth: pivotedAll.length > 100 ? '480px' : '360px',
             padding: '0.375rem 0.75rem',
-            border: '1px solid #A9AEB1',
+            border: pivotedAll.length > 100 ? '2px solid #005EA2' : '1px solid #A9AEB1',
             borderRadius: '2px',
             fontSize: '0.875rem',
           }}
         />
+        {pivotedAll.length > 100 && (
+          <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
+            {pivotedAll.length.toLocaleString('en-US')} indicators available — use search or domain tabs to narrow results. Table shows 20 per page.
+          </div>
+        )}
       </div>
 
       {/* R5: Nebraska choropleth map — driven by clicked row or first loaded indicator */}
