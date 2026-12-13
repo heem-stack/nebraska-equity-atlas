@@ -338,6 +338,31 @@ async function fetchHp2030(): Promise<Record<string, Hp2030BenchmarkEntry>> {
   }
 }
 
+// ============= ZCTA health insurance allrace (GB-05) =========================
+
+let _healthInsCache: AllRaceZctaRow[] | null = null;
+
+async function fetchZctaHealthIns(): Promise<AllRaceZctaRow[]> {
+  if (_healthInsCache) return _healthInsCache;
+  try {
+    const res = await fetch('/data/geo_indicators_zcta_health_insurance_allrace.json', {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return [];
+    _healthInsCache = (await res.json()) as AllRaceZctaRow[];
+    return _healthInsCache;
+  } catch {
+    return [];
+  }
+}
+
+// HP2030 indicator alias map: maps HP2030 benchmark keys to ZCTA indicator IDs
+const HP2030_INDICATOR_ALIASES: Record<string, string> = {
+  'economics.homeownership_2023': 'acs_homeownership_rate',
+  'economics.median_household_income_2023': 'acs_median_household_income',
+  'health.acs_ne_uninsured_black_vs_white_nh_2023': 'health_insurance.pct_uninsured_zcta',
+};
+
 // ============= QCT static lookup (GB-04) =====================================
 
 interface QctCrosswalkEntry {
@@ -598,14 +623,17 @@ export default function GrantBuilderClient({
     setTopGaps(gaps);
 
     // GB-01, GB-02, GW-01: load supplemental ZIP data
-    const [allRace, equityGapMap, hp2030Data] = await Promise.all([
+    const [allRace, equityGapMap, hp2030Data, healthInsData] = await Promise.all([
       fetchAllRace(),
       fetchEquityGapByZcta(),
       fetchHp2030(),
+      fetchZctaHealthIns(),
     ]);
 
     const zipRows = allRace.filter((r) => r.geography_id === zip);
-    setAllRaceRows(zipRows);
+    const zipHealthInsRows = healthInsData.filter((r) => r.geography_id === zip);
+    const zipAllRows = [...zipRows, ...zipHealthInsRows];
+    setAllRaceRows(zipAllRows);
 
     const eqScore = equityGapMap[zip] ?? null;
     setZctaEquityScore(eqScore !== 0 ? eqScore : null);
@@ -629,16 +657,21 @@ export default function GrantBuilderClient({
       // Show benchmarks that apply to the selected race group OR to 'all' populations
       if (entry.applies_to !== hp2030PrimaryKey && entry.applies_to !== 'all') continue;
       const keyNormalized = key.replace(/_ne_/g, '_');
-      const matchRow = zipRows.find(
-        (r) => (keyNormalized.includes(r.indicator_id) || key.includes(r.indicator_id)) && r.race_group === hp2030PrimaryKey,
+      const aliasId = HP2030_INDICATOR_ALIASES[key];
+      const matchRow = zipAllRows.find(
+        (r) =>
+          (keyNormalized.includes(r.indicator_id) ||
+            key.includes(r.indicator_id) ||
+            (aliasId != null && r.indicator_id === aliasId)) &&
+          r.race_group === hp2030PrimaryKey,
       );
       const blackVal = matchRow?.value ?? null;
+      // Skip benchmarks where no ZCTA-level data is available to avoid empty rows
+      if (blackVal === null) continue;
       const targetMet =
-        blackVal != null
-          ? entry.direction === 'decrease'
-            ? blackVal <= entry.target
-            : blackVal >= entry.target
-          : null;
+        entry.direction === 'decrease'
+          ? blackVal <= entry.target
+          : blackVal >= entry.target;
       hp2030Arr.push({ key, entry, blackValue: blackVal, targetMet });
     }
     setHp2030Matches(hp2030Arr);
@@ -1899,12 +1932,18 @@ function SectionAContent({
         const primaryKey =
           RACE_GROUP_KEY_MAP[primaryRace as RaceGroup] ?? 'ne_state_avg';
         const primaryLabel = primaryRace === 'Nebraska State Average' ? 'NE State Avg' : primaryRace;
-        const mhiVal = stats?.mhi?.[primaryKey];
+        const mhiVal = stats?.mhi?.[primaryKey] ??
+          allRaceRows.find((r) => r.indicator_id === 'acs_median_household_income' && r.race_group === primaryKey)?.value ??
+          null;
         const povVal = stats?.poverty?.[primaryKey] ??
           allRaceRows.find((r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === primaryKey)?.value ??
           null;
-        const ownVal = stats?.homeownership?.[primaryKey];
-        const bachVal = stats?.bachelors?.[primaryKey];
+        const ownVal = stats?.homeownership?.[primaryKey] ??
+          allRaceRows.find((r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === primaryKey)?.value ??
+          null;
+        const bachVal = stats?.bachelors?.[primaryKey] ??
+          allRaceRows.find((r) => r.indicator_id === 'acs_bachelors_or_higher' && r.race_group === primaryKey)?.value ??
+          null;
         return (
           <>
             {mhiVal != null && (

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -72,7 +72,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Housing Disparities by Race',
   description:
-    'Race-disaggregated housing indicators for Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk â€” sourced from ACS, HMDA, and HUD data.',
+    'Race-disaggregated housing indicators for Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk — sourced from ACS, HMDA, and HUD data.',
   url: 'https://neequityatlas.com/analyze/housing',
   keywords: [
     'Nebraska housing disparities',

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -73,7 +73,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Demographics by Race',
   description:
-    'Race-disaggregated demographic indicators for Nebraska: population size, age distribution, household composition, language spoken at home, and nativity â€” sourced from ACS 5-Year Estimates.',
+    'Race-disaggregated demographic indicators for Nebraska: population size, age distribution, household composition, language spoken at home, and nativity — sourced from ACS 5-Year Estimates.',
   url: 'https://neequityatlas.com/analyze/demographics',
   keywords: [
     'Nebraska demographics by race',

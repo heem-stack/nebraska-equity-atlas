@@ -64,6 +64,7 @@ const ANALYZE_DOMAINS: { slug: string; label: string; desc: string }[] = [
   { slug: 'infrastructure',       label: 'Infrastructure',         desc: 'Broadband access, internet connectivity, and transportation' },
   { slug: 'environmental-health', label: 'Environmental Health',   desc: 'Food access, environmental hazards, and community health burden disparities' },
   { slug: 'trends',               label: 'Trends',                 desc: 'Longitudinal equity trend analysis across years and domains' },
+  { slug: 'urban',                label: 'Urban Planning',          desc: 'Urban development, land use, and neighborhood equity disparities' },
   { slug: 'forecasting',          label: 'Forecasting',            desc: 'Predictive equity analysis and trend modeling' },
   { slug: 'civic-expansion',      label: 'Civic Expansion',        desc: 'Community organizing and civic capacity building' },
   { slug: 'geographic-spatial',   label: 'Geographic & Spatial',   desc: 'Spatial analysis and mapping of equity indicators' },

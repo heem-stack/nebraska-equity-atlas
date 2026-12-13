@@ -19,7 +19,7 @@ const FAQS: FAQ[] = [
   {
     category: 'search',
     q: 'What does the equity gap score mean?',
-    a: 'The REI (Racial Equity Index) score measures parity between a specific racial or ethnic group and the White (non-Hispanic) population across all indicators in a domain. Higher scores indicate less disparity — scores closer to 100 mean the group\'s outcomes align more closely with the White non-Hispanic benchmark. A score of 100 represents perfect parity; a score of 0 represents the maximum observed disparity. Scores are capped at 100.',
+    a: 'The REI (Racial Equity Index) score measures parity between a focal racial or ethnic group and a selected reference population (White/non-Hispanic by convention) across all indicators in a domain. Higher scores indicate less disparity — scores closer to 100 mean the group\'s outcomes align more closely with the reference population benchmark. A score of 100 represents perfect parity; a score of 0 represents the maximum observed disparity. Scores are capped at 100.',
   },
   {
     category: 'search',
@@ -117,12 +117,12 @@ const GLOSSARY_TERMS = [
   {
     term: 'REI',
     definition:
-      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate closer alignment with the White (non-Hispanic) population benchmark — less disparity. A score of 100 represents perfect parity; a score of zero represents the maximum observed disparity. Scores are capped at 100 — when a group's outcomes exceed the White non-Hispanic benchmark for a given indicator, that indicator's parity contribution is treated as 100.",
+      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate closer alignment with the selected reference population (White/non-Hispanic by default) — less disparity. A score of 100 represents perfect parity; a score of zero represents the maximum observed disparity. Scores are capped at 100 — when a group's outcomes exceed the reference population benchmark for a given indicator, that indicator's parity contribution is treated as 100.",
   },
   {
     term: 'RR (Rate Ratio)',
     definition:
-      "Rate Ratio — a measure of disparity calculated by dividing a group's rate by the White (non-Hispanic) population's rate. An RR of 2.0 means the group experiences the outcome at twice the rate of White (non-Hispanic) residents. RRs above 1.0 indicate the group is worse off; below 1.0 means better off.",
+      "Rate Ratio — a measure of disparity calculated by dividing a group's rate by the selected reference population's rate (White/non-Hispanic by convention). An RR of 2.0 means the group experiences the outcome at twice the rate of the reference population. RRs above 1.0 indicate the group is worse off; below 1.0 means better off.",
   },
   {
     term: 'YPLL',
@@ -132,7 +132,7 @@ const GLOSSARY_TERMS = [
   {
     term: 'Equity Gap Score',
     definition:
-      'A per-indicator disparity measure, expressed as an absolute percentage-point or rate-unit difference between a race/ethnicity group and the White (non-Hispanic) reference population. Larger equity gap scores indicate greater disparity. The Atlas aggregates these scores into a composite REI (Racial Equity Index) for each domain.',
+      'A per-indicator disparity measure, expressed as an absolute percentage-point or rate-unit difference between a race/ethnicity group and the selected reference population (White/non-Hispanic by default). Larger equity gap scores indicate greater disparity. The Atlas aggregates these scores into a composite REI (Racial Equity Index) for each domain.',
   },
   {
     term: 'HP2030 Benchmark',
@@ -319,8 +319,8 @@ export default function HelpClient({ stats }: HelpClientProps) {
             <h3>Equity Index Methodology</h3>
             <p>
               Composite equity gap scores are calculated as the mean absolute deviation of a group&apos;s
-              indicator values from the White (non-Hispanic) population across a domain. Rate Ratios divide
-              a group&apos;s rate by the White (non-Hispanic) rate. Indicators are not normalized or
+              indicator values from the selected reference population (White/non-Hispanic by default) across a domain. Rate Ratios divide
+              a group&apos;s rate by the reference population&apos;s rate. Indicators are not normalized or
               weighted — each contributes equally to the domain composite.
             </p>
           </div>

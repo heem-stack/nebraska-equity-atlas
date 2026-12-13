@@ -12,7 +12,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Health Disparities by Race – Public Health Equity Data',
+  title: 'Nebraska Health Disparities by Race - Public Health Equity Data',
   description:
     'Free data on racial health disparities in Nebraska: mortality rates, uninsured rates, life expectancy, mental health outcomes, and environmental burden by race. Use the Premature Death Gap Calculator, Health Disparity Screener, and Environmental Burden Index.',
   keywords: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     'Environmental Burden Index Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Health Disparities by Race – Public Health Equity Data',
+    title: 'Nebraska Health Disparities by Race - Public Health Equity Data',
     description:
       'Free data: racial health disparities in Nebraska – mortality, uninsurance, mental health, life expectancy, and environmental burden by race group.',
     type: 'website',

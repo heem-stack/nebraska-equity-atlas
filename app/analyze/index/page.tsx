@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
@@ -9,7 +9,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Racial Equity Index – Multi-Race Parity Scores by Domain',
+  title: 'Nebraska Racial Equity Index - Multi-Race Parity Scores by Domain',
   description:
     'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored against Nebraska state average – see where each racial group falls short on equity.',
   keywords: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'Nebraska parity score health education housing',
   ],
   openGraph: {
-    title: 'Nebraska Racial Equity Index – Multi-Race Parity Scores by Domain',
+    title: 'Nebraska Racial Equity Index - Multi-Race Parity Scores by Domain',
     description:
       'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice.',
   },
@@ -129,7 +129,7 @@ export default function EquityIndexPage() {
         </div>
 
         {/* Domain score table */}
-        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Domain Summary â€” Parity Score by Race</h2>
+        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Domain Summary — Parity Score by Race</h2>
         <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
@@ -173,7 +173,7 @@ export default function EquityIndexPage() {
                             {ps.toFixed(1)}
                           </span>
                         ) : (
-                          <span style={{ color: '#71767a' }}>â€”</span>
+                          <span style={{ color: '#71767a' }}>—</span>
                         )}
                       </td>
                     );
@@ -186,7 +186,7 @@ export default function EquityIndexPage() {
         </div>
 
         {/* Top 30 worst indicators */}
-        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Worst Disparities â€” All Indicators</h2>
+        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Worst Disparities — All Indicators</h2>
         <EquityIndexBarChart indicators={result.rankedIndicators} maxItems={30} />
       </div>
     </main>

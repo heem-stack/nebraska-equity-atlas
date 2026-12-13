@@ -63,23 +63,27 @@ function parityScore(rateRatio: number): number {
 
 function classifyRace(raceCode: string): NonRefRace | 'ref' | null {
   const c = raceCode.toLowerCase().trim();
-  if (c === 'tot' || c === 'total' || c === 'ne_state_avg' || c === '') return 'ref';
-  if (c === 'b' || c === 'bla' || c === 'black' || c === 'black or african american' ||
-      c === 'black or african american alone') return 'black';
+  if (c === 'tot' || c === 'total' || c === 'ne_state_avg' || c === '' ||
+      c === 'all' || c === 'all races') return 'ref';
+  if (c === 'b' || c === 'bla' || c === 'black' || c === 'black alone' ||
+      c === 'black or african american' || c === 'black or african american alone' ||
+      c === 'black alone, not hispanic') return 'black';
   if (c === 'w' || c === 'wnh' || c === 'whi' || c === 'w_nh' || c === 'white' ||
       c === 'white alone' || c === 'white, non-hispanic' ||
       (c.startsWith('white') && !c.includes('not'))) return 'white';
   if (c === 'h' || c === 'his' || c === 'hispanic' || c === 'hispanic or latino' ||
-      c === 'hispanic (any race)') return 'hispanic';
+      c === 'hispanic (any race)' || c === 'hispanic or latino (any race)') return 'hispanic';
   if (c === 'a' || c === 'asi' || c === 'asian' || c === 'asian alone') return 'asian';
-  if (c === 'aia' || c === 'aian' || c === 'american indian or alaska native' ||
-      c === 'american indian / alaska native' || c === 'american indian/alaska native alone' ||
-      c === 'american indian or alaska native alone') return 'aian';
+  if (c === 'aia' || c === 'aian' || c === 'american indian' || c === 'native american' ||
+      c === 'american indian or alaska native' || c === 'american indian / alaska native' ||
+      c === 'american indian/alaska native alone' || c === 'american indian or alaska native alone' ||
+      c === 'aian alone, not hispanic' || c === 'american indian / alaska native alone') return 'aian';
   if (c === 'nhp' || c === 'nhpi' || c === 'nhp_pi' ||
       c === 'native hawaiian or pacific islander' ||
-      c === 'native hawaiian / pacific islander') return 'nhpi';
-  if (c === 'mul' || c === 'tom' || c === 'multiracial' ||
-      c === 'two or more races' || c === 'multi') return 'multiracial';
+      c === 'native hawaiian / pacific islander' ||
+      c === 'native hawaiian / pacific islander alone' || c === 'nhpi alone, not hispanic') return 'nhpi';
+  if (c === 'mul' || c === 'tom' || c === 'multiracial' || c === 'multiple races' ||
+      c === 'two or more races' || c === 'two or more races, not hispanic' || c === 'multi') return 'multiracial';
   return null;
 }
 

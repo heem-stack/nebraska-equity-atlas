@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -72,7 +72,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Infrastructure Disparities by Race',
   description:
-    'Race-disaggregated infrastructure indicators for Nebraska: broadband access rates, internet subscriptions, and transportation equity â€” sourced from ACS and FCC data.',
+    'Race-disaggregated infrastructure indicators for Nebraska: broadband access rates, internet subscriptions, and transportation equity — sourced from ACS and FCC data.',
   url: 'https://neequityatlas.com/analyze/infrastructure',
   keywords: [
     'Nebraska infrastructure disparities',

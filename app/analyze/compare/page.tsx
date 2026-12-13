@@ -1,4 +1,4 @@
-﻿import type { IndicatorRow } from '@/lib/types';
+import type { IndicatorRow } from '@/lib/types';
 import countyAllraceData from '@/public/data/geo_indicators_county_allrace.json';
 import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
 import Breadcrumb from '@/components/breadcrumb';
@@ -109,7 +109,7 @@ for (const r of countyAllraceData as unknown as RawCountyRow[]) {
 }
 
 const compareDatasetLd = datasetJsonLd({
-  name: 'Nebraska Geographic Equity Comparison â€” Side-by-Side Race Data',
+  name: 'Nebraska Geographic Equity Comparison — Side-by-Side Race Data',
   description:
     'Side-by-side racial equity comparison for Nebraska counties, cities, and ZIP codes: health, economic, education, and housing disparities by race group.',
   url: 'https://neequityatlas.com/analyze/compare',

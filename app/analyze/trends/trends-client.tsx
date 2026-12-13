@@ -36,6 +36,42 @@ const RACE_LABELS: Record<string, string> = {
   asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
 };
 
+const DOMAIN_DISPLAY_OVERRIDES: Record<string, string> = {
+  civic: 'Civic Engagement',
+  civic_engagement: 'Civic Engagement',
+  criminal_justice: 'Criminal Justice',
+  demographics: 'Demographics',
+  Demographics: 'Demographics',
+  economics: 'Economics',
+  education: 'Education',
+  environmental_health: 'Environmental Health',
+  health: 'Health',
+  health_insurance: 'Health Insurance',
+  housing: 'Housing',
+  housing_infrastructure: 'Housing & Infrastructure',
+  infrastructure: 'Infrastructure',
+  population: 'Population',
+  social_justice: 'Social Justice',
+  social_services: 'Social Services',
+  workforce: 'Workforce',
+  workforce_development: 'Workforce Development',
+};
+
+function domainLabel(d: string): string {
+  return DOMAIN_DISPLAY_OVERRIDES[d]
+    ?? DOMAIN_LABELS[d]
+    ?? d.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function idToLabel(id: string): string {
+  const segment = id.includes('.') ? id.split('.').slice(1).join('.') : id;
+  return segment
+    .replace(/[_.-]/g, ' ')
+    .replace(/\b(ne|acs|bls|fbi|hud|cdc|acs5|usda|hmda|vera|naep|sahie)\b/gi, s => s.toUpperCase())
+    .replace(/\b\w/g, c => c.toUpperCase())
+    .trim();
+}
+
 const RACE_ORDER = ['ne_state_avg', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
 
 function normalizeRace(r: string): string {
@@ -64,14 +100,14 @@ export default function TrendsClient({ data }: Props) {
   const domainOptions = useMemo(() => {
     const s = new Set<string>();
     for (const r of data) if (r.domain) s.add(r.domain);
-    return Array.from(s).sort();
+    return Array.from(s).sort((a, b) => domainLabel(a).localeCompare(domainLabel(b)));
   }, [data]);
 
   const indicators = useMemo(() => {
     const m = new Map<string, string>();
     for (const r of data) {
       if (domain && r.domain !== domain) continue;
-      if (!m.has(r.indicator_id)) m.set(r.indicator_id, r.label ?? r.indicator_id);
+      if (!m.has(r.indicator_id)) m.set(r.indicator_id, r.label || idToLabel(r.indicator_id));
     }
     return Array.from(m.entries()).map(([value, label]) => ({ value, label }));
   }, [data, domain]);
@@ -158,7 +194,7 @@ export default function TrendsClient({ data }: Props) {
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
           >
             <option value="">All domains</option>
-            {domainOptions.map((d) => <option key={d} value={d}>{DOMAIN_LABELS[d] ?? d}</option>)}
+            {domainOptions.map((d) => <option key={d} value={d}>{domainLabel(d)}</option>)}
           </select>
         </div>
         <div style={{ flex: 1, minWidth: 200 }}>
