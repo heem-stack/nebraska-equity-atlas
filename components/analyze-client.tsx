@@ -1504,7 +1504,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     }
     if (type === 'Juvenile Justice' || type === 'All') {
       if (jj) {
-        items.push(row('flag-red', `JJ ${fLabel} Placement Share`, `${fmt(getGroupValue(jj, focusRace) ?? 0)}% — disproportionate to ~${supplementalData['CP-1'].ne_black_population_share_pct}% state population share`));
+        const psD_cl2 = cv('population.race_share_2023'); const psPct_cl2 = getGroupValue(psD_cl2, focusRace) ?? 0; const psStr_cl2 = psD_cl2 ? (psPct_cl2 < 0.1 ? psPct_cl2.toFixed(3) : fmt(psPct_cl2, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`;
+        items.push(row('flag-red', `JJ ${fLabel} Placement Share`, `${fmt(getGroupValue(jj, focusRace) ?? 0)}% — disproportionate to ~${psStr_cl2}% state population share`));
         items.push(row('flag-red', `Representation Ratio (${fLabel}/${cLabel})`, `${fmt(jj.rr, 2)}x`));
       } else {
         items.push(row('flag-red', 'Juvenile Justice Data', `NE JJ Available: Black 43.0%, White 28.0%, Hispanic 18.7%, AIAN 7.5%, Asian 1.9% (FY2025)`));
@@ -1556,7 +1557,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('flag-gold', 'Program Type', ptype),
       row('', 'Required Demographic Disclosure', 'Race/ethnicity breakdown of participants, applicants, and beneficiaries'),
       row('flag-red', 'Disparate Impact Threshold', `Service rate for ${fLabel} beneficiaries must be >= 80% of ${cLabel} beneficiary rate (4/5ths rule)`),
-      row('flag-gold', `${fLabel} Population Baseline (NE)`, `~${supplementalData['CP-1'].ne_black_population_share_pct}% of state population; ${pov_b}`),
+      row('flag-gold', `${fLabel} Population Baseline (NE)`, (() => { const psD_cl4 = cv('population.race_share_2023'); const psPct_cl4 = getGroupValue(psD_cl4, focusRace) ?? 0; const psStr_cl4 = psD_cl4 ? (psPct_cl4 < 0.1 ? psPct_cl4.toFixed(3) : fmt(psPct_cl4, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`; return `~${psStr_cl4}% of state population; ${pov_b}`; })()),
       unemp
         ? row('flag-red', 'Unemployment Rate', dynCmpStr(unemp) + (unemp.rr != null ? ` — ${fmt(unemp.rr, 2)}x disparity` : '') + ' (EPI 2026Q2)')
         : row('flag-gold', 'Unemployment Disparity', `${fLabel} unemployment approx 2x ${cLabel} rate (EPI 2026Q2)`),
@@ -1579,7 +1580,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       const jj = cv('social_justice.juvenile_placement_race_share');
       if (!jj) { out('cl5', wrap(row('flag-gold', `${fLabel} Juvenile Justice Pattern`, `JJ placement data not separately available for ${fLabel} — NE: Black 43.0%, White 28.0%, Hispanic 18.7%, AIAN 7.5%, Asian 1.9%`), cite('Source: Nebraska JJ Annual Report FY2025.'))); return; }
       out('cl5', wrap(
-        row('flag-red', 'Juvenile Placement Share', dynCmpStr(jj) + ` — disproportionate to ~${supplementalData['CP-1'].ne_black_population_share_pct}% state population`),
+        (() => { const psD_cl5 = cv('population.race_share_2023'); const psPct_cl5 = getGroupValue(psD_cl5, focusRace) ?? 0; const psStr_cl5 = psD_cl5 ? (psPct_cl5 < 0.1 ? psPct_cl5.toFixed(3) : fmt(psPct_cl5, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`; return row('flag-red', 'Juvenile Placement Share', dynCmpStr(jj) + ` — disproportionate to ~${psStr_cl5}% state population`); })(),
         row('flag-red', 'Representation Ratio', `${fmt(jj.rr, 2)}x — Pattern of disproportionate contact`),
         cite('Source: Nebraska Equity Atlas canonical_extended; social_justice domain.'),
       ));
@@ -1601,7 +1602,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCJ1() {
     const jj = cv('social_justice.juvenile_placement_race_share');
     if (!jj) { out('cj1', wrap(row('flag-gold', `${fLabel} Juvenile Justice Disparity`, `JJ placement data not separately available for ${fLabel} in NE — Available: Black 43.0%, White 28.0%, Hispanic 18.7%, AIAN 7.5%, Asian 1.9%`), row('flag-red', 'Overall NE Pattern', 'Black youth 5.8x overrepresentation vs population share in NE juvenile placements'), cite('Source: Nebraska JJ Annual Report FY2025.'))); return; }
-    const popSharePct1 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const psD1 = cv('population.race_share_2023'); const psPct1 = getGroupValue(psD1, focusRace) ?? 0;
+    const popSharePct1 = psD1 ? `${psPct1 < 0.1 ? psPct1.toFixed(3) : fmt(psPct1, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     out('cj1', wrap(
       row('flag-red', 'Juvenile Placement Share', dynCmpStr(jj) + ` — vs ~${popSharePct1} NE state population`),
       row('flag-red', `Representation Ratio (${fLabel}/${cLabel})`, `${fmt(jj.rr, 2)}x ? ${(jj.rr ?? 1) > 2 ? 'HIGH DISPARITY' : 'MODERATE DISPARITY'}`),
@@ -1617,7 +1619,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const veraRaw2 = cv('social_justice.vera_ne_jail_population_black_vs_white');
     const jailV2 = cv('jail_rate_vera');
     const vera = veraRaw2 ?? (jailV2?.rr != null ? { black: jailV2.rr, white: 1 as number | null, rr: jailV2.rr, focal: jailV2.rr, ref: 1 as number | null } : null);
-    const popSharePct2b = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const psD2 = cv('population.race_share_2023'); const psPct2 = getGroupValue(psD2, focusRace) ?? 0;
+    const popSharePct2b = psD2 ? `${psPct2 < 0.1 ? psPct2.toFixed(3) : fmt(psPct2, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     out('cj2', wrap(
       jail
         ? row('flag-red', `${fLabel} Jail Booking Share`, `${fmt(getGroupValue(jail, focusRace) ?? 0)}% — disproportionate to ~${popSharePct2b} state population`)
@@ -1636,7 +1639,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const victims = cv('social_justice.nibrs_victims_share_race');
     const offenders = cv('social_justice.nibrs_offenders_share_race');
     const arrestees = cv('social_justice.nibrs_arrestees_share_race');
-    const popSharePct3 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const psD3 = cv('population.race_share_2023'); const psPct3 = getGroupValue(psD3, focusRace) ?? 0;
+    const popSharePct3 = psD3 ? `${psPct3 < 0.1 ? psPct3.toFixed(3) : fmt(psPct3, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     out('cj3', wrap(
       victims
         ? row('flag-red', `${fLabel} Crime Victimization Share (NIBRS)`, `${fmt(getGroupValue(victims, focusRace) ?? 0)}% — vs ~${popSharePct3} NE state population`)
@@ -1684,7 +1688,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const jail = cv('social_justice.jail_booking_race_share');
     const pov = cv('acs5_2024.poverty_rate');
     const unemp = cv('economics.unemployment_race_epi');
-    const popSharePctCJ5 = `${supplementalData['CP-1'].ne_black_population_share_pct}`;
+    const psD5 = cv('population.race_share_2023'); const psPct5 = getGroupValue(psD5, focusRace) ?? 0;
+    const popSharePctCJ5 = psD5 ? (psPct5 < 0.1 ? psPct5.toFixed(3) : fmt(psPct5, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`;
     const cj4s = supplementalData['CJ-4'];
     const cj4RaceDisp2: Record<string, { min: number; max: number }> = {
       black: { min: cj4s.black_disparity_min, max: cj4s.black_disparity_max },
@@ -2112,7 +2117,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCV5() {
     const isBlack = focusRace === 'black';
     const pov = cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
-    const popSharePct5 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popShareD5 = cv('population.race_share_2023');
+    const _psPctD5 = getGroupValue(popShareD5, focusRace) ?? 0;
+    const popSharePct5 = popShareD5 ? `${_psPctD5 < 0.1 ? _psPctD5.toFixed(3) : fmt(_psPctD5, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     const povStat = pov ? `a ${fmt(getGroupValue(pov, focusRace) ?? 0)}% poverty rate (${fmt(pov.rr, 1)}x the ${cLabel} rate)` : 'elevated poverty rates';
     const civicStats = isBlack
       ? `${fLabel} voter registration lags ${cLabel} registration by approximately 10 percentage points, and ${fLabel} Nebraskans represent less than 2% of public comment participants at legislative hearings.`
