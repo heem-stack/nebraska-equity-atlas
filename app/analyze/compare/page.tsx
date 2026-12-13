@@ -181,7 +181,7 @@ export default function ComparePage() {
         <div className="page-header__inner">
           <h1>Compare Nebraska Geographies</h1>
           <p className="page-header__lead">
-            Select two geographies — counties or cities — to view their equity indicator profiles side-by-side.
+            Compare racial equity indicators across Nebraska counties and cities side-by-side by race and ethnicity.
           </p>
         </div>
       </header>
