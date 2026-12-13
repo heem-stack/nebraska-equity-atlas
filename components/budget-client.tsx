@@ -1,0 +1,1358 @@
+﻿'use client';
+
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
+  LineChart, Line, ResponsiveContainer, Legend, Cell, ReferenceLine,
+} from 'recharts';
+
+// ─── Types ───────────────────────────────────────────────────────────────────
+
+interface BudgetRecord {
+  geo_fips: string;
+  geo_name: string;
+  geo_type: 'county' | 'state';
+  domain: string;
+  fiscal_year: number;
+  amount_usd: number;
+  award_count: number;
+}
+
+interface StateRecord {
+  geo_fips: string;
+  geo_name: string;
+  geo_type: string;
+  domain: string;
+  fiscal_year: number;
+  appropriated_usd: number;
+  actual_usd: number;
+  amount_usd: number;
+  award_count: number;
+}
+
+interface EquityEstimate {
+  race: string;
+  domain: string;
+  fiscal_year: number;
+  per_capita_usd: number;
+}
+
+interface StateData {
+  metadata: { source: string; note: string };
+  appropriations: StateRecord[];
+  equity_estimates: EquityEstimate[];
+}
+
+interface ContractRecord {
+  fiscal_year: number;
+  domain: string;
+  owner_race: string;
+  amount_usd: number;
+  vendor_count: number;
+}
+
+interface CountyFeature {
+  type: 'Feature';
+  properties: { FIPS: string; NAME?: string; [k: string]: unknown };
+  geometry: unknown;
+}
+interface CountyGeoJSON {
+  type: 'FeatureCollection';
+  features: CountyFeature[];
+}
+
+// ─── Constants ───────────────────────────────────────────────────────────────
+
+const RACE_GROUPS = [
+  { value: 'white',    label: 'White' },
+  { value: 'black',    label: 'Black or African American' },
+  { value: 'hispanic', label: 'Hispanic or Latino' },
+  { value: 'aian',     label: 'American Indian / Alaska Native' },
+  { value: 'asian',    label: 'Asian' },
+  { value: 'nhpi',     label: 'Native Hawaiian / Pacific Islander' },
+  { value: 'multi',    label: 'Two or More Races' },
+  { value: 'other',    label: 'Some Other Race' },
+  { value: 'poc',      label: 'People of Color' },
+] as const;
+
+type RaceValue = typeof RACE_GROUPS[number]['value'];
+
+const DOMAINS = [
+  { value: 'health',              label: 'Health' },
+  { value: 'education',           label: 'Education' },
+  { value: 'infrastructure',      label: 'Infrastructure' },
+  { value: 'criminal_justice',    label: 'Criminal Justice' },
+  { value: 'social_services',     label: 'Social Services' },
+  { value: 'child_family_welfare',label: 'Child & Family Welfare' },
+  { value: 'workforce',           label: 'Workforce' },
+  { value: 'housing',             label: 'Housing' },
+  { value: 'other',               label: 'Other' },
+];
+
+const DOMAIN_COLORS: Record<string, string> = {
+  health:               '#1a4971',
+  education:            '#2b6a99',
+  infrastructure:       '#3d8abf',
+  criminal_justice:     '#c0392b',
+  social_services:      '#e67e22',
+  child_family_welfare: '#8e44ad',
+  workforce:            '#27ae60',
+  housing:              '#16a085',
+  other:                '#7f8c8d',
+};
+
+const MIN_YEAR = 2015;
+const MAX_YEAR = 2024;
+const ALL_YEARS = Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i);
+
+// Nebraska county populations (2020 Census) — [name, population]
+const NE_COUNTY_POPS: Record<string, [string, number]> = {
+  "31001":["Adams",32697],"31003":["Antelope",6319],"31005":["Arthur",460],"31007":["Banner",731],
+  "31009":["Blaine",466],"31011":["Boone",5192],"31013":["Box Butte",10783],"31015":["Boyd",1898],
+  "31017":["Brown",2904],"31019":["Buffalo",50561],"31021":["Burt",6459],"31023":["Butler",8060],
+  "31025":["Cass",27390],"31027":["Cedar",8402],"31029":["Chase",3924],"31031":["Cherry",5783],
+  "31033":["Cheyenne",9830],"31035":["Clay",5832],"31037":["Colfax",10760],"31039":["Cuming",8846],
+  "31041":["Custer",10939],"31043":["Dakota",20968],"31045":["Dawes",8673],"31047":["Dawson",24439],
+  "31049":["Deuel",1794],"31051":["Dixon",5636],"31053":["Dodge",36565],"31055":["Douglas",571327],
+  "31057":["Dundy",1693],"31059":["Fillmore",5462],"31061":["Franklin",2990],"31063":["Frontier",2470],
+  "31065":["Furnas",4731],"31067":["Gage",21524],"31069":["Garden",1839],"31071":["Garfield",1980],
+  "31073":["Gosper",1990],"31075":["Grant",614],"31077":["Greeley",2340],"31079":["Hall",62719],
+  "31081":["Hamilton",9324],"31083":["Harlan",3380],"31085":["Hayes",923],"31087":["Hitchcock",2756],
+  "31089":["Holt",10001],"31091":["Hooker",695],"31093":["Howard",6366],"31095":["Jefferson",7054],
+  "31097":["Johnson",5039],"31099":["Kearney",6495],"31101":["Keith",8099],"31103":["Keya Paha",775],
+  "31105":["Kimball",3480],"31107":["Knox",8282],"31109":["Lancaster",331899],"31111":["Lincoln",36420],
+  "31113":["Logan",748],"31115":["Loup",583],"31117":["McPherson",457],"31119":["Madison",35560],
+  "31121":["Merrick",7762],"31123":["Morrill",4714],"31125":["Nance",3474],"31127":["Nemaha",6972],
+  "31129":["Nuckolls",4071],"31131":["Otoe",15741],"31133":["Pawnee",2560],"31135":["Perkins",2830],
+  "31137":["Phelps",9015],"31139":["Pierce",7096],"31141":["Platte",33470],"31143":["Polk",5213],
+  "31145":["Red Willow",10695],"31147":["Richardson",7781],"31149":["Rock",1326],"31151":["Saline",14883],
+  "31153":["Sarpy",187196],"31155":["Saunders",22311],"31157":["Scotts Bluff",36255],"31159":["Seward",17367],
+  "31161":["Sheridan",5195],"31163":["Sherman",3023],"31165":["Sioux",1255],"31167":["Stanton",5940],
+  "31169":["Thayer",5003],"31171":["Thomas",643],"31173":["Thurston",7141],"31175":["Valley",4059],
+  "31177":["Washington",20701],"31179":["Wayne",9566],"31181":["Webster",3346],"31183":["Wheeler",782],
+  "31185":["York",13561],
+};
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+
+function fmt(n: number): string {
+  if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
+  if (n >= 1e3) return `$${(n / 1e3).toFixed(0)}K`;
+  return `$${n.toFixed(0)}`;
+}
+
+function classifyRR(rr: number): { label: string; color: string } {
+  if (rr >= 2.0)   return { label: 'HIGH',              color: '#c0392b' };
+  if (rr >= 1.5)   return { label: 'MODERATE',          color: '#e67e22' };
+  if (rr >= 1.2)   return { label: 'ELEVATED',          color: '#d4ac0d' };
+  if (rr >= 1.05)  return { label: 'SLIGHTLY ELEVATED', color: '#2ecc71' };
+  if (rr >= 0.95)  return { label: 'NEAR PARITY',       color: '#27ae60' };
+  if (rr >= 0.80)  return { label: 'SLIGHT DEFICIT',    color: '#d4ac0d' };
+  if (rr >= 0.60)  return { label: 'MODERATE DEFICIT',  color: '#e67e22' };
+  return               { label: 'SEVERE DEFICIT',    color: '#c0392b' };
+}
+
+function domainLabel(d: string): string {
+  return DOMAINS.find(x => x.value === d)?.label ?? d;
+}
+
+// ─── Choropleth Sub-Component ─────────────────────────────────────────────────
+
+interface ChoroplethProps {
+  spendingByFips: Map<string, number>;
+  colors?: string[];
+}
+
+function BudgetChoropleth({ spendingByFips, colors: colorsProp }: ChoroplethProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<import('maplibre-gl').Map | null>(null);
+  const geojsonRef = useRef<CountyGeoJSON | null>(null);
+
+  const applySpending = useCallback((spending: Map<string, number>) => {
+    const map = mapRef.current;
+    const geojson = geojsonRef.current;
+    if (!map || !geojson) return;
+
+    const vals = [...spending.values()].sort((a, b) => a - b);
+    const q = (pct: number) =>
+      vals.length === 0 ? 0 : vals[Math.min(Math.floor(vals.length * pct), vals.length - 1)];
+
+    const colors = colorsProp ?? ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8'];
+    const stepExpr: unknown[] = ['step', ['to-number', ['get', 'spend'], 0], '#e5e7eb'];
+    let prev = -Infinity;
+    [q(0.25), q(0.5), q(0.75), q(0.9)].forEach((v, i) => {
+      if (v > prev) { stepExpr.push(v, colors[i]); prev = v; }
+    });
+
+    const enriched: CountyGeoJSON = {
+      ...geojson,
+      features: geojson.features.map(f => ({
+        ...f,
+        properties: {
+          ...f.properties,
+          spend: spending.get(String(f.properties.FIPS).padStart(5, '0')) ?? null,
+        },
+      })),
+    };
+
+    function doUpdate() {
+      const src = map!.getSource('bcm-counties') as { setData?: (d: unknown) => void } | undefined;
+      src?.setData?.(enriched as never);
+      if (map!.getLayer('bcm-fill')) {
+        map!.setPaintProperty('bcm-fill', 'fill-color',
+          ['case', ['!=', ['get', 'spend'], null], stepExpr, '#d4d4d4'] as never);
+      }
+    }
+    if (map.isStyleLoaded()) doUpdate();
+    else map.once('load', doUpdate);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !containerRef.current) return;
+    let map: import('maplibre-gl').Map | null = null;
+
+    async function init() {
+      try {
+        const maplibre = await import('maplibre-gl');
+        // @ts-ignore
+        await import('maplibre-gl/dist/maplibre-gl.css');
+        if (typeof maplibre.setWorkerUrl === 'function') {
+          maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
+        } else {
+          (maplibre as unknown as { workerUrl: string }).workerUrl = '/maplibre-gl-csp-worker.js';
+        }
+        const geojsonRes = await fetch('/data/nebraska-counties.geojson');
+        const geojson: CountyGeoJSON = await geojsonRes.json();
+        geojsonRef.current = geojson;
+
+        map = new maplibre.Map({
+          container: containerRef.current!,
+          style: {
+            version: 8,
+            sources: {},
+            layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#f0f4f8' } }],
+          },
+          bounds: [-104.05, 39.99, -95.3, 43.0],
+          fitBoundsOptions: { padding: 16 },
+          attributionControl: false,
+          scrollZoom: false,
+        });
+        mapRef.current = map;
+
+        map.on('load', () => {
+          if (!map) return;
+          map.addSource('bcm-counties', {
+            type: 'geojson',
+            // geometry: unknown in CountyFeature → cast to satisfy maplibre's GeoJSON type
+            data: { ...geojson, features: geojson.features.map(f => ({ ...f, properties: { ...f.properties, spend: null } })) } as never,
+            promoteId: 'FIPS',
+          });
+          map.addLayer({ id: 'bcm-fill', type: 'fill', source: 'bcm-counties',
+            paint: { 'fill-color': '#d4d4d4', 'fill-opacity': 0.78 } });
+          map.addLayer({ id: 'bcm-outline', type: 'line', source: 'bcm-counties',
+            paint: { 'line-color': '#94a3b8', 'line-width': 0.5 } });
+          applySpending(spendingByFips);
+        });
+      } catch (err) {
+        console.error('Map init error:', err);
+      }
+    }
+
+    init();
+    return () => { map?.remove(); mapRef.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    applySpending(spendingByFips);
+  }, [spendingByFips, applySpending]);
+
+  return <div ref={containerRef} style={{ width: '100%', height: 340, borderRadius: 8 }} />;
+}
+
+// ─── Main Component ───────────────────────────────────────────────────────────
+
+export default function BudgetClient() {
+  // Data state
+  const [federal, setFederal] = useState<BudgetRecord[] | null>(null);
+  const [stateData, setStateData] = useState<StateData | null>(null);
+  const [contracting, setContracting] = useState<{ contracts: ContractRecord[] } | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Controls
+  const [source, setSource] = useState<'federal' | 'state' | 'combined'>('federal');
+  const [yearMin, setYearMin] = useState(MIN_YEAR);
+  const [yearMax, setYearMax] = useState(MAX_YEAR);
+  const [selectedDomains, setSelectedDomains] = useState<string[]>(DOMAINS.map(d => d.value));
+  const [geoLevel, setGeoLevel] = useState<'state' | 'county'>('county');
+  const [focalRace, setFocalRace] = useState<RaceValue>('black');
+  const [referenceRace, setReferenceRace] = useState<RaceValue>('white');
+  const [viewMode, setViewMode] = useState<'spending' | 'budget_vs_actual' | 'contracting'>('spending');
+  const [domainOpen, setDomainOpen] = useState(false);
+
+  // Fetch data
+  useEffect(() => {
+    setLoading(true);
+    Promise.all([
+      fetch('/data/budget_federal_spending.json').then(r => r.json()),
+      fetch('/data/budget_state_appropriations.json').then(r => r.json()),
+      fetch('/data/budget_state_contracting.json').then(r => r.json()),
+    ])
+      .then(([fed, state, ctg]) => {
+        setFederal(fed as BudgetRecord[]);
+        setStateData(state as StateData);
+        setContracting(ctg as { contracts: ContractRecord[] });
+        setLoading(false);
+      })
+      .catch(err => {
+        setError(String(err));
+        setLoading(false);
+      });
+  }, []);
+
+  // ── Derived: active records (filtered by source, year, domain) ──────────────
+  const federalFiltered = useMemo<BudgetRecord[]>(() => {
+    if (!federal) return [];
+    return federal.filter(r =>
+      r.fiscal_year >= yearMin &&
+      r.fiscal_year <= yearMax &&
+      selectedDomains.includes(r.domain) &&
+      (geoLevel === 'state' ? r.geo_type === 'state' : true)
+    );
+  }, [federal, yearMin, yearMax, selectedDomains, geoLevel]);
+
+  const stateFiltered = useMemo<StateRecord[]>(() => {
+    if (!stateData) return [];
+    return stateData.appropriations.filter(r =>
+      r.fiscal_year >= yearMin &&
+      r.fiscal_year <= yearMax &&
+      selectedDomains.includes(r.domain)
+    );
+  }, [stateData, yearMin, yearMax, selectedDomains]);
+
+  // ── Derived: domain totals for bar chart ────────────────────────────────────
+  const domainTotals = useMemo<{ domain: string; label: string; amount: number }[]>(() => {
+    const totals = new Map<string, number>();
+    if (source !== 'state') {
+      for (const r of federalFiltered.filter(x => x.geo_type === 'state')) {
+        totals.set(r.domain, (totals.get(r.domain) ?? 0) + r.amount_usd);
+      }
+    }
+    if (source !== 'federal') {
+      for (const r of stateFiltered) {
+        totals.set(r.domain, (totals.get(r.domain) ?? 0) + r.amount_usd);
+      }
+    }
+    return [...totals.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([domain, amount]) => ({ domain, label: domainLabel(domain), amount }));
+  }, [federalFiltered, stateFiltered, source]);
+
+  // ── Derived: year trend data ─────────────────────────────────────────────────
+  const trendData = useMemo<{ year: number; federal: number; state: number; combined: number }[]>(() => {
+    const byYear = new Map<number, { federal: number; state: number }>();
+    for (const yr of ALL_YEARS.filter(y => y >= yearMin && y <= yearMax)) {
+      byYear.set(yr, { federal: 0, state: 0 });
+    }
+    for (const r of federalFiltered.filter(x => x.geo_type === 'state')) {
+      const yr = byYear.get(r.fiscal_year);
+      if (yr) yr.federal += r.amount_usd;
+    }
+    for (const r of stateFiltered) {
+      const yr = byYear.get(r.fiscal_year);
+      if (yr) yr.state += r.amount_usd;
+    }
+    return [...byYear.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([year, { federal: fed, state: st }]) => ({
+        year,
+        federal: fed,
+        state: st,
+        combined: fed + st,
+      }));
+  }, [federalFiltered, stateFiltered, yearMin, yearMax]);
+
+  // ── Derived: county spending for choropleth ──────────────────────────────────
+  const spendingByFips = useMemo<Map<string, number>>(() => {
+    const m = new Map<string, number>();
+    if (source === 'state') return m;
+    for (const r of federal ?? []) {
+      if (r.geo_type !== 'county') continue;
+      if (!selectedDomains.includes(r.domain)) continue;
+      if (r.fiscal_year < yearMin || r.fiscal_year > yearMax) continue;
+      m.set(r.geo_fips, (m.get(r.geo_fips) ?? 0) + r.amount_usd);
+    }
+    return m;
+  }, [federal, selectedDomains, yearMin, yearMax, source]);
+
+  // ── Derived: budget vs actual data ───────────────────────────────────────────
+  const budgetVsActual = useMemo<{ year: number; appropriated: number; actual: number }[]>(() => {
+    const byYear = new Map<number, { appropriated: number; actual: number }>();
+    for (const r of stateFiltered) {
+      const existing = byYear.get(r.fiscal_year) ?? { appropriated: 0, actual: 0 };
+      existing.appropriated += r.appropriated_usd;
+      existing.actual += r.actual_usd;
+      byYear.set(r.fiscal_year, existing);
+    }
+    return [...byYear.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([year, { appropriated, actual }]) => ({ year, appropriated, actual }));
+  }, [stateFiltered]);
+
+  // ── Derived: equity estimates for table (2-race comparison) ─────────────────
+  const equityRows = useMemo(() => {
+    if (!stateData) return [];
+    const latestYear = Math.min(yearMax, MAX_YEAR);
+    return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
+      const focalEst = stateData.equity_estimates.find(
+        e => e.race === focalRace && e.domain === domainDef.value && e.fiscal_year === latestYear
+      );
+      const refEst = stateData.equity_estimates.find(
+        e => e.race === referenceRace && e.domain === domainDef.value && e.fiscal_year === latestYear
+      );
+      const focalPc = focalEst?.per_capita_usd ?? null;
+      const refPc   = refEst?.per_capita_usd ?? null;
+      const rr = (focalPc && refPc && refPc > 0) ? +(focalPc / refPc).toFixed(2) : null;
+      return { ...domainDef, focalPc, refPc, rr };
+    });
+  }, [stateData, selectedDomains, focalRace, referenceRace, yearMax]);
+
+  // ── Derived: all-race per-capita matrix (all 9 races × all selected domains) ─
+  const allRaceMatrix = useMemo(() => {
+    if (!stateData) return [];
+    const latestYear = Math.min(yearMax, MAX_YEAR);
+    return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
+      const raceData = RACE_GROUPS.map(rg => {
+        const est = stateData.equity_estimates.find(
+          e => e.race === rg.value && e.domain === domainDef.value && e.fiscal_year === latestYear
+        );
+        return { race: rg.value, label: rg.label, perCapita: est?.per_capita_usd ?? null };
+      });
+      const vals = raceData.map(r => r.perCapita).filter((v): v is number => v !== null);
+      const maxPc = vals.length ? Math.max(...vals) : 0;
+      const minPc = vals.length ? Math.min(...vals) : 0;
+      return { ...domainDef, raceData, maxPc, minPc, gapRatio: minPc > 0 ? +(maxPc / minPc).toFixed(2) : null };
+    });
+  }, [stateData, selectedDomains, yearMax]);
+
+  // ── Derived: per-domain trend (each domain separately for stacked view) ──────
+  const domainTrendData = useMemo(() => {
+    if (!federal) return [];
+    const byYearDomain = new Map<string, number>();
+    for (const r of federal) {
+      if (r.geo_type !== 'state') continue;
+      if (!selectedDomains.includes(r.domain)) continue;
+      if (r.fiscal_year < yearMin || r.fiscal_year > yearMax) continue;
+      const key = `${r.fiscal_year}|${r.domain}`;
+      byYearDomain.set(key, (byYearDomain.get(key) ?? 0) + r.amount_usd);
+    }
+    return ALL_YEARS.filter(y => y >= yearMin && y <= yearMax).map(year => {
+      const row: Record<string, number | string> = { year };
+      for (const d of DOMAINS) {
+        if (selectedDomains.includes(d.value)) {
+          row[d.value] = byYearDomain.get(`${year}|${d.value}`) ?? 0;
+        }
+      }
+      return row;
+    });
+  }, [federal, selectedDomains, yearMin, yearMax]);
+
+  // ── Derived: domain impact scorecard (Section 1) ─────────────────────────────
+  const domainImpactScores = useMemo(() => {
+    if (!stateData) return [];
+    const latestYear = Math.min(yearMax, MAX_YEAR);
+    const totalBudget = domainTotals.reduce((s, d) => s + d.amount, 0) || 1;
+
+    return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
+      const raceEstimates = RACE_GROUPS
+        .map(rg => {
+          const est = stateData.equity_estimates.find(
+            e => e.race === rg.value && e.domain === domainDef.value && e.fiscal_year === latestYear
+          );
+          return { race: rg.value, label: rg.label, perCapita: est?.per_capita_usd ?? 0 };
+        })
+        .filter(r => r.perCapita > 0);
+
+      const perCapitaVals = raceEstimates.map(r => r.perCapita);
+      const maxPc = perCapitaVals.length > 0 ? Math.max(...perCapitaVals) : 0;
+      const minPc = perCapitaVals.length > 0 ? Math.min(...perCapitaVals) : 0;
+      const equityGapRatio = minPc > 0 ? +(maxPc / minPc).toFixed(2) : 1;
+      const highestRace = raceEstimates.find(r => r.perCapita === maxPc);
+      const lowestRace  = raceEstimates.find(r => r.perCapita === minPc);
+
+      const totalSpending = domainTotals.find(d => d.domain === domainDef.value)?.amount ?? 0;
+      const compositeScore = totalSpending * equityGapRatio;
+
+      return { ...domainDef, totalSpending, spendShare: totalSpending / totalBudget,
+               equityGapRatio, highestRace, lowestRace, compositeScore };
+    }).sort((a, b) => b.compositeScore - a.compositeScore);
+  }, [stateData, selectedDomains, domainTotals, yearMax]);
+
+  // ── Derived: per-capita county spending (Section 2) ─────────────────────────
+  const perCapitaByFips = useMemo<Map<string, number>>(() => {
+    const raw = new Map<string, number>();
+    if (source === 'state' || !federal) return raw;
+    for (const r of federal) {
+      if (r.geo_type !== 'county') continue;
+      if (!selectedDomains.includes(r.domain)) continue;
+      if (r.fiscal_year < yearMin || r.fiscal_year > yearMax) continue;
+      raw.set(r.geo_fips, (raw.get(r.geo_fips) ?? 0) + r.amount_usd);
+    }
+    const result = new Map<string, number>();
+    for (const [fips, total] of raw) {
+      const pop = NE_COUNTY_POPS[fips]?.[1] ?? 1;
+      result.set(fips, Math.round(total / pop));
+    }
+    return result;
+  }, [federal, selectedDomains, yearMin, yearMax, source]);
+
+  const countyRankings = useMemo<{ fips: string; name: string; total: number; pop: number; perCapita: number }[]>(() => {
+    if (!federal || source === 'state') return [];
+    const totals = new Map<string, { name: string; total: number }>();
+    for (const r of federal) {
+      if (r.geo_type !== 'county') continue;
+      if (!selectedDomains.includes(r.domain)) continue;
+      if (r.fiscal_year < yearMin || r.fiscal_year > yearMax) continue;
+      const ex = totals.get(r.geo_fips);
+      if (ex) ex.total += r.amount_usd;
+      else totals.set(r.geo_fips, { name: r.geo_name, total: r.amount_usd });
+    }
+    return [...totals.entries()].map(([fips, { name, total }]) => {
+      const pop = NE_COUNTY_POPS[fips]?.[1] ?? 1;
+      return { fips, name, total, pop, perCapita: Math.round(total / pop) };
+    }).sort((a, b) => b.perCapita - a.perCapita);
+  }, [federal, selectedDomains, yearMin, yearMax, source]);
+
+  // ── Derived: contracting by domain (all years, filtered) ────────────────────
+  const contractingByDomain = useMemo(() => {
+    if (!contracting) return [];
+    const totals = new Map<string, number>();
+    for (const c of contracting.contracts) {
+      if (c.fiscal_year < yearMin || c.fiscal_year > yearMax) continue;
+      if (!selectedDomains.includes(c.domain)) continue;
+      totals.set(c.domain, (totals.get(c.domain) ?? 0) + c.amount_usd);
+    }
+    return DOMAINS.filter(d => totals.has(d.value)).map(d => ({
+      domain: d.value, label: d.label, amount: totals.get(d.value) ?? 0,
+    })).sort((a, b) => b.amount - a.amount);
+  }, [contracting, yearMin, yearMax, selectedDomains]);
+
+  // ── Derived: contracting by race (all races, filtered) ──────────────────────
+  const contractingByRace = useMemo(() => {
+    if (!contracting) return [];
+    const totals = new Map<string, number>();
+    let grandTotal = 0;
+    for (const c of contracting.contracts) {
+      if (c.fiscal_year < yearMin || c.fiscal_year > yearMax) continue;
+      if (!selectedDomains.includes(c.domain)) continue;
+      totals.set(c.owner_race, (totals.get(c.owner_race) ?? 0) + c.amount_usd);
+      grandTotal += c.amount_usd;
+    }
+    return RACE_GROUPS.filter(r => r.value !== 'poc' && totals.has(r.value)).map(r => ({
+      race: r.value, label: r.label,
+      amount: totals.get(r.value) ?? 0,
+      share: grandTotal > 0 ? (totals.get(r.value) ?? 0) / grandTotal : 0,
+    })).sort((a, b) => b.amount - a.amount);
+  }, [contracting, yearMin, yearMax, selectedDomains]);
+
+  // ── Derived: contracting equity — per-domain race breakdown ─────────────────
+  const contractingEquity = useMemo(() => {
+    if (!contracting) return [];
+    const latestYear = Math.min(yearMax, MAX_YEAR);
+    return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
+      const domainContracts = contracting.contracts.filter(
+        c => c.domain === domainDef.value && c.fiscal_year === latestYear
+      );
+      const domainTotal = domainContracts.reduce((s, c) => s + c.amount_usd, 0);
+      const raceBreakdown = RACE_GROUPS.filter(r => r.value !== 'poc').map(rg => {
+        const amt = domainContracts
+          .filter(c => c.owner_race === rg.value)
+          .reduce((s, c) => s + c.amount_usd, 0);
+        return { race: rg.value, label: rg.label, amount: amt, share: domainTotal > 0 ? amt / domainTotal : 0 };
+      }).sort((a, b) => b.amount - a.amount);
+      // Equity gap: reference race share ÷ focal race share (dynamic per selector)
+      const refRaceData = raceBreakdown.find(r => r.race === referenceRace);
+      const focalRaceData = raceBreakdown.find(r => r.race === focalRace);
+      const disparity = refRaceData && focalRaceData && focalRaceData.share > 0
+        ? +(refRaceData.share / focalRaceData.share).toFixed(2) : null;
+      return { ...domainDef, domainTotal, raceBreakdown, refRaceData, focalRaceData, disparity };
+    });
+  }, [contracting, yearMax, selectedDomains, focalRace, referenceRace]);
+
+  // ── Derived: contracting trend by year ───────────────────────────────────────
+  const contractingTrend = useMemo(() => {
+    if (!contracting) return [];
+    const byYear = new Map<number, { total: number; mbe: number }>();
+    for (const c of contracting.contracts) {
+      if (c.fiscal_year < yearMin || c.fiscal_year > yearMax) continue;
+      if (!selectedDomains.includes(c.domain)) continue;
+      const ex = byYear.get(c.fiscal_year) ?? { total: 0, mbe: 0 };
+      ex.total += c.amount_usd;
+      if (c.owner_race !== 'white') ex.mbe += c.amount_usd;
+      byYear.set(c.fiscal_year, ex);
+    }
+    return [...byYear.entries()].sort((a, b) => a[0] - b[0]).map(([year, { total, mbe }]) => ({
+      year, total, mbe, mbeShare: total > 0 ? +((mbe / total) * 100).toFixed(1) : 0,
+    }));
+  }, [contracting, yearMin, yearMax, selectedDomains]);
+
+  // ── Derived: equity rate ratio trend over all years ─────────────────────────
+  const equityTrendByYear = useMemo<Record<string, number | string>[]>(() => {
+    if (!stateData || focalRace === referenceRace) return [];
+    return ALL_YEARS.filter(y => y >= yearMin && y <= yearMax).map(year => {
+      const row: Record<string, number | string> = { year };
+      for (const domainDef of DOMAINS.filter(d => selectedDomains.includes(d.value))) {
+        const focalEst = stateData.equity_estimates.find(
+          e => e.race === focalRace && e.domain === domainDef.value && e.fiscal_year === year
+        );
+        const refEst = stateData.equity_estimates.find(
+          e => e.race === referenceRace && e.domain === domainDef.value && e.fiscal_year === year
+        );
+        if (focalEst && refEst && refEst.per_capita_usd > 0) {
+          row[domainDef.value] = +(focalEst.per_capita_usd / refEst.per_capita_usd).toFixed(3);
+        }
+      }
+      return row;
+    });
+  }, [stateData, focalRace, referenceRace, selectedDomains, yearMin, yearMax]);
+
+  // ── Derived: summary stat tiles ──────────────────────────────────────────────
+  const stats = useMemo(() => {
+    const fedTotal = federalFiltered.filter(r => r.geo_type === 'state').reduce((s, r) => s + r.amount_usd, 0);
+    const stTotal  = stateFiltered.reduce((s, r) => s + r.amount_usd, 0);
+    const topDomain = domainTotals[0]?.label ?? '—';
+    const lowestCounty = (() => {
+      if (!spendingByFips.size) return '—';
+      let minFips = '', minAmt = Infinity;
+      for (const [fips, amt] of spendingByFips) {
+        if (amt < minAmt) { minAmt = amt; minFips = fips; }
+      }
+      const rec = federal?.find(r => r.geo_fips === minFips && r.geo_type === 'county');
+      return rec?.geo_name ?? minFips;
+    })();
+    return { fedTotal, stTotal, topDomain, lowestCounty };
+  }, [federalFiltered, stateFiltered, domainTotals, spendingByFips, federal]);
+
+  // ── Render guards ────────────────────────────────────────────────────────────
+  if (loading) {
+    return (
+      <div className="budget-loading" style={{ padding: '3rem', textAlign: 'center', color: '#6b7280' }}>
+        Loading budget data…
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div style={{ padding: '2rem', color: '#c0392b' }}>
+        Failed to load budget data. {error}
+      </div>
+    );
+  }
+
+  const focalLabel    = RACE_GROUPS.find(r => r.value === focalRace)?.label    ?? focalRace;
+  const referenceLabel = RACE_GROUPS.find(r => r.value === referenceRace)?.label ?? referenceRace;
+
+  // ── Render ───────────────────────────────────────────────────────────────────
+  return (
+    <div className="budget-page" style={{ maxWidth: 1100, margin: '0 auto', padding: '1.5rem 1rem' }}>
+
+      {/* ── Controls ── */}
+      <section className="budget-controls" style={{ background: '#f8fafc', borderRadius: 10, padding: '1rem 1.25rem', marginBottom: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
+
+        {/* Source toggle */}
+        <div>
+          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Spending Source</label>
+          <div style={{ display: 'flex', gap: 4 }}>
+            {(['federal', 'state', 'combined'] as const).map(s => (
+              <button key={s} onClick={() => setSource(s)}
+                style={{ padding: '4px 12px', borderRadius: 6, border: '1px solid', cursor: 'pointer', fontSize: 13, fontWeight: source === s ? 700 : 400, background: source === s ? '#1a4971' : '#fff', color: source === s ? '#fff' : '#374151', borderColor: source === s ? '#1a4971' : '#d1d5db' }}>
+                {s.charAt(0).toUpperCase() + s.slice(1)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Year range */}
+        <div style={{ minWidth: 200 }}>
+          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Year Range: FY{yearMin}–FY{yearMax}</label>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <input type="range" min={MIN_YEAR} max={MAX_YEAR} value={yearMin}
+              onChange={e => setYearMin(Math.min(+e.target.value, yearMax))} style={{ width: 90 }} />
+            <input type="range" min={MIN_YEAR} max={MAX_YEAR} value={yearMax}
+              onChange={e => setYearMax(Math.max(+e.target.value, yearMin))} style={{ width: 90 }} />
+          </div>
+        </div>
+
+        {/* Domain filter */}
+        <div style={{ position: 'relative' }}>
+          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Domains ({selectedDomains.length}/{DOMAINS.length})</label>
+          <button onClick={() => setDomainOpen(o => !o)}
+            style={{ padding: '4px 10px', border: '1px solid #d1d5db', borderRadius: 6, background: '#fff', cursor: 'pointer', fontSize: 13 }}>
+            {domainOpen ? 'Close ▲' : 'Filter ▼'}
+          </button>
+          {domainOpen && (
+            <div style={{ position: 'absolute', top: '100%', left: 0, zIndex: 50, background: '#fff', border: '1px solid #d1d5db', borderRadius: 8, padding: '0.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', minWidth: 210 }}>
+              <div style={{ display: 'flex', gap: 6, marginBottom: 6 }}>
+                <button onClick={() => setSelectedDomains(DOMAINS.map(d => d.value))} style={{ fontSize: 11, cursor: 'pointer', border: 'none', background: '#e0f2fe', borderRadius: 4, padding: '2px 6px' }}>All</button>
+                <button onClick={() => setSelectedDomains([])} style={{ fontSize: 11, cursor: 'pointer', border: 'none', background: '#fee2e2', borderRadius: 4, padding: '2px 6px' }}>None</button>
+              </div>
+              {DOMAINS.map(d => (
+                <label key={d.value} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 0', cursor: 'pointer', fontSize: 13 }}>
+                  <input type="checkbox" checked={selectedDomains.includes(d.value)}
+                    onChange={e => setSelectedDomains(prev => e.target.checked ? [...prev, d.value] : prev.filter(x => x !== d.value))} />
+                  <span style={{ width: 10, height: 10, borderRadius: 2, background: DOMAIN_COLORS[d.value] ?? '#ccc', display: 'inline-block' }} />
+                  {d.label}
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Geography level */}
+        <div>
+          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Geography</label>
+          <div style={{ display: 'flex', gap: 4 }}>
+            {(['county', 'state'] as const).map(g => (
+              <button key={g} onClick={() => setGeoLevel(g)}
+                style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid', cursor: 'pointer', fontSize: 13, fontWeight: geoLevel === g ? 700 : 400, background: geoLevel === g ? '#1a4971' : '#fff', color: geoLevel === g ? '#fff' : '#374151', borderColor: geoLevel === g ? '#1a4971' : '#d1d5db' }}>
+                {g.charAt(0).toUpperCase() + g.slice(1)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Race equity overlay */}
+        <div>
+          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Race Equity Overlay</label>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <div>
+              <span style={{ fontSize: 11, color: '#6b7280' }}>Focal</span>
+              <select value={focalRace} onChange={e => setFocalRace(e.target.value as RaceValue)}
+                style={{ marginLeft: 4, padding: '3px 6px', fontSize: 12, border: '1px solid #d1d5db', borderRadius: 4 }}>
+                {RACE_GROUPS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
+              </select>
+            </div>
+            <div>
+              <span style={{ fontSize: 11, color: '#6b7280' }}>vs.</span>
+              <select value={referenceRace} onChange={e => setReferenceRace(e.target.value as RaceValue)}
+                style={{ marginLeft: 4, padding: '3px 6px', fontSize: 12, border: '1px solid #d1d5db', borderRadius: 4 }}>
+                {RACE_GROUPS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* View mode toggle */}
+        <div>
+          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>View</label>
+          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+            {([['spending', 'Spending'], ['budget_vs_actual', 'Budget vs. Actual'], ['contracting', 'State Contracting']] as const).map(([v, l]) => (
+              <button key={v} onClick={() => setViewMode(v)}
+                style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid', cursor: 'pointer', fontSize: 13, fontWeight: viewMode === v ? 700 : 400, background: viewMode === v ? '#1a4971' : '#fff', color: viewMode === v ? '#fff' : '#374151', borderColor: viewMode === v ? '#1a4971' : '#d1d5db' }}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Stat Tiles ── */}
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+        {[
+          { label: 'Total Federal (filtered)', value: fmt(stats.fedTotal), sub: `FY${yearMin}–FY${yearMax}` },
+          { label: 'Total State (filtered)', value: fmt(stats.stTotal), sub: `FY${yearMin}–FY${yearMax}` },
+          { label: 'Top Domain', value: stats.topDomain, sub: 'by spending' },
+          { label: 'Least-Served County', value: stats.lowestCounty, sub: 'lowest federal spending' },
+        ].map(tile => (
+          <div key={tile.label} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1rem 1.25rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+            <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 600, marginBottom: 4 }}>{tile.label}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#1a4971', letterSpacing: '-0.5px' }}>{tile.value}</div>
+            <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 2 }}>{tile.sub}</div>
+          </div>
+        ))}
+      </section>
+
+      {viewMode === 'spending' ? (
+        <>
+          {/* ── Domain Spending Bar Chart ── */}
+          <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: '1rem', color: '#111827' }}>Domain Spending Breakdown</h2>
+            {domainTotals.length === 0 ? (
+              <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
+            ) : (
+              <ResponsiveContainer width="100%" height={Math.max(240, domainTotals.length * 36)}>
+                <BarChart layout="vertical" data={domainTotals} margin={{ left: 160, right: 20, top: 4, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                  <XAxis type="number" tickFormatter={fmt} tick={{ fontSize: 11 }} />
+                  <YAxis type="category" dataKey="label" tick={{ fontSize: 12 }} width={150} />
+                  <Tooltip formatter={(v: number) => fmt(v)} />
+                  <Bar dataKey="amount" radius={[0, 4, 4, 0]}>
+                    {domainTotals.map(entry => (
+                      <Cell key={entry.domain} fill={DOMAIN_COLORS[entry.domain] ?? '#94a3b8'} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            )}
+          </section>
+
+          {/* ── Domain Spending Impact Scorecard ── */}
+          <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Biggest Domains of Spending Impact</h2>
+            <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '1rem' }}>
+              Composite impact = total investment × equity gap (max ÷ min per-capita across all 9 racial groups, FY{Math.min(yearMax, MAX_YEAR)}).
+              Domains ranked highest combine large budgets with the greatest racial disparities in per-capita allocation.
+            </p>
+            {domainImpactScores.length === 0 ? (
+              <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
+            ) : (
+              <div>
+                <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr 90px 60px 150px', gap: '0 10px', borderBottom: '2px solid #e5e7eb', paddingBottom: 6, marginBottom: 6 }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>DOMAIN</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>TOTAL INVESTMENT</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', textAlign: 'right' as const }}>EQUITY GAP</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', textAlign: 'right' as const }}>RANK</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>MOST UNDERSERVED</span>
+                </div>
+                {domainImpactScores.map((row, i) => {
+                  const maxSpend = domainImpactScores[0]?.totalSpending ?? 1;
+                  const barPct = maxSpend > 0 ? (row.totalSpending / maxSpend) * 100 : 0;
+                  const gapCls = classifyRR(row.equityGapRatio);
+                  return (
+                    <div key={row.value} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 90px 60px 150px', gap: '0 10px', alignItems: 'center', padding: '7px 0', borderBottom: '1px solid #f0f0f0' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>
+                        <span style={{ width: 10, height: 10, borderRadius: 2, background: DOMAIN_COLORS[row.value] ?? '#ccc', flexShrink: 0, display: 'inline-block' }} />
+                        {row.label}
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <div style={{ flex: 1, height: 12, background: '#f0f4f8', borderRadius: 3, overflow: 'hidden' }}>
+                          <div style={{ width: `${barPct}%`, height: '100%', background: DOMAIN_COLORS[row.value] ?? '#3b82f6', borderRadius: 3 }} />
+                        </div>
+                        <span style={{ fontSize: 12, color: '#374151', minWidth: 52, textAlign: 'right' as const }}>{fmt(row.totalSpending)}</span>
+                      </div>
+                      <div style={{ textAlign: 'right' as const }}>
+                        <span style={{ fontSize: 13, fontWeight: 700, color: gapCls.color }}>{row.equityGapRatio.toFixed(2)}×</span>
+                        <div style={{ fontSize: 10, color: '#9ca3af' }}>
+                          <span style={{ background: gapCls.color + '22', color: gapCls.color, border: `1px solid ${gapCls.color}44`, borderRadius: 3, padding: '1px 4px', fontSize: 9, fontWeight: 700 }}>{gapCls.label}</span>
+                        </div>
+                      </div>
+                      <div style={{ textAlign: 'right' as const, fontWeight: 800, fontSize: 15, color: i < 3 ? '#c0392b' : i < 6 ? '#e67e22' : '#374151' }}>#{i + 1}</div>
+                      <div style={{ fontSize: 11, color: '#6b7280', lineHeight: 1.3 }}>
+                        {row.lowestRace ? <span title={`$${row.lowestRace.perCapita.toFixed(2)}/capita`}>{row.lowestRace.label}</span> : '—'}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
+              Equity gap = highest ÷ lowest per-capita spending across all 9 racial groups. Composite impact score = total investment × equity gap.
+              Criminal Justice RR &gt; 1 indicates over-representation in system costs, not higher benefit.
+              Estimates from Nebraska DHHS and published disparity research.
+            </p>
+          </section>
+
+          {/* ── Year-over-Year Trend ── */}
+          <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: '1rem', color: '#111827' }}>Year-over-Year Trend</h2>
+            <ResponsiveContainer width="100%" height={260}>
+              <LineChart data={trendData} margin={{ left: 10, right: 20, top: 4, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="year" tick={{ fontSize: 12 }} />
+                <YAxis tickFormatter={fmt} tick={{ fontSize: 11 }} />
+                <Tooltip formatter={(v: number) => fmt(v)} />
+                <Legend />
+                {(source === 'federal' || source === 'combined') && (
+                  <Line type="monotone" dataKey="federal" name="Federal" stroke="#1a4971" strokeWidth={2} dot={{ r: 3 }} />
+                )}
+                {(source === 'state' || source === 'combined') && (
+                  <Line type="monotone" dataKey="state" name="State" stroke="#c0392b" strokeWidth={2} dot={{ r: 3 }} />
+                )}
+                {source === 'combined' && (
+                  <Line type="monotone" dataKey="combined" name="Combined" stroke="#27ae60" strokeWidth={2} strokeDasharray="4 2" dot={{ r: 3 }} />
+                )}
+              </LineChart>
+            </ResponsiveContainer>
+          </section>
+
+          {/* ── Per-Domain Trend Breakdown ── */}
+          {(source === 'federal' || source === 'combined') && domainTrendData.length > 0 && (
+            <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+              <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Per-Domain Federal Spending Trends</h2>
+              <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+                Year-over-year federal spending broken out by domain, FY{yearMin}–FY{yearMax}. Each line represents one domain.
+              </p>
+              <ResponsiveContainer width="100%" height={280}>
+                <LineChart data={domainTrendData} margin={{ left: 10, right: 20, top: 4, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="year" tick={{ fontSize: 11 }} />
+                  <YAxis tickFormatter={fmt} tick={{ fontSize: 10 }} />
+                  <Tooltip formatter={(v: number) => fmt(v)} />
+                  <Legend iconType="line" wrapperStyle={{ fontSize: 11 }} />
+                  {DOMAINS.filter(d => selectedDomains.includes(d.value)).map(d => (
+                    <Line key={d.value} type="monotone" dataKey={d.value} name={d.label}
+                      stroke={DOMAIN_COLORS[d.value] ?? '#94a3b8'} strokeWidth={1.5} dot={false} />
+                  ))}
+                </LineChart>
+              </ResponsiveContainer>
+            </section>
+          )}
+
+          {/* ── All-Race Per-Capita Matrix ── */}
+          {allRaceMatrix.length > 0 && (
+            <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+              <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>All-Race Per-Capita Spending Matrix</h2>
+              <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+                Estimated state per-capita spending by domain and all 9 racial groups (FY{Math.min(yearMax, MAX_YEAR)}).
+                Cell shading reflects relative per-capita within each domain row.
+              </p>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
+                  <thead>
+                    <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
+                      <th style={{ textAlign: 'left', padding: '6px 10px', fontWeight: 700, fontSize: 12 }}>Domain</th>
+                      {RACE_GROUPS.map(rg => (
+                        <th key={rg.value} style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10, whiteSpace: 'nowrap' }}>
+                          {rg.label.split(' ')[0]}
+                        </th>
+                      ))}
+                      <th style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10 }}>Gap</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {allRaceMatrix.map((row, ri) => (
+                      <tr key={row.value} style={{ borderBottom: '1px solid #f0f0f0', background: ri % 2 === 0 ? '#fff' : '#fafafa' }}>
+                        <td style={{ padding: '6px 10px', fontWeight: 600, fontSize: 12 }}>
+                          <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: DOMAIN_COLORS[row.value] ?? '#ccc', marginRight: 5 }} />
+                          {row.label}
+                        </td>
+                        {row.raceData.map(rd => {
+                          const intensity = rd.perCapita !== null && row.maxPc > 0 ? rd.perCapita / row.maxPc : 0;
+                          const bg = `rgba(26,73,113,${(intensity * 0.6 + 0.05).toFixed(2)})`;
+                          return (
+                            <td key={rd.race} style={{ padding: '6px 8px', textAlign: 'right', background: bg, color: intensity > 0.5 ? '#fff' : '#374151', fontWeight: rd.perCapita !== null ? 500 : 400 }}>
+                              {rd.perCapita !== null ? `$${rd.perCapita.toFixed(0)}` : '—'}
+                            </td>
+                          );
+                        })}
+                        <td style={{ padding: '6px 8px', textAlign: 'right' }}>
+                          {row.gapRatio !== null ? (
+                            <span style={{ background: classifyRR(row.gapRatio).color + '22', color: classifyRR(row.gapRatio).color, border: `1px solid ${classifyRR(row.gapRatio).color}44`, borderRadius: 3, padding: '1px 5px', fontSize: 10, fontWeight: 700 }}>
+                              {row.gapRatio.toFixed(2)}×
+                            </span>
+                          ) : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 8 }}>
+                Darker = higher per-capita allocation. Gap = max ÷ min per-capita across all 9 groups per domain.
+                Source: Nebraska DHHS and ACS 5-year population estimates. Criminal Justice reflects system costs, not benefit.
+              </p>
+            </section>
+          )}
+
+          {/* ── County Choropleth ── */}
+          {source !== 'state' && (
+            <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+              <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Federal Spending by County</h2>
+              <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+                Total federal awards in selected domains, FY{yearMin}–FY{yearMax}. Darker = higher spending.
+              </p>
+              <BudgetChoropleth spendingByFips={spendingByFips} />
+              <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 6 }}>
+                Source: USASpending.gov. Per-capita county analysis available in Downloads.
+              </p>
+            </section>
+          )}
+
+          {/* ── Geographic Spending Impact ── */}
+          {source !== 'state' && countyRankings.length > 0 && (
+            <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+              <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Biggest Areas of Spending Impact — Per-Capita by County</h2>
+              <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+                Federal spending per resident, FY{yearMin}–FY{yearMax}. Per-capita equalizes for population size, revealing true geographic resource distribution.
+                Range: <strong>{fmt(countyRankings[countyRankings.length - 1]?.perCapita ?? 0)}</strong> (lowest) → <strong>{fmt(countyRankings[0]?.perCapita ?? 0)}</strong> (highest) per person.
+              </p>
+              <BudgetChoropleth spendingByFips={perCapitaByFips} colors={['#d1fae5', '#6ee7b7', '#10b981', '#065f46']} />
+              <p style={{ fontSize: 11, color: '#9ca3af', margin: '6px 0 1rem' }}>
+                Darker green = higher per-capita federal spending. Source: USASpending.gov + 2020 Census.
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div>
+                  <h3 style={{ fontSize: 13, fontWeight: 700, color: '#065f46', marginBottom: 8 }}>Top 10 — Highest Per-Capita Federal Spending</h3>
+                  <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid #e5e7eb', background: '#f0fdf4' }}>
+                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>#</th>
+                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>County</th>
+                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>$/Person</th>
+                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {countyRankings.slice(0, 10).map((c, i) => (
+                        <tr key={c.fips} style={{ borderBottom: '1px solid #f4f4f4' }}>
+                          <td style={{ padding: '4px 8px', color: '#6b7280' }}>{i + 1}</td>
+                          <td style={{ padding: '4px 8px', fontWeight: 500 }}>{c.name.replace(/ County.*/, '')}</td>
+                          <td style={{ padding: '4px 8px', textAlign: 'right', fontWeight: 600, color: '#065f46' }}>{fmt(c.perCapita)}</td>
+                          <td style={{ padding: '4px 8px', textAlign: 'right', color: '#6b7280' }}>{fmt(c.total)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <h3 style={{ fontSize: 13, fontWeight: 700, color: '#c0392b', marginBottom: 8 }}>Bottom 10 — Lowest Per-Capita Federal Spending</h3>
+                  <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid #e5e7eb', background: '#fff5f5' }}>
+                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>#</th>
+                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>County</th>
+                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>$/Person</th>
+                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...countyRankings].reverse().slice(0, 10).map((c, i) => (
+                        <tr key={c.fips} style={{ borderBottom: '1px solid #f4f4f4' }}>
+                          <td style={{ padding: '4px 8px', color: '#6b7280' }}>{countyRankings.length - i}</td>
+                          <td style={{ padding: '4px 8px', fontWeight: 500 }}>{c.name.replace(/ County.*/, '')}</td>
+                          <td style={{ padding: '4px 8px', textAlign: 'right', fontWeight: 600, color: '#c0392b' }}>{fmt(c.perCapita)}</td>
+                          <td style={{ padding: '4px 8px', textAlign: 'right', color: '#6b7280' }}>{fmt(c.total)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
+                Per-capita = total federal awards ÷ 2020 Census county population. High per-capita in some rural counties may reflect federal
+                agricultural and infrastructure programs rather than direct social equity investments.
+              </p>
+            </section>
+          )}
+
+          {/* ── Spending Equity Table ── */}
+          <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Spending Equity by Domain</h2>
+            <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+              Estimated state per-capita spending in FY{Math.min(yearMax, MAX_YEAR)}: <strong>{focalLabel}</strong> vs. <strong>{referenceLabel}</strong>.
+              Rate Ratio (RR) = focal ÷ reference. For positive domains, RR &lt; 1.0 indicates under-investment.
+            </p>
+            {focalRace === referenceRace ? (
+              <p style={{ color: '#6b7280', fontSize: 14 }}>Select different focal and reference races to compare.</p>
+            ) : (
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                  <thead>
+                    <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
+                      <th style={{ textAlign: 'left', padding: '8px 12px', fontWeight: 700 }}>Domain</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{focalLabel} ($/cap)</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{referenceLabel} ($/cap)</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Rate Ratio</th>
+                      <th style={{ textAlign: 'center', padding: '8px 12px', fontWeight: 700 }}>Disparity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {equityRows.map((row, i) => {
+                      const cls = row.rr !== null ? classifyRR(row.rr) : null;
+                      return (
+                        <tr key={row.value} style={{ borderBottom: '1px solid #f0f0f0', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                          <td style={{ padding: '8px 12px', fontWeight: 600 }}>
+                            <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: DOMAIN_COLORS[row.value] ?? '#ccc', marginRight: 6 }} />
+                            {row.label}
+                          </td>
+                          <td style={{ padding: '8px 12px', textAlign: 'right' }}>
+                            {row.focalPc !== null ? `$${row.focalPc.toFixed(2)}` : '—'}
+                          </td>
+                          <td style={{ padding: '8px 12px', textAlign: 'right' }}>
+                            {row.refPc !== null ? `$${row.refPc.toFixed(2)}` : '—'}
+                          </td>
+                          <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700 }}>
+                            {row.rr !== null ? row.rr.toFixed(2) : '—'}
+                          </td>
+                          <td style={{ padding: '8px 12px', textAlign: 'center' }}>
+                            {cls ? (
+                              <span style={{ background: cls.color + '22', color: cls.color, border: `1px solid ${cls.color}44`, borderRadius: 4, padding: '2px 8px', fontSize: 11, fontWeight: 700 }}>
+                                {cls.label}
+                              </span>
+                            ) : '—'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
+              Equity estimates are model-based approximations using published disparity research and Nebraska DHHS data.
+              Population denominators: ACS 5-year estimates. Criminal justice RR &gt; 1.0 indicates over-representation in the system, not higher benefit.
+            </p>
+          </section>
+
+          {/* ── Equity Rate Ratio Trend (all years, all selected domains) ── */}
+          {equityTrendByYear.length > 1 && focalRace !== referenceRace && (
+            <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+              <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>
+                Rate Ratio Trend: {focalLabel} vs. {referenceLabel}
+              </h2>
+              <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+                Year-over-year Rate Ratio (RR = {focalLabel} ÷ {referenceLabel} per-capita spending) across all selected domains, FY{yearMin}–FY{yearMax}.
+                RR = 1.0 is equity parity. For investment domains, RR &lt; 1.0 indicates under-investment in the focal group.
+                For Criminal Justice, RR &gt; 1.0 indicates over-representation in system costs.
+              </p>
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={equityTrendByYear} margin={{ left: 10, right: 20, top: 4, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="year" tick={{ fontSize: 11 }} />
+                  <YAxis tickFormatter={v => `${Number(v).toFixed(2)}×`} tick={{ fontSize: 10 }} domain={['auto', 'auto']} />
+                  <Tooltip formatter={(v: number) => `${Number(v).toFixed(2)}×`} labelFormatter={l => `FY${l}`} />
+                  <Legend iconType="line" wrapperStyle={{ fontSize: 11 }} />
+                  <ReferenceLine y={1} stroke="#374151" strokeDasharray="4 2" label={{ value: 'Parity', position: 'insideRight', fontSize: 10, fill: '#374151' }} />
+                  {DOMAINS.filter(d => selectedDomains.includes(d.value)).map(d => (
+                    <Line key={d.value} type="monotone" dataKey={d.value} name={d.label}
+                      stroke={DOMAIN_COLORS[d.value] ?? '#94a3b8'} strokeWidth={1.5} dot={{ r: 2 }} connectNulls />
+                  ))}
+                </LineChart>
+              </ResponsiveContainer>
+              <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 8 }}>
+                Source: Nebraska DHHS equity estimates + ACS 5-year population data.
+                Estimates for smaller racial groups carry higher uncertainty. Criminal Justice RR reflects system cost distribution, not benefit.
+              </p>
+            </section>
+          )}
+        </>
+      ) : viewMode === 'budget_vs_actual' ? (
+        /* ── Budget vs. Actual View ── */
+        <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+          <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Budgeted vs. Actual State Spending</h2>
+          <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '1rem' }}>
+            Nebraska state appropriations (budgeted) vs. actual expenditures by fiscal year. Positive variance = over-budget; negative = unspent.
+          </p>
+          {source === 'federal' ? (
+            <p style={{ color: '#6b7280', fontSize: 14 }}>Switch source to <strong>State</strong> or <strong>Combined</strong> to view budget vs. actual data.</p>
+          ) : (
+            <>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={budgetVsActual} margin={{ left: 10, right: 20, top: 4, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="year" tick={{ fontSize: 12 }} />
+                  <YAxis tickFormatter={fmt} tick={{ fontSize: 11 }} />
+                  <Tooltip formatter={(v: number) => fmt(v)} />
+                  <Legend />
+                  <Bar dataKey="appropriated" name="Appropriated (Budget)" fill="#2b6a99" radius={[2, 2, 0, 0]} />
+                  <Bar dataKey="actual" name="Actual Expenditures" fill="#27ae60" radius={[2, 2, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+
+              {/* Domain-level budget vs actual breakdown */}
+              <h3 style={{ fontSize: 14, fontWeight: 700, margin: '1.5rem 0 0.75rem', color: '#374151' }}>By Domain (FY{Math.min(yearMax, MAX_YEAR)})</h3>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                  <thead>
+                    <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
+                      <th style={{ textAlign: 'left', padding: '8px 12px', fontWeight: 700 }}>Domain</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Appropriated</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Actual</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Variance</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Variance %</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stateData?.appropriations
+                      .filter(r => r.fiscal_year === Math.min(yearMax, MAX_YEAR) && selectedDomains.includes(r.domain))
+                      .sort((a, b) => b.actual_usd - a.actual_usd)
+                      .map((r, i) => {
+                        const variance = r.actual_usd - r.appropriated_usd;
+                        const varPct = r.appropriated_usd > 0 ? (variance / r.appropriated_usd) * 100 : 0;
+                        return (
+                          <tr key={r.domain} style={{ borderBottom: '1px solid #f0f0f0', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                            <td style={{ padding: '8px 12px', fontWeight: 600 }}>
+                              <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: DOMAIN_COLORS[r.domain] ?? '#ccc', marginRight: 6 }} />
+                              {domainLabel(r.domain)}
+                            </td>
+                            <td style={{ padding: '8px 12px', textAlign: 'right' }}>{fmt(r.appropriated_usd)}</td>
+                            <td style={{ padding: '8px 12px', textAlign: 'right' }}>{fmt(r.actual_usd)}</td>
+                            <td style={{ padding: '8px 12px', textAlign: 'right', color: variance >= 0 ? '#c0392b' : '#27ae60', fontWeight: 600 }}>
+                              {variance >= 0 ? '+' : ''}{fmt(variance)}
+                            </td>
+                            <td style={{ padding: '8px 12px', textAlign: 'right', color: variance >= 0 ? '#c0392b' : '#27ae60', fontWeight: 600 }}>
+                              {variance >= 0 ? '+' : ''}{varPct.toFixed(1)}%
+                            </td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
+              </div>
+              <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
+                Source: Nebraska Legislature Biennial Budget, NASBO State Expenditure Report.
+                Figures synthesized from published budget documents; consult OCIO.ne.gov for official data.
+              </p>
+            </>
+          )}
+        </section>
+      ) : viewMode === 'contracting' ? (
+        /* ── State Contracting View ── */
+        <>
+          {/* Contracting stat tiles */}
+          {(() => {
+            const ctgTotal = contractingTrend.reduce((s, r) => s + r.total, 0);
+            const ctgMbe = contractingTrend.reduce((s, r) => s + r.mbe, 0);
+            const mbeShare = ctgTotal > 0 ? (ctgMbe / ctgTotal * 100).toFixed(1) : '—';
+            const topDomain = contractingByDomain[0]?.label ?? '—';
+            const topMinorityRace = contractingByRace.filter(r => r.race !== 'white')[0]?.label ?? '—';
+            return (
+              <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+                {[
+                  { label: 'Total Contracts (filtered)', value: fmt(ctgTotal), sub: `FY${yearMin}–FY${yearMax}` },
+                  { label: 'MBE / Non-White Share', value: `${mbeShare}%`, sub: 'of contract dollars' },
+                  { label: 'Top Domain', value: topDomain, sub: 'by contract value' },
+                  { label: 'Top Minority Vendor Group', value: topMinorityRace, sub: 'by contract dollars' },
+                ].map(tile => (
+                  <div key={tile.label} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1rem 1.25rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+                    <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 600, marginBottom: 4 }}>{tile.label}</div>
+                    <div style={{ fontSize: 22, fontWeight: 800, color: '#1a4971', letterSpacing: '-0.5px' }}>{tile.value}</div>
+                    <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 2 }}>{tile.sub}</div>
+                  </div>
+                ))}
+              </section>
+            );
+          })()}
+
+          {/* Contracting by Domain */}
+          <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>State Contracts by Domain</h2>
+            <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>Total contract value awarded by state agencies, FY{yearMin}–FY{yearMax}.</p>
+            {contractingByDomain.length === 0 ? (
+              <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
+            ) : (
+              <ResponsiveContainer width="100%" height={Math.max(240, contractingByDomain.length * 36)}>
+                <BarChart layout="vertical" data={contractingByDomain} margin={{ left: 160, right: 20, top: 4, bottom: 4 }}>
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                  <XAxis type="number" tickFormatter={fmt} tick={{ fontSize: 11 }} />
+                  <YAxis type="category" dataKey="label" tick={{ fontSize: 12 }} width={150} />
+                  <Tooltip formatter={(v: number) => fmt(v)} />
+                  <Bar dataKey="amount" radius={[0, 4, 4, 0]}>
+                    {contractingByDomain.map(entry => (
+                      <Cell key={entry.domain} fill={DOMAIN_COLORS[entry.domain] ?? '#94a3b8'} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            )}
+          </section>
+
+          {/* Contracting by Vendor Race */}
+          <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Contract Distribution by Vendor Ownership Race</h2>
+            <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+              State contract dollars by race/ethnicity of business owner. MBE = Minority Business Enterprise (all non-white). FY{yearMin}–FY{yearMax}.
+            </p>
+            {contractingByRace.length === 0 ? (
+              <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
+            ) : (
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+                <div>
+                  {contractingByRace.map((r) => (
+                    <div key={r.race} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                      <div style={{ fontSize: 12, minWidth: 180, color: '#374151', fontWeight: r.race === 'white' ? 400 : 600 }}>{r.label}</div>
+                      <div style={{ flex: 1, height: 14, background: '#f0f4f8', borderRadius: 3, overflow: 'hidden' }}>
+                        <div style={{
+                          width: `${r.share * 100}%`, height: '100%', borderRadius: 3,
+                          background: r.race === 'white' ? '#94a3b8' : (RACE_GROUPS.find(g => g.value === r.race) ? '#1a4971' : '#3b82f6'),
+                        }} />
+                      </div>
+                      <div style={{ fontSize: 12, minWidth: 44, textAlign: 'right', color: r.race === 'white' ? '#6b7280' : '#1a4971', fontWeight: r.race === 'white' ? 400 : 700 }}>
+                        {(r.share * 100).toFixed(1)}%
+                      </div>
+                      <div style={{ fontSize: 11, minWidth: 60, textAlign: 'right', color: '#9ca3af' }}>{fmt(r.amount)}</div>
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <h3 style={{ fontSize: 13, fontWeight: 700, color: '#374151', marginBottom: 10 }}>MBE vs. Non-MBE Over Time</h3>
+                  <ResponsiveContainer width="100%" height={200}>
+                    <LineChart data={contractingTrend} margin={{ left: 0, right: 10, top: 4, bottom: 4 }}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="year" tick={{ fontSize: 11 }} />
+                      <YAxis tickFormatter={v => `${Number(v).toFixed(1)}%`} tick={{ fontSize: 10 }} domain={[0, 'auto']} />
+                      <Tooltip formatter={(v: number) => `${v}%`} />
+                      <Line type="monotone" dataKey="mbeShare" name="MBE Share %" stroke="#1a4971" strokeWidth={2} dot={{ r: 3 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                  <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 6 }}>MBE share = contract dollars to non-white-owned vendors as % of total.</p>
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* Per-domain contracting equity */}
+          <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Contracting Equity by Domain</h2>
+            <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
+              Per-domain breakdown of contract dollars by vendor ownership race (FY{Math.min(yearMax, MAX_YEAR)}).
+              Disparity ratio = {referenceLabel} share ÷ {focalLabel} share. Higher ratio = greater contracting gap.
+            </p>
+            {contractingEquity.length === 0 ? (
+              <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
+            ) : (
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+                  <thead>
+                    <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
+                      <th style={{ textAlign: 'left', padding: '8px 10px', fontWeight: 700 }}>Domain</th>
+                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Total</th>
+                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{referenceLabel} %</th>
+                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{focalLabel}</th>
+                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Their %</th>
+                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Disparity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {contractingEquity.map((row, i) => {
+                      const cls = row.disparity !== null ? classifyRR(row.disparity) : null;
+                      return (
+                        <tr key={row.value} style={{ borderBottom: '1px solid #f0f0f0', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                          <td style={{ padding: '7px 10px', fontWeight: 600 }}>
+                            <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: DOMAIN_COLORS[row.value] ?? '#ccc', marginRight: 6 }} />
+                            {row.label}
+                          </td>
+                          <td style={{ padding: '7px 10px', textAlign: 'right', color: '#374151' }}>{fmt(row.domainTotal)}</td>
+                          <td style={{ padding: '7px 10px', textAlign: 'right', color: '#6b7280' }}>{row.refRaceData ? `${(row.refRaceData.share * 100).toFixed(1)}%` : '—'}</td>
+                          <td style={{ padding: '7px 10px', textAlign: 'right', fontWeight: 600, color: '#1a4971' }}>{row.focalRaceData?.label ?? '—'}</td>
+                          <td style={{ padding: '7px 10px', textAlign: 'right', color: '#1a4971' }}>
+                            {row.focalRaceData ? `${(row.focalRaceData.share * 100).toFixed(1)}%` : '—'}
+                          </td>
+                          <td style={{ padding: '7px 10px', textAlign: 'right' }}>
+                            {cls ? (
+                              <span style={{ background: cls.color + '22', color: cls.color, border: `1px solid ${cls.color}44`, borderRadius: 4, padding: '2px 7px', fontSize: 11, fontWeight: 700 }}>
+                                {row.disparity?.toFixed(1)}× — {cls.label}
+                              </span>
+                            ) : '—'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
+              Source: Nebraska Department of Administrative Services contract database (synthesized from published reports).
+              Vendor ownership race reflects self-reported MBE/WBE certification data.
+              Disparity = {referenceLabel} share ÷ {focalLabel} share; uses same RR thresholds as spending equity analysis.
+              Change Focal/Reference race selectors above to compare any two groups.
+            </p>
+          </section>
+        </>
+      ) : null}
+    </div>
+  );
+}

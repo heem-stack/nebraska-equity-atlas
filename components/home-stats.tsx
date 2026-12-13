@@ -252,7 +252,7 @@ export default function HomeStats() {
                         <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: h.rate_ratio > 1 ? '#d54309' : '#00a91c' }}>
                           {h.rate_ratio.toFixed(2)}×
                         </span>
-                        <span style={{ fontSize: '0.75rem', color: '#565c65' }}>Black/White ratio</span>
+                        <span style={{ fontSize: '0.75rem', color: '#565c65' }}>Rate Ratio</span>
                       </span>
                     )}
                   </div>
@@ -263,11 +263,11 @@ export default function HomeStats() {
         </>
       )}
 
-      {/* Top Equity Gaps statewide — Black vs White */}
+      {/* Top Equity Gaps statewide */}
       {(stats.topEquityGaps ?? []).length > 0 && (
         <>
           <h3 style={{ fontSize: '1rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.75rem', color: '#3d4551' }}>
-            Top Equity Gaps — Black vs. White (Statewide)
+            Top Statewide Racial Equity Gaps
           </h3>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>

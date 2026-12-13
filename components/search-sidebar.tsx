@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -225,7 +225,7 @@ export default function SearchSidebar() {
       } else if (resolved.length === 1) {
         url = `/results?geo=${encodeURIComponent(resolved[0])}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
       } else {
-        url = `/results?geo=${encodeURIComponent(q)}&geos=${encodeURIComponent(resolved.join(','))}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+        url = `/results?geo=${encodeURIComponent(q)}&geoType=city${raceParam}${domainParam}${fundingParam}`;
       }
     }
     router.push(url);

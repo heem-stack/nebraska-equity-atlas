@@ -204,8 +204,21 @@ function pearlPasses(row: PEARLRow) {
 
 // ============= Main component =================================================
 
+const RACE_LABELS_CNA: Record<string, string> = {
+  black: 'Black/African American',
+  white: 'White (non-Hispanic)',
+  hispanic: 'Hispanic/Latino',
+  asian: 'Asian/Pacific Islander',
+  aian: 'American Indian/Alaska Native',
+  ne_state_avg: 'Nebraska Average',
+};
+
 export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }: CNAPageProps) {
   const [step, setStep] = useState<StepKey>('setup');
+
+  // Focal/reference race for comparisons
+  const [focalRace, setFocalRace] = useState<string>('black');
+  const [referenceRace, setReferenceRace] = useState<string>('white');
 
   // Setup
   const [orgName, setOrgName] = useState('');
@@ -242,6 +255,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     () => domainsMeta.filter((d) => d.status === 'active'),
     [domainsMeta],
   );
+
+  const fLabel = RACE_LABELS_CNA[focalRace] ?? focalRace;
+  const cLabel = RACE_LABELS_CNA[referenceRace] ?? referenceRace;
 
   // Compute BPRS score for an indicator
   function getBPRS(ind: BPRSIndicator): number {
@@ -292,8 +308,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     if (!ind) return;
     const geo = selectedGeo?.name ?? 'Nebraska';
     setLogicProblem(
-      `${ind.label} in ${geo} shows significant racial disparities affecting Black residents. ` +
-        (ind.rateRatio ? `The rate ratio between Black and White residents is ${ind.rateRatio.toFixed(2)}×. ` : '') +
+      `${ind.label} in ${geo} shows significant racial disparities affecting ${fLabel} residents. ` +
+        (ind.rateRatio ? `The rate ratio between ${fLabel} and ${cLabel} residents is ${ind.rateRatio.toFixed(2)}×. ` : '') +
         `HP2030 objective ${ind.hp2030ObjectiveId}: ${ind.hp2030Description.slice(0, 120)}…`,
     );
     setLogicInputs(
@@ -306,7 +322,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
       `Number of residents served; referrals completed; educational sessions delivered; policy briefs produced; community partners engaged`,
     );
     setLogicOutcomes(
-      `Reduced ${ind.label} disparity; increased community awareness; improved access to services for Black residents in ${geo}; measurable progress toward HP2030 ${ind.hp2030ObjectiveId} target`,
+      `Reduced ${ind.label} disparity; increased community awareness; improved access to services for ${fLabel} residents in ${geo}; measurable progress toward HP2030 ${ind.hp2030ObjectiveId} target`,
     );
     setLogicLongTerm(
       `Elimination of racial disparity in ${ind.label}; equitable health outcomes across all racial groups in ${geo}; sustained community capacity for data-driven health equity work`,
@@ -333,7 +349,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
       lines.push(
         `${i + 1}. ${ind.label} [${ind.domain}]`,
         `   BPRS Score: ${score} (Magnitude × Community Concern)`,
-        ind.currentBlackRate != null ? `   Black rate: ${formatRate(ind.currentBlackRate)} | White rate: ${formatRate(ind.currentWhiteRate)}` : '',
+        ind.currentBlackRate != null ? `   ${fLabel} rate: ${formatRate(ind.currentBlackRate)} | ${cLabel} rate: ${formatRate(ind.currentWhiteRate)}` : '',
         `   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`,
         '',
       );
@@ -515,6 +531,26 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
           </div>
         </div>
 
+        {/* Race Comparison Selection */}
+        <div style={{ marginTop: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div>
+            <label style={labelStyle}>Focal Population</label>
+            <select style={inputStyle} value={focalRace} onChange={(e) => setFocalRace(e.target.value)}>
+              {Object.entries(RACE_LABELS_CNA).map(([k, v]) => (
+                <option key={k} value={k}>{v}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label style={labelStyle}>Reference Population</label>
+            <select style={inputStyle} value={referenceRace} onChange={(e) => setReferenceRace(e.target.value)}>
+              {Object.entries(RACE_LABELS_CNA).map(([k, v]) => (
+                <option key={k} value={k}>{v}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         {/* Data Summary */}
         <div
           style={{
@@ -644,7 +680,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                     </div>
                     {hasData && (
                       <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
-                        Black: <strong>{formatRate(ind.currentBlackRate)}</strong> · White:{' '}
+                        {fLabel}: <strong>{formatRate(ind.currentBlackRate)}</strong> · {cLabel}:{' '}
                         {formatRate(ind.currentWhiteRate)} ·{' '}
                         {ind.rateRatio != null && (
                           <span

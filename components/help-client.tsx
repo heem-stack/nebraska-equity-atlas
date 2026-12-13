@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { Search, BarChart2, TrendingUp, FileText, Shield, Database, Eye, AlertCircle } from 'lucide-react';
 import type { HomeStats } from '@/lib/types';
 
 interface FAQ {
@@ -73,10 +74,19 @@ const FAQS: FAQ[] = [
 ];
 
 const CATEGORIES = [
-  { id: 'search', label: 'Search & Filter', icon: '🔍', desc: 'Using the search, map, and results filters' },
-  { id: 'data', label: 'Data & Downloads', icon: '📊', desc: 'Data sources, freshness, and exporting' },
-  { id: 'analyze', label: 'Analyze & Reports', icon: '📈', desc: 'Visualizing equity gaps and generating reports' },
+  { id: 'search', label: 'Search & Filter', desc: 'Using the search, map, and results filters' },
+  { id: 'data', label: 'Data & Downloads', desc: 'Data sources, freshness, and exporting' },
+  { id: 'analyze', label: 'Analyze & Reports', desc: 'Visualizing equity gaps and generating reports' },
 ];
+
+function CatIcon({ id }: { id: string }) {
+  const icons: Record<string, React.ReactNode> = {
+    search: <Search size={22} strokeWidth={1.5} />,
+    data: <BarChart2 size={22} strokeWidth={1.5} />,
+    analyze: <TrendingUp size={22} strokeWidth={1.5} />,
+  };
+  return <>{icons[id] ?? null}</>;
+}
 
 const GLOSSARY_TERMS = [
   {
@@ -186,7 +196,7 @@ export default function HelpClient({ stats }: HelpClientProps) {
             onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}
             className={`help-category-card${activeCategory === cat.id ? ' help-category-card--active' : ''}`}
           >
-            <span className="help-category-icon">{cat.icon}</span>
+            <span className="help-category-icon"><CatIcon id={cat.id} /></span>
             <span className="help-category-label">{cat.label}</span>
             <span className="help-category-desc">{cat.desc}</span>
           </button>
@@ -328,6 +338,165 @@ export default function HelpClient({ stats }: HelpClientProps) {
           Questions about methodology or data?{' '}
           <a href="mailto:info@pprpinnovations.com">Contact PPRP Innovations</a>.
         </p>
+      </section>
+
+      {/* Legal & Policies */}
+      <section className="help-faq-section" id="policies" style={{ marginTop: '3rem' }}>
+        <h2 className="help-faq-heading" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Shield size={20} strokeWidth={1.5} style={{ color: 'var(--g-blue-dark, #1a4480)' }} />
+          Legal &amp; Policies
+        </h2>
+        <ul className="usa-accordion">
+          {[
+            {
+              id: 'pol-terms',
+              title: 'Terms of Use',
+              Icon: FileText,
+              body: (
+                <>
+                  <p><strong>Effective Date:</strong> January 1, 2025 &nbsp;&mdash;&nbsp; <strong>Governing Law:</strong> State of Nebraska &nbsp;&mdash;&nbsp; <strong>Venue:</strong> Douglas County, Nebraska</p>
+                  <h4>1. Permitted Uses</h4>
+                  <p>The Nebraska Equity Atlas (&ldquo;Site&rdquo;) is provided by PPRP Innovations for non-commercial public-interest purposes including community research, advocacy, journalism, grant writing, policy analysis, and education. You may access, download, and reproduce Site materials for these purposes, provided you include proper attribution (see <em>Data Use &amp; Attribution</em>).</p>
+                  <h4>2. Prohibited Uses</h4>
+                  <p>You may not: (a)&nbsp;sell, sublicense, or redistribute Site data as a commercial data product; (b)&nbsp;represent statistical outputs as official government statistics; (c)&nbsp;use Site data to discriminate against protected classes; (d)&nbsp;scrape or harvest content through automated means that degrade performance; or (e)&nbsp;remove attribution notices.</p>
+                  <h4>3. Disclaimer of Warranties</h4>
+                  <p>THE SITE AND ALL DATA ARE PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; WITHOUT ANY WARRANTY, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, COMPLETENESS, OR NON-INFRINGEMENT. PPRP INNOVATIONS DOES NOT WARRANT THAT THE SITE WILL BE UNINTERRUPTED OR ERROR-FREE.</p>
+                  <h4>4. Limitation of Liability</h4>
+                  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, PPRP INNOVATIONS AND ITS OFFICERS, MEMBERS, CONTRACTORS, AND AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE SITE. TOTAL LIABILITY FOR ANY CLAIM SHALL NOT EXCEED ONE HUNDRED DOLLARS ($100).</p>
+                  <h4>5. Indemnification</h4>
+                  <p>You agree to defend, indemnify, and hold harmless PPRP Innovations from claims, damages, costs, or expenses (including reasonable attorneys&rsquo; fees) arising from your violation of these Terms or applicable law.</p>
+                  <h4>6. Changes to These Terms</h4>
+                  <p>PPRP Innovations may update these Terms at any time. The effective date at the top of this section reflects the most recent revision. Continued use of the Site constitutes acceptance of the revised Terms.</p>
+                  <h4>7. Contact</h4>
+                  <p>Legal notices may be submitted via the <a href="#feedback">feedback form</a> on this page or by mail to PPRP Innovations, Omaha, Nebraska.</p>
+                </>
+              ),
+            },
+            {
+              id: 'pol-privacy',
+              title: 'Privacy Notice',
+              Icon: Shield,
+              body: (
+                <>
+                  <p><strong>Effective Date:</strong> January 1, 2025</p>
+                  <h4>1. No Personal Data Collected</h4>
+                  <p>The Nebraska Equity Atlas does not register users, require sign-in, or collect names, email addresses, or any personally identifiable information (PII) through the Site itself. No forms, accounts, or user-generated content features are present.</p>
+                  <h4>2. Cloudflare Infrastructure Logs</h4>
+                  <p>The Site is served through Cloudflare Pages. Cloudflare automatically collects server-side access logs that may include IP addresses, request paths, timestamps, and browser user-agent strings. These logs are retained pursuant to Cloudflare&rsquo;s own data-processing terms and are not shared with PPRP Innovations in personally identifiable form. See cloudflare.com/privacypolicy for Cloudflare&rsquo;s privacy practices.</p>
+                  <h4>3. Cookies</h4>
+                  <p>The Site uses only strictly necessary cookies required for Cloudflare infrastructure security (e.g., <code>__cf_bm</code> bot-management cookie). No analytics, advertising, or tracking cookies are set.</p>
+                  <h4>4. Children&rsquo;s Privacy &mdash; COPPA Compliance</h4>
+                  <p>The Site does not knowingly collect personal information from children under 13 and complies with the Children&rsquo;s Online Privacy Protection Act (COPPA), 15 U.S.C. &sect;&sect;&nbsp;6501&ndash;6506. If you believe a child has submitted personal information through a contact mechanism, notify us immediately via the <a href="#feedback">feedback form</a>.</p>
+                  <h4>5. California Residents &mdash; CCPA/CPRA Notice</h4>
+                  <p>Under the California Consumer Privacy Act (Cal. Civ. Code &sect;&sect;&nbsp;1798.100 et&nbsp;seq.) as amended by the CPRA, California residents have rights to know, delete, and opt out of sale of personal information. Because the Site does not sell personal information and collects no PII directly from visitors, these rights have no practical impact on our operations. For infrastructure data held by Cloudflare, please contact Cloudflare directly.</p>
+                  <h4>6. Nebraska Data Privacy Act (NDPA &mdash; LB 1074)</h4>
+                  <p>The Nebraska Data Privacy Act, Neb. Rev. Stat. &sect;&sect;&nbsp;87-1301 et&nbsp;seq. (effective January 1, 2025 as LB 1074), grants Nebraska consumers rights to access, correct, delete, and opt out of processing of personal data. We do not process personal data as defined by LB 1074 in connection with the Site.</p>
+                  <h4>7. GDPR / International Visitors</h4>
+                  <p>The Site is operated in the United States. Visitors from the European Economic Area may have data processed by Cloudflare in the United States. The legal basis for any such incidental processing is legitimate interest under GDPR Art. 6(1)(f) (network security and service delivery). No targeted processing of EEA residents&rsquo; data occurs.</p>
+                  <h4>8. Contact</h4>
+                  <p>Privacy inquiries: use the <a href="#feedback">feedback form</a> on this page or write to PPRP Innovations, Omaha, Nebraska.</p>
+                </>
+              ),
+            },
+            {
+              id: 'pol-data',
+              title: 'Data Use & Attribution',
+              Icon: Database,
+              body: (
+                <>
+                  <h4>1. Federal Data &mdash; Public Domain</h4>
+                  <p>Underlying data sourced from U.S. government agencies (Census Bureau ACS, BLS, HUD, CDC, FBI UCR, CFPB HMDA) are works of the federal government in the public domain under 17 U.S.C. &sect;&nbsp;105. No copyright subsists in those source datasets.</p>
+                  <h4>2. Compilation Copyright</h4>
+                  <p>The selection, arrangement, transformation, scoring methodology (Racial Equity Index, Equity Gap Score, HP2030 benchmark comparisons), supplemental data, and presentation of the Nebraska Equity Atlas constitute an original compilation protected by copyright. &copy; 2024&ndash;2026 PPRP Innovations. All rights reserved in the compilation.</p>
+                  <h4>3. Required Attribution</h4>
+                  <p>When reproducing or citing data or visualizations from this Site, include attribution in this form:</p>
+                  <blockquote style={{ borderLeft: '3px solid var(--g-blue-dark, #1a4480)', paddingLeft: '1rem', margin: '0.75rem 0', color: 'var(--g-ink-light, #555)', fontStyle: 'italic' }}>Nebraska Equity Atlas, PPRP Innovations (neequityatlas.com). Data sourced from U.S. Census Bureau ACS [vintage year], [other agencies as applicable]. Accessed [date].</blockquote>
+                  <h4>4. Prohibited Representations</h4>
+                  <p>You may not represent Atlas outputs as: (a)&nbsp;official statistics published by any federal or state agency; (b)&nbsp;peer-reviewed research unless independently verified and published; or (c)&nbsp;legal, financial, or professional advice of any kind.</p>
+                  <h4>5. AI and Machine Learning</h4>
+                  <p>Use of Site data to train commercial AI or machine learning models for resale is prohibited without a separate written license from PPRP Innovations.</p>
+                  <h4>6. Licensing Inquiries</h4>
+                  <p>For licensing, bulk data use, or partnership inquiries, contact PPRP Innovations via the <a href="#feedback">feedback form</a>.</p>
+                </>
+              ),
+            },
+            {
+              id: 'pol-a11y',
+              title: 'Accessibility Statement',
+              Icon: Eye,
+              body: (
+                <>
+                  <h4>1. Commitment</h4>
+                  <p>PPRP Innovations is committed to ensuring the Nebraska Equity Atlas is accessible to individuals with disabilities, targeting conformance to WCAG 2.1 Level AA as published by the W3C.</p>
+                  <h4>2. Legal Basis</h4>
+                  <ul>
+                    <li><strong>ADA Title III</strong>, 42 U.S.C. &sect;&sect;&nbsp;12181&ndash;12189 &mdash; prohibits disability discrimination in public accommodations, including websites offering goods or services to the public.</li>
+                    <li><strong>Section 508 of the Rehabilitation Act</strong>, 29 U.S.C. &sect;&nbsp;794d &mdash; requires accessible electronic and information technology (applicable where the Site is used in connection with federally funded programs).</li>
+                    <li><strong>Nebraska Equal Opportunity Commission</strong> guidance on disability rights in public-facing services.</li>
+                  </ul>
+                  <h4>3. Accessibility Features</h4>
+                  <p>Current features include: semantic HTML landmarks; ARIA labels on interactive controls; keyboard-navigable components; sufficient color-contrast ratios; text alternatives for non-decorative images; and responsive layout supporting browser zoom to 200%.</p>
+                  <h4>4. Known Limitations</h4>
+                  <p>Some interactive data visualizations (choropleth maps, equity gap charts) may not be fully accessible with all screen readers. Tabular data equivalents are available in the Downloads section.</p>
+                  <h4>5. Requesting Accommodations</h4>
+                  <p>If you experience a barrier, use the <a href="#feedback">feedback form</a> on this page with the subject &ldquo;Accessibility Request.&rdquo; We will respond within 5 business days and provide content in an accessible format.</p>
+                  <h4>6. Formal Complaints</h4>
+                  <p>Unresolved concerns may be filed with the U.S. Department of Justice, Civil Rights Division (ada.gov), or the U.S. Access Board (access-board.gov).</p>
+                </>
+              ),
+            },
+            {
+              id: 'pol-stats',
+              title: 'Statistical Data Disclaimer',
+              Icon: AlertCircle,
+              body: (
+                <>
+                  <h4>1. Survey Estimates and Margin of Error</h4>
+                  <p>Most indicators are derived from survey data, primarily the U.S. Census Bureau&rsquo;s American Community Survey (ACS) 5-year estimates. Survey estimates are subject to sampling error; small-population estimates should be interpreted with caution. Margins of error are available in the underlying ACS datasets at data.census.gov.</p>
+                  <h4>2. Differential Privacy (2020 Census)</h4>
+                  <p>The 2020 Decennial Census and derivative ACS estimates incorporate the Census Bureau&rsquo;s disclosure avoidance system (&ldquo;differential privacy&rdquo;), which injects statistical noise into small-cell counts to protect respondent confidentiality. This may affect the accuracy of small-geography or small-population estimates.</p>
+                  <h4>3. Data Vintage</h4>
+                  <p>Indicators display the data vintage (reference year or survey period) alongside each metric. The Site may not reflect the most recent agency release at any given time. Users requiring current data should consult source agencies directly.</p>
+                  <h4>4. Race and Ethnicity Categories</h4>
+                  <p>Race and ethnicity categories follow OMB Statistical Policy Directive No.&nbsp;15 (revised 2024) and the Census Bureau&rsquo;s implementation thereof. &ldquo;White (non-Hispanic)&rdquo; is used as the reference population for rate-ratio calculations; this is a methodological convention, not a normative judgment.</p>
+                  <h4>5. Not Official Government Statistics</h4>
+                  <p>The Nebraska Equity Atlas is an independent analysis not affiliated with, endorsed by, or produced by the U.S. Census Bureau, BLS, HUD, DHHS, NDE, or any other agency. Composite scores (REI, Equity Gap Score) are proprietary calculations of PPRP Innovations and do not represent official measures published by those agencies.</p>
+                  <h4>6. No Professional Advice</h4>
+                  <p>Nothing on this Site constitutes legal, medical, financial, investment, housing, or other professional advice. Users should consult qualified professionals before making decisions based on Site data.</p>
+                </>
+              ),
+            },
+          ].map((pol) => {
+            const id = pol.id;
+            const isOpen = openId === id;
+            const PolIcon = pol.Icon;
+            return (
+              <li key={id} style={{ listStyle: 'none' }}>
+                <h3 className="usa-accordion__heading">
+                  <button
+                    className="usa-accordion__button"
+                    aria-expanded={isOpen}
+                    aria-controls={`${id}-content`}
+                    onClick={() => setOpenId(isOpen ? null : id)}
+                    style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                  >
+                    <PolIcon size={16} strokeWidth={1.5} style={{ flexShrink: 0 }} />
+                    {pol.title}
+                  </button>
+                </h3>
+                <div
+                  id={`${id}-content`}
+                  className="usa-accordion__content"
+                  hidden={!isOpen}
+                  role="region"
+                  style={{ lineHeight: 1.65 }}
+                >
+                  {pol.body}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {/* Feedback section */}

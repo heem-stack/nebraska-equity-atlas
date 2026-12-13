@@ -1,0 +1,560 @@
+﻿{
+    "31001":  {
+                  "score":  57,
+                  "median_rr":  1.6888,
+                  "name":  "Adams",
+                  "data_points":  0
+              },
+    "31003":  {
+                  "score":  35,
+                  "median_rr":  1.3978,
+                  "name":  "Antelope",
+                  "data_points":  0
+              },
+    "31011":  {
+                  "score":  87,
+                  "median_rr":  2.5769,
+                  "name":  "Boone",
+                  "data_points":  0
+              },
+    "31013":  {
+                  "score":  62,
+                  "median_rr":  1.742,
+                  "name":  "Box Butte",
+                  "data_points":  0
+              },
+    "31015":  {
+                  "score":  56,
+                  "median_rr":  1.6168,
+                  "name":  "Boyd",
+                  "data_points":  0
+              },
+    "31017":  {
+                  "score":  92,
+                  "median_rr":  3.0175,
+                  "name":  "Brown",
+                  "data_points":  0
+              },
+    "31019":  {
+                  "score":  34,
+                  "median_rr":  1.3815,
+                  "name":  "Buffalo",
+                  "data_points":  0
+              },
+    "31021":  {
+                  "score":  46,
+                  "median_rr":  1.4498,
+                  "name":  "Burt",
+                  "data_points":  0
+              },
+    "31023":  {
+                  "score":  3,
+                  "median_rr":  1.0928,
+                  "name":  "Butler",
+                  "data_points":  0
+              },
+    "31025":  {
+                  "score":  96,
+                  "median_rr":  3.4684,
+                  "name":  "Cass",
+                  "data_points":  0
+              },
+    "31027":  {
+                  "score":  75,
+                  "median_rr":  2.1976,
+                  "name":  "Cedar",
+                  "data_points":  0
+              },
+    "31029":  {
+                  "score":  5,
+                  "median_rr":  1.1456,
+                  "name":  "Chase",
+                  "data_points":  0
+              },
+    "31031":  {
+                  "score":  95,
+                  "median_rr":  3.3588,
+                  "name":  "Cherry",
+                  "data_points":  0
+              },
+    "31033":  {
+                  "score":  85,
+                  "median_rr":  2.4404,
+                  "name":  "Cheyenne",
+                  "data_points":  0
+              },
+    "31035":  {
+                  "score":  10,
+                  "median_rr":  1.2267,
+                  "name":  "Clay",
+                  "data_points":  0
+              },
+    "31037":  {
+                  "score":  33,
+                  "median_rr":  1.3763,
+                  "name":  "Colfax",
+                  "data_points":  0
+              },
+    "31039":  {
+                  "score":  13,
+                  "median_rr":  1.2588,
+                  "name":  "Cuming",
+                  "data_points":  0
+              },
+    "31041":  {
+                  "score":  65,
+                  "median_rr":  1.7479,
+                  "name":  "Custer",
+                  "data_points":  0
+              },
+    "31043":  {
+                  "score":  24,
+                  "median_rr":  1.3389,
+                  "name":  "Dakota",
+                  "data_points":  0
+              },
+    "31045":  {
+                  "score":  90,
+                  "median_rr":  2.6526,
+                  "name":  "Dawes",
+                  "data_points":  0
+              },
+    "31047":  {
+                  "score":  22,
+                  "median_rr":  1.3299,
+                  "name":  "Dawson",
+                  "data_points":  0
+              },
+    "31049":  {
+                  "score":  44,
+                  "median_rr":  1.4497,
+                  "name":  "Deuel",
+                  "data_points":  0
+              },
+    "31051":  {
+                  "score":  59,
+                  "median_rr":  1.7205,
+                  "name":  "Dixon",
+                  "data_points":  0
+              },
+    "31053":  {
+                  "score":  43,
+                  "median_rr":  1.4492,
+                  "name":  "Dodge",
+                  "data_points":  0
+              },
+    "31055":  {
+                  "score":  39,
+                  "median_rr":  1.4256,
+                  "name":  "Douglas",
+                  "data_points":  0
+              },
+    "31057":  {
+                  "score":  100,
+                  "median_rr":  4.7447,
+                  "name":  "Dundy",
+                  "data_points":  0
+              },
+    "31059":  {
+                  "score":  25,
+                  "median_rr":  1.3571,
+                  "name":  "Fillmore",
+                  "data_points":  0
+              },
+    "31061":  {
+                  "score":  80,
+                  "median_rr":  2.3954,
+                  "name":  "Franklin",
+                  "data_points":  0
+              },
+    "31063":  {
+                  "score":  6,
+                  "median_rr":  1.1676,
+                  "name":  "Frontier",
+                  "data_points":  0
+              },
+    "31065":  {
+                  "score":  16,
+                  "median_rr":  1.3116,
+                  "name":  "Furnas",
+                  "data_points":  0
+              },
+    "31067":  {
+                  "score":  63,
+                  "median_rr":  1.745,
+                  "name":  "Gage",
+                  "data_points":  0
+              },
+    "31069":  {
+                  "score":  77,
+                  "median_rr":  2.3077,
+                  "name":  "Garden",
+                  "data_points":  0
+              },
+    "31073":  {
+                  "score":  72,
+                  "median_rr":  2.1591,
+                  "name":  "Gosper",
+                  "data_points":  0
+              },
+    "31077":  {
+                  "score":  81,
+                  "median_rr":  2.3963,
+                  "name":  "Greeley",
+                  "data_points":  0
+              },
+    "31079":  {
+                  "score":  61,
+                  "median_rr":  1.7238,
+                  "name":  "Hall",
+                  "data_points":  0
+              },
+    "31081":  {
+                  "score":  94,
+                  "median_rr":  3.2706,
+                  "name":  "Hamilton",
+                  "data_points":  0
+              },
+    "31083":  {
+                  "score":  42,
+                  "median_rr":  1.4471,
+                  "name":  "Harlan",
+                  "data_points":  0
+              },
+    "31085":  {
+                  "score":  53,
+                  "median_rr":  1.5731,
+                  "name":  "Hayes",
+                  "data_points":  0
+              },
+    "31087":  {
+                  "score":  30,
+                  "median_rr":  1.365,
+                  "name":  "Hitchcock",
+                  "data_points":  0
+              },
+    "31089":  {
+                  "score":  29,
+                  "median_rr":  1.3648,
+                  "name":  "Holt",
+                  "data_points":  0
+              },
+    "31093":  {
+                  "score":  82,
+                  "median_rr":  2.4159,
+                  "name":  "Howard",
+                  "data_points":  0
+              },
+    "31095":  {
+                  "score":  48,
+                  "median_rr":  1.4529,
+                  "name":  "Jefferson",
+                  "data_points":  0
+              },
+    "31097":  {
+                  "score":  15,
+                  "median_rr":  1.3083,
+                  "name":  "Johnson",
+                  "data_points":  0
+              },
+    "31099":  {
+                  "score":  1,
+                  "median_rr":  1.07,
+                  "name":  "Kearney",
+                  "data_points":  0
+              },
+    "31101":  {
+                  "score":  27,
+                  "median_rr":  1.3617,
+                  "name":  "Keith",
+                  "data_points":  0
+              },
+    "31105":  {
+                  "score":  71,
+                  "median_rr":  2.1227,
+                  "name":  "Kimball",
+                  "data_points":  0
+              },
+    "31107":  {
+                  "score":  70,
+                  "median_rr":  2.0557,
+                  "name":  "Knox",
+                  "data_points":  0
+              },
+    "31109":  {
+                  "score":  66,
+                  "median_rr":  1.7997,
+                  "name":  "Lancaster",
+                  "data_points":  0
+              },
+    "31111":  {
+                  "score":  58,
+                  "median_rr":  1.704,
+                  "name":  "Lincoln",
+                  "data_points":  0
+              },
+    "31119":  {
+                  "score":  37,
+                  "median_rr":  1.3984,
+                  "name":  "Madison",
+                  "data_points":  0
+              },
+    "31121":  {
+                  "score":  4,
+                  "median_rr":  1.1257,
+                  "name":  "Merrick",
+                  "data_points":  0
+              },
+    "31123":  {
+                  "score":  9,
+                  "median_rr":  1.2264,
+                  "name":  "Morrill",
+                  "data_points":  0
+              },
+    "31125":  {
+                  "score":  8,
+                  "median_rr":  1.1943,
+                  "name":  "Nance",
+                  "data_points":  0
+              },
+    "31127":  {
+                  "score":  91,
+                  "median_rr":  2.9698,
+                  "name":  "Nemaha",
+                  "data_points":  0
+              },
+    "31129":  {
+                  "score":  99,
+                  "median_rr":  3.6648,
+                  "name":  "Nuckolls",
+                  "data_points":  0
+              },
+    "31131":  {
+                  "score":  73,
+                  "median_rr":  2.1727,
+                  "name":  "Otoe",
+                  "data_points":  0
+              },
+    "31135":  {
+                  "score":  41,
+                  "median_rr":  1.4441,
+                  "name":  "Perkins",
+                  "data_points":  0
+              },
+    "31137":  {
+                  "score":  97,
+                  "median_rr":  3.5048,
+                  "name":  "Phelps",
+                  "data_points":  0
+              },
+    "31139":  {
+                  "score":  76,
+                  "median_rr":  2.2987,
+                  "name":  "Pierce",
+                  "data_points":  0
+              },
+    "31141":  {
+                  "score":  51,
+                  "median_rr":  1.4813,
+                  "name":  "Platte",
+                  "data_points":  0
+              },
+    "31143":  {
+                  "score":  47,
+                  "median_rr":  1.4509,
+                  "name":  "Polk",
+                  "data_points":  0
+              },
+    "31145":  {
+                  "score":  89,
+                  "median_rr":  2.6082,
+                  "name":  "Red Willow",
+                  "data_points":  0
+              },
+    "31147":  {
+                  "score":  29,
+                  "median_rr":  1.3648,
+                  "name":  "Richardson",
+                  "data_points":  0
+              },
+    "31151":  {
+                  "score":  23,
+                  "median_rr":  1.3376999999999999,
+                  "name":  "Saline",
+                  "data_points":  0
+              },
+    "31153":  {
+                  "score":  20,
+                  "median_rr":  1.3243,
+                  "name":  "Sarpy",
+                  "data_points":  0
+              },
+    "31155":  {
+                  "score":  11,
+                  "median_rr":  1.254,
+                  "name":  "Saunders",
+                  "data_points":  0
+              },
+    "31157":  {
+                  "score":  19,
+                  "median_rr":  1.3211,
+                  "name":  "Scotts Bluff",
+                  "data_points":  0
+              },
+    "31159":  {
+                  "score":  67,
+                  "median_rr":  1.8512,
+                  "name":  "Seward",
+                  "data_points":  0
+              },
+    "31161":  {
+                  "score":  49,
+                  "median_rr":  1.4734,
+                  "name":  "Sheridan",
+                  "data_points":  0
+              },
+    "31163":  {
+                  "score":  32,
+                  "median_rr":  1.3688,
+                  "name":  "Sherman",
+                  "data_points":  0
+              },
+    "31165":  {
+                  "score":  86,
+                  "median_rr":  2.5641,
+                  "name":  "Sioux",
+                  "data_points":  0
+              },
+    "31169":  {
+                  "score":  14,
+                  "median_rr":  1.2918,
+                  "name":  "Thayer",
+                  "data_points":  0
+              },
+    "31171":  {
+                  "score":  54,
+                  "median_rr":  1.6051,
+                  "name":  "Thomas",
+                  "data_points":  0
+              },
+    "31173":  {
+                  "score":  78,
+                  "median_rr":  2.3628,
+                  "name":  "Thurston",
+                  "data_points":  0
+              },
+    "31175":  {
+                  "score":  38,
+                  "median_rr":  1.4201,
+                  "name":  "Valley",
+                  "data_points":  0
+              },
+    "31177":  {
+                  "score":  18,
+                  "median_rr":  1.315,
+                  "name":  "Washington",
+                  "data_points":  0
+              },
+    "31179":  {
+                  "score":  52,
+                  "median_rr":  1.502,
+                  "name":  "Wayne",
+                  "data_points":  0
+              },
+    "31181":  {
+                  "score":  84,
+                  "median_rr":  2.4349,
+                  "name":  "Webster",
+                  "data_points":  0
+              },
+    "31185":  {
+                  "score":  68,
+                  "median_rr":  1.9142,
+                  "name":  "York",
+                  "data_points":  0
+              },
+    "31071":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Garfield",
+                  "data_points":  0
+              },
+    "31005":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Arthur",
+                  "data_points":  0
+              },
+    "31167":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Stanton",
+                  "data_points":  0
+              },
+    "31009":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Blaine",
+                  "data_points":  0
+              },
+    "31133":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Pawnee",
+                  "data_points":  0
+              },
+    "31183":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Wheeler",
+                  "data_points":  0
+              },
+    "31149":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Rock",
+                  "data_points":  0
+              },
+    "31113":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Logan",
+                  "data_points":  0
+              },
+    "31115":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Loup",
+                  "data_points":  0
+              },
+    "31075":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Grant",
+                  "data_points":  0
+              },
+    "31103":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Keya Paha",
+                  "data_points":  0
+              },
+    "31117":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "McPherson",
+                  "data_points":  0
+              },
+    "31007":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Banner",
+                  "data_points":  0
+              },
+    "31091":  {
+                  "score":  null,
+                  "median_rr":  null,
+                  "name":  "Hooker",
+                  "data_points":  0
+              }
+}

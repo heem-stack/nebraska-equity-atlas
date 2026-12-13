@@ -560,18 +560,20 @@ export function computeEquityGapScore(
 export function computeEquityGapScoreFromRows(
   rows: IndicatorRow[],
   direction: IndicatorDirection = 'neutral',
-  hp2030?: Record<string, HP2030Row>
+  hp2030?: Record<string, HP2030Row>,
+  focalRace = 'black',
+  refRace = 'white'
 ): number | null {
-  const black = rows.filter(r => r.race_group === 'black');
-  const white = rows.filter(r => r.race_group === 'white');
+  const focal = rows.filter(r => r.race_group === focalRace);
+  const ref = rows.filter(r => r.race_group === refRace);
 
-  const scores = black.map(b => {
-    const w = white.find(r => r.indicator_id === b.indicator_id);
-    if (!w) return null;
+  const scores = focal.map(f => {
+    const r = ref.find(row => row.indicator_id === f.indicator_id);
+    if (!r) return null;
     // Use per-indicator direction when caller passes 'neutral' (the default)
     const perIndicatorDir: IndicatorDirection =
-      direction === 'neutral' ? getIndicatorDirection(b.indicator_id) : direction;
-    return computeEquityGapScore(b, w, perIndicatorDir, hp2030);
+      direction === 'neutral' ? getIndicatorDirection(f.indicator_id) : direction;
+    return computeEquityGapScore(f, r, perIndicatorDir, hp2030);
   }).filter((s): s is number => s !== null);
 
   // BUG-EGS-ZERO-1 + BUG-RURAL-SCORE: return null (not 0) when fewer than 2 valid

@@ -261,13 +261,14 @@ const DOMAIN_LABELS: Record<string, string> = {
   zcta: 'ZCTA / ZIP',
   population: 'Population',
   civic: 'Civic Engagement',
+  environment: 'Environment',
   environmental_health: 'Environmental Health',
   health_insurance: 'Health Insurance',
   child_family_welfare: 'Child & Family Welfare',
   other: 'Other',
 };
 
-const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environmental_health', 'health_insurance', 'child_family_welfare', 'other'];
+const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environment', 'environmental_health', 'health_insurance', 'child_family_welfare', 'other'];
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;

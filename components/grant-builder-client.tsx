@@ -486,7 +486,8 @@ export default function GrantBuilderClient({
         ? selectedRaces[0]
         : 'the target population';
     const primaryRaceKey = RACE_GROUP_KEY_MAP[primaryRaceLabel as RaceGroup] ?? 'black';
-    const compKey = primaryRaceKey === 'white' ? 'black' : 'white';
+    const _secondRaceKey = selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
+    const compKey = _secondRaceKey !== primaryRaceKey ? _secondRaceKey : 'ne_state_avg';
     const povertyRatio =
       stats?.poverty?.[primaryRaceKey] != null &&
       stats?.poverty?.[compKey] != null &&
@@ -613,7 +614,8 @@ export default function GrantBuilderClient({
       // Use selectedDomains and primary race for ZCTA gap lookup (ZCTA data covers: economics, education, demographics, housing)
       const primaryRaceKey =
         RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
-      const comparisonRaceKey = primaryRaceKey === 'white' ? 'black' : 'white';
+      const _zctaSecondRace = selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
+      const comparisonRaceKey = _zctaSecondRace !== primaryRaceKey ? _zctaSecondRace : 'ne_state_avg';
       const zctaGaps = getZctaGaps(allRace, zip, domainsToQuery, primaryRaceKey, comparisonRaceKey);
       if (zctaGaps.length > 0) setTopGaps(zctaGaps);
     }

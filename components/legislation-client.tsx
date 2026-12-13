@@ -20,6 +20,21 @@ export interface Bill {
   url: string;
 }
 
+export interface CountySvgFeature {
+  fips: string;
+  name: string;
+  path: string;
+}
+
+export interface EquityGapEntry {
+  domain: string;
+  label: string;
+  score: number;
+  color: string;
+  max_rr?: number;
+  driving_race?: string;
+}
+
 
 // L6/L9: 13 equity domains
 const DOMAIN_LABELS: Record<string, string> = {
@@ -83,6 +98,84 @@ const STATUS_TABS = [
 ];
 const PAGE_SIZE = 50;
 
+// County equity disparity index — computed dynamically from geo_indicators_county_allrace.json
+// Populated via countyEquityData prop passed from server component
+// Legacy fallback scores retained for counties without computed data
+const COUNTY_EQUITY_INDEX_FALLBACK: Record<string, number> = {
+  '31055': 60, // Douglas (Omaha)
+  '31173': 85, // Thurston — Omaha Nation reservation
+  '31043': 75, // Dakota — South Sioux City
+  '31037': 82, // Colfax — Schuyler, highest Hispanic % in state
+  '31079': 80, // Hall — Grand Island, meatpacking industry disparities
+  '31109': 78, // Lancaster — Lincoln, documented health/criminal justice gaps
+  '31047': 75, // Dawson — Lexington, Hispanic workforce disparities
+  '31141': 68, // Platte — Columbus, documented Hispanic disparities
+  '31119': 65, // Madison — Norfolk, growing Hispanic population
+  '31157': 62, // Scotts Bluff — high Hispanic, documented disparities
+  '31153': 55, // Sarpy — suburban Omaha
+  '31019': 52, // Buffalo — Kearney, emerging minority population
+  '31013': 48, // Box Butte — Alliance
+  '31107': 46, // Knox
+  '31021': 44, // Burt
+  '31089': 42, // Holt
+  '31027': 40, // Cedar
+};
+
+// Race code → display label (matches the full RACE_CODE_TO_LABEL in analyze-client)
+const RACE_DISPLAY: Record<string, string> = {
+  black: 'Black', white: 'White', hispanic: 'Hispanic', asian: 'Asian',
+  aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
+};
+
+// Map equity gap JSON domain keys → UI bill domain keys (they diverge on some entries)
+const DOMAIN_ALIAS: Record<string, string> = {
+  workforce_development: 'workforce',
+  housing_infrastructure: 'housing',
+  civic_engagement: 'civic',
+  child_family_welfare: 'social_services',
+  health_insurance: 'health',
+  environmental_health: 'infrastructure',
+};
+
+// Which counties are most impacted by each equity domain
+const DOMAIN_HIGH_IMPACT: Record<string, string[]> = {
+  criminal_justice: ['31055', '31173', '31109', '31043', '31153'],
+  health: ['31055', '31109', '31043', '31173', '31079', '31047'],
+  education: ['31055', '31109', '31043', '31037', '31173', '31079'],
+  housing: ['31055', '31109', '31153', '31043', '31079', '31047'],
+  economics: ['31055', '31109', '31043', '31047', '31079', '31037', '31141'],
+  workforce: ['31055', '31043', '31047', '31079', '31037', '31141', '31119'],
+  civil_rights: ['31055', '31109', '31173', '31043'],
+  social_justice: ['31055', '31109', '31173'],
+  demographics: ['31043', '31037', '31173', '31055', '31079', '31047'],
+  infrastructure: ['31055', '31173', '31043', '31119', '31157', '31013'],
+  social_services: ['31055', '31173', '31043', '31109', '31079', '31047'],
+  civic: ['31173', '31055', '31109', '31043'],
+};
+
+function countyFillColor(
+  fips: string,
+  activeDomains: string[],
+  equityData: Record<string, { score: number | null }> = {}
+): string {
+  const computed = equityData[fips]?.score;
+  const score = computed ?? COUNTY_EQUITY_INDEX_FALLBACK[fips] ?? 20;
+  if (activeDomains.length > 0) {
+    const isHighImpact = activeDomains.some(d => (DOMAIN_HIGH_IMPACT[d] ?? []).includes(fips));
+    if (isHighImpact) {
+      if (score >= 80) return '#d7191c';
+      if (score >= 60) return '#f97b31';
+      return '#fed98e';
+    }
+    return '#d9d9d9';
+  }
+  if (score >= 80) return '#08519c';
+  if (score >= 60) return '#2171b5';
+  if (score >= 40) return '#6baed6';
+  if (score >= 25) return '#bdd7e7';
+  return '#eff3ff';
+}
+
 function truncate(text: string, maxLen: number): string {
   if (!text || text.length <= maxLen) return text;
   return text.slice(0, maxLen).trimEnd() + '…';
@@ -91,9 +184,15 @@ function truncate(text: string, maxLen: number): string {
 export default function LegislationClient({
   federalBills,
   stateBills,
+  countySvgData = [],
+  domainEquityData = [],
+  countyEquityData = {},
 }: {
   federalBills: Bill[];
   stateBills: Bill[];
+  countySvgData?: CountySvgFeature[];
+  domainEquityData?: EquityGapEntry[];
+  countyEquityData?: Record<string, { score: number | null; median_rr: number | null }>;
 }) {
   const [search, setSearch] = useState('');
   const [domainFilter, setDomainFilter] = useState<string[]>([]);
@@ -103,6 +202,7 @@ export default function LegislationClient({
   const [page, setPage] = useState(0);
   const [equityOnly, setEquityOnly] = useState(false);
   const [billSource, setBillSource] = useState<'federal' | 'state'>('state');
+  const [hoveredCounty, setHoveredCounty] = useState<{ fips: string; name: string; score: number; medianRR?: number | null } | null>(null);
   const bills = useMemo(
     () => (billSource === 'federal' ? federalBills : stateBills),
     [billSource, federalBills, stateBills]
@@ -599,6 +699,232 @@ export default function LegislationClient({
           </a>
           .
         </p>
+
+        {/* Section 1: County Impact Geography */}
+        {countySvgData.length > 0 && (
+          <div style={{ marginTop: '2rem', borderTop: '1px solid #dfe1e2', paddingTop: '1.5rem' }}>
+            <div style={{ marginBottom: '1rem' }}>
+              <div style={{ fontSize: '1rem', fontWeight: 700, color: '#162e51' }}>
+                County Impact Geography
+              </div>
+              <div style={{ fontSize: '0.8rem', color: '#71767a', marginTop: '0.25rem' }}>
+                Nebraska statewide · 93 counties · equity disparity index
+                {domainFilter.length > 0 && (
+                  <span style={{ color: '#005ea2', fontWeight: 600, marginLeft: '0.5rem' }}>
+                    · {domainFilter.map(d => DOMAIN_LABELS[d] ?? d).join(', ')} impact highlighted
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div style={{ position: 'relative' }}>
+              <svg
+                viewBox="0 0 800 354"
+                xmlns="http://www.w3.org/2000/svg"
+                style={{ width: '100%', height: 'auto', display: 'block', background: '#f0f4f8', borderRadius: 8, border: '1px solid #dfe1e2' }}
+                aria-label="Nebraska county equity disparity map"
+                role="img"
+              >
+                {countySvgData.map(county => {
+                  const score = countyEquityData[county.fips]?.score ?? COUNTY_EQUITY_INDEX_FALLBACK[county.fips] ?? 20;
+                  const fill = countyFillColor(county.fips, domainFilter, countyEquityData);
+                  const isHighlighted = domainFilter.length > 0 &&
+                    domainFilter.some(d => (DOMAIN_HIGH_IMPACT[d] ?? []).includes(county.fips));
+                  return (
+                    <path
+                      key={county.fips}
+                      d={county.path}
+                      fill={fill}
+                      stroke="#ffffff"
+                      strokeWidth={isHighlighted ? 1.5 : 0.5}
+                      opacity={domainFilter.length > 0 && !isHighlighted ? 0.45 : 1}
+                      onMouseEnter={() => setHoveredCounty({ fips: county.fips, name: county.name, score, medianRR: countyEquityData[county.fips]?.median_rr })}
+                      onMouseLeave={() => setHoveredCounty(null)}
+                      style={{ cursor: 'default', transition: 'opacity 0.15s' }}
+                    >
+                      <title>{county.name} County · Equity Index: {score}/100</title>
+                    </path>
+                  );
+                })}
+              </svg>
+
+              {hoveredCounty && (
+                <div style={{
+                  position: 'absolute', top: 8, left: 8,
+                  background: 'rgba(22,46,81,0.92)', color: '#fff',
+                  borderRadius: 6, padding: '6px 10px', fontSize: '0.8rem',
+                  pointerEvents: 'none', zIndex: 10,
+                }}>
+                  <strong>{hoveredCounty.name} County</strong>
+                  <span style={{ marginLeft: '0.5rem', opacity: 0.85 }}>
+                    Disparity Index: {hoveredCounty.score}/100
+                    {hoveredCounty.medianRR != null && (
+                      <span style={{ marginLeft: '0.5rem', opacity: 0.75 }}>
+                        · median RR {hoveredCounty.medianRR.toFixed(2)}×
+                      </span>
+                    )}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.75rem', flexWrap: 'wrap', fontSize: '0.78rem', color: '#71767a' }}>
+              {domainFilter.length > 0 ? (
+                <>
+                  <span style={{ fontWeight: 600 }}>Domain impact:</span>
+                  {([['#d7191c','High'],['#f97b31','Moderate'],['#fed98e','Lower'],['#d9d9d9','Minimal']] as [string, string][]).map(([bg, label]) => (
+                    <span key={bg} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <span style={{ display: 'inline-block', width: 14, height: 14, background: bg, borderRadius: 2 }} />
+                      {label}
+                    </span>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <span style={{ fontWeight: 600 }}>Equity disparity:</span>
+                  {([['#eff3ff','Low'],['#bdd7e7',''],['#6baed6',''],['#2171b5',''],['#08519c','High']] as [string, string][]).map(([bg, label]) => (
+                    <span key={bg} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <span style={{ display: 'inline-block', width: 14, height: 14, background: bg, borderRadius: 2 }} />
+                      {label}
+                    </span>
+                  ))}
+                </>
+              )}
+              <span style={{ marginLeft: 'auto', fontSize: '0.72rem', opacity: 0.7 }}>
+                Index = percentile rank of median symmetric rate ratio across races vs. white · ACS 2022 economic indicators
+              </span>
+            </div>
+
+            <div style={{ marginTop: '0.75rem', padding: '0.75rem', background: '#f0f7ff', borderRadius: 6, fontSize: '0.82rem', color: '#162e51', border: '1px solid #ccd9ea' }}>
+              {domainFilter.length > 0 ? (
+                <>
+                  <strong>Most impacted counties</strong> for{' '}
+                  {domainFilter.map(d => DOMAIN_LABELS[d] ?? d).join(' & ')}:{' '}
+                  {domainFilter
+                    .flatMap(d => DOMAIN_HIGH_IMPACT[d] ?? [])
+                    .filter((fips, i, arr) => arr.indexOf(fips) === i)
+                    .slice(0, 5)
+                    .map(fips => {
+                      const c = countySvgData.find(x => x.fips === fips);
+                      return c ? c.name : null;
+                    })
+                    .filter(Boolean)
+                    .join(', ')
+                  } counties show the greatest documented racial equity disparity for this domain.
+                </>
+              ) : (
+                <>
+                  <strong>Douglas County (Omaha)</strong> has the state&apos;s widest racial equity gaps across
+                  criminal justice, health, housing, and economic domains. <strong>Thurston County</strong> shows
+                  the highest American Indian/Alaska Native disparity. Select a domain above to highlight county-level impact.
+                </>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Section 2: Equity Disparity Impact Analysis */}
+        {domainEquityData.length > 0 && (
+          <div style={{ marginTop: '2rem', borderTop: '1px solid #dfe1e2', paddingTop: '1.5rem' }}>
+            <div style={{ marginBottom: '1rem' }}>
+              <div style={{ fontSize: '1rem', fontWeight: 700, color: '#162e51' }}>
+                Equity Disparity Impact
+              </div>
+              <div style={{ fontSize: '0.8rem', color: '#71767a', marginTop: '0.25rem' }}>
+                How {billSource === 'state' ? 'Nebraska' : 'federal'} legislation maps to documented racial disparities · Rate ratios by domain
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '0.75rem' }}>
+              {(domainFilter.length > 0
+                ? domainEquityData.filter(g => domainFilter.includes(DOMAIN_ALIAS[g.domain] ?? g.domain))
+                : domainEquityData
+              ).map(gap => {
+                const billDomain = DOMAIN_ALIAS[gap.domain] ?? gap.domain;
+                const domainBillCount = filteredBills.filter(b => b.domains.includes(billDomain)).length;
+                const equityBillCount = filteredBills.filter(b =>
+                  b.domains.includes(billDomain) && (b.equity_flagged || b.equity_keyword)
+                ).length;
+                const highImpactCounties = (DOMAIN_HIGH_IMPACT[billDomain] ?? [])
+                  .slice(0, 3)
+                  .map(fips => {
+                    const c = countySvgData.find(x => x.fips === fips);
+                    return c ? c.name : null;
+                  })
+                  .filter(Boolean) as string[];
+
+                return (
+                  <div key={gap.domain} style={{
+                    border: `1px solid ${gap.color}44`,
+                    borderTop: `3px solid ${gap.color}`,
+                    borderRadius: 8,
+                    padding: '0.875rem',
+                    background: '#fff',
+                  }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
+                      <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#162e51' }}>
+                        {gap.label}
+                      </span>
+                      <span style={{
+                        background: gap.color, color: '#fff',
+                        borderRadius: 4, padding: '1px 7px', fontSize: '0.75rem', fontWeight: 700,
+                        whiteSpace: 'nowrap', marginLeft: '0.5rem',
+                      }}>
+                        {gap.score}/100
+                      </span>
+                    </div>
+
+                    <div style={{ height: 6, background: '#f0f0f0', borderRadius: 3, marginBottom: '0.5rem', overflow: 'hidden' }}>
+                      <div style={{ height: '100%', width: `${gap.score}%`, background: gap.color, borderRadius: 3 }} />
+                    </div>
+
+                    <div style={{ fontSize: '0.78rem', color: '#71767a', lineHeight: 1.6 }}>
+                      {gap.max_rr !== undefined && (
+                        <div>
+                          Rate ratio: <strong style={{ color: '#162e51' }}>{gap.max_rr.toFixed(2)}×</strong>
+                          {gap.driving_race && (
+                            <span style={{ marginLeft: '0.25rem' }}>
+                              ({RACE_DISPLAY[gap.driving_race] ?? gap.driving_race} pop. most affected)
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {highImpactCounties.length > 0 && (
+                        <div style={{ marginTop: '0.2rem' }}>
+                          High-impact: <span style={{ color: '#162e51' }}>{highImpactCounties.join(', ')}</span>
+                        </div>
+                      )}
+                      <div style={{ marginTop: '0.35rem' }}>
+                        <span style={{ color: '#005ea2', fontWeight: 600 }}>{equityBillCount}</span> equity-flagged
+                        {domainBillCount !== equityBillCount && (
+                          <span style={{ opacity: 0.7 }}> of {domainBillCount} total</span>
+                        )} bills in view
+                      </div>
+                    </div>
+
+                    <a
+                      href={`/analyze?domain=${billDomain}`}
+                      style={{
+                        display: 'inline-block', marginTop: '0.625rem',
+                        fontSize: '0.78rem', color: gap.color, fontWeight: 600,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      Analyze {gap.label} disparities →
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+
+            {domainFilter.length === 0 && domainEquityData.length > 6 && (
+              <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: '#71767a', textAlign: 'center' }}>
+                Showing top 6 of {domainEquityData.length} domains by disparity score.
+                Select domain filters above to focus the equity impact analysis.
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

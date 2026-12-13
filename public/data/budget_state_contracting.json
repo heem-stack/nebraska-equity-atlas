@@ -1,0 +1,5044 @@
+{
+ "contracts": [
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 389519808,
+   "vendor_count": 143
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 18446521,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 22281117,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 4346592,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 9285074,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2335260,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 4512363,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 6766284,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 243084243,
+   "vendor_count": 153
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 8718310,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 13791736,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 2824614,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 5635732,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1395820,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 2934131,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 4152550,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 827462873,
+   "vendor_count": 164
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 17152880,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 34257036,
+   "vendor_count": 6
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 9131652,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 8898834,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 2724576,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 7247810,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 7714385,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 84092089,
+   "vendor_count": 150
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 4804995,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 5847371,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1485726,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1377990,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 385585,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 783779,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 788034,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 151434450,
+   "vendor_count": 134
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 12739081,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 12905034,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 2723568,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 2742772,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 727595,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 1985502,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 883886,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 97110285,
+   "vendor_count": 136
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 7463911,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 8548062,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 1863142,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 1749432,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 462137,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1170502,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 734292,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 55622992,
+   "vendor_count": 149
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3185180,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 4380092,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 945162,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1002147,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 311575,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 622878,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 633655,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 117380481,
+   "vendor_count": 171
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 5634348,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 7052086,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2051435,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 2805218,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 562926,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1362366,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 134813,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 83783006,
+   "vendor_count": 173
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 2775006,
+   "vendor_count": 6
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 4682590,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1414501,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1361846,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 478226,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1387999,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2015,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1392683,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 396198983,
+   "vendor_count": 159
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 17893498,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 23579676,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 4494422,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 9349155,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2271425,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 4770012,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 6771542,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 242882592,
+   "vendor_count": 153
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 8665630,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 14086043,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 2814199,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 5859023,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1440059,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 2828045,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 4257983,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 833809334,
+   "vendor_count": 171
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 18730987,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 36965879,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 8820714,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 9323952,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 2744229,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 7163536,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 7819043,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 81783111,
+   "vendor_count": 138
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 4731208,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6026364,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1427736,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1510295,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 398273,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 795542,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 814861,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 148938070,
+   "vendor_count": 158
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 13244003,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 13166540,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 2834724,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 2724812,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 761124,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2068657,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 914380,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 98508227,
+   "vendor_count": 144
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 7113059,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 8375743,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 1857283,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 1790083,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 503754,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1167230,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 707623,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 57065634,
+   "vendor_count": 144
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3377932,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 4518849,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1007718,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 951864,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 327149,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 661636,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 668988,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 129137898,
+   "vendor_count": 162
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 5848955,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 7003289,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2226222,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 2787975,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 574129,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1391624,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 150041,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 87275507,
+   "vendor_count": 166
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 2946669,
+   "vendor_count": 6
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 4685984,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1445845,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1467861,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 490744,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1425721,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2016,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1466752,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 391886971,
+   "vendor_count": 155
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 18381140,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 24003790,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 4593602,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 9180285,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2266817,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 4586914,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 6848011,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 261770315,
+   "vendor_count": 154
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 9162152,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 14403923,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 2913256,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 5756776,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1475498,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 2919302,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 4479474,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 825503328,
+   "vendor_count": 148
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 18430127,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 35882958,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 9176146,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 8930074,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 2826735,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 7118341,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 8472080,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 81276204,
+   "vendor_count": 145
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 4772595,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 5848733,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1453115,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1530880,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 401589,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 803540,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 763559,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 157044169,
+   "vendor_count": 160
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 12880847,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 13181823,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 2806770,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 2786219,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 729122,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2038256,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 944350,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 105605241,
+   "vendor_count": 147
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 7576376,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 8922634,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 1826716,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 1827811,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 488781,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1261856,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 733193,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 59290741,
+   "vendor_count": 163
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3458264,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 4819710,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1008495,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1051752,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 336952,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 666642,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 682186,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 129648584,
+   "vendor_count": 156
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 5689942,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 7162675,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2156551,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 2872246,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 579016,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1429739,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 148982,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 88231216,
+   "vendor_count": 163
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 2898320,
+   "vendor_count": 6
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 5144946,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1465390,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1466678,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 478090,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1512002,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2017,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1476987,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 410619973,
+   "vendor_count": 146
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 19187189,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 23639791,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 4849131,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 9814205,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2366122,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 4746359,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 7101442,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 258601032,
+   "vendor_count": 167
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 8808141,
+   "vendor_count": 6
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 15101917,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 2977169,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 6203522,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1514617,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 2922452,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 4548494,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 907297027,
+   "vendor_count": 167
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 18604749,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 40251540,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 9521285,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 9876471,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 2889617,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 7458257,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 8429394,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 85517467,
+   "vendor_count": 165
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 5038252,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6254025,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1550719,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1476980,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 401767,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 827141,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 802710,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 161932047,
+   "vendor_count": 138
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 13787661,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 13933990,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 2955557,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 2864586,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 758775,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2179814,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 924888,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 107655968,
+   "vendor_count": 161
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 7605749,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 8942521,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 1907651,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 1897327,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 531534,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1304213,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 753118,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 60169071,
+   "vendor_count": 160
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3621028,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 4798944,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1074883,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1078895,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 359239,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 699990,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 705730,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 129753985,
+   "vendor_count": 145
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 6094757,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 7735441,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2331296,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 2981596,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 619514,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1489049,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 155431,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 87277350,
+   "vendor_count": 147
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 3071553,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 4888991,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1500168,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1542686,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 498291,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1533194,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2018,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1500385,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 433461409,
+   "vendor_count": 150
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 20638387,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 25877604,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 5005384,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 10208921,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2410265,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 4861650,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 7470403,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 274216938,
+   "vendor_count": 169
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 9520365,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 15691685,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 3090498,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 6228800,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1565094,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 3164782,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 4668837,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 865918657,
+   "vendor_count": 177
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 18866820,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 38488932,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 9509351,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 9472472,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 2864718,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 7573111,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 8574692,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 89880785,
+   "vendor_count": 145
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 5111327,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6311075,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1525887,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1537373,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 423609,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 847960,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 842232,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 160181549,
+   "vendor_count": 144
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 14179101,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 13874370,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 2995552,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 3084451,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 765278,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2135696,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 1015649,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 107024267,
+   "vendor_count": 160
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 7549796,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 8949831,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 1943549,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 1904588,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 527165,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1278474,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 763670,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 60138645,
+   "vendor_count": 163
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3576531,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 4803803,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1077197,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1049618,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 348448,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 690675,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 727821,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 136736988,
+   "vendor_count": 169
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 6231132,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 7939477,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2247857,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 3111186,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 639837,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1583021,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 155723,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 93151824,
+   "vendor_count": 157
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 3044618,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 5171549,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1575038,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1596204,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 528569,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1520396,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2019,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1525405,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 440650894,
+   "vendor_count": 164
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 19992644,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 26070301,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 4918739,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 9883762,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2541154,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 4968980,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 7519964,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 279684979,
+   "vendor_count": 166
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 9344421,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 16207894,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 3160661,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 6269297,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1527563,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 3146842,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 4839981,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 895828009,
+   "vendor_count": 175
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 20152602,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 39952981,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 9842723,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 10104901,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 3019537,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 8061754,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 9278844,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 92914883,
+   "vendor_count": 157
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 5291427,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6354723,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1598530,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1602665,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 435811,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 894479,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 884617,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 162807955,
+   "vendor_count": 140
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 14239984,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 13808546,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 2956598,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 3178347,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 794239,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2247914,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 1019629,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 114925886,
+   "vendor_count": 143
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 8227221,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 9692436,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 2055226,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 2117155,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 540911,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1374715,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 800407,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 59091596,
+   "vendor_count": 152
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3529571,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 5063226,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1077195,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1058631,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 373437,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 712409,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 747543,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 130805789,
+   "vendor_count": 146
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 6352197,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 7842378,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2350613,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 3113315,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 636947,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1612556,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 161379,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 94542282,
+   "vendor_count": 144
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 3251620,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 5362322,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1555669,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1658745,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 536381,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1670077,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2020,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1667742,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 454032304,
+   "vendor_count": 144
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 20377152,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 25758357,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 5188803,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 9955583,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2664355,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 5280933,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 7945563,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 289486950,
+   "vendor_count": 143
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 9877720,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 15743843,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 3207333,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 6320967,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1673501,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 3311465,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 4775936,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 937784557,
+   "vendor_count": 148
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 19996752,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 40528443,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 9958353,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 9892476,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 3031521,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 8342758,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 8951653,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 89641657,
+   "vendor_count": 168
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 5249375,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6481003,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1683600,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1663572,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 443284,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 834693,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 863500,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 165879267,
+   "vendor_count": 151
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 14464387,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 14304107,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 3255397,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 3124118,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 849623,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2382541,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 1031318,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 117128861,
+   "vendor_count": 137
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 8476589,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 10011070,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 2147885,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 2108671,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 562678,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1337154,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 826863,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 60438891,
+   "vendor_count": 137
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3571327,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 5337800,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1084125,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1116450,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 366488,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 725354,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 763517,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 136648860,
+   "vendor_count": 170
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 6487503,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 7784607,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2415152,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 3204869,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 652449,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1546351,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 165794,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 97630940,
+   "vendor_count": 146
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 3386811,
+   "vendor_count": 6
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 5472526,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1664272,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1577352,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 550531,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1676706,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2021,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1646713,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 471786784,
+   "vendor_count": 159
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 20867320,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 25949309,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 5304199,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 10751477,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2686945,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 5195797,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 7934286,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 290093699,
+   "vendor_count": 172
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 10260961,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 16393382,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 3178665,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 6840957,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1613964,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 3388769,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 5059948,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 928862546,
+   "vendor_count": 161
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 20538623,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 43045138,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 10708031,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 10216142,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 3113566,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 8544188,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 9394643,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 95208377,
+   "vendor_count": 165
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 5525723,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6619289,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1654673,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1594006,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 432207,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 871310,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 884112,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 176899031,
+   "vendor_count": 134
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 15184026,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 15204816,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 3098614,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 3279480,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 836072,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2343231,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 1018544,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 118794487,
+   "vendor_count": 145
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 8519146,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 9781577,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 2032655,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 2160528,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 552733,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1457746,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 831380,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 63416148,
+   "vendor_count": 154
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3770898,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 5425659,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1161944,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1176993,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 385225,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 768691,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 737856,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 143978372,
+   "vendor_count": 145
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 6595693,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 8565460,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2571142,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 3311498,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 667352,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1672060,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 162964,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 95414710,
+   "vendor_count": 148
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 3480453,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 5402196,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1654643,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1624235,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 570858,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1693077,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2022,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1622262,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 475341125,
+   "vendor_count": 164
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 20644480,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 26816469,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 5312037,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 10927405,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2619443,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 5561382,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 7756315,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 296473715,
+   "vendor_count": 148
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 9899529,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 16871645,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 3260601,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 6911567,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1710425,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 3482921,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 5134419,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 957817092,
+   "vendor_count": 180
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 21018316,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 42968888,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 10717524,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 10523323,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 3255115,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 8538087,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 9631352,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 95363842,
+   "vendor_count": 147
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 5644621,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6841871,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1709477,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1737112,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 473016,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 914759,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 955138,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 175121751,
+   "vendor_count": 153
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 15218488,
+   "vendor_count": 13
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 15107033,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 3334794,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 3354931,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 861896,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2373950,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 1058838,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 117522825,
+   "vendor_count": 146
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 8501219,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 10218284,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 2197375,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 2157127,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 579222,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1463596,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 849694,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 64740442,
+   "vendor_count": 160
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3771006,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 5373516,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1207493,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1149372,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 396559,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 780934,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 776417,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 147525613,
+   "vendor_count": 163
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 6753555,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 8584821,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2572959,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 3481253,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 682588,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1620208,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 169414,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 102115510,
+   "vendor_count": 163
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 3374762,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 5959263,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1712383,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1727603,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 555802,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1776445,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2023,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1718006,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "white",
+   "amount_usd": 478602529,
+   "vendor_count": 152
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "black",
+   "amount_usd": 21839286,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "hispanic",
+   "amount_usd": 28779622,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "aian",
+   "amount_usd": 5428429,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "asian",
+   "amount_usd": 11393636,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "nhpi",
+   "amount_usd": 2885218,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "multi",
+   "amount_usd": 5645173,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "health",
+   "owner_race": "other",
+   "amount_usd": 8534255,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "white",
+   "amount_usd": 304483427,
+   "vendor_count": 150
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "black",
+   "amount_usd": 10512368,
+   "vendor_count": 6
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "hispanic",
+   "amount_usd": 16574695,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "aian",
+   "amount_usd": 3466609,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "asian",
+   "amount_usd": 6622831,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "nhpi",
+   "amount_usd": 1648298,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "multi",
+   "amount_usd": 3505135,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "education",
+   "owner_race": "other",
+   "amount_usd": 5121333,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "white",
+   "amount_usd": 1026463287,
+   "vendor_count": 167
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "black",
+   "amount_usd": 22856348,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "hispanic",
+   "amount_usd": 44997735,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "aian",
+   "amount_usd": 10963605,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "asian",
+   "amount_usd": 11265467,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "nhpi",
+   "amount_usd": 3332776,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "multi",
+   "amount_usd": 8492933,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "infrastructure",
+   "owner_race": "other",
+   "amount_usd": 9945298,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "white",
+   "amount_usd": 99851246,
+   "vendor_count": 160
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "black",
+   "amount_usd": 5914885,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "hispanic",
+   "amount_usd": 6653336,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "aian",
+   "amount_usd": 1660383,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "asian",
+   "amount_usd": 1759580,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "nhpi",
+   "amount_usd": 450168,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "multi",
+   "amount_usd": 892136,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "criminal_justice",
+   "owner_race": "other",
+   "amount_usd": 924814,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "white",
+   "amount_usd": 176342175,
+   "vendor_count": 150
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "black",
+   "amount_usd": 15789563,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "hispanic",
+   "amount_usd": 14885454,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "aian",
+   "amount_usd": 3209404,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "asian",
+   "amount_usd": 3226052,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "nhpi",
+   "amount_usd": 867214,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "multi",
+   "amount_usd": 2483089,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "social_services",
+   "owner_race": "other",
+   "amount_usd": 1054875,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "white",
+   "amount_usd": 127042576,
+   "vendor_count": 152
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "black",
+   "amount_usd": 9129726,
+   "vendor_count": 11
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "hispanic",
+   "amount_usd": 10538768,
+   "vendor_count": 14
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "aian",
+   "amount_usd": 2191836,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "asian",
+   "amount_usd": 2244838,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "nhpi",
+   "amount_usd": 573018,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "multi",
+   "amount_usd": 1511705,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "child_family_welfare",
+   "owner_race": "other",
+   "amount_usd": 911479,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "white",
+   "amount_usd": 66115748,
+   "vendor_count": 160
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "black",
+   "amount_usd": 3895756,
+   "vendor_count": 8
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "hispanic",
+   "amount_usd": 5432787,
+   "vendor_count": 12
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "aian",
+   "amount_usd": 1188634,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "asian",
+   "amount_usd": 1200089,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "nhpi",
+   "amount_usd": 404059,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "multi",
+   "amount_usd": 802014,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "workforce",
+   "owner_race": "other",
+   "amount_usd": 763021,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "white",
+   "amount_usd": 153116287,
+   "vendor_count": 144
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "black",
+   "amount_usd": 6827574,
+   "vendor_count": 7
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "hispanic",
+   "amount_usd": 8626501,
+   "vendor_count": 9
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "aian",
+   "amount_usd": 2487839,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "asian",
+   "amount_usd": 3490169,
+   "vendor_count": 4
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "nhpi",
+   "amount_usd": 711667,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "multi",
+   "amount_usd": 1774485,
+   "vendor_count": 2
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "housing",
+   "owner_race": "other",
+   "amount_usd": 177863,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "white",
+   "amount_usd": 100346456,
+   "vendor_count": 156
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "black",
+   "amount_usd": 3640152,
+   "vendor_count": 5
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "hispanic",
+   "amount_usd": 6064713,
+   "vendor_count": 10
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "aian",
+   "amount_usd": 1725932,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "asian",
+   "amount_usd": 1729343,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "nhpi",
+   "amount_usd": 593557,
+   "vendor_count": 1
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "multi",
+   "amount_usd": 1771944,
+   "vendor_count": 3
+  },
+  {
+   "fiscal_year": 2024,
+   "domain": "other",
+   "owner_race": "other",
+   "amount_usd": 1741354,
+   "vendor_count": 3
+  }
+ ]
+}

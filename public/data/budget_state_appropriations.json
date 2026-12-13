@@ -1,0 +1,5862 @@
+{
+  "metadata": {
+    "source": "Nebraska Legislature Biennial Budget, NASBO State Expenditure Report",
+    "note": "Actual vs. appropriated figures synthesized from published Nebraska budget documents. Equity estimates are model-based approximations using published disparity research.",
+    "vintage": "FY2015-FY2024",
+    "generated": "2026-12-12"
+  },
+  "appropriations": [
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "appropriated_usd": 2842295486.0,
+      "actual_usd": 2919840819.0,
+      "amount_usd": 2919840819.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "appropriated_usd": 2050129265.0,
+      "actual_usd": 2047818734.0,
+      "amount_usd": 2047818734.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "appropriated_usd": 555694256.0,
+      "actual_usd": 534670200.0,
+      "amount_usd": 534670200.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "appropriated_usd": 361225516.0,
+      "actual_usd": 364639699.0,
+      "amount_usd": 364639699.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "appropriated_usd": 304054730.0,
+      "actual_usd": 308610386.0,
+      "amount_usd": 308610386.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "appropriated_usd": 220904122.0,
+      "actual_usd": 225825334.0,
+      "amount_usd": 225825334.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "appropriated_usd": 134726054.0,
+      "actual_usd": 132448549.0,
+      "amount_usd": 132448549.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "appropriated_usd": 68479430.0,
+      "actual_usd": 66438298.0,
+      "amount_usd": 66438298.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "appropriated_usd": 310295266.0,
+      "actual_usd": 308742744.0,
+      "amount_usd": 308742744.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "appropriated_usd": 2910609431.0,
+      "actual_usd": 2990726595.0,
+      "amount_usd": 2990726595.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "appropriated_usd": 2135908206.0,
+      "actual_usd": 2129693458.0,
+      "amount_usd": 2129693458.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "appropriated_usd": 585786583.0,
+      "actual_usd": 560295327.0,
+      "amount_usd": 560295327.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "appropriated_usd": 373061577.0,
+      "actual_usd": 377209688.0,
+      "amount_usd": 377209688.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "appropriated_usd": 305311086.0,
+      "actual_usd": 309431091.0,
+      "amount_usd": 309431091.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "appropriated_usd": 228634452.0,
+      "actual_usd": 232347895.0,
+      "amount_usd": 232347895.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "appropriated_usd": 138233426.0,
+      "actual_usd": 136523217.0,
+      "amount_usd": 136523217.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "appropriated_usd": 69991541.0,
+      "actual_usd": 67783515.0,
+      "amount_usd": 67783515.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "appropriated_usd": 314396206.0,
+      "actual_usd": 311022128.0,
+      "amount_usd": 311022128.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "appropriated_usd": 3002592419.0,
+      "actual_usd": 3069071529.0,
+      "amount_usd": 3069071529.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "appropriated_usd": 2228713485.0,
+      "actual_usd": 2211532401.0,
+      "amount_usd": 2211532401.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "appropriated_usd": 581904029.0,
+      "actual_usd": 557028910.0,
+      "amount_usd": 557028910.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "appropriated_usd": 380149100.0,
+      "actual_usd": 386100001.0,
+      "amount_usd": 386100001.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "appropriated_usd": 323591665.0,
+      "actual_usd": 327860563.0,
+      "amount_usd": 327860563.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "appropriated_usd": 239938301.0,
+      "actual_usd": 245467394.0,
+      "amount_usd": 245467394.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "appropriated_usd": 140155981.0,
+      "actual_usd": 137509885.0,
+      "amount_usd": 137509885.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "appropriated_usd": 73214674.0,
+      "actual_usd": 71096353.0,
+      "amount_usd": 71096353.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "appropriated_usd": 323278434.0,
+      "actual_usd": 321646157.0,
+      "amount_usd": 321646157.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "appropriated_usd": 3095641713.0,
+      "actual_usd": 3163841560.0,
+      "amount_usd": 3163841560.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "appropriated_usd": 2259378102.0,
+      "actual_usd": 2255684326.0,
+      "amount_usd": 2255684326.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "appropriated_usd": 601210664.0,
+      "actual_usd": 576484503.0,
+      "amount_usd": 576484503.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "appropriated_usd": 396223837.0,
+      "actual_usd": 402722112.0,
+      "amount_usd": 402722112.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "appropriated_usd": 334997832.0,
+      "actual_usd": 339905420.0,
+      "amount_usd": 339905420.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "appropriated_usd": 239218266.0,
+      "actual_usd": 244470518.0,
+      "amount_usd": 244470518.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "appropriated_usd": 146760103.0,
+      "actual_usd": 144311871.0,
+      "amount_usd": 144311871.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "appropriated_usd": 73419056.0,
+      "actual_usd": 71353465.0,
+      "amount_usd": 71353465.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "appropriated_usd": 330852815.0,
+      "actual_usd": 328680955.0,
+      "amount_usd": 328680955.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "appropriated_usd": 3152078494.0,
+      "actual_usd": 3219868950.0,
+      "amount_usd": 3219868950.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "appropriated_usd": 2354159646.0,
+      "actual_usd": 2338864329.0,
+      "amount_usd": 2338864329.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "appropriated_usd": 619688240.0,
+      "actual_usd": 596778422.0,
+      "amount_usd": 596778422.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "appropriated_usd": 407782581.0,
+      "actual_usd": 412517608.0,
+      "amount_usd": 412517608.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "appropriated_usd": 336151363.0,
+      "actual_usd": 341273296.0,
+      "amount_usd": 341273296.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "appropriated_usd": 249838942.0,
+      "actual_usd": 256014997.0,
+      "amount_usd": 256014997.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "appropriated_usd": 147691835.0,
+      "actual_usd": 144842635.0,
+      "amount_usd": 144842635.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "appropriated_usd": 76153600.0,
+      "actual_usd": 73591616.0,
+      "amount_usd": 73591616.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "appropriated_usd": 349685912.0,
+      "actual_usd": 345314934.0,
+      "amount_usd": 345314934.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "appropriated_usd": 3281957745.0,
+      "actual_usd": 3354774094.0,
+      "amount_usd": 3354774094.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "appropriated_usd": 2392316465.0,
+      "actual_usd": 2377689817.0,
+      "amount_usd": 2377689817.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "appropriated_usd": 654039191.0,
+      "actual_usd": 626067484.0,
+      "amount_usd": 626067484.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "appropriated_usd": 424894550.0,
+      "actual_usd": 430853889.0,
+      "amount_usd": 430853889.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "appropriated_usd": 356180394.0,
+      "actual_usd": 361803979.0,
+      "amount_usd": 361803979.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "appropriated_usd": 264269347.0,
+      "actual_usd": 269671434.0,
+      "amount_usd": 269671434.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "appropriated_usd": 157734541.0,
+      "actual_usd": 155716268.0,
+      "amount_usd": 155716268.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "appropriated_usd": 80034885.0,
+      "actual_usd": 77328546.0,
+      "amount_usd": 77328546.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "appropriated_usd": 353936995.0,
+      "actual_usd": 349072037.0,
+      "amount_usd": 349072037.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "appropriated_usd": 3548567949.0,
+      "actual_usd": 3651713163.0,
+      "amount_usd": 3651713163.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "appropriated_usd": 2554893258.0,
+      "actual_usd": 2531589398.0,
+      "amount_usd": 2531589398.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "appropriated_usd": 686513674.0,
+      "actual_usd": 657242462.0,
+      "amount_usd": 657242462.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "appropriated_usd": 450306821.0,
+      "actual_usd": 456754496.0,
+      "amount_usd": 456754496.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "appropriated_usd": 364603534.0,
+      "actual_usd": 368706472.0,
+      "amount_usd": 368706472.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "appropriated_usd": 268482093.0,
+      "actual_usd": 275042714.0,
+      "amount_usd": 275042714.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "appropriated_usd": 163201635.0,
+      "actual_usd": 161560844.0,
+      "amount_usd": 161560844.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "appropriated_usd": 84039772.0,
+      "actual_usd": 81598740.0,
+      "amount_usd": 81598740.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "appropriated_usd": 379308662.0,
+      "actual_usd": 375683553.0,
+      "amount_usd": 375683553.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "appropriated_usd": 3713476145.0,
+      "actual_usd": 3792308209.0,
+      "amount_usd": 3792308209.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "appropriated_usd": 2665410533.0,
+      "actual_usd": 2640395176.0,
+      "amount_usd": 2640395176.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "appropriated_usd": 737169513.0,
+      "actual_usd": 708603434.0,
+      "amount_usd": 708603434.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "appropriated_usd": 481698511.0,
+      "actual_usd": 486082803.0,
+      "amount_usd": 486082803.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "appropriated_usd": 390186453.0,
+      "actual_usd": 394830045.0,
+      "amount_usd": 394830045.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "appropriated_usd": 287741858.0,
+      "actual_usd": 292960524.0,
+      "amount_usd": 292960524.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "appropriated_usd": 175517952.0,
+      "actual_usd": 173120904.0,
+      "amount_usd": 173120904.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "appropriated_usd": 90495268.0,
+      "actual_usd": 88057163.0,
+      "amount_usd": 88057163.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "appropriated_usd": 399628997.0,
+      "actual_usd": 395977708.0,
+      "amount_usd": 395977708.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "appropriated_usd": 3860626802.0,
+      "actual_usd": 3953993057.0,
+      "amount_usd": 3953993057.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "appropriated_usd": 2831893312.0,
+      "actual_usd": 2828562600.0,
+      "amount_usd": 2828562600.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "appropriated_usd": 747860419.0,
+      "actual_usd": 717182436.0,
+      "amount_usd": 717182436.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "appropriated_usd": 500729305.0,
+      "actual_usd": 506020412.0,
+      "amount_usd": 506020412.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "appropriated_usd": 411287594.0,
+      "actual_usd": 415890931.0,
+      "amount_usd": 415890931.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "appropriated_usd": 303425667.0,
+      "actual_usd": 310322008.0,
+      "amount_usd": 310322008.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "appropriated_usd": 181633382.0,
+      "actual_usd": 178762159.0,
+      "amount_usd": 178762159.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "appropriated_usd": 94099448.0,
+      "actual_usd": 91007511.0,
+      "amount_usd": 91007511.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "appropriated_usd": 417368452.0,
+      "actual_usd": 413179789.0,
+      "amount_usd": 413179789.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "appropriated_usd": 4028687420.0,
+      "actual_usd": 4126647605.0,
+      "amount_usd": 4126647605.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "appropriated_usd": 2833431231.0,
+      "actual_usd": 2814730234.0,
+      "amount_usd": 2814730234.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "appropriated_usd": 794763208.0,
+      "actual_usd": 766454821.0,
+      "amount_usd": 766454821.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "appropriated_usd": 505015843.0,
+      "actual_usd": 512253096.0,
+      "amount_usd": 512253096.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "appropriated_usd": 415381647.0,
+      "actual_usd": 423561757.0,
+      "amount_usd": 423561757.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "appropriated_usd": 314048812.0,
+      "actual_usd": 321417526.0,
+      "amount_usd": 321417526.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "appropriated_usd": 181799589.0,
+      "actual_usd": 179768546.0,
+      "amount_usd": 179768546.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "appropriated_usd": 93764825.0,
+      "actual_usd": 91290669.0,
+      "amount_usd": 91290669.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "appropriated_usd": 426688072.0,
+      "actual_usd": 424198012.0,
+      "amount_usd": 424198012.0,
+      "award_count": 1
+    }
+  ],
+  "equity_estimates": [
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1566.52
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1211.97
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1043.15
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1316.71
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1493.82
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1138.15
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1352.73
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 971.59
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1154.28
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1122.76
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 821.6
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 775.33
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 889.82
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 1176.83
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 837.13
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 995.84
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 793.27
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2015,
+      "per_capita_usd": 812.85
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 296.36
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 253.9
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 252.18
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 242.35
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 265.87
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 246.23
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 279.73
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 249.32
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2015,
+      "per_capita_usd": 255.22
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 132.03
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 524.12
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 300.61
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 399.18
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 107.3
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 152.89
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 263.41
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 246.34
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2015,
+      "per_capita_usd": 367.29
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 137.02
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 207.11
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 198.04
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 225.53
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 109.24
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 144.61
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 169.33
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 186.06
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2015,
+      "per_capita_usd": 198.01
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 95.35
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 201.32
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 147.6
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 234.24
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 68.54
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 99.13
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 129.78
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 121.11
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2015,
+      "per_capita_usd": 170.32
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 64.54
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 81.26
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 59.01
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 75.5
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 51.01
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 62.42
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 68.13
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 56.01
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2015,
+      "per_capita_usd": 66.49
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 35.7
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 28.79
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 24.67
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 44.79
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 33.25
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 31.47
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 30.55
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 25.02
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2015,
+      "per_capita_usd": 28.42
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 161.4
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 145.23
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 143.68
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 151.35
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 156.62
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 144.98
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 150.73
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 145.04
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2015,
+      "per_capita_usd": 145.33
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1638.21
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1281.61
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1063.84
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1372.5
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1527.42
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1198.87
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1452.48
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1031.57
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1189.39
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1169.86
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 870.78
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 801.35
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 938.42
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1242.69
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 893.75
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 1000.49
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 813.72
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2016,
+      "per_capita_usd": 861.52
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 303.65
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 255.06
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 265.82
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 246.43
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 278.27
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 263.92
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 292.19
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 251.89
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2016,
+      "per_capita_usd": 267.54
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 137.06
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 543.86
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 322.51
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 424.76
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 113.51
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 157.05
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 268.93
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 248.33
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2016,
+      "per_capita_usd": 373.87
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 140.16
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 212.48
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 205.44
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 227.32
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 114.55
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 149.82
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 174.78
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 190.76
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2016,
+      "per_capita_usd": 205.24
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 98.44
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 211.33
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 154.68
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 241.69
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 72.03
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 101.65
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 136.18
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 127.19
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2016,
+      "per_capita_usd": 171.23
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 65.04
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 85.55
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 59.77
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 79.32
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 52.87
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 64.15
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 70.55
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 57.6
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2016,
+      "per_capita_usd": 67.98
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 37.25
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 29.96
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 25.04
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 45.97
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 33.76
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 33.15
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 31.5
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 26.32
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2016,
+      "per_capita_usd": 29.38
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 164.55
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 147.54
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 148.57
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 151.43
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 163.76
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 153.74
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 157.5
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 147.35
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2016,
+      "per_capita_usd": 149.05
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1673.53
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1276.75
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1093.21
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1378.0
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1604.64
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1230.3
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1477.21
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1031.09
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1232.67
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1208.03
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 885.55
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 823.13
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 976.28
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1262.66
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 912.89
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 1047.86
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 833.07
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2017,
+      "per_capita_usd": 873.0
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 318.33
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 267.83
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 273.88
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 257.29
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 289.55
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 263.92
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 302.08
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 260.31
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2017,
+      "per_capita_usd": 266.98
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 142.97
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 569.77
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 322.93
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 428.11
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 112.56
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 158.89
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 278.53
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 256.95
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2017,
+      "per_capita_usd": 380.51
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 141.96
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 219.28
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 204.55
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 232.75
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 118.51
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 155.45
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 178.24
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 197.84
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2017,
+      "per_capita_usd": 209.8
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 100.6
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 209.64
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 157.66
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 245.39
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 72.53
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 105.03
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 138.74
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 128.83
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2017,
+      "per_capita_usd": 179.44
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 68.36
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 88.52
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 62.15
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 82.13
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 54.35
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 64.96
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 71.99
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 60.67
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2017,
+      "per_capita_usd": 71.47
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 38.14
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 31.16
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 25.76
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 47.54
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 35.94
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 33.96
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 33.37
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 27.24
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2017,
+      "per_capita_usd": 30.35
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 172.09
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 154.38
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 152.33
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 159.93
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 165.74
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 157.21
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 165.56
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 150.64
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2017,
+      "per_capita_usd": 155.67
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1712.57
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1337.8
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1158.89
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1460.07
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1663.37
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1274.39
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1516.01
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1088.64
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1263.04
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1228.16
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 924.84
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 824.88
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1005.08
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1311.11
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 941.3
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 1088.43
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 841.14
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2018,
+      "per_capita_usd": 886.17
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 320.18
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 268.35
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 274.95
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 262.57
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 301.04
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 270.78
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 304.94
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 273.56
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2018,
+      "per_capita_usd": 276.01
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 148.34
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 568.84
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 341.08
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 448.88
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 117.26
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 166.88
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 289.4
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 262.18
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2018,
+      "per_capita_usd": 392.56
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 144.48
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 228.86
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 214.39
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 243.16
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 120.3
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 160.68
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 186.27
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 205.72
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2018,
+      "per_capita_usd": 211.26
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 106.59
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 217.93
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 159.89
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 257.51
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 74.61
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 108.49
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 140.11
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 132.6
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2018,
+      "per_capita_usd": 183.57
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 69.01
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 88.47
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 64.74
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 83.17
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 56.63
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 68.93
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 74.21
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 61.14
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2018,
+      "per_capita_usd": 73.38
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 38.91
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 31.4
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 26.41
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 48.71
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 35.75
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 34.68
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 34.06
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 27.93
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2018,
+      "per_capita_usd": 31.08
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 177.12
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 158.43
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 155.11
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 164.2
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 169.66
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 160.97
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 165.68
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 154.69
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2018,
+      "per_capita_usd": 160.63
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1786.6
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1364.8
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1188.9
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1511.88
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1701.01
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1289.94
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1568.76
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1109.74
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1308.69
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1265.54
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 926.11
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 861.05
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1014.05
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1314.51
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 949.53
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 1114.52
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 866.2
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2019,
+      "per_capita_usd": 928.33
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 338.46
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 278.51
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 285.02
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 272.68
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 306.55
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 281.61
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 317.66
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 280.25
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2019,
+      "per_capita_usd": 288.13
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 150.88
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 608.28
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 344.18
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 459.33
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 123.52
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 172.43
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 302.38
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 280.45
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2019,
+      "per_capita_usd": 411.52
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 155.0
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 232.76
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 221.54
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 253.31
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 123.9
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 163.08
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 193.97
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 212.68
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2019,
+      "per_capita_usd": 224.97
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 107.56
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 224.75
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 169.54
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 262.58
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 79.29
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 114.37
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 148.58
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 137.06
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2019,
+      "per_capita_usd": 192.08
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 71.2
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 93.55
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 67.31
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 86.31
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 56.8
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 70.44
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 78.5
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 64.42
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2019,
+      "per_capita_usd": 75.11
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 40.6
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 32.5
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 26.94
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 50.06
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 37.66
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 35.33
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 34.83
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 28.39
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2019,
+      "per_capita_usd": 31.56
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 178.42
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 161.45
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 160.25
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 165.12
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 178.42
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 165.88
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 176.02
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 163.9
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2019,
+      "per_capita_usd": 160.77
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1805.8
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1422.5
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1244.07
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1563.23
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1738.78
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1358.42
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1629.94
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1163.57
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1351.65
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1333.17
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 973.08
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 910.79
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1059.71
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1383.64
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1010.37
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 1127.05
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 905.8
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2020,
+      "per_capita_usd": 970.21
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 354.74
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 297.14
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 295.21
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 279.17
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 312.86
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 288.33
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 330.31
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 294.01
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2020,
+      "per_capita_usd": 295.14
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 153.84
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 611.1
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 366.67
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 469.9
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 128.05
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 179.35
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 309.57
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 281.91
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2020,
+      "per_capita_usd": 419.79
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 156.67
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 245.93
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 228.32
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 262.94
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 128.06
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 167.58
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 199.78
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 219.05
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2020,
+      "per_capita_usd": 231.48
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 112.33
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 234.02
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 178.01
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 268.24
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 80.64
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 114.65
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 153.8
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 143.97
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2020,
+      "per_capita_usd": 198.85
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 75.61
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 97.59
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 69.09
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 91.65
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 60.14
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 71.98
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 79.54
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 65.22
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2020,
+      "per_capita_usd": 76.57
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 42.02
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 33.98
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 28.05
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 52.65
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 38.22
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 37.65
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 36.41
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 29.85
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2020,
+      "per_capita_usd": 32.95
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 186.18
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 168.32
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 167.98
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 171.38
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 184.78
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 169.3
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 181.81
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 168.65
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2020,
+      "per_capita_usd": 171.01
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1906.64
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1519.75
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1289.43
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1597.84
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1820.08
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1396.7
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1695.1
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1231.99
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1409.8
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1375.6
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1006.03
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 957.75
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1112.85
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1446.95
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1047.54
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1184.7
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 946.88
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2021,
+      "per_capita_usd": 1023.47
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 369.92
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 308.72
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 318.28
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 303.3
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 336.68
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 311.09
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 345.89
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 305.15
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2021,
+      "per_capita_usd": 320.1
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 167.39
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 652.02
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 373.43
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 496.41
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 131.02
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 186.69
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 320.2
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 298.35
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2021,
+      "per_capita_usd": 440.5
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 168.26
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 256.41
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 239.84
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 277.94
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 138.32
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 176.0
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 205.09
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 234.0
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2021,
+      "per_capita_usd": 243.38
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 116.49
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 249.73
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 183.44
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 284.36
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 84.35
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 120.19
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 158.52
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 150.15
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2021,
+      "per_capita_usd": 209.77
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 80.35
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 102.77
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 72.26
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 95.05
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 63.09
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 75.39
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 85.91
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 69.97
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2021,
+      "per_capita_usd": 82.12
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 43.57
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 34.7
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 29.82
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 53.58
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 41.07
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 38.49
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 37.61
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 30.96
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2021,
+      "per_capita_usd": 35.11
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 193.3
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 178.51
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 177.06
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 183.55
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 190.95
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 181.09
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 188.36
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 174.33
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2021,
+      "per_capita_usd": 176.37
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 2025.58
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1572.22
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1359.82
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1744.37
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1977.16
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1525.06
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1817.29
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1304.83
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1526.09
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1490.28
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1112.57
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1015.22
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1207.28
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1575.46
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1120.75
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1286.15
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1020.01
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2022,
+      "per_capita_usd": 1081.0
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 387.6
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 327.36
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 336.41
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 323.89
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 356.04
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 325.01
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 362.08
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 322.54
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2022,
+      "per_capita_usd": 342.14
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 175.22
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 683.23
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 402.37
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 537.89
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 144.01
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 201.25
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 351.73
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 314.47
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2022,
+      "per_capita_usd": 486.08
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 180.24
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 275.94
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 255.82
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 287.52
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 143.28
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 187.62
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 219.62
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 250.13
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2022,
+      "per_capita_usd": 262.38
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 126.85
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 261.99
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 199.47
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 303.89
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 91.93
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 129.27
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 172.52
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 157.45
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2022,
+      "per_capita_usd": 222.9
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 82.89
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 108.6
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 75.77
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 99.08
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 68.72
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 80.72
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 89.54
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 73.88
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2022,
+      "per_capita_usd": 87.9
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 46.89
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 38.25
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 31.8
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 59.34
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 43.87
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 41.59
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 41.05
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 33.35
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2022,
+      "per_capita_usd": 37.33
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 209.66
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 189.59
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 188.93
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 198.7
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 209.47
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 190.83
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 198.5
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 193.18
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2022,
+      "per_capita_usd": 190.01
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 2170.3
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1679.21
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1408.31
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1815.93
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 2070.27
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1572.01
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1904.02
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1364.42
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1565.9
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1516.17
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1152.84
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1039.19
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1227.89
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1577.8
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1172.35
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1329.8
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1055.76
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2023,
+      "per_capita_usd": 1098.55
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 413.61
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 343.75
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 346.11
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 332.3
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 360.01
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 334.45
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 371.73
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 339.13
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2023,
+      "per_capita_usd": 350.07
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 180.76
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 729.14
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 419.5
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 542.2
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 148.43
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 210.72
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 362.21
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 325.87
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2023,
+      "per_capita_usd": 490.31
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 183.71
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 277.49
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 264.03
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 306.05
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 146.95
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 197.14
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 232.53
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 249.83
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2023,
+      "per_capita_usd": 270.44
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 130.23
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 271.44
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 205.08
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 311.63
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 95.17
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 136.16
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 173.81
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 163.18
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2023,
+      "per_capita_usd": 228.53
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 86.99
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 110.1
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 78.24
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 103.19
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 70.11
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 85.64
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 92.29
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 74.81
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2023,
+      "per_capita_usd": 88.19
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 49.73
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 39.73
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 32.8
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 61.1
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 44.48
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 43.27
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 41.72
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 34.16
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2023,
+      "per_capita_usd": 38.48
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 216.23
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 191.72
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 192.89
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 203.7
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 210.09
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 200.52
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 210.16
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 193.2
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2023,
+      "per_capita_usd": 199.28
+    },
+    {
+      "race": "white",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 2232.81
+    },
+    {
+      "race": "black",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1705.57
+    },
+    {
+      "race": "hispanic",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1490.03
+    },
+    {
+      "race": "aian",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1843.71
+    },
+    {
+      "race": "asian",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 2107.66
+    },
+    {
+      "race": "nhpi",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1629.72
+    },
+    {
+      "race": "multi",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1936.6
+    },
+    {
+      "race": "other",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1390.3
+    },
+    {
+      "race": "poc",
+      "domain": "health",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1640.3
+    },
+    {
+      "race": "white",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1546.25
+    },
+    {
+      "race": "black",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1171.71
+    },
+    {
+      "race": "hispanic",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1057.43
+    },
+    {
+      "race": "aian",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1261.42
+    },
+    {
+      "race": "asian",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1678.58
+    },
+    {
+      "race": "nhpi",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1214.54
+    },
+    {
+      "race": "multi",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1364.55
+    },
+    {
+      "race": "other",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1071.8
+    },
+    {
+      "race": "poc",
+      "domain": "education",
+      "fiscal_year": 2024,
+      "per_capita_usd": 1169.29
+    },
+    {
+      "race": "white",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 416.84
+    },
+    {
+      "race": "black",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 343.54
+    },
+    {
+      "race": "hispanic",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 356.49
+    },
+    {
+      "race": "aian",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 343.41
+    },
+    {
+      "race": "asian",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 375.99
+    },
+    {
+      "race": "nhpi",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 356.38
+    },
+    {
+      "race": "multi",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 384.12
+    },
+    {
+      "race": "other",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 343.23
+    },
+    {
+      "race": "poc",
+      "domain": "infrastructure",
+      "fiscal_year": 2024,
+      "per_capita_usd": 352.08
+    },
+    {
+      "race": "white",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 186.83
+    },
+    {
+      "race": "black",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 727.38
+    },
+    {
+      "race": "hispanic",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 432.89
+    },
+    {
+      "race": "aian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 568.02
+    },
+    {
+      "race": "asian",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 152.11
+    },
+    {
+      "race": "nhpi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 211.83
+    },
+    {
+      "race": "multi",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 368.44
+    },
+    {
+      "race": "other",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 335.76
+    },
+    {
+      "race": "poc",
+      "domain": "criminal_justice",
+      "fiscal_year": 2024,
+      "per_capita_usd": 504.18
+    },
+    {
+      "race": "white",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 190.86
+    },
+    {
+      "race": "black",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 294.17
+    },
+    {
+      "race": "hispanic",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 272.84
+    },
+    {
+      "race": "aian",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 309.87
+    },
+    {
+      "race": "asian",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 155.18
+    },
+    {
+      "race": "nhpi",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 206.74
+    },
+    {
+      "race": "multi",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 231.93
+    },
+    {
+      "race": "other",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 263.81
+    },
+    {
+      "race": "poc",
+      "domain": "social_services",
+      "fiscal_year": 2024,
+      "per_capita_usd": 270.94
+    },
+    {
+      "race": "white",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 135.37
+    },
+    {
+      "race": "black",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 285.61
+    },
+    {
+      "race": "hispanic",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 207.39
+    },
+    {
+      "race": "aian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 326.14
+    },
+    {
+      "race": "asian",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 97.72
+    },
+    {
+      "race": "nhpi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 138.34
+    },
+    {
+      "race": "multi",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 179.67
+    },
+    {
+      "race": "other",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 172.38
+    },
+    {
+      "race": "poc",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2024,
+      "per_capita_usd": 230.95
+    },
+    {
+      "race": "white",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 89.49
+    },
+    {
+      "race": "black",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 115.66
+    },
+    {
+      "race": "hispanic",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 81.59
+    },
+    {
+      "race": "aian",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 106.97
+    },
+    {
+      "race": "asian",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 72.04
+    },
+    {
+      "race": "nhpi",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 87.49
+    },
+    {
+      "race": "multi",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 96.06
+    },
+    {
+      "race": "other",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 79.83
+    },
+    {
+      "race": "poc",
+      "domain": "workforce",
+      "fiscal_year": 2024,
+      "per_capita_usd": 91.88
+    },
+    {
+      "race": "white",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 49.87
+    },
+    {
+      "race": "black",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 39.9
+    },
+    {
+      "race": "hispanic",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 33.28
+    },
+    {
+      "race": "aian",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 61.97
+    },
+    {
+      "race": "asian",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 47.34
+    },
+    {
+      "race": "nhpi",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 44.0
+    },
+    {
+      "race": "multi",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 42.28
+    },
+    {
+      "race": "other",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 35.96
+    },
+    {
+      "race": "poc",
+      "domain": "housing",
+      "fiscal_year": 2024,
+      "per_capita_usd": 40.16
+    },
+    {
+      "race": "white",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 228.04
+    },
+    {
+      "race": "black",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 195.58
+    },
+    {
+      "race": "hispanic",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 196.23
+    },
+    {
+      "race": "aian",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 205.62
+    },
+    {
+      "race": "asian",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 215.31
+    },
+    {
+      "race": "nhpi",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 202.61
+    },
+    {
+      "race": "multi",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 216.52
+    },
+    {
+      "race": "other",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 204.98
+    },
+    {
+      "race": "poc",
+      "domain": "other",
+      "fiscal_year": 2024,
+      "per_capita_usd": 199.03
+    }
+  ]
+}

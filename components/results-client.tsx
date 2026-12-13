@@ -670,26 +670,25 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
   }
 
   return rows.map(row => {
-    if (row.race_group !== 'black' || row.value == null) return row;
+    if (row.value == null) return row;
     const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     const group = byKey.get(key) ?? [];
-    const white = group.find(r => r.race_group === 'white');
-    if (!white || white.value == null) return row;
+    const ref = group.find(r => (r.race_group === 'ne_state_avg' || r.race_group === 'all') && r.race_group !== row.race_group)
+      ?? group.find(r => r.race_group === 'white' && r.race_group !== row.race_group);
+    if (!ref || ref.value == null) return row;
 
-    const bVal = Number(row.value);
-    const wVal = Number(white.value);
-    if (isNaN(bVal) || isNaN(wVal)) return row;
+    const fVal = Number(row.value);
+    const rVal = Number(ref.value);
+    if (isNaN(fVal) || isNaN(rVal)) return row;
 
     let cohens_d: number;
     if (row.unit === 'percent_0_100') {
-      // Cohen's h for proportions (convert 0-100 → 0-1)
-      const bp = Math.max(0, Math.min(1, bVal / 100));
-      const wp = Math.max(0, Math.min(1, wVal / 100));
-      cohens_d = 2 * (Math.asin(Math.sqrt(bp)) - Math.asin(Math.sqrt(wp)));
+      const fp = Math.max(0, Math.min(1, fVal / 100));
+      const rp = Math.max(0, Math.min(1, rVal / 100));
+      cohens_d = 2 * (Math.asin(Math.sqrt(fp)) - Math.asin(Math.sqrt(rp)));
     } else {
-      // General pooled-SD effect size
-      const pooledSD = Math.sqrt((bVal * bVal + wVal * wVal) / 2) || 1;
-      cohens_d = (bVal - wVal) / pooledSD;
+      const pooledSD = Math.sqrt((fVal * fVal + rVal * rVal) / 2) || 1;
+      cohens_d = (fVal - rVal) / pooledSD;
     }
     return { ...row, cohens_d };
   });
@@ -1313,9 +1312,9 @@ function ResultsTable({
                   ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${(row.blackValue - row.whiteValue).toFixed(2)}`
                   : '—'}
               </td>
-              {/* R6: PAR% = ((RR-1)/RR)*100 */}
+              {/* R6: PAR% = ((RR-1)/RR)*100 — only meaningful when RR > 1 (focal group bears excess burden) */}
               <td style={tdNum}>
-                {row.rateRatio != null && row.rateRatio > 0
+                {row.rateRatio != null && row.rateRatio > 1
                   ? `${(((row.rateRatio - 1) / row.rateRatio) * 100).toFixed(1)}%`
                   : '—'}
               </td>
@@ -1780,7 +1779,7 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
           </thead>
           <tbody>
             {displayMetrics.map(({ row, race, rr, rateDiff, bhSig }, i) => {
-              const par = `${(((rr - 1) / rr) * 100).toFixed(1)}%`;
+              const par = rr > 1 ? `${(((rr - 1) / rr) * 100).toFixed(1)}%` : '—';
               const rdStr = `${rateDiff >= 0 ? '+' : ''}${rateDiff.toFixed(2)}`;
               const iod = iodByRow.get(row.key);
               const iodStr = iod != null ? iod.toFixed(1) : 'N/A';
@@ -2046,7 +2045,15 @@ export default function ResultsClient({
     [allGeoRows, domainKey, normalizedGeoType],
   );
 
-  const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data), [allGeoRows, hp2030Data]);
+  // Derive comparison race pair from active race selector (needed for gap score and pivotRows).
+  // Reference (raceB): prefer NE State Average ('all') per user requirement; fall back to 'white'.
+  // Focal (raceA): first non-reference, non-NE-State-Average race; default to 'black'.
+  const raceB = activeRaces.includes('all') ? 'all'
+    : activeRaces.includes('white') ? 'white'
+    : (activeRaces.find(r => r !== activeRaces[0]) ?? 'white');
+  const raceA = activeRaces.find(r => r !== raceB && r !== 'all') ?? 'black';
+
+  const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data, raceA, raceB), [allGeoRows, hp2030Data, raceA, raceB]);
 
   // R4: REI-NE Score derived from local gapScore (static JSON — no external API)
 
@@ -2088,13 +2095,7 @@ export default function ResultsClient({
     return new Set([...hasData].filter(rg => !hasValue.has(rg)));
   }, [rows]);
 
-  // Derive comparison race pair from active race selector.
-  // Reference (raceB): prefer NE State Average ('all') per user requirement; fall back to 'white'.
-  // Focal (raceA): first non-reference, non-NE-State-Average race; default to 'black'.
-  const raceB = activeRaces.includes('all') ? 'all'
-    : activeRaces.includes('white') ? 'white'
-    : (activeRaces.find(r => r !== activeRaces[0]) ?? 'white');
-  const raceA = activeRaces.find(r => r !== raceB && r !== 'all') ?? 'black';
+
 
   /** Issue 3: flag geographies with very small raceA populations */
   const smallPopWarning = useMemo(() => {
@@ -2252,11 +2253,13 @@ export default function ResultsClient({
   const gapAbs = gapScore != null ? Math.abs(gapScore) : null;
   const gapColor =
     gapScore == null ? '#71767a' : gapAbs! > 25 ? (gapScore > 0 ? '#00A91C' : '#D54309') : '#FDB81E';
+  const raceALabel = RACE_DISPLAY_LABELS[raceA] ?? raceA;
+  const raceBLabel = RACE_DISPLAY_LABELS[raceB] ?? raceB;
   const gapLabel =
     gapScore == null
       ? 'Insufficient data'
       : gapScore > 25
-      ? 'Black outcomes exceed White'
+      ? `${raceALabel} outcomes exceed ${raceBLabel}`
       : gapScore < -25
       ? 'Significant disparity detected'
       : 'Near parity';
@@ -2266,7 +2269,7 @@ export default function ResultsClient({
     if (r.gapTier === 'critical') return true;
     if (r.gapTier === null) {
       const fv = r.groupValues[raceA];
-      const wv = r.groupValues['white'];
+      const wv = r.groupValues[raceB];
       if (fv != null && wv != null && wv !== 0) {
         const dir = getIndicatorDirection(r.indicator_id);
         const fallbackRatio = dir === 'higher_better' ? wv / fv : fv / wv;
