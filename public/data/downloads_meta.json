@@ -1,7 +1,7 @@
 {
-    "totalRows":  277989,
-    "totalIndicators":  395,
-    "totalDomains":  12,
+    "totalRows":  287349,
+    "totalIndicators":  397,
+    "totalDomains":  13,
     "domainBreakdown":  {
                             "other":  21146,
                             "civic":  602,
@@ -14,9 +14,32 @@
                             "zcta":  43979,
                             "social_services":  2433,
                             "workforce":  4050,
-                            "infrastructure":  1075
+                            "infrastructure":  1075,
+                            "budget_spending":  9360
                         },
     "indicators":  [
+                       {
+                           "id":  "budget.federal_spending",
+                           "domain":  "budget_spending",
+                           "name":  "Nebraska Federal Spending by County & Domain",
+                           "description":  "Federal grants and contracts awarded in Nebraska by county, Atlas domain, and fiscal year (FY2015-FY2024). Source: USASpending.gov API v2.",
+                           "vintage":  "FY2015-FY2024",
+                           "source":  "USASpending.gov",
+                           "rowCount":  8460,
+                           "file":  "budget_federal_spending.json",
+                           "schema":  "geo_fips, geo_name, geo_type, domain, fiscal_year, amount_usd, award_count"
+                       },
+                       {
+                           "id":  "budget.state_appropriations",
+                           "domain":  "budget_spending",
+                           "name":  "Nebraska State Budget Appropriations & Equity Estimates",
+                           "description":  "Nebraska state appropriations vs. actual expenditures by domain (FY2015-FY2024), with race-based per-capita equity estimates. Source: Nebraska Legislature Biennial Budget, NASBO.",
+                           "vintage":  "FY2015-FY2024",
+                           "source":  "Nebraska Legislature / NASBO",
+                           "rowCount":  900,
+                           "file":  "budget_state_appropriations.json",
+                           "schema":  "domain, fiscal_year, appropriated_usd, actual_usd, plus equity_estimates by race"
+                       },
                        {
                            "id":  "acs5_2022.bachelors_or_higher",
                            "domain":  "education",
