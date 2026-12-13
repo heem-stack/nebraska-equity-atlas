@@ -84,7 +84,7 @@ export default function AnalyzeEnvironmentalHealthPage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="environmental_health" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="health" />
     </main>
   );
 }

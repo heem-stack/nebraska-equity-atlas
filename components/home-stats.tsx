@@ -79,6 +79,8 @@ const RACE_DISPLAY_ORDER = [
   'aian',
   'nhpi',
   'multiracial',
+  'people_of_color',
+  'other',
 ] as const;
 
 function RaceBarChart({ indicator }: { indicator: HeadlineIndicator }) {
@@ -232,82 +234,90 @@ export default function HomeStats() {
                 </div>
                 {h.rates_by_race ? (
                   <RaceBarChart indicator={h} />
-                ) : (
-                  /* Fallback: Black vs White only */
-                  <div style={{ display: 'flex', gap: '1.5rem', marginTop: '0.5rem' }}>
-                    <span>
-                      <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: '#1b1b1b' }}>
-                        {formatValue(h.black, h.unit)}
-                      </span>
-                      <span style={{ fontSize: '0.75rem', color: '#565c65' }}>Black</span>
-                    </span>
-                    <span>
-                      <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: '#1b1b1b' }}>
-                        {formatValue(h.white, h.unit)}
-                      </span>
-                      <span style={{ fontSize: '0.75rem', color: '#565c65' }}>White</span>
-                    </span>
-                    {h.rate_ratio != null && (
-                      <span style={{ marginLeft: 'auto', textAlign: 'right' }}>
-                        <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: h.rate_ratio > 1 ? '#d54309' : '#00a91c' }}>
-                          {h.rate_ratio.toFixed(2)}×
-                        </span>
-                        <span style={{ fontSize: '0.75rem', color: '#565c65' }}>Rate Ratio</span>
-                      </span>
-                    )}
-                  </div>
-                )}
+                ) : null}
               </div>
             ))}
           </div>
         </>
       )}
 
-      {/* Top Equity Gaps statewide */}
-      {(stats.topEquityGaps ?? []).length > 0 && (
-        <>
-          <h3 style={{ fontSize: '1rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.75rem', color: '#3d4551' }}>
-            Top Statewide Racial Equity Gaps
-          </h3>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-              <thead>
-                <tr style={{ background: '#f0f4f8', borderBottom: '2px solid #d9e2ec' }}>
-                  <th style={{ textAlign: 'left', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Indicator</th>
-                  <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Black</th>
-                  <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>White</th>
-                  <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Ratio</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(stats.topEquityGaps ?? []).map((gap, i) => (
-                  <tr key={gap.indicator_id} style={{ borderBottom: '1px solid #dfe1e2', background: i % 2 === 0 ? '#fff' : '#f9fafb' }}>
-                    <td style={{ padding: '0.5rem 0.75rem' }}>
-                      <div style={{ fontWeight: 500 }}>{gap.indicator_label}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#565c65', textTransform: 'capitalize' }}>{gap.domain}</div>
-                    </td>
-                    <td style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontVariantNumeric: 'tabular-nums' }}>
-                      {formatValue(gap.black_rate, gap.unit)}
-                    </td>
-                    <td style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontVariantNumeric: 'tabular-nums' }}>
-                      {formatValue(gap.white_rate, gap.unit)}
-                    </td>
-                    <td style={{
-                      textAlign: 'right',
-                      padding: '0.5rem 0.75rem',
-                      fontWeight: 700,
-                      fontVariantNumeric: 'tabular-nums',
-                      color: gap.rate_ratio >= 1.5 ? '#b50909' : gap.rate_ratio <= 0.7 ? '#b50909' : gap.rate_ratio >= 1.1 ? '#d54309' : '#1b1b1b',
-                    }}>
-                      {gap.rate_ratio.toFixed(2)}×
-                    </td>
+      {/* Top Equity Gaps statewide — dynamic, all race groups */}
+      {(() => {
+        const worstGaps = (stats.headline_indicators ?? [])
+          .filter(h => h.rates_by_race)
+          .map(h => {
+            const entries = Object.entries(h.rates_by_race!)
+              .filter(([k]) => k !== 'ne_state_avg')
+              .map(([, v]) => v)
+              .filter(e => e.rr != null && e.rate != null);
+            if (!entries.length) return null;
+            const worst = entries.sort((a, b) =>
+              Math.abs((b.rr ?? 1) - 1) - Math.abs((a.rr ?? 1) - 1)
+            )[0];
+            return {
+              label: h.label,
+              domain: h.domain,
+              unit: h.unit,
+              worstRaceLabel: worst.label,
+              worstRate: worst.rate,
+              neAvgRate: h.rates_by_race!.ne_state_avg?.rate ?? null,
+              rr: worst.rr!,
+            };
+          })
+          .filter((x): x is NonNullable<typeof x> => x !== null)
+          .sort((a, b) => Math.abs(b.rr - 1) - Math.abs(a.rr - 1));
+
+        if (!worstGaps.length) return null;
+
+        return (
+          <>
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.75rem', color: '#3d4551' }}>
+              Top Statewide Racial Equity Gaps
+            </h3>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+                <thead>
+                  <tr style={{ background: '#f0f4f8', borderBottom: '2px solid #d9e2ec' }}>
+                    <th style={{ textAlign: 'left', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Indicator</th>
+                    <th style={{ textAlign: 'left', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Highest Disparity Group</th>
+                    <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Rate</th>
+                    <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>NE Avg</th>
+                    <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Ratio</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
+                </thead>
+                <tbody>
+                  {worstGaps.map((row, i) => (
+                    <tr key={row.label} style={{ borderBottom: '1px solid #dfe1e2', background: i % 2 === 0 ? '#fff' : '#f9fafb' }}>
+                      <td style={{ padding: '0.5rem 0.75rem' }}>
+                        <div style={{ fontWeight: 500 }}>{row.label}</div>
+                        <div style={{ fontSize: '0.75rem', color: '#565c65', textTransform: 'capitalize' }}>{row.domain}</div>
+                      </td>
+                      <td style={{ padding: '0.5rem 0.75rem', color: '#1b1b1b' }}>
+                        {row.worstRaceLabel}
+                      </td>
+                      <td style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontVariantNumeric: 'tabular-nums' }}>
+                        {formatValue(row.worstRate, row.unit)}
+                      </td>
+                      <td style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontVariantNumeric: 'tabular-nums', color: '#71767a' }}>
+                        {formatValue(row.neAvgRate, row.unit)}
+                      </td>
+                      <td style={{
+                        textAlign: 'right',
+                        padding: '0.5rem 0.75rem',
+                        fontWeight: 700,
+                        fontVariantNumeric: 'tabular-nums',
+                        color: row.rr >= 1.5 ? '#b50909' : row.rr <= 0.7 ? '#b50909' : row.rr >= 1.1 ? '#d54309' : '#1b1b1b',
+                      }}>
+                        {row.rr.toFixed(2)}×
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        );
+      })()}
     </section>
   );
 }

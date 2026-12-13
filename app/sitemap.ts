@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://neequityatlas.com';
-  const dataUpdate = new Date('2024-12-01');
-  const weeklyUpdate = new Date('2024-12-01');
+  const dataUpdate = new Date('2026-12-01');
+  const weeklyUpdate = new Date('2026-12-01');
 
   return [
     {

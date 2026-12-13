@@ -88,7 +88,7 @@ export default function AnalyzeEmploymentPage() {
     <main>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={datasetLd} />
-      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Economics' }]} />
+      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Employment & Economics' }]} />
       <header className="page-header">
         <div className="page-header__inner">
           <h1>Employment & Economic Analysis</h1>

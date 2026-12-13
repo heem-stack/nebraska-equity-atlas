@@ -56,7 +56,7 @@ export default function HelpPage() {
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Help Center' }]} />
       <header className="page-header">
         <div className="page-header__inner">
-          <h1>Help Center</h1>
+          <h1>Help &amp; Documentation</h1>
           <p className="page-header__lead">
             Learn how to use Nebraska Equity Atlas tools, understand the data, and get answers
             to common questions about methodology and sources.

@@ -97,7 +97,7 @@ export default function AnalyzeHousingPage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="housing" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="urban" />
     </main>
   );
 }

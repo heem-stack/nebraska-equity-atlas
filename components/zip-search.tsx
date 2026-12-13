@@ -133,18 +133,9 @@ export default function ZipSearch() {
       const q = rawInput.trim();
       if (!q) return;
       setNoMatchMsg('');
-      if (crosswalk.length > 0 && !/^\d{5}$/.test(q)) {
-        const resolved = resolveGeoId(q);
-        if (resolved === q && !crosswalk.some(e => e.geography_id === q)) {
-          setNoMatchMsg(`No location found for "${q}". Try a 5-digit ZIP, a city like "Omaha", or a county like "Douglas County".`);
-          return;
-        }
-        go(resolved);
-      } else {
-        go(resolveGeoId(q));
-      }
+      go(resolveGeoId(q));
     },
-    [crosswalk, resolveGeoId, go],
+    [resolveGeoId, go],
   );
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

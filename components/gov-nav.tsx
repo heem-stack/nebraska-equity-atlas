@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 const TABS = [
   { label: 'Home', href: '/' },
@@ -17,7 +17,10 @@ const TABS = [
 
 export default function GovNav() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [menuOpen, setMenuOpen] = useState(false);
+  const currentGeo = searchParams.get('geo');
+  const analyzeHref = currentGeo ? `/analyze?geo=${encodeURIComponent(currentGeo)}` : '/analyze';
 
   return (
     <>
@@ -34,7 +37,7 @@ export default function GovNav() {
             {TABS.map((tab) => (
               <Link
                 key={tab.href}
-                href={tab.href}
+                href={tab.href === '/analyze' ? analyzeHref : tab.href}
                 className={
                   'gov-nav__link' +
                   (tab.href === '/analyze'
@@ -86,7 +89,7 @@ export default function GovNav() {
             {TABS.map((tab) => (
               <Link
                 key={tab.href}
-                href={tab.href}
+                href={tab.href === '/analyze' ? analyzeHref : tab.href}
                 className={
                   'gov-nav__link' +
                   (tab.href === '/analyze'

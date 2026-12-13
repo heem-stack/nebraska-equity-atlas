@@ -72,7 +72,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Education Equity by Race',
   description:
-    'Race-disaggregated education indicators for Nebraska: graduation rates, educational attainment, achievement gaps, and school enrollment â€” sourced from ACS, NCES, and state education data.',
+    'Race-disaggregated education indicators for Nebraska: graduation rates, educational attainment, achievement gaps, and school enrollment — sourced from ACS, NCES, and state education data.',
   url: 'https://neequityatlas.com/analyze/education',
   keywords: [
     'Nebraska education disparities',

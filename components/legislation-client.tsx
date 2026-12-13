@@ -347,11 +347,9 @@ export default function LegislationClient({
                 }
               >
                 {DOMAIN_LABELS[d] ?? d}
-                {domainCounts[d] ? (
-                  <span className="legislation-chip-count" style={{ fontSize: '0.75em', opacity: 0.72, marginLeft: '0.25em' }}>
-                    ({domainCounts[d]})
-                  </span>
-                ) : null}
+                <span className="legislation-chip-count" style={{ fontSize: '0.75em', opacity: 0.72, marginLeft: '0.25em' }}>
+                  ({domainCounts[d] ?? 0})
+                </span>
               </button>
             ))}
           </div>
@@ -454,7 +452,7 @@ export default function LegislationClient({
 
         {/* Status tabs */}
         <div className="legislation-status-tabs" role="tablist" aria-label="Filter by status">
-          {STATUS_TABS.map((tab) => (
+          {STATUS_TABS.filter(tab => tab.id === '' || (statusCounts[tab.id] ?? 0) > 0).map((tab) => (
             <button
               key={tab.id}
               role="tab"

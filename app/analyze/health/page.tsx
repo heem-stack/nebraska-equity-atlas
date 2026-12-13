@@ -73,7 +73,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Public Health Disparities by Race',
   description:
-    'Race-disaggregated public health indicators for Nebraska: mortality rates, life expectancy, uninsured rates, mental health outcomes, and environmental burden â€” sourced from CDC, ACS, and state health data.',
+    'Race-disaggregated public health indicators for Nebraska: mortality rates, life expectancy, uninsured rates, mental health outcomes, and environmental burden — sourced from CDC, ACS, and state health data.',
   url: 'https://neequityatlas.com/analyze/health',
   keywords: [
     'Nebraska health disparities',
@@ -94,7 +94,7 @@ export default function AnalyzeHealthPage() {
         <div className="page-header__inner">
           <h1>Public Health Disparities</h1>
           <p className="page-header__lead">
-            Explore racial equity gaps in health outcomes across Nebraska â€” mortality, uninsurance, mental health, and environmental burden.
+            Explore racial equity gaps in health outcomes across Nebraska — mortality, uninsurance, mental health, and environmental burden.
           </p>
         </div>
       </header>

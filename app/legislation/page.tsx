@@ -116,7 +116,7 @@ function mapNewBill(b: NewBillJson): Bill {
     domains,
     summary: b.description || b.title,
     introduced: b.status_date || b.last_action_date || '',
-    sponsor: b.sponsor || '',
+    sponsor: (b.sponsor && b.sponsor !== 'Sponsor Not Available' && b.sponsor !== 'N/A' && b.sponsor !== 'Unknown') ? b.sponsor : '',
     chamber: b.chamber || '',
     lastAction: b.last_action || '',
     equity_flagged: b.domain_confidence >= 0.8,

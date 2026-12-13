@@ -92,7 +92,7 @@ const NE_COUNTY_FIPS: Record<string, string> = {
   '31089': 'Holt', '31091': 'Hooker', '31093': 'Howard', '31095': 'Jefferson',
   '31097': 'Johnson', '31099': 'Kearney', '31101': 'Keith', '31103': 'Keya Paha',
   '31105': 'Kimball', '31107': 'Knox', '31109': 'Lancaster', '31111': 'Lincoln',
-  '31113': 'Logan', '31115': 'Loup', '31117': 'Madison', '31119': 'McPherson',
+  '31113': 'Logan', '31115': 'Loup', '31117': 'McPherson', '31119': 'Madison',
   '31121': 'Merrick', '31123': 'Morrill', '31125': 'Nance', '31127': 'Nemaha',
   '31129': 'Nuckolls', '31131': 'Otoe', '31133': 'Pawnee', '31135': 'Perkins',
   '31137': 'Phelps', '31139': 'Pierce', '31141': 'Platte', '31143': 'Polk',
@@ -527,6 +527,7 @@ function normalizeGeoType(raw: string): string {
     zcta: 'ZCTA',
     zip: 'ZCTA',
     county: 'county',
+    counties: 'county',
     city: 'city',
     tract: 'tract',
     census_tract: 'tract',
@@ -805,7 +806,23 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       lnRRci95,
     });
   }
-  return result;
+  // Post-pivot dedup: collapse rows sharing the same displayLabel+year+measure+unit.
+  // Root cause: overlapping data files may assign different indicator_ids to the same
+  // real-world indicator, bypassing the pre-pivot key dedup (which keys on indicator_id).
+  // This pass collapses visual duplicates that share the same human-readable label,
+  // year, and measure — keeping the first occurrence per unique combination.
+  const dedupSeen = new Set<string>();
+  const dedupedResult: PivotRow[] = [];
+  for (const row of result) {
+    // row.key = "indicator_id|||measure|||year|||unit" — extract unit from the last segment
+    const keyUnit = row.key.split('|||')[3] ?? '';
+    const dedupKey = `${row.displayLabel}|||${row.year ?? ''}|||${normalizeMeasureForKey(row.measure)}|||${keyUnit}`;
+    if (!dedupSeen.has(dedupKey)) {
+      dedupSeen.add(dedupKey);
+      dedupedResult.push(row);
+    }
+  }
+  return dedupedResult;
 }
 
 /** UI-BUG-6: Export pivot rows to CSV and trigger browser download */
@@ -1309,7 +1326,7 @@ function ResultsTable({
               {/* Rate Difference = focal race (raceA) − reference race (raceB) */}
               <td style={tdNum}>
                 {row.blackValue != null && row.whiteValue != null && !row.blackSuppressed && !row.whiteSuppressed
-                  ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${(row.blackValue - row.whiteValue).toFixed(2)}`
+                  ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${fmt(row.blackValue - row.whiteValue)}`
                   : '—'}
               </td>
               {/* R6: PAR% = ((RR-1)/RR)*100 — only meaningful when RR > 1 (focal group bears excess burden) */}
@@ -1983,7 +2000,8 @@ export default function ResultsClient({
             data
               .filter(r => {
                 const gcl = r.geo_code_long ?? '';
-                const gid = r.geography_id ?? '';
+                // geo_city_data.json uses geo_id (not geography_id); fall back so CITY-FIX regex matches
+                const gid = r.geography_id ?? r.geo_id ?? '';
                 const gname = (r.geography_name ?? '').toLowerCase();
                 const geoLower = geo.toLowerCase();
                 if (geoSet) {
@@ -2125,14 +2143,14 @@ export default function ResultsClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allGeoRows, raceA]);
 
-  /** BUG-DATA-QUALITY-WARNING: fires when Black data coverage is very thin
+  /** Fires when the selected primary race group (raceA) has very thin data coverage
    *  (fewer than 3 non-null, non-suppressed values loaded for this geography) */
   const showDataQualityWarning = useMemo(() => {
     if (allGeoRows.length === 0) return false;
-    const blackRows = allGeoRows.filter(r => r.race_group === 'black');
-    const nonNullBlack = blackRows.filter(r => r.value != null && !r.suppressed).length;
-    return nonNullBlack < 3;
-  }, [allGeoRows]);
+    const raceARowsAll = allGeoRows.filter(r => r.race_group === raceA);
+    const nonNullRaceA = raceARowsAll.filter(r => r.value != null && !r.suppressed).length;
+    return nonNullRaceA < 3;
+  }, [allGeoRows, raceA]);
 
   /** True when the selected geography is Thurston County, NE (FIPS 31173) */
   const isThurstonCounty = useMemo(
@@ -2310,6 +2328,23 @@ export default function ResultsClient({
       {/* ── R4: REI-NE Score Card (multi-race composite gauge) ── */}
       <ReiScoreCard geo={geo} />
 
+      {/* ── BUG-U3: low-data-coverage notice for small cities ── */}
+      {pivotedAll.length > 0 && pivotedAll.length < 10 && (
+        <div
+          style={{
+            border: '1px solid #FDB81E',
+            borderRadius: '4px',
+            backgroundColor: '#FFF9E6',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
+            fontSize: '0.875rem',
+            color: '#1b1b1b',
+          }}
+        >
+          <strong>Limited data coverage</strong> — Only {pivotedAll.length} indicator{pivotedAll.length !== 1 ? 's' : ''} are available for this location. Smaller cities may have limited federal data coverage. For more comprehensive data, try searching a nearby county instead.
+        </div>
+      )}
+
       {/* ── Summary cards ── */}
       <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
         <div style={cardSt}>
@@ -2322,7 +2357,7 @@ export default function ResultsClient({
         <div style={cardSt}>
           <div style={cardLblSt}>Indicators</div>
           <div style={{ ...bigNum, color: '#162E51' }}>
-            {pivotedAll.length.toLocaleString()}
+            {pivotedAll.length.toLocaleString('en-US')}
           </div>
           <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem' }}>
             {availableDomains.length} domain{availableDomains.length !== 1 ? 's' : ''}
@@ -2489,24 +2524,32 @@ export default function ResultsClient({
           onChange={setActiveRaces}
         />
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {/* UI-BUG-7: Forest plot toggle */}
-          <button
-            type="button"
-            onClick={() => setViewMode(v => (v === 'table' ? 'forest' : 'table'))}
-            aria-pressed={viewMode === 'forest'}
-            style={{
-              padding: '0.375rem 0.875rem',
-              border: '1px solid #005EA2',
-              borderRadius: '2px',
-              backgroundColor: viewMode === 'forest' ? '#005EA2' : '#FFFFFF',
-              color: viewMode === 'forest' ? '#FFFFFF' : '#005EA2',
-              cursor: 'pointer',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-            }}
-          >
-            {viewMode === 'table' ? 'Forest Plot' : 'Table View'}
-          </button>
+          {/* UI-BUG-7: Forest plot toggle — BUG-3 fix: disabled when NE State Avg not selected */}
+          {(() => {
+            const needsAvg = viewMode === 'table' && !activeRaces.includes('all');
+            return (
+              <button
+                type="button"
+                onClick={() => setViewMode(v => (v === 'table' ? 'forest' : 'table'))}
+                aria-pressed={viewMode === 'forest'}
+                disabled={needsAvg}
+                title={needsAvg ? 'Select "NE State Average" to enable Forest Plot' : undefined}
+                style={{
+                  padding: '0.375rem 0.875rem',
+                  border: '1px solid #005EA2',
+                  borderRadius: '2px',
+                  backgroundColor: viewMode === 'forest' ? '#005EA2' : '#FFFFFF',
+                  color: viewMode === 'forest' ? '#FFFFFF' : '#005EA2',
+                  cursor: needsAvg ? 'not-allowed' : 'pointer',
+                  fontSize: '0.8125rem',
+                  fontWeight: 600,
+                  opacity: needsAvg ? 0.5 : 1,
+                }}
+              >
+                {viewMode === 'table' ? 'Forest Plot' : 'Table View'}
+              </button>
+            );
+          })()}
           {/* UI-BUG-6: Download CSV */}
           <button
             type="button"

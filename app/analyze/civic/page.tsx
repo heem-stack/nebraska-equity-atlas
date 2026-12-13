@@ -72,7 +72,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Civic Engagement Disparities by Race',
   description:
-    'Race-disaggregated civic engagement indicators for Nebraska: voter registration rates, voter turnout, political representation, and civic participation gaps â€” sourced from election data and community surveys.',
+    'Race-disaggregated civic engagement indicators for Nebraska: voter registration rates, voter turnout, political representation, and civic participation gaps — sourced from election data and community surveys.',
   url: 'https://neequityatlas.com/analyze/civic',
   keywords: [
     'Nebraska civic disparities',

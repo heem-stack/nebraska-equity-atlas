@@ -72,7 +72,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Criminal Justice Disparities by Race',
   description:
-    'Race-disaggregated criminal justice indicators for Nebraska: incarceration rates, jail population by race, arrest rates, pretrial detention, and probation/parole disparities â€” sourced from BJS, Vera Institute, and FBI UCR data.',
+    'Race-disaggregated criminal justice indicators for Nebraska: incarceration rates, jail population by race, arrest rates, pretrial detention, and probation/parole disparities — sourced from BJS, Vera Institute, and FBI UCR data.',
   url: 'https://neequityatlas.com/analyze/justice',
   keywords: [
     'Nebraska criminal justice disparities',

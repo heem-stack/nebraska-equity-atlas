@@ -39,7 +39,7 @@ const CITY_COUNTY_MAP: Record<string, string> = {
   kearney: '31099',     // Buffalo County
   fremont: '31167',     // Dodge County
   hastings: '31001',    // Adams County
-  'north platte': '31117', // Lincoln County
+  'north platte': '31111', // Lincoln County
   norfolk: '31119',     // Madison County
   columbus: '31141',    // Platte County
 };

@@ -64,6 +64,8 @@ const ANALYZE_DOMAINS: { slug: string; label: string; desc: string; status: Doma
   { slug: 'civic',             label: 'Civic Engagement',      desc: 'Voter registration, turnout, and political representation',   status: 'active' },
   { slug: 'demographics',      label: 'Demographics',          desc: 'Population composition and community characteristics',        status: 'partial' },
   { slug: 'infrastructure',    label: 'Infrastructure',        desc: 'Broadband access, internet connectivity, and transportation', status: 'active' },
+  { slug: 'environmental-health', label: 'Environmental Health', desc: 'Food access, environmental hazards, and community health burden disparities', status: 'active' },
+  { slug: 'trends',             label: 'Trends',                desc: 'Longitudinal equity trend analysis across years and domains',  status: 'active' },
   { slug: 'forecasting',       label: 'Forecasting',           desc: 'Predictive equity analysis and trend modeling',               status: 'coming_soon' },
   { slug: 'civic-expansion',   label: 'Civic Expansion',       desc: 'Community organizing and civic capacity building',            status: 'coming_soon' },
   { slug: 'geographic-spatial',label: 'Geographic & Spatial',  desc: 'Spatial analysis and mapping of equity indicators',           status: 'coming_soon' },

@@ -66,6 +66,10 @@ const DOMAIN_DISPLAY: Record<string, string> = {
   child_family_welfare: 'Child & Family Welfare',
   health_insurance: 'Health Insurance',
   policy_legislation: 'Policy & Legislation',
+  infrastructure: 'Infrastructure',
+  environmental_health: 'Environmental Health',
+  workforce_development: 'Workforce Development',
+  housing_infrastructure: 'Housing & Infrastructure',
 };
 const domainBrowseList = (domainsMetaJson as DomainMeta[]).filter(d => d.indicator_count > 0);
 

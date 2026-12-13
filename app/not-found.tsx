@@ -1,4 +1,10 @@
-﻿export default function NotFound() {
+﻿import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: '404 — Page Not Found | Nebraska Equity Atlas',
+};
+
+export default function NotFound() {
   return (
     <main
       style={{

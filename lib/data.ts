@@ -81,6 +81,17 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   'all': 'all',
   'some other race alone': 'other',
   'unknown/not reported': 'other',
+  // Long-form ACS/Census labels found in geo_indicators_health_allrace_county.json et al.
+  'black or african american alone, not hispanic or latino': 'black',
+  'white alone, not hispanic or latino': 'white',
+  'asian alone, not hispanic or latino': 'asian',
+  'american indian and alaska native alone, not hispanic or latino': 'aian',
+  'native hawaiian and other pacific islander alone, not hispanic or latino': 'nhpi',
+  'two or more races, not hispanic or latino': 'multiracial',
+  'other/multiracial': 'multiracial',
+  'poc': 'people_of_color',
+  'people of color': 'people_of_color',
+  'total': 'all',
 };
 
 export function mapRaceCode(raceCode: string, raceLabel?: string): string {
@@ -107,6 +118,7 @@ export function normalizeGeoType(raw: string): string {
     '7': 'zcta',  '07': 'zcta',
     'ZCTA': 'zcta',
     'county': 'county',
+    'counties': 'county',
     'state':  'state',
     'school': 'school',
     'district': 'district',

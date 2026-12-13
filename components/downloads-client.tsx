@@ -811,7 +811,13 @@ export default function DownloadsClient() {
             ? '⏳ Preparing download…'
             : selectedRaces.length === 0
             ? 'Select at least one race group'
-            : `↓ Download ${filtered.length} indicator${filtered.length !== 1 ? 's' : ''} · ${(selectedRaces.length < RACE_GROUPS.length ? Math.round(filteredRowCount * selectedRaces.length / RACE_GROUPS.length) : filteredRowCount).toLocaleString()} rows`}
+            : (() => {
+                const rowCount = selectedRaces.length < RACE_GROUPS.length ? Math.round(filteredRowCount * selectedRaces.length / RACE_GROUPS.length) : filteredRowCount;
+                const bytesPerRow = format === 'json' || format === 'geojson' || format === 'r' ? 260 : format === 'xlsx' ? 180 : 150;
+                const mb = Math.round(rowCount * bytesPerRow / 1048576 * 10) / 10;
+                const sizeLabel = mb < 0.1 ? '' : mb < 1 ? ` · ~${Math.round(mb * 1000) / 1000} MB` : ` · ~${mb} MB`;
+                return `↓ Download ${filtered.length} indicator${filtered.length !== 1 ? 's' : ''} · ${rowCount.toLocaleString()} rows${sizeLabel}`;
+              })()}
         </button>
       </div>
 
@@ -945,6 +951,67 @@ export default function DownloadsClient() {
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Racial equity gap composite per ZCTA · Best for grant/policy mapping</div>
             </div>
             <a href="/data/equity_gap_by_zcta.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
+          </div>
+        </div>
+      </div>
+
+      {/* Data Dictionary */}
+      <div className="equity-gap-panel" style={{ marginTop: 'var(--space-8)' }}>
+        <h3>Data Dictionary &amp; Codebook</h3>
+        <p style={{ fontSize: '0.875rem', color: 'var(--g-ink-light)', marginBottom: 'var(--space-4)' }}>
+          Every exported file uses the same 7-column schema. Race group codes match across all formats and geographies.
+        </p>
+        <div className="gov-table-wrap">
+          <table className="gov-table" style={{ fontSize: '0.82rem' }}>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['indicator_id', 'string', 'Unique indicator identifier (domain-prefixed)', 'nea_health_diabetes_prevalence'],
+                ['indicator_name', 'string', 'Human-readable indicator label', 'Diabetes Prevalence'],
+                ['domain', 'string', 'Policy domain (economics, health, education, housing, etc.)', 'health'],
+                ['geography_id', 'string', 'FIPS code or place identifier for geographic unit', '31055 (Douglas County)'],
+                ['race_group', 'string', 'Race/ethnicity label from source data', 'Black or African American'],
+                ['value', 'number | null', 'Indicator value (rate, percent, count, or index score). Null = suppressed.', '12.4'],
+                ['year', 'integer', 'Reference data year (ACS vintage or survey year)', '2022'],
+              ].map(([field, type, desc, example]) => (
+                <tr key={field}>
+                  <td><code style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>{field}</code></td>
+                  <td style={{ whiteSpace: 'nowrap', color: 'var(--g-ink-light)' }}>{type}</td>
+                  <td>{desc}</td>
+                  <td style={{ color: 'var(--g-ink-light)', fontFamily: 'monospace', fontSize: '0.78rem' }}>{example}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ marginTop: 'var(--space-4)', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 'var(--space-3)' }}>
+          <div style={{ padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+            <strong style={{ fontSize: '0.85rem' }}>Race Groups (8 codes)</strong>
+            <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-1)', lineHeight: 1.6 }}>
+              Black/African American · White (Non-Hispanic) · Hispanic/Latino ·
+              Asian · AIAN · NHPI · Multiracial · NE State Avg (Total)
+            </div>
+          </div>
+          <div style={{ padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+            <strong style={{ fontSize: '0.85rem' }}>Suppression Rule</strong>
+            <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-1)', lineHeight: 1.6 }}>
+              Values are suppressed (null) for race groups with &lt;10 observations or
+              where denominator population is &lt;1% of geography total.
+            </div>
+          </div>
+          <div style={{ padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+            <strong style={{ fontSize: '0.85rem' }}>Primary Data Sources</strong>
+            <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-1)', lineHeight: 1.6 }}>
+              ACS 5-Year Estimates · NDE (NSCAS/NAEP/Graduation) · NE DHHS ·
+              BLS LAUS · HUD PIT Count · NIBRS/UCR · CDC BRFSS/WONDER
+            </div>
           </div>
         </div>
       </div>

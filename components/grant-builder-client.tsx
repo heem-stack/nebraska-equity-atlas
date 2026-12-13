@@ -439,7 +439,7 @@ export default function GrantBuilderClient({
   // Form inputs
   const [location, setLocation] = useState('');
   const [program, setProgram] = useState<ProgramKey>('hud');
-  const [selectedRaces, setSelectedRaces] = useState<RaceGroup[]>(['Black/African American']);
+  const [selectedRaces, setSelectedRaces] = useState<RaceGroup[]>(['Nebraska State Average']);
   const [exportFormats, setExportFormats] = useState({ docx: true, xlsx: true, pdf: false, geojson: false });
 
   // GB-03: Federal program type (MASTER_CHANGE_LOG)
@@ -485,7 +485,7 @@ export default function GrantBuilderClient({
       selectedRaces.length > 0
         ? selectedRaces[0]
         : 'the target population';
-    const primaryRaceKey = RACE_GROUP_KEY_MAP[primaryRaceLabel as RaceGroup] ?? 'black';
+    const primaryRaceKey = RACE_GROUP_KEY_MAP[primaryRaceLabel as RaceGroup] ?? 'ne_state_avg';
     const _secondRaceKey = selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
     const compKey = _secondRaceKey !== primaryRaceKey ? _secondRaceKey : 'ne_state_avg';
     const povertyRatio =
@@ -711,8 +711,8 @@ export default function GrantBuilderClient({
         'SECTION A — SERVICE AREA DEMOGRAPHICS',
         lmiPct != null ? `LMI Percentage: ${lmiPct.toFixed(1)}%` : '',
         ...((() => {
-          const exportPrimaryLabel = selectedRaces.length > 0 ? selectedRaces[0] : 'Black/African American';
-          const exportPrimaryKey = RACE_GROUP_KEY_MAP[exportPrimaryLabel as RaceGroup] ?? 'black';
+          const exportPrimaryLabel = selectedRaces.length > 0 ? selectedRaces[0] : 'Nebraska State Average';
+          const exportPrimaryKey = RACE_GROUP_KEY_MAP[exportPrimaryLabel as RaceGroup] ?? 'ne_state_avg';
           return [
             stats?.mhi?.[exportPrimaryKey] != null ? `Median Household Income (${exportPrimaryLabel}): $${Math.round(stats.mhi[exportPrimaryKey] as number).toLocaleString()}` : '',
             stats?.poverty?.[exportPrimaryKey] != null ? `Poverty Rate (${exportPrimaryLabel}): ${(stats.poverty[exportPrimaryKey] as number).toFixed(1)}%` : '',
@@ -1894,10 +1894,10 @@ function SectionAContent({
         </p>
       )}
       {(() => {
-        // Show stats for the primary selected race (defaults to 'black' if none selected)
-        const primaryRace = selectedRaces[0] ?? 'Black/African American';
+        // Show stats for the primary selected race (defaults to NE state average if none selected)
+        const primaryRace = selectedRaces[0] ?? 'Nebraska State Average';
         const primaryKey =
-          RACE_GROUP_KEY_MAP[primaryRace as RaceGroup] ?? 'black';
+          RACE_GROUP_KEY_MAP[primaryRace as RaceGroup] ?? 'ne_state_avg';
         const primaryLabel = primaryRace === 'Nebraska State Average' ? 'NE State Avg' : primaryRace;
         const mhiVal = stats?.mhi?.[primaryKey];
         const povVal = stats?.poverty?.[primaryKey] ??
@@ -1913,10 +1913,10 @@ function SectionAContent({
                 value={`$${Math.round(mhiVal).toLocaleString()}`}
               />
             )}
-            {stats?.mhi?.white != null && primaryKey !== 'white' && (
+            {stats?.mhi?.ne_state_avg != null && primaryKey !== 'ne_state_avg' && (
               <StatRow
-                label="Median Household Income (NE State Avg / White)"
-                value={`$${Math.round(stats.mhi.white).toLocaleString()}`}
+                label="Median Household Income (NE State Avg)"
+                value={`$${Math.round(stats.mhi.ne_state_avg).toLocaleString()}`}
               />
             )}
             {povVal != null && (
@@ -1945,7 +1945,7 @@ function SectionAContent({
         .filter(
           (r) => {
             const primaryRace = selectedRaces[0] ?? '';
-            return r !== primaryRace && r !== 'Nebraska State Average' && r !== 'White';
+            return r !== primaryRace && r !== 'Nebraska State Average';
           },
         )
         .map((race) => {

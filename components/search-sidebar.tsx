@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { resolveCityToGeographies, getCityCountyFips } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
 
-// S6: 8 race groups including NE State Average (raceth='00')
+// S6: 9 race groups including NE State Average (raceth='00') and People of Color aggregate
 const RACES: Array<{ label: string; slug: string }> = [
   { label: 'Nebraska State Average', slug: 'ne_state_avg' },
   { label: 'Black / African American', slug: 'black' },
@@ -15,6 +15,7 @@ const RACES: Array<{ label: string; slug: string }> = [
   { label: 'American Indian/Alaska Native', slug: 'aian' },
   { label: 'Native Hawaiian / Pacific Islander', slug: 'nhpi' },
   { label: 'Two or More Races', slug: 'multiracial' },
+  { label: 'People of Color', slug: 'people_of_color' },
 ];
 const ALL_RACE_SLUGS = RACES.map(r => r.slug);
 
@@ -115,8 +116,8 @@ const NE_COUNTIES: Array<{ name: string; fips: string }> = [
   { name: 'Lincoln', fips: '31111' },
   { name: 'Logan', fips: '31113' },
   { name: 'Loup', fips: '31115' },
-  { name: 'Madison', fips: '31117' },
-  { name: 'McPherson', fips: '31119' },
+  { name: 'Madison', fips: '31119' },
+  { name: 'McPherson', fips: '31117' },
   { name: 'Merrick', fips: '31121' },
   { name: 'Morrill', fips: '31123' },
   { name: 'Nance', fips: '31125' },
@@ -155,7 +156,7 @@ const NE_COUNTIES: Array<{ name: string; fips: string }> = [
 export default function SearchSidebar() {
   const router = useRouter();
   const params = useSearchParams();
-  const [geo, setGeo] = useState('');
+  const [geo, setGeo] = useState(params.get('q') ?? '');
   const [zipError, setZipError] = useState<string | null>(null);
   const [fundingProgram, setFundingProgram] = useState('');
   // S9: domain count badges
@@ -209,10 +210,11 @@ export default function SearchSidebar() {
     const geoTypeParam = geoType ? `&geoType=${encodeURIComponent(geoType)}` : '';
     const fundingParam = fundingProgram ? `&fundingProgram=${encodeURIComponent(fundingProgram)}` : '';
 
-    // City/place data matches by geography_name, not ZCTA codes — pass name directly
+    // City/place data matches by City:<name> ID format — ensure prefix is present
     let url: string;
     if (geoType === 'city' || geoType === 'place') {
-      url = `/results?geo=${encodeURIComponent(q)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+      const cityGeoId = /^\d{5}$/.test(q) || q.startsWith('City:') ? q : `City:${q}`;
+      url = `/results?geo=${encodeURIComponent(cityGeoId)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
     } else {
       const resolved = resolveCityToGeographies(q);
       if (resolved.length === 0) {

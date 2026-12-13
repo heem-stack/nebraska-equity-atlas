@@ -58,8 +58,8 @@ const COUNTY_NAMES: Record<string, string> = {
   '31111': 'Lincoln County, Nebraska',
   '31113': 'Logan County, Nebraska',
   '31115': 'Loup County, Nebraska',
-  '31117': 'Madison County, Nebraska',
-  '31119': 'McPherson County, Nebraska',
+  '31117': 'McPherson County, Nebraska',
+  '31119': 'Madison County, Nebraska',
   '31121': 'Merrick County, Nebraska',
   '31123': 'Morrill County, Nebraska',
   '31125': 'Nance County, Nebraska',
@@ -103,5 +103,14 @@ export function resolveGeoName(rawGeoId: string): string {
   const county = COUNTY_NAMES[geoId];
   if (county) return county;
   if (/^\d{5}$/.test(geoId)) return `ZIP Code ${geoId}, Nebraska`;
+  if (geoId.startsWith('City:')) {
+    const cityName = geoId.slice(5).trim();
+    return `${cityName}, Nebraska`;
+  }
+  // city_omaha → "Omaha, Nebraska" (geo_crosswalk place IDs)
+  if (/^city_/i.test(geoId)) {
+    const cityName = geoId.slice(5).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    return `${cityName}, Nebraska`;
+  }
   return rawGeoId;
 }
