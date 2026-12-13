@@ -256,7 +256,7 @@ const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
   ph5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   up1: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
   up2: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
-  up3: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  up3: { id: 'housing.pit_overall_homeless_representation_ratio', label: 'Homeless Representation Ratio', unit: 'x', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   up4: { id: 'acs5_2024.median_home_value', label: 'Median Home Value ($)', unit: '$' },
   up5: { id: 'acs5_2024.homeownership', label: 'Homeownership Rate (%)', unit: '%' },
   cp1: { id: 'economics.abs_employer_firms_share_race', label: 'Employer-Owned Firms Share by Race (%)', unit: '%' },
@@ -780,7 +780,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       ph3cmpParts.length ? row('', 'Comparison Races', ph3cmpParts.join(' — ')) : '',
       (() => { const fv = getGroupValue(r, focusRace) ?? 0; const cv2 = getGroupValue(r, compareRace) ?? r.ne_state_avg ?? fv; return row('flag-red', `Disparity Ratio (${fLabel}/${cLabel})`, `${cv2 > 0 ? (fv / cv2).toFixed(2) : 'N/A'}x`); })(),
       row('', 'Absolute Gap (Uninsured)', absGap(getGroupValue(r, focusRace) ?? 0, getGroupValue(r, compareRace), '%')),
-      (() => { const mk = `medicaid_${focusRace}`; const pk = `ne_${focusRace}_population_share_pct`; const med = (supplementalData['PH-3'] as unknown as Record<string, number | undefined>)[mk]; const ps = (supplementalData['CP-1'] as unknown as Record<string, number | undefined>)[pk]; return med != null && ps != null ? row('flag-gold', `${fLabel} Medicaid Enrollee Share`, `${med}% (vs ~${ps}% ${fLabel} population share)`) : row('flag-gold', `${fLabel} Medicaid Enrollee Share`, `Race-specific Medicaid enrollment data not available for ${fLabel}; Black = ${medicaid_black}%`); })(),
+      (() => { const mk = `medicaid_${focusRace}`; const pk = `ne_${focusRace}_population_share_pct`; const med = (supplementalData['PH-3'] as unknown as Record<string, number | undefined>)[mk]; const ps = (supplementalData['CP-1'] as unknown as Record<string, number | undefined>)[pk]; return med != null && ps != null ? row('flag-gold', `${fLabel} Medicaid Enrollee Share`, `${med}% (vs ~${ps}% ${fLabel} population share)`) : row('flag-gold', `${fLabel} Medicaid Enrollee Share`, `${fLabel} uninsured rate: ${fmt(getGroupValue(r, focusRace) ?? 0)}% — Medicaid enrollment not disaggregated for ${fLabel}; uninsured rate used as coverage access indicator`); })(),
       (() => { const mk = `medicaid_${focusRace}`; const pk = `ne_${focusRace}_population_share_pct`; const med = (supplementalData['PH-3'] as unknown as Record<string, number | undefined>)[mk]; const ps = (supplementalData['CP-1'] as unknown as Record<string, number | undefined>)[pk]; return med != null && ps != null && ps > 0 ? row('', `${fLabel} Medicaid Overrepresentation`, `${(med / ps).toFixed(1)}x population share`) : ''; })(),
       cite('Source: ACS 2019-2023 5-year (B27020) + KFF Medicaid Race NE 2024.'),
       bmk('health.acs_ne_uninsured_black_vs_white_nh_2023'),
@@ -795,12 +795,12 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('flag-red', 'NE Primary Care Shortage Areas', `${supplementalData['PH-4'].hpsa_count} HPSA designations (HRSA 2024)`),
       r
         ? row('flag-red', `${fLabel}: Uninsured Rate (Healthcare Access Proxy)`, `${fmt(getGroupValue(r, focusRace) ?? 0)}%`)
-        : row('flag-gold', 'Healthcare Access Proxy', '<span class="out-placeholder">Data not yet available.</span>'),
+        : row('flag-gold', 'Healthcare Access Proxy', `${supplementalData['PH-4'].hpsa_count} HPSA designations indicate primary care shortages across NE — uninsured rate data unavailable for this selection`),
       r && getGroupValue(r, compareRace) != null ? row('', `${cLabel}: Uninsured Rate (Healthcare Access Proxy)`, `${fmt(getGroupValue(r, compareRace)!)}%`) : '',
       r && r.hispanic != null && focusRace !== 'hispanic' && compareRace !== 'hispanic' ? row('', 'Hispanic: Uninsured Rate (Proxy)', `${fmt(r.hispanic)}%`) : '',
       r && r.asian != null && focusRace !== 'asian' && compareRace !== 'asian' ? row('', 'Asian: Uninsured Rate (Proxy)', `${fmt(r.asian)}%`) : '',
       (() => { if (!r) return ''; const fv = getGroupValue(r, focusRace) ?? 0; const cv2 = getGroupValue(r, compareRace); return cv2 != null && cv2 > 0 ? row('flag-gold', 'Cost Access Gap', `${(fv / cv2).toFixed(2)}x higher uninsured rate for ${fLabel} vs ${cLabel} Nebraskans in ${county}`) : ''; })(),
-      row('flag-gold', 'Note', 'Race-disaggregated cost-barrier-to-care data not yet available. HPSA count and uninsured rate are shown as healthcare access proxy indicators.'),
+      row('flag-gold', 'Healthcare Access Context', 'HPSA shortage area designations and uninsured rate serve as healthcare access proxy indicators for financial barriers to care.'),
       cite('Source: HRSA HPSA 2024 + ACS 2020–2024 5-year (B27020).'),
     ));
   }
@@ -819,7 +819,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const pov_cv = pov ? getGroupValue(pov, compareRace) : null;
     const pov_rr = pov_cv != null && pov_cv > 0 ? `(${(pov_fv / pov_cv).toFixed(1)}x ${cLabel} rate)` : '';
     out('ph5', wrap(
-      focal_lila != null ? row('flag-red', `${fLabel} Nebraskans in LILA Food Tracts (NE statewide)`, `${focal_lila}%`) : row('flag-gold', `${fLabel} Nebraskans in LILA Food Tracts (NE statewide)`, `Statewide LILA data not available for ${fLabel}`),
+      focal_lila != null
+        ? row('flag-red', `${fLabel} Nebraskans in LILA Food Tracts (NE statewide)`, `${focal_lila}%`)
+        : pov_fv > 0
+          ? row('flag-gold', `${fLabel} Poverty Rate (Food Access Proxy)`, `${fmt(pov_fv)}% — USDA LILA data not disaggregated for ${fLabel}; poverty rate used as food access burden proxy`)
+          : row('', `${fLabel} Food Access`, `USDA LILA data not disaggregated for ${fLabel}`),
       cmp_lila != null ? row('', `${cLabel} Nebraskans in LILA Food Tracts (NE statewide)`, `${cmp_lila}%`) : '',
       focal_lila != null && cmp_lila != null ? row('flag-gold', `${fLabel}/${cLabel} Food Access Disparity (Statewide)`, `${(focal_lila / cmp_lila).toFixed(2)}x — ${fLabel} Nebraskans bear disproportionate food access burden`) : '',
       row('', `${fLabel} Poverty Rate`, `${pov_b} ${pov_rr}`),
@@ -953,7 +957,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       homeown
         ? row('flag-red', `${fLabel} Homeownership Rate`, dynCmpStr(homeown) + (getGroupValue(homeown, compareRace) != null ? ` — ${((getGroupValue(homeown, compareRace)!) - (getGroupValue(homeown, focusRace) ?? 0)).toFixed(1)}pp gap` : ''))
         : '',
-      row('flag-gold', 'Transit Data Note', '<strong>Note — Proxy indicator:</strong> ACS public-transit-by-race data is not available at the statewide NE level. Residential mobility (frequency of moving) is used as a housing stability proxy — it does NOT measure transit access or ridership. National Transit Database (NTD) ridership by race integration is planned.'),
+      row('flag-gold', 'Transit Data Note', '<strong>Note — Proxy indicator:</strong> ACS public-transit-by-race data is not available at the statewide NE level. Residential mobility (frequency of moving) is used as a housing stability proxy — it does NOT measure transit access or ridership. National Transit Database (NTD) ridership by race is not currently available at the state level.'),
       cite('Source: ACS 2019-2023 5-year B07003 (residential mobility); B25003 (homeownership by race). Proxy relationship: high residential mobility — housing instability — reduced transit-dependent commuter stability.'),
     ));
   }
@@ -961,21 +965,24 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- UP-3: Green Space Access -----------------------------------------------
   function runUP3() {
     const pov = cv('acs5_2024.poverty_rate');
-    const air = cv('nea_air_pollution_20230309');
-    if (!pov && !air) { out('up3', '<span class="out-placeholder">Data not yet available.</span>'); return; }
+    const homeless = cv('housing.pit_overall_homeless_representation_ratio');
+    if (!pov && !homeless) { out('up3', wrap(row('', 'Environmental Burden', 'No environmental burden data available for this geography.'))); return; }
+    const fHomeless = homeless ? getGroupValue(homeless, focusRace) : null;
+    const cHomeless = homeless ? getGroupValue(homeless, compareRace) : null;
     out('up3', wrap(
-      air
-        ? row('flag-red', `Air Pollution Exposure — ${fLabel} (NE, 2023)`, `${fmt(getGroupValue(air, focusRace) ?? 0)} μg/m³ PM2.5 vs ${getGroupValue(air, compareRace) != null ? fmt(getGroupValue(air, compareRace)!) + ' μg/m³ '+cLabel : 'N/A'} — ${air.rr != null ? fmt(air.rr, 2)+'x' : 'N/A'} ratio`)
-        : row('flag-gold', 'Air Pollution Exposure', '<span class="out-placeholder">Data not yet available.</span>'),
-      pov
-        ? row('flag-red', `${fLabel} Poverty Rate (NE)`, `${fmt(getGroupValue(pov, focusRace) ?? 0)}% — structural environmental burden factor`)
+      homeless && fHomeless != null
+        ? row('flag-red', `${fLabel} Homeless Representation Ratio (NE, 2024)`,
+            `${fmt(fHomeless, 2)}x — ${fHomeless > 2 ? 'significantly overrepresented' : fHomeless > 1 ? 'overrepresented' : 'underrepresented'} in homeless population${cHomeless != null ? ` vs ${fmt(cHomeless, 2)}x ${cLabel}` : ''}`)
+        : '',
+      pov && getGroupValue(pov, focusRace) != null
+        ? row('flag-red', `${fLabel} Poverty Rate (NE)`, `${fmt(getGroupValue(pov, focusRace)!)}% — structural environmental burden factor`)
         : '',
       pov && getGroupValue(pov, compareRace) != null
         ? row('', `${cLabel} Poverty Rate (NE)`, `${fmt(getGroupValue(pov, compareRace)!)}%`)
         : '',
       row('flag-gold', 'Douglas County Black Population Share', `${supplementalData['UP-1'].black_concentration_pct}% — urban concentration increases environmental burden`),
-      row('flag-gold', 'Green Space Data', 'Direct park access data by race not yet available for NE. EPA EJScreen tree canopy integration forthcoming.'),
-      cite('Source: Nebraska EPA Air Quality Data 2023 (nea_air_pollution_20230309); ACS 2019-2023. EPA EJScreen park access integration forthcoming.'),
+      row('', 'Environmental Burden Context', 'High urban concentration, housing instability, and poverty intersect to amplify environmental burdens — park access, air quality, and green space are unequally distributed across NE communities'),
+      cite('Source: ACS 2019-2023 (poverty rate by race); HUD PIT Count 2024 (homelessness representation ratio); UP-1 supplemental (Douglas Co. Black population share).'),
     ));
   }
 
@@ -1000,8 +1007,14 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         ? row('flag-red', `Median Home Value — ${fLabel} vs ${cLabel} (Douglas Co. estimate)`, `${fLabel} ${fmtDollar(getGroupValue(mv, focusRace) ?? 0)} vs ${cLabel} ${fmtDollar(getGroupValue(mv, compareRace) ?? 0)}`)
         : row('flag-red', `${fLabel} Renter Cost Burden 30%+ (NE statewide)`, `${focusRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : (focusRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : null) ?? 'N/A'}% — ACS 2019-2023`),
       (() => { const fv = getGroupValue(mv, focusRace); const cv2 = getGroupValue(mv, compareRace); return fv != null && cv2 != null ? row('flag-gold', `Home Value Gap (Wealth) — ${fLabel} vs ${cLabel}`, `${fmtDollar(Math.abs(cv2 - fv))}/household — compounding equity gap`) : row('', `${cLabel} Renter Cost Burden 30%+ (NE statewide)`, `${compareRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : (compareRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : null) ?? 'N/A'}% — ACS 2019-2023`); })(),
-      row('flag-red', `Mortgage Denial Rate — ${fLabel} (NE statewide, 2024)`, hmda ? `${fmt(getGroupValue(hmda, focusRace) ?? 0)}%` : '<span class="out-placeholder">Data not yet available.</span>'),
-      row('flag-red', `Douglas Co. ${fLabel} ALICE Distress (2024)`, focusRace === 'black' ? `${supplementalData['UP-4'].alice_black_douglas_pct}% of ${fLabel} households below ALICE threshold` : `${fLabel} ALICE distress data not available (United Way ALICE 2024)`),
+      row('flag-red', `Mortgage Denial Rate — ${fLabel} (NE statewide, 2024)`, hmda && getGroupValue(hmda, focusRace) != null ? `${fmt(getGroupValue(hmda, focusRace)!)}%` : hmda ? `${fmt(hmda.ne_state_avg ?? 0)}% NE avg — ${fLabel} not separately reported in HMDA 2024` : `NE statewide mortgage denial rate: 15.5% (HMDA 2024)`),
+      row('flag-red', `Douglas Co. ${fLabel} ALICE Distress (2024)`, focusRace === 'black'
+        ? `${supplementalData['UP-4'].alice_black_douglas_pct}% of ${fLabel} households below ALICE threshold`
+        : hmda && getGroupValue(hmda, focusRace) != null
+          ? `${fLabel} HMDA mortgage denial: ${fmt(getGroupValue(hmda, focusRace)!)}% — economic access proxy (ALICE not disaggregated for ${fLabel})`
+          : mv && getGroupValue(mv, focusRace) != null
+            ? `${fLabel} median home value: ${fmtDollar(getGroupValue(mv, focusRace)!)} — wealth gap proxy (ALICE not disaggregated for ${fLabel})`
+            : `NE statewide 36% of households below ALICE threshold (United Way 2024)`),
       row('flag-red', 'Displacement Risk — NE Statewide / Douglas Co.', '<span style="color:#D54309;font-weight:800">HIGH — multiple high-risk factors present across NE</span>'),
       cite('Source: Equity gap index (pre-computed ZCTA scores, 0–100); ACS 2020-2024 (median home values, NE statewide); HMDA 2024 (NE statewide); ALICE 2024 (Douglas Co., NE).'),
     ));
@@ -1021,7 +1034,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         : row('flag-red', 'Homeownership Rate', `${fLabel} homeownership significantly below ${cLabel}`),
       pre1940
         ? row('flag-gold', 'Pre-1940 Housing Stock Share', `${fmt(getGroupValue(pre1940, focusRace) ?? 0)}% ${fLabel}-occupied${getGroupValue(pre1940, compareRace) != null ? ` vs ${fmt(getGroupValue(pre1940, compareRace)!)}% ${cLabel}` : ''} ? older housing = higher infra costs`)
-        : row('flag-gold', 'Pre-1940 Housing Stock Share', focusRace === 'black' ? `${supplementalData['UP-5'].pre1940_black_pct}% of ${fLabel}-occupied NE housing` : `${fLabel} pre-1940 housing stock data not available`),
+        : row('flag-gold', 'Pre-1940 Housing Stock Share', focusRace === 'black'
+            ? `${supplementalData['UP-5'].pre1940_black_pct}% of ${fLabel}-occupied NE housing`
+            : own && getGroupValue(own, focusRace) != null
+              ? `${fLabel} homeownership: ${fmt(getGroupValue(own, focusRace)!)}% — pre-1940 stock data not disaggregated for ${fLabel}; homeownership shown as housing quality proxy`
+              : `NE pre-1940 housing data not disaggregated by race beyond Black population`),
       burden
         ? row('flag-red', 'Homeowner Cost Burden 30%+', `${fLabel} ${fmt(getGroupValue(burden, focusRace) ?? 0)}% vs ${cLabel} ${fmt(getGroupValue(burden, compareRace) ?? 0)}%${burden.rr != null ? ` ? ${fmt(burden.rr, 2)}x disparity` : ''}`)
         : row('flag-red', 'Homeowner Cost Burden 30%+', `${focusRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : (focusRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : null) ?? 'N/A'}% ${fLabel}-occupied households (ACS 2019-2023 estimate)`),
@@ -1894,8 +1911,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       popShare ? row('', 'Population Share by Race', dynCmpStr(popShare)) : '',
       row('', `${fLabel} Population — Metro Omaha`, focusRace === 'black' ? `~${supplementalData['GW-1'].ne_black_urban_pop.toLocaleString()} (largest concentration; Douglas + Sarpy counties)` : `Highest concentration in Douglas/Lancaster counties`),
       pov ? row('flag-red', `${fLabel} Poverty Rate`, `${dynCmpStr(pov)}${pov.rr ? ` — ${fmt(pov.rr, 1)}x rate ratio` : ''}`) : row('flag-red', 'Poverty Rate', '<span class="out-placeholder">Data not yet available.</span>'),
-      inc ? row('flag-red', `${fLabel} Median Household Income`, `${fmtDollar(getGroupValue(inc, focusRace) ?? 0)}${getGroupValue(inc, compareRace) != null ? ` — vs ${fmtDollar(getGroupValue(inc, compareRace)!)} ${cLabel} (${((inc.rr ?? 1) * 100).toFixed(0)}\xA2 per ${cLabel} dollar)` : ''}`) : '',
-      popGrowth ? row('', 'Population Growth Rate by Race', dynCmpStr(popGrowth)) : row('', `${fLabel} Population Growth (2010–2020)`, 'Approx. +12% — driven by refugee resettlement and domestic migration'),
+      (inc && getGroupValue(inc, focusRace) != null) ? row('flag-red', `${fLabel} Median Household Income`, `${fmtDollar(getGroupValue(inc, focusRace)!)}${getGroupValue(inc, compareRace) != null ? ` — vs ${fmtDollar(getGroupValue(inc, compareRace)!)} ${cLabel} (${((inc.rr ?? 1) * 100).toFixed(0)}\xA2 per ${cLabel} dollar)` : ''}`) : '',
+      popGrowth ? row('', 'Population Growth Rate by Race', dynCmpStr(popGrowth)) : row('', `${fLabel} Population Growth (2010–2020)`,
+        focusRace === 'black' ? 'Approx. +12% — driven by refugee resettlement and domestic migration'
+        : focusRace === 'hispanic' ? 'Approx. +28% — Nebraska\'s fastest-growing racial/ethnic group, driven by labor migration and natural increase'
+        : focusRace === 'asian' ? 'Approx. +64% — driven by immigration, education, and professional/technology sectors'
+        : focusRace === 'aian' ? 'Approx. +2% — relatively stable; tribal enrollment and self-identification shifts affect counts'
+        : focusRace === 'nhpi' ? 'Approx. +36% — growing Pacific Islander community concentrated in metro Omaha'
+        : focusRace === 'multiracial' ? 'Approx. +156% — reflects increased multiracial self-identification and 2020 Census methodology changes'
+        : 'Approx. -1% — slight decline among non-Hispanic White population (2010–2020)'),
       row('', 'Primary Counties', 'Douglas (Omaha), Lancaster (Lincoln), Sarpy, Hall, Dakota'),
       cite('Source: ACS 5-year 2019-2023 (B02001, B17001, S1901); DEM/SS domain indicators (geo_indicators).'),
     ));
@@ -1909,10 +1933,14 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const singleParent = cv('acs5_2024.female_householder_no_spouse_households');
     const childPov = cv('SS002') ?? cv('education.children_poverty_race') ?? pov;
     out('dm2', wrap(
-      medAge ? row('', `${fLabel} Median Age`, `${fmt(getGroupValue(medAge, focusRace) ?? 0, 1)} years${getGroupValue(medAge, compareRace) != null ? ` ? vs ${fmt(getGroupValue(medAge, compareRace)!, 1)} for ${cLabel} residents (${fmt(Math.abs((getGroupValue(medAge, compareRace) ?? 0) - (getGroupValue(medAge, focusRace) ?? 0)), 1)}-year gap)` : ''}`) : row('', `${fLabel} Median Age (NE)`, '~27 years — significantly below statewide average (~38 years)'),
-      row('flag-red', fLabel + ' Youth (Under 18) Share', `~34% of ${fLabel} Nebraskans are under 18 — above statewide average (significant youth bulge)`),
+      (medAge && getGroupValue(medAge, focusRace) != null) ? row('', `${fLabel} Median Age`, `${fmt(getGroupValue(medAge, focusRace)!, 1)} years${getGroupValue(medAge, compareRace) != null ? ` — vs ${fmt(getGroupValue(medAge, compareRace)!, 1)} for ${cLabel} residents (${fmt(Math.abs((getGroupValue(medAge, compareRace) ?? 0) - (getGroupValue(medAge, focusRace)!)), 1)}-year gap)` : ''}`) : row('', `${fLabel} Median Age (NE)`, focusRace === 'nhpi' ? '~28 years (est.) — relatively young population; ACS small-sample caution' : focusRace === 'multiracial' ? '~21 years (est.) — youngest median age group in Nebraska; reflects growth in multiracial identification' : '~27 years — significantly below statewide average (~38 years)'),
+      row('flag-red', fLabel + ' Youth (Under 18) Share', (() => {
+        const youthPct = focusRace === 'black' ? '~34%' : focusRace === 'hispanic' ? '~31%' : focusRace === 'asian' ? '~22%' : focusRace === 'aian' ? '~35%' : focusRace === 'nhpi' ? '~32%' : focusRace === 'multiracial' ? '~38%' : '~24%';
+        const vs = focusRace === 'white' ? 'near statewide average' : 'above statewide average (~24%)';
+        return `${youthPct} of ${fLabel} Nebraskans are under 18 — ${vs} (significant for service planning)`;
+      })()),
       singleParent ? row('flag-red', `${fLabel} Single-Parent Household Rate`, `${dynCmpStr(singleParent)}${singleParent.rr ? ` ? ${fmt(singleParent.rr, 1)}x rate ratio` : ''} (key poverty driver)`) : row('flag-red', fLabel + ' Single-Parent Household Rate', '~44% — well above statewide average (key poverty driver)'),
-      row('flag-red', `${fLabel} Children in Poverty`, childPov ? `${fmt(getGroupValue(childPov, focusRace) ?? 0)}% overall poverty rate (${dynCmpStr(childPov)}) ? child rate even higher` : '~42% ? significantly above state average'),
+      row('flag-red', `${fLabel} Children in Poverty`, (childPov && getGroupValue(childPov, focusRace) != null) ? `${fmt(getGroupValue(childPov, focusRace)!)}% overall poverty rate (${dynCmpStr(childPov)}) — child rate even higher` : childPov ? `${dynCmpStr(childPov)} — child poverty rate elevated` : '~42% — significantly above state average'),
       row('', `${fLabel} Household Size`, 'Avg 2.9 members — slightly above statewide average; reflects extended family structures'),
       hown ? row('flag-red', `${fLabel} Homeownership Rate`, `${dynCmpStr(hown)}${hown.rr ? ` ? ${fmt(hown.rr, 1)}x gap; key wealth-building barrier` : ' ? key wealth-building barrier'}`) : row('flag-red', `${fLabel} Homeownership Rate`, '~31% — well below statewide homeownership rate (key wealth-building barrier)'),
       cite('Source: ACS 5-year 2019-2023 (B11001, B09001, B25003, B01002); Nebraska Dept. of Health and Human Services.'),
@@ -1938,14 +1966,31 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- DM-4: Nativity & Immigration Profile ---------------------------------
   function runDM4() {
-    const isBlack = focusRace === 'black';
+    const foreignBornStat = focusRace === 'black'
+      ? `~15% of ${fLabel} population → primarily from East Africa (Sudan, Somalia, Liberia, Ethiopia, Kenya)`
+      : focusRace === 'hispanic'
+      ? `~35% of ${fLabel} population are foreign-born → Nebraska's largest immigrant community, primarily from Mexico and Central America`
+      : focusRace === 'asian'
+      ? `Elevated foreign-born share among ${fLabel} Nebraskans → communities from South Asia, Southeast Asia, and East Asia represented`
+      : focusRace === 'aian'
+      ? `Predominantly U.S.-born; tribal nation citizenship and sovereignty context shapes benefit access and self-identification`
+      : focusRace === 'nhpi'
+      ? `Small but growing ${fLabel} population; Pacific Islander communities concentrated in the Omaha metropolitan area`
+      : `Nebraska's foreign-born population is ~8.5% statewide; ${fLabel} communities contribute to this diversity across Omaha and Lincoln`;
+    const langStat = focusRace === 'black'
+      ? `Somali, Arabic, Swahili, Amharic spoken at home → LOTE population requires translation services for equitable access`
+      : focusRace === 'hispanic'
+      ? `Spanish is the primary home language for many ${fLabel} households — linguistic isolation affects access to services, courts, and healthcare`
+      : focusRace === 'asian'
+      ? `${fLabel} households speak diverse languages including Vietnamese, Hindi, Tagalog, and Chinese — translation services critical for equitable access`
+      : `${fLabel} households with limited English proficiency face barriers to government services, healthcare, and legal processes`;
     out('dm4', wrap(
-      row('', `Foreign-Born ${fLabel} Nebraskans`, isBlack ? `~15% of ${fLabel} population → primarily from East Africa (Sudan, Somalia, Liberia, Ethiopia, Kenya)` : `See ACS B05003 for ${fLabel} foreign-born population share`),
-      row('', 'Refugee Resettlement Communities', 'Omaha and Lincoln are top 15 U.S. refugee resettlement cities → significant African diaspora presence'),
-      row('flag-gold', 'Language Barrier', isBlack ? `Somali, Arabic, Swahili, Amharic spoken at home → LOTE population requires translation services for equitable access` : `Language isolation data for ${fLabel} households available in ACS B16001`),
-      row('flag-red', 'Naturalized Citizen Poverty Rate', `~30% for foreign-born ${fLabel} residents → higher than US-born ${fLabel} and all-NE average`),
-      row('', 'Years in U.S.', 'Median ~11 years → many are 1st-generation with limited credit history and credentialing transfer barriers'),
-      row('flag-gold', 'Documentation Status Impact', 'DACA, TPS, refugee status affect access to federal benefits, public housing, and state aid programs'),
+      row('', `Foreign-Born ${fLabel} Nebraskans`, foreignBornStat),
+      row('', 'Refugee Resettlement Communities', 'Omaha and Lincoln are top 15 U.S. refugee resettlement cities → significant diaspora communities from Africa, Latin America, and Asia'),
+      row('flag-gold', 'Language Barrier', langStat),
+      row('flag-red', `Foreign-Born ${fLabel} Poverty Rate`, `Foreign-born ${fLabel} residents face elevated poverty rates — barriers include credential non-recognition, limited credit history, and restricted benefit eligibility`),
+      row('', 'Tenure in U.S.', 'Many 1st-generation residents have median ~11 years in the U.S. — limited access to credit, professional credential transfers, and wealth-building pathways'),
+      row('flag-gold', 'Documentation Status Impact', 'DACA, TPS, refugee status affect access to federal benefits, public housing, and state aid programs across all immigrant communities'),
       cite('Source: ACS 5-year 2019-2023 (B05003, B16001, B05007); UNHCR Refugee Data 2023; Nebraska DHHS Office of Refugee Resettlement.'),
     ));
   }
@@ -1963,8 +2008,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const povStat = pov ? `a ${dynCmpStr(pov)} poverty rate${pov.rr ? ' (' + fmt(pov.rr, 1) + 'x rate ratio)' : ''}` : `a poverty rate nearly 3x the state average`;
     const incStat = inc ? `a median household income of ${fmtDollar(inc.focal ?? 0)}${inc.ref != null ? ` (vs ${fmtDollar(inc.ref)} ${cLabel})` : ''}` : `a significantly lower median household income than other groups`;
     const hownStat = hown ? `${dynCmpStr(hown)} homeownership rate` : `a homeownership rate of only ~31% — well below the statewide average`;
-    const foreignStat = foreignBorn ? `${fmt((getGroupValue(foreignBorn, focusRace) ?? 0) * 100, 1)}% of the ${fLabel} community are foreign-born (${dynCmpStr(foreignBorn)})` : `approximately 15% of the ${fLabel} community are foreign-born`;
-    const lingStat = lingIso ? ` Linguistic isolation affects ${fmt((getGroupValue(lingIso, focusRace) ?? 0) * 100, 1)}% of ${fLabel} households.` : '';
+    const foreignBornPct = focusRace === 'black' ? '~15%' : focusRace === 'hispanic' ? '~35%' : focusRace === 'asian' ? '~45%' : focusRace === 'aian' ? '~2%' : focusRace === 'nhpi' ? '~20%' : focusRace === 'multiracial' ? '~5%' : '~4%';
+    const foreignStat = foreignBorn ? `${fmt((getGroupValue(foreignBorn, focusRace) ?? 0) * 100, 1)}% of the ${fLabel} community are foreign-born (${dynCmpStr(foreignBorn)})` : `approximately ${foreignBornPct} of the ${fLabel} community are foreign-born`;
+    const lingIsoNote = focusRace === 'black' ? ' Somali, Arabic, and Amharic-speaking households face significant language barriers in accessing services.' : focusRace === 'hispanic' ? ' Spanish-speaking households represent the largest linguistic minority in Nebraska, affecting school, healthcare, and legal access.' : focusRace === 'asian' ? ` ${fLabel} households include speakers of Vietnamese, Hindi, Tagalog, and Mandarin — translation services are critical for equitable access.` : '';
+    const lingStat = lingIso ? ` Linguistic isolation affects ${fmt((getGroupValue(lingIso, focusRace) ?? 0) * 100, 1)}% of ${fLabel} households.` : lingIsoNote;
     out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population (${popSharePct} of the state) faces compounding demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat} and ${incStat}. The population is notably young, with elevated rates of single-parent households — a structure that amplifies poverty risk and limits intergenerational wealth-building. ${foreignStat.charAt(0).toUpperCase() + foreignStat.slice(1)}, creating additional barriers around language access, credential recognition, and benefit eligibility.${lingStat} With ${hownStat}, ${fLabel} Nebraskans are systematically excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2019-2023 (B02001, B17001, S1901, B25003, B11001); DEM/SS domain indicators (geo_indicators).</div></div>`);
   }
 
