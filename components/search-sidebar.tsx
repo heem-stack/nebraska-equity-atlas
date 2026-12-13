@@ -209,19 +209,24 @@ export default function SearchSidebar() {
     const geoTypeParam = geoType ? `&geoType=${encodeURIComponent(geoType)}` : '';
     const fundingParam = fundingProgram ? `&fundingProgram=${encodeURIComponent(fundingProgram)}` : '';
 
-    const resolved = resolveCityToGeographies(q);
+    // City/place data matches by geography_name, not ZCTA codes — pass name directly
     let url: string;
-    if (resolved.length === 0) {
-      const countyFips = getCityCountyFips(q);
-      if (countyFips) {
-        url = `/results?geo=${encodeURIComponent(countyFips)}&geoType=county&cityFallback=${encodeURIComponent(q)}${raceParam}${domainParam}${fundingParam}`;
-      } else {
-        url = `/results?geo=${encodeURIComponent(q)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
-      }
-    } else if (resolved.length === 1) {
-      url = `/results?geo=${encodeURIComponent(resolved[0])}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+    if (geoType === 'city' || geoType === 'place') {
+      url = `/results?geo=${encodeURIComponent(q)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
     } else {
-      url = `/results?geo=${encodeURIComponent(q)}&geos=${encodeURIComponent(resolved.join(','))}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+      const resolved = resolveCityToGeographies(q);
+      if (resolved.length === 0) {
+        const countyFips = getCityCountyFips(q);
+        if (countyFips) {
+          url = `/results?geo=${encodeURIComponent(countyFips)}&geoType=county&cityFallback=${encodeURIComponent(q)}${raceParam}${domainParam}${fundingParam}`;
+        } else {
+          url = `/results?geo=${encodeURIComponent(q)}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+        }
+      } else if (resolved.length === 1) {
+        url = `/results?geo=${encodeURIComponent(resolved[0])}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+      } else {
+        url = `/results?geo=${encodeURIComponent(q)}&geos=${encodeURIComponent(resolved.join(','))}${raceParam}${domainParam}${geoTypeParam}${fundingParam}`;
+      }
     }
     router.push(url);
   };

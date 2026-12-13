@@ -453,6 +453,8 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_economics__income_allrace.json', domain: 'economics' },
   { url: '/data/geo_indicators_criminal_justice_allrace.json', domain: 'criminal_justice' },
   { url: '/data/geo_indicators_environmental_health.json', domain: 'environmental_health' },
+  // ZCTA-level health insurance uninsured rate by race (ACS 5-Year 2023) — 2026-12-12
+  { url: '/data/geo_indicators_zcta_health_insurance_allrace.json', domain: 'health_insurance' },
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -1386,6 +1388,12 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
   allItems.sort((a, b) => b.gapMag - a.gapMag);
   const plotItems = allItems.slice(0, 30);
 
+  // Detect races that have suppressed data in rows but produced no plot items
+  const plotRaces = new Set(allItems.map(i => i.race));
+  const suppressedInPlot = compareRaces.filter(race =>
+    !plotRaces.has(race) && rows.some(r => r.groupSuppressed[race])
+  );
+
   if (plotItems.length === 0) {
     return (
       <div
@@ -1517,6 +1525,11 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
           Showing top 30 worst gaps. Use domain filter to narrow results.
         </p>
       ) : null}
+      {suppressedInPlot.length > 0 && (
+        <p style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem', marginBottom: 0, fontStyle: 'italic' }}>
+          Note: {suppressedInPlot.map(r => RACE_SHORT[r] ?? r).join(', ')} data suppressed for this geography (insufficient sample size).
+        </p>
+      )}
     </div>
   );
 }
@@ -2594,4 +2607,5 @@ export default function ResultsClient({
     </section>
   );
 }
+
 
