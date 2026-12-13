@@ -69,7 +69,7 @@ export default function GovNav() {
               cursor: 'pointer',
               padding: '0.4rem 0.6rem',
               fontSize: '1.3rem',
-              color: '#1b1b1b',
+              color: '#ffffff',
               lineHeight: 1,
               borderRadius: '4px',
             }}
