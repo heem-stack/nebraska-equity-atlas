@@ -46,7 +46,6 @@ export interface HomeStats {
   domains: number;
   race_groups: number;
   geo_units: number;
-  equity_gaps: EquityGapItem[];
   domain_summary: DomainSummaryItem[];
   headline_indicators: EquityGapItem[];
 }
@@ -120,17 +119,6 @@ const PROGRAM_REF_TABLE = [
 function getDomainStats(homeStats: HomeStats, domains: string[]): EquityGapItem[] {
   if (!domains.length) return [];
 
-  const fromGaps = (homeStats.equity_gaps ?? []).filter(
-    (g) =>
-      domains.includes(g.domain) &&
-      g.unit !== 'usd_and_count' &&
-      g.unit !== 'usd_and_percent' &&
-      g.rate_ratio > 0 &&
-      g.rate_ratio < 100 &&
-      g.black > 0 &&
-      g.white > 0,
-  );
-
   const fromHeadline = (homeStats.headline_indicators ?? []).filter(
     (h) =>
       domains.some((d) => h.indicator_id.startsWith(d + '.')) &&
@@ -144,7 +132,7 @@ function getDomainStats(homeStats: HomeStats, domains: string[]): EquityGapItem[
 
   const seen = new Set<string>();
   const merged: EquityGapItem[] = [];
-  for (const item of [...fromGaps, ...fromHeadline]) {
+  for (const item of fromHeadline) {
     if (!seen.has(item.indicator_id)) {
       seen.add(item.indicator_id);
       merged.push(item);
