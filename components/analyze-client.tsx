@@ -292,11 +292,11 @@ const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
   dm4: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%' },
   dm5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   // Civic Engagement
-  cv1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate ? Civic Context (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cv1: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate — Civic Context (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   cv2: { id: 'economics.abs_employer_firms_share_race', label: 'Employer-Owned Firms Share by Race (%)', unit: '%' },
   cv3: { id: 'acs5_2024.broadband_subscription', label: 'Broadband Subscription Rate (%)', unit: '%' },
   cv4: { id: 'economics.abs_employer_firms_share_race', label: 'Employer-Owned Firms Share by Race (%)', unit: '%' },
-  cv5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate ? Civic Context (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
+  cv5: { id: 'acs5_2024.poverty_rate', label: 'Poverty Rate — Civic Context (%)', unit: '%', hp2030Key: 'economics.acs_ne_poverty_rate_black_vs_white_2023' },
   // REI Scorecard
   rei1: { id: 'rei_scores', label: 'Racial Equity Index Score', unit: '/100' },
 };
@@ -314,14 +314,14 @@ const INDICATOR_LABELS: Record<string, string> = {
   // Health
   'acs5_2024.uninsured': 'Uninsured Rate (%)',
   'health.allcause_mortality_age_adjusted': 'All-Cause Mortality (Age-Adjusted, per 100K)',
-  'health.sahie_uninsured_allrace': 'Uninsured Rate ? SAHIE (%)',
-  'health.sahie_uninsured_allrace_r7': 'Uninsured Rate ? SAHIE Region 7 (%)',
-  'health.sahie_uninsured_allrace_2024': 'Uninsured Rate ? SAHIE 2024 (%)',
+  'health.sahie_uninsured_allrace': 'Uninsured Rate — SAHIE (%)',
+  'health.sahie_uninsured_allrace_r7': 'Uninsured Rate — SAHIE Region 7 (%)',
+  'health.sahie_uninsured_allrace_2024': 'Uninsured Rate — SAHIE 2024 (%)',
   'health.low_birth_weight_allrace': 'Low Birth Weight Rate (%)',
-  'health.aecf_low_birthweight_race': 'Low Birth Weight ? AECF (%)',
+  'health.aecf_low_birthweight_race': 'Low Birth Weight — AECF (%)',
   'health.medicaid_enrollee_race_share': 'Medicaid Enrollment Share by Race (%)',
-  'health.usda_lila_black_share': 'Food Access Limited Areas ? Black Share (%)',
-  'health.hud_pit_ne_black_homelessness_rate': 'Homelessness Rate ? Black Share (%)',
+  'health.usda_lila_black_share': 'Food Access Limited Areas — Black Share (%)',
+  'health.hud_pit_ne_black_homelessness_rate': 'Homelessness Rate — Black Share (%)',
   // Education
   'acs5_2024.bachelor_s_or_higher_25': "Bachelor's Degree or Higher, Age 25+ (%)",
   'acs5_2024.bachelors_or_higher': "Bachelor's Degree or Higher (%)",
@@ -337,7 +337,7 @@ const INDICATOR_LABELS: Record<string, string> = {
   'education.graduation_4yr_cohort_race': '4-Year Graduation Rate (%)',
   'education.students_disciplined_pct_race': 'Students Disciplined (%)',
   'education.absent_over_20_days_pct_race': 'Chronically Absent (>20 days, %)',
-  'education.ipeds_bachelors_share': "Bachelor's Degree Completions ? IPEDS (%)",
+  'education.ipeds_bachelors_share': "Bachelor's Degree Completions — IPEDS (%)",
   // Economics
   'acs5_2024.poverty_rate': 'Poverty Rate (%)',
   'acs5_2024.poverty': 'Poverty Rate (%)',
@@ -349,14 +349,14 @@ const INDICATOR_LABELS: Record<string, string> = {
   'acs5_2024.median_home_value': 'Median Home Value ($)',
   'acs5_2024.broadband_subscription': 'Broadband Subscription Rate (%)',
   'acs5_2024.female_householder_no_spouse_households': 'Female-Headed Households, No Spouse (%)',
-  'acs5_2024.moved_in_past_year': 'Moved in Past Year ? Residential Mobility (%)',
+  'acs5_2024.moved_in_past_year': 'Moved in Past Year — Residential Mobility (%)',
   'acs5_2024.public_transit_commute': 'Public Transit Commute (%)',
-  'economics.unemployment_race_epi': 'Unemployment Rate ? EPI (%)',
+  'economics.unemployment_race_epi': 'Unemployment Rate — EPI (%)',
   'economics.abs_employer_firms_share_race': 'Employer-Owned Firms Share by Race (%)',
   'economics.hmda_home_purchase_denial_race_2024': 'Mortgage Denial Rate 2024 (%)',
   'economics.hmda_home_purchase_denial_race_2025': 'Mortgage Denial Rate 2025 (%)',
-  'economics.eeo1_share_all_employees': 'Share of All Employees ? EEO-1 (%)',
-  'economics.eeo1_share_executives': 'Share of Executive/Manager Roles ? EEO-1 (%)',
+  'economics.eeo1_share_all_employees': 'Share of All Employees — EEO-1 (%)',
+  'economics.eeo1_share_executives': 'Share of Executive/Manager Roles — EEO-1 (%)',
   'acs_poverty_rate': 'Poverty Rate (%)',
   // Social Justice & Criminal Justice
   'social_justice.jail_booking_race_share': 'Jail Booking Share by Race (%)',
@@ -394,8 +394,8 @@ const INDICATOR_LABELS: Record<string, string> = {
   'acs_unemployment_rate': 'Unemployment Rate (%)',
   // Education ? CRDC discipline indicators
   'iss_suspension': 'In-School Suspension Rate (%)',
-  'oos_suspension_1': 'Out-of-School Suspension ? 1 Instance (%)',
-  'oos_suspension_multiple': 'Out-of-School Suspension ? Multiple Instances (%)',
+  'oos_suspension_1': 'Out-of-School Suspension — 1 Instance (%)',
+  'oos_suspension_multiple': 'Out-of-School Suspension — Multiple Instances (%)',
   'expulsion_rate': 'Expulsion Rate (%)',
   'expulsion_no_ed': 'Expulsion Without Educational Services (%)',
   'law_referral': 'Law Enforcement Referral Rate (%)',
@@ -418,26 +418,26 @@ const INDICATOR_LABELS: Record<string, string> = {
   'dual_enrollment': 'Dual Enrollment Rate (%)',
   'sat_act': 'SAT/ACT Participation Rate (%)',
   // Demographics NDE shortcodes (opaque codes ? labeled by domain + sequence)
-  'DEM001': 'Demographics Rate 1 ? NDE',
-  'DEM002': 'Demographics Rate 2 ? NDE (% Change)',
-  'DEM003': 'Demographics Rate 3 ? NDE',
-  'DEM004': 'Demographics Rate 4 ? NDE',
-  'DEM005': 'Demographics Rate 5 ? NDE',
+  'DEM001': 'Demographics Rate 1 — NDE',
+  'DEM002': 'Demographics Rate 2 — NDE (% Change)',
+  'DEM003': 'Demographics Rate 3 — NDE',
+  'DEM004': 'Demographics Rate 4 — NDE',
+  'DEM005': 'Demographics Rate 5 — NDE',
   // Social Services NDE shortcodes
-  'SS001': 'Social Services Rate 1 ? NDE',
-  'SS002': 'Social Services Rate 2 ? NDE',
-  'SS003': 'Social Services Rate 3 ? NDE',
-  'SS005': 'Social Services Rate 5 ? NDE',
-  'SS006': 'Social Services Rate 6 ? NDE',
+  'SS001': 'Social Services Rate 1 — NDE',
+  'SS002': 'Social Services Rate 2 — NDE',
+  'SS003': 'Social Services Rate 3 — NDE',
+  'SS005': 'Social Services Rate 5 — NDE',
+  'SS006': 'Social Services Rate 6 — NDE',
   // Workforce NDE shortcodes
-  'WF001': 'Workforce Rate 1 ? NDE',
-  'WF002': 'Workforce Rate 2 ? NDE',
-  'WF003': 'Workforce Rate 3 ? NDE',
-  'WF004': 'Workforce Rate 4 ? NDE',
-  'WF005': 'Workforce Rate 5 ? NDE',
-  'WF006': 'Workforce Rate 6 ? NDE',
-  'WF007': 'Workforce Rate 7 ? NDE',
-  'WF008': 'Workforce Rate 8 ? NDE',
+  'WF001': 'Workforce Rate 1 — NDE',
+  'WF002': 'Workforce Rate 2 — NDE',
+  'WF003': 'Workforce Rate 3 — NDE',
+  'WF004': 'Workforce Rate 4 — NDE',
+  'WF005': 'Workforce Rate 5 — NDE',
+  'WF006': 'Workforce Rate 6 — NDE',
+  'WF007': 'Workforce Rate 7 — NDE',
+  'WF008': 'Workforce Rate 8 — NDE',
 };
 
 export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, defaultDomain = 'all' }: Props) {
@@ -628,16 +628,16 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const dynRR = focusVal != null && compareVal != null && compareVal !== 0 ? focusVal / compareVal : null;
     const lw = (dynRR ?? 1) < 1;
     const cls = rrClass(dynRR ?? 1, lw);
-    const rrStr = dynRR != null ? ` ? ${dynRR.toFixed(2)}x vs ${cLabel}` : '';
-    let html = row(cls, `${label} ? ${fLabel}`, `${fmt(focusVal ?? 0, dp)}${unit}${rrStr}`);
-    if (focusRace !== 'white' && c.white != null) html += row('', `${label} ? White`, `${fmt(c.white, dp)}${unit}`);
-    if (focusRace !== 'black' && c.black != null) html += row('', `${label} ? Black`, `${fmt(c.black, dp)}${unit}`);
-    if (focusRace !== 'hispanic' && c.hispanic != null) html += row('', `${label} ? Hispanic`, `${fmt(c.hispanic, dp)}${unit}`);
-    if (focusRace !== 'asian' && c.asian != null) html += row('', `${label} ? Asian`, `${fmt(c.asian, dp)}${unit}`);
-    if (focusRace !== 'aian' && c.aian != null) html += row('', `${label} ? AIAN`, `${fmt(c.aian, dp)}${unit}${(c.aian < 2 || c.aian > 98) ? ' <span title="Small sample; interpret with caution">?</span>' : ''}`);
-    if (focusRace !== 'nhpi' && c.nhpi != null) html += row('', `${label} ? NHPI`, `${fmt(c.nhpi, dp)}${unit}${(c.nhpi < 2 || c.nhpi > 98) ? ' <span title="Small sample; interpret with caution">?</span>' : ''}`);
-    if (focusRace !== 'other' && (c as CvResult).other != null) html += row('', `${label} ? Other`, `${fmt((c as CvResult).other ?? 0, dp)}${unit}`);
-    if (focusRace !== 'ne_state_avg' && c.ne_state_avg != null) html += row('', `${label} ? NE State Avg`, `${fmt(c.ne_state_avg, dp)}${unit}`);
+    const rrStr = dynRR != null ? ` — ${dynRR.toFixed(2)}x vs ${cLabel}` : '';
+    let html = row(cls, `${label} — ${fLabel}`, `${fmt(focusVal ?? 0, dp)}${unit}${rrStr}`);
+    if (focusRace !== 'white' && c.white != null) html += row('', `${label} — White`, `${fmt(c.white, dp)}${unit}`);
+    if (focusRace !== 'black' && c.black != null) html += row('', `${label} — Black`, `${fmt(c.black, dp)}${unit}`);
+    if (focusRace !== 'hispanic' && c.hispanic != null) html += row('', `${label} — Hispanic`, `${fmt(c.hispanic, dp)}${unit}`);
+    if (focusRace !== 'asian' && c.asian != null) html += row('', `${label} — Asian`, `${fmt(c.asian, dp)}${unit}`);
+    if (focusRace !== 'aian' && c.aian != null) html += row('', `${label} — AIAN`, `${fmt(c.aian, dp)}${unit}${(c.aian < 2 || c.aian > 98) ? ' <span title="Small sample; interpret with caution">⚠</span>' : ''}`);
+    if (focusRace !== 'nhpi' && c.nhpi != null) html += row('', `${label} — NHPI`, `${fmt(c.nhpi, dp)}${unit}${(c.nhpi < 2 || c.nhpi > 98) ? ' <span title="Small sample; interpret with caution">⚠</span>' : ''}`);
+    if (focusRace !== 'other' && (c as CvResult).other != null) html += row('', `${label} — Other`, `${fmt((c as CvResult).other ?? 0, dp)}${unit}`);
+    if (focusRace !== 'ne_state_avg' && c.ne_state_avg != null) html += row('', `${label} — NE State Avg`, `${fmt(c.ne_state_avg, dp)}${unit}`);
     return html;
   }
 
@@ -707,10 +707,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     out('ph1', wrap(
       row('flag-red', `${fLabel} All-Cause Mortality (age-adjusted)`, `${fmt(fv1, 1)}/100K`),
       cv1 != null ? row('', `${cLabel} All-Cause Mortality (age-adjusted)`, `${fmt(cv1, 1)}/100K`) : '',
-      rr != null ? row('flag-red', `Mortality Rate Ratio (${fLabel}/${cLabel})`, `${rr.toFixed(2)}x ? ${rr > 1.5 ? 'HIGH DISPARITY' : rr > 1.2 ? 'MODERATE DISPARITY' : 'ELEVATED'}`) : '',
+      rr != null ? row('flag-red', `Mortality Rate Ratio (${fLabel}/${cLabel})`, `${rr.toFixed(2)}x — ${rr > 1.5 ? 'HIGH DISPARITY' : rr > 1.2 ? 'MODERATE DISPARITY' : 'ELEVATED'}`) : '',
       rr != null ? row('', 'Absolute Gap (Mortality)', absGap(fv1, cv1, '/100K')) : '',
       (() => { const fpKey = `ne_${focusRace}_total_pop`; const fp = (supplementalData['GW-1'] as unknown as Record<string, number | undefined>)[fpKey]; return rr != null && cv1 != null && fp != null ? row('flag-red', 'Excess Deaths (NE, est.)', `${Math.round((fv1 - cv1) / 100000 * fp)} excess deaths/yr (${fLabel} pop. ~${Math.round(fp / 1000)}K)`) : (rr != null && rr > 1 && cv1 != null ? row('flag-gold', 'Excess Deaths (NE, est.)', `Population-specific estimate unavailable for ${fLabel}; disparity ratio = ${rr.toFixed(2)}x`) : ''); })(),
-      row('flag-gold', 'County Context', `${county} County ? urban concentration amplifies health inequity`),
+      row('flag-gold', 'County Context', `${county} County — urban concentration amplifies health inequity`),
       cite('Source: CDC WONDER All-Cause Mortality 2020-2024 (NE); HP2030 baseline.'),
     ));
   }
@@ -798,7 +798,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('', `${fLabel} Poverty Rate`, `${pov_b} ${pov_rr}`),
       snap ? row('flag-red', 'SNAP Participation Rate', dynCmpStr(snap)) : '',
       disability ? (() => { const dfv = getGroupValue(disability, focusRace) ?? 0; const dcv = getGroupValue(disability, compareRace); const sc = dfv > 0 && dfv < 2 ? 100 : 1; return row('flag-gold', 'Disability Rate by Race', `${fmt(dfv * sc)}% ${fLabel}` + (dcv != null ? ` / ${fmt(dcv * sc)}% ${cLabel}` : '')); })() : '',
-      row('flag-red', 'Composite Env. Burden Score', 'High ? food access + poverty + disability intersection'),
+      row('flag-red', 'Composite Env. Burden Score', 'High — food access + poverty + disability intersection'),
       cite('Source: USDA FARA 2019 (LILA); ACS 2019-2023; SS domain indicators (geo_indicators).'),
       bmk('health.usda_lila_black_share'),
     ));
@@ -853,8 +853,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const HP2030_TARGET = 7.7;
     out('hi3', wrap(
       row('flag-red', `${fLabel} Uninsured Rate`, `${fmt(fv)}%`),
-      medicaid_black != null ? row('flag-gold', 'Black Medicaid Enrollee Share (NE)', `${medicaid_black}%${ne_black_pop_share != null ? ` (vs ~${ne_black_pop_share}% Black population share)` : ''}`) : '',
-      medicaid_black != null && ne_black_pop_share != null ? row('', 'Black Medicaid Overrepresentation', `${(medicaid_black / ne_black_pop_share).toFixed(1)}x population share`) : '',
+      medicaid_black != null ? row('flag-gold', `${fLabel} Medicaid Enrollee Share (NE)`, `${medicaid_black}%${ne_black_pop_share != null ? ` (vs ~${ne_black_pop_share}% NE Black population share)` : ''}`) : '',
+      medicaid_black != null && ne_black_pop_share != null ? row('', `${fLabel} Medicaid Overrepresentation`, `${(medicaid_black / ne_black_pop_share).toFixed(1)}x Black population share`) : '',
       row('', 'HP2030 Uninsured Target (AHS-01)', `${HP2030_TARGET}%`),
       fv > HP2030_TARGET ? row('flag-red', `${fLabel} HP2030 Gap`, `${fmt(fv - HP2030_TARGET)}pp above target`) : row('flag-grn', `${fLabel} HP2030 Status`, `On track — ${fmt(HP2030_TARGET - fv)}pp below target`),
       cite('Source: KFF Medicaid Race/Ethnicity Data NE 2024; ACS 2020–2024; HP2030 AHS-01.'),
@@ -903,9 +903,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const geo = inp('up1-geo', 'Omaha');
     const up1 = supplementalData['UP-1']; // Univ. Richmond HOLC 1935-37; ACS 2019-2023
     out('up1', wrap(
-      row('flag-red', `HOLC "Hazardous" (D-grade) Areas ? ${geo}`, `${up1.holc_hazardous_zones} redlined zones (1935-37)`),
+      row('flag-red', `HOLC "Hazardous" (D-grade) Areas — ${geo}`, `${up1.holc_hazardous_zones} redlined zones (1935-37)`),
       row('', 'Total HOLC Areas Mapped', `${up1.holc_total_zones} zones (A through D)`),
-      row('flag-red', `${fLabel} Concentration ? Douglas Co.`, `${up1.black_concentration_pct}% of all NE Black residents`),
+      row('flag-red', `${fLabel} Concentration — Douglas Co.`, `${up1.black_concentration_pct}% of all NE Black residents`),
       row('flag-gold', 'Dissimilarity Index (Proxy)', `~${up1.dissimilarity_index} (High segregation; >60 = high)`),
       cite('Source: Univ. Richmond Mapping Inequality (HOLC 1935-37); ACS 2019-2023.'),
     ));
@@ -921,13 +921,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         ? row('flag-red', `${fLabel} Residential Mobility Rate (1yr)`, `${fmt(getGroupValue(mobility, focusRace) ?? 0)}% moved in past year`)
         : row('flag-gold', 'Residential Mobility', '<span class="out-placeholder">Data not yet available.</span>'),
       mobility && getGroupValue(mobility, compareRace) != null ? row('', `${cLabel} Residential Mobility Rate`, `${fmt(getGroupValue(mobility, compareRace)!)}% moved in past year`) : '',
-      mobility?.rr != null ? row('flag-red', `Mobility Ratio (${fLabel}/${cLabel})`, `${fmt(mobility.rr, 2)}x ? housing instability indicator`) : '',
+      mobility?.rr != null ? row('flag-red', `Mobility Ratio (${fLabel}/${cLabel})`, `${fmt(mobility.rr, 2)}x — housing instability indicator`) : '',
       mobility ? row('', 'Absolute Gap (Mobility)', absGap(getGroupValue(mobility, focusRace) ?? 0, getGroupValue(mobility, compareRace), '%')) : '',
       homeown
-        ? row('flag-red', `${fLabel} Homeownership Rate`, dynCmpStr(homeown) + (getGroupValue(homeown, compareRace) != null ? ` ? ${((getGroupValue(homeown, compareRace)!) - (getGroupValue(homeown, focusRace) ?? 0)).toFixed(1)}pp gap` : ''))
+        ? row('flag-red', `${fLabel} Homeownership Rate`, dynCmpStr(homeown) + (getGroupValue(homeown, compareRace) != null ? ` — ${((getGroupValue(homeown, compareRace)!) - (getGroupValue(homeown, focusRace) ?? 0)).toFixed(1)}pp gap` : ''))
         : '',
-      row('flag-gold', 'Transit Data Note', '<strong>Note ? Proxy indicator:</strong> ACS public-transit-by-race data is not available at the statewide NE level. Residential mobility (frequency of moving) is used as a housing stability proxy ? it does NOT measure transit access or ridership. National Transit Database (NTD) ridership by race integration is planned.'),
-      cite('Source: ACS 2019-2023 5-year B07003 (residential mobility); B25003 (homeownership by race). Proxy relationship: high residential mobility ? housing instability ? reduced transit-dependent commuter stability.'),
+      row('flag-gold', 'Transit Data Note', '<strong>Note — Proxy indicator:</strong> ACS public-transit-by-race data is not available at the statewide NE level. Residential mobility (frequency of moving) is used as a housing stability proxy — it does NOT measure transit access or ridership. National Transit Database (NTD) ridership by race integration is planned.'),
+      cite('Source: ACS 2019-2023 5-year B07003 (residential mobility); B25003 (homeownership by race). Proxy relationship: high residential mobility — housing instability — reduced transit-dependent commuter stability.'),
     ));
   }
 
@@ -938,15 +938,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (!pov && !air) { out('up3', '<span class="out-placeholder">Data not yet available.</span>'); return; }
     out('up3', wrap(
       air
-        ? row('flag-red', `Air Pollution Exposure ? ${fLabel} (NE, 2023)`, `${fmt(getGroupValue(air, focusRace) ?? 0)} ?g/m? PM2.5 vs ${getGroupValue(air, compareRace) != null ? fmt(getGroupValue(air, compareRace)!) + ' ?g/m? '+cLabel : 'N/A'} ? ${air.rr != null ? fmt(air.rr, 2)+'x' : 'N/A'} ratio`)
+        ? row('flag-red', `Air Pollution Exposure — ${fLabel} (NE, 2023)`, `${fmt(getGroupValue(air, focusRace) ?? 0)} μg/m³ PM2.5 vs ${getGroupValue(air, compareRace) != null ? fmt(getGroupValue(air, compareRace)!) + ' μg/m³ '+cLabel : 'N/A'} — ${air.rr != null ? fmt(air.rr, 2)+'x' : 'N/A'} ratio`)
         : row('flag-gold', 'Air Pollution Exposure', '<span class="out-placeholder">Data not yet available.</span>'),
       pov
-        ? row('flag-red', `${fLabel} Poverty Rate (NE)`, `${fmt(getGroupValue(pov, focusRace) ?? 0)}% ? structural environmental burden factor`)
+        ? row('flag-red', `${fLabel} Poverty Rate (NE)`, `${fmt(getGroupValue(pov, focusRace) ?? 0)}% — structural environmental burden factor`)
         : '',
       pov && getGroupValue(pov, compareRace) != null
         ? row('', `${cLabel} Poverty Rate (NE)`, `${fmt(getGroupValue(pov, compareRace)!)}%`)
         : '',
-      row('flag-gold', 'Douglas County Black Population Share', `${supplementalData['UP-1'].black_concentration_pct}% ? urban concentration increases environmental burden`),
+      row('flag-gold', 'Douglas County Black Population Share', `${supplementalData['UP-1'].black_concentration_pct}% — urban concentration increases environmental burden`),
       row('flag-gold', 'Green Space Data', 'Direct park access data by race not yet available for NE. EPA EJScreen tree canopy integration forthcoming.'),
       cite('Source: Nebraska EPA Air Quality Data 2023 (nea_air_pollution_20230309); ACS 2019-2023. EPA EJScreen park access integration forthcoming.'),
     ));
@@ -967,16 +967,16 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         : 'No data ? enter a Nebraska ZIP code';
     const scoreFlag = hasScore && zipScore >= 75 ? 'flag-red' : hasScore ? 'flag-gold' : '';
     out('up4', wrap(
-      row('', 'Data Scope', `ZIP-level equity gap score shown below (pre-computed ZCTA index). Home value, mortgage denial, and ALICE rows use NE statewide / Douglas Co. benchmarks ? not ZIP-specific.`),
-      row(scoreFlag, `Equity Gap Score ? ZIP ${zip}`, scoreLabel),
+      row('', 'Data Scope', `ZIP-level equity gap score shown below (pre-computed ZCTA index). Home value, mortgage denial, and ALICE rows use NE statewide / Douglas Co. benchmarks — not ZIP-specific.`),
+      row(scoreFlag, `Equity Gap Score — ZIP ${zip}`, scoreLabel),
       mv
-        ? row('flag-red', `Median Home Value ? ${fLabel} vs ${cLabel} (Douglas Co. estimate)`, `${fLabel} ${fmtDollar(getGroupValue(mv, focusRace) ?? 0)} vs ${cLabel} ${fmtDollar(getGroupValue(mv, compareRace) ?? 0)}`)
-        : row('flag-red', `${fLabel} Renter Cost Burden 30%+ (NE statewide)`, `${focusRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : (focusRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : null) ?? 'N/A'}% ? ACS 2019-2023`),
-      (() => { const fv = getGroupValue(mv, focusRace); const cv2 = getGroupValue(mv, compareRace); return fv != null && cv2 != null ? row('flag-gold', `Home Value Gap (Wealth) ? ${fLabel} vs ${cLabel}`, `${fmtDollar(Math.abs(cv2 - fv))}/household ? compounding equity gap`) : row('', `${cLabel} Renter Cost Burden 30%+ (NE statewide)`, `${compareRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : (compareRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : null) ?? 'N/A'}% ? ACS 2019-2023`); })(),
-      row('flag-red', `Mortgage Denial Rate ? ${fLabel} (NE statewide, 2024)`, hmda ? `${fmt(getGroupValue(hmda, focusRace) ?? 0)}%` : '<span class="out-placeholder">Data not yet available.</span>'),
+        ? row('flag-red', `Median Home Value — ${fLabel} vs ${cLabel} (Douglas Co. estimate)`, `${fLabel} ${fmtDollar(getGroupValue(mv, focusRace) ?? 0)} vs ${cLabel} ${fmtDollar(getGroupValue(mv, compareRace) ?? 0)}`)
+        : row('flag-red', `${fLabel} Renter Cost Burden 30%+ (NE statewide)`, `${focusRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : (focusRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : null) ?? 'N/A'}% — ACS 2019-2023`),
+      (() => { const fv = getGroupValue(mv, focusRace); const cv2 = getGroupValue(mv, compareRace); return fv != null && cv2 != null ? row('flag-gold', `Home Value Gap (Wealth) — ${fLabel} vs ${cLabel}`, `${fmtDollar(Math.abs(cv2 - fv))}/household — compounding equity gap`) : row('', `${cLabel} Renter Cost Burden 30%+ (NE statewide)`, `${compareRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : (compareRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : null) ?? 'N/A'}% — ACS 2019-2023`); })(),
+      row('flag-red', `Mortgage Denial Rate — ${fLabel} (NE statewide, 2024)`, hmda ? `${fmt(getGroupValue(hmda, focusRace) ?? 0)}%` : '<span class="out-placeholder">Data not yet available.</span>'),
       row('flag-red', `Douglas Co. ${fLabel} ALICE Distress (2024)`, focusRace === 'black' ? `${supplementalData['UP-4'].alice_black_douglas_pct}% of ${fLabel} households below ALICE threshold` : `${fLabel} ALICE distress data not available (United Way ALICE 2024)`),
-      row('flag-red', 'Displacement Risk ? NE Statewide / Douglas Co.', '<span style="color:#D54309;font-weight:800">HIGH ? multiple high-risk factors present across NE</span>'),
-      cite('Source: Equity gap index (pre-computed ZCTA scores, 0?100); ACS 2020-2024 (median home values, NE statewide); HMDA 2024 (NE statewide); ALICE 2024 (Douglas Co., NE).'),
+      row('flag-red', 'Displacement Risk — NE Statewide / Douglas Co.', '<span style="color:#D54309;font-weight:800">HIGH — multiple high-risk factors present across NE</span>'),
+      cite('Source: Equity gap index (pre-computed ZCTA scores, 0–100); ACS 2020-2024 (median home values, NE statewide); HMDA 2024 (NE statewide); ALICE 2024 (Douglas Co., NE).'),
     ));
   }
 
@@ -1011,8 +1011,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     out('cp1', wrap(
       row('flag-red', `${fLabel} Share of NE State/Local Govt Employment`, `${cp1.govt_employment_share}%`),
       row('', `${fLabel} Population Share (NE)`, `~${cp1.ne_black_population_share_pct}% (2020-2024 ACS estimate)`),
-      row('flag-gold', 'Near-Parity Ratio', `${cp1.near_parity_ratio} (employment ? population share)`),
-      row('flag-red', `${fLabel} Employer Firms ? NE`, `${cp1.black_employer_firms} firms (ABS 2022)`),
+      row('flag-gold', 'Near-Parity Ratio', `${cp1.near_parity_ratio} (employment — population share)`),
+      row('flag-red', `${fLabel} Employer Firms — NE`, `${cp1.black_employer_firms} firms (ABS 2022)`),
       row('', 'DBE/MBE Registry Note', `${county} area: NDOT.nebraska.gov certified DBE directory`),
       cite('Source: EEO-4 PUF 2023; ABS 2022 (Black-owned employer firms).'),
     ));
@@ -1026,9 +1026,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const cp2 = supplementalData['CP-2']; // ABS 2022; USDOT DBE regulations 49 CFR Part 26
     out('cp2', wrap(
       row('', 'Project Amount', fmtDollar(amt)),
-      row('flag-gold', 'Recommended DBE Participation Goal', `4.0% ? ${fmtDollar(dbe_goal)}`),
-      row('flag-red', 'Black-Owned Employer Firms (NE)', `${cp2.black_employer_firms} firms ? limited supply-side pipeline`),
-      row('', 'Disparity Ratio Basis', `Black employer firms: ${cp2.black_employer_firms} of estimated ${cp2.white_employer_firms_est}+ statewide = ~${cp2.black_market_share_pct}% market share`),
+      row('flag-gold', 'Recommended DBE Participation Goal', `4.0% — ${fmtDollar(dbe_goal)}`),
+      row('flag-red', `${fLabel}-Owned Employer Firms (NE)`, `${cp2.black_employer_firms} firms — limited supply-side pipeline`),
+      row('', 'Disparity Ratio Basis', `${fLabel} employer firms: ${cp2.black_employer_firms} of estimated ${cp2.white_employer_firms_est}+ statewide = ~${cp2.black_market_share_pct}% market share`),
       row('flag-gold', '4/5ths Rule Applied', 'Goal of 4.0% meets Uniform Certification threshold'),
       cite('Source: ABS 2022 (NE Black employer firms); USDOT DBE regulations 49 CFR Part 26.'),
     ));
@@ -1049,7 +1049,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       unemp
         ? row('flag-red', 'Unemployment Rate', dynCmpStr(unemp))
         : row('flag-red', `${fLabel} Unemployment Rate`, '<span class="out-placeholder">Data not yet available.</span>'),
-      row('flag-red', 'Wage Access Gap', 'Black workers concentrated in lower-wage sectors'),
+      row('flag-red', 'Wage Access Gap', `${fLabel} workers concentrated in lower-wage sectors`),
       row('', 'NE 2026 Housing Wage', `$${cp3.housing_wage}/hr needed for 2BR ? well above $${cp3.min_wage} min wage`),
       cite('Source: EEOC EEO-1 PUF 2023 (executive/senior official shares); ACS 2019-2023 B24010; NLIHC Out of Reach 2026.'),
     ));
@@ -1063,9 +1063,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const pov = cv('acs5_2024.poverty_rate');
     const pov_b = pov ? `${fmt(getGroupValue(pov, focusRace) ?? 0)}%` : 'elevated';
     out('cp4', wrap(
-      row(required ? 'flag-gold' : 'flag-grn', 'Section 3 Trigger', required ? 'YES ? Project amount meets $200k threshold' : 'Below $200k threshold ? Section 3 not triggered'),
+      row(required ? 'flag-gold' : 'flag-grn', 'Section 3 Trigger', required ? 'YES — Project amount meets $200k threshold' : 'Below $200k threshold — Section 3 not triggered'),
       required ? row('', 'Required Section 3 Worker Hire %', '25% of new hires must be Section 3 workers') : '',
-      row('flag-red', `${fLabel} Poverty Rate (NE)`, `${pov_b} ? large Section 3-eligible pool`),
+      row('flag-red', `${fLabel} Poverty Rate (NE)`, `${pov_b} — large Section 3-eligible pool`),
       row('', 'Section 3 Worker Definition', 'Income =80% Area Median Income OR residing in public housing'),
       cite('Source: HUD Section 3 Final Rule (24 CFR Part 75); ACS 2019-2023 poverty data.'),
     ));
@@ -1080,7 +1080,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const incCv = inc ? getGroupValue(inc, compareRace) : null;
     const gap = incFv && incCv ? incCv - incFv : null;
     out('cp5', wrap(
-      pov ? row('flag-red', `${fLabel} Poverty Rate ? Baseline`, `${fmt(getGroupValue(pov, focusRace) ?? 0)}%`) : row('flag-red', `${fLabel} Poverty Rate`, '<span class="out-placeholder">Data not yet available.</span>'),
+      pov ? row('flag-red', `${fLabel} Poverty Rate — Baseline`, `${fmt(getGroupValue(pov, focusRace) ?? 0)}%`) : row('flag-red', `${fLabel} Poverty Rate`, '<span class="out-placeholder">Data not yet available.</span>'),
       inc ? row('flag-red', `${fLabel} Median Household Income`, fmtDollar(incFv)) : row('flag-red', `${fLabel} Median Household Income`, '<span class="out-placeholder">Data not yet available.</span>'),
       incCv != null ? row('', `${cLabel} Median Household Income`, fmtDollar(incCv)) : '',
       inc?.hispanic != null && focusRace !== 'hispanic' && compareRace !== 'hispanic' ? row('', 'Hispanic Median Household Income', fmtDollar(inc.hispanic!)) : '',
@@ -1128,7 +1128,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       unemp
         ? row('flag-red', 'Unemployment Rate', dynCmpStr(unemp))
         : row('flag-red', `${fLabel} Unemployment Rate`, '<span class="out-placeholder">Data not yet available.</span>'),
-      unemp?.rr ? row('flag-red', `Unemployment Ratio (${fLabel}/${cLabel})`, `${fmt(unemp.rr, 2)}x ? HIGH DISPARITY`) : '',
+      unemp?.rr ? row('flag-red', `Unemployment Ratio (${fLabel}/${cLabel})`, `${fmt(unemp.rr, 2)}x — HIGH DISPARITY`) : '',
       unemp ? row('', 'Absolute Gap (Unemployment)', absGap(getGroupValue(unemp, focusRace) ?? 0, getGroupValue(unemp, compareRace), '%')) : '',
       lfpr ? row('', 'Labor Force Participation Rate', dynCmpStr(lfpr)) : '',
       empRatio ? row('', 'Employment-Population Ratio', dynCmpStr(empRatio)) : '',
@@ -1359,7 +1359,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         row('flag-red', `${fLabel} Employment Share (NE govt)`, `${val}%`),
         row('', `${cLabel} Employment Share (NE govt)`, `${white_pct}%`),
         row('flag-red', 'Adverse Impact Ratio', `${ratio.toFixed(4)} (4/5ths threshold: 0.8000)`),
-        row('flag-red', '4/5ths Rule Violation?', `<span style="color:#D54309;font-weight:800">${ratio < 0.8 ? 'YES ? Ratio is ' + (ratio * 100).toFixed(1) + '% ? below 80% threshold' : 'No violation detected'}</span>`),
+        row('flag-red', '4/5ths Rule Violation?', `<span style="color:#D54309;font-weight:800">${ratio < 0.8 ? 'YES — Ratio is ' + (ratio * 100).toFixed(1) + '% — below 80% threshold' : 'No violation detected'}</span>`),
         cite('Source: EEO-4 PUF 2023 (NE state/local govt); EEOC Uniform Guidelines on Employee Selection Procedures.'),
       ));
     } else if (ptype === 'Juvenile Justice') {
@@ -1377,7 +1377,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       out('cl1', wrap(
         row('flag-red', `${fLabel} Homeless Representation Ratio`, `${fmt(getGroupValue(homeless, focusRace) ?? 0)}`),
         getGroupValue(homeless, compareRace) != null && focusRace !== compareRace ? row('', `${cLabel} Homeless Representation Ratio`, `${fmt(getGroupValue(homeless, compareRace)!)}`) : '',
-        row('flag-red', 'Disparate Impact Ratio', `${fmt(homeless.rr, 2)}x ? HIGH DISPARITY`),
+        row('flag-red', 'Disparate Impact Ratio', `${fmt(homeless.rr, 2)}x — HIGH DISPARITY`),
         cite('Source: HUD PIT Count 2024; ACS 2019-2023 Black population estimate.'),
       ));
     }
@@ -1433,9 +1433,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       alice
         ? row('flag-red', 'Poverty Rate', dynCmpStr(alice))
         : row('flag-red', 'Financial Hardship', '<span class="out-placeholder">Data not yet available.</span>'),
-      row('flag-red', `Renter Cost Burden ? ${fLabel} 30%+`, `${focusRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : (focusRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : null) ?? 'N/A'}% of ${fLabel} renters — ACS 2019-2023 NE statewide`),
+      row('flag-red', `Renter Cost Burden — ${fLabel} 30%+`, `${focusRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : (focusRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : null) ?? 'N/A'}% of ${fLabel} renters — ACS 2019-2023 NE statewide`),
       row('flag-gold', 'Historical Redlining (HOLC)', `${supplementalData['UP-1'].holc_hazardous_zones} D-grade zones in Omaha/Lincoln (1935-37)`),
-      row('flag-red', `Fair Housing Violation Risk ? ZIP ${zip}`, '<span style="color:#D54309;font-weight:800">HIGH ? multiple FHA protected-class indicators present</span>'),
+      row('flag-red', `Fair Housing Violation Risk — ZIP ${zip}`, '<span style="color:#D54309;font-weight:800">HIGH — multiple FHA protected-class indicators present</span>'),
       cite('Source: ACS 2019-2023; HMDA 2024; ACS Poverty Data 2019-2023; HOLC Mapping Inequality. Consult HUD FHEO for formal investigation.'),
     ));
   }
@@ -1833,10 +1833,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     out('dm1', wrap(
       row('', `Nebraska ${fLabel} Population`, `~${supplementalData['GW-1'].ne_black_total_pop.toLocaleString()} residents (${popSharePct} of state)`),
       popShare ? row('', 'Population Share by Race', dynCmpStr(popShare)) : '',
-      row('', `${fLabel} Population ? Metro Omaha`, `~${supplementalData['GW-1'].ne_black_urban_pop.toLocaleString()} (largest concentration; Douglas + Sarpy counties)`),
-      pov ? row('flag-red', `${fLabel} Poverty Rate`, `${dynCmpStr(pov)}${pov.rr ? ` ? ${fmt(pov.rr, 1)}x rate ratio` : ''}`) : row('flag-red', 'Poverty Rate', '<span class="out-placeholder">Data not yet available.</span>'),
-      inc ? row('flag-red', `${fLabel} Median Household Income`, `${fmtDollar(getGroupValue(inc, focusRace) ?? 0)}${getGroupValue(inc, compareRace) != null ? ` ? vs ${fmtDollar(getGroupValue(inc, compareRace)!)} ${cLabel} (${((inc.rr ?? 1) * 100).toFixed(0)}\xA2 per ${cLabel} dollar)` : ''}`) : '',
-      popGrowth ? row('', 'Population Growth Rate by Race', dynCmpStr(popGrowth)) : row('', `${fLabel} Population Growth (2010?2020)`, 'Approx. +12% ? driven by refugee resettlement and domestic migration'),
+      row('', `${fLabel} Population — Metro Omaha`, `~${supplementalData['GW-1'].ne_black_urban_pop.toLocaleString()} (largest concentration; Douglas + Sarpy counties)`),
+      pov ? row('flag-red', `${fLabel} Poverty Rate`, `${dynCmpStr(pov)}${pov.rr ? ` — ${fmt(pov.rr, 1)}x rate ratio` : ''}`) : row('flag-red', 'Poverty Rate', '<span class="out-placeholder">Data not yet available.</span>'),
+      inc ? row('flag-red', `${fLabel} Median Household Income`, `${fmtDollar(getGroupValue(inc, focusRace) ?? 0)}${getGroupValue(inc, compareRace) != null ? ` — vs ${fmtDollar(getGroupValue(inc, compareRace)!)} ${cLabel} (${((inc.rr ?? 1) * 100).toFixed(0)}\xA2 per ${cLabel} dollar)` : ''}`) : '',
+      popGrowth ? row('', 'Population Growth Rate by Race', dynCmpStr(popGrowth)) : row('', `${fLabel} Population Growth (2010–2020)`, 'Approx. +12% — driven by refugee resettlement and domestic migration'),
       row('', 'Primary Counties', 'Douglas (Omaha), Lancaster (Lincoln), Sarpy, Hall, Dakota'),
       cite('Source: ACS 5-year 2019-2023 (B02001, B17001, S1901); DEM/SS domain indicators (geo_indicators).'),
     ));
@@ -2550,7 +2550,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
                                 const rr = r.rate / refRate;
                                 return (
                                   <span key={r.race_group} style={{ color: rd > 0 ? '#D54309' : rd < 0 ? '#00A91C' : 'var(--g-ink-light)' }}>
-                                    <strong>{r.race_group}:</strong> RD {rd >= 0 ? '+' : ''}{rd.toFixed(1)}{cfg.unit} ? RR {rr.toFixed(2)}x
+                                    <strong>{r.race_group}:</strong> RD {rd >= 0 ? '+' : ''}{rd.toFixed(1)}{cfg.unit} &#x2014; RR {rr.toFixed(2)}x
                                   </span>
                                 );
                               })}
