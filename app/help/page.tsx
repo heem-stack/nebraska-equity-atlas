@@ -53,7 +53,7 @@ export default function HelpPage() {
   return (
     <main>
       <JsonLd data={helpBreadcrumbLd} />
-      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Help' }]} />
+      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Help Center' }]} />
       <header className="page-header">
         <div className="page-header__inner">
           <h1>Help Center</h1>

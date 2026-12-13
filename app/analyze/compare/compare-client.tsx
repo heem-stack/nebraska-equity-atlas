@@ -55,6 +55,29 @@ function normalizeRaceCode(r: string): string {
   return r.toLowerCase();
 }
 
+function detectOutliers(values: { race: string; value: number | null }[]): Set<string> {
+  const nums = values.filter((v) => v.value != null).map((v) => v.value as number);
+  if (nums.length < 3) return new Set();
+  const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+  const sd = Math.sqrt(nums.reduce((a, b) => a + (b - mean) ** 2, 0) / nums.length);
+  return new Set(
+    values.filter((v) => v.value != null && Math.abs((v.value as number) - mean) > 2 * sd).map((v) => v.race)
+  );
+}
+
+function triggerCsvDownload(rows: { race: string; a: number | null; b: number | null }[], label: string, nameA: string, nameB: string) {
+  const header = ['Race', nameA, nameB].join(',');
+  const lines = rows.map((r) => [r.race, r.a ?? '', r.b ?? ''].join(','));
+  const csv = [header, ...lines].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `compare_${label.replace(/\s+/g, '_').toLowerCase()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export default function CompareClient({ data, geoNames = {} }: Props) {
   const [geoA, setGeoA] = useState('');
   const [geoB, setGeoB] = useState('');
@@ -106,6 +129,9 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
   const valuesA = useMemo(() => buildValues(geoA), [geoA, selectedIndicator, data]);
   const valuesB = useMemo(() => buildValues(geoB), [geoB, selectedIndicator, data]);
   const indicatorLabel = indicators.find((i) => i.value === selectedIndicator)?.label ?? selectedIndicator;
+  const outliersA = useMemo(() => detectOutliers(valuesA), [valuesA]);
+  const outliersB = useMemo(() => detectOutliers(valuesB), [valuesB]);
+  const hasOutliers = outliersA.size > 0 || outliersB.size > 0;
 
   return (
     <div className="container" style={{ padding: 'var(--space-6) var(--space-4)' }}>
@@ -158,24 +184,48 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
 
       {/* Charts side by side */}
       {selectedIndicator && (geoA || geoB) ? (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', flexWrap: 'wrap' }}>
-          <div>
-            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>
-              {geoA ? getGeoName(geoA) : '(none selected)'}
-            </h3>
-            {geoA && valuesA.length > 0
-              ? <RaceComparisonChart values={valuesA} indicatorLabel={indicatorLabel} />
-              : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
+        <>
+          {hasOutliers && (
+            <div style={{ background: '#fff8e1', border: '1px solid #f0b429', borderRadius: 4, padding: '0.5rem 0.75rem', marginBottom: '0.75rem', fontSize: 12, color: '#6b4c00' }}>
+              ⚠ One or more race/ethnicity values are statistical outliers (&gt;2 SD from group mean) and may reflect small sample sizes or suppression artifacts. Interpret with caution.
+            </div>
+          )}
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.5rem' }}>
+            <button
+              type="button"
+              onClick={() => {
+                const races = Array.from(new Set([...valuesA.map((v) => v.race), ...valuesB.map((v) => v.race)]));
+                const rows = races.map((race) => ({
+                  race: race === 'ne_state_avg' ? 'Total' : (RACE_LABELS[race] ?? race),
+                  a: valuesA.find((v) => v.race === race)?.value ?? null,
+                  b: valuesB.find((v) => v.race === race)?.value ?? null,
+                }));
+                triggerCsvDownload(rows, indicatorLabel, getGeoName(geoA) || 'Geo A', getGeoName(geoB) || 'Geo B');
+              }}
+              style={{ fontSize: 12, padding: '4px 10px', border: '1px solid #c9d2dc', borderRadius: 4, background: '#fff', cursor: 'pointer' }}
+            >
+              ↓ Export CSV
+            </button>
           </div>
-          <div>
-            <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>
-              {geoB ? getGeoName(geoB) : '(none selected)'}
-            </h3>
-            {geoB && valuesB.length > 0
-              ? <RaceComparisonChart values={valuesB} indicatorLabel={indicatorLabel} />
-              : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', flexWrap: 'wrap' }}>
+            <div>
+              <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>
+                {geoA ? getGeoName(geoA) : '(none selected)'}
+              </h3>
+              {geoA && valuesA.length > 0
+                ? <RaceComparisonChart values={valuesA} indicatorLabel={indicatorLabel} />
+                : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
+            </div>
+            <div>
+              <h3 style={{ marginBottom: '0.5rem', fontSize: '0.95rem' }}>
+                {geoB ? getGeoName(geoB) : '(none selected)'}
+              </h3>
+              {geoB && valuesB.length > 0
+                ? <RaceComparisonChart values={valuesB} indicatorLabel={indicatorLabel} />
+                : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
+            </div>
           </div>
-        </div>
+        </>
       ) : (
         <p style={{ color: '#71767a', fontSize: 13 }}>
           Select an indicator and at least one geography to view the comparison.

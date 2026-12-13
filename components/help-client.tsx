@@ -154,6 +154,18 @@ export default function HelpClient({ stats }: HelpClientProps) {
 
   return (
     <div className="container help-container">
+      {/* Get Started CTA */}
+      <div style={{ background: 'var(--g-blue-dark, #1a4480)', borderRadius: 'var(--radius-md, 8px)', padding: '1.5rem 2rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+        <div>
+          <div style={{ color: '#fff', fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.25rem' }}>Ready to explore Nebraska equity data?</div>
+          <div style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>Search by ZIP code, compare geographies, or build a grant needs statement.</div>
+        </div>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <a href="/analyze" className="btn" style={{ background: '#fff', color: '#1a4480', fontWeight: 600, fontSize: '0.9rem', padding: '0.5rem 1.25rem', borderRadius: 4, textDecoration: 'none' }}>Explore Data →</a>
+          <a href="/grant-builder" className="btn" style={{ background: 'transparent', color: '#fff', fontWeight: 600, fontSize: '0.9rem', padding: '0.5rem 1.25rem', borderRadius: 4, border: '1px solid rgba(255,255,255,0.6)', textDecoration: 'none' }}>Grant Builder →</a>
+        </div>
+      </div>
+
       {/* Search bar */}
       <div className="help-search-wrap">
         <input
@@ -302,11 +314,29 @@ export default function HelpClient({ stats }: HelpClientProps) {
               weighted — each contributes equally to the domain composite.
             </p>
           </div>
+          <div className="help-method-card">
+            <h3>HUD / CHAS Housing Data</h3>
+            <p>
+              Housing affordability and cost-burden indicators from the U.S. Department of Housing and Urban
+              Development (HUD) Comprehensive Housing Affordability Strategy (CHAS) dataset, derived from ACS
+              microdata. Covers renter cost-burden, owner cost-burden, and overcrowding by race and income.
+              QCT (Qualified Census Tract) eligibility is determined from HUD&apos;s annual QCT list.
+            </p>
+          </div>
         </div>
         <p className="help-methodology-contact">
           Questions about methodology or data?{' '}
           <a href="mailto:info@pprpinnovations.com">Contact PPRP Innovations</a>.
         </p>
+      </section>
+
+      {/* Feedback section */}
+      <section style={{ background: 'var(--g-bg-light, #f8f9fa)', borderRadius: 'var(--radius-md, 8px)', padding: '1.5rem 2rem', marginTop: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+        <div>
+          <div style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.25rem' }}>Have feedback or found an issue?</div>
+          <div style={{ fontSize: '0.88rem', color: 'var(--g-ink-light, #555)' }}>Report missing data, incorrect values, or feature requests to the PPRP Innovations team.</div>
+        </div>
+        <a href="mailto:info@pprpinnovations.com?subject=Nebraska Equity Atlas Feedback" style={{ background: 'var(--g-blue-dark, #1a4480)', color: '#fff', fontWeight: 600, fontSize: '0.9rem', padding: '0.6rem 1.25rem', borderRadius: 4, textDecoration: 'none', whiteSpace: 'nowrap' }}>Send Feedback</a>
       </section>
     </div>
   );

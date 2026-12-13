@@ -663,6 +663,35 @@ export default function GrantBuilderClient({
     showToast('Needs statement generated from Nebraska equity data.');
   }
 
+  function handleExportCsv() {
+    const prog = GRANT_PROGRAMS.find((p) => p.key === program)?.label ?? 'Grant';
+    const loc = resolvedCity ? `${resolvedCity} (${resolvedZip})` : resolvedZip || 'Nebraska';
+    const rows: string[][] = [
+      ['Indicator', 'Black/AA Value', 'White (NH) Value', 'Rate Ratio', 'Vintage', 'Source'],
+    ];
+    for (const g of topGaps) {
+      rows.push([
+        `"${g.label}"`,
+        g.black != null ? String(g.black.toFixed(2)) : '',
+        g.white != null ? String(g.white.toFixed(2)) : '',
+        g.rate_ratio != null ? String(g.rate_ratio.toFixed(3)) : '',
+        g.vintage ?? 'ACS 2019–2023',
+        g.domain ?? '',
+      ]);
+    }
+    const csvLines = rows.map((r) => r.join(','));
+    csvLines.unshift(`# ${prog} — Equity Gaps — ${loc}`);
+    csvLines.unshift('# Nebraska Equity Atlas (neequityatlas.com)');
+    const blob = new Blob([csvLines.join('\n')], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `equity-gaps-${resolvedZip || 'nebraska'}-${program}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Downloading equity gaps CSV…');
+  }
+
   async function handleExportDocx() {
     setExporting(true);
     try {
@@ -1601,21 +1630,22 @@ export default function GrantBuilderClient({
                   )}
                   {exportFormats.xlsx && (
                     <button
-                      disabled
-                      title="Excel export coming soon"
+                      onClick={handleExportCsv}
+                      disabled={topGaps.length === 0}
+                      title={topGaps.length === 0 ? 'Generate needs statement first to export data' : 'Download equity gaps as CSV'}
                       style={{
                         padding: '8px 16px',
                         fontSize: '13px',
                         fontWeight: 700,
-                        background: '#71767A',
+                        background: topGaps.length === 0 ? '#71767A' : '#005EA2',
                         color: '#fff',
                         border: 'none',
                         borderRadius: '4px',
-                        cursor: 'not-allowed',
+                        cursor: topGaps.length === 0 ? 'not-allowed' : 'pointer',
                         fontFamily: 'inherit',
                       }}
                     >
-                      Excel export — coming soon
+                      ⬇ Download CSV
                     </button>
                   )}
                   {exportFormats.pdf && (
