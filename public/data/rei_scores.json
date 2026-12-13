@@ -20760,19 +20760,30 @@
   {
     "geo_id": "Ainsworth",
     "geo_type": "city",
-    "rei": 69.43,
-    "n_domains": 2,
+    "rei": 71.37,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 9.68,
+      "economics": 29.98,
+      "education": 2.69,
+      "housing": 30.4,
       "social_justice": 51.46
     },
     "race_disparity": {
-      "white": 96.1,
-      "hispanic": 42.76
+      "hispanic": 41.76,
+      "white": 92.66,
+      "aian": 91.94
     },
     "domains": {
       "economics": {
-        "iod": 9.68,
+        "iod": 29.98,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 2.69,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 30.4,
         "n_indicators": 1
       },
       "social_justice": {
@@ -20784,23 +20795,34 @@
   {
     "geo_id": "Albion",
     "geo_type": "city",
-    "rei": 72.66,
-    "n_domains": 2,
+    "rei": 75.14,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.12,
-      "social_justice": 52.56
+      "economics": 32.67,
+      "education": 0.78,
+      "housing": 22.62,
+      "social_justice": 43.36
     },
     "race_disparity": {
-      "white": 89.73,
-      "hispanic": 13.29
+      "white": 96.27,
+      "aian": 95.46,
+      "hispanic": 15.15
     },
     "domains": {
       "economics": {
-        "iod": 2.12,
+        "iod": 32.67,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.78,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 22.62,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 52.56,
+        "iod": 43.36,
         "n_indicators": 1
       }
     }
@@ -20808,24 +20830,36 @@
   {
     "geo_id": "Alliance",
     "geo_type": "city",
-    "rei": 70.16,
-    "n_domains": 2,
+    "rei": 61.91,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 9.75,
-      "social_justice": 49.93
+      "economics": 45.57,
+      "education": 40.12,
+      "housing": 33.33,
+      "social_justice": 33.33
     },
     "race_disparity": {
-      "white": 99.46,
-      "hispanic": 65.9,
+      "hispanic": 69.54,
+      "white": 100.0,
+      "aian": 99.81,
+      "asian": 0.0,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 9.75,
+        "iod": 45.57,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 40.12,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 33.33,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 49.93,
+        "iod": 33.33,
         "n_indicators": 1
       }
     }
@@ -20833,19 +20867,30 @@
   {
     "geo_id": "Alma",
     "geo_type": "city",
-    "rei": 70.36,
-    "n_domains": 2,
+    "rei": 85.11,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 8.61,
+      "economics": 7.58,
+      "education": 1.3,
+      "housing": 0.0,
       "social_justice": 50.68
     },
     "race_disparity": {
-      "white": 95.02,
+      "white": 97.25,
+      "aian": 95.7,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 8.61,
+        "iod": 7.58,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.3,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -20857,19 +20902,31 @@
   {
     "geo_id": "Arlington",
     "geo_type": "city",
-    "rei": 59.3,
-    "n_domains": 2,
+    "rei": 59.22,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 22.91,
+      "economics": 53.51,
+      "education": 50.0,
+      "housing": 1.13,
       "social_justice": 58.5
     },
     "race_disparity": {
-      "white": 80.04,
-      "hispanic": 0.0
+      "white": 86.44,
+      "aian": 92.91,
+      "asian": 33.33,
+      "hispanic": 25.0
     },
     "domains": {
       "economics": {
-        "iod": 22.91,
+        "iod": 53.51,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 50.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.13,
         "n_indicators": 1
       },
       "social_justice": {
@@ -20881,19 +20938,31 @@
   {
     "geo_id": "Ashland",
     "geo_type": "city",
-    "rei": 59.77,
-    "n_domains": 2,
+    "rei": 64.39,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 26.7,
+      "economics": 47.03,
+      "education": 25.82,
+      "housing": 15.82,
       "social_justice": 53.75
     },
     "race_disparity": {
-      "white": 96.21,
-      "hispanic": 23.35
+      "hispanic": 16.68,
+      "white": 95.45,
+      "aian": 95.46,
+      "asian": 65.57
     },
     "domains": {
       "economics": {
-        "iod": 26.7,
+        "iod": 47.03,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 25.82,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 15.82,
         "n_indicators": 1
       },
       "social_justice": {
@@ -20905,23 +20974,34 @@
   {
     "geo_id": "Atkinson",
     "geo_type": "city",
-    "rei": 72.72,
-    "n_domains": 2,
+    "rei": 83.56,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.72,
-      "social_justice": 51.85
+      "economics": 15.74,
+      "education": 0.02,
+      "housing": 0.0,
+      "social_justice": 50.0
     },
     "race_disparity": {
-      "white": 96.79,
+      "white": 95.27,
+      "aian": 92.13,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 2.72,
+        "iod": 15.74,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.02,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 51.85,
+        "iod": 50.0,
         "n_indicators": 1
       }
     }
@@ -20929,23 +21009,35 @@
   {
     "geo_id": "Auburn",
     "geo_type": "city",
-    "rei": 66.83,
-    "n_domains": 2,
+    "rei": 72.48,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 34.09,
-      "social_justice": 32.26
+      "economics": 36.35,
+      "education": 39.35,
+      "housing": 31.46,
+      "social_justice": 2.92
     },
     "race_disparity": {
-      "white": 97.02,
-      "hispanic": 36.64
+      "hispanic": 36.03,
+      "white": 97.42,
+      "aian": 97.79,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 34.09,
+        "iod": 36.35,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 39.35,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 31.46,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 32.26,
+        "iod": 2.92,
         "n_indicators": 1
       }
     }
@@ -20953,24 +21045,35 @@
   {
     "geo_id": "Aurora",
     "geo_type": "city",
-    "rei": 62.66,
-    "n_domains": 2,
+    "rei": 73.22,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.13,
-      "social_justice": 71.55
+      "economics": 30.35,
+      "education": 9.98,
+      "housing": 7.66,
+      "social_justice": 59.14
     },
     "race_disparity": {
-      "white": 79.83,
-      "black": 0.0,
-      "hispanic": 22.57
+      "white": 97.78,
+      "aian": 96.32,
+      "hispanic": 42.6,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 3.13,
+        "iod": 30.35,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 9.98,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 7.66,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 71.55,
+        "iod": 59.14,
         "n_indicators": 1
       }
     }
@@ -20978,23 +21081,34 @@
   {
     "geo_id": "Battle Creek",
     "geo_type": "city",
-    "rei": 78.56,
-    "n_domains": 2,
+    "rei": 87.3,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.08,
-      "social_justice": 42.81
+      "economics": 6.2,
+      "education": 4.31,
+      "housing": 0.0,
+      "social_justice": 40.31
     },
     "race_disparity": {
-      "white": 97.46,
+      "white": 97.28,
+      "aian": 95.46,
       "hispanic": 19.38
     },
     "domains": {
       "economics": {
-        "iod": 0.08,
+        "iod": 6.2,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 4.31,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 42.81,
+        "iod": 40.31,
         "n_indicators": 1
       }
     }
@@ -21002,23 +21116,34 @@
   {
     "geo_id": "Bayard",
     "geo_type": "city",
-    "rei": 84.19,
-    "n_domains": 2,
+    "rei": 84.23,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 15.36,
-      "social_justice": 16.26
+      "economics": 14.27,
+      "education": 33.33,
+      "housing": 1.94,
+      "social_justice": 13.55
     },
     "race_disparity": {
-      "white": 95.86,
-      "hispanic": 72.52
+      "hispanic": 67.84,
+      "white": 98.8,
+      "aian": 87.5
     },
     "domains": {
       "economics": {
-        "iod": 15.36,
+        "iod": 14.27,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.33,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.94,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 16.26,
+        "iod": 13.55,
         "n_indicators": 1
       }
     }
@@ -21026,24 +21151,36 @@
   {
     "geo_id": "Beatrice",
     "geo_type": "city",
-    "rei": 81.97,
-    "n_domains": 2,
+    "rei": 65.12,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.8,
-      "social_justice": 33.26
+      "economics": 53.1,
+      "education": 30.19,
+      "housing": 24.55,
+      "social_justice": 31.7
     },
     "race_disparity": {
-      "white": 96.26,
-      "black": 42.93,
-      "hispanic": 61.98
+      "white": 97.6,
+      "aian": 97.79,
+      "asian": 62.22,
+      "black": 10.73,
+      "hispanic": 50.41
     },
     "domains": {
       "economics": {
-        "iod": 2.8,
+        "iod": 53.1,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 30.19,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 24.55,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 33.26,
+        "iod": 31.7,
         "n_indicators": 1
       }
     }
@@ -21051,25 +21188,36 @@
   {
     "geo_id": "Bellevue",
     "geo_type": "city",
-    "rei": 82.36,
-    "n_domains": 2,
+    "rei": 85.63,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 10.9,
-      "social_justice": 24.39
+      "economics": 20.83,
+      "education": 9.03,
+      "housing": 10.43,
+      "social_justice": 17.2
     },
     "race_disparity": {
-      "black": 92.61,
-      "white": 87.51,
-      "hispanic": 76.86,
-      "asian": 69.27
+      "asian": 63.64,
+      "black": 91.48,
+      "hispanic": 70.35,
+      "white": 100.0,
+      "aian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 10.9,
+        "iod": 20.83,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 9.03,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 10.43,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 24.39,
+        "iod": 17.2,
         "n_indicators": 1
       }
     }
@@ -21077,23 +21225,34 @@
   {
     "geo_id": "Bennet",
     "geo_type": "city",
-    "rei": 73.52,
-    "n_domains": 2,
+    "rei": 87.59,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.61,
-      "social_justice": 50.36
+      "economics": 5.82,
+      "education": 0.0,
+      "housing": 0.0,
+      "social_justice": 43.8
     },
     "race_disparity": {
-      "white": 92.13,
+      "white": 98.08,
+      "aian": 97.39,
       "hispanic": 12.4
     },
     "domains": {
       "economics": {
-        "iod": 2.61,
+        "iod": 5.82,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 50.36,
+        "iod": 43.8,
         "n_indicators": 1
       }
     }
@@ -21101,24 +21260,35 @@
   {
     "geo_id": "Bennington",
     "geo_type": "city",
-    "rei": 71.03,
-    "n_domains": 2,
+    "rei": 85.53,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.77,
-      "social_justice": 57.17
+      "economics": 1.79,
+      "education": 1.2,
+      "housing": 0.02,
+      "social_justice": 54.88
     },
     "race_disparity": {
-      "white": 96.18,
+      "white": 99.19,
+      "aian": 98.75,
       "black": 0.0,
       "hispanic": 35.37
     },
     "domains": {
       "economics": {
-        "iod": 0.77,
+        "iod": 1.79,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.2,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.02,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 57.17,
+        "iod": 54.88,
         "n_indicators": 1
       }
     }
@@ -21126,24 +21296,35 @@
   {
     "geo_id": "Blair",
     "geo_type": "city",
-    "rei": 52.55,
-    "n_domains": 2,
+    "rei": 58.12,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 26.26,
-      "social_justice": 68.64
+      "economics": 36.96,
+      "education": 38.9,
+      "housing": 25.0,
+      "social_justice": 66.67
     },
     "race_disparity": {
-      "white": 96.97,
-      "hispanic": 23.82,
+      "hispanic": 48.88,
+      "white": 97.68,
+      "aian": 96.6,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 26.26,
+        "iod": 36.96,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 38.9,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 25.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 68.64,
+        "iod": 66.67,
         "n_indicators": 1
       }
     }
@@ -21151,23 +21332,34 @@
   {
     "geo_id": "Bridgeport",
     "geo_type": "city",
-    "rei": 61.12,
-    "n_domains": 2,
+    "rei": 74.58,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 32.27,
-      "social_justice": 45.48
+      "economics": 28.85,
+      "education": 29.11,
+      "housing": 12.67,
+      "social_justice": 31.05
     },
     "race_disparity": {
-      "white": 84.15,
-      "hispanic": 38.11
+      "hispanic": 38.25,
+      "white": 100.0,
+      "aian": 92.36
     },
     "domains": {
       "economics": {
-        "iod": 32.27,
+        "iod": 28.85,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 29.11,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 12.67,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 45.48,
+        "iod": 31.05,
         "n_indicators": 1
       }
     }
@@ -21175,24 +21367,35 @@
   {
     "geo_id": "Broken Bow",
     "geo_type": "city",
-    "rei": 75.94,
-    "n_domains": 2,
+    "rei": 65.05,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 21.02,
-      "social_justice": 27.09
+      "economics": 41.25,
+      "education": 50.0,
+      "housing": 25.08,
+      "social_justice": 23.47
     },
     "race_disparity": {
-      "black": 84.98,
-      "white": 90.18,
-      "hispanic": 52.67
+      "black": 53.99,
+      "hispanic": 21.07,
+      "white": 96.12,
+      "aian": 94.88
     },
     "domains": {
       "economics": {
-        "iod": 21.02,
+        "iod": 41.25,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 50.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 25.08,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 27.09,
+        "iod": 23.47,
         "n_indicators": 1
       }
     }
@@ -21200,19 +21403,30 @@
   {
     "geo_id": "Cairo",
     "geo_type": "city",
-    "rei": 65.06,
-    "n_domains": 2,
+    "rei": 78.62,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 11.6,
+      "economics": 10.12,
+      "education": 0.0,
+      "housing": 17.12,
       "social_justice": 58.28
     },
     "race_disparity": {
-      "white": 86.94,
-      "hispanic": 43.18
+      "hispanic": 48.03,
+      "white": 92.95,
+      "aian": 94.26
     },
     "domains": {
       "economics": {
-        "iod": 11.6,
+        "iod": 10.12,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 17.12,
         "n_indicators": 1
       },
       "social_justice": {
@@ -21224,23 +21438,34 @@
   {
     "geo_id": "Cambridge",
     "geo_type": "city",
-    "rei": 96.75,
-    "n_domains": 2,
+    "rei": 99.29,
+    "n_domains": 4,
     "domain_scores": {
       "economics": 1.46,
-      "social_justice": 5.04
+      "education": 0.0,
+      "housing": 0.1,
+      "social_justice": 1.29
     },
     "race_disparity": {
-      "white": 95.53,
-      "hispanic": 97.42
+      "white": 99.56,
+      "aian": 100.0,
+      "hispanic": 99.14
     },
     "domains": {
       "economics": {
         "iod": 1.46,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.1,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 5.04,
+        "iod": 1.29,
         "n_indicators": 1
       }
     }
@@ -21248,19 +21473,31 @@
   {
     "geo_id": "Central City",
     "geo_type": "city",
-    "rei": 74.34,
-    "n_domains": 2,
+    "rei": 74.98,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.24,
+      "economics": 0.0,
+      "education": 25.0,
+      "housing": 25.0,
       "social_justice": 50.08
     },
     "race_disparity": {
-      "white": 99.3,
-      "hispanic": 0.0
+      "white": 99.96,
+      "aian": 100.0,
+      "asian": 50.0,
+      "hispanic": 33.33
     },
     "domains": {
       "economics": {
-        "iod": 1.24,
+        "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 25.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 25.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -21272,24 +21509,35 @@
   {
     "geo_id": "Ceresco",
     "geo_type": "city",
-    "rei": 67.51,
-    "n_domains": 2,
+    "rei": 69.34,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.64,
-      "social_justice": 57.34
+      "economics": 27.37,
+      "education": 30.69,
+      "housing": 10.05,
+      "social_justice": 54.53
     },
     "race_disparity": {
-      "white": 94.55,
-      "hispanic": 61.8,
+      "hispanic": 44.02,
+      "white": 95.51,
+      "aian": 93.23,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 7.64,
+        "iod": 27.37,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 30.69,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 10.05,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 57.34,
+        "iod": 54.53,
         "n_indicators": 1
       }
     }
@@ -21297,24 +21545,36 @@
   {
     "geo_id": "Chadron",
     "geo_type": "city",
-    "rei": 85.45,
-    "n_domains": 2,
+    "rei": 60.02,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.86,
-      "social_justice": 25.23
+      "economics": 48.81,
+      "education": 37.54,
+      "housing": 50.0,
+      "social_justice": 23.59
     },
     "race_disparity": {
-      "white": 95.61,
-      "black": 30.11,
-      "hispanic": 99.13
+      "white": 97.27,
+      "aian": 96.31,
+      "asian": 43.94,
+      "black": 10.6,
+      "hispanic": 33.04
     },
     "domains": {
       "economics": {
-        "iod": 3.86,
+        "iod": 48.81,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 37.54,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 50.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 25.23,
+        "iod": 23.59,
         "n_indicators": 1
       }
     }
@@ -21322,24 +21582,36 @@
   {
     "geo_id": "Chalco CDP",
     "geo_type": "city",
-    "rei": 69.17,
-    "n_domains": 2,
+    "rei": 61.46,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 5.55,
-      "social_justice": 56.1
+      "economics": 56.39,
+      "education": 20.0,
+      "housing": 31.23,
+      "social_justice": 46.54
     },
     "race_disparity": {
-      "white": 83.81,
-      "hispanic": 73.29,
-      "black": 6.4
+      "hispanic": 70.44,
+      "white": 80.0,
+      "aian": 100.0,
+      "asian": 16.97,
+      "black": 26.6
     },
     "domains": {
       "economics": {
-        "iod": 5.55,
+        "iod": 56.39,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 20.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 31.23,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 56.1,
+        "iod": 46.54,
         "n_indicators": 1
       }
     }
@@ -21347,24 +21619,36 @@
   {
     "geo_id": "Columbus",
     "geo_type": "city",
-    "rei": 66.78,
-    "n_domains": 2,
+    "rei": 78.8,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 16.53,
-      "social_justice": 49.9
+      "economics": 22.79,
+      "education": 12.36,
+      "housing": 31.16,
+      "social_justice": 18.5
     },
     "race_disparity": {
-      "black": 55.09,
-      "white": 75.96,
-      "hispanic": 69.31
+      "black": 60.0,
+      "hispanic": 59.69,
+      "white": 100.0,
+      "aian": 100.0,
+      "asian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 16.53,
+        "iod": 22.79,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 12.36,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 31.16,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 49.9,
+        "iod": 18.5,
         "n_indicators": 1
       }
     }
@@ -21372,24 +21656,36 @@
   {
     "geo_id": "Cozad",
     "geo_type": "city",
-    "rei": 73.9,
-    "n_domains": 2,
+    "rei": 64.85,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.03,
-      "social_justice": 51.17
+      "economics": 36.52,
+      "education": 50.8,
+      "housing": 3.47,
+      "social_justice": 49.8
     },
     "race_disparity": {
-      "white": 97.43,
-      "black": 0.0,
-      "hispanic": 50.61
+      "white": 100.0,
+      "aian": 99.71,
+      "black": 5.8,
+      "hispanic": 45.89,
+      "asian": 50.0
     },
     "domains": {
       "economics": {
-        "iod": 1.03,
+        "iod": 36.52,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 50.8,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 3.47,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 51.17,
+        "iod": 49.8,
         "n_indicators": 1
       }
     }
@@ -21397,24 +21693,35 @@
   {
     "geo_id": "Creighton",
     "geo_type": "city",
-    "rei": 65.78,
-    "n_domains": 2,
+    "rei": 67.05,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 5.2,
-      "social_justice": 63.25
+      "economics": 68.4,
+      "education": 0.0,
+      "housing": 0.46,
+      "social_justice": 62.95
     },
     "race_disparity": {
-      "white": 96.95,
+      "white": 78.87,
+      "aian": 66.51,
       "black": 0.0,
       "hispanic": 11.14
     },
     "domains": {
       "economics": {
-        "iod": 5.2,
+        "iod": 68.4,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.46,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 63.25,
+        "iod": 62.95,
         "n_indicators": 1
       }
     }
@@ -21422,24 +21729,36 @@
   {
     "geo_id": "Crete",
     "geo_type": "city",
-    "rei": 71.2,
-    "n_domains": 2,
+    "rei": 82.06,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.59,
-      "social_justice": 50.0
+      "economics": 38.76,
+      "education": 18.72,
+      "housing": 3.44,
+      "social_justice": 10.82
     },
     "race_disparity": {
-      "white": 77.28,
-      "hispanic": 82.25,
-      "black": 15.73
+      "hispanic": 73.49,
+      "white": 93.6,
+      "aian": 87.69,
+      "asian": 63.43,
+      "black": 66.67
     },
     "domains": {
       "economics": {
-        "iod": 7.59,
+        "iod": 38.76,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 18.72,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 3.44,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 50.0,
+        "iod": 10.82,
         "n_indicators": 1
       }
     }
@@ -21447,24 +21766,36 @@
   {
     "geo_id": "Dakota City",
     "geo_type": "city",
-    "rei": 69.77,
-    "n_domains": 2,
+    "rei": 75.11,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 17.61,
-      "social_justice": 42.85
+      "economics": 27.71,
+      "education": 36.04,
+      "housing": 1.07,
+      "social_justice": 34.75
     },
     "race_disparity": {
-      "white": 82.83,
-      "hispanic": 75.36,
+      "hispanic": 90.58,
+      "white": 87.9,
+      "aian": 89.98,
+      "asian": 0.0,
       "black": 19.82
     },
     "domains": {
       "economics": {
-        "iod": 17.61,
+        "iod": 27.71,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 36.04,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.07,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 42.85,
+        "iod": 34.75,
         "n_indicators": 1
       }
     }
@@ -21472,23 +21803,34 @@
   {
     "geo_id": "David City",
     "geo_type": "city",
-    "rei": 81.17,
-    "n_domains": 2,
+    "rei": 82.86,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 13.69,
-      "social_justice": 23.96
+      "economics": 27.1,
+      "education": 17.58,
+      "housing": 0.62,
+      "social_justice": 23.25
     },
     "race_disparity": {
-      "white": 98.93,
-      "hispanic": 63.42
+      "hispanic": 60.39,
+      "white": 96.26,
+      "aian": 93.38
     },
     "domains": {
       "economics": {
-        "iod": 13.69,
+        "iod": 27.1,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 17.58,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.62,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 23.96,
+        "iod": 23.25,
         "n_indicators": 1
       }
     }
@@ -21496,24 +21838,35 @@
   {
     "geo_id": "Elm Creek",
     "geo_type": "city",
-    "rei": 35.92,
-    "n_domains": 2,
+    "rei": 70.61,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 45.46,
-      "social_justice": 82.71
+      "economics": 36.8,
+      "education": 1.22,
+      "housing": 16.47,
+      "social_justice": 63.06
     },
     "race_disparity": {
-      "white": 67.06,
-      "hispanic": 13.42,
+      "hispanic": 35.81,
+      "white": 99.27,
+      "aian": 99.45,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 45.46,
+        "iod": 36.8,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.22,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 16.47,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 82.71,
+        "iod": 63.06,
         "n_indicators": 1
       }
     }
@@ -21521,24 +21874,35 @@
   {
     "geo_id": "Fairbury",
     "geo_type": "city",
-    "rei": 73.42,
-    "n_domains": 2,
+    "rei": 75.15,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.69,
-      "social_justice": 51.46
+      "economics": 32.41,
+      "education": 20.49,
+      "housing": 13.18,
+      "social_justice": 33.33
     },
     "race_disparity": {
-      "white": 93.84,
-      "black": 0.0,
-      "hispanic": 56.27
+      "white": 96.53,
+      "aian": 95.91,
+      "hispanic": 49.75,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 1.69,
+        "iod": 32.41,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 20.49,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 13.18,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 51.46,
+        "iod": 33.33,
         "n_indicators": 1
       }
     }
@@ -21546,24 +21910,35 @@
   {
     "geo_id": "Falls City",
     "geo_type": "city",
-    "rei": 71.7,
-    "n_domains": 2,
+    "rei": 90.55,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.72,
-      "social_justice": 52.87
+      "economics": 0.0,
+      "education": 4.34,
+      "housing": 0.0,
+      "social_justice": 33.48
     },
     "race_disparity": {
-      "white": 97.92,
-      "black": 0.0,
-      "hispanic": 41.84
+      "white": 99.05,
+      "aian": 98.54,
+      "hispanic": 100.0,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 3.72,
+        "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 4.34,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 52.87,
+        "iod": 33.48,
         "n_indicators": 1
       }
     }
@@ -21571,24 +21946,35 @@
   {
     "geo_id": "Fort Calhoun",
     "geo_type": "city",
-    "rei": 66.2,
-    "n_domains": 2,
+    "rei": 74.75,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.07,
-      "social_justice": 67.53
+      "economics": 33.25,
+      "education": 1.08,
+      "housing": 0.0,
+      "social_justice": 66.67
     },
     "race_disparity": {
-      "white": 98.66,
-      "black": 0.0,
-      "hispanic": 0.0
+      "white": 95.9,
+      "aian": 95.11,
+      "hispanic": 0.0,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.07,
+        "iod": 33.25,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.08,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 67.53,
+        "iod": 66.67,
         "n_indicators": 1
       }
     }
@@ -21596,24 +21982,36 @@
   {
     "geo_id": "Fremont",
     "geo_type": "city",
-    "rei": 74.5,
-    "n_domains": 2,
+    "rei": 71.56,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 23.97,
-      "social_justice": 27.04
+      "economics": 34.56,
+      "education": 36.54,
+      "housing": 40.0,
+      "social_justice": 2.67
     },
     "race_disparity": {
-      "black": 56.97,
-      "white": 94.48,
-      "hispanic": 72.03
+      "black": 54.82,
+      "hispanic": 73.94,
+      "white": 97.79,
+      "aian": 100.0,
+      "asian": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 23.97,
+        "iod": 34.56,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 36.54,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 40.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 27.04,
+        "iod": 2.67,
         "n_indicators": 1
       }
     }
@@ -21621,19 +22019,30 @@
   {
     "geo_id": "Friend",
     "geo_type": "city",
-    "rei": 72.0,
-    "n_domains": 2,
+    "rei": 79.02,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.35,
+      "economics": 30.14,
+      "education": 0.0,
+      "housing": 0.14,
       "social_justice": 53.64
     },
     "race_disparity": {
-      "white": 95.18,
+      "white": 95.6,
+      "aian": 97.96,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 2.35,
+        "iod": 30.14,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.14,
         "n_indicators": 1
       },
       "social_justice": {
@@ -21645,23 +22054,34 @@
   {
     "geo_id": "Fullerton",
     "geo_type": "city",
-    "rei": 92.62,
-    "n_domains": 2,
+    "rei": 83.87,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.08,
-      "social_justice": 13.67
+      "economics": 14.7,
+      "education": 33.33,
+      "housing": 16.18,
+      "social_justice": 0.32
     },
     "race_disparity": {
-      "white": 98.6,
-      "hispanic": 86.65
+      "hispanic": 55.59,
+      "white": 99.87,
+      "aian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 1.08,
+        "iod": 14.7,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.33,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 16.18,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 13.67,
+        "iod": 0.32,
         "n_indicators": 1
       }
     }
@@ -21669,20 +22089,31 @@
   {
     "geo_id": "Geneva",
     "geo_type": "city",
-    "rei": 77.09,
-    "n_domains": 2,
+    "rei": 81.2,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.3,
+      "economics": 27.17,
+      "education": 1.36,
+      "housing": 8.16,
       "social_justice": 38.52
     },
     "race_disparity": {
-      "white": 98.6,
-      "hispanic": 86.33,
+      "hispanic": 72.44,
+      "white": 95.38,
+      "aian": 93.64,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 7.3,
+        "iod": 27.17,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.36,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 8.16,
         "n_indicators": 1
       },
       "social_justice": {
@@ -21694,24 +22125,36 @@
   {
     "geo_id": "Gering",
     "geo_type": "city",
-    "rei": 73.97,
-    "n_domains": 2,
+    "rei": 75.44,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 13.88,
-      "social_justice": 38.18
+      "economics": 26.72,
+      "education": 44.34,
+      "housing": 2.87,
+      "social_justice": 24.33
     },
     "race_disparity": {
-      "white": 86.19,
-      "hispanic": 74.52,
-      "black": 36.27
+      "hispanic": 87.53,
+      "white": 93.62,
+      "aian": 98.12,
+      "black": 12.09,
+      "asian": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 13.88,
+        "iod": 26.72,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 44.34,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 2.87,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 38.18,
+        "iod": 24.33,
         "n_indicators": 1
       }
     }
@@ -21719,24 +22162,35 @@
   {
     "geo_id": "Gibbon",
     "geo_type": "city",
-    "rei": 74.34,
-    "n_domains": 2,
+    "rei": 78.53,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 4.54,
-      "social_justice": 46.77
+      "economics": 9.26,
+      "education": 31.54,
+      "housing": 2.87,
+      "social_justice": 42.2
     },
     "race_disparity": {
-      "white": 91.64,
-      "hispanic": 83.67,
+      "hispanic": 65.38,
+      "white": 99.4,
+      "aian": 100.0,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 4.54,
+        "iod": 9.26,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 31.54,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 2.87,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 46.77,
+        "iod": 42.2,
         "n_indicators": 1
       }
     }
@@ -21744,24 +22198,35 @@
   {
     "geo_id": "Gordon",
     "geo_type": "city",
-    "rei": 67.19,
-    "n_domains": 2,
+    "rei": 66.28,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.17,
-      "social_justice": 62.44
+      "economics": 36.38,
+      "education": 50.0,
+      "housing": 0.0,
+      "social_justice": 48.48
     },
     "race_disparity": {
-      "white": 77.47,
-      "black": 15.1,
-      "hispanic": 39.46
+      "white": 95.39,
+      "aian": 92.5,
+      "hispanic": 34.87,
+      "black": 7.55
     },
     "domains": {
       "economics": {
-        "iod": 3.17,
+        "iod": 36.38,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 50.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 62.44,
+        "iod": 48.48,
         "n_indicators": 1
       }
     }
@@ -21769,19 +22234,30 @@
   {
     "geo_id": "Gothenburg",
     "geo_type": "city",
-    "rei": 71.53,
-    "n_domains": 2,
+    "rei": 71.14,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.79,
+      "economics": 32.22,
+      "education": 20.07,
+      "housing": 10.0,
       "social_justice": 53.14
     },
     "race_disparity": {
-      "white": 94.96,
-      "hispanic": 0.0
+      "white": 95.29,
+      "aian": 94.45,
+      "hispanic": 28.71
     },
     "domains": {
       "economics": {
-        "iod": 3.79,
+        "iod": 32.22,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 20.07,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 10.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -21793,24 +22269,36 @@
   {
     "geo_id": "Grand Island",
     "geo_type": "city",
-    "rei": 67.97,
-    "n_domains": 2,
+    "rei": 76.7,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 24.45,
-      "social_justice": 39.6
+      "economics": 31.64,
+      "education": 17.41,
+      "housing": 18.97,
+      "social_justice": 25.19
     },
     "race_disparity": {
-      "black": 50.18,
-      "white": 74.03,
-      "hispanic": 79.71
+      "black": 40.3,
+      "hispanic": 78.0,
+      "white": 100.0,
+      "aian": 100.0,
+      "asian": 66.0
     },
     "domains": {
       "economics": {
-        "iod": 24.45,
+        "iod": 31.64,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 17.41,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 18.97,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 39.6,
+        "iod": 25.19,
         "n_indicators": 1
       }
     }
@@ -21818,24 +22306,35 @@
   {
     "geo_id": "Grant",
     "geo_type": "city",
-    "rei": 62.87,
-    "n_domains": 2,
+    "rei": 68.74,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 19.38,
-      "social_justice": 54.88
+      "economics": 33.41,
+      "education": 25.63,
+      "housing": 18.22,
+      "social_justice": 47.78
     },
     "race_disparity": {
-      "white": 87.58,
-      "hispanic": 60.73,
+      "hispanic": 37.98,
+      "white": 96.57,
+      "aian": 95.1,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 19.38,
+        "iod": 33.41,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 25.63,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 18.22,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 54.88,
+        "iod": 47.78,
         "n_indicators": 1
       }
     }
@@ -21843,24 +22342,35 @@
   {
     "geo_id": "Gretna",
     "geo_type": "city",
-    "rei": 60.11,
-    "n_domains": 2,
+    "rei": 72.0,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 22.33,
-      "social_justice": 57.46
+      "economics": 33.2,
+      "education": 10.1,
+      "housing": 12.82,
+      "social_justice": 55.9
     },
     "race_disparity": {
-      "white": 97.49,
-      "hispanic": 43.99,
+      "hispanic": 43.86,
+      "white": 97.69,
+      "aian": 96.6,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 22.33,
+        "iod": 33.2,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 10.1,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 12.82,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 57.46,
+        "iod": 55.9,
         "n_indicators": 1
       }
     }
@@ -21868,19 +22378,30 @@
   {
     "geo_id": "Hartington",
     "geo_type": "city",
-    "rei": 74.34,
-    "n_domains": 2,
+    "rei": 87.14,
+    "n_domains": 4,
     "domain_scores": {
       "economics": 0.0,
+      "education": 0.0,
+      "housing": 0.14,
       "social_justice": 51.32
     },
     "race_disparity": {
-      "white": 98.68,
+      "white": 99.44,
+      "aian": 99.95,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
         "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.14,
         "n_indicators": 1
       },
       "social_justice": {
@@ -21892,24 +22413,35 @@
   {
     "geo_id": "Harvard",
     "geo_type": "city",
-    "rei": 63.68,
-    "n_domains": 2,
+    "rei": 74.48,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 13.02,
-      "social_justice": 59.62
+      "economics": 35.93,
+      "education": 13.61,
+      "housing": 3.92,
+      "social_justice": 48.6
     },
     "race_disparity": {
-      "white": 80.02,
-      "hispanic": 67.53,
+      "hispanic": 62.22,
+      "white": 90.44,
+      "aian": 86.22,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 13.02,
+        "iod": 35.93,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 13.61,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 3.92,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 59.62,
+        "iod": 48.6,
         "n_indicators": 1
       }
     }
@@ -21917,24 +22449,36 @@
   {
     "geo_id": "Hastings",
     "geo_type": "city",
-    "rei": 79.09,
-    "n_domains": 2,
+    "rei": 78.88,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 13.22,
-      "social_justice": 28.59
+      "economics": 26.22,
+      "education": 25.57,
+      "housing": 6.78,
+      "social_justice": 25.93
     },
     "race_disparity": {
-      "white": 94.92,
-      "hispanic": 70.31,
+      "hispanic": 76.27,
+      "white": 96.25,
+      "aian": 95.22,
+      "asian": 43.29,
       "black": 57.32
     },
     "domains": {
       "economics": {
-        "iod": 13.22,
+        "iod": 26.22,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 25.57,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 6.78,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 28.59,
+        "iod": 25.93,
         "n_indicators": 1
       }
     }
@@ -21942,24 +22486,35 @@
   {
     "geo_id": "Hebron",
     "geo_type": "city",
-    "rei": 76.65,
-    "n_domains": 2,
+    "rei": 87.81,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.8,
-      "social_justice": 45.9
+      "economics": 0.27,
+      "education": 2.02,
+      "housing": 1.35,
+      "social_justice": 45.13
     },
     "race_disparity": {
-      "white": 98.44,
+      "white": 98.96,
+      "aian": 99.21,
       "black": 64.61,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.8,
+        "iod": 0.27,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 2.02,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.35,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 45.9,
+        "iod": 45.13,
         "n_indicators": 1
       }
     }
@@ -21967,24 +22522,35 @@
   {
     "geo_id": "Hickman",
     "geo_type": "city",
-    "rei": 65.22,
-    "n_domains": 2,
+    "rei": 83.61,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.11,
-      "social_justice": 69.46
+      "economics": 0.04,
+      "education": 0.0,
+      "housing": 0.2,
+      "social_justice": 65.34
     },
     "race_disparity": {
-      "white": 93.76,
+      "white": 99.94,
+      "aian": 99.93,
       "black": 0.0,
       "hispanic": 3.99
     },
     "domains": {
       "economics": {
-        "iod": 0.11,
+        "iod": 0.04,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.2,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 69.46,
+        "iod": 65.34,
         "n_indicators": 1
       }
     }
@@ -21992,24 +22558,35 @@
   {
     "geo_id": "Holdrege",
     "geo_type": "city",
-    "rei": 65.2,
-    "n_domains": 2,
+    "rei": 56.96,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.41,
-      "social_justice": 62.19
+      "economics": 73.26,
+      "education": 0.0,
+      "housing": 42.87,
+      "social_justice": 56.03
     },
     "race_disparity": {
-      "white": 87.06,
-      "black": 0.0,
-      "hispanic": 31.9
+      "white": 80.0,
+      "aian": 66.67,
+      "hispanic": 41.84,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 7.41,
+        "iod": 73.26,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 42.87,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 62.19,
+        "iod": 56.03,
         "n_indicators": 1
       }
     }
@@ -22017,24 +22594,35 @@
   {
     "geo_id": "Imperial",
     "geo_type": "city",
-    "rei": 69.37,
-    "n_domains": 2,
+    "rei": 76.11,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.08,
-      "social_justice": 54.18
+      "economics": 10.53,
+      "education": 32.12,
+      "housing": 8.82,
+      "social_justice": 44.1
     },
     "race_disparity": {
-      "white": 83.43,
-      "hispanic": 73.27,
+      "hispanic": 57.29,
+      "white": 99.42,
+      "aian": 99.6,
       "black": 9.89
     },
     "domains": {
       "economics": {
-        "iod": 7.08,
+        "iod": 10.53,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 32.12,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 8.82,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 54.18,
+        "iod": 44.1,
         "n_indicators": 1
       }
     }
@@ -22042,25 +22630,36 @@
   {
     "geo_id": "Kearney",
     "geo_type": "city",
-    "rei": 78.25,
-    "n_domains": 2,
+    "rei": 86.49,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 13.11,
-      "social_justice": 30.39
+      "economics": 18.77,
+      "education": 13.85,
+      "housing": 21.15,
+      "social_justice": 0.28
     },
     "race_disparity": {
-      "black": 61.96,
-      "white": 99.1,
-      "hispanic": 83.19,
-      "asian": 67.87
+      "asian": 88.39,
+      "black": 58.53,
+      "hispanic": 83.61,
+      "white": 98.92,
+      "aian": 98.79
     },
     "domains": {
       "economics": {
-        "iod": 13.11,
+        "iod": 18.77,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 13.85,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 21.15,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 30.39,
+        "iod": 0.28,
         "n_indicators": 1
       }
     }
@@ -22068,23 +22667,34 @@
   {
     "geo_id": "Kimball",
     "geo_type": "city",
-    "rei": 77.12,
-    "n_domains": 2,
+    "rei": 87.64,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 11.31,
-      "social_justice": 34.44
+      "economics": 19.17,
+      "education": 1.23,
+      "housing": 11.57,
+      "social_justice": 17.49
     },
     "race_disparity": {
-      "white": 82.68,
-      "hispanic": 71.57
+      "hispanic": 70.55,
+      "white": 99.85,
+      "aian": 92.9
     },
     "domains": {
       "economics": {
-        "iod": 11.31,
+        "iod": 19.17,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.23,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 11.57,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 34.44,
+        "iod": 17.49,
         "n_indicators": 1
       }
     }
@@ -22092,25 +22702,36 @@
   {
     "geo_id": "La Vista",
     "geo_type": "city",
-    "rei": 78.69,
-    "n_domains": 2,
+    "rei": 78.06,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 4.58,
-      "social_justice": 38.03
+      "economics": 20.11,
+      "education": 23.41,
+      "housing": 18.34,
+      "social_justice": 25.88
     },
     "race_disparity": {
-      "black": 60.97,
-      "white": 89.79,
-      "hispanic": 89.32,
-      "asian": 87.44
+      "asian": 69.06,
+      "black": 61.38,
+      "hispanic": 73.96,
+      "white": 97.51,
+      "aian": 97.37
     },
     "domains": {
       "economics": {
-        "iod": 4.58,
+        "iod": 20.11,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 23.41,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 18.34,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 38.03,
+        "iod": 25.88,
         "n_indicators": 1
       }
     }
@@ -22118,25 +22739,36 @@
   {
     "geo_id": "Lexington",
     "geo_type": "city",
-    "rei": 77.28,
-    "n_domains": 2,
+    "rei": 76.78,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 15.54,
-      "social_justice": 29.91
+      "economics": 26.91,
+      "education": 19.34,
+      "housing": 36.66,
+      "social_justice": 9.97
     },
     "race_disparity": {
-      "black": 85.96,
-      "white": 64.37,
-      "hispanic": 90.27,
-      "asian": 66.89
+      "asian": 54.17,
+      "black": 40.32,
+      "hispanic": 88.21,
+      "white": 97.72,
+      "aian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 15.54,
+        "iod": 26.91,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 19.34,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 36.66,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 29.91,
+        "iod": 9.97,
         "n_indicators": 1
       }
     }
@@ -22144,25 +22776,36 @@
   {
     "geo_id": "Lincoln",
     "geo_type": "city",
-    "rei": 74.86,
-    "n_domains": 2,
+    "rei": 81.0,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 16.99,
-      "social_justice": 33.29
+      "economics": 11.96,
+      "education": 16.19,
+      "housing": 19.11,
+      "social_justice": 28.75
     },
     "race_disparity": {
-      "black": 58.98,
-      "white": 91.04,
-      "hispanic": 72.37,
-      "asian": 87.38
+      "asian": 96.44,
+      "black": 55.48,
+      "hispanic": 73.3,
+      "white": 100.0,
+      "aian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 16.99,
+        "iod": 11.96,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 16.19,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 19.11,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 33.29,
+        "iod": 28.75,
         "n_indicators": 1
       }
     }
@@ -22170,23 +22813,34 @@
   {
     "geo_id": "Louisville",
     "geo_type": "city",
-    "rei": 89.77,
-    "n_domains": 2,
+    "rei": 96.29,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 6.26,
-      "social_justice": 14.21
+      "economics": 0.0,
+      "education": 0.0,
+      "housing": 0.93,
+      "social_justice": 13.92
     },
     "race_disparity": {
-      "white": 96.58,
+      "white": 99.79,
+      "aian": 99.73,
       "hispanic": 72.16
     },
     "domains": {
       "economics": {
-        "iod": 6.26,
+        "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.93,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 14.21,
+        "iod": 13.92,
         "n_indicators": 1
       }
     }
@@ -22194,25 +22848,36 @@
   {
     "geo_id": "Madison",
     "geo_type": "city",
-    "rei": 70.09,
-    "n_domains": 2,
+    "rei": 63.56,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.55,
-      "social_justice": 52.26
+      "economics": 50.9,
+      "education": 33.78,
+      "housing": 20.53,
+      "social_justice": 40.55
     },
     "race_disparity": {
-      "white": 80.21,
-      "hispanic": 86.67,
-      "asian": 86.81,
+      "asian": 28.52,
+      "hispanic": 78.15,
+      "white": 80.0,
+      "aian": 66.67,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 7.55,
+        "iod": 50.9,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.78,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 20.53,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 52.26,
+        "iod": 40.55,
         "n_indicators": 1
       }
     }
@@ -22220,24 +22885,35 @@
   {
     "geo_id": "McCook",
     "geo_type": "city",
-    "rei": 79.2,
-    "n_domains": 2,
+    "rei": 67.66,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.09,
-      "social_justice": 34.51
+      "economics": 45.16,
+      "education": 33.33,
+      "housing": 25.01,
+      "social_justice": 25.88
     },
     "race_disparity": {
-      "white": 95.5,
-      "black": 24.27,
-      "hispanic": 74.12
+      "white": 96.91,
+      "aian": 95.89,
+      "black": 8.09,
+      "hispanic": 50.0
     },
     "domains": {
       "economics": {
-        "iod": 7.09,
+        "iod": 45.16,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.33,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 25.01,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 34.51,
+        "iod": 25.88,
         "n_indicators": 1
       }
     }
@@ -22245,20 +22921,31 @@
   {
     "geo_id": "Milford",
     "geo_type": "city",
-    "rei": 65.92,
-    "n_domains": 2,
+    "rei": 74.36,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.25,
+      "economics": 32.7,
+      "education": 1.97,
+      "housing": 0.0,
       "social_justice": 67.9
     },
     "race_disparity": {
-      "white": 98.03,
-      "black": 0.0,
-      "hispanic": 0.0
+      "white": 95.35,
+      "aian": 94.27,
+      "hispanic": 50.0,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.25,
+        "iod": 32.7,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.97,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -22270,23 +22957,34 @@
   {
     "geo_id": "Minden",
     "geo_type": "city",
-    "rei": 65.45,
-    "n_domains": 2,
+    "rei": 87.17,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 8.94,
-      "social_justice": 60.16
+      "economics": 3.37,
+      "education": 11.26,
+      "housing": 0.31,
+      "social_justice": 36.39
     },
     "race_disparity": {
-      "white": 72.86,
-      "hispanic": 58.05
+      "hispanic": 73.36,
+      "white": 98.25,
+      "aian": 99.67
     },
     "domains": {
       "economics": {
-        "iod": 8.94,
+        "iod": 3.37,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 11.26,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.31,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 60.16,
+        "iod": 36.39,
         "n_indicators": 1
       }
     }
@@ -22294,24 +22992,35 @@
   {
     "geo_id": "Mitchell",
     "geo_type": "city",
-    "rei": 69.51,
-    "n_domains": 2,
+    "rei": 83.09,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 18.13,
-      "social_justice": 42.85
+      "economics": 9.57,
+      "education": 15.99,
+      "housing": 2.09,
+      "social_justice": 40.01
     },
     "race_disparity": {
-      "white": 86.37,
-      "hispanic": 81.22,
+      "hispanic": 80.57,
+      "white": 95.73,
+      "aian": 98.79,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 18.13,
+        "iod": 9.57,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 15.99,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 2.09,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 42.85,
+        "iod": 40.01,
         "n_indicators": 1
       }
     }
@@ -22319,24 +23028,35 @@
   {
     "geo_id": "Nebraska City",
     "geo_type": "city",
-    "rei": 70.9,
-    "n_domains": 2,
+    "rei": 71.92,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.05,
-      "social_justice": 55.16
+      "economics": 37.51,
+      "education": 27.05,
+      "housing": 23.06,
+      "social_justice": 24.68
     },
     "race_disparity": {
-      "white": 97.17,
-      "hispanic": 54.06,
-      "black": 25.96
+      "hispanic": 66.16,
+      "white": 95.44,
+      "aian": 92.28,
+      "black": 12.89
     },
     "domains": {
       "economics": {
-        "iod": 3.05,
+        "iod": 37.51,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 27.05,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 23.06,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 55.16,
+        "iod": 24.68,
         "n_indicators": 1
       }
     }
@@ -22344,24 +23064,35 @@
   {
     "geo_id": "Neligh",
     "geo_type": "city",
-    "rei": 74.64,
-    "n_domains": 2,
+    "rei": 78.04,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.25,
-      "social_justice": 50.47
+      "economics": 26.13,
+      "education": 16.01,
+      "housing": 0.0,
+      "social_justice": 45.69
     },
     "race_disparity": {
-      "white": 92.71,
-      "black": 0.0,
-      "hispanic": 62.93
+      "white": 98.97,
+      "aian": 99.01,
+      "hispanic": 54.62,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.25,
+        "iod": 26.13,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 16.01,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 50.47,
+        "iod": 45.69,
         "n_indicators": 1
       }
     }
@@ -22369,25 +23100,36 @@
   {
     "geo_id": "Norfolk",
     "geo_type": "city",
-    "rei": 62.63,
-    "n_domains": 2,
+    "rei": 63.59,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 15.64,
-      "social_justice": 59.09
+      "economics": 34.66,
+      "education": 22.82,
+      "housing": 36.39,
+      "social_justice": 51.76
     },
     "race_disparity": {
-      "white": 85.93,
-      "hispanic": 60.79,
-      "asian": 82.36,
-      "black": 0.0
+      "asian": 50.0,
+      "hispanic": 56.93,
+      "white": 100.0,
+      "aian": 100.0,
+      "black": 21.68
     },
     "domains": {
       "economics": {
-        "iod": 15.64,
+        "iod": 34.66,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 22.82,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 36.39,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 59.09,
+        "iod": 51.76,
         "n_indicators": 1
       }
     }
@@ -22395,19 +23137,30 @@
   {
     "geo_id": "North Bend",
     "geo_type": "city",
-    "rei": 70.82,
-    "n_domains": 2,
+    "rei": 84.06,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 5.15,
+      "economics": 10.0,
+      "education": 0.53,
+      "housing": 0.0,
       "social_justice": 53.21
     },
     "race_disparity": {
-      "white": 95.49,
-      "hispanic": 46.15
+      "hispanic": 50.0,
+      "white": 94.04,
+      "aian": 94.1
     },
     "domains": {
       "economics": {
-        "iod": 5.15,
+        "iod": 10.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.53,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -22419,24 +23172,36 @@
   {
     "geo_id": "North Platte",
     "geo_type": "city",
-    "rei": 77.59,
-    "n_domains": 2,
+    "rei": 74.86,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 18.28,
-      "social_justice": 26.53
+      "economics": 35.61,
+      "education": 28.56,
+      "housing": 12.83,
+      "social_justice": 23.55
     },
     "race_disparity": {
-      "black": 74.38,
-      "white": 94.71,
-      "hispanic": 63.69
+      "black": 79.61,
+      "hispanic": 43.4,
+      "white": 97.92,
+      "aian": 98.09,
+      "asian": 46.21
     },
     "domains": {
       "economics": {
-        "iod": 18.28,
+        "iod": 35.61,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 28.56,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 12.83,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 26.53,
+        "iod": 23.55,
         "n_indicators": 1
       }
     }
@@ -22444,24 +23209,35 @@
   {
     "geo_id": "O'Neill",
     "geo_type": "city",
-    "rei": 69.42,
-    "n_domains": 2,
+    "rei": 82.44,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 18.98,
-      "social_justice": 42.17
+      "economics": 17.38,
+      "education": 0.68,
+      "housing": 12.43,
+      "social_justice": 39.73
     },
     "race_disparity": {
-      "white": 94.74,
-      "hispanic": 64.2,
-      "black": 17.64
+      "hispanic": 72.78,
+      "white": 99.32,
+      "aian": 100.0,
+      "black": 58.82
     },
     "domains": {
       "economics": {
-        "iod": 18.98,
+        "iod": 17.38,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.68,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 12.43,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 42.17,
+        "iod": 39.73,
         "n_indicators": 1
       }
     }
@@ -22469,24 +23245,35 @@
   {
     "geo_id": "Oakland",
     "geo_type": "city",
-    "rei": 68.49,
-    "n_domains": 2,
+    "rei": 85.37,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.99,
-      "social_justice": 59.03
+      "economics": 0.0,
+      "education": 2.5,
+      "housing": 0.0,
+      "social_justice": 56.01
     },
     "race_disparity": {
-      "white": 93.47,
+      "white": 99.44,
+      "aian": 98.62,
       "black": 31.97,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 3.99,
+        "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 2.5,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 59.03,
+        "iod": 56.01,
         "n_indicators": 1
       }
     }
@@ -22494,24 +23281,36 @@
   {
     "geo_id": "Offutt AFB CDP",
     "geo_type": "city",
-    "rei": 68.61,
-    "n_domains": 2,
+    "rei": 70.17,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 9.65,
-      "social_justice": 53.13
+      "economics": 17.2,
+      "education": 1.46,
+      "housing": 60.0,
+      "social_justice": 40.65
     },
     "race_disparity": {
-      "black": 44.63,
-      "white": 85.85,
-      "hispanic": 75.35
+      "black": 52.38,
+      "hispanic": 83.54,
+      "white": 74.82,
+      "aian": 98.87,
+      "asian": 50.0
     },
     "domains": {
       "economics": {
-        "iod": 9.65,
+        "iod": 17.2,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.46,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 60.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 53.13,
+        "iod": 40.65,
         "n_indicators": 1
       }
     }
@@ -22519,24 +23318,36 @@
   {
     "geo_id": "Ogallala",
     "geo_type": "city",
-    "rei": 74.47,
-    "n_domains": 2,
+    "rei": 68.92,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.89,
-      "social_justice": 49.16
+      "economics": 32.41,
+      "education": 48.8,
+      "housing": 0.73,
+      "social_justice": 42.37
     },
     "race_disparity": {
-      "white": 88.87,
-      "black": 19.92,
-      "hispanic": 52.97
+      "white": 99.54,
+      "aian": 99.55,
+      "black": 29.98,
+      "hispanic": 48.93,
+      "asian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 1.89,
+        "iod": 32.41,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 48.8,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.73,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 49.16,
+        "iod": 42.37,
         "n_indicators": 1
       }
     }
@@ -22544,25 +23355,36 @@
   {
     "geo_id": "Omaha",
     "geo_type": "city",
-    "rei": 71.53,
-    "n_domains": 2,
+    "rei": 78.53,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 18.77,
-      "social_justice": 38.16
+      "economics": 16.85,
+      "education": 23.16,
+      "housing": 18.43,
+      "social_justice": 27.43
     },
     "race_disparity": {
-      "black": 50.73,
-      "white": 79.06,
-      "hispanic": 78.25,
-      "asian": 94.36
+      "asian": 86.18,
+      "black": 48.39,
+      "hispanic": 74.28,
+      "white": 100.0,
+      "aian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 18.77,
+        "iod": 16.85,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 23.16,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 18.43,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 38.16,
+        "iod": 27.43,
         "n_indicators": 1
       }
     }
@@ -22570,23 +23392,34 @@
   {
     "geo_id": "Ord",
     "geo_type": "city",
-    "rei": 77.64,
-    "n_domains": 2,
+    "rei": 73.63,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.64,
-      "social_justice": 43.07
+      "economics": 34.03,
+      "education": 33.33,
+      "housing": 0.0,
+      "social_justice": 38.12
     },
     "race_disparity": {
-      "white": 94.23,
-      "hispanic": 23.76
+      "white": 95.7,
+      "aian": 95.12,
+      "hispanic": 30.94
     },
     "domains": {
       "economics": {
-        "iod": 1.64,
+        "iod": 34.03,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.33,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 43.07,
+        "iod": 38.12,
         "n_indicators": 1
       }
     }
@@ -22594,24 +23427,36 @@
   {
     "geo_id": "Papillion",
     "geo_type": "city",
-    "rei": 75.88,
-    "n_domains": 2,
+    "rei": 83.94,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 11.86,
-      "social_justice": 36.39
+      "economics": 32.28,
+      "education": 9.31,
+      "housing": 17.94,
+      "social_justice": 4.69
     },
     "race_disparity": {
-      "black": 42.39,
-      "white": 98.2,
-      "hispanic": 85.92
+      "black": 76.37,
+      "white": 98.06,
+      "aian": 97.95,
+      "asian": 66.66,
+      "hispanic": 64.43
     },
     "domains": {
       "economics": {
-        "iod": 11.86,
+        "iod": 32.28,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 9.31,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 17.94,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 36.39,
+        "iod": 4.69,
         "n_indicators": 1
       }
     }
@@ -22619,23 +23464,34 @@
   {
     "geo_id": "Pender",
     "geo_type": "city",
-    "rei": 76.8,
-    "n_domains": 2,
+    "rei": 94.18,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 22.43,
-      "social_justice": 23.98
+      "economics": 15.36,
+      "education": 3.99,
+      "housing": 3.93,
+      "social_justice": 0.0
     },
     "race_disparity": {
-      "white": 79.98,
-      "hispanic": 73.6
+      "hispanic": 83.9,
+      "white": 96.53,
+      "aian": 99.11
     },
     "domains": {
       "economics": {
-        "iod": 22.43,
+        "iod": 15.36,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 3.99,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 3.93,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 23.98,
+        "iod": 0.0,
         "n_indicators": 1
       }
     }
@@ -22643,23 +23499,34 @@
   {
     "geo_id": "Pierce",
     "geo_type": "city",
-    "rei": 72.69,
-    "n_domains": 2,
+    "rei": 82.83,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.0,
-      "social_justice": 54.62
+      "economics": 4.05,
+      "education": 0.0,
+      "housing": 18.7,
+      "social_justice": 45.93
     },
     "race_disparity": {
-      "white": 91.3,
-      "hispanic": 8.15
+      "white": 98.7,
+      "aian": 98.12,
+      "hispanic": 26.02
     },
     "domains": {
       "economics": {
+        "iod": 4.05,
+        "n_indicators": 2
+      },
+      "education": {
         "iod": 0.0,
         "n_indicators": 1
       },
+      "housing": {
+        "iod": 18.7,
+        "n_indicators": 1
+      },
       "social_justice": {
-        "iod": 54.62,
+        "iod": 45.93,
         "n_indicators": 1
       }
     }
@@ -22667,23 +23534,34 @@
   {
     "geo_id": "Plainview",
     "geo_type": "city",
-    "rei": 91.29,
-    "n_domains": 2,
+    "rei": 90.33,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.45,
-      "social_justice": 15.97
+      "economics": 0.48,
+      "education": 2.12,
+      "housing": 25.2,
+      "social_justice": 10.89
     },
     "race_disparity": {
-      "white": 94.19,
-      "hispanic": 78.22
+      "white": 99.11,
+      "aian": 98.88,
+      "hispanic": 67.54
     },
     "domains": {
       "economics": {
-        "iod": 1.45,
+        "iod": 0.48,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 2.12,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 25.2,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 15.97,
+        "iod": 10.89,
         "n_indicators": 1
       }
     }
@@ -22691,24 +23569,36 @@
   {
     "geo_id": "Plattsmouth",
     "geo_type": "city",
-    "rei": 78.9,
-    "n_domains": 2,
+    "rei": 75.1,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.46,
-      "social_justice": 40.74
+      "economics": 40.29,
+      "education": 8.6,
+      "housing": 11.31,
+      "social_justice": 39.4
     },
     "race_disparity": {
-      "white": 97.25,
-      "black": 7.94,
-      "hispanic": 73.86
+      "white": 99.71,
+      "aian": 99.8,
+      "asian": 50.0,
+      "hispanic": 50.86,
+      "black": 7.94
     },
     "domains": {
       "economics": {
-        "iod": 1.46,
+        "iod": 40.29,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 8.6,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 11.31,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 40.74,
+        "iod": 39.4,
         "n_indicators": 1
       }
     }
@@ -22716,24 +23606,35 @@
   {
     "geo_id": "Ralston",
     "geo_type": "city",
-    "rei": 59.49,
-    "n_domains": 2,
+    "rei": 77.95,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 33.9,
-      "social_justice": 47.12
+      "economics": 23.72,
+      "education": 8.84,
+      "housing": 20.75,
+      "social_justice": 34.89
     },
     "race_disparity": {
-      "black": 34.46,
-      "white": 75.22,
-      "hispanic": 68.8
+      "black": 59.07,
+      "hispanic": 66.92,
+      "white": 97.56,
+      "aian": 97.72
     },
     "domains": {
       "economics": {
-        "iod": 33.9,
+        "iod": 23.72,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 8.84,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 20.75,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 47.12,
+        "iod": 34.89,
         "n_indicators": 1
       }
     }
@@ -22741,19 +23642,30 @@
   {
     "geo_id": "Randolph",
     "geo_type": "city",
-    "rei": 74.04,
-    "n_domains": 2,
+    "rei": 76.87,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.85,
+      "economics": 34.68,
+      "education": 6.03,
+      "housing": 0.74,
       "social_justice": 51.07
     },
     "race_disparity": {
-      "white": 98.5,
-      "hispanic": 0.0
+      "white": 93.52,
+      "aian": 90.67,
+      "hispanic": 33.33
     },
     "domains": {
       "economics": {
-        "iod": 0.85,
+        "iod": 34.68,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 6.03,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.74,
         "n_indicators": 1
       },
       "social_justice": {
@@ -22765,19 +23677,30 @@
   {
     "geo_id": "Ravenna",
     "geo_type": "city",
-    "rei": 72.92,
-    "n_domains": 2,
+    "rei": 84.43,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.06,
+      "economics": 8.19,
+      "education": 0.0,
+      "housing": 0.0,
       "social_justice": 54.1
     },
     "race_disparity": {
-      "white": 95.87,
+      "white": 95.82,
+      "aian": 96.05,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.06,
+        "iod": 8.19,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -22789,23 +23712,34 @@
   {
     "geo_id": "Rushville",
     "geo_type": "city",
-    "rei": 74.94,
-    "n_domains": 2,
+    "rei": 75.84,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.34,
-      "social_justice": 47.78
+      "economics": 25.58,
+      "education": 5.69,
+      "housing": 33.33,
+      "social_justice": 32.04
     },
     "race_disparity": {
-      "white": 83.09,
-      "hispanic": 35.92
+      "white": 97.82,
+      "aian": 97.15,
+      "hispanic": 33.98
     },
     "domains": {
       "economics": {
-        "iod": 2.34,
+        "iod": 25.58,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 5.69,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 33.33,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 47.78,
+        "iod": 32.04,
         "n_indicators": 1
       }
     }
@@ -22813,24 +23747,35 @@
   {
     "geo_id": "Schuyler",
     "geo_type": "city",
-    "rei": 71.34,
-    "n_domains": 2,
+    "rei": 62.59,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.1,
-      "social_justice": 50.23
+      "economics": 51.48,
+      "education": 33.67,
+      "housing": 25.0,
+      "social_justice": 39.49
     },
     "race_disparity": {
-      "white": 79.46,
-      "hispanic": 88.1,
+      "hispanic": 89.37,
+      "white": 78.23,
+      "aian": 66.67,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 7.1,
+        "iod": 51.48,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.67,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 25.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 50.23,
+        "iod": 39.49,
         "n_indicators": 1
       }
     }
@@ -22838,24 +23783,36 @@
   {
     "geo_id": "Scottsbluff",
     "geo_type": "city",
-    "rei": 75.62,
-    "n_domains": 2,
+    "rei": 86.02,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 5.68,
-      "social_justice": 43.08
+      "economics": 25.73,
+      "education": 10.41,
+      "housing": 6.76,
+      "social_justice": 13.02
     },
     "race_disparity": {
-      "white": 85.98,
-      "hispanic": 76.0,
-      "black": 35.44
+      "hispanic": 76.04,
+      "white": 99.52,
+      "aian": 97.12,
+      "asian": 66.67,
+      "black": 77.54
     },
     "domains": {
       "economics": {
-        "iod": 5.68,
+        "iod": 25.73,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 10.41,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 6.76,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 43.08,
+        "iod": 13.02,
         "n_indicators": 1
       }
     }
@@ -22863,23 +23820,35 @@
   {
     "geo_id": "Seward",
     "geo_type": "city",
-    "rei": 73.21,
-    "n_domains": 2,
+    "rei": 68.97,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.39,
-      "social_justice": 52.19
+      "economics": 21.07,
+      "education": 28.03,
+      "housing": 25.0,
+      "social_justice": 50.0
     },
     "race_disparity": {
-      "white": 97.33,
-      "hispanic": 49.09
+      "hispanic": 42.82,
+      "white": 99.4,
+      "aian": 99.83,
+      "asian": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 1.39,
+        "iod": 21.07,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 28.03,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 25.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 52.19,
+        "iod": 50.0,
         "n_indicators": 1
       }
     }
@@ -22887,24 +23856,35 @@
   {
     "geo_id": "Shelton",
     "geo_type": "city",
-    "rei": 53.35,
-    "n_domains": 2,
+    "rei": 77.31,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 28.08,
-      "social_justice": 65.22
+      "economics": 19.21,
+      "education": 30.99,
+      "housing": 1.43,
+      "social_justice": 39.14
     },
     "race_disparity": {
-      "white": 85.63,
-      "hispanic": 38.45,
+      "hispanic": 62.19,
+      "white": 96.14,
+      "aian": 99.2,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 28.08,
+        "iod": 19.21,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 30.99,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.43,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 65.22,
+        "iod": 39.14,
         "n_indicators": 1
       }
     }
@@ -22912,24 +23892,36 @@
   {
     "geo_id": "Sidney",
     "geo_type": "city",
-    "rei": 79.16,
-    "n_domains": 2,
+    "rei": 68.84,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 5.03,
-      "social_justice": 36.66
+      "economics": 35.73,
+      "education": 12.71,
+      "housing": 40.0,
+      "social_justice": 36.18
     },
     "race_disparity": {
-      "white": 98.95,
-      "hispanic": 91.04,
+      "hispanic": 78.55,
+      "white": 99.87,
+      "aian": 99.48,
+      "asian": 33.33,
       "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 5.03,
+        "iod": 35.73,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 12.71,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 40.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 36.66,
+        "iod": 36.18,
         "n_indicators": 1
       }
     }
@@ -22937,25 +23929,36 @@
   {
     "geo_id": "South Sioux City",
     "geo_type": "city",
-    "rei": 71.28,
-    "n_domains": 2,
+    "rei": 75.12,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 10.72,
-      "social_justice": 46.71
+      "economics": 26.19,
+      "education": 11.13,
+      "housing": 18.47,
+      "social_justice": 43.73
     },
     "race_disparity": {
-      "white": 81.57,
-      "hispanic": 87.1,
-      "asian": 90.37,
-      "black": 0.0
+      "asian": 76.52,
+      "hispanic": 88.87,
+      "white": 90.65,
+      "aian": 100.0,
+      "black": 26.92
     },
     "domains": {
       "economics": {
-        "iod": 10.72,
+        "iod": 26.19,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 11.13,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 18.47,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 46.71,
+        "iod": 43.73,
         "n_indicators": 1
       }
     }
@@ -22963,24 +23966,35 @@
   {
     "geo_id": "Springfield",
     "geo_type": "city",
-    "rei": 68.6,
-    "n_domains": 2,
+    "rei": 83.25,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.14,
-      "social_justice": 61.66
+      "economics": 2.82,
+      "education": 2.91,
+      "housing": 0.35,
+      "social_justice": 60.94
     },
     "race_disparity": {
-      "white": 98.36,
+      "white": 98.82,
+      "aian": 96.99,
       "black": 0.0,
       "hispanic": 17.17
     },
     "domains": {
       "economics": {
-        "iod": 1.14,
+        "iod": 2.82,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 2.91,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.35,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 61.66,
+        "iod": 60.94,
         "n_indicators": 1
       }
     }
@@ -22988,20 +24002,31 @@
   {
     "geo_id": "St. Paul",
     "geo_type": "city",
-    "rei": 63.24,
-    "n_domains": 2,
+    "rei": 65.86,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.0,
+      "economics": 31.08,
+      "education": 0.65,
+      "housing": 33.33,
       "social_justice": 71.51
     },
     "race_disparity": {
-      "white": 91.74,
-      "black": 0.0,
-      "hispanic": 0.0
+      "white": 93.82,
+      "aian": 96.72,
+      "hispanic": 25.0,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 2.0,
+        "iod": 31.08,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.65,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 33.33,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23013,19 +24038,30 @@
   {
     "geo_id": "Stanton",
     "geo_type": "city",
-    "rei": 71.3,
-    "n_domains": 2,
+    "rei": 77.45,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.36,
+      "economics": 34.13,
+      "education": 0.0,
+      "housing": 0.0,
       "social_justice": 56.05
     },
     "race_disparity": {
-      "white": 93.27,
+      "white": 93.85,
+      "aian": 94.04,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 1.36,
+        "iod": 34.13,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23037,23 +24073,34 @@
   {
     "geo_id": "Superior",
     "geo_type": "city",
-    "rei": 72.69,
-    "n_domains": 2,
+    "rei": 84.75,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.42,
-      "social_justice": 53.19
+      "economics": 15.34,
+      "education": 0.0,
+      "housing": 0.0,
+      "social_justice": 45.64
     },
     "race_disparity": {
-      "white": 91.74,
+      "white": 95.4,
+      "aian": 92.33,
       "hispanic": 8.73
     },
     "domains": {
       "economics": {
-        "iod": 1.42,
+        "iod": 15.34,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 53.19,
+        "iod": 45.64,
         "n_indicators": 1
       }
     }
@@ -23061,20 +24108,31 @@
   {
     "geo_id": "Sutherland",
     "geo_type": "city",
-    "rei": 65.78,
-    "n_domains": 2,
+    "rei": 74.97,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.34,
+      "economics": 14.45,
+      "education": 2.5,
+      "housing": 16.07,
       "social_justice": 67.09
     },
     "race_disparity": {
-      "white": 98.69,
-      "black": 0.0,
-      "hispanic": 0.0
+      "white": 98.28,
+      "aian": 94.99,
+      "hispanic": 52.21,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 1.34,
+        "iod": 14.45,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 2.5,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 16.07,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23086,24 +24144,35 @@
   {
     "geo_id": "Sutton",
     "geo_type": "city",
-    "rei": 73.34,
-    "n_domains": 2,
+    "rei": 72.3,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.99,
-      "social_justice": 52.32
+      "economics": 33.4,
+      "education": 20.49,
+      "housing": 8.58,
+      "social_justice": 48.33
     },
     "race_disparity": {
-      "white": 93.53,
-      "black": 0.0,
-      "hispanic": 55.01
+      "white": 96.38,
+      "aian": 94.76,
+      "hispanic": 42.01,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.99,
+        "iod": 33.4,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 20.49,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 8.58,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 52.32,
+        "iod": 48.33,
         "n_indicators": 1
       }
     }
@@ -23111,18 +24180,29 @@
   {
     "geo_id": "Syracuse",
     "geo_type": "city",
-    "rei": 96.94,
-    "n_domains": 2,
+    "rei": 99.05,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.31,
+      "economics": 0.0,
+      "education": 0.0,
+      "housing": 0.0,
       "social_justice": 3.8
     },
     "race_disparity": {
-      "white": 96.94
+      "white": 99.05,
+      "aian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 2.31,
+        "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23134,24 +24214,35 @@
   {
     "geo_id": "Tecumseh",
     "geo_type": "city",
-    "rei": 80.23,
-    "n_domains": 2,
+    "rei": 75.71,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.36,
-      "social_justice": 32.17
+      "economics": 12.24,
+      "education": 28.49,
+      "housing": 27.62,
+      "social_justice": 28.82
     },
     "race_disparity": {
-      "white": 96.21,
-      "hispanic": 91.4,
-      "black": 13.55
+      "hispanic": 87.76,
+      "white": 97.43,
+      "aian": 96.13,
+      "black": 4.52
     },
     "domains": {
       "economics": {
-        "iod": 7.36,
+        "iod": 12.24,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 28.49,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 27.62,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 32.17,
+        "iod": 28.82,
         "n_indicators": 1
       }
     }
@@ -23159,19 +24250,30 @@
   {
     "geo_id": "Tekamah",
     "geo_type": "city",
-    "rei": 74.62,
-    "n_domains": 2,
+    "rei": 85.14,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.38,
+      "economics": 5.76,
+      "education": 2.3,
+      "housing": 1.02,
       "social_justice": 50.37
     },
     "race_disparity": {
-      "white": 99.44,
+      "white": 97.41,
+      "aian": 96.11,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.38,
+        "iod": 5.76,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 2.3,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.02,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23183,24 +24285,35 @@
   {
     "geo_id": "Tilden",
     "geo_type": "city",
-    "rei": 79.86,
-    "n_domains": 2,
+    "rei": 87.76,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.53,
-      "social_justice": 39.76
+      "economics": 11.76,
+      "education": 1.84,
+      "housing": 0.44,
+      "social_justice": 34.93
     },
     "race_disparity": {
-      "white": 97.34,
+      "white": 95.03,
+      "aian": 93.4,
       "black": 0.0,
-      "hispanic": 85.51
+      "hispanic": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 0.53,
+        "iod": 11.76,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.84,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.44,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 39.76,
+        "iod": 34.93,
         "n_indicators": 1
       }
     }
@@ -23208,19 +24321,30 @@
   {
     "geo_id": "Utica",
     "geo_type": "city",
-    "rei": 74.19,
-    "n_domains": 2,
+    "rei": 87.25,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.74,
+      "economics": 0.0,
+      "education": 0.0,
+      "housing": 0.13,
       "social_justice": 50.88
     },
     "race_disparity": {
-      "white": 98.76,
+      "white": 99.62,
+      "aian": 99.96,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.74,
+        "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.13,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23232,23 +24356,35 @@
   {
     "geo_id": "Valentine",
     "geo_type": "city",
-    "rei": 71.44,
-    "n_domains": 2,
+    "rei": 75.0,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.53,
-      "social_justice": 53.59
+      "economics": 0.0,
+      "education": 50.0,
+      "housing": 0.0,
+      "social_justice": 50.0
     },
     "race_disparity": {
-      "white": 94.65,
+      "white": 100.0,
+      "aian": 100.0,
+      "asian": 0.0,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 3.53,
+        "iod": 0.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 50.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 53.59,
+        "iod": 50.0,
         "n_indicators": 1
       }
     }
@@ -23256,24 +24392,35 @@
   {
     "geo_id": "Valley",
     "geo_type": "city",
-    "rei": 64.48,
-    "n_domains": 2,
+    "rei": 73.09,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.18,
-      "social_justice": 69.86
+      "economics": 9.1,
+      "education": 0.99,
+      "housing": 33.33,
+      "social_justice": 64.21
     },
     "race_disparity": {
-      "white": 90.94,
-      "black": 7.36,
-      "hispanic": 0.0
+      "white": 96.82,
+      "aian": 95.54,
+      "hispanic": 0.0,
+      "black": 7.36
     },
     "domains": {
       "economics": {
-        "iod": 1.18,
+        "iod": 9.1,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.99,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 33.33,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 69.86,
+        "iod": 64.21,
         "n_indicators": 1
       }
     }
@@ -23281,24 +24428,35 @@
   {
     "geo_id": "Wahoo",
     "geo_type": "city",
-    "rei": 63.66,
-    "n_domains": 2,
+    "rei": 83.41,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 2.07,
-      "social_justice": 70.62
+      "economics": 4.0,
+      "education": 0.0,
+      "housing": 0.96,
+      "social_justice": 61.38
     },
     "race_disparity": {
-      "white": 85.11,
-      "black": 15.85,
-      "hispanic": 0.0
+      "white": 98.74,
+      "aian": 98.1,
+      "hispanic": 66.67,
+      "black": 56.0
     },
     "domains": {
       "economics": {
-        "iod": 2.07,
+        "iod": 4.0,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.96,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 70.62,
+        "iod": 61.38,
         "n_indicators": 1
       }
     }
@@ -23306,23 +24464,34 @@
   {
     "geo_id": "Wakefield",
     "geo_type": "city",
-    "rei": 74.98,
-    "n_domains": 2,
+    "rei": 75.08,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 6.09,
-      "social_justice": 43.94
+      "economics": 50.06,
+      "education": 27.5,
+      "housing": 10.04,
+      "social_justice": 12.08
     },
     "race_disparity": {
-      "white": 82.03,
-      "hispanic": 67.94
+      "hispanic": 67.42,
+      "white": 75.17,
+      "aian": 66.67
     },
     "domains": {
       "economics": {
-        "iod": 6.09,
+        "iod": 50.06,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 27.5,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 10.04,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 43.94,
+        "iod": 12.08,
         "n_indicators": 1
       }
     }
@@ -23330,23 +24499,34 @@
   {
     "geo_id": "Waverly",
     "geo_type": "city",
-    "rei": 64.44,
-    "n_domains": 2,
+    "rei": 64.34,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 7.48,
-      "social_justice": 63.64
+      "economics": 62.77,
+      "education": 0.4,
+      "housing": 29.48,
+      "social_justice": 50.0
     },
     "race_disparity": {
-      "white": 85.81,
-      "hispanic": 43.07
+      "hispanic": 39.54,
+      "white": 79.84,
+      "aian": 66.53
     },
     "domains": {
       "economics": {
-        "iod": 7.48,
+        "iod": 62.77,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.4,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 29.48,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 63.64,
+        "iod": 50.0,
         "n_indicators": 1
       }
     }
@@ -23354,24 +24534,35 @@
   {
     "geo_id": "Wayne",
     "geo_type": "city",
-    "rei": 63.55,
-    "n_domains": 2,
+    "rei": 75.66,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 8.46,
-      "social_justice": 64.44
+      "economics": 28.57,
+      "education": 21.08,
+      "housing": 10.46,
+      "social_justice": 37.23
     },
     "race_disparity": {
-      "white": 93.34,
-      "hispanic": 51.54,
-      "black": 0.0
+      "hispanic": 53.8,
+      "white": 95.67,
+      "aian": 97.96,
+      "black": 53.31
     },
     "domains": {
       "economics": {
-        "iod": 8.46,
+        "iod": 28.57,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 21.08,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 10.46,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 64.44,
+        "iod": 37.23,
         "n_indicators": 1
       }
     }
@@ -23379,19 +24570,30 @@
   {
     "geo_id": "Weeping Water",
     "geo_type": "city",
-    "rei": 72.81,
-    "n_domains": 2,
+    "rei": 81.95,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.92,
+      "economics": 8.84,
+      "education": 7.77,
+      "housing": 2.13,
       "social_justice": 53.46
     },
     "race_disparity": {
-      "white": 96.08,
+      "white": 93.9,
+      "aian": 92.42,
       "hispanic": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.92,
+        "iod": 8.84,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 7.77,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 2.13,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23403,19 +24605,30 @@
   {
     "geo_id": "West Point",
     "geo_type": "city",
-    "rei": 91.74,
-    "n_domains": 2,
+    "rei": 77.92,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 14.36,
+      "economics": 46.38,
+      "education": 33.33,
+      "housing": 6.45,
       "social_justice": 2.16
     },
     "race_disparity": {
-      "white": 98.01,
-      "hispanic": 85.47
+      "hispanic": 53.53,
+      "white": 79.9,
+      "aian": 92.44
     },
     "domains": {
       "economics": {
-        "iod": 14.36,
+        "iod": 46.38,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.33,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 6.45,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23427,24 +24640,35 @@
   {
     "geo_id": "Wilber",
     "geo_type": "city",
-    "rei": 77.64,
-    "n_domains": 2,
+    "rei": 71.89,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 3.81,
-      "social_justice": 40.91
+      "economics": 39.95,
+      "education": 41.56,
+      "housing": 11.74,
+      "social_justice": 19.18
     },
     "race_disparity": {
-      "white": 75.64,
-      "asian": 97.62,
-      "hispanic": 61.65
+      "asian": 49.4,
+      "white": 78.95,
+      "aian": 100.0,
+      "hispanic": 54.09
     },
     "domains": {
       "economics": {
-        "iod": 3.81,
+        "iod": 39.95,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 41.56,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 11.74,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 40.91,
+        "iod": 19.18,
         "n_indicators": 1
       }
     }
@@ -23452,24 +24676,35 @@
   {
     "geo_id": "Wisner",
     "geo_type": "city",
-    "rei": 77.45,
-    "n_domains": 2,
+    "rei": 85.72,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.36,
-      "social_justice": 44.74
+      "economics": 12.81,
+      "education": 0.0,
+      "housing": 0.06,
+      "social_justice": 44.24
     },
     "race_disparity": {
-      "white": 99.07,
-      "black": 0.0,
-      "hispanic": 67.27
+      "white": 95.91,
+      "aian": 93.94,
+      "hispanic": 89.09,
+      "black": 0.0
     },
     "domains": {
       "economics": {
-        "iod": 0.36,
+        "iod": 12.81,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 0.0,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.06,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 44.74,
+        "iod": 44.24,
         "n_indicators": 1
       }
     }
@@ -23477,23 +24712,34 @@
   {
     "geo_id": "Wood River",
     "geo_type": "city",
-    "rei": 74.74,
-    "n_domains": 2,
+    "rei": 86.73,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.32,
-      "social_justice": 49.2
+      "economics": 6.33,
+      "education": 18.7,
+      "housing": 1.31,
+      "social_justice": 26.75
     },
     "race_disparity": {
-      "white": 76.29,
-      "hispanic": 73.19
+      "hispanic": 70.96,
+      "white": 100.0,
+      "aian": 100.0
     },
     "domains": {
       "economics": {
-        "iod": 1.32,
+        "iod": 6.33,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 18.7,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.31,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 49.2,
+        "iod": 26.75,
         "n_indicators": 1
       }
     }
@@ -23501,19 +24747,30 @@
   {
     "geo_id": "Woodland Park CDP",
     "geo_type": "city",
-    "rei": 70.38,
-    "n_domains": 2,
+    "rei": 71.66,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 1.8,
+      "economics": 33.07,
+      "education": 22.67,
+      "housing": 0.19,
       "social_justice": 57.44
     },
     "race_disparity": {
-      "white": 91.66,
-      "hispanic": 0.0
+      "white": 93.14,
+      "aian": 95.52,
+      "hispanic": 32.99
     },
     "domains": {
       "economics": {
-        "iod": 1.8,
+        "iod": 33.07,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 22.67,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.19,
         "n_indicators": 1
       },
       "social_justice": {
@@ -23525,24 +24782,35 @@
   {
     "geo_id": "Wymore",
     "geo_type": "city",
-    "rei": 68.33,
-    "n_domains": 2,
+    "rei": 83.27,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.77,
-      "social_justice": 62.57
+      "economics": 5.45,
+      "education": 1.77,
+      "housing": 0.0,
+      "social_justice": 59.7
     },
     "race_disparity": {
-      "white": 95.31,
+      "white": 97.81,
+      "aian": 97.03,
       "black": 0.0,
       "hispanic": 20.91
     },
     "domains": {
       "economics": {
-        "iod": 0.77,
+        "iod": 5.45,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 1.77,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 0.0,
         "n_indicators": 1
       },
       "social_justice": {
-        "iod": 62.57,
+        "iod": 59.7,
         "n_indicators": 1
       }
     }
@@ -23550,24 +24818,36 @@
   {
     "geo_id": "York",
     "geo_type": "city",
-    "rei": 72.16,
-    "n_domains": 2,
+    "rei": 73.91,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 0.35,
-      "social_justice": 55.32
+      "economics": 38.97,
+      "education": 0.35,
+      "housing": 13.02,
+      "social_justice": 52.04
     },
     "race_disparity": {
-      "white": 94.92,
-      "black": 0.0,
-      "hispanic": 43.87
+      "white": 99.88,
+      "aian": 95.99,
+      "asian": 50.0,
+      "hispanic": 55.3,
+      "black": 0.0
     },
     "domains": {
       "economics": {
+        "iod": 38.97,
+        "n_indicators": 2
+      },
+      "education": {
         "iod": 0.35,
         "n_indicators": 1
       },
+      "housing": {
+        "iod": 13.02,
+        "n_indicators": 1
+      },
       "social_justice": {
-        "iod": 55.32,
+        "iod": 52.04,
         "n_indicators": 1
       }
     }
@@ -23575,19 +24855,30 @@
   {
     "geo_id": "Yutan",
     "geo_type": "city",
-    "rei": 66.43,
-    "n_domains": 2,
+    "rei": 72.64,
+    "n_domains": 4,
     "domain_scores": {
-      "economics": 10.47,
+      "economics": 17.88,
+      "education": 33.33,
+      "housing": 1.54,
       "social_justice": 56.67
     },
     "race_disparity": {
-      "white": 89.17,
-      "hispanic": 43.69
+      "hispanic": 43.79,
+      "white": 95.13,
+      "aian": 99.36
     },
     "domains": {
       "economics": {
-        "iod": 10.47,
+        "iod": 17.88,
+        "n_indicators": 2
+      },
+      "education": {
+        "iod": 33.33,
+        "n_indicators": 1
+      },
+      "housing": {
+        "iod": 1.54,
         "n_indicators": 1
       },
       "social_justice": {

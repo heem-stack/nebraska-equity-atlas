@@ -1,12 +1,10 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
-import LegislationClient, { type Bill, type CountySvgFeature } from '@/components/legislation-client';
+import LegislationClient, { type Bill } from '@/components/legislation-client';
 import rawBills from '@/public/data/legislation_bills_v2.json';
 import federalBillsJson from '@/public/data/legislation_federal_bills.json';
 import stateBillsCurrentJson from '@/public/data/legislation_state_bills_current.json';
 import equityGapsJson from '@/public/data/legislation_equity_gaps.json';
 import demographicsJson from '@/public/data/legislation_legislator_demographics.json';
-import countiesGeoJson from '@/public/data/nebraska-counties.geojson';
-import countyEquityIndexJson from '@/public/data/county_equity_index.json';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 import type { Metadata } from 'next';
 
@@ -116,7 +114,7 @@ function mapNewBill(b: NewBillJson): Bill {
     domains,
     summary: b.description || b.title,
     introduced: b.status_date || b.last_action_date || '',
-    sponsor: (b.sponsor && b.sponsor !== 'Sponsor Not Available' && b.sponsor !== 'N/A' && b.sponsor !== 'Unknown') ? b.sponsor : '',
+    sponsor: (b.sponsor && !/^(not available|n\/a|none|unknown)$/i.test(b.sponsor.trim())) ? b.sponsor : '',
     chamber: b.chamber || '',
     lastAction: b.last_action || '',
     equity_flagged: b.domain_confidence >= 0.8,
@@ -130,14 +128,20 @@ function fetchFederalBills(): Bill[] {
 }
 
 function fetchStateBills(): Bill[] {
-  if ((stateBillsCurrentJson as unknown[]).length > 0) {
-    return (stateBillsCurrentJson as unknown as NewBillJson[]).map(mapNewBill);
+  // Build sponsor lookup from enriched current file (adds sponsor to matched bills)
+  const sponsorMap = new Map<string, string>();
+  for (const b of stateBillsCurrentJson as unknown as NewBillJson[]) {
+    if (b.sponsor && !/^(not available|n\/a|none|unknown)$/i.test(b.sponsor.trim())) {
+      sponsorMap.set(b.bill_id, b.sponsor);
+    }
   }
+  // Always use rawBills (all 1847 bills) as the base
   return (rawBills as unknown as RawBill[]).map((b) => ({
     id: b.bill_id, number: b.bill_number, title: b.title,
     description: b.description || b.title, session: 'Nebraska Legislature',
     status: mapStatus(b.status), domains: mapDomains(b.equity_domains, b.equity_domain),
-    summary: b.description || b.title, introduced: b.status_date, sponsor: '',
+    summary: b.description || b.title, introduced: b.status_date,
+    sponsor: sponsorMap.get(b.bill_id) ?? '',
     chamber: 'Nebraska Unicameral', lastAction: b.last_action,
     equity_flagged: (b.domain_confidence ?? 0) >= 0.8,
     equity_keyword: b.equity_keyword === 'True', url: b.url || '',
@@ -164,40 +168,6 @@ function mapDomains(equityDomains: string[] | null | undefined, equityDomain: st
 
 type EquityGapEntry = { domain: string; label: string; score: number; color: string; max_rr?: number; driving_race?: string; methodology?: string };
 type DemographicsEntry = { group: string; population_pct: number; legislature_pct: number };
-
-// --- County SVG choropleth ---
-type Coord = [number, number];
-type CountyGeometry = { type: string; coordinates: Coord[][] | Coord[][][] };
-type CountyGeoFeature = { id: string; properties: { NAME: string }; geometry: CountyGeometry };
-
-const LON_MIN = -104.055, LON_MAX = -95.305;
-const LAT_MIN = 40.0, LAT_MAX = 43.002;
-const SVG_W = 780, SVG_H = 334, SVG_PAD = 10;
-
-function lonToX(lon: number): string {
-  return (SVG_PAD + ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * SVG_W).toFixed(1);
-}
-function latToY(lat: number): string {
-  return (SVG_PAD + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * SVG_H).toFixed(1);
-}
-function ringsToPath(rings: Coord[][]): string {
-  return rings.map(ring =>
-    'M' + ring.map(([lon, lat]) => `${lonToX(lon)},${latToY(lat)}`).join('L') + 'Z'
-  ).join(' ');
-}
-
-function buildCountySvgData(): CountySvgFeature[] {
-  return (countiesGeoJson as unknown as { features: CountyGeoFeature[] }).features.map(f => {
-    const geom = f.geometry;
-    const rings: Coord[][] = geom.type === 'MultiPolygon'
-      ? (geom.coordinates as Coord[][][]).flat()
-      : (geom.coordinates as Coord[][]);
-    return { fips: f.id, name: f.properties.NAME, path: ringsToPath(rings) };
-  });
-}
-
-// Pre-compute county SVG paths once at module level
-const COUNTY_SVG_DATA: CountySvgFeature[] = buildCountySvgData();
 
 // L4: Equity gap scores from geo_indicators_*_allrace JSON files (max disparity across all 7 race groups vs NE State Average)
 const equityGaps = equityGapsJson as EquityGapEntry[];
@@ -255,13 +225,7 @@ export default function LegislationPage() {
 
         {/* Center: bills list with filters */}
         <div className="legislation-center">
-          <LegislationClient
-            federalBills={federalBills}
-            stateBills={stateBills}
-            countySvgData={COUNTY_SVG_DATA}
-            domainEquityData={equityGaps}
-            countyEquityData={countyEquityIndexJson as unknown as Record<string, { score: number | null; median_rr: number | null }>}
-          />
+          <LegislationClient federalBills={federalBills} stateBills={stateBills} />
         </div>
 
         {/* L5: Representation Gap — right panel */}

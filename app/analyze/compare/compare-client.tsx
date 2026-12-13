@@ -5,6 +5,7 @@ import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import RaceComparisonChart from '@/components/race-comparison-chart';
 import { DOMAIN_OPTIONS } from '@/lib/domain-constants';
+import { AlertTriangle } from 'lucide-react';
 
 const RACE_LABELS: Record<string, string> = {
   ne_state_avg: 'NE State Avg',
@@ -186,8 +187,9 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
       {selectedIndicator && (geoA || geoB) ? (
         <>
           {hasOutliers && (
-            <div style={{ background: '#fff8e1', border: '1px solid #f0b429', borderRadius: 4, padding: '0.5rem 0.75rem', marginBottom: '0.75rem', fontSize: 12, color: '#6b4c00' }}>
-              ⚠ One or more race/ethnicity values are statistical outliers (&gt;2 SD from group mean) and may reflect small sample sizes or suppression artifacts. Interpret with caution.
+            <div style={{ background: '#fff8e1', border: '1px solid #f0b429', borderRadius: 4, padding: '0.5rem 0.75rem', marginBottom: '0.75rem', fontSize: 12, color: '#6b4c00', display: 'flex', alignItems: 'flex-start', gap: '0.4rem' }}>
+              <AlertTriangle size={14} color="#C05600" strokeWidth={2} style={{ flexShrink: 0, marginTop: '0.05rem' }} />
+              One or more race/ethnicity values are statistical outliers (&gt;2 SD from group mean) and may reflect small sample sizes or suppression artifacts. Interpret with caution.
             </div>
           )}
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.5rem' }}>

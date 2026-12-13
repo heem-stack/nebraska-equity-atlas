@@ -57,6 +57,8 @@ export interface IndicatorRow {
   hp2030_benchmark?: number | null;
   rate_ratio?: number;
   equity_gap_score?: number;
+  /** Sample count — used for 95% CI of ln(RR) via Poisson SE approximation */
+  n?: number | null;
 }
 
 export interface EquityGapRow {
@@ -101,5 +103,7 @@ export const RACE_COLORS: { [key: string]: string } = {
   aian: '#8b5e0a',
   nhpi: '#5c5c8a',
   multiracial: '#54278f',
+  people_of_color: '#2e6da4',
+  other: '#9e9e9e',
   ne_state_avg: '#6B7280',
 };

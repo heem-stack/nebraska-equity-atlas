@@ -4,7 +4,7 @@ Nebraska Equity Atlas — Pipeline Bug Fixes
 Fixes for all 5 pipeline data gaps identified in the pre-build JSON export.
 
 BUGS FIXED:
-  BUG-1  geo_indicators_zcta.json: add COI30 socioeconomic + ACS ZCTA indicators (3→7+ types)
+  BUG-1  geo_indicators_zcta.json: add COI30 socioeconomic + ACS ZCTA indicators (3->7+ types)
   BUG-2  legislation_bills.json: re-export all 1,847 bills with canonical field schema
   BUG-3  geo_crosswalk.json: append all 93 Nebraska counties
   BUG-4  canonical_extended_allrace.json: add geography_id, race_group, rate_ratio, year, suppressed
@@ -167,7 +167,7 @@ def export_zcta_coi_indicators():
 
     Returns list of rows in geo_indicators_zcta.json format.
     """
-    # COI column → (indicator_id, indicator_label, measure)
+    # COI column -> (indicator_id, indicator_label, measure)
     COI_MAP = {
         'z_SE_EI_stt': ('coi30_income_level_zcta',      'Income Level (COI State Z-Score)',         'z_score'),
         'z_SE_EO_stt': ('coi30_employment_opp_zcta',    'Employment Opportunity (COI State)',        'z_score'),
@@ -325,7 +325,7 @@ print("\n" + "="*70)
 print("BUG-2: Re-exporting legislation_bills.json with canonical field schema")
 print("="*70)
 
-# Status code → human-readable label
+# Status code -> human-readable label
 STATUS_MAP = {
     "0": "N/A",
     "1": "Introduced",
@@ -360,7 +360,7 @@ CHAMBER_MAP = {
     "J": "Joint",
 }
 
-# Canonical domain keywords → domain labels
+# Canonical domain keywords -> domain labels
 KEYWORD_TO_DOMAIN = {
     # Economics
     "employment": "economics", "jobs": "economics", "wage": "economics",
@@ -578,7 +578,7 @@ print("\n" + "="*70)
 print("BUG-4: Rebuilding canonical_extended_allrace.json with required fields")
 print("="*70)
 
-# Complete race_code → race_group mapping (Census ACS race iteration codes)
+# Complete race_code -> race_group mapping (Census ACS race iteration codes)
 RACE_CODE_TO_GROUP = {
     "A": "White alone (non-Hispanic)",
     "B": "Black alone",
@@ -675,7 +675,7 @@ def rebuild_canonical_allrace():
             indicator_id,
             domain,
             label,
-            race_code,
+            raceth AS race_code,
             race_label,
             value,
             unit,
@@ -684,7 +684,7 @@ def rebuild_canonical_allrace():
             n,
             note
         FROM canonical_extended_allrace
-        ORDER BY indicator_id, race_code
+        ORDER BY indicator_id, raceth
     """).fetchdf()
     print(f"  Source rows from DB: {len(df)}")
 
@@ -748,7 +748,7 @@ print(f"BUG-4 DONE -> {OUT/'canonical_extended_allrace.json'}")
 # BUG-5 FIX: Identify missing 28 indicators and find candidate source tables
 # ===========================================================================
 print("\n" + "="*70)
-print("BUG-5: Identifying missing race-disaggregated indicators (49 → 77)")
+print("BUG-5: Identifying missing race-disaggregated indicators (49 -> 77)")
 print("="*70)
 
 
@@ -924,7 +924,7 @@ def backfill_missing_indicators():
                 geo_type,
                 CAST(pPOV_100_ipums AS DOUBLE) AS poverty_rate
             FROM "cx__dl_trackc_nea_poverty_nebraska_geos"
-            WHERE geo_type = '31'              -- Nebraska state
+            WHERE geo_type = '01'              -- Nebraska state level (01=state)
               AND immig = '0'                   -- all nativity
               AND sex = '0'                     -- all sexes
             ORDER BY year_label, raceth
@@ -974,7 +974,7 @@ def backfill_missing_indicators():
                 houseburd01_label AS burden_type,
                 CAST(pBURD_ipums AS DOUBLE) AS burden_rate
             FROM "cx__dl_trackc_nea_housing_burden_nebraska_geos"
-            WHERE geo_type = '31'          -- Nebraska state
+            WHERE geo_type = '01'          -- Nebraska state level (01=state)
               AND immig = '0'              -- all nativity
               AND sex = '0'               -- all sexes
               AND rentown01 = '1'          -- renters (most equity-relevant)
@@ -1021,9 +1021,9 @@ def backfill_missing_indicators():
                 raceth,
                 year_label AS vintage,
                 GEO_NAME AS geo_name,
-                CAST(pNBHD_POV_ipums AS DOUBLE) AS nbhd_poverty_rate
+                CAST(phipov_acsglyt AS DOUBLE) AS nbhd_poverty_rate
             FROM "cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos"
-            WHERE geo_type = '31'
+            WHERE geo_type = '01'          -- Nebraska state level (01=state)
               AND immig = '0'
               AND sex = '0'
             ORDER BY year_label, raceth

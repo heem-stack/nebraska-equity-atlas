@@ -88,7 +88,7 @@ export default function AnalyzeForecastingPage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="forecasting" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="economics" />
     </main>
   );
 }

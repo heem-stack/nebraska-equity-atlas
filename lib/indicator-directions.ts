@@ -660,6 +660,47 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'justice.juvenile_placement_rate': 'lower_better',
   'justice.search_rate': 'lower_better',
   'justice.arrest_given_stop': 'lower_better',
+
+  // ── ACS City/County bare indicator IDs (no domain prefix) ────────────────
+  // These match the indicator_id values in geo_indicators_city.json and
+  // geo_indicators_county_allrace.json.
+  'poverty_rate': 'lower_better',
+  'acs_poverty_rate': 'lower_better',
+  'unemployment_rate': 'lower_better',
+  'acs_unemployment_rate': 'lower_better',
+  'median_household_income': 'higher_better',
+  'acs_median_household_income': 'higher_better',
+  'bachelor_degree_rate': 'higher_better',
+  'hs_graduation_rate': 'higher_better',
+  'graduation_rate': 'higher_better',
+  'acs_bachelors_or_higher': 'higher_better',
+  'owner_occupancy_rate': 'higher_better',
+  'acs_homeownership_rate': 'higher_better',
+  'median_gross_rent': 'lower_better',
+  // CDC PLACES health measures (bare IDs from city data)
+  'high_blood_pressure_prevalence': 'lower_better',
+  'cancer_prevalence': 'lower_better',
+  'asthma_prevalence': 'lower_better',
+  'coronary_heart_disease_prevalence': 'lower_better',
+  'diabetes_prevalence': 'lower_better',
+  'obesity_prevalence': 'lower_better',
+  'stroke_prevalence': 'lower_better',
+  'physical_inactivity_prevalence': 'lower_better',
+  'copd_prevalence': 'lower_better',
+  'smoking_prevalence': 'lower_better',
+  'sleep_insufficiency_prevalence': 'lower_better',
+  // CDC PLACES measure_id aliases
+  'bphigh': 'lower_better',
+  'cancer': 'lower_better',
+  'casthma': 'lower_better',
+  'chd': 'lower_better',
+  'diabetes': 'lower_better',
+  'obesity': 'lower_better',
+  'stroke': 'lower_better',
+  'lpa': 'lower_better',
+  'copd': 'lower_better',
+  'csmoking': 'lower_better',
+  'sleep': 'lower_better',
 };
 
 /**

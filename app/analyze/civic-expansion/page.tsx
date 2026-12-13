@@ -87,7 +87,7 @@ export default function AnalyzeCivicExpansionPage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="civic_expansion" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="legal" />
     </main>
   );
 }

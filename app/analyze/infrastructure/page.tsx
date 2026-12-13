@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -12,29 +12,24 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Infrastructure Disparities by Race – Broadband & Transportation Data',
+  title: 'Nebraska Construction & Infrastructure Equity by Race — DBE, Contracting & Workforce Data',
   description:
-    'Free data on racial infrastructure disparities in Nebraska: broadband access, internet subscription rates, transportation equity, and digital divide gaps. Use the Transit Equity Analyzer, Green Space Access, and Infrastructure Investment Gap tools.',
+    'Free data on racial equity in Nebraska construction contracting: DBE participation goals, minority contractor representation, prevailing wages, Section 3 workforce requirements, and community benefit metrics by race.',
   keywords: [
-    'Nebraska infrastructure disparities by race',
-    'Nebraska broadband access by race',
-    'Black Nebraska digital divide data',
-    'Nebraska internet subscription by race',
-    'Nebraska transportation equity by race',
-    'infrastructure equity Nebraska',
-    'Nebraska digital divide race',
-    'infrastructure disparity data Nebraska free',
-    'Nebraska broadband equity',
-    'Transit Equity Analyzer Nebraska',
-    'Green Space Access Nebraska',
-    'Infrastructure Investment Gap Nebraska',
-    'Segregation Index Nebraska infrastructure',
-    'Displacement Risk Score Nebraska',
+    'Nebraska construction equity by race',
+    'Nebraska DBE participation data',
+    'Black contractor Nebraska',
+    'Nebraska minority contractor data',
+    'Section 3 workforce Nebraska',
+    'construction equity Nebraska',
+    'Nebraska prevailing wage disparity',
+    'infrastructure equity Nebraska data free',
+    'Nebraska DBE goal calculator',
   ],
   openGraph: {
-    title: 'Nebraska Infrastructure Disparities by Race – Broadband & Transportation Data',
+    title: 'Nebraska Construction & Infrastructure Equity by Race — DBE, Contracting & Workforce Data',
     description:
-      'Free data: racial infrastructure disparities in Nebraska – broadband access, internet subscriptions, and transportation equity by race group.',
+      'Free data: racial equity in Nebraska construction contracting — DBE participation, minority contractor representation, and workforce requirements by race.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/infrastructure',
     siteName: 'Nebraska Equity Atlas',
@@ -93,11 +88,14 @@ export default function AnalyzeInfrastructurePage() {
         <div className="page-header__inner">
           <h1>Infrastructure Equity Analysis</h1>
           <p className="page-header__lead">
-            Explore racial equity gaps in broadband access, internet connectivity, and transportation infrastructure across Nebraska communities.
+            Analyze racial equity gaps in construction contracting, DBE participation, prevailing wages, Section 3 workforce requirements, and community benefit metrics across Nebraska.
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="infrastructure" />
+      <div className="page-notice" style={{background:'var(--color-bg-secondary,#F0F4F8)',border:'1px solid var(--color-border,#D0D7DE)',borderLeft:'4px solid var(--color-brand,#0071BC)',borderRadius:'4px',padding:'10px 16px',margin:'0 0 12px',fontSize:'0.875rem',lineHeight:'1.5'}}>
+        <strong>These tools assess construction project equity</strong> — contractor participation, DBE goal-setting, prevailing wages, Section 3 workforce requirements, and community benefit tracking. Housing and physical infrastructure equity data (broadband access, transportation equity, stormwater) is in development and coming soon.
+      </div>
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="construction" />
     </main>
   );
 }

@@ -1,28 +1,26 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { Menu, X } from 'lucide-react';
 
 const TABS = [
   { label: 'Home', href: '/' },
   { label: 'Search', href: '/search' },
   { label: 'Results', href: '/results' },
   { label: 'Downloads', href: '/downloads' },
-  { label: 'Analyze', href: '/analyze' },
   { label: 'Budget', href: '/budget' },
+  { label: 'Analyze', href: '/analyze' },
   { label: 'Legislation', href: '/legislation' },
   { label: 'Grant Builder', href: '/grant-builder' },
-  { label: 'CNA Builder', href: '/cna' },
+  { label: 'CNA', href: '/cna' },
   { label: 'Help', href: '/help' },
 ];
 
-function GovNavContent() {
+export default function GovNav() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [menuOpen, setMenuOpen] = useState(false);
-  const currentGeo = searchParams.get('geo');
-  const analyzeHref = currentGeo ? `/analyze?geo=${encodeURIComponent(currentGeo)}` : '/analyze';
 
   return (
     <>
@@ -39,11 +37,13 @@ function GovNavContent() {
             {TABS.map((tab) => (
               <Link
                 key={tab.href}
-                href={tab.href === '/analyze' ? analyzeHref : tab.href}
+                href={tab.href}
                 className={
                   'gov-nav__link' +
                   (tab.href === '/analyze'
                     ? pathname.startsWith('/analyze') ? ' gov-nav__link--active' : ''
+                    : tab.href === '/cna'
+                    ? pathname.startsWith('/cna') ? ' gov-nav__link--active' : ''
                     : pathname === tab.href ? ' gov-nav__link--active' : '')
                 }
               >
@@ -70,7 +70,7 @@ function GovNavContent() {
               borderRadius: '4px',
             }}
           >
-            {menuOpen ? '✕' : '☰'}
+            {menuOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
           </button>
         </div>
         {menuOpen && (
@@ -91,14 +91,16 @@ function GovNavContent() {
             {TABS.map((tab) => (
               <Link
                 key={tab.href}
-                href={tab.href === '/analyze' ? analyzeHref : tab.href}
+                href={tab.href}
                 className={
                   'gov-nav__link' +
                   (tab.href === '/analyze'
                     ? pathname.startsWith('/analyze') ? ' gov-nav__link--active' : ''
+                    : tab.href === '/cna'
+                    ? pathname.startsWith('/cna') ? ' gov-nav__link--active' : ''
                     : pathname === tab.href ? ' gov-nav__link--active' : '')
                 }
-                style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f0f0f0', color: '#1b1b1b' }}
+                style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f0f0f0' }}
                 onClick={() => setMenuOpen(false)}
               >
                 {tab.label}
@@ -108,13 +110,5 @@ function GovNavContent() {
         )}
       </nav>
     </>
-  );
-}
-
-export default function GovNav() {
-  return (
-    <Suspense fallback={null}>
-      <GovNavContent />
-    </Suspense>
   );
 }

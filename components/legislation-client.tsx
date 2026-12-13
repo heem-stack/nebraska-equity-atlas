@@ -310,6 +310,7 @@ export default function LegislationClient({
           const label = src === 'federal' ? 'Federal Bills (119th Congress)' : 'Nebraska Bills (109th Legislature)';
           return (
             <button
+              type="button"
               key={src}
               role="tab"
               aria-selected={billSource === src}
@@ -337,6 +338,7 @@ export default function LegislationClient({
           <div className="legislation-filter-chips">
             {availableDomains.map((d) => (
               <button
+                type="button"
                 key={d}
                 onClick={() => toggleDomain(d)}
                 className={`legislation-chip${domainFilter.includes(d) ? ' legislation-chip--active' : ''}`}
@@ -358,6 +360,7 @@ export default function LegislationClient({
           <div className="legislation-filter-chips">
             {availableChambers.map((c) => (
               <button
+                type="button"
                 key={c}
                 onClick={() => toggleChamber(c)}
                 className={`legislation-chip${chamberFilter.includes(c) ? ' legislation-chip--active' : ''}`}
@@ -369,6 +372,7 @@ export default function LegislationClient({
         )}
         {(search || domainFilter.length > 0 || chamberFilter.length > 0) && (
           <button
+            type="button"
             onClick={() => { setSearch(''); setDomainFilter([]); setChamberFilter([]); setStatusTab(''); }}
             className="legislation-clear-btn"
           >
@@ -394,6 +398,7 @@ export default function LegislationClient({
           }}
         >
           <button
+            type="button"
             onClick={() => setEquityOnly((v) => !v)}
             aria-pressed={equityOnly}
             style={{
@@ -454,6 +459,7 @@ export default function LegislationClient({
         <div className="legislation-status-tabs" role="tablist" aria-label="Filter by status">
           {STATUS_TABS.filter(tab => tab.id === '' || (statusCounts[tab.id] ?? 0) > 0).map((tab) => (
             <button
+              type="button"
               key={tab.id}
               role="tab"
               aria-selected={statusTab === tab.id}
@@ -641,6 +647,7 @@ export default function LegislationClient({
         {totalPages > 1 && (
           <div className="legislation-pagination" role="navigation" aria-label="Pagination">
             <button
+              type="button"
               className="legislation-page-btn"
               onClick={() => setPage((p) => Math.max(0, p - 1))}
               disabled={page === 0}
@@ -664,6 +671,7 @@ export default function LegislationClient({
                   <span key={p} className="legislation-page-ellipsis">…</span>
                 ) : (
                   <button
+                    type="button"
                     key={p}
                     className={`legislation-page-btn${page === p ? ' legislation-page-btn--active' : ''}`}
                     onClick={() => setPage(p)}
@@ -676,6 +684,7 @@ export default function LegislationClient({
               );
             })()}
             <button
+              type="button"
               className="legislation-page-btn"
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
               disabled={page === totalPages - 1}

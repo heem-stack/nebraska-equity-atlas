@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Demographics by Race – Population & Community Profile Data',
+  title: 'Nebraska Demographics by Race — Population & Community Profile Data',
   description:
-    'Free demographic data for Nebraska by race: population size, age distribution, household composition, language spoken at home, and nativity. Use the Racial Population Profile, Age & Household Structure, and Racial Equity Index Scorecard tools.',
+    'Free demographic data for Nebraska by race: population size, age distribution, household composition, language spoken at home, and nativity. Compare Black, White, Hispanic, Asian, Native American, and other racial groups across Nebraska geographies.',
   keywords: [
     'Nebraska demographics by race',
     'Nebraska population by race',
@@ -25,17 +25,11 @@ export const metadata: Metadata = {
     'Nebraska language spoken at home race',
     'demographics data Nebraska free',
     'Nebraska community profile by race',
-    'Racial Population Profile Nebraska',
-    'Age Household Structure Nebraska',
-    'Educational Attainment by Race Nebraska',
-    'Nativity Immigration Profile Nebraska',
-    'Racial Equity Index Scorecard Nebraska',
-    'Demographics Needs Statement Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Demographics by Race – Population & Community Profile Data',
+    title: 'Nebraska Demographics by Race — Population & Community Profile Data',
     description:
-      'Free data: Nebraska demographics by race – population, age distribution, household composition, and language by race group.',
+      'Free data: Nebraska demographics by race — population, age distribution, household composition, and language by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/demographics',
     siteName: 'Nebraska Equity Atlas',

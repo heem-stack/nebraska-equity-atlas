@@ -3,6 +3,7 @@
 import { useMemo, type CSSProperties } from 'react';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { computeGroupDisparities } from '@/lib/disparity-metrics';
+import { Star } from 'lucide-react';
 
 /** Minimal subset of PivotRow fields needed here — avoids a cross-file type export. */
 export interface DisparityRowInput {
@@ -76,14 +77,27 @@ function rrStyle(rr: number | null, isRef: boolean): CSSProperties {
 interface DisparityMetricsTableProps {
   row: DisparityRowInput;
   onClose?: () => void;
+  /** Optional sample counts per race slug — enables n-based 95% CI of ln(RR) */
+  nByRace?: Record<string, number | null>;
+  /** The currently selected focal race (raceA) — bolded in the table */
+  focalRace?: string;
 }
 
-export default function DisparityMetricsTable({ row, onClose }: DisparityMetricsTableProps) {
+export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace = 'black' }: DisparityMetricsTableProps) {
   const direction = getIndicatorDirection(row.indicator_id);
 
+  const nByRaceFiltered = useMemo(() => {
+    if (!nByRace) return undefined;
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(nByRace)) {
+      if (v != null && v > 0) out[k] = v;
+    }
+    return Object.keys(out).length > 0 ? out : undefined;
+  }, [nByRace]);
+
   const { rows: disparityRows, referenceRate } = useMemo(
-    () => computeGroupDisparities(row.groupValues, direction, CANONICAL_RACE_ORDER),
-    [row.groupValues, direction],
+    () => computeGroupDisparities(row.groupValues, direction, CANONICAL_RACE_ORDER, undefined, nByRaceFiltered),
+    [row.groupValues, direction, nByRaceFiltered],
   );
 
   const hasAnyData = referenceRate != null || disparityRows.some(r => r.rate != null);
@@ -222,7 +236,7 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
                   <td
                     style={{
                       padding: '0.4375rem 0.75rem',
-                      fontWeight: dr.race === 'black' ? 700 : 400,
+                      fontWeight: dr.race === focalRace ? 700 : 400,
                     }}
                   >
                     {RACE_LABELS[dr.race] ?? dr.race}
@@ -269,7 +283,7 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
                     {suppressed
                       ? '—'
                       : dr.significant === true
-                      ? '★'
+                      ? <Star size={11} fill="#1b1b1b" color="#1b1b1b" />
                       : dr.significant === false
                       ? ''
                       : '—'}
@@ -312,7 +326,7 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
             <span style={{ color: '#1b1b1b' }}>{label}</span>
           </span>
         ))}
-        <span>★ = significant after BH-FDR (q=0.05, requires SE/n data)</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}><Star size={11} fill="#1b1b1b" color="#1b1b1b" /> = significant after BH-FDR (q=0.05, requires SE/n data)</span>
       </div>
     </section>
   );

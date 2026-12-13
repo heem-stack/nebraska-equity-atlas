@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
@@ -9,9 +9,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Racial Equity Index - Multi-Race Parity Scores by Domain',
+  title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored against Nebraska state average – see where each racial group falls short on equity.',
+    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored against Nebraska state average — see where each racial group falls short on equity.',
   keywords: [
     'Nebraska racial equity index',
     'Black disparity score Nebraska',
@@ -23,30 +23,20 @@ export const metadata: Metadata = {
     'Nebraska Hispanic equity',
     'Nebraska AIAN equity',
     'Nebraska multiracial equity',
-    'Nebraska equity index by race',
-    'Nebraska parity score health education housing',
   ],
   openGraph: {
-    title: 'Nebraska Racial Equity Index - Multi-Race Parity Scores by Domain',
+    title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
     description:
       'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice.',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Nebraska Racial Equity Index – Multi-Race Parity Scores',
-    description: 'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, and housing.',
-  },
-  alternates: {
-    canonical: 'https://neequityatlas.com/analyze/index',
   },
 };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 
 const equityIndexDatasetLd = datasetJsonLd({
-  name: 'Nebraska Racial Equity Index – Multi-Race Parity Scores by Domain',
+  name: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice – 100+ indicators scored against Nebraska state average.',
+    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — 100+ indicators scored against Nebraska state average.',
   url: 'https://neequityatlas.com/analyze/index',
   keywords: [
     'Nebraska racial equity index',

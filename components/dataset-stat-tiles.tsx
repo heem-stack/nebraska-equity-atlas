@@ -1,3 +1,5 @@
+import { BarChart2, Users, MapPin, Layers } from 'lucide-react';
+
 interface DatasetStatTilesProps {
   totalIndicators: number;
   raceGroups: number;
@@ -5,28 +7,31 @@ interface DatasetStatTilesProps {
   domains: number;
 }
 
+const TILE_ICONS = {
+  indicators: BarChart2,
+  raceGroups: Users,
+  geoUnits: MapPin,
+  domains: Layers,
+} as const;
+
 const TILES = [
   {
     key: 'indicators' as const,
-    icon: '📊',
     label: 'Equity Indicators',
     description: 'Race-disaggregated metrics tracked across Nebraska',
   },
   {
     key: 'raceGroups' as const,
-    icon: '👥',
     label: 'Race / Ethnicity Groups',
     description: 'Population groups tracked in every indicator',
   },
   {
     key: 'geoUnits' as const,
-    icon: '📍',
     label: 'Geographies Covered',
     description: 'Counties, cities, ZCTAs, and state-level units',
   },
   {
     key: 'domains' as const,
-    icon: '🗂',
     label: 'Policy Domains',
     description: 'Topic areas from health to criminal justice',
   },
@@ -85,7 +90,7 @@ export default function DatasetStatTiles({
               style={{ padding: 0, marginBottom: '0.5rem' }}
               aria-hidden="true"
             >
-              <span style={{ fontSize: '1.5rem' }}>{tile.icon}</span>
+              {(() => { const Icon = TILE_ICONS[tile.key]; return <Icon size={24} color="#005EA2" strokeWidth={1.75} />; })()}
             </div>
             <div
               className="usa-card__body"

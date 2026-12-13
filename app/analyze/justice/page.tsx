@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Criminal Justice Disparities by Race – Incarceration & Policing Data',
+  title: 'Nebraska Criminal Justice Disparities by Race — Incarceration & Policing Data',
   description:
-    'Free data on racial criminal justice disparities in Nebraska: incarceration rates, jail population by race, arrest rates, pretrial detention, and probation/parole disparities. Use the Juvenile Justice Disparity Calculator, Traffic Stop Disparity Index, and Incarceration Rate Gap tools.',
+    'Free data on racial criminal justice disparities in Nebraska: incarceration rates, jail population by race, arrest rates, pretrial detention, and probation/parole disparities. Compare Black, White, Hispanic, and other racial groups across Nebraska geographies.',
   keywords: [
     'Nebraska criminal justice disparities by race',
     'Nebraska incarceration rate by race',
@@ -25,16 +25,11 @@ export const metadata: Metadata = {
     'Nebraska pretrial detention race',
     'justice disparity data Nebraska free',
     'Nebraska racial profiling data',
-    'Juvenile Justice Disparity Calculator Nebraska',
-    'Incarceration Rate Gap Nebraska',
-    'Crime Victim Arrest Profile Nebraska',
-    'Traffic Stop Disparity Index Nebraska',
-    'Criminal Justice Needs Statement Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Criminal Justice Disparities by Race – Incarceration & Policing Data',
+    title: 'Nebraska Criminal Justice Disparities by Race — Incarceration & Policing Data',
     description:
-      'Free data: racial criminal justice disparities in Nebraska – incarceration, jail population, arrest rates, and pretrial detention by race group.',
+      'Free data: racial criminal justice disparities in Nebraska — incarceration, jail population, arrest rates, and pretrial detention by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/justice',
     siteName: 'Nebraska Equity Atlas',
@@ -97,7 +92,7 @@ export default function AnalyzeJusticePage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="criminal_justice" />
+      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="legal" />
     </main>
   );
 }

@@ -20,8 +20,11 @@ const DOMAIN_LABELS: Record<string, string> = {
   health: 'Health',
   economics: 'Economics',
   education: 'Education',
+  housing: 'Housing',
   social_justice: 'Social Justice',
+  criminal_justice: 'Criminal Justice',
   civic: 'Civic',
+  demographics: 'Demographics',
 };
 
 const RACE_LABELS: Record<string, string> = {
@@ -150,7 +153,10 @@ export default function ReiScoreCard({ geo }: Props) {
     .map(([d, iod]) => ({ domain: d, iod, equity: Math.round(100 - iod) }))
     .sort((a, b) => a.iod - b.iod);
 
+  // race_disparity values are parity scores (0–100; 100 = full parity).
+  // Convert to disparity (100 - parity) so bars reflect the gap, not the parity.
   const raceEntries = Object.entries(entry.race_disparity)
+    .map(([race, parity]) => [race, Math.round(100 - parity)] as [string, number])
     .sort((a, b) => b[1] - a[1])
     .slice(0, 7);
   const maxRaceDisp = raceEntries[0]?.[1] ?? 1;
@@ -185,7 +191,13 @@ export default function ReiScoreCard({ geo }: Props) {
             {tier}
           </div>
           <div style={{ fontSize: '0.625rem', color: '#71767a', marginTop: '0.25rem' }}>
-            100 = perfect equity · {entry.n_domains} domains
+            100 = perfect equity · {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''}
+          </div>
+          <div
+            title={`REI score calculated from ${entry.n_domains} domains with race-stratified data (Economics, Education, Housing, Social Justice where available)`}
+            style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.1rem', cursor: 'help' }}
+          >
+            REI from {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''} with race data ⓘ
           </div>
         </div>
 
@@ -221,13 +233,13 @@ export default function ReiScoreCard({ geo }: Props) {
                 <span style={{ color: RACE_COLORS[race] ?? '#1B1B1B', fontWeight: 600 }}>
                   {RACE_LABELS[race] ?? race}
                 </span>
-                <span style={{ color: '#565C65' }}>{disp.toFixed(1)}%</span>
+                <span style={{ color: disp > 0 ? domainColor(disp) : '#00A91C' }}>{disp}%</span>
               </div>
               <div style={{ height: 6, backgroundColor: '#DFE1E2', borderRadius: 3, overflow: 'hidden' }}>
                 <div
                   style={{
                     height: '100%',
-                    width: `${(disp / maxRaceDisp) * 100}%`,
+                    width: `${maxRaceDisp > 0 ? (disp / maxRaceDisp) * 100 : 0}%`,
                     backgroundColor: RACE_COLORS[race] ?? '#71767a',
                     borderRadius: 3,
                   }}
@@ -236,7 +248,7 @@ export default function ReiScoreCard({ geo }: Props) {
             </div>
           ))}
           <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.375rem' }}>
-            Avg deviation from NE mean (higher = more disparity)
+            Avg disparity from NE mean (higher = greater gap)
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import type { IndicatorRow } from '@/lib/types';
+﻿import type { IndicatorRow } from '@/lib/types';
 import countyAllraceData from '@/public/data/geo_indicators_county_allrace.json';
 import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
 import Breadcrumb from '@/components/breadcrumb';
@@ -9,21 +9,18 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Compare Nebraska Geographies – Side-by-Side Equity Analysis',
+  title: 'Compare Nebraska Geographies — Side-by-Side Equity Analysis',
   description:
-    'Compare racial equity indicators side-by-side for two Nebraska geographies – counties, cities, or ZIP codes. See health, economic, education, and housing disparities by race across all racial groups.',
+    'Compare racial equity indicators side-by-side for two Nebraska geographies — counties, cities, or ZIP codes. See health, economic, education, and housing disparities by race.',
   keywords: [
     'Nebraska geography comparison equity',
     'Nebraska county equity comparison',
     'compare Nebraska race data',
     'Nebraska equity side-by-side',
     'racial disparities comparison Nebraska',
-    'Nebraska county equity comparison by race',
-    'Nebraska ZIP code equity comparison',
-    'Nebraska city equity comparison by race',
   ],
   openGraph: {
-    title: 'Compare Nebraska Geographies – Side-by-Side Equity Analysis',
+    title: 'Compare Nebraska Geographies — Side-by-Side Equity Analysis',
     description:
       'Compare racial equity indicators for two Nebraska geographies side-by-side across health, economics, education, and housing.',
     type: 'website',
@@ -33,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Compare Nebraska Geographies – Equity Analysis',
+    title: 'Compare Nebraska Geographies — Equity Analysis',
     description: 'Compare racial equity indicators for two Nebraska geographies side-by-side.',
   },
   alternates: {
@@ -104,7 +101,7 @@ for (const entry of geoCrosswalkData as unknown as CrosswalkEntry[]) {
 }
 for (const r of countyAllraceData as unknown as RawCountyRow[]) {
   if (r.geo_code_long && r.GEO_NAME) {
-    GEO_NAMES[r.geo_code_long] = r.GEO_NAME;
+    GEO_NAMES[normalizeToFips(r.geo_code_long)] = r.GEO_NAME;
   }
 }
 

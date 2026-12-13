@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Civic Engagement Disparities by Race – Voter Registration & Participation Data',
+  title: 'Nebraska Civic Engagement Disparities by Race — Voter Registration & Participation Data',
   description:
-    'Free data on racial civic engagement disparities in Nebraska: voter registration rates, voter turnout, political representation, and civic participation gaps. Use the Voter Registration & Turnout Gap, Political Representation Gap, and Civic Participation Index tools.',
+    'Free data on racial civic engagement disparities in Nebraska: voter registration rates, voter turnout, political representation, and civic participation gaps. Compare Black, White, Hispanic, and Native American civic outcomes across Nebraska geographies.',
   keywords: [
     'Nebraska civic engagement by race',
     'Nebraska voter registration by race',
@@ -25,16 +25,11 @@ export const metadata: Metadata = {
     'civic participation disparities Nebraska',
     'civic engagement data Nebraska free',
     'Nebraska voting rights data',
-    'Voter Registration Turnout Gap Nebraska',
-    'Political Representation Gap Nebraska',
-    'Civic Participation Index Nebraska',
-    'Civic Infrastructure Assessment Nebraska',
-    'Civic Engagement Needs Statement Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Civic Engagement Disparities by Race – Voter Registration & Participation Data',
+    title: 'Nebraska Civic Engagement Disparities by Race — Voter Registration & Participation Data',
     description:
-      'Free data: racial civic engagement disparities in Nebraska – voter registration, voter turnout, and political representation by race group.',
+      'Free data: racial civic engagement disparities in Nebraska — voter registration, voter turnout, and political representation by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/civic',
     siteName: 'Nebraska Equity Atlas',

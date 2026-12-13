@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
@@ -12,9 +12,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Housing Disparities by Race – Homeownership & Affordability Data',
+  title: 'Nebraska Housing Disparities by Race — Homeownership & Affordability Data',
   description:
-    'Free data on racial housing disparities in Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk. Use the Segregation Index, Displacement Risk Score, and Fair Housing Violation Screener tools.',
+    'Free data on racial housing disparities in Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk. Compare Black, White, Hispanic, and Native American housing outcomes across Nebraska geographies.',
   keywords: [
     'Nebraska housing disparities by race',
     'Nebraska homeownership rate by race',
@@ -25,16 +25,11 @@ export const metadata: Metadata = {
     'Nebraska mortgage denial race',
     'housing disparity data Nebraska free',
     'Nebraska displacement risk by race',
-    'Segregation Index Nebraska',
-    'Displacement Risk Score Nebraska',
-    'Fair Housing Violation Screener Nebraska',
-    'Disparate Impact Calculator Nebraska housing',
-    'Title VI Compliance Checker Nebraska',
   ],
   openGraph: {
-    title: 'Nebraska Housing Disparities by Race – Homeownership & Affordability Data',
+    title: 'Nebraska Housing Disparities by Race — Homeownership & Affordability Data',
     description:
-      'Free data: racial housing disparities in Nebraska – homeownership, cost burden, eviction, and displacement risk by race group.',
+      'Free data: racial housing disparities in Nebraska — homeownership, cost burden, eviction, and displacement risk by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/housing',
     siteName: 'Nebraska Equity Atlas',
