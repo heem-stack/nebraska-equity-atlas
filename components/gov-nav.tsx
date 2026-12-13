@@ -96,7 +96,7 @@ function GovNavContent() {
                     ? pathname.startsWith('/analyze') ? ' gov-nav__link--active' : ''
                     : pathname === tab.href ? ' gov-nav__link--active' : '')
                 }
-                style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f0f0f0' }}
+                style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f0f0f0', color: '#1b1b1b' }}
                 onClick={() => setMenuOpen(false)}
               >
                 {tab.label}
