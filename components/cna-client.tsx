@@ -1,0 +1,1176 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+
+// ============= Exported types (used by page.tsx server component) =============
+
+export interface HeadlineIndicator {
+  indicator_id: string;
+  domain: string;
+  label: string;
+  unit: string;
+  black: number;
+  white: number;
+  rate_ratio: number;
+  vintage: string;
+}
+
+export interface EquityGapItem {
+  indicator_id: string;
+  label: string;
+  domain: string;
+  black: number;
+  white: number;
+  rate_ratio: number;
+  unit: string;
+  vintage?: string;
+}
+
+export interface HomeStats {
+  totalIndicators?: number;
+  totalDomains?: number;
+  totalRaceGroups?: number;
+  totalGeoUnits?: number;
+  totalDataRows?: number;
+  headline_indicators: HeadlineIndicator[];
+  topEquityGaps: EquityGapItem[];
+}
+
+export interface HP2030Benchmark {
+  target: number;
+  year: number;
+  objective_id: string;
+  description: string;
+}
+
+export type HP2030Benchmarks = Record<string, HP2030Benchmark>;
+
+export interface GeoEntry {
+  geography_id: string;
+  geography_type: string;
+  name: string;
+  parent_county: string;
+  parent_cbsa: string;
+}
+
+export interface DomainMeta {
+  domain: string;
+  url_slug: string;
+  display_label: string;
+  indicator_count: number;
+  race_groups: number;
+  earliest_year: string;
+  latest_year: string;
+  status: string;
+}
+
+export interface CNAPageProps {
+  homeStats: HomeStats;
+  hp2030: HP2030Benchmarks;
+  geoOptions: GeoEntry[];
+  domainsMeta: DomainMeta[];
+}
+
+// ============= Internal types =================================================
+
+type StepKey = 'setup' | 'prioritize' | 'pearl' | 'logic' | 'export';
+
+interface BPRSIndicator {
+  id: string;
+  label: string;
+  domain: string;
+  hp2030ObjectiveId: string;
+  hp2030Target: number;
+  hp2030Year: number;
+  hp2030Description: string;
+  currentBlackRate?: number;
+  currentWhiteRate?: number;
+  rateRatio?: number;
+}
+
+interface PEARLRow {
+  P: boolean;
+  E: boolean;
+  A: boolean;
+  R: boolean;
+  L: boolean;
+}
+
+// ============= HP2030 indicator catalog from benchmarks json =================
+
+function buildIndicatorList(
+  hp2030: HP2030Benchmarks,
+  homeStats: HomeStats,
+): BPRSIndicator[] {
+  const rateMap = new Map<string, HeadlineIndicator>();
+  for (const h of homeStats.headline_indicators ?? []) {
+    rateMap.set(h.indicator_id, h);
+  }
+  for (const g of homeStats.topEquityGaps ?? []) {
+    if (!rateMap.has(g.indicator_id)) {
+      rateMap.set(g.indicator_id, { ...g, vintage: g.vintage ?? '' });
+    }
+  }
+
+  // Build a readable label from key
+  function labelFromKey(k: string): string {
+    const parts = k.split('.');
+    const tail = parts[parts.length - 1]
+      .replace(/_/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase())
+      .replace(/\bNe\b/, 'NE')
+      .replace(/\bAcs\b/, 'ACS')
+      .replace(/\b2023\b|\b2024\b|\b2025\b/, '')
+      .trim();
+    return tail;
+  }
+
+  function domainFromKey(k: string): string {
+    const prefix = k.split('.')[0];
+    const map: Record<string, string> = {
+      economics: 'Economics',
+      health: 'Health',
+      education: 'Education',
+      workforce: 'Workforce',
+      infrastructure: 'Infrastructure',
+      social_justice: 'Social Justice',
+      civic: 'Civic Engagement',
+    };
+    return map[prefix] ?? prefix;
+  }
+
+  const indicators: BPRSIndicator[] = [];
+  for (const [key, bm] of Object.entries(hp2030)) {
+    if (key === '_meta') continue;
+    const headline = rateMap.get(key);
+    indicators.push({
+      id: key,
+      label: headline?.label ?? labelFromKey(key),
+      domain: domainFromKey(key),
+      hp2030ObjectiveId: bm.objective_id,
+      hp2030Target: bm.target,
+      hp2030Year: bm.year,
+      hp2030Description: bm.description,
+      currentBlackRate: headline?.black,
+      currentWhiteRate: headline?.white,
+      rateRatio: headline?.rate_ratio,
+    });
+  }
+  return indicators.sort((a, b) => a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label));
+}
+
+// ============= Helpers ========================================================
+
+const DOMAIN_COLORS: Record<string, string> = {
+  Economics: '#005EA2',
+  Health: '#4CAF50',
+  Education: '#FF9800',
+  Workforce: '#9C27B0',
+  Infrastructure: '#607D8B',
+  'Social Justice': '#D54309',
+  'Civic Engagement': '#1976D2',
+};
+
+function domainColor(domain: string) {
+  return DOMAIN_COLORS[domain] ?? '#3D4551';
+}
+
+function formatRate(v: number | undefined, unit?: string): string {
+  if (v == null) return '—';
+  if (unit === 'percent_0_100' || (!unit && v <= 100)) return `${v.toFixed(1)}%`;
+  if (v > 1000) return `$${(v / 1000).toFixed(0)}K`;
+  return v.toFixed(1);
+}
+
+const STEPS: { key: StepKey; label: string; short: string }[] = [
+  { key: 'setup', label: '1. Community Setup', short: 'Setup' },
+  { key: 'prioritize', label: '2. BPRS Prioritization', short: 'BPRS' },
+  { key: 'pearl', label: '3. PEARL Screening', short: 'PEARL' },
+  { key: 'logic', label: '4. Logic Model', short: 'Logic Model' },
+  { key: 'export', label: '5. Export CNA', short: 'Export' },
+];
+
+const PEARL_LABELS: { key: keyof PEARLRow; label: string; desc: string }[] = [
+  { key: 'P', label: 'Propriety', desc: 'Is it appropriate for the organization to address this problem?' },
+  { key: 'E', label: 'Economics', desc: 'Is there economic feasibility or return on investment?' },
+  { key: 'A', label: 'Acceptability', desc: 'Will the community accept this intervention?' },
+  { key: 'R', label: 'Resources', desc: 'Are adequate resources (staff, funding, partners) available?' },
+  { key: 'L', label: 'Legality', desc: 'Are there any legal constraints or opportunities?' },
+];
+
+function pearlPasses(row: PEARLRow) {
+  return row.P && row.E && row.A && row.R && row.L;
+}
+
+// ============= Main component =================================================
+
+export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }: CNAPageProps) {
+  const [step, setStep] = useState<StepKey>('setup');
+
+  // Setup
+  const [orgName, setOrgName] = useState('');
+  const [orgMission, setOrgMission] = useState('');
+  const [selectedGeoId, setSelectedGeoId] = useState('');
+  const [assessmentYear] = useState(new Date().getFullYear());
+  const [contactName, setContactName] = useState('');
+
+  // BPRS scores: indicatorId → { magnitude: 1–10, concern: 1–10 }
+  const [bprs, setBprs] = useState<Record<string, { magnitude: number; concern: number }>>({});
+
+  // Top 5 selected priorities for PEARL
+  const [selectedPriorities, setSelectedPriorities] = useState<string[]>([]);
+
+  // PEARL data: indicatorId → PEARLRow
+  const [pearl, setPearl] = useState<Record<string, PEARLRow>>({});
+
+  // Logic model (for top priority)
+  const [logicProblem, setLogicProblem] = useState('');
+  const [logicInputs, setLogicInputs] = useState('');
+  const [logicActivities, setLogicActivities] = useState('');
+  const [logicOutputs, setLogicOutputs] = useState('');
+  const [logicOutcomes, setLogicOutcomes] = useState('');
+  const [logicLongTerm, setLogicLongTerm] = useState('');
+
+  const indicators = useMemo(() => buildIndicatorList(hp2030, homeStats), [hp2030, homeStats]);
+
+  const selectedGeo = useMemo(
+    () => geoOptions.find((g) => g.geography_id === selectedGeoId),
+    [geoOptions, selectedGeoId],
+  );
+
+  const activeDomains = useMemo(
+    () => domainsMeta.filter((d) => d.status === 'active'),
+    [domainsMeta],
+  );
+
+  // Compute BPRS score for an indicator
+  function getBPRS(ind: BPRSIndicator): number {
+    const score = bprs[ind.id];
+    if (!score) return 0;
+    return score.magnitude * score.concern;
+  }
+
+  // Ranked list by BPRS score
+  const rankedIndicators = useMemo(() => {
+    return [...indicators].sort((a, b) => getBPRS(b) - getBPRS(a));
+  }, [indicators, bprs]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Top 5 that have been scored
+  const scoredIndicators = useMemo(
+    () => rankedIndicators.filter((ind) => getBPRS(ind) > 0).slice(0, 10),
+    [rankedIndicators, bprs], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
+  function updateBPRS(id: string, field: 'magnitude' | 'concern', val: number) {
+    setBprs((prev) => {
+      const existing = prev[id] ?? { magnitude: 5, concern: 5 };
+      return { ...prev, [id]: { ...existing, [field]: val } };
+    });
+  }
+
+  function togglePriority(id: string) {
+    setSelectedPriorities((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < 5 ? [...prev, id] : prev,
+    );
+  }
+
+  function updatePEARL(id: string, key: keyof PEARLRow, val: boolean) {
+    setPearl((prev) => {
+      const existing = prev[id] ?? { P: true, E: true, A: true, R: true, L: true };
+      return { ...prev, [id]: { ...existing, [key]: val } };
+    });
+  }
+
+  function getPEARL(id: string): PEARLRow {
+    return pearl[id] ?? { P: true, E: true, A: true, R: true, L: true };
+  }
+
+  // Auto-fill logic model from top priority
+  function autoFillLogic() {
+    const topId = selectedPriorities[0] ?? scoredIndicators[0]?.id;
+    const ind = indicators.find((x) => x.id === topId);
+    if (!ind) return;
+    const geo = selectedGeo?.name ?? 'Nebraska';
+    setLogicProblem(
+      `${ind.label} in ${geo} shows significant racial disparities affecting Black residents. ` +
+        (ind.rateRatio ? `The rate ratio between Black and White residents is ${ind.rateRatio.toFixed(2)}×. ` : '') +
+        `HP2030 objective ${ind.hp2030ObjectiveId}: ${ind.hp2030Description.slice(0, 120)}…`,
+    );
+    setLogicInputs(
+      `Funding, trained staff, community health workers, data from Nebraska Equity Atlas, partnerships with ${activeDomains.slice(0, 3).map((d) => d.display_label).join(' / ')} stakeholders`,
+    );
+    setLogicActivities(
+      `Community outreach and education; screening and referral services; policy advocacy; coalition building; data-driven program evaluation using Atlas ${ind.domain} indicators`,
+    );
+    setLogicOutputs(
+      `Number of residents served; referrals completed; educational sessions delivered; policy briefs produced; community partners engaged`,
+    );
+    setLogicOutcomes(
+      `Reduced ${ind.label} disparity; increased community awareness; improved access to services for Black residents in ${geo}; measurable progress toward HP2030 ${ind.hp2030ObjectiveId} target`,
+    );
+    setLogicLongTerm(
+      `Elimination of racial disparity in ${ind.label}; equitable health outcomes across all racial groups in ${geo}; sustained community capacity for data-driven health equity work`,
+    );
+  }
+
+  // Export report as plain text
+  function exportReport() {
+    const geo = selectedGeo?.name ?? 'Nebraska';
+    const lines: string[] = [
+      `COMMUNITY NEEDS ASSESSMENT — ${orgName.toUpperCase() || '[ORGANIZATION NAME]'}`,
+      `Assessment Year: ${assessmentYear}  |  Geography: ${geo}`,
+      contactName ? `Prepared by: ${contactName}` : '',
+      '',
+      'ORGANIZATION MISSION',
+      orgMission || '[Not specified]',
+      '',
+      '═══════════════════════════════════════',
+      'SECTION 1 — BPRS PRIORITY INDICATORS',
+      '═══════════════════════════════════════',
+    ];
+    scoredIndicators.slice(0, 5).forEach((ind, i) => {
+      const score = getBPRS(ind);
+      lines.push(
+        `${i + 1}. ${ind.label} [${ind.domain}]`,
+        `   BPRS Score: ${score} (Magnitude × Community Concern)`,
+        ind.currentBlackRate != null ? `   Black rate: ${formatRate(ind.currentBlackRate)} | White rate: ${formatRate(ind.currentWhiteRate)}` : '',
+        `   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`,
+        '',
+      );
+    });
+    lines.push(
+      '═══════════════════════════════════════',
+      'SECTION 2 — PEARL SCREENING',
+      '═══════════════════════════════════════',
+    );
+    selectedPriorities.forEach((id) => {
+      const ind = indicators.find((x) => x.id === id);
+      const p = getPEARL(id);
+      if (!ind) return;
+      lines.push(
+        `${ind.label}`,
+        `  P-Propriety: ${p.P ? 'Yes' : 'No'}  E-Economics: ${p.E ? 'Yes' : 'No'}  A-Acceptability: ${p.A ? 'Yes' : 'No'}  R-Resources: ${p.R ? 'Yes' : 'No'}  L-Legality: ${p.L ? 'Yes' : 'No'}`,
+        `  → ${pearlPasses(p) ? 'PROCEED' : 'REVIEW REQUIRED'}`,
+        '',
+      );
+    });
+    lines.push(
+      '═══════════════════════════════════════',
+      'SECTION 3 — LOGIC MODEL',
+      '═══════════════════════════════════════',
+      'Problem Statement:',
+      logicProblem || '[Not completed]',
+      '',
+      'Inputs:',
+      logicInputs || '[Not completed]',
+      '',
+      'Activities:',
+      logicActivities || '[Not completed]',
+      '',
+      'Short-Term Outputs:',
+      logicOutputs || '[Not completed]',
+      '',
+      'Short-Term Outcomes:',
+      logicOutcomes || '[Not completed]',
+      '',
+      'Long-Term Outcomes:',
+      logicLongTerm || '[Not completed]',
+      '',
+      '═══════════════════════════════════════',
+      'DATA SOURCE: Nebraska Equity Atlas · neequityatlas.com',
+      `Generated: ${new Date().toLocaleDateString()}`,
+    );
+    const blob = new Blob([lines.filter((l) => l !== undefined).join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `CNA_${(orgName || 'Report').replace(/\s+/g, '_')}_${assessmentYear}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ============= Render helpers =================================================
+
+  const stepStyle: React.CSSProperties = {
+    background: '#fff',
+    border: '1px solid #DFE1E2',
+    borderRadius: '8px',
+    padding: '24px',
+    marginTop: '16px',
+  };
+
+  const labelStyle: React.CSSProperties = {
+    display: 'block',
+    fontSize: '13px',
+    fontWeight: 600,
+    color: '#3D4551',
+    marginBottom: '4px',
+  };
+
+  const inputStyle: React.CSSProperties = {
+    width: '100%',
+    border: '1px solid #A9AEB1',
+    borderRadius: '4px',
+    padding: '8px 10px',
+    fontSize: '14px',
+    color: '#1B1B1B',
+    background: '#fff',
+    boxSizing: 'border-box',
+  };
+
+  const textareaStyle: React.CSSProperties = {
+    ...inputStyle,
+    minHeight: '80px',
+    resize: 'vertical',
+    fontFamily: 'inherit',
+  };
+
+  const btnPrimary: React.CSSProperties = {
+    background: '#005EA2',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '10px 20px',
+    fontSize: '14px',
+    fontWeight: 700,
+    cursor: 'pointer',
+  };
+
+  const btnSecondary: React.CSSProperties = {
+    background: '#fff',
+    color: '#005EA2',
+    border: '1px solid #005EA2',
+    borderRadius: '4px',
+    padding: '8px 16px',
+    fontSize: '13px',
+    fontWeight: 600,
+    cursor: 'pointer',
+  };
+
+  // ============= Step renders ===================================================
+
+  function renderSetup() {
+    const counties = geoOptions.filter((g) => g.geography_type === 'county');
+    const places = geoOptions.filter((g) => g.geography_type === 'place');
+    return (
+      <div style={stepStyle}>
+        <h2 style={{ margin: '0 0 20px', fontSize: '20px', color: '#1B1B1B' }}>
+          Community &amp; Organization Setup
+        </h2>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div>
+            <label style={labelStyle}>Organization Name *</label>
+            <input
+              style={inputStyle}
+              value={orgName}
+              onChange={(e) => setOrgName(e.target.value)}
+              placeholder="e.g., Douglas County Health Department"
+            />
+          </div>
+          <div>
+            <label style={labelStyle}>Prepared by (optional)</label>
+            <input
+              style={inputStyle}
+              value={contactName}
+              onChange={(e) => setContactName(e.target.value)}
+              placeholder="Name and title"
+            />
+          </div>
+          <div style={{ gridColumn: '1 / -1' }}>
+            <label style={labelStyle}>Organization Mission Statement</label>
+            <textarea
+              style={textareaStyle}
+              value={orgMission}
+              onChange={(e) => setOrgMission(e.target.value)}
+              placeholder="Describe your organization's mission and the population you serve…"
+            />
+          </div>
+          <div>
+            <label style={labelStyle}>Assessment Geography *</label>
+            <select
+              style={inputStyle}
+              value={selectedGeoId}
+              onChange={(e) => setSelectedGeoId(e.target.value)}
+            >
+              <option value="">— Select geography —</option>
+              <optgroup label="Cities / Places">
+                {places.map((g) => (
+                  <option key={g.geography_id} value={g.geography_id}>
+                    {g.name}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Counties (93)">
+                {counties.map((g) => (
+                  <option key={g.geography_id} value={g.geography_id}>
+                    {g.name}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label style={labelStyle}>Assessment Year</label>
+            <input style={{ ...inputStyle, background: '#F0F0F0' }} value={assessmentYear} readOnly />
+          </div>
+        </div>
+
+        {/* Data Summary */}
+        <div
+          style={{
+            marginTop: '24px',
+            padding: '16px',
+            background: '#F8F9FA',
+            borderRadius: '6px',
+            borderLeft: '4px solid #005EA2',
+          }}
+        >
+          <div style={{ fontSize: '13px', fontWeight: 700, color: '#005EA2', marginBottom: '8px' }}>
+            Nebraska Equity Atlas — Available Data
+          </div>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
+              gap: '8px',
+            }}
+          >
+            {activeDomains.map((d) => (
+              <div
+                key={d.domain}
+                style={{
+                  background: '#fff',
+                  border: '1px solid #DFE1E2',
+                  borderRadius: '4px',
+                  padding: '8px 10px',
+                }}
+              >
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#3D4551' }}>
+                  {d.display_label}
+                </div>
+                <div style={{ fontSize: '11px', color: '#71767A' }}>
+                  {d.indicator_count} indicators
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
+          <button
+            style={btnPrimary}
+            onClick={() => setStep('prioritize')}
+            disabled={!orgName || !selectedGeoId}
+          >
+            Next: Prioritize →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderPrioritize() {
+    return (
+      <div style={stepStyle}>
+        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>
+          BPRS Priority Scoring
+        </h2>
+        <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
+          Rate each indicator on <strong>Magnitude</strong> (1 = low impact, 10 = high impact in
+          your community) and <strong>Community Concern</strong> (1 = low, 10 = high). BPRS Score =
+          Magnitude × Community Concern (max 100). Score the indicators most relevant to your CNA.
+        </p>
+
+        {/* Domain filter chips */}
+        <div style={{ marginBottom: '12px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {Object.keys(DOMAIN_COLORS).map((dom) => {
+            const count = indicators.filter((i) => i.domain === dom).length;
+            if (count === 0) return null;
+            return (
+              <span
+                key={dom}
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  padding: '3px 10px',
+                  borderRadius: '12px',
+                  background: `${domainColor(dom)}22`,
+                  color: domainColor(dom),
+                  border: `1px solid ${domainColor(dom)}55`,
+                }}
+              >
+                {dom} ({count})
+              </span>
+            );
+          })}
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {indicators.map((ind) => {
+            const scores = bprs[ind.id] ?? { magnitude: 0, concern: 0 };
+            const bprsScore = scores.magnitude * scores.concern;
+            const hasData = ind.currentBlackRate != null;
+            return (
+              <div
+                key={ind.id}
+                style={{
+                  border: `1px solid ${bprsScore > 0 ? domainColor(ind.domain) : '#DFE1E2'}`,
+                  borderRadius: '6px',
+                  padding: '14px 16px',
+                  background: bprsScore >= 50 ? `${domainColor(ind.domain)}08` : '#fff',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          color: domainColor(ind.domain),
+                          background: `${domainColor(ind.domain)}18`,
+                          padding: '2px 8px',
+                          borderRadius: '10px',
+                        }}
+                      >
+                        {ind.domain}
+                      </span>
+                      <span style={{ fontSize: '11px', color: '#71767A' }}>
+                        HP2030 {ind.hp2030ObjectiveId}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '14px', fontWeight: 700, color: '#1B1B1B', marginTop: '4px' }}>
+                      {ind.label}
+                    </div>
+                    {hasData && (
+                      <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
+                        Black: <strong>{formatRate(ind.currentBlackRate)}</strong> · White:{' '}
+                        {formatRate(ind.currentWhiteRate)} ·{' '}
+                        {ind.rateRatio != null && (
+                          <span
+                            style={{ color: ind.rateRatio > 2 ? '#D54309' : '#3D4551', fontWeight: 700 }}
+                          >
+                            {ind.rateRatio.toFixed(2)}× ratio
+                          </span>
+                        )}{' '}
+                        · HP2030 target: {ind.hp2030Target} by {ind.hp2030Year}
+                      </div>
+                    )}
+                    {!hasData && (
+                      <div style={{ fontSize: '12px', color: '#71767A', marginTop: '2px', fontStyle: 'italic' }}>
+                        {ind.hp2030Description.slice(0, 100)}…
+                      </div>
+                    )}
+                  </div>
+                  {bprsScore > 0 && (
+                    <div style={{ textAlign: 'center', flexShrink: 0 }}>
+                      <div
+                        style={{
+                          fontSize: '22px',
+                          fontWeight: 900,
+                          color: bprsScore >= 50 ? '#D54309' : bprsScore >= 25 ? '#FF9800' : '#005EA2',
+                          lineHeight: 1,
+                        }}
+                      >
+                        {bprsScore}
+                      </div>
+                      <div style={{ fontSize: '10px', color: '#71767A' }}>BPRS</div>
+                    </div>
+                  )}
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: '12px',
+                    marginTop: '12px',
+                  }}
+                >
+                  <div>
+                    <label style={{ ...labelStyle, fontSize: '12px' }}>
+                      Magnitude: {scores.magnitude || '—'}/10
+                    </label>
+                    <input
+                      type="range"
+                      min={0}
+                      max={10}
+                      step={1}
+                      value={scores.magnitude}
+                      onChange={(e) => updateBPRS(ind.id, 'magnitude', +e.target.value)}
+                      style={{ width: '100%', accentColor: domainColor(ind.domain) }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ ...labelStyle, fontSize: '12px' }}>
+                      Community Concern: {scores.concern || '—'}/10
+                    </label>
+                    <input
+                      type="range"
+                      min={0}
+                      max={10}
+                      step={1}
+                      value={scores.concern}
+                      onChange={(e) => updateBPRS(ind.id, 'concern', +e.target.value)}
+                      style={{ width: '100%', accentColor: domainColor(ind.domain) }}
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {scoredIndicators.length > 0 && (
+          <div
+            style={{
+              marginTop: '20px',
+              padding: '16px',
+              background: '#F0F8FF',
+              borderRadius: '6px',
+              border: '1px solid #BDD7F5',
+            }}
+          >
+            <div style={{ fontSize: '13px', fontWeight: 700, color: '#005EA2', marginBottom: '8px' }}>
+              Top {scoredIndicators.length} Priorities by BPRS Score
+            </div>
+            {scoredIndicators.map((ind, i) => (
+              <div
+                key={ind.id}
+                style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', padding: '4px 0', borderBottom: '1px solid #DFE1E2' }}
+              >
+                <span>
+                  {i + 1}. {ind.label}
+                </span>
+                <strong style={{ color: domainColor(ind.domain) }}>{getBPRS(ind)}</strong>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between' }}>
+          <button style={btnSecondary} onClick={() => setStep('setup')}>
+            ← Back
+          </button>
+          <button style={btnPrimary} onClick={() => { setSelectedPriorities(scoredIndicators.slice(0,5).map(i=>i.id)); setStep('pearl'); }}>
+            Next: PEARL Screening →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderPEARL() {
+    const toScreen = scoredIndicators.slice(0, 5);
+    if (toScreen.length === 0) {
+      return (
+        <div style={stepStyle}>
+          <p style={{ color: '#D54309' }}>
+            No indicators scored yet. Go back to BPRS Prioritization and score at least one
+            indicator before proceeding.
+          </p>
+          <button style={btnSecondary} onClick={() => setStep('prioritize')}>
+            ← Back to BPRS
+          </button>
+        </div>
+      );
+    }
+    return (
+      <div style={stepStyle}>
+        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>PEARL Screening</h2>
+        <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
+          Screen your top priorities using PEARL criteria. All five criteria must be met (Yes) for
+          a priority to advance.
+        </p>
+        {toScreen.map((ind) => {
+          const row = getPEARL(ind.id);
+          const passes = pearlPasses(row);
+          return (
+            <div
+              key={ind.id}
+              style={{
+                marginBottom: '16px',
+                border: `1px solid ${passes ? '#4CAF50' : '#D54309'}`,
+                borderRadius: '6px',
+                overflow: 'hidden',
+              }}
+            >
+              <div
+                style={{
+                  padding: '10px 16px',
+                  background: passes ? '#E8F5E9' : '#FEF0EB',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <span style={{ fontWeight: 700, color: '#1B1B1B', fontSize: '14px' }}>
+                  {ind.label}
+                </span>
+                <span
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 800,
+                    color: passes ? '#1B6B2B' : '#D54309',
+                    padding: '2px 10px',
+                    borderRadius: '4px',
+                    background: passes ? '#C8E6C9' : '#FFD6C9',
+                  }}
+                >
+                  {passes ? '✓ PROCEED' : '⚠ REVIEW'}
+                </span>
+              </div>
+              <div style={{ padding: '12px 16px' }}>
+                {PEARL_LABELS.map(({ key, label, desc }) => (
+                  <div
+                    key={key}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '6px 0',
+                      borderBottom: '1px solid #F0F0F0',
+                    }}
+                  >
+                    <strong
+                      style={{
+                        width: '20px',
+                        textAlign: 'center',
+                        color: row[key] ? '#1B6B2B' : '#D54309',
+                        fontSize: '15px',
+                      }}
+                    >
+                      {key}
+                    </strong>
+                    <span style={{ flex: 1, fontSize: '13px', color: '#3D4551' }}>
+                      <strong>{label}</strong> — {desc}
+                    </span>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', cursor: 'pointer' }}>
+                      <input
+                        type="radio"
+                        name={`${ind.id}-${key}`}
+                        value="yes"
+                        checked={row[key]}
+                        onChange={() => updatePEARL(ind.id, key, true)}
+                      />{' '}
+                      Yes
+                    </label>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', cursor: 'pointer' }}>
+                      <input
+                        type="radio"
+                        name={`${ind.id}-${key}`}
+                        value="no"
+                        checked={!row[key]}
+                        onChange={() => updatePEARL(ind.id, key, false)}
+                      />{' '}
+                      No
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+
+        <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between' }}>
+          <button style={btnSecondary} onClick={() => setStep('prioritize')}>
+            ← Back
+          </button>
+          <button
+            style={btnPrimary}
+            onClick={() => {
+              autoFillLogic();
+              setStep('logic');
+            }}
+          >
+            Next: Logic Model →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderLogic() {
+    const topInd = indicators.find((x) => x.id === (selectedPriorities[0] ?? scoredIndicators[0]?.id));
+    return (
+      <div style={stepStyle}>
+        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>Logic Model</h2>
+        <p style={{ margin: '0 0 4px', fontSize: '13px', color: '#71767A' }}>
+          Complete the logic model for your top priority
+          {topInd ? (
+            <>
+              :{' '}
+              <strong style={{ color: domainColor(topInd.domain) }}>
+                {topInd.label}
+              </strong>
+            </>
+          ) : ''}.{' '}
+          <button
+            style={{ ...btnSecondary, padding: '3px 10px', fontSize: '12px' }}
+            onClick={autoFillLogic}
+          >
+            ✦ Auto-fill from data
+          </button>
+        </p>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '16px' }}>
+          {[
+            { label: 'Problem Statement', help: 'Define the equity gap using data', value: logicProblem, set: setLogicProblem },
+            { label: 'Inputs', help: 'Resources, funding, staff, partnerships needed', value: logicInputs, set: setLogicInputs },
+            { label: 'Activities', help: 'What your organization will do', value: logicActivities, set: setLogicActivities },
+            { label: 'Short-Term Outputs', help: 'Direct products of your activities', value: logicOutputs, set: setLogicOutputs },
+            { label: 'Short-Term Outcomes', help: 'Changes in knowledge, attitudes, behavior', value: logicOutcomes, set: setLogicOutcomes },
+            { label: 'Long-Term Outcomes / Impact', help: 'Systemic change and equity goals', value: logicLongTerm, set: setLogicLongTerm },
+          ].map(({ label, help, value, set }) => (
+            <div key={label}>
+              <label style={labelStyle}>
+                {label} <span style={{ fontSize: '11px', color: '#71767A', fontWeight: 400 }}>— {help}</span>
+              </label>
+              <textarea
+                style={textareaStyle}
+                value={value}
+                onChange={(e) => set(e.target.value)}
+                placeholder={help + '…'}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between' }}>
+          <button style={btnSecondary} onClick={() => setStep('pearl')}>
+            ← Back
+          </button>
+          <button style={btnPrimary} onClick={() => setStep('export')}>
+            Next: Export →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  function renderExport() {
+    const geo = selectedGeo?.name ?? 'Nebraska';
+    const topPriorities = scoredIndicators.slice(0, 5);
+    const passing = topPriorities.filter((ind) => pearlPasses(getPEARL(ind.id)));
+    return (
+      <div style={stepStyle}>
+        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>Export CNA Report</h2>
+        <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
+          Review your Community Needs Assessment summary and download the report.
+        </p>
+
+        <div
+          style={{
+            border: '2px solid #005EA2',
+            borderRadius: '8px',
+            padding: '20px',
+            background: '#F0F8FF',
+            marginBottom: '20px',
+          }}
+        >
+          <div style={{ fontSize: '18px', fontWeight: 900, color: '#005EA2' }}>
+            {orgName || '[Organization Name]'}
+          </div>
+          <div style={{ fontSize: '13px', color: '#3D4551', marginTop: '4px' }}>
+            Community Needs Assessment · {geo} · {assessmentYear}
+          </div>
+          {orgMission && (
+            <div
+              style={{
+                marginTop: '10px',
+                fontSize: '13px',
+                color: '#3D4551',
+                fontStyle: 'italic',
+                borderTop: '1px solid #BDD7F5',
+                paddingTop: '10px',
+              }}
+            >
+              {orgMission}
+            </div>
+          )}
+        </div>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '16px',
+            marginBottom: '20px',
+          }}
+        >
+          <div
+            style={{
+              border: '1px solid #DFE1E2',
+              borderRadius: '6px',
+              padding: '16px',
+            }}
+          >
+            <div style={{ fontSize: '13px', fontWeight: 700, color: '#3D4551', marginBottom: '8px' }}>
+              Top BPRS Priorities
+            </div>
+            {topPriorities.length === 0 ? (
+              <p style={{ fontSize: '13px', color: '#71767A' }}>None scored</p>
+            ) : (
+              topPriorities.map((ind, i) => (
+                <div
+                  key={ind.id}
+                  style={{ fontSize: '13px', padding: '4px 0', borderBottom: '1px solid #F0F0F0', display: 'flex', justifyContent: 'space-between' }}
+                >
+                  <span>
+                    {i + 1}. {ind.label}
+                  </span>
+                  <strong style={{ color: domainColor(ind.domain) }}>{getBPRS(ind)}</strong>
+                </div>
+              ))
+            )}
+          </div>
+          <div
+            style={{
+              border: '1px solid #DFE1E2',
+              borderRadius: '6px',
+              padding: '16px',
+            }}
+          >
+            <div style={{ fontSize: '13px', fontWeight: 700, color: '#3D4551', marginBottom: '8px' }}>
+              PEARL Results
+            </div>
+            {topPriorities.length === 0 ? (
+              <p style={{ fontSize: '13px', color: '#71767A' }}>None screened</p>
+            ) : (
+              topPriorities.map((ind) => {
+                const passes = pearlPasses(getPEARL(ind.id));
+                return (
+                  <div
+                    key={ind.id}
+                    style={{ fontSize: '13px', padding: '4px 0', borderBottom: '1px solid #F0F0F0', display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginRight: 8 }}>{ind.label}</span>
+                    <span
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '11px',
+                        color: passes ? '#1B6B2B' : '#D54309',
+                      }}
+                    >
+                      {passes ? '✓ PROCEED' : '⚠ REVIEW'}
+                    </span>
+                  </div>
+                );
+              })
+            )}
+            {passing.length > 0 && (
+              <div style={{ marginTop: '8px', fontSize: '12px', color: '#1B6B2B', fontWeight: 700 }}>
+                {passing.length} of {topPriorities.length} priorities cleared PEARL
+              </div>
+            )}
+          </div>
+        </div>
+
+        {(logicProblem || logicOutcomes) && (
+          <div
+            style={{
+              border: '1px solid #DFE1E2',
+              borderRadius: '6px',
+              padding: '16px',
+              marginBottom: '20px',
+            }}
+          >
+            <div style={{ fontSize: '13px', fontWeight: 700, color: '#3D4551', marginBottom: '8px' }}>
+              Logic Model Preview
+            </div>
+            {logicProblem && (
+              <div style={{ fontSize: '13px', color: '#3D4551', marginBottom: '6px' }}>
+                <strong>Problem:</strong> {logicProblem.slice(0, 200)}{logicProblem.length > 200 ? '…' : ''}
+              </div>
+            )}
+            {logicLongTerm && (
+              <div style={{ fontSize: '13px', color: '#3D4551' }}>
+                <strong>Long-Term Impact:</strong> {logicLongTerm.slice(0, 200)}{logicLongTerm.length > 200 ? '…' : ''}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button style={{ ...btnPrimary, fontSize: '15px', padding: '12px 28px' }} onClick={exportReport}>
+            ⬇ Download CNA Report (.txt)
+          </button>
+          <button style={btnSecondary} onClick={() => setStep('logic')}>
+            ← Back to Logic Model
+          </button>
+          <button
+            style={{ ...btnSecondary, color: '#3D4551', borderColor: '#DFE1E2' }}
+            onClick={() => {
+              if (window.print) window.print();
+            }}
+          >
+            🖨 Print
+          </button>
+        </div>
+
+        <div
+          style={{
+            marginTop: '20px',
+            padding: '12px',
+            background: '#F8F9FA',
+            borderRadius: '4px',
+            fontSize: '12px',
+            color: '#71767A',
+            textAlign: 'center',
+          }}
+        >
+          Data powered by the Nebraska Equity Atlas · neequityatlas.com ·{' '}
+          {homeStats.totalIndicators ?? indicators.length}+ indicators · {homeStats.totalRaceGroups ?? 7} race groups
+        </div>
+      </div>
+    );
+  }
+
+  // ============= Main render ===================================================
+
+  const currentStepIndex = STEPS.findIndex((s) => s.key === step);
+
+  return (
+    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 16px 48px' }}>
+      {/* Step navigation */}
+      <div
+        style={{
+          display: 'flex',
+          borderBottom: '2px solid #DFE1E2',
+          marginTop: '8px',
+          overflowX: 'auto',
+        }}
+      >
+        {STEPS.map((s, i) => {
+          const active = s.key === step;
+          const done = i < currentStepIndex;
+          return (
+            <button
+              key={s.key}
+              onClick={() => setStep(s.key)}
+              style={{
+                padding: '10px 16px',
+                fontSize: '13px',
+                fontWeight: active ? 800 : 600,
+                color: active ? '#005EA2' : done ? '#1B6B2B' : '#71767A',
+                background: 'none',
+                border: 'none',
+                borderBottom: active ? '3px solid #005EA2' : '3px solid transparent',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              {done && !active ? '✓ ' : ''}{s.short}
+            </button>
+          );
+        })}
+      </div>
+
+      {step === 'setup' && renderSetup()}
+      {step === 'prioritize' && renderPrioritize()}
+      {step === 'pearl' && renderPEARL()}
+      {step === 'logic' && renderLogic()}
+      {step === 'export' && renderExport()}
+    </div>
+  );
+}
