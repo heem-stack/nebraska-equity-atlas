@@ -165,7 +165,7 @@ export function getHomeStats(): HomeStats {
   return {
     ...raw,
     race_groups: 7,
-    topEquityGaps: (raw.topEquityGaps ?? []).filter(
+    equity_gaps: (raw.equity_gaps ?? []).filter(
       (g) => !g.unit?.includes('_and_') && (g.rate_ratio == null || Math.abs(g.rate_ratio) < 1000),
     ),
   };
@@ -546,3 +546,4 @@ export function getLegislationFederalBills(): Bill[] {
     url:           b.url || '',
   }));
 }
+

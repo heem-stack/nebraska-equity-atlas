@@ -1,5 +1,6 @@
 ﻿import type { IndicatorRow } from '@/lib/types';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
+import trendsData from '@/public/data/canonical_trends_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
 import TrendsClient from './trends-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
@@ -8,7 +9,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Equity Trends Over Time â€” Race Indicator Time Series',
+  title: 'Nebraska Equity Trends Over Time — Race Indicator Time Series',
   description:
     'Explore how racial equity indicators have changed over time in Nebraska. Time-series data on health, economic, education, and housing disparities by race group from ACS, BLS, and CDC.',
   keywords: [
@@ -38,10 +39,14 @@ export const metadata: Metadata = {
   },
 };
 
-const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
+// Merge base data with dedicated multi-year trends data (2019-2023)
+const TRENDS_ROWS: IndicatorRow[] = [
+  ...(canonicalAllrace as unknown as IndicatorRow[]),
+  ...(trendsData as unknown as IndicatorRow[]),
+];
 
 const trendsDatasetLd = datasetJsonLd({
-  name: 'Nebraska Racial Equity Trends â€” Historical Race Indicator Data',
+  name: 'Nebraska Racial Equity Trends — Historical Race Indicator Data',
   description:
     'Time-series data on how racial equity indicators have changed over time in Nebraska: health, economic, education, and housing disparities by race group from ACS, BLS, and CDC.',
   url: 'https://neequityatlas.com/analyze/trends',
@@ -80,7 +85,7 @@ export default function TrendsPage() {
           </p>
         </div>
       </header>
-      <TrendsClient data={ALL_ROWS} />
+      <TrendsClient data={TRENDS_ROWS} />
     </main>
   );
 }
