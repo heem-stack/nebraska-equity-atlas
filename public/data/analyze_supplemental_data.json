@@ -23,10 +23,10 @@
     "source": "EEO-4 PUF 2023; ABS 2022 (Black-owned employer firms); ACS 2020-2024 (NE Black population share)"
   },
   "UP-5": {
-    "ne_black_cost_burden_pct": 22.4,
-    "ne_white_cost_burden_pct": 4.19,
+    "ne_black_cost_burden_pct": 48.52,
+    "ne_white_cost_burden_pct": 37.59,
     "pre1940_black_pct": 23.3,
-    "source": "ACS 2019-2023 DP04 (homeowner cost burden 30%+, NE statewide); ACS 2019-2023 (pre-1940 housing stock)"
+    "source": "ACS 2019-2023 B25140B/H (renter cost burden 30%+ by race, NE statewide); ACS 2019-2023 (pre-1940 housing stock Black-occupied)"
   },
   "CP-2": {
     "black_employer_firms": 440,

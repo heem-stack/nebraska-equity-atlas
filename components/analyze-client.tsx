@@ -1923,8 +1923,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- DM-1: Racial Population Profile --------------------------------------
   function runDM1() {
-    const pov = cv('SS001') ?? cv('acs5_2024.poverty_rate');
-    const inc = cv('acs5_2024.median_household_income');
+    const pov = cv('SS001') ?? cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
+    const inc = cv('acs5_2024.median_household_income') ?? cv('acs_median_household_income');
     const popShare = cv('population.race_share_2023');
     const popGrowth = cv('DEM002');
     const _psPct = getGroupValue(popShare, focusRace) ?? 0;
@@ -1950,8 +1950,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- DM-2: Age & Household Structure --------------------------------------
   function runDM2() {
-    const pov = cv('acs5_2024.poverty_rate');
-    const hown = cv('economics.homeownership_2023') ?? cv('acs5_2024.homeownership');
+    const pov = cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
+    const hown = cv('economics.homeownership_2023') ?? cv('acs5_2024.homeownership') ?? cv('acs_homeownership_rate');
     const medAge = cv('acs5_2024.median_age');
     const singleParent = cv('acs5_2024.female_householder_no_spouse_households');
     const childPov = cv('SS002') ?? cv('education.children_poverty_race') ?? pov;
@@ -1972,7 +1972,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- DM-3: Educational Attainment by Race ---------------------------------
   function runDM3() {
-    const bach = cv('acs5_2024.bachelor_s_or_higher_25') ?? cv('education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023');
+    const bach = cv('acs5_2024.bachelor_s_or_higher_25') ?? cv('acs_bachelors_or_higher') ?? cv('education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023');
     const grad = cv('education.graduation_4yr_cohort_race') ?? cv('education.nde_ne_graduation_rate_state_2024_2025');
     const nscasMath = cv('education.nscas_math_proficient_race');
     const nscasEla = cv('education.nscas_ela_proficient_race');
@@ -2022,11 +2022,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // -- DM-5: Demographics Needs Statement -----------------------------------
   function runDM5() {
-    const pov = cv('SS001') ?? cv('acs5_2024.poverty_rate');
-    const inc = cv('acs5_2024.median_household_income');
+    const pov = cv('SS001') ?? cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
+    const inc = cv('acs5_2024.median_household_income') ?? cv('acs_median_household_income');
     const foreignBorn = cv('DEM004');
     const lingIso = cv('DEM005');
-    const hown = cv('economics.homeownership_2023') ?? cv('acs5_2024.homeownership');
+    const hown = cv('economics.homeownership_2023') ?? cv('acs5_2024.homeownership') ?? cv('acs_homeownership_rate');
     const popShareD = cv('population.race_share_2023');
     const _psPctD = getGroupValue(popShareD, focusRace) ?? 0;
     const popSharePct = popShareD ? `${_psPctD < 0.1 ? _psPctD.toFixed(3) : fmt(_psPctD, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
@@ -2096,7 +2096,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- CV-4: Civic Infrastructure Assessment --------------------------------
   function runCV4() {
     const isBlack = focusRace === 'black';
-    const pov = cv('acs5_2024.poverty_rate');
+    const pov = cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
     out('cv4', wrap(
       row('', `${fLabel}-Serving Nonprofits (NE)`, isBlack ? '~45 registered — including Urban League of Nebraska, NAACP chapters, 100 Black Men chapters' : `${fLabel}-serving nonprofit registry count not separately tracked in NE Secretary of State records by race`),
       row('', `${fLabel}-Serving Social Services`, 'Primary providers: Heartland Family Service, Lutheran Family Services, YWCA Omaha — cultural competence varies'),
@@ -2111,7 +2111,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- CV-5: Civic Engagement Needs Statement -------------------------------
   function runCV5() {
     const isBlack = focusRace === 'black';
-    const pov = cv('acs5_2024.poverty_rate');
+    const pov = cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
     const popSharePct5 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
     const povStat = pov ? `a ${fmt(getGroupValue(pov, focusRace) ?? 0)}% poverty rate (${fmt(pov.rr, 1)}x the ${cLabel} rate)` : 'elevated poverty rates';
     const civicStats = isBlack
