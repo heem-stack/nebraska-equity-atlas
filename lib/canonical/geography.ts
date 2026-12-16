@@ -81,7 +81,16 @@ export function normalizeGeoId(rawId: string | number | null | undefined, level:
 
   switch (level) {
     case 'state':
-      return code.slice(-2);
+      // The trailing 2 chars of this composite are always zero-fill, not the state FIPS --
+      // real rows (confirmed: geo_indicators_housing.json / education.json's Nebraska row,
+      // "...0000031000" and "0...031000" leading-zero forms both) carry the 2-digit,
+      // zero-padded-to-3 state FIPS at [-6,-3) ("031" -> "31"), not the tail. slice(-2) on
+      // '2000000000031000' silently returned '00' -- a value that *looks* valid but is wrong
+      // for every real state row, worse than the blank it replaced. One source file
+      // (geo_indicators_civic.json) encodes its state row as all zeros with no real FIPS
+      // anywhere in it -- a source-data gap no slicing strategy can recover from; that case
+      // correctly falls through to '' here rather than returning a fake-looking '0'.
+      return code.slice(-6, -3).replace(/^0+/, '');
     case 'place':
       return code.slice(-7);
     case 'county':
