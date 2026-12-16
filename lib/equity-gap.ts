@@ -139,7 +139,14 @@ export function computeRateRatio(
   if (b === null || b === undefined || w === null || w === undefined || w === 0) return null;
 
   // Apply direction: white/black for higher_better so >1 always means disadvantaged
-  if (direction === 'higher_better') return b > 0 ? w / b : null;
+  if (direction === 'higher_better') {
+    if (b < 0) return null; // not a meaningful ratio for this scale
+    // b === 0 is the most severe possible higher_better disparity (complete absence of a good
+    // outcome), not "unknown" — return Infinity, not null, so it surfaces as the worst case
+    // instead of being silently dropped by callers that treat null as missing data.
+    if (b === 0) return w > 0 ? Infinity : null; // w also 0 → indeterminate, not severe
+    return w / b;
+  }
   return b / w; // lower_better and neutral: black/white
 }
 
@@ -277,16 +284,21 @@ export function findWorstGroup(
     if (group === referenceGroup || value == null) continue;
     const ratio =
       direction === 'higher_better'
-        ? value > 0 ? refValue / value : Infinity
-        : refValue !== 0 ? value / refValue : Infinity;
+        ? (value > 0 ? refValue / value : Infinity)
+        : (value / refValue); // refValue !== 0 already guaranteed above
     if (ratio > worstRatio) {
       worstRatio = ratio;
       worstGroup = group;
     }
   }
 
-  if (!worstGroup || !isFinite(worstRatio)) return null;
-  return { group: worstGroup, ratio: Math.round(worstRatio * 100) / 100 };
+  if (!worstGroup) return null;
+  // Infinity is a legitimate, intentional result here — a group with value 0 on a
+  // higher_better indicator is the most severe disparity the scale can express, not an
+  // unknown. Do NOT coerce to null: null gets silently absorbed by `?? 0`-style fallbacks in
+  // callers (confirmed in components/equity-gap-panel.tsx), which would make the single most
+  // severe row disappear from "Top 5 Worst Equity Gaps" instead of topping it.
+  return { group: worstGroup, ratio: isFinite(worstRatio) ? Math.round(worstRatio * 100) / 100 : Infinity };
 }
 
 // ─── STAT-BUG-3: Suppression rules ──────────────────────────────────────────

@@ -18,9 +18,12 @@
  *                  disconnected youth, homelessness, mortgage denial rates,
  *                  student discipline rates, demographic stress indicators
  *
- * Unknown indicators default to 'lower_better' (conservative assumption:
- * disparity implies worse outcome for Black population by default, consistent
- * with AHRQ NHDR 2023 analysis convention).
+ * Unknown indicators default to 'neutral' (2026-12-16: changed from 'lower_better'. A wrong
+ * directional guess for an unmapped higher_better indicator, such as income or homeownership
+ * seen under an uncatalogued id spelling, silently inverted its equity-gap badge to the
+ * opposite of the real disparity — confirmed on Douglas County's median household income.
+ * 'neutral' means "direction unknown," which downstream callers already treat as "cannot
+ * score," not as a false claim about which direction is better).
  *
  * Sources:
  *   - AHRQ NHDR 2023 Measure Definitions (Table A-1)
@@ -29,6 +32,8 @@
  *   - Annie E. Casey Foundation KIDS COUNT Data Center methodology
  *   - CDC WISQARS / NCHS mortality data standards
  */
+
+import { metricKey } from './canonical/indicator-id';
 
 export type IndicatorDirection = 'higher_better' | 'lower_better' | 'neutral';
 
@@ -662,12 +667,41 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'justice.arrest_given_stop': 'lower_better',
 };
 
+// Lazily-built secondary index: metric key -> direction, derived from
+// INDICATOR_DIRECTION_MAP via lib/canonical/indicator-id.ts's metricKey(). This lets a
+// direction entry authored against one id spelling (e.g. 'acs5_2024.median_household_income')
+// also resolve for every other spelling of the same metric seen elsewhere in the pipeline
+// (e.g. 'acs5_2022.median_household_income', bare 'median_household_income') without manually
+// retyping 300+ entries under a new key. Verified 2026-12-16: zero direction conflicts across
+// all entries when grouped by metric key.
+let _metricDirectionMap: Record<string, IndicatorDirection> | null = null;
+
+function getMetricDirectionMap(): Record<string, IndicatorDirection> {
+  if (_metricDirectionMap) return _metricDirectionMap;
+  const map: Record<string, IndicatorDirection> = {};
+  for (const [id, direction] of Object.entries(INDICATOR_DIRECTION_MAP)) {
+    const metric = metricKey(id);
+    // First writer wins; conflicts verified absent, so this is only a tie-break rule in theory.
+    if (!(metric in map)) map[metric] = direction;
+  }
+  _metricDirectionMap = map;
+  return map;
+}
+
 /**
  * Returns the equity direction for a given indicator_id.
- * Defaults to 'lower_better' for unknown indicators (conservative assumption).
+ * Tries an exact id match first, then falls back to a metric-key match (so
+ * 'acs5_2022.median_household_income' and bare 'median_household_income' resolve the same way
+ * as the catalogued 'acs5_2024.median_household_income'). Defaults to 'neutral' for indicators
+ * with no match under either lookup — NOT 'lower_better': a wrong directional assumption for an
+ * unmapped higher_better indicator (e.g. income) silently inverts its equity-gap badge, which is
+ * worse than reporting "direction unknown."
  */
 export function getIndicatorDirection(indicatorId: string): IndicatorDirection {
-  return INDICATOR_DIRECTION_MAP[indicatorId] ?? 'lower_better';
+  const direct = INDICATOR_DIRECTION_MAP[indicatorId];
+  if (direct != null) return direct;
+  const viaMetric = getMetricDirectionMap()[metricKey(indicatorId)];
+  return viaMetric ?? 'neutral';
 }
 
 /**
