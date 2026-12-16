@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Geometry } from 'geojson';
+import { fetchData } from '@/lib/fetch-data';
 
 type CountyFeature = {
   type: 'Feature';
@@ -63,8 +64,8 @@ export default function NebraskaMap() {
 
         // Load GeoJSON and county-level indicator data in parallel
         const [res, indRes] = await Promise.all([
-          fetch('/data/nebraska-counties.geojson'),
-          fetch('/data/geo_indicators_county_allrace.json'),
+          fetchData('/data/nebraska-counties.geojson'),
+          fetchData('/data/geo_indicators_county_allrace.json'),
         ]);
         const geojson: CountyGeoJSON = await res.json();
         const indData: IndicatorRow[] = await indRes.json();

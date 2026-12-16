@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import { fetchData } from '@/lib/fetch-data';
 
 interface ReiEntry {
   geo_id: string;
@@ -127,7 +128,7 @@ export default function ReiScoreCard({ geo }: Props) {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    fetch('/data/rei_scores.json')
+    fetchData('/data/rei_scores.json')
       .then(r => r.json())
       .then((data: ReiEntry[]) => {
         const normGeo = normalizeGeo(geo);

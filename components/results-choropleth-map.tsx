@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Geometry } from 'geojson';
+import { fetchData } from '@/lib/fetch-data';
 
 type CountyFeature = {
   type: 'Feature';
@@ -62,7 +63,7 @@ function toCanonicalRaceth(slug: string): string {
 let _countyDataPromise: Promise<CountyDataRow[]> | null = null;
 function getCountyData(): Promise<CountyDataRow[]> {
   if (!_countyDataPromise) {
-    _countyDataPromise = fetch('/data/geo_indicators_county_allrace.json').then(r => r.json());
+    _countyDataPromise = fetchData('/data/geo_indicators_county_allrace.json').then(r => r.json());
   }
   return _countyDataPromise;
 }
@@ -172,7 +173,7 @@ export default function ResultsChoroplethMap({
           (maplibre as unknown as { workerUrl: string }).workerUrl = '/maplibre-gl-csp-worker.js';
         }
 
-        const geojsonRes = await fetch('/data/nebraska-counties.geojson');
+        const geojsonRes = await fetchData('/data/nebraska-counties.geojson');
         const geojson: CountyGeoJSON = await geojsonRes.json();
         geojsonRef.current = geojson;
 

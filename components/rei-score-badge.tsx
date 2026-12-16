@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { fetchData } from '@/lib/fetch-data';
 
 interface ReiEntry {
   geo_id: string;
@@ -47,7 +48,7 @@ export default function ReiScoreBadge({ geo, hideIfNoMatch = true }: Props) {
       setLoaded(true);
       return;
     }
-    fetch('/data/rei_scores.json')
+    fetchData('/data/rei_scores.json')
       .then(r => r.json())
       .then((data: ReiEntry[]) => {
         const normGeo = normalizeGeo(geo);

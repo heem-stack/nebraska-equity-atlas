@@ -32,6 +32,7 @@ import {
 } from '@/lib/data';
 import { metricKey } from '@/lib/canonical/indicator-id';
 import { resolveUiFilterSlug } from '@/lib/canonical/domains';
+import { fetchData } from '@/lib/fetch-data';
 import { getRaceLabel, isKnownRace } from '@/lib/canonical/race';
 import { resolveGeo, classifyGeoLevel, normalizeGeoId as canonicalNormalizeGeoId } from '@/lib/canonical/geography';
 import ReiScoreCard from '@/components/rei-score-card';
@@ -2215,7 +2216,7 @@ export default function ResultsClient({
       }
     }
     // STAT-BUG-3: load HP2030 benchmarks alongside indicator data
-    const hp2030Promise: Promise<Record<string, HP2030Row>> = fetch('/data/hp2030_benchmarks.json')
+    const hp2030Promise: Promise<Record<string, HP2030Row>> = fetchData('/data/hp2030_benchmarks.json')
       .then(r => r.json())
       .then((raw: Record<string, unknown>) => {
         const { _meta: _, ...rest } = raw as Record<string, HP2030Row | unknown>;
@@ -2226,7 +2227,7 @@ export default function ResultsClient({
     Promise.all([
       hp2030Promise,
       ...filesToFetch.map(entry =>
-        fetch(entry.url)
+        fetchData(entry.url)
           .then(r => r.json() as Promise<RawRow[]>)
           .then(data =>
             data

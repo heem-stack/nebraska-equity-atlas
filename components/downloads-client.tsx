@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { getDomainLabel } from '@/lib/canonical/domains';
 import { normalizeRace } from '@/lib/canonical/race';
 import { resolveGeo, type GeoLevel } from '@/lib/canonical/geography';
+import { fetchData } from '@/lib/fetch-data';
 
 type RawRow = {
   indicator?: string;
@@ -428,7 +429,7 @@ export default function DownloadsClient() {
   }, [geoFilter, geoId]);
 
   useEffect(() => {
-    fetch('/data/downloads_meta.json')
+    fetchData('/data/downloads_meta.json')
       .then((r) => r.json())
       .then((raw: DownloadsMeta) => {
         // Filter out test/placeholder datasets
@@ -512,7 +513,7 @@ export default function DownloadsClient() {
 
       const results = await Promise.all(
         filesToFetch.map((file) =>
-          fetch(file).then((r) => r.json()).then((rows: RawRow[]) => ({ file, rows }))
+          fetchData(file).then((r) => r.json()).then((rows: RawRow[]) => ({ file, rows }))
         )
       );
 

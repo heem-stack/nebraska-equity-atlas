@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { fetchData } from '@/lib/fetch-data';
 
 interface GeoEntry {
   geography_id: string;
@@ -61,7 +62,7 @@ export default function ZipSearch() {
 
   // Load geo_crosswalk.json once at mount
   useEffect(() => {
-    fetch('/data/geo_crosswalk.json')
+    fetchData('/data/geo_crosswalk.json')
       .then(r => r.json())
       .then((data: GeoEntry[]) => setCrosswalk(data))
       .catch(() => {
