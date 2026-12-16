@@ -1,6 +1,8 @@
 ﻿'use client'
 
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { normalizeRace } from '@/lib/canonical/race';
+import { normalizeGeoId, classifyGeoLevel, type GeoLevel } from '@/lib/canonical/geography';
 
 type RawRow = {
   indicator?: string;
@@ -12,6 +14,9 @@ type RawRow = {
   race_label?: string;
   race_group?: string;
   geo_code_long?: string;
+  geography_id?: string;
+  geo_type?: string | number;
+  geography_level?: string | number;
   value?: number | string | null;
 };
 
@@ -35,30 +40,28 @@ type ExportRow = {
   year: number;
 };
 
-// D1: Race group definitions with label matching
-// Handles: display labels (e.g. "Black or African American", "White, non-Hispanic"),
-//          lowercase slugs (e.g. "black"), and numeric/string codes (e.g. 2, "02", "2")
+// D1: Race group definitions. Matching is delegated to lib/canonical/race.ts's
+// normalizeRace(), the single table covering every numeric code and the ~38 raw label
+// variants found across this app's data files -- replaces this file's own narrower,
+// independently-maintained regex set, which silently excluded any label variant it hadn't
+// been taught (the root cause of the race-coverage undercount the audit found).
 const RACE_GROUPS = [
   { code: 'Black', label: 'Black/African American',
-    match: (r: string) => /\bblack\b|^02$|^2$/i.test(r.trim()) },
+    match: (r: string) => normalizeRace(r).race === 'black' },
   { code: 'White', label: 'White (Non-Hispanic)',
-    match: (r: string) => /^white\b|^wnh$|^01$|^1$/i.test(r.trim()) },
+    match: (r: string) => normalizeRace(r).race === 'white' },
   { code: 'Hispanic', label: 'Hispanic/Latino',
-    match: (r: string) => {
-      const t = r.trim();
-      if (/\bnon.?hispanic/i.test(t)) return false;
-      return /\bhispanic\b|\blatino\b|^03$|^3$/i.test(t);
-    }},
+    match: (r: string) => normalizeRace(r).race === 'hispanic' },
   { code: 'Asian', label: 'Asian',
-    match: (r: string) => /^asian\b|^04$|^4$/i.test(r.trim()) },
+    match: (r: string) => normalizeRace(r).race === 'asian' },
   { code: 'AIAN', label: 'AIAN',
-    match: (r: string) => /\baian\b|\bamerican\s+indian\b|^05$|^5$/i.test(r.trim()) },
+    match: (r: string) => normalizeRace(r).race === 'aian' },
   { code: 'NHPI', label: 'NHPI',
-    match: (r: string) => /\bnhpi\b|\bnative\s+hawaiian\b|\bpacific\s+islander\b|^06$|^6$/i.test(r.trim()) },
+    match: (r: string) => normalizeRace(r).race === 'nhpi' },
   { code: 'Multiracial', label: 'Multiracial',
-    match: (r: string) => /\bmultiracial\b|\btwo\s+or\s+more\b|^07$|^7$/i.test(r.trim()) },
+    match: (r: string) => normalizeRace(r).race === 'multiracial' },
   { code: 'Total', label: 'NE State Avg',
-    match: (r: string) => r.trim() === '' || /^total$|^all\s*races$|^ne$|\bstate\s*avg\b|^00$|^0$/i.test(r.trim()) },
+    match: (r: string) => r.trim() === '' || normalizeRace(r).race === 'all' },
 ] as const;
 
 // D2: Nebraska 93 counties with FIPS codes for county dropdown
@@ -121,7 +124,9 @@ function extractYear(vintage: string | undefined): string {
   return `${matches[0]}–${matches[matches.length - 1]}`;
 }
 
-// D2: Geography file classification
+// D2: Geography file classification -- used only to pick which files to FETCH (an
+// optimization), never to decide which ROWS are included; that's classifyGeoLevel()'s job
+// now, applied per-row below, since several files mix multiple geo levels under one filename.
 function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city' {
   if (path.includes('zcta')) return 'zip';
   if (path.includes('county')) return 'county';
@@ -129,6 +134,15 @@ function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city'
   if (path.includes('city')) return 'city';
   return 'state';
 }
+
+// Maps this page's geography-filter UI values to lib/canonical/geography.ts's GeoLevel.
+const GEO_FILTER_TO_LEVEL: Record<'state' | 'county' | 'zip' | 'qct' | 'city', GeoLevel> = {
+  state: 'state',
+  county: 'county',
+  zip: 'zcta',
+  qct: 'tract',
+  city: 'place',
+};
 
 // DL-9: Files containing geo-specific data not listed in downloads_meta.json domainFiles
 const GEO_SUPPLEMENTAL_FILES: Partial<Record<'state' | 'county' | 'zip' | 'qct' | 'city', string[]>> = {
@@ -221,6 +235,10 @@ const FILE_DOMAIN_MAP: Record<string, string> = {
   '/data/geo_indicators_acs_allrace_zcta.json': 'economics',
   '/data/geo_indicators_economics__wages_$15_hr.json': 'economics',
   '/data/geo_indicators_tract.json': 'other',
+  // Was missing entirely, so getRowDomain() fell through to 'other' for every row of this
+  // file even though it was listed in domainFiles.criminal_justice -- the Criminal Justice
+  // pill's export filter (`domain !== activeDomain`) silently dropped all of them as a result.
+  '/data/geo_indicators_criminal_justice_allrace.json': 'criminal_justice',
 };
 
 function getRowDomain(file: string, indicatorId: string): string {
@@ -237,11 +255,17 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
   const id = raw.indicator_id ?? raw.indicator ?? '';
   const yr = typeof raw.year === 'string' ? parseInt(raw.year, 10) : (raw.year ?? 0);
   const rawVal = typeof raw.value === 'string' ? parseFloat(raw.value) : raw.value;
+  // Was raw.geo_code_long ?? '' only -- two fetched files (geo_indicators_acs_allrace_county.json,
+  // geo_indicators_health_cdc_expanded.json) use `geography_id` instead, so every row from
+  // those files exported with a blank geography_id. Fall back, then normalize through the
+  // shared parser so both minimal and composite (17/18-digit) formats resolve to the real FIPS.
+  const level = classifyGeoLevel(raw);
+  const rawGeoId = raw.geo_code_long ?? raw.geography_id ?? '';
   return {
     indicator_id: id,
     indicator_name: formatLabel(id),
     domain,
-    geography_id: raw.geo_code_long ?? '',
+    geography_id: rawGeoId ? normalizeGeoId(rawGeoId, level) : '',
     race_group: (() => { const v = raw.raceth_label ?? raw.race_label ?? raw.raceth ?? raw.race_code ?? raw.race_group; return v != null ? String(v) : ''; })(),
     value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
@@ -494,8 +518,21 @@ export default function DownloadsClient() {
           const id = row.indicator_id ?? row.indicator ?? '';
           const domain = getRowDomain(file, id);
           if (activeDomain !== 'all' && domain !== activeDomain) continue;
-          // D2: filter by specific geo_id if provided
-          if (geoId && row.geo_code_long && !String(row.geo_code_long).startsWith(geoId)) continue;
+          // Row-level geography safety check: classifyFile() picks files by filename, but
+          // several files are schema-mixed across geo levels (national/state/CBSA/county/ZCTA
+          // rows all in one file) -- a file classified "state" can still contain mostly non-
+          // state rows. This confirms each row's OWN geo_type/geography_level actually matches
+          // the requested level before including it, catching what file-level selection alone
+          // cannot. Rows with no determinable level (`unknown`) are passed through rather than
+          // dropped, so this only tightens accuracy, never silently removes previously-included
+          // data whose level can't be determined.
+          const rowLevel = classifyGeoLevel(row);
+          if (rowLevel !== 'unknown' && rowLevel !== GEO_FILTER_TO_LEVEL[geoFilter]) continue;
+          // D2: filter by specific geo_id if provided -- normalize both sides so a composite
+          // geo_code_long ("4000000000031055") correctly matches a plain 5-digit FIPS ("31055")
+          // instead of failing a raw .startsWith() comparison.
+          const rawGeoId = row.geo_code_long ?? row.geography_id;
+          if (geoId && rawGeoId && normalizeGeoId(rawGeoId, rowLevel) !== geoId) continue;
           exportRows.push(mapRaw(row, domain));
         }
       }

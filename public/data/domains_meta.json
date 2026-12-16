@@ -52,7 +52,7 @@
   {
     "domain": "population",
     "url_slug": "demographics",
-    "display_label": "Demographics",
+    "display_label": "Population",
     "indicator_count": 4,
     "race_groups": 12,
     "earliest_year": "2020-2024",
@@ -139,5 +139,15 @@
     "latest_year": null,
     "status": "coming_soon",
     "data_source": "EPA EJScreen — pending integration"
+  },
+  {
+    "domain": "infrastructure",
+    "url_slug": "infrastructure",
+    "display_label": "Infrastructure",
+    "indicator_count": 2,
+    "race_groups": 7,
+    "earliest_year": "2022",
+    "latest_year": "2022",
+    "status": "partial"
   }
 ]
