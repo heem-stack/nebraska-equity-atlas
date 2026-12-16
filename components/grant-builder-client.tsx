@@ -6,6 +6,7 @@ import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { classifyStrength, strongestRateRatio, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
+import { fetchData } from '@/lib/fetch-data';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -345,7 +346,7 @@ let _hp2030Cache: Record<string, Hp2030BenchmarkEntry> | null = null;
 async function fetchAllRace(): Promise<AllRaceZctaRow[]> {
   if (_allRaceCache) return _allRaceCache;
   try {
-    const res = await fetch('/data/geo_indicators_acs_allrace_zcta.json', {
+    const res = await fetchData('/data/geo_indicators_acs_allrace_zcta.json', {
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) return [];
@@ -359,7 +360,7 @@ async function fetchAllRace(): Promise<AllRaceZctaRow[]> {
 async function fetchEquityGapByZcta(): Promise<Record<string, number>> {
   if (_equityGapCache) return _equityGapCache;
   try {
-    const res = await fetch('/data/equity_gap_by_zcta.json', {
+    const res = await fetchData('/data/equity_gap_by_zcta.json', {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return {};
@@ -373,7 +374,7 @@ async function fetchEquityGapByZcta(): Promise<Record<string, number>> {
 async function fetchHp2030(): Promise<Record<string, Hp2030BenchmarkEntry>> {
   if (_hp2030Cache) return _hp2030Cache;
   try {
-    const res = await fetch('/data/hp2030_benchmarks.json', {
+    const res = await fetchData('/data/hp2030_benchmarks.json', {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return {};
@@ -399,7 +400,7 @@ let _zctaCentroidCache: Record<string, [number, number]> | null = null;
 async function fetchZctaCentroids(): Promise<Record<string, [number, number]>> {
   if (_zctaCentroidCache) return _zctaCentroidCache;
   try {
-    const res = await fetch('/data/nebraska-zips.geojson', {
+    const res = await fetchData('/data/nebraska-zips.geojson', {
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) return {};
@@ -427,7 +428,7 @@ let _healthInsCache: AllRaceZctaRow[] | null = null;
 async function fetchZctaHealthIns(): Promise<AllRaceZctaRow[]> {
   if (_healthInsCache) return _healthInsCache;
   try {
-    const res = await fetch('/data/geo_indicators_zcta_health_insurance_allrace.json', {
+    const res = await fetchData('/data/geo_indicators_zcta_health_insurance_allrace.json', {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
@@ -459,7 +460,7 @@ let _qctCrosswalkCache: QctCrosswalkEntry[] | null = null;
 async function fetchQctCrosswalk(): Promise<QctCrosswalkEntry[]> {
   if (_qctCrosswalkCache) return _qctCrosswalkCache;
   try {
-    const res = await fetch('/data/geo_qct_crosswalk.json', { signal: AbortSignal.timeout(5000) });
+    const res = await fetchData('/data/geo_qct_crosswalk.json', { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return [];
     _qctCrosswalkCache = (await res.json()) as QctCrosswalkEntry[];
     return _qctCrosswalkCache;
