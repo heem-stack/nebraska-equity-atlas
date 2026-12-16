@@ -79,7 +79,10 @@ export default function EquityGapPanel({ pivotRows }: Props) {
                 whiteSpace: 'nowrap',
               }}
             >
-              {(row.worstGroupRR ?? row.rateRatio)!.toFixed(2)}×
+              {(() => {
+                const r = (row.worstGroupRR ?? row.rateRatio)!;
+                return isFinite(r) ? r.toFixed(2) : '∞';
+              })()}×
             </span>
             <span style={{ fontSize: '0.75rem', color: '#1a4480', fontWeight: 600 }}>
               {RACE_LABELS[row.worstGroup ?? ''] ?? row.worstGroup ?? 'N/A'}:{' '}

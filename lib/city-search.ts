@@ -30,17 +30,25 @@ const CITY_ZCTA_MAP: Record<string, string[]> = {
   'columbus': ['68601'],
 };
 
-/** Hard-coded Nebraska city → county FIPS (for county-level fallback) */
+/** Hard-coded Nebraska city → county FIPS (for county-level fallback).
+ *  Corrected 2026-12-16 (re-audit on fix/main-canonical-reconciliation): 4 of these 10 FIPS
+ *  codes were still wrong counties (bellevue, kearney, fremont, norfolk) — verified against
+ *  the canonical county list used elsewhere in this app (lib/geo-name.ts / results-client.tsx's
+ *  NE_COUNTY_FIPS). 'north platte' was already correct on this branch (31111/Lincoln County),
+ *  unlike the other 4 — this branch evolved independently from the one where this was first
+ *  audited, so don't assume the same 5 entries are wrong here. Currently unreachable in the
+ *  normal search flow (CITY_ZCTA_MAP below pre-empts this map for all 10 exact city names),
+ *  but kept correct as a landmine fix in case that ever changes. */
 const CITY_COUNTY_MAP: Record<string, string> = {
   omaha: '31055',       // Douglas County
-  bellevue: '31055',    // Douglas County
+  bellevue: '31153',    // Sarpy County (was wrongly 31055/Douglas)
   lincoln: '31109',     // Lancaster County
   'grand island': '31079', // Hall County
-  kearney: '31099',     // Buffalo County
-  fremont: '31167',     // Dodge County
+  kearney: '31019',     // Buffalo County (was wrongly 31099/Kearney County — name collision)
+  fremont: '31053',     // Dodge County (was wrongly 31167/Stanton)
   hastings: '31001',    // Adams County
-  'north platte': '31111', // Lincoln County
-  norfolk: '31119',     // Madison County
+  'north platte': '31111', // Lincoln County (already correct on this branch)
+  norfolk: '31117',     // Madison County (was wrongly 31119/McPherson)
   columbus: '31141',    // Platte County
 };
 

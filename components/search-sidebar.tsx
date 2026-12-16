@@ -34,7 +34,10 @@ const CATEGORIES: Array<{ label: string; slug: string }> = [
   { label: 'Environmental Health', slug: 'environmental_health' },
   { label: 'Health Insurance', slug: 'health_insurance' },
   { label: 'Child & Family Welfare', slug: 'child_family_welfare' },
-  { label: 'Policy & Legislation', slug: 'policy_legislation' },
+  // 'Policy & Legislation' removed 2026-12-16: matches zero ALL_DATA_FILES entries — not an
+  // indicator domain at all. Legislation/bill-tracking data lives in the separate /legislation
+  // feature, structurally incompatible with race-disaggregated indicator rows. Checking this
+  // box always returned an empty results table.
 ];
 
 // S7: Added QCT; S4: County listed for sub-selector trigger

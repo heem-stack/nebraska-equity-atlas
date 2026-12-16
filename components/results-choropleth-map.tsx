@@ -38,9 +38,14 @@ const RACE_LABELS: Record<string, string> = {
 const RACE_ORDER = ['total', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multi'];
 
 function normalizeRaceth(rt: string): string {
+  // Fixed 2026-12-16: 03/05 were swapped (hispanic/aian) relative to the confirmed ground
+  // truth (geo_indicators_county_allrace.json's own raceth_label field: 03=Hispanic/Latino,
+  // 05=American Indian/Alaska Native — matches results-client.tsx's RACETH_CODE_MAP, which was
+  // always correct). Selecting "Hispanic/Latino" on this map was showing AIAN data and vice
+  // versa.
   const numToStr: Record<string, string> = {
-    '00': 'total', '01': 'white', '02': 'black', '03': 'aian',
-    '04': 'asian', '05': 'hispanic', '06': 'nhpi', '07': 'multi',
+    '00': 'total', '01': 'white', '02': 'black', '03': 'hispanic',
+    '04': 'asian', '05': 'aian', '06': 'nhpi', '07': 'multi',
   };
   return numToStr[rt] ?? rt;
 }

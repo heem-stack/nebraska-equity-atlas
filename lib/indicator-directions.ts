@@ -18,9 +18,9 @@
  *                  disconnected youth, homelessness, mortgage denial rates,
  *                  student discipline rates, demographic stress indicators
  *
- * Unknown indicators default to 'lower_better' (conservative assumption:
- * disparity implies worse outcome for Black population by default, consistent
- * with AHRQ NHDR 2023 analysis convention).
+ * Unknown indicators default to 'neutral' (changed from 'lower_better' — a wrong directional
+ * guess for an unmapped higher_better indicator silently inverts its equity-gap badge, which
+ * is worse than reporting "direction unknown").
  *
  * Sources:
  *   - AHRQ NHDR 2023 Measure Definitions (Table A-1)
@@ -703,12 +703,40 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'sleep': 'lower_better',
 };
 
+// Lazily-built secondary index: metric key -> direction. Lets a direction entry authored
+// against one id spelling (e.g. 'acs5_2024.median_household_income') also resolve for other
+// spellings of the same metric (e.g. 'acs5_2022.median_household_income', seen alongside bare
+// 'median_household_income' in geo_indicators_county_allrace.json on this branch — confirmed
+// both spellings carry identical values for every race group, just under two different ids).
+import { metricKey } from './canonical/indicator-id';
+
+let _metricDirectionMap: Record<string, IndicatorDirection> | null = null;
+
+function getMetricDirectionMap(): Record<string, IndicatorDirection> {
+  if (_metricDirectionMap) return _metricDirectionMap;
+  const map: Record<string, IndicatorDirection> = {};
+  for (const [id, direction] of Object.entries(INDICATOR_DIRECTION_MAP)) {
+    const metric = metricKey(id);
+    if (!(metric in map)) map[metric] = direction; // first writer wins
+  }
+  _metricDirectionMap = map;
+  return map;
+}
+
 /**
  * Returns the equity direction for a given indicator_id.
- * Defaults to 'lower_better' for unknown indicators (conservative assumption).
+ * Tries an exact id match first, then a metric-key match. Defaults to 'neutral' for
+ * indicators with no match under either lookup — NOT 'lower_better': a wrong directional
+ * assumption for an unmapped higher_better indicator (e.g. income) silently inverts its
+ * equity-gap badge, confirmed on this branch's Douglas County median household income
+ * (acs5_2022.median_household_income spelling specifically; the bare-id spelling of the same
+ * metric was already correctly mapped 'higher_better' — this fix makes both spellings agree).
  */
 export function getIndicatorDirection(indicatorId: string): IndicatorDirection {
-  return INDICATOR_DIRECTION_MAP[indicatorId] ?? 'lower_better';
+  const direct = INDICATOR_DIRECTION_MAP[indicatorId];
+  if (direct != null) return direct;
+  const viaMetric = getMetricDirectionMap()[metricKey(indicatorId)];
+  return viaMetric ?? 'neutral';
 }
 
 /**

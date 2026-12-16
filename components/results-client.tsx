@@ -10,11 +10,6 @@ import {
 import dynamic from 'next/dynamic';
 import { AlertTriangle } from 'lucide-react';
 
-const NebraskaChoropleths = dynamic(
-  () => import('@/components/nebraska-choropleth-map'),
-  { ssr: false },
-);
-
 const ResultsChoroplethMap = dynamic(
   () => import('@/components/results-choropleth-map'),
   { ssr: false },
@@ -34,6 +29,7 @@ import {
   normalizeGeoType as libNormalizeGeoType,
   normalizeGeoCode as libNormalizeGeoCode,
 } from '@/lib/data';
+import { metricKey } from '@/lib/canonical/indicator-id';
 import ReiScoreCard from '@/components/rei-score-card';
 import DisparityMetricsTable from '@/components/disparity-metrics-table';
 
@@ -64,7 +60,22 @@ const DOMAIN_LABELS: Record<string, string> = {
   social_services: 'Social Services',
 };
 
-/** CJ-02: Domain slug aliases — maps canonical slugs to old/data-layer slugs */
+/** CJ-02: Domain slug aliases — maps canonical slugs to old/data-layer slugs.
+ *
+ *  2026-12-16 re-audit: this table's groupings are correct, but it was applied in the wrong
+ *  direction. `expandedDomainFilter` expanded `domainFilter` (what the UI sends — the OLD/
+ *  data-layer slug, e.g. 'civic', since search-sidebar.tsx's CATEGORIES never changed to the
+ *  new slugs) by looking up `DOMAIN_SLUG_ALIASES[d]`, but this table's keys are the NEW
+ *  canonical slugs ('civic_engagement', etc.) — so `DOMAIN_SLUG_ALIASES['civic']` was always
+ *  undefined and no expansion ever happened. Confirmed live on this branch: ALL_DATA_FILES has
+ *  2 files tagged `civic_engagement` and 1 tagged plain `civic`; checking the "Civic Engagement"
+ *  checkbox (which sends `domains=civic`) only ever fetched the 1 plain-tagged file.
+ *
+ *  `criminal_justice`/`social_justice` deliberately excluded from the fix below — they're
+ *  genuinely separate domains (domains_meta.json lists them as two distinct rows with distinct
+ *  url_slugs, 'justice' and 'social-justice'), not an alias pair; folding one into the other
+ *  asymmetrically (only when "Criminal Justice" is checked, never the reverse) was its own
+ *  separate bug, not something to fix by making the asymmetry "work." */
 const DOMAIN_SLUG_ALIASES: Record<string, string[]> = {
   civic_engagement: ['civic'],
   workforce_development: ['workforce'],
@@ -78,6 +89,36 @@ const DOMAIN_SLUG_ALIASES: Record<string, string[]> = {
   economics: ['qwi', 'employment', 'labor'],
   health: ['chr', 'county_health', 'chr_health', 'acs_health'],
 };
+
+// Inverse of DOMAIN_SLUG_ALIASES (old/data-layer slug -> canonical slug), built once, excluding
+// the criminal_justice/social_justice pair (see note above — deliberately not merged). Used to
+// canonicalize each FILE's or ROW's own domain tag before comparing it to the user's filter
+// (which already uses canonical/old-form slugs, per search-sidebar.tsx), rather than trying to
+// expand the filter side — the expansion-side approach is what silently failed before.
+//
+// NOT repointed to lib/canonical/domains.ts's resolveDomainAlias() — verified it solves a
+// different problem (catalog-key normalization for domains_meta.json/downloads_meta.json:
+// 'workforce'->'workforce_development', 'demographic'->'demographics') with an ALIAS_MAP that
+// has zero overlap with the 7 pairs ALL_DATA_FILES actually needs here (civic_engagement,
+// housing_infrastructure, demographics/population, environmental_health, the economics and
+// health synonym lists). Worse, repointing would have actively broken the one case that
+// already works today: ALL_DATA_FILES tags one file 'workforce' (short form, matching
+// search-sidebar.tsx's filter value exactly); the canonical module's resolveDomainAlias
+// maps 'workforce' -> 'workforce_development', which would no longer match the filter at all.
+const DOMAIN_ALIAS_REVERSE: Record<string, string> = (() => {
+  const out: Record<string, string> = {};
+  for (const [canonical, legacySlugs] of Object.entries(DOMAIN_SLUG_ALIASES)) {
+    if (canonical === 'criminal_justice') continue; // stays separate from social_justice
+    for (const legacy of legacySlugs) out[legacy] = canonical;
+  }
+  return out;
+})();
+
+/** Resolves any raw domain tag (old/legacy OR already-canonical) to its canonical slug. */
+function resolveDomainAliasLocal(raw: string | undefined | null): string {
+  const d = (raw ?? '').trim();
+  return DOMAIN_ALIAS_REVERSE[d] ?? d;
+}
 
 /** BUG-R6: Normalize raw domain slugs from data files to canonical slugs */
 function normalizeDomainSlug(raw: string | undefined | null): string {
@@ -648,13 +689,27 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     measure: raw.measure || undefined,
     domain,
     geography_id: libNormalizeGeoCode(raw.geo_code_long ?? raw.geography_id ?? raw.geo_id ?? '', raw.geo_type ?? raw.geography_level ?? ''),
-    race_group: (raw.race_label || raw.raceth_label)
-      ? mapRacethlabel(raw.race_label || raw.raceth_label || '')
-      : (raw.race_group
-          ? normalizeRace(raw.race_group)
-          : (raw.race_code
-              ? normalizeRace(raw.race_code)
-              : (RACETH_CODE_MAP[String(raw.raceth ?? '').trim()] ?? normalizeRace(raw.raceth || '')))),
+    // Defensive guard added 2026-12-16: a purely-numeric race_label/raceth_label (e.g. the
+    // stray raceth_label:"07" row in geo_indicators_social_justice.json — raceth:"99",
+    // raceth_label:"07", not even a self-consistent code) must not be trusted as a real label;
+    // route it through the numeric-code table instead of keeping it as a literal "07" string
+    // that matches nothing. This is the same class of bug that used to make
+    // geo_indicators_justice_canonical.json's race breakdown disappear entirely before its
+    // raceth_label values were fixed to real strings ("White", "Black", ...) upstream — this
+    // guard is defense-in-depth for any other file that still ships the old pattern.
+    race_group: (() => {
+      const isRealLabel = (s?: string) => !!s && !/^\d{1,2}$/.test(s.trim());
+      const rawLabel = raw.race_label || raw.raceth_label;
+      if (isRealLabel(rawLabel)) return mapRacethlabel(rawLabel!);
+      if (raw.race_group) return normalizeRace(raw.race_group);
+      if (raw.race_code) return normalizeRace(raw.race_code);
+      // rawLabel, if present, was purely numeric (not a real label) — prefer the actual
+      // raceth code field over treating the numeric-looking label as if it were the code
+      // (a garbage row can have raceth and raceth_label disagree; raceth is the designated
+      // code field and should win).
+      const numericSource = String(raw.raceth ?? rawLabel ?? '').trim();
+      return RACETH_CODE_MAP[numericSource] ?? normalizeRace(raw.raceth || rawLabel || '');
+    })(),
     value:
       val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
     year: yr ?? 0,
@@ -691,7 +746,11 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
   const byKey = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
     // RES-4: include unit in key to prevent cross-unit comparisons (e.g. annual salary vs hourly wage)
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
+    // Group by metricKey(), not the raw indicator_id — collapses the confirmed same-year id
+    // collision on this branch (e.g. 'acs5_2022.median_household_income' vs bare
+    // 'median_household_income' in geo_indicators_county_allrace.json, identical values for
+    // every race group) into one group, while genuinely different vintages stay separate.
+    const key = `${metricKey(row.indicator_id)}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     let bucket = byKey.get(key);
     if (!bucket) { bucket = []; byKey.set(key, bucket); }
     bucket.push(row);
@@ -699,7 +758,11 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
 
   return rows.map(row => {
     if (row.value == null) return row;
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
+    // Group by metricKey(), not the raw indicator_id — collapses the confirmed same-year id
+    // collision on this branch (e.g. 'acs5_2022.median_household_income' vs bare
+    // 'median_household_income' in geo_indicators_county_allrace.json, identical values for
+    // every race group) into one group, while genuinely different vintages stay separate.
+    const key = `${metricKey(row.indicator_id)}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     const group = byKey.get(key) ?? [];
     const ref = group.find(r => (r.race_group === 'ne_state_avg' || r.race_group === 'all') && r.race_group !== row.race_group)
       ?? group.find(r => r.race_group === 'white' && r.race_group !== row.race_group);
@@ -731,7 +794,11 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
   const groups = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
     // RES-4: include unit in key to prevent cross-unit rate ratio computation (annual $ vs hourly $)
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
+    // Group by metricKey(), not the raw indicator_id — collapses the confirmed same-year id
+    // collision on this branch (e.g. 'acs5_2022.median_household_income' vs bare
+    // 'median_household_income' in geo_indicators_county_allrace.json, identical values for
+    // every race group) into one group, while genuinely different vintages stay separate.
+    const key = `${metricKey(row.indicator_id)}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     let bucket = groups.get(key);
     if (!bucket) {
       bucket = [];
@@ -974,7 +1041,7 @@ function EquityBadge({
         whiteSpace: 'nowrap',
       }}
     >
-      {ratio.toFixed(2)}× {tierLabel}
+      {isFinite(ratio) ? ratio.toFixed(2) : '∞'}× {tierLabel}
     </span>
   );
 }
@@ -1993,11 +2060,11 @@ export default function ResultsClient({
       return;
     }
     setLoading(true);
-    // CJ-02: expand domain filter to include old slug aliases
-    const expandedDomainFilter = domainFilter.flatMap(d => [d, ...(DOMAIN_SLUG_ALIASES[d] ?? [])]);
+    // Resolve each file's own domain tag to its canonical form before comparing to the user's
+    // filter (which already uses canonical/old-form slugs) — see DOMAIN_ALIAS_REVERSE above.
     const filesToFetch =
       domainFilter.length > 0
-        ? ALL_DATA_FILES.filter(f => expandedDomainFilter.includes(f.domain) || f.domain === 'zcta' || f.domain === 'all')
+        ? ALL_DATA_FILES.filter(f => domainFilter.includes(resolveDomainAliasLocal(f.domain)) || f.domain === 'zcta' || f.domain === 'all')
         : ALL_DATA_FILES.filter(f => f.domain !== 'demographics');
 
     // react-best-practices: Promise.all — no sequential waterfall
@@ -2065,11 +2132,13 @@ export default function ResultsClient({
       setHp2030Data(hp2030 as Record<string, HP2030Row>);
       // STAT-BUG-2: enrich Black rows with computed Cohen's d
       const enriched = enrichCohensD((rowArrays as ExtIndicatorRow[][]).flat());
-      // LOC-6: deduplicate by (indicator_id, geography_id, year, race_group, measure) to prevent
-      // duplicate rows from the same indicator appearing in multiple data files
+      // LOC-6: deduplicate by (metric, geography_id, year, race_group, measure) to prevent
+      // duplicate rows from the same indicator appearing in multiple data files — uses
+      // metricKey() rather than the raw indicator_id so the same metric under two id spellings
+      // (same year) is recognized as one data point, not two.
       const _dedupSeen = new Set<string>();
       const deduped = enriched.filter(row => {
-        const k = `${row.indicator_id}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}`;
+        const k = `${metricKey(row.indicator_id)}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}`;
         if (_dedupSeen.has(k)) return false;
         _dedupSeen.add(k);
         return true;
@@ -2086,9 +2155,8 @@ export default function ResultsClient({
   const rows = useMemo(
     () =>
       allGeoRows.filter(r => {
-        const expandedDomainFilter2 = domainFilter.flatMap(d => [d, ...(DOMAIN_SLUG_ALIASES[d] ?? [])]);
         const domainOk =
-          domainFilter.length === 0 || expandedDomainFilter2.includes(r.domain);
+          domainFilter.length === 0 || domainFilter.includes(resolveDomainAliasLocal(r.domain));
         // BUG-GEOTYPE-1 + BUG-MAP-2: normalize both sides so numeric codes and
         // slug case mismatches ('zcta' vs 'ZCTA') both match correctly
         const geoTypeOk =
