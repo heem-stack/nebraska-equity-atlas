@@ -30,6 +30,7 @@ import {
   normalizeGeoCode as libNormalizeGeoCode,
 } from '@/lib/data';
 import { metricKey } from '@/lib/canonical/indicator-id';
+import { resolveUiFilterSlug } from '@/lib/canonical/domains';
 import ReiScoreCard from '@/components/rei-score-card';
 import DisparityMetricsTable from '@/components/disparity-metrics-table';
 
@@ -60,65 +61,17 @@ const DOMAIN_LABELS: Record<string, string> = {
   social_services: 'Social Services',
 };
 
-/** CJ-02: Domain slug aliases — maps canonical slugs to old/data-layer slugs.
- *
- *  2026-12-16 re-audit: this table's groupings are correct, but it was applied in the wrong
- *  direction. `expandedDomainFilter` expanded `domainFilter` (what the UI sends — the OLD/
- *  data-layer slug, e.g. 'civic', since search-sidebar.tsx's CATEGORIES never changed to the
- *  new slugs) by looking up `DOMAIN_SLUG_ALIASES[d]`, but this table's keys are the NEW
- *  canonical slugs ('civic_engagement', etc.) — so `DOMAIN_SLUG_ALIASES['civic']` was always
- *  undefined and no expansion ever happened. Confirmed live on this branch: ALL_DATA_FILES has
- *  2 files tagged `civic_engagement` and 1 tagged plain `civic`; checking the "Civic Engagement"
- *  checkbox (which sends `domains=civic`) only ever fetched the 1 plain-tagged file.
- *
- *  `criminal_justice`/`social_justice` deliberately excluded from the fix below — they're
- *  genuinely separate domains (domains_meta.json lists them as two distinct rows with distinct
- *  url_slugs, 'justice' and 'social-justice'), not an alias pair; folding one into the other
- *  asymmetrically (only when "Criminal Justice" is checked, never the reverse) was its own
- *  separate bug, not something to fix by making the asymmetry "work." */
-const DOMAIN_SLUG_ALIASES: Record<string, string[]> = {
-  civic_engagement: ['civic'],
-  workforce_development: ['workforce'],
-  housing_infrastructure: ['housing', 'infrastructure'],
-  criminal_justice: ['social_justice'],
-  // Canonical data uses legacy 'population' slug → map to demographics filter
-  demographics: ['population'],
-  // Canonical data uses 'environment' slug → map to environmental_health filter
-  environmental_health: ['environment'],
-  // BUG-R6: QWI rows use 'qwi' domain slug; CHR rows use 'chr' slug
-  economics: ['qwi', 'employment', 'labor'],
-  health: ['chr', 'county_health', 'chr_health', 'acs_health'],
-};
-
-// Inverse of DOMAIN_SLUG_ALIASES (old/data-layer slug -> canonical slug), built once, excluding
-// the criminal_justice/social_justice pair (see note above — deliberately not merged). Used to
-// canonicalize each FILE's or ROW's own domain tag before comparing it to the user's filter
-// (which already uses canonical/old-form slugs, per search-sidebar.tsx), rather than trying to
-// expand the filter side — the expansion-side approach is what silently failed before.
-//
-// NOT repointed to lib/canonical/domains.ts's resolveDomainAlias() — verified it solves a
-// different problem (catalog-key normalization for domains_meta.json/downloads_meta.json:
-// 'workforce'->'workforce_development', 'demographic'->'demographics') with an ALIAS_MAP that
-// has zero overlap with the 7 pairs ALL_DATA_FILES actually needs here (civic_engagement,
-// housing_infrastructure, demographics/population, environmental_health, the economics and
-// health synonym lists). Worse, repointing would have actively broken the one case that
-// already works today: ALL_DATA_FILES tags one file 'workforce' (short form, matching
-// search-sidebar.tsx's filter value exactly); the canonical module's resolveDomainAlias
-// maps 'workforce' -> 'workforce_development', which would no longer match the filter at all.
-const DOMAIN_ALIAS_REVERSE: Record<string, string> = (() => {
-  const out: Record<string, string> = {};
-  for (const [canonical, legacySlugs] of Object.entries(DOMAIN_SLUG_ALIASES)) {
-    if (canonical === 'criminal_justice') continue; // stays separate from social_justice
-    for (const legacy of legacySlugs) out[legacy] = canonical;
-  }
-  return out;
-})();
-
-/** Resolves any raw domain tag (old/legacy OR already-canonical) to its canonical slug. */
-function resolveDomainAliasLocal(raw: string | undefined | null): string {
-  const d = (raw ?? '').trim();
-  return DOMAIN_ALIAS_REVERSE[d] ?? d;
-}
+// CJ-02's old local DOMAIN_SLUG_ALIASES table (and the local resolveDomainAliasLocal() built
+// from it, used here 2026-12-16 through commit 434f3d9) is now replaced by
+// lib/canonical/domains.ts's resolveUiFilterSlug() — pipeline-audit added it specifically for
+// this ALL_DATA_FILES-vs-search-sidebar.tsx-filter use case, verified directly against this
+// file's own values (civic_engagement, housing_infrastructure, demographics/population,
+// environmental_health, the economics/health synonym lists; criminal_justice/social_justice
+// excluded the same way, for the same reason — domains_meta.json lists them as two distinct
+// domains, not an alias pair). It is a *different* function from resolveDomainAlias() in the
+// same file, which solves a different problem (domains_meta.json/downloads_meta.json catalog-
+// key normalization) and would have broken the 'workforce' case if used here instead — see
+// commit 434f3d9's message for that regression and why the two needed to stay separate.
 
 /** BUG-R6: Normalize raw domain slugs from data files to canonical slugs */
 function normalizeDomainSlug(raw: string | undefined | null): string {
@@ -2064,7 +2017,7 @@ export default function ResultsClient({
     // filter (which already uses canonical/old-form slugs) — see DOMAIN_ALIAS_REVERSE above.
     const filesToFetch =
       domainFilter.length > 0
-        ? ALL_DATA_FILES.filter(f => domainFilter.includes(resolveDomainAliasLocal(f.domain)) || f.domain === 'zcta' || f.domain === 'all')
+        ? ALL_DATA_FILES.filter(f => domainFilter.includes(resolveUiFilterSlug(f.domain)) || f.domain === 'zcta' || f.domain === 'all')
         : ALL_DATA_FILES.filter(f => f.domain !== 'demographics');
 
     // react-best-practices: Promise.all — no sequential waterfall
@@ -2156,7 +2109,7 @@ export default function ResultsClient({
     () =>
       allGeoRows.filter(r => {
         const domainOk =
-          domainFilter.length === 0 || domainFilter.includes(resolveDomainAliasLocal(r.domain));
+          domainFilter.length === 0 || domainFilter.includes(resolveUiFilterSlug(r.domain));
         // BUG-GEOTYPE-1 + BUG-MAP-2: normalize both sides so numeric codes and
         // slug case mismatches ('zcta' vs 'ZCTA') both match correctly
         const geoTypeOk =
