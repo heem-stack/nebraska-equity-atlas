@@ -747,9 +747,15 @@ export default function LegislationClient({
                       onMouseLeave={() => setHoveredCounty(null)}
                       style={{ cursor: 'default', transition: 'opacity 0.15s' }}
                     >
-                      <title>
-                        {county.name} County · {score != null ? `Equity Index: ${score}/100` : 'No equity index data available for this county'}
-                      </title>
+                      {/* A single template-string child, not interleaved {expr} {expr} children -- the
+                          latter gives <title> an array of 3 children, which React's SSR renderer and
+                          client renderer serialize inconsistently (confirmed via React's own dev warning:
+                          "React expects the children prop of <title> tags to be a string, number, or
+                          object with a novel toString method but found an Array with length 3 instead"),
+                          producing a real hydration mismatch on this exact element (reproduced locally:
+                          only 1 of 93 county <path> elements was present in the raw SSR HTML, vs. all 93
+                          after React discarded it and did a full client re-render). */}
+                      <title>{`${county.name} County · ${score != null ? `Equity Index: ${score}/100` : 'No equity index data available for this county'}`}</title>
                     </path>
                   );
                 })}
