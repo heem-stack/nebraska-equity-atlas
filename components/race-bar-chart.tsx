@@ -34,7 +34,9 @@ export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) 
   const [indicators, setIndicators] = useState<HeadlineIndicator[]>([]);
 
   useEffect(() => {
-    fetch('/data/home_stats.json?v=20261212')
+    // Same fix as home-stats.tsx: cache: 'no-store' instead of a hand-typed, never-bumped
+    // ?v= cache-buster that let browsers serve stale content indefinitely.
+    fetch('/data/home_stats.json', { cache: 'no-store' })
       .then(r => r.json())
       .then((data: HomeStatsData) => setIndicators(data.headline_indicators ?? []))
       .catch(() => null);

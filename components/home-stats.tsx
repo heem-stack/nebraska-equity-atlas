@@ -169,7 +169,11 @@ export default function HomeStats() {
   const [stats, setStats] = useState<HomeStats | null>(null);
 
   useEffect(() => {
-    fetch('/data/home_stats.json?v=20261212')
+    // cache: 'no-store' instead of a hand-typed ?v= cache-buster -- the old static string
+    // ('?v=20261212') never changed when the underlying data did, so any browser that cached
+    // this URL before a content update (e.g. totalRaceGroups 7->9) kept serving the stale
+    // response indefinitely, with no way for a normal page load to self-correct.
+    fetch('/data/home_stats.json', { cache: 'no-store' })
       .then(r => r.json())
       .then((data: HomeStats) => setStats(data))
       .catch(() => null);
