@@ -112,6 +112,11 @@ export default function TrendsClient({ data }: Props) {
     return Array.from(m.entries()).map(([value, label]) => ({ value, label }));
   }, [data, domain]);
 
+  const indicatorUnit = useMemo(() => {
+    if (!indicatorId) return '';
+    return data.find((r) => r.indicator_id === indicatorId && r.unit)?.unit ?? '';
+  }, [data, indicatorId]);
+
   // Build series: race → { year → value }
   const series = useMemo(() => {
     if (!indicatorId) return new Map<string, Map<number, number>>();
@@ -150,12 +155,23 @@ export default function TrendsClient({ data }: Props) {
     return PAD.top + plotH - ((val - minVal) / (maxVal - minVal || 1)) * plotH;
   }
 
-  function buildPath(race: string): string {
-    const pts = years
-      .map((yr) => ({ yr, val: series.get(race)?.get(yr) }))
-      .filter((p): p is { yr: number; val: number } => p.val != null);
-    if (pts.length < 2) return '';
-    return pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(p.yr).toFixed(1)} ${yPos(p.val).toFixed(1)}`).join(' ');
+  // Returns one path string per contiguous run of years that actually have a value for this
+  // race — a gap year breaks the line instead of being bridged by a straight segment, so a
+  // missing/suppressed year reads as a visible gap rather than a smooth (fabricated) transition.
+  function buildPathSegments(race: string): string[] {
+    const segments: string[] = [];
+    let current: string[] = [];
+    for (const yr of years) {
+      const val = series.get(race)?.get(yr);
+      if (val == null) {
+        if (current.length >= 2) segments.push(current.join(' '));
+        current = [];
+        continue;
+      }
+      current.push(`${current.length === 0 ? 'M' : 'L'} ${xPos(yr).toFixed(1)} ${yPos(val).toFixed(1)}`);
+    }
+    if (current.length >= 2) segments.push(current.join(' '));
+    return segments;
   }
 
   const activeSeries = RACE_ORDER.filter((r) => series.has(r));
@@ -239,7 +255,7 @@ export default function TrendsClient({ data }: Props) {
                 <g key={i}>
                   <line x1={PAD.left} y1={y} x2={PAD.left + plotW} y2={y} stroke="#dfe1e2" strokeWidth={1} />
                   <text x={PAD.left - 4} y={y + 4} textAnchor="end" fontSize={9} fill="#71767a">
-                    {val.toFixed(val < 1 ? 2 : 0)}
+                    {val.toFixed(val < 1 ? 2 : 0)}{i === 4 && indicatorUnit ? ` ${indicatorUnit}` : ''}
                   </text>
                 </g>
               );
@@ -286,11 +302,13 @@ export default function TrendsClient({ data }: Props) {
 
             {/* Lines + markers */}
             {activeSeries.map((race) => {
-              const path = buildPath(race);
+              const segments = buildPathSegments(race);
               const color = RACE_COLORS[race] ?? '#71767a';
               return (
                 <g key={race} clipPath={`url(#${clipId})`}>
-                  {path && <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" />}
+                  {segments.map((d, i) => (
+                    <path key={i} d={d} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" />
+                  ))}
                   {years.map((yr) => {
                     const val = series.get(race)?.get(yr);
                     if (val == null) return null;
@@ -319,7 +337,7 @@ export default function TrendsClient({ data }: Props) {
               {tooltip.series.map((s) => (
                 <div key={s.race} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                   <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: RACE_COLORS[s.race] ?? '#71767a' }} />
-                  {RACE_LABELS[s.race] ?? s.race}: <strong>{s.value.toFixed(2)}</strong>
+                  {RACE_LABELS[s.race] ?? s.race}: <strong>{s.value.toFixed(2)}{indicatorUnit ? ` ${indicatorUnit}` : ''}</strong>
                 </div>
               ))}
             </div>

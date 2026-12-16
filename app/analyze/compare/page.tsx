@@ -77,6 +77,26 @@ type RawCityRow = {
   raceth_label: string;
 };
 
+// Normalize the various raw unit/measure signals in THIS page's two data sources
+// (geo_indicators_county_allrace.json's `measure` field, e.g. "poverty_rate_percent",
+// and geo_indicators_city.json's `unit` field, e.g. "percent") to one short display
+// unit so the compare UI can show "%", "$", etc. instead of a bare number.
+// Deliberately not lib/canonical/units.ts's inferUnit(): that function's regexes
+// (`/^p[a-z]+[A-Z]/`, `/^pct[_A-Z]/`, etc.) are tuned for results-client.tsx's
+// coded measure prefixes and do not match this page's plain-English measure
+// strings — e.g. inferUnit('poverty_rate_percent', 'acs5_2022.poverty_rate')
+// falls through to its 'count' default instead of 'percent_0_100'. Reusing it
+// here as-is would silently misclassify this page's percent/dollar indicators;
+// extending it to also cover this convention is better done in that module,
+// not worked around per-caller.
+function inferMeasureUnit(measureOrUnit: string | undefined): string {
+  if (!measureOrUnit) return '';
+  const s = measureOrUnit.toLowerCase();
+  if (s === 'dollars' || s.endsWith('_usd') || s.includes('income') || s.includes('value')) return '$';
+  if (s === 'percent' || s.endsWith('_percent') || s.includes('rate') || s.includes('share')) return '%';
+  return '';
+}
+
 const RACETH_TO_GROUP: Record<string, string> = {
   black: 'black',
   white: 'white',
@@ -110,6 +130,7 @@ const COUNTY_ROWS: IndicatorRow[] = (countyAllraceData as unknown as RawCountyRo
   label: r.indicator,
   vintage: r.vintage,
   geography_level: r.geo_type,
+  unit: inferMeasureUnit(r.measure),
 }));
 
 // Suppressed rows are passed through with the flag intact (not dropped
@@ -128,6 +149,7 @@ const CITY_ROWS: IndicatorRow[] = (cityData as unknown as RawCityRow[])
     label: r.label,
     geography_level: r.geography_level,
     suppressed: r.suppressed,
+    unit: inferMeasureUnit(r.unit),
   }));
 
 const ALL_ROWS: IndicatorRow[] = [...COUNTY_ROWS, ...CITY_ROWS];

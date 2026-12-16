@@ -5,6 +5,7 @@ import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import RaceComparisonChart from '@/components/race-comparison-chart';
 import { DOMAIN_OPTIONS } from '@/lib/domain-constants';
+import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { AlertTriangle } from 'lucide-react';
 
 const RACE_LABELS: Record<string, string> = {
@@ -154,6 +155,15 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
   const valuesA = useMemo(() => buildValues(geoA), [geoA, selectedIndicator, data]);
   const valuesB = useMemo(() => buildValues(geoB), [geoB, selectedIndicator, data]);
   const indicatorLabel = indicators.find((i) => i.value === selectedIndicator)?.label ?? selectedIndicator;
+  const indicatorUnit = useMemo(() => {
+    if (!selectedIndicator) return '';
+    const row = data.find((r) => r.indicator_id === selectedIndicator && r.unit);
+    return row?.unit ?? '';
+  }, [data, selectedIndicator]);
+  const indicatorDirection = useMemo(
+    () => (selectedIndicator ? getIndicatorDirection(selectedIndicator) : 'lower_better'),
+    [selectedIndicator]
+  );
   const outliersA = useMemo(() => detectOutliers(valuesA), [valuesA]);
   const outliersB = useMemo(() => detectOutliers(valuesB), [valuesB]);
   const hasOutliers = outliersA.size > 0 || outliersB.size > 0;
@@ -239,7 +249,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
                 {geoA ? getGeoName(geoA) : '(none selected)'}
               </h3>
               {geoA && valuesA.length > 0
-                ? <RaceComparisonChart values={valuesA} indicatorLabel={indicatorLabel} />
+                ? <RaceComparisonChart values={valuesA} indicatorLabel={indicatorLabel} unit={indicatorUnit} />
                 : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
             </div>
             <div>
@@ -247,7 +257,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
                 {geoB ? getGeoName(geoB) : '(none selected)'}
               </h3>
               {geoB && valuesB.length > 0
-                ? <RaceComparisonChart values={valuesB} indicatorLabel={indicatorLabel} />
+                ? <RaceComparisonChart values={valuesB} indicatorLabel={indicatorLabel} unit={indicatorUnit} />
                 : <p style={{ color: '#71767a', fontSize: 13 }}>No data for this geography.</p>}
             </div>
           </div>
@@ -267,7 +277,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
             <table style={{ borderCollapse: 'collapse', fontSize: 12, width: '100%' }}>
               <thead>
                 <tr style={{ borderBottom: '2px solid #dfe1e2' }}>
-                  {['Race', getGeoName(geoA), getGeoName(geoB), 'Difference'].map((h) => (
+                  {['Race', `${getGeoName(geoA)}${indicatorUnit ? ` (${indicatorUnit})` : ''}`, `${getGeoName(geoB)}${indicatorUnit ? ` (${indicatorUnit})` : ''}`, 'Difference'].map((h) => (
                     <th key={h} style={{ textAlign: 'left', padding: '4px 8px', color: '#71767a' }}>{h}</th>
                   ))}
                 </tr>
@@ -276,7 +286,15 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
                 {races.map((race) => {
                   const a = valuesA.find((v) => v.race === race)?.value ?? null;
                   const b = valuesB.find((v) => v.race === race)?.value ?? null;
-                  const diff = a != null && b != null ? (a - b).toFixed(2) : 'N/A';
+                  const diffNum = a != null && b != null ? a - b : null;
+                  const diff = diffNum != null ? diffNum.toFixed(2) : 'N/A';
+                  // Color reflects whether Geo A is actually worse/better off than Geo B on
+                  // this specific indicator's own direction, not just the raw sign of (A - B) —
+                  // for a higher_better indicator (e.g. homeownership) a positive diff means A
+                  // is doing BETTER, the opposite of what the old fixed red-positive/blue-negative
+                  // coloring implied.
+                  const aIsWorse = diffNum != null && (indicatorDirection === 'higher_better' ? diffNum < 0 : indicatorDirection === 'lower_better' ? diffNum > 0 : false);
+                  const aIsBetter = diffNum != null && (indicatorDirection === 'higher_better' ? diffNum > 0 : indicatorDirection === 'lower_better' ? diffNum < 0 : false);
                   const entryA = valuesA.find((v) => v.race === race);
                   const displayLabel = entryA?.raceLabel ?? (RACE_LABELS[race] ?? race);
                   return (
@@ -287,7 +305,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
                       </td>
                       <td style={{ padding: '4px 8px' }}>{a?.toFixed(2) ?? '—'}</td>
                       <td style={{ padding: '4px 8px' }}>{b?.toFixed(2) ?? '—'}</td>
-                      <td style={{ padding: '4px 8px', color: diff !== 'N/A' && Number(diff) > 0 ? '#d54309' : Number(diff) < 0 ? '#005ea2' : undefined }}>{diff}</td>
+                      <td style={{ padding: '4px 8px', color: aIsWorse ? '#d54309' : aIsBetter ? '#005ea2' : undefined }} title={`${getGeoName(geoA)} vs ${getGeoName(geoB)}; ${indicatorDirection === 'neutral' ? 'no equity direction classified for this indicator' : indicatorDirection.replace('_', ' ')}`}>{diff}</td>
                     </tr>
                   );
                 })}

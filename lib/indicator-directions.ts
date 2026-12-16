@@ -676,6 +676,11 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'acs_bachelors_or_higher': 'higher_better',
   'owner_occupancy_rate': 'higher_better',
   'acs_homeownership_rate': 'higher_better',
+  // geo_indicators_county_allrace.json's indicator_id is 'acs5_2022.homeownership_rate' —
+  // metricKey() strips the vintage prefix down to 'homeownership_rate', which needs its own
+  // entry here (distinct string from 'acs_homeownership_rate' above) for the compare page's
+  // direction-aware coloring to resolve instead of falling through to 'neutral'.
+  'homeownership_rate': 'higher_better',
   'median_gross_rent': 'lower_better',
   // CDC PLACES health measures (bare IDs from city data)
   'high_blood_pressure_prevalence': 'lower_better',
