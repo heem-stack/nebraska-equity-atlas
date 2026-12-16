@@ -2,6 +2,16 @@
 """Fetch Nebraska federal spending data from USASpending.gov API v2.
 Outputs public/data/budget_federal_spending.json
 
+Top-level schema:
+  {
+    "metadata": { "source": str, "is_synthetic": bool, "generated": str, ... },
+    "records": [...]
+  }
+
+`is_synthetic` is true whenever the real API call returned too few rows and
+generate_synthetic_data()'s fallback ran instead — budget-client.tsx reads
+this flag to avoid citing USASpending.gov for data that didn't come from it.
+
 Schema per record:
   geo_fips: 5-digit county FIPS (or "31" for statewide)
   geo_name: county/state name
@@ -345,19 +355,35 @@ def build_records_from_api() -> list[dict]:
 
 
 def main():
+    from datetime import datetime, timezone
+
     print("Fetching Nebraska federal spending data...", flush=True)
     records = build_records_from_api()
 
     if len(records) < 100:
         print(f"API returned only {len(records)} records; using synthetic fallback.", flush=True)
         records = generate_synthetic_data()
+        metadata = {
+            "source": "synthetic fallback (USASpending.gov API returned fewer than 100 records at generation time)",
+            "is_synthetic": True,
+            "note": "Every figure in `records` is model-generated, not a real USASpending.gov pull. "
+                    "Do not cite this file's contents as sourced from USASpending.gov until build_records_from_api() "
+                    "is fixed and this file is regenerated from a successful API run.",
+            "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
     else:
         print(f"API returned {len(records)} records.", flush=True)
+        metadata = {
+            "source": "USASpending.gov API v2 (search/spending_by_geography, search/spending_by_category/cfda)",
+            "is_synthetic": False,
+            "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
 
+    output = {"metadata": metadata, "records": records}
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(records, f, indent=2)
-    print(f"Written {len(records)} records to {OUTPUT_FILE}", flush=True)
+        json.dump(output, f, indent=2)
+    print(f"Written {len(records)} records to {OUTPUT_FILE} (is_synthetic={metadata['is_synthetic']})", flush=True)
 
 
 if __name__ == "__main__":

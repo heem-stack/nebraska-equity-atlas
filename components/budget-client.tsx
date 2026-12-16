@@ -5,6 +5,9 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   LineChart, Line, ResponsiveContainer, Legend, Cell, ReferenceLine,
 } from 'recharts';
+import MapLegend, { type MapLegendStop } from '@/components/map-legend';
+import { GlossaryTerm } from '@/components/glossary-term';
+import { getRaceLabel } from '@/lib/canonical/race';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -63,15 +66,20 @@ interface CountyGeoJSON {
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
+// Labels come from lib/canonical/race.ts's RACE_LABELS (the site-wide source
+// of truth also used by Results/Downloads) rather than a second hand-typed
+// copy, so the same race group reads identically everywhere. 'poc' has no
+// canonical equivalent — it's Budget's own aggregate concept (see the
+// toCanonicalRace note below) — so it keeps its own literal label.
 const RACE_GROUPS = [
-  { value: 'white',    label: 'White' },
-  { value: 'black',    label: 'Black or African American' },
-  { value: 'hispanic', label: 'Hispanic or Latino' },
-  { value: 'aian',     label: 'American Indian / Alaska Native' },
-  { value: 'asian',    label: 'Asian' },
-  { value: 'nhpi',     label: 'Native Hawaiian / Pacific Islander' },
-  { value: 'multiracial', label: 'Two or More Races' },
-  { value: 'other',    label: 'Some Other Race' },
+  { value: 'white',    label: getRaceLabel('white') },
+  { value: 'black',    label: getRaceLabel('black') },
+  { value: 'hispanic', label: getRaceLabel('hispanic') },
+  { value: 'aian',     label: getRaceLabel('aian') },
+  { value: 'asian',    label: getRaceLabel('asian') },
+  { value: 'nhpi',     label: getRaceLabel('nhpi') },
+  { value: 'multiracial', label: getRaceLabel('multiracial') },
+  { value: 'other',    label: getRaceLabel('other') },
   { value: 'poc',      label: 'People of Color' },
 ] as const;
 
@@ -142,7 +150,33 @@ function fmt(n: number): string {
   return `$${n.toFixed(0)}`;
 }
 
-function classifyRR(rr: number): { label: string; color: string } {
+// Domains where a HIGHER focal/reference ratio reflects worse system contact
+// or cost, not greater benefit — the page's own text already says so (see the
+// "About equity estimates" disclaimer and inline captions). A ratio BELOW 1.0
+// in these domains means LESS system contact, which is a good outcome, not a
+// "deficit" — the generic investment-domain label set below would say the
+// opposite if reused here unmodified.
+const REVERSED_RR_DOMAINS = new Set(['criminal_justice']);
+
+/**
+ * Classifies a focal/reference-style ratio (rr > 1 = more for the focal group
+ * than the reference group). Pass `domain` so domains in REVERSED_RR_DOMAINS
+ * get direction-correct wording and coloring instead of the investment-domain
+ * "DEFICIT" framing, which reads backwards for them (see REVERSED_RR_DOMAINS).
+ * Omit `domain` for ratios that are never direction-reversed regardless of
+ * domain, such as the contracting-equity disparity ratio.
+ */
+function classifyRR(rr: number, domain?: string): { label: string; color: string } {
+  if (domain && REVERSED_RR_DOMAINS.has(domain)) {
+    if (rr >= 2.0)   return { label: 'MUCH HIGHER',    color: '#c0392b' };
+    if (rr >= 1.5)   return { label: 'HIGHER',         color: '#e67e22' };
+    if (rr >= 1.2)   return { label: 'ELEVATED',       color: '#d4ac0d' };
+    if (rr >= 1.05)  return { label: 'SLIGHTLY HIGHER',color: '#2ecc71' };
+    if (rr >= 0.95)  return { label: 'NEAR PARITY',    color: '#27ae60' };
+    if (rr >= 0.80)  return { label: 'SLIGHTLY LOWER', color: '#2ecc71' };
+    if (rr >= 0.60)  return { label: 'LOWER',          color: '#27ae60' };
+    return               { label: 'MUCH LOWER',     color: '#1e8449' };
+  }
   if (rr >= 2.0)   return { label: 'HIGH',              color: '#c0392b' };
   if (rr >= 1.5)   return { label: 'MODERATE',          color: '#e67e22' };
   if (rr >= 1.2)   return { label: 'ELEVATED',          color: '#d4ac0d' };
@@ -162,12 +196,14 @@ function domainLabel(d: string): string {
 interface ChoroplethProps {
   spendingByFips: Map<string, number>;
   colors?: string[];
+  legendTitle?: string;
 }
 
-function BudgetChoropleth({ spendingByFips, colors: colorsProp }: ChoroplethProps) {
+function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: ChoroplethProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('maplibre-gl').Map | null>(null);
   const geojsonRef = useRef<CountyGeoJSON | null>(null);
+  const [legendStops, setLegendStops] = useState<MapLegendStop[]>([]);
 
   const applySpending = useCallback((spending: Map<string, number>) => {
     const map = mapRef.current;
@@ -181,9 +217,27 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp }: ChoroplethProp
     const colors = colorsProp ?? ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8'];
     const stepExpr: unknown[] = ['step', ['to-number', ['get', 'spend'], 0], '#e5e7eb'];
     let prev = -Infinity;
+    const breaks: number[] = [];
     [q(0.25), q(0.5), q(0.75), q(0.9)].forEach((v, i) => {
-      if (v > prev) { stepExpr.push(v, colors[i]); prev = v; }
+      if (v > prev) { stepExpr.push(v, colors[i]); prev = v; breaks.push(v); }
     });
+
+    // Surface the same breakpoints the fill-color expression above was computing
+    // internally so MapLegend can render real numeric ranges instead of nothing
+    // at all — previously the quantile breaks drove only the map colors. Mirrors
+    // the `step` expression's own bucketing exactly: values below breaks[0] get
+    // its base color '#e5e7eb', and breaks[i] <= value < breaks[i+1] gets colors[i]
+    // (the stop at index i was pushed right after breaks[i] above).
+    const stops: MapLegendStop[] = [{ color: '#d4d4d4', label: 'No data' }];
+    if (breaks.length > 0) {
+      stops.push({ color: '#e5e7eb', max: breaks[0] });
+      breaks.forEach((b, i) => {
+        stops.push({ color: colors[i], min: b, max: breaks[i + 1] });
+      });
+    } else {
+      stops.push({ color: '#e5e7eb', label: 'All counties' });
+    }
+    setLegendStops(stops);
 
     const enriched: CountyGeoJSON = {
       ...geojson,
@@ -268,7 +322,14 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp }: ChoroplethProp
     applySpending(spendingByFips);
   }, [spendingByFips, applySpending]);
 
-  return <div ref={containerRef} style={{ width: '100%', height: 340, borderRadius: 8 }} />;
+  return (
+    <div style={{ position: 'relative' }}>
+      <div ref={containerRef} style={{ width: '100%', height: 340, borderRadius: 8 }} />
+      {legendStops.length > 0 && (
+        <MapLegend title={legendTitle ?? 'Spending'} unit="usd" stops={legendStops} />
+      )}
+    </div>
+  );
 }
 
 // ─── Main Component ───────────────────────────────────────────────────────────
@@ -291,6 +352,12 @@ export default function BudgetClient() {
   const [referenceRace, setReferenceRace] = useState<RaceValue>('white');
   const [viewMode, setViewMode] = useState<'spending' | 'budget_vs_actual' | 'contracting'>('spending');
   const [domainOpen, setDomainOpen] = useState(false);
+  // True when budget_federal_spending.json's own metadata says it was produced
+  // by the synthetic fallback (the real USASpending.gov pull returned too few
+  // rows), not an actual USASpending.gov API response. Drives the Federal
+  // Spending sourcing captions below instead of unconditionally citing
+  // USASpending.gov regardless of where the numbers actually came from.
+  const [federalIsSynthetic, setFederalIsSynthetic] = useState(false);
 
   // Fetch data
   useEffect(() => {
@@ -301,7 +368,16 @@ export default function BudgetClient() {
       fetch('/data/budget_state_contracting.json').then(r => r.json()),
     ])
       .then(([fed, state, ctg]) => {
-        setFederal(fed as BudgetRecord[]);
+        // budget_federal_spending.json is { metadata, records } once generated by
+        // the current fetch_budget_data.py; fall back to treating it as a bare
+        // array for an older/unregenerated copy of the file.
+        const fedPayload = fed as
+          | { metadata?: { is_synthetic?: boolean }; records?: BudgetRecord[] }
+          | BudgetRecord[];
+        const fedRecords: BudgetRecord[] = Array.isArray(fedPayload) ? fedPayload : (fedPayload.records ?? []);
+        const fedMeta = Array.isArray(fedPayload) ? undefined : fedPayload.metadata;
+        setFederal(fedRecords);
+        setFederalIsSynthetic(Boolean(fedMeta?.is_synthetic));
         // Normalize the data files' 'multi' race code to the canonical
         // 'multiracial' slug RACE_GROUPS now uses, so `e.race === focalRace`
         // comparisons agree. Deliberately narrow (not a full raceSlug() pass):
@@ -498,11 +574,16 @@ export default function BudgetClient() {
       const lowestRace  = raceEstimates.find(r => r.perCapita === minPc);
 
       const totalSpending = domainTotals.find(d => d.domain === domainDef.value)?.amount ?? 0;
-      const compositeScore = totalSpending * equityGapRatio;
 
       return { ...domainDef, totalSpending, spendShare: totalSpending / totalBudget,
-               equityGapRatio, highestRace, lowestRace, compositeScore };
-    }).sort((a, b) => b.compositeScore - a.compositeScore);
+               equityGapRatio, highestRace, lowestRace };
+      // Ranked by equityGapRatio alone (below), not by totalSpending × equityGapRatio.
+      // That composite multiplied a dollar figure spanning ~45x across domains by a
+      // ratio spanning ~4x, so it was really just ranking by budget size: Health/
+      // Education (largest budgets, below-average equity gaps) always took #1/#2,
+      // while Housing (smaller budget, a genuinely elevated gap) always ranked last
+      // — the opposite of what "biggest domains of spending impact" claims to show.
+    }).sort((a, b) => b.equityGapRatio - a.equityGapRatio);
   }, [stateData, selectedDomains, domainTotals, yearMax]);
 
   // ── Derived: per-capita county spending (Section 2) ─────────────────────────
@@ -587,11 +668,18 @@ export default function BudgetClient() {
           .reduce((s, c) => s + c.amount_usd, 0);
         return { race: rg.value, label: rg.label, amount: amt, share: domainTotal > 0 ? amt / domainTotal : 0 };
       }).sort((a, b) => b.amount - a.amount);
-      // Equity gap: reference race share ÷ focal race share (dynamic per selector)
+      // Equity gap: focal race share ÷ reference race share (dynamic per selector).
+      // Kept in the same focal÷reference orientation as the spending-equity Rate
+      // Ratio above (rr = focalPc / refPc) so classifyRR's thresholds mean the
+      // same thing here as everywhere else: < 1.0 = focal group underrepresented
+      // in contract dollars relative to the reference group. Previously this was
+      // reference ÷ focal — the opposite orientation — which silently inverted
+      // every badge: a focal group with MORE contract share than the reference
+      // group showed as "SEVERE DEFICIT" (red) instead of a favorable disparity.
       const refRaceData = raceBreakdown.find(r => r.race === referenceRace);
       const focalRaceData = raceBreakdown.find(r => r.race === focalRace);
-      const disparity = refRaceData && focalRaceData && focalRaceData.share > 0
-        ? +(refRaceData.share / focalRaceData.share).toFixed(2) : null;
+      const disparity = refRaceData && focalRaceData && refRaceData.share > 0
+        ? +(focalRaceData.share / refRaceData.share).toFixed(2) : null;
       return { ...domainDef, domainTotal, raceBreakdown, refRaceData, focalRaceData, disparity };
     });
   }, [contracting, yearMax, selectedDomains, focalRace, referenceRace]);
@@ -638,17 +726,22 @@ export default function BudgetClient() {
     const fedTotal = federalFiltered.filter(r => r.geo_type === 'state').reduce((s, r) => s + r.amount_usd, 0);
     const stTotal  = stateFiltered.reduce((s, r) => s + r.amount_usd, 0);
     const topDomain = domainTotals[0]?.label ?? '—';
+    // Per-capita, not raw totals — a raw-total minimum just finds whichever
+    // county has the fewest residents (e.g. McPherson, population 457), not the
+    // county that's actually least-served per resident. perCapitaByFips already
+    // divides by population for exactly this reason; reuse it instead of
+    // re-deriving a second, population-blind minimum from spendingByFips.
     const lowestCounty = (() => {
-      if (!spendingByFips.size) return '—';
+      if (!perCapitaByFips.size) return '—';
       let minFips = '', minAmt = Infinity;
-      for (const [fips, amt] of spendingByFips) {
+      for (const [fips, amt] of perCapitaByFips) {
         if (amt < minAmt) { minAmt = amt; minFips = fips; }
       }
       const rec = federal?.find(r => r.geo_fips === minFips && r.geo_type === 'county');
       return rec?.geo_name ?? minFips;
     })();
     return { fedTotal, stTotal, topDomain, lowestCounty };
-  }, [federalFiltered, stateFiltered, domainTotals, spendingByFips, federal]);
+  }, [federalFiltered, stateFiltered, domainTotals, perCapitaByFips, federal]);
 
   // ── Render guards ────────────────────────────────────────────────────────────
   if (loading) {
@@ -791,13 +884,17 @@ export default function BudgetClient() {
         </div>
       </section>
 
+      <p style={{ fontSize: 12, marginTop: '-0.75rem', marginBottom: '1.25rem' }}>
+        <a href="/help#glossary">Glossary &amp; methodology →</a>
+      </p>
+
       {/* ── Stat Tiles ── */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
         {[
           { label: 'Total Federal (filtered)', value: fmt(stats.fedTotal), sub: `FY${yearMin}–FY${yearMax}` },
           { label: 'Total State (filtered)', value: fmt(stats.stTotal), sub: `FY${yearMin}–FY${yearMax}` },
           { label: 'Top Domain', value: stats.topDomain, sub: 'by spending' },
-          { label: 'Least-Served County', value: stats.lowestCounty, sub: 'lowest federal spending' },
+          { label: 'Least-Served County', value: stats.lowestCounty, sub: 'lowest per-capita federal spending' },
         ].map(tile => (
           <div key={tile.label} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1rem 1.25rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
             <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 600, marginBottom: 4 }}>{tile.label}</div>
@@ -833,10 +930,10 @@ export default function BudgetClient() {
 
           {/* ── Domain Spending Impact Scorecard ── */}
           <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
-            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Biggest Domains of Spending Impact</h2>
+            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Domains by Racial Disparity in Per-Capita Spending</h2>
             <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '1rem' }}>
-              Composite impact = total investment × equity gap (max ÷ min per-capita across all 9 racial groups, FY{Math.min(yearMax, MAX_YEAR)}).
-              Domains ranked highest combine large budgets with the greatest racial disparities in per-capita allocation.
+              Ranked by equity gap (highest ÷ lowest per-capita spending across all 9 racial groups, FY{Math.min(yearMax, MAX_YEAR)}) —
+              the domain with the widest racial disparity in per-capita allocation ranks #1, regardless of total budget size, shown separately alongside it.
             </p>
             {domainImpactScores.length === 0 ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
@@ -845,14 +942,16 @@ export default function BudgetClient() {
                 <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr 90px 60px 150px', gap: '0 10px', borderBottom: '2px solid #e5e7eb', paddingBottom: 6, marginBottom: 6 }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>DOMAIN</span>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>TOTAL INVESTMENT</span>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', textAlign: 'right' as const }}>EQUITY GAP</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', textAlign: 'right' as const }}>
+                    <GlossaryTerm glossaryKey="equity-gap-ratio">EQUITY GAP</GlossaryTerm>
+                  </span>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', textAlign: 'right' as const }}>RANK</span>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>MOST UNDERSERVED</span>
                 </div>
                 {domainImpactScores.map((row, i) => {
                   const maxSpend = domainImpactScores[0]?.totalSpending ?? 1;
                   const barPct = maxSpend > 0 ? (row.totalSpending / maxSpend) * 100 : 0;
-                  const gapCls = classifyRR(row.equityGapRatio);
+                  const gapCls = classifyRR(row.equityGapRatio, row.value);
                   return (
                     <div key={row.value} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 90px 60px 150px', gap: '0 10px', alignItems: 'center', padding: '7px 0', borderBottom: '1px solid #f0f0f0' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>
@@ -881,7 +980,7 @@ export default function BudgetClient() {
               </div>
             )}
             <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
-              Equity gap = highest ÷ lowest per-capita spending across all 9 racial groups. Composite impact score = total investment × equity gap.
+              Equity gap = highest ÷ lowest per-capita spending across all 9 racial groups. Rank is by equity gap only; total investment is shown for context, not factored into rank.
               Criminal Justice RR &gt; 1 indicates over-representation in system costs, not higher benefit.
               Estimates from Nebraska DHHS and published disparity research.
             </p>
@@ -951,7 +1050,9 @@ export default function BudgetClient() {
                           {rg.label.split(' ')[0]}
                         </th>
                       ))}
-                      <th style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10 }}>Gap</th>
+                      <th style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10 }}>
+                        <GlossaryTerm glossaryKey="equity-gap-ratio">Gap</GlossaryTerm>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -971,11 +1072,14 @@ export default function BudgetClient() {
                           );
                         })}
                         <td style={{ padding: '6px 8px', textAlign: 'right' }}>
-                          {row.gapRatio !== null ? (
-                            <span style={{ background: classifyRR(row.gapRatio).color + '22', color: classifyRR(row.gapRatio).color, border: `1px solid ${classifyRR(row.gapRatio).color}44`, borderRadius: 3, padding: '1px 5px', fontSize: 10, fontWeight: 700 }}>
-                              {row.gapRatio.toFixed(2)}×
-                            </span>
-                          ) : '—'}
+                          {row.gapRatio !== null ? (() => {
+                            const gapCls = classifyRR(row.gapRatio, row.value);
+                            return (
+                              <span style={{ background: gapCls.color + '22', color: gapCls.color, border: `1px solid ${gapCls.color}44`, borderRadius: 3, padding: '1px 5px', fontSize: 10, fontWeight: 700 }}>
+                                {row.gapRatio.toFixed(2)}×
+                              </span>
+                            );
+                          })() : '—'}
                         </td>
                       </tr>
                     ))}
@@ -996,9 +1100,11 @@ export default function BudgetClient() {
               <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
                 Total federal awards in selected domains, FY{yearMin}–FY{yearMax}. Darker = higher spending.
               </p>
-              <BudgetChoropleth spendingByFips={spendingByFips} />
-              <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 6 }}>
-                Source: USASpending.gov. Per-capita county analysis available in Downloads.
+              <BudgetChoropleth spendingByFips={spendingByFips} legendTitle="Federal Spending" />
+              <p style={{ fontSize: 11, color: federalIsSynthetic ? '#92400e' : '#9ca3af', marginTop: 6, fontWeight: federalIsSynthetic ? 600 : 400 }}>
+                {federalIsSynthetic
+                  ? 'Source: modeled estimate — the USASpending.gov API was unavailable when this data was last generated, so figures are illustrative, not actual award data.'
+                  : 'Source: USASpending.gov.'} Per-capita county analysis available in Downloads.
               </p>
             </section>
           )}
@@ -1011,9 +1117,12 @@ export default function BudgetClient() {
                 Federal spending per resident, FY{yearMin}–FY{yearMax}. Per-capita equalizes for population size, revealing true geographic resource distribution.
                 Range: <strong>{fmt(countyRankings[countyRankings.length - 1]?.perCapita ?? 0)}</strong> (lowest) → <strong>{fmt(countyRankings[0]?.perCapita ?? 0)}</strong> (highest) per person.
               </p>
-              <BudgetChoropleth spendingByFips={perCapitaByFips} colors={['#d1fae5', '#6ee7b7', '#10b981', '#065f46']} />
-              <p style={{ fontSize: 11, color: '#9ca3af', margin: '6px 0 1rem' }}>
-                Darker green = higher per-capita federal spending. Source: USASpending.gov + 2020 Census.
+              <BudgetChoropleth spendingByFips={perCapitaByFips} colors={['#d1fae5', '#6ee7b7', '#10b981', '#065f46']} legendTitle="Per-Capita Spending" />
+              <p style={{ fontSize: 11, color: federalIsSynthetic ? '#92400e' : '#9ca3af', margin: '6px 0 1rem', fontWeight: federalIsSynthetic ? 600 : 400 }}>
+                Darker green = higher per-capita federal spending.{' '}
+                {federalIsSynthetic
+                  ? 'Source: modeled estimate (USASpending.gov unavailable at generation time) + 2020 Census.'
+                  : 'Source: USASpending.gov + 2020 Census.'}
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
@@ -1101,13 +1210,15 @@ export default function BudgetClient() {
                       <th style={{ textAlign: 'left', padding: '8px 12px', fontWeight: 700 }}>Domain</th>
                       <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{focalLabel} ($/cap)</th>
                       <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{referenceLabel} ($/cap)</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Rate Ratio</th>
+                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>
+                        <GlossaryTerm glossaryKey="rr">Rate Ratio</GlossaryTerm>
+                      </th>
                       <th style={{ textAlign: 'center', padding: '8px 12px', fontWeight: 700 }}>Disparity</th>
                     </tr>
                   </thead>
                   <tbody>
                     {equityRows.map((row, i) => {
-                      const cls = row.rr !== null ? classifyRR(row.rr) : null;
+                      const cls = row.rr !== null ? classifyRR(row.rr, row.value) : null;
                       return (
                         <tr key={row.value} style={{ borderBottom: '1px solid #f0f0f0', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
                           <td style={{ padding: '8px 12px', fontWeight: 600 }}>
@@ -1341,7 +1452,7 @@ export default function BudgetClient() {
             <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Contracting Equity by Domain</h2>
             <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
               Per-domain breakdown of contract dollars by vendor ownership race (FY{Math.min(yearMax, MAX_YEAR)}).
-              Disparity ratio = {referenceLabel} share ÷ {focalLabel} share. Higher ratio = greater contracting gap.
+              Disparity ratio = {focalLabel} share ÷ {referenceLabel} share. Lower ratio = greater contracting gap for {focalLabel}.
             </p>
             {contractingEquity.length === 0 ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
@@ -1355,7 +1466,9 @@ export default function BudgetClient() {
                       <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{referenceLabel} %</th>
                       <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{focalLabel}</th>
                       <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Their %</th>
-                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Disparity</th>
+                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>
+                        <GlossaryTerm glossaryKey="contracting-disparity">Disparity</GlossaryTerm>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1387,10 +1500,14 @@ export default function BudgetClient() {
                 </table>
               </div>
             )}
-            <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
-              Source: Nebraska Department of Administrative Services contract database (synthesized from published reports).
-              Vendor ownership race reflects self-reported MBE/WBE certification data.
-              Disparity = {referenceLabel} share ÷ {focalLabel} share; uses same RR thresholds as spending equity analysis.
+            <p style={{ fontSize: 11, color: '#92400e', fontWeight: 600, marginTop: 10 }}>
+              Source: illustrative / model-based estimates — no verified Nebraska Department of Administrative Services
+              source data was available when this dataset was generated. Treat these figures as placeholders, not
+              actual contract award records, until real procurement data is sourced.
+            </p>
+            <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 4 }}>
+              Vendor ownership race reflects self-reported MBE/WBE certification data in the real NDAS system this
+              dataset models. Disparity = {focalLabel} share ÷ {referenceLabel} share, same focal÷reference orientation as the Rate Ratio above.
               Change Focal/Reference race selectors above to compare any two groups.
             </p>
           </section>
