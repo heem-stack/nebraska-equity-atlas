@@ -98,7 +98,7 @@ export function mapRaceCode(raceCode: string, raceLabel?: string): string {
   return (
     RACE_CODE_TO_GROUP[raceCode] ??
     RACE_LABEL_TO_GROUP[(raceLabel ?? '').toLowerCase()] ??
-    raceCode.toLowerCase()
+    (raceCode ?? '').toLowerCase()
   );
 }
 
@@ -130,7 +130,14 @@ export function normalizeGeoType(raw: string): string {
 export function normalizeGeoCode(code: string, geoType: string): string {
   const normalized = normalizeGeoType(geoType);
   if (normalized === 'zcta' || normalized === 'county') return code.slice(-5);
-  if (normalized === 'state') return code.slice(-2);
+  if (normalized === 'state') {
+    // Composite IPUMS-style codes (e.g. "02000000000031000", 17 chars) pack
+    // the state FIPS into the 3 chars before the trailing 3-char county
+    // suffix, not the last 2 chars — "02000000000031000".slice(-2) is "00",
+    // not Nebraska's "31". Plain already-short codes pass through as before.
+    if (code.length > 5) return code.slice(-6, -3).replace(/^0+/, '').padStart(2, '0');
+    return code.slice(-2);
+  }
   return code;
 }
 
@@ -139,8 +146,14 @@ type RawAllraceRow = {
   indicator_id: string;
   domain: string;
   label?: string;
-  race_code: string;
+  // 98.6% of canonical_extended_allrace.json rows carry neither race_code
+  // nor race_label — only this plain-text race_group field (e.g.
+  // "All races", "White alone", "black"). race_code/race_label are typed
+  // optional to match what the JSON actually has; both were previously
+  // declared required, which TS's JSON-import typing never caught.
+  race_code?: string;
   race_label?: string;
+  race_group?: string;
   value: number | null;
   unit?: string;
   vintage?: string;
@@ -154,7 +167,7 @@ function computeRateRatios(rows: RawAllraceRow[]): Map<string, number> {
   const byIndicator = new Map<string, { black?: number; white?: number }>();
   for (const r of rows) {
     if (r.value === null) continue;
-    const group = mapRaceCode(r.race_code, r.race_label);
+    const group = mapRaceCode(r.race_code ?? r.race_group ?? '', r.race_label ?? r.race_group);
     if (group === 'black' || group === 'white') {
       const entry = byIndicator.get(r.indicator_id) ?? {};
       if (group === 'black') entry.black = r.value;
@@ -202,7 +215,7 @@ function normalizeAllraceRow(r: RawAllraceRow, rateRatios: Map<string, number>):
     indicator_id:    r.indicator_id,
     domain:          r.domain,
     geography_id:    'NE',                                 // JSON rows are state-level; field absent in source
-    race_group:      mapRaceCode(r.race_code, r.race_label), // derived from race_code + race_label
+    race_group:      mapRaceCode(r.race_code ?? r.race_group ?? '', r.race_label ?? r.race_group), // race_group is the only field present on 98.6% of rows
     race_code:       r.race_code,
     race_label:      r.race_label,
     value:           r.value,
@@ -268,7 +281,10 @@ const STAGING_PREFIX_TO_DOMAIN: Record<string, string> = {
   nea:              'economics',
   qwi:              'economics',
   // forkD uses dot notation: criminal_justice.*, education.*
-  criminal_justice: 'social_justice',
+  // Was mapped to 'social_justice' — these are two distinct canonical
+  // domains everywhere else in the app (lib/domain-constants.ts,
+  // app/search/page.tsx, components/analyze-client.tsx, domains_meta.json).
+  criminal_justice: 'criminal_justice',
   education:        'education',
   // forkE uses dot notation: demographics.*
   demographics:     'demographics',

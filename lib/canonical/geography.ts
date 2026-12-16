@@ -1,0 +1,125 @@
+/**
+ * Canonical geography normalization — rebuilt against `fix/main-canonical-reconciliation`.
+ *
+ * Rebuilt from scratch, not ported verbatim from phase-1-foundation-canonical.
+ * Two different geo-id formats coexist in this branch's data, confirmed by
+ * direct inspection, and they must NOT be normalized the same way:
+ *
+ *  1. Plain/natural ids — geo_crosswalk.json (the reference/lookup table):
+ *     zcta and county are already 5-digit FIPS, tract is already 11-digit
+ *     FIPS, and PLACE IS NOT A FIPS CODE AT ALL — all 573 place rows use a
+ *     hand-rolled `city_<slug>` id (e.g. "city_omaha"), not a Census Place
+ *     FIPS/GNIS code. Porting the prior branch's blanket "slice last 7
+ *     chars" place logic here would silently mangle every place id.
+ *
+ *  2. Composite IPUMS-style padded codes — geo_indicators_staging_economic.json
+ *     (the only staging file with county-level rows): 17-char codes like
+ *     "02000000000031000" (state) and "04000000000031055" (county). Only
+ *     state and county forms have been observed in this branch's live
+ *     staging data; no zcta/tract/place composite form exists anywhere in
+ *     the current staging files, so none is guessed here.
+ *
+ * lib/data.ts's normalizeGeoCode() already handled the county composite
+ * form correctly (`.slice(-5)` happens to land on the right 5 chars), but
+ * its state branch (`.slice(-2)`) grabs the trailing county-suffix padding
+ * instead of the embedded state FIPS, e.g. "02000000000031000".slice(-2)
+ * is "00", not "31" — confirmed live via libNormalizeGeoCode in
+ * results-client.tsx, which processes exactly this field. See the lib/data.ts
+ * fix applied in the same commit as this module.
+ */
+
+export type GeoLevel =
+  | 'us'
+  | 'state'
+  | 'cbsa'
+  | 'county'
+  | 'county_subdivision'
+  | 'zcta'
+  | 'tract'
+  | 'place'
+  | 'school'
+  | 'district';
+
+const SCOPE_TO_LEVEL: Record<string, GeoLevel> = {
+  '1': 'us', '01': 'us', us: 'us',
+  '2': 'state', '02': 'state', state: 'state',
+  '3': 'cbsa', '03': 'cbsa', cbsa: 'cbsa',
+  '4': 'county', '04': 'county', county: 'county', counties: 'county',
+  '5': 'county_subdivision', '05': 'county_subdivision', county_subdivision: 'county_subdivision',
+  '7': 'zcta', '07': 'zcta', zcta: 'zcta', ZCTA: 'zcta',
+  tract: 'tract',
+  place: 'place',
+  school: 'school',
+  district: 'district',
+};
+
+/** Classifies a raw geo_type/geography_level value into a canonical level. */
+export function classifyGeoLevel(raw: string): GeoLevel | undefined {
+  return SCOPE_TO_LEVEL[raw];
+}
+
+/**
+ * Normalizes a geo id for the given level. Level-aware (unlike a blanket
+ * `.slice(-N)`), and leaves place ids untouched since they are not FIPS
+ * codes on this branch.
+ */
+export function normalizeGeoId(rawId: string, level: GeoLevel): string {
+  if (level === 'place') return rawId;
+  if (level === 'zcta') return rawId.slice(-5);
+  if (level === 'tract') return rawId.length > 11 ? rawId.slice(-11) : rawId;
+  if (level === 'county') return rawId.slice(-5);
+  if (level === 'state') {
+    if (rawId.length > 5) {
+      // Composite form: state FIPS sits in the 3 chars before the trailing
+      // 3-char county suffix, e.g. "02000000000031000" -> "031" -> "31".
+      const chunk = rawId.slice(-6, -3).replace(/^0+/, '');
+      return chunk.padStart(2, '0');
+    }
+    return rawId.slice(-2);
+  }
+  return rawId;
+}
+
+export function resolveGeo(row: {
+  geography_id?: string;
+  geo_code_long?: string;
+  geo_id?: string;
+  geo_type?: string;
+  geography_level?: string;
+}): { level: GeoLevel | undefined; id: string } {
+  const level = classifyGeoLevel(row.geo_type ?? row.geography_level ?? '');
+  const rawId = row.geo_code_long ?? row.geography_id ?? row.geo_id ?? '';
+  return { level, id: level ? normalizeGeoId(rawId, level) : rawId };
+}
+
+/**
+ * geo_crosswalk.json's tract rows carry `parent_county` as an UNPADDED
+ * 3-digit county FIPS fragment (e.g. "023"), not the 5-digit
+ * state+county `geography_id` county rows use (e.g. "31023") — joining a
+ * tract to its county means combining the tract's own 2-digit state
+ * prefix with this padded fragment, not a direct string match.
+ */
+export function tractParentCountyFips(tract: { geography_id: string; parent_county: string }): string {
+  const stateFips = tract.geography_id.slice(0, 2);
+  const countyFips = tract.parent_county.padStart(3, '0');
+  return stateFips + countyFips;
+}
+
+/**
+ * No zcta_county_bridge.json exists on this branch (same governance gap as
+ * phase-1-foundation-canonical) — geo_crosswalk.json's zcta rows never
+ * populate parent_county, and a ZCTA can span multiple counties, so there
+ * is no correct answer to synthesize here. Throws loudly rather than
+ * guessing a wrong primary county.
+ */
+export function getZctaCountyBridge(_baseUrl?: string): never {
+  throw new Error(
+    'public/data/zcta_county_bridge.json does not exist. ZCTA-to-county ' +
+      'joins need a real bridge table (a ZCTA can span multiple counties); ' +
+      'geo_crosswalk.json leaves parent_county empty for every zcta row.',
+  );
+}
+
+export function primaryCountyForZcta(_zcta: string, _baseUrl?: string): never {
+  return getZctaCountyBridge(_baseUrl);
+}

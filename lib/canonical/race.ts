@@ -1,0 +1,145 @@
+/**
+ * Canonical race/ethnicity normalization — rebuilt against `fix/main-canonical-reconciliation`.
+ *
+ * Rebuilt from scratch against this branch's real data, not ported from the
+ * phase-1-foundation-canonical branch's version. Key differences discovered here:
+ *  - canonical_extended_allrace.json: 3051/3093 rows (98.6%) carry NEITHER
+ *    `race_code` nor `race_label` — only a plain-text `race_group` field
+ *    (e.g. "All races", "White alone", "black"). lib/data.ts's mapRaceCode()
+ *    ignored that field and crashed (see lib/data.ts fix in the same commit).
+ *  - geo_indicators_justice_canonical.json already carries correct
+ *    `raceth_label` text ("White", "Black", ...) and a pre-resolved
+ *    `race_group` field on this branch — the "raceth_label literal '01'"
+ *    defect from the prior branch does not reproduce here; the numeric
+ *    `raceth` code ('01'='White', '02'='Black', confirmed again via the
+ *    Arrest-Given-Stop rate pattern: 01=0.982% < 02=3.349%) is carried
+ *    alongside the already-correct label, so nothing downstream needs to
+ *    decode the numeric code at all.
+ */
+
+export type CanonicalRace =
+  | 'white'
+  | 'black'
+  | 'hispanic'
+  | 'asian'
+  | 'aian'
+  | 'nhpi'
+  | 'multiracial'
+  | 'people_of_color'
+  | 'other'
+  | 'all';
+
+export type RaceResolution = {
+  race: CanonicalRace | undefined;
+  label: string;
+  confident: boolean;
+};
+
+// Short abbreviation codes seen in the staging fork files (forkA-forkE).
+// Numeric '01'-'06' is included for forward compatibility with any future
+// source that encodes raceth as a bare numeric code; direction confirmed via
+// geo_indicators_justice_canonical.json's raceth/raceth_label/value triples.
+const CODE_MAP: Record<string, CanonicalRace> = {
+  B: 'black', BLA: 'black',
+  W: 'white', WNH: 'white', WHI: 'white', W_NH: 'white',
+  H: 'hispanic', HIS: 'hispanic',
+  A: 'asian', ASI: 'asian', ASIAN: 'asian', AAPI: 'asian',
+  I: 'aian', AIA: 'aian', AIAN: 'aian',
+  P: 'nhpi', NHP: 'nhpi', NHPI: 'nhpi',
+  MUL: 'multiracial', TWO_PLUS: 'multiracial', M: 'multiracial',
+  ALL: 'all', OTHER: 'other', UNKNOWN: 'other',
+  '01': 'white', '02': 'black', '03': 'hispanic',
+  '04': 'asian', '05': 'aian', '06': 'nhpi',
+};
+
+// Free-text labels seen in race_label and (on this branch) race_group fields.
+const LABEL_MAP: Record<string, CanonicalRace> = {
+  'black alone': 'black',
+  black: 'black',
+  'black or african american': 'black',
+  'black alone, not hispanic': 'black',
+  'black alone, not hispanic or latino': 'black',
+  'black or african american alone, not hispanic or latino': 'black',
+  'white alone': 'white',
+  white: 'white',
+  'white alone, not hispanic': 'white',
+  'white alone, non-hispanic': 'white',
+  'white alone non-hispanic': 'white',
+  'white alone, not hispanic or latino': 'white',
+  'hispanic or latino': 'hispanic',
+  'hispanic (any race)': 'hispanic',
+  'hispanic or latino (any race)': 'hispanic',
+  hispanic: 'hispanic',
+  latino: 'hispanic',
+  'asian alone': 'asian',
+  asian: 'asian',
+  'asian + pacific islander': 'asian',
+  'asian + nhpi': 'asian',
+  'asian alone, not hispanic': 'asian',
+  'asian alone, not hispanic or latino': 'asian',
+  'asian american': 'asian',
+  'american indian/alaska native alone': 'aian',
+  aian: 'aian',
+  'american indian / alaska native': 'aian',
+  'american indian / alaska native alone': 'aian',
+  'american indian and alaska native alone, not hispanic or latino': 'aian',
+  'native american': 'aian',
+  'aian alone, not hispanic': 'aian',
+  'american indian': 'aian',
+  nhpi: 'nhpi',
+  'native hawaiian / pacific islander': 'nhpi',
+  'native hawaiian / pacific islander alone': 'nhpi',
+  'native hawaiian and other pacific islander alone, not hispanic or latino': 'nhpi',
+  'nhpi alone, not hispanic': 'nhpi',
+  'pacific islander': 'nhpi',
+  'two or more races': 'multiracial',
+  multiracial: 'multiracial',
+  'two or more races, not hispanic': 'multiracial',
+  'two or more races, not hispanic or latino': 'multiracial',
+  'multiple races': 'multiracial',
+  'other/two+ races': 'multiracial',
+  'other/multiracial': 'multiracial',
+  'mixed/other': 'multiracial',
+  'all races': 'all',
+  all: 'all',
+  total: 'all',
+  'some other race alone': 'other',
+  'unknown/not reported': 'other',
+  poc: 'people_of_color',
+  'people of color': 'people_of_color',
+};
+
+/**
+ * Resolves a race code, a free-text label, and/or a raw race_group string to
+ * a canonical slug. Unlike lib/data.ts's mapRaceCode(), this never throws:
+ * every input is optional and every lookup falls back safely.
+ */
+export function normalizeRace(raw: {
+  code?: string | null;
+  label?: string | null;
+  group?: string | null;
+}): RaceResolution {
+  const code = raw.code ?? undefined;
+  const label = (raw.label ?? '').toLowerCase().trim();
+  const group = (raw.group ?? '').toLowerCase().trim();
+
+  if (code && CODE_MAP[code]) {
+    return { race: CODE_MAP[code], label: raw.code!, confident: true };
+  }
+  if (label && LABEL_MAP[label]) {
+    return { race: LABEL_MAP[label], label: raw.label!, confident: true };
+  }
+  if (group && LABEL_MAP[group]) {
+    return { race: LABEL_MAP[group], label: raw.group!, confident: true };
+  }
+  // Nothing matched a known table: fall back to whatever text we have,
+  // lowercased, rather than guessing or throwing.
+  const fallbackText = raw.group ?? raw.label ?? raw.code ?? '';
+  return { race: undefined, label: fallbackText, confident: false };
+}
+
+/** Convenience wrapper returning just the slug (or the lowercased fallback text). */
+export function raceSlug(raw: { code?: string | null; label?: string | null; group?: string | null }): string {
+  const { race, label } = normalizeRace(raw);
+  return race ?? label.toLowerCase();
+}
