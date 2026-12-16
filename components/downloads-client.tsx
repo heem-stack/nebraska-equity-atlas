@@ -136,14 +136,25 @@ function extractYear(vintage: string | undefined): string {
 }
 
 // D2: Geography file classification -- used only to pick which files to FETCH (an
-// optimization), never to decide which ROWS are included; that's classifyGeoLevel()'s job
-// now, applied per-row below, since several files mix multiple geo levels under one filename.
-function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city' {
+// optimization), never to decide which ROWS are included; that's resolveGeo()'s job, applied
+// per-row below, since several files mix multiple geo levels under one filename.
+//
+// Returns undefined -- "the filename gives no signal" -- rather than defaulting to 'state', on
+// purpose: this used to default unrecognized names to 'state', which live export testing proved
+// wrong twice over (geo_indicators_infrastructure_allrace.json is 100% county-level content
+// under a name with no county/zcta/tract/city substring; economics_r1_allrace.json is majority
+// county-level under a name with no such substring either) -- that default silently made the
+// pre-filter EXCLUDE a file's real geo-level content at every non-state filter setting, with no
+// row-level check ever getting a chance to catch it, since the file was never even fetched.
+// 'state' is only returned when the name is positively state-scoped; an unknown-by-name file is
+// now always fetched and left to the row-level resolveGeo() filter below to sort out correctly.
+function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city' | undefined {
   if (path.includes('zcta')) return 'zip';
   if (path.includes('county')) return 'county';
   if (path.includes('tract')) return 'qct';
   if (path.includes('city')) return 'city';
-  return 'state';
+  if (path.includes('state')) return 'state';
+  return undefined;
 }
 
 // Maps this page's geography-filter UI values to lib/canonical/geography.ts's GeoLevel.
@@ -226,6 +237,15 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
   // (no dedicated geo_indicators_population*.json exists), so trust the row's own `domain`
   // field here rather than the file-level map, which doesn't apply to this file.
   if (file === '/data/canonical_extended_allrace.json' && row?.domain) {
+    return row.domain;
+  }
+  // geo_indicators_justice_canonical.json's justice.juvenile_placement_rate rows carry their
+  // own correct domain ('social_justice'), deliberately held out of the criminal_justice
+  // catalog this round due to contamination concerns elsewhere -- live export testing proved
+  // the file-level criminal_justice tag was leaking it back in, since file-level tagging can't
+  // see inside a file to exclude one id. Trust the row's own domain here too, same reasoning as
+  // canonical_extended_allrace.json above.
+  if (file === '/data/geo_indicators_justice_canonical.json' && row?.domain) {
     return row.domain;
   }
   return fileToDomain[file] ?? 'other';
@@ -473,10 +493,13 @@ export default function DownloadsClient() {
       if (activeDomain === 'all') {
         const all = new Set<string>(['/data/geo_indicators_health.json']);
         Object.values(meta.domainFiles).forEach((files) => files.forEach((f) => all.add(f)));
-        filesToFetch = [...all].filter(f => classifyFile(f) === geoFilter || (geoFilter === 'state' && classifyFile(f) === 'state'));
+        // A file whose name gives no geo-level signal (classifyFile() returns undefined) is
+        // always included here rather than excluded -- see classifyFile()'s comment -- and the
+        // row-level resolveGeo() filter a few lines below is what actually decides inclusion.
+        filesToFetch = [...all].filter(f => { const c = classifyFile(f); return c === geoFilter || c === undefined; });
       } else {
         const domainFiles = meta.domainFiles[activeDomain] ?? [];
-        filesToFetch = domainFiles.filter(f => classifyFile(f) === geoFilter || (geoFilter === 'state' && classifyFile(f) === 'state'));
+        filesToFetch = domainFiles.filter(f => { const c = classifyFile(f); return c === geoFilter || c === undefined; });
         // health domain uses the mixed health.json file for state-level
         if (geoFilter === 'state' && activeDomain === 'health' && !filesToFetch.includes('/data/geo_indicators_health.json')) {
           filesToFetch = ['/data/geo_indicators_health.json', ...filesToFetch];
