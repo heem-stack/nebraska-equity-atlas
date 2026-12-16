@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Search, BarChart2, TrendingUp, FileText, Shield, Database, Eye, AlertCircle } from 'lucide-react';
 import type { HomeStats } from '@/lib/types';
+import { GLOSSARY, getGlossaryEntry } from '@/lib/glossary';
 
 interface FAQ {
   q: string;
@@ -18,8 +19,8 @@ const FAQS: FAQ[] = [
   },
   {
     category: 'search',
-    q: 'What does the equity gap score mean?',
-    a: 'The REI (Racial Equity Index) score measures parity between a focal racial or ethnic group and a selected reference population (White/non-Hispanic by convention) across all indicators in a domain. Higher scores indicate less disparity — scores closer to 100 mean the group\'s outcomes align more closely with the reference population benchmark. A score of 100 represents perfect parity; a score of 0 represents the maximum observed disparity. Scores are capped at 100.',
+    q: 'What does the REI (Racial Equity Index) score mean?',
+    a: 'The REI (Racial Equity Index) score measures parity between a focal racial or ethnic group and a selected reference population (White/non-Hispanic by convention) across all indicators in a domain. Higher scores indicate less disparity — scores closer to 100 mean the group\'s outcomes align more closely with the reference population benchmark. A score of 100 represents perfect parity; a score of 0 represents the maximum observed disparity. Scores are capped at 100. REI is a composite built from each indicator\'s individual Equity Gap Score — see the Glossary for that per-indicator measure.',
   },
   {
     category: 'search',
@@ -63,8 +64,8 @@ const FAQS: FAQ[] = [
   },
   {
     category: 'analyze',
-    q: 'How is the composite equity gap score calculated?',
-    a: 'The composite score averages the absolute percentage-point gaps between a focal population and the White (non-Hispanic) reference population across all available indicators in a domain. For example, if Black or African American residents have a poverty rate 10 points above the White (non-Hispanic) rate and a graduation rate 8 points below, the composite gap for those two indicators is 9 points. The White (non-Hispanic) population is used as the reference group by methodological convention — it is not a normative judgment. The score is intended as a summary signal, not a precise index.',
+    q: 'How is the REI composite score calculated?',
+    a: 'The REI composite score averages the absolute percentage-point gaps (each indicator\'s Equity Gap Score) between a focal population and the White (non-Hispanic) reference population across all available indicators in a domain. For example, if Black or African American residents have a poverty rate 10 points above the White (non-Hispanic) rate and a graduation rate 8 points below, the composite gap for those two indicators is 9 points. The White (non-Hispanic) population is used as the reference group by methodological convention — it is not a normative judgment. The score is intended as a summary signal, not a precise index.',
   },
   {
     category: 'analyze',
@@ -88,7 +89,14 @@ function CatIcon({ id }: { id: string }) {
   return <>{icons[id] ?? null}</>;
 }
 
-const GLOSSARY_TERMS = [
+interface GlossaryItem {
+  key?: string;
+  term: string;
+  definition: string;
+  related?: string[];
+}
+
+const GLOSSARY_TERMS: GlossaryItem[] = [
   {
     term: 'AIAN',
     definition:
@@ -159,6 +167,23 @@ const GLOSSARY_TERMS = [
     definition:
       'A standardized equity indicator tracked consistently across geographies and race/ethnicity groups in the Nebraska Equity Atlas. Canonical indicators are drawn from authoritative federal and state data sources (ACS, BLS, NDE, BJS) and are used as the primary evidence base for equity analysis, grant writing, and legislative reporting.',
   },
+  // Appended from the shared glossary module (lib/glossary.ts) — only the terms not
+  // already hand-written above (REI and RR are covered by their own entries here).
+  ...GLOSSARY.filter((e) =>
+    [
+      'rate-diff',
+      'par',
+      'index-of-disparity',
+      'bgv',
+      'ln-rr',
+      'bh-fdr',
+      'black-white-gap',
+      'zcta',
+      'sobn',
+      'suppressed',
+      'moe',
+    ].includes(e.key)
+  ).map((e) => ({ key: e.key, term: e.term, definition: e.definition, related: e.related })),
 ];
 
 interface HelpClientProps {
@@ -273,14 +298,14 @@ export default function HelpClient({ stats }: HelpClientProps) {
       </section>
 
       {/* Glossary */}
-      <section className="help-faq-section" style={{ marginTop: '3rem' }}>
+      <section id="glossary" className="help-faq-section" style={{ marginTop: '3rem' }}>
         <h2 className="help-faq-heading">Glossary</h2>
         <ul className="usa-accordion">
           {GLOSSARY_TERMS.map((entry) => {
             const id = `gloss-${entry.term.replace(/\s+/g, '-')}`;
             const isOpen = openId === id;
             return (
-              <li key={id} style={{ listStyle: 'none' }}>
+              <li key={id} id={id} style={{ listStyle: 'none' }}>
                 <h3 className="usa-accordion__heading">
                   <button
                     className="usa-accordion__button"
@@ -298,6 +323,37 @@ export default function HelpClient({ stats }: HelpClientProps) {
                   role="region"
                 >
                   {entry.definition}
+                  {entry.related && entry.related.length > 0 && (
+                    <div style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--g-ink-light, #71767a)' }}>Related:</span>
+                      {entry.related.map((relKey) => {
+                        const rel = getGlossaryEntry(relKey);
+                        if (!rel) return null;
+                        const relId = `gloss-${rel.term.replace(/\s+/g, '-')}`;
+                        return (
+                          <button
+                            key={relKey}
+                            type="button"
+                            onClick={() => {
+                              setOpenId(relId);
+                              document.getElementById(relId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }}
+                            style={{
+                              font: 'inherit',
+                              fontSize: '0.78rem',
+                              border: '1px solid #c9c9c9',
+                              borderRadius: '999px',
+                              padding: '0.1rem 0.6rem',
+                              background: '#f4f4f4',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {rel.term}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </li>
             );

@@ -1,0 +1,110 @@
+/**
+ * Canonical glossary entries for the methodology terms used across the Atlas
+ * (Results tables, Analyze charts, Downloads, Budget/CNA/Grant Builder/Legislation).
+ * Consumed by components/glossary-term.tsx for inline popovers, and by
+ * help-client.tsx's Glossary section, which appends the entries it doesn't
+ * already define by hand.
+ */
+
+export interface GlossaryEntry {
+  key: string;
+  term: string;
+  definition: string;
+  related?: string[];
+}
+
+export const GLOSSARY: GlossaryEntry[] = [
+  {
+    key: 'rei',
+    term: 'REI',
+    definition:
+      "Racial Equity Index — the Atlas's composite 0–100 score summarizing how closely a racial/ethnic group's outcomes align with the reference population (NE State Average, or White/non-Hispanic by convention) across a domain's indicators. 100 means perfect parity; lower scores mean greater disparity.",
+    related: ['index-of-disparity', 'black-white-gap'],
+  },
+  {
+    key: 'rr',
+    term: 'RR (Rate Ratio)',
+    definition:
+      "A group's rate divided by the reference population's rate for an indicator. An RR of 2.0 means the group's rate is twice the reference rate; an RR of 0.5 means half. RR > 1 means the group is worse off for a negative outcome (or better off for a positive one) — direction depends on the indicator.",
+    related: ['rate-diff', 'par', 'ln-rr'],
+  },
+  {
+    key: 'rate-diff',
+    term: 'RD (Rate Difference)',
+    definition:
+      "The absolute difference between a racial/ethnic group's rate and the reference population's rate (NE State Average by default), in the same units as the indicator (percentage points, dollars, per-100,000, etc.). Unlike the Rate Ratio, which measures relative disparity, RD measures the raw size of the gap. A positive RD means the group's rate is higher than the reference; a negative RD means lower.",
+    related: ['rr', 'par'],
+  },
+  {
+    key: 'par',
+    term: 'PAR% (Population Attributable Risk)',
+    definition:
+      "An estimate of how much of a negative outcome's burden could theoretically be reduced if a disadvantaged group's rate matched the reference population's rate. Calculated with Levin's formula: ((RR − 1) / RR) × 100. PAR% is only meaningful when the Rate Ratio is greater than 1 (the focal group's rate exceeds the reference rate); it is mathematically bounded at 100%.",
+    related: ['rr', 'rate-diff'],
+  },
+  {
+    key: 'index-of-disparity',
+    term: 'IoD (Index of Disparity)',
+    definition:
+      "A single summary number for how spread out outcomes are across all racial/ethnic groups for an indicator, computed as the mean absolute deviation of each group's rate from the NE State Average, expressed as a percentage of that average (AHRQ method). 0 means every group has the same rate (perfect equity); higher values mean wider disparities. Because it's a percentage of deviation rather than a 0–100 scale, IoD can exceed 100% when group rates differ greatly from the state average.",
+    related: ['bgv', 'rr', 'rei'],
+  },
+  {
+    key: 'bgv',
+    term: 'BGV (Between-Group Variance)',
+    definition:
+      "The statistical variance of an indicator's rate across all racial/ethnic groups with available data. Unlike the Index of Disparity, which is anchored to the NE State Average, BGV measures how spread out the group rates are from each other, in the indicator's own squared units. Higher BGV means the groups are more different from one another.",
+    related: ['index-of-disparity'],
+  },
+  {
+    key: 'ln-rr',
+    term: 'ln(RR)',
+    definition:
+      'The natural log of the Rate Ratio, used to build a symmetric confidence interval around it. The Atlas estimates the 95% confidence interval as ln(RR) ± 1.96 × SE, with SE approximated at 0.30 — a conservative assumption for ACS 5-year sub-county estimates, since exact sample sizes are not available in the underlying data. This interval is an approximation, not an exact calculation.',
+    related: ['rr', 'bh-fdr'],
+  },
+  {
+    key: 'bh-fdr',
+    term: 'BH-FDR',
+    definition:
+      "Benjamini-Hochberg False Discovery Rate correction — a statistical adjustment applied when testing many racial/ethnic group comparisons at once, to control how many of the differences flagged as 'statistically significant' are false positives. The Atlas applies the BH step-up procedure at a false discovery rate of q = 0.05: a disparity marked BH-FDR significant has survived this correction, making it a more conservative signal than an uncorrected p-value.",
+    related: ['ln-rr'],
+  },
+  {
+    key: 'black-white-gap',
+    term: 'Black-White Gap',
+    definition:
+      "A Rate Difference or Rate Ratio calculated specifically between Black or African American residents and the White (non-Hispanic) reference population for a given indicator. It's one specific instance of the Atlas's general Rate Difference/Rate Ratio methodology, not a separately defined statistic.",
+    related: ['rate-diff', 'rr'],
+  },
+  {
+    key: 'zcta',
+    term: 'ZCTA',
+    definition:
+      "ZIP Code Tabulation Area — a Census Bureau geographic unit that approximates a U.S. Postal Service ZIP code boundary for statistical reporting. The Atlas uses ZCTAs (rather than postal ZIP codes directly) wherever ZIP-level data is shown, since ZCTAs are the unit the underlying Census and ACS data are published for; a ZCTA's area and population can differ slightly from the ZIP code of the same number.",
+  },
+  {
+    key: 'sobn',
+    term: 'SOBN',
+    definition:
+      "State of Black Nebraska — the organization (operating with PPRP Innovations) credited as a data source and co-author in the Atlas's citation guidance. The 'sobn.duckdb' file offered on the Downloads page is State of Black Nebraska's full analytical database snapshot.",
+  },
+  {
+    key: 'suppressed',
+    term: 'Suppressed',
+    definition:
+      "A data value withheld because the underlying sample size was too small to produce a reliable estimate, or to protect the privacy of the few individuals the estimate would represent (a Census disclosure-avoidance rule). A suppressed value should not be read as 'no disparity' or 'zero' — it means the real value is unknown, not that it was measured to be nothing.",
+    related: ['moe'],
+  },
+  {
+    key: 'moe',
+    term: 'MOE (Margin of Error)',
+    definition:
+      'The range above and below a survey-based estimate (such as an ACS 5-year estimate) within which the true value is likely to fall, reflecting sampling uncertainty. A wider margin of error means less confidence in the precise number; indicators for smaller populations or smaller geographies typically carry wider margins of error.',
+    related: ['suppressed'],
+  },
+];
+
+export function getGlossaryEntry(key: string): GlossaryEntry | undefined {
+  return GLOSSARY.find((e) => e.key === key);
+}

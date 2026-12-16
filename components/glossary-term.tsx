@@ -1,0 +1,182 @@
+'use client';
+
+import { useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { getGlossaryEntry } from '@/lib/glossary';
+
+const POPOVER_STYLE: CSSProperties = {
+  position: 'absolute',
+  zIndex: 50,
+  top: '100%',
+  left: 0,
+  marginTop: '0.25rem',
+  width: '19rem',
+  maxWidth: '85vw',
+  background: '#fff',
+  border: '1px solid #c9c9c9',
+  borderRadius: '6px',
+  boxShadow: '0 4px 14px rgba(0,0,0,0.15)',
+  padding: '0.75rem',
+  fontSize: '0.8rem',
+  lineHeight: 1.45,
+  color: '#1b1b1b',
+  textAlign: 'left',
+  fontWeight: 400,
+};
+
+function PopoverBody({ activeKey, onSelect }: { activeKey: string; onSelect: (key: string) => void }) {
+  const entry = getGlossaryEntry(activeKey);
+  if (!entry) return null;
+  return (
+    <div style={POPOVER_STYLE} role="dialog" aria-label={`Definition: ${entry.term}`}>
+      <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>{entry.term}</div>
+      <div>{entry.definition}</div>
+      {entry.related && entry.related.length > 0 && (
+        <div style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+          {entry.related.map((relKey) => {
+            const rel = getGlossaryEntry(relKey);
+            if (!rel) return null;
+            return (
+              <button
+                key={relKey}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(relKey);
+                }}
+                style={{
+                  font: 'inherit',
+                  fontSize: '0.72rem',
+                  border: '1px solid #c9c9c9',
+                  borderRadius: '999px',
+                  padding: '0.1rem 0.55rem',
+                  background: '#f4f4f4',
+                  cursor: 'pointer',
+                }}
+              >
+                {rel.term}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <a
+        href="/help#glossary"
+        style={{ display: 'inline-block', marginTop: '0.5rem', fontSize: '0.75rem' }}
+      >
+        Full glossary →
+      </a>
+    </div>
+  );
+}
+
+/** Wraps inline text (an abbreviation, a column header, a label) in a click/keyboard-
+ *  accessible popover showing its definition. Not hover-only: works on touch devices. */
+export function GlossaryTerm({
+  glossaryKey,
+  children,
+  style,
+}: {
+  glossaryKey: string;
+  children: ReactNode;
+  style?: CSSProperties;
+}) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const [activeKey, setActiveKey] = useState(glossaryKey);
+  const entry = getGlossaryEntry(glossaryKey);
+  if (!entry) return <>{children}</>;
+
+  return (
+    <span style={{ position: 'relative', display: 'inline-block', ...style }}>
+      <button
+        type="button"
+        aria-describedby={open ? id : undefined}
+        aria-expanded={open}
+        onClick={(e) => {
+          e.stopPropagation();
+          setActiveKey(glossaryKey);
+          setOpen((o) => !o);
+        }}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === 'Escape') setOpen(false);
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setOpen(false);
+        }}
+        style={{
+          font: 'inherit',
+          color: 'inherit',
+          background: 'none',
+          border: 'none',
+          padding: 0,
+          cursor: 'pointer',
+          textDecoration: 'underline',
+          textDecorationStyle: 'dotted',
+          textUnderlineOffset: '3px',
+        }}
+      >
+        {children}
+      </button>
+      {open && (
+        <span id={id} style={{ display: 'block' }}>
+          <PopoverBody activeKey={activeKey} onSelect={setActiveKey} />
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Standalone "ⓘ" info button for places with no existing label to attach a GlossaryTerm to. */
+export function GlossaryIcon({ glossaryKey, style }: { glossaryKey: string; style?: CSSProperties }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const [activeKey, setActiveKey] = useState(glossaryKey);
+  const entry = getGlossaryEntry(glossaryKey);
+  if (!entry) return null;
+
+  return (
+    <span style={{ position: 'relative', display: 'inline-block', ...style }}>
+      <button
+        type="button"
+        aria-describedby={open ? id : undefined}
+        aria-expanded={open}
+        aria-label={`Definition of ${entry.term}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          setActiveKey(glossaryKey);
+          setOpen((o) => !o);
+        }}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === 'Escape') setOpen(false);
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setOpen(false);
+        }}
+        style={{
+          font: 'inherit',
+          width: '1.1rem',
+          height: '1.1rem',
+          lineHeight: '1.1rem',
+          textAlign: 'center',
+          borderRadius: '50%',
+          border: '1px solid #71767a',
+          color: '#71767a',
+          background: 'none',
+          padding: 0,
+          fontSize: '0.7rem',
+          cursor: 'pointer',
+        }}
+      >
+        ⓘ
+      </button>
+      {open && (
+        <span id={id} style={{ display: 'block' }}>
+          <PopoverBody activeKey={activeKey} onSelect={setActiveKey} />
+        </span>
+      )}
+    </span>
+  );
+}
+
