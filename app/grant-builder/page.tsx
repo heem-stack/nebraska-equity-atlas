@@ -70,7 +70,14 @@ function buildZctaList(): ZctaItem[] {
   for (const geo of geoData) {
     if (geo.geography_type !== 'zcta') continue;
     const zcta = geo.geography_id;
-    const score = EQUITY_GAP[zcta] ?? 0;
+    const raw = EQUITY_GAP[zcta];
+    // A stored 0 is the upstream pipeline's "insufficient primary-race ACS
+    // sample to compute a score" sentinel (341 of 582 ZCTAs carry a literal
+    // 0, concentrated in ZCTAs with no non-null Black-race ACS row), not a
+    // real zero-disparity score. Treat "key absent" and "stored 0" as the
+    // same no-data case, matching the guard already used in
+    // grant-builder-client.tsx's handleBuild() for the same underlying file.
+    const score = raw != null && raw !== 0 ? raw : null;
     zctas.push({ code: zcta, name: `ZIP ${zcta}`, score });
   }
   zctas.sort((a, b) => a.code.localeCompare(b.code));

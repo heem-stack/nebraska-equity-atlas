@@ -5,13 +5,17 @@ import React from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildGrantDoc } from '@/lib/grant-doc';
+import { classifyStrength, strongestRateRatio, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
 
 // ============= Exported types (used by page.tsx server component) =============
 
 export interface ZctaItem {
   code: string;
   name: string;
-  score: number;
+  // null means no reliable equity-gap score for this ZCTA (see buildZctaList
+  // in app/grant-builder/page.tsx) — never coerce this to 0, which the
+  // upstream data file already uses as its own "insufficient sample" sentinel.
+  score: number | null;
 }
 
 export type ZctaRacePair = Record<string, number | null>;
@@ -153,19 +157,26 @@ const LEGISLATIVE_CONTEXT: Record<ProgramKey, string> = {
 
 // ============= Program narrative templates ====================================
 
+// Strength adjectives below are {strengthAdjective} placeholders, resolved in
+// generateNarrative() from the actual computed rate ratio (classifyStrength())
+// rather than hardcoded per program — see lib/canonical/narrative-strength.ts
+// for why. When no reliable gap data exists at all, generateNarrative()
+// returns an explicit insufficient-data notice instead of running these
+// templates, so a {strengthAdjective} placeholder is never reached with
+// nothing behind it.
 const PROGRAM_NARRATIVE_TEMPLATES: Record<ProgramKey, string> = {
-  hud: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. As documented in the Nebraska Equity Atlas, {serviceArea} faces significant housing inequities — the LMI percentage of {lmiPct} demonstrates concentrated low-to-moderate income households requiring HUD CDBG/HOME investment. {primaryRace} residents in this service area face persistent housing cost burden and homeownership gaps compared to the Nebraska state average. {orgName} is uniquely positioned to deploy CDBG/HOME funds to address these documented disparities through targeted housing stabilization and community development programs.`,
-  cdc: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Health equity data from the Nebraska Equity Atlas documents persistent disparities facing {primaryRace} Nebraskans — elevated uninsured rates, infant mortality gaps, and chronic disease disparities compared to statewide averages. {orgName} is positioned to deploy CDC/HRSA Health Equity funding to address these documented gaps through community health interventions, care navigation, and social determinants of health programs for {targetPopulation} in {serviceArea}.`,
-  doj: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska Equity Atlas data documents severe criminal justice disparities for {primaryRace} Nebraskans — elevated incarceration rates and arrest disparities compared to the state average compound these outcomes. {orgName} is positioned to deploy DOJ/BJA grant funding to address these disparities through {currentPrograms}, directly serving {targetPopulation} in {serviceArea}.`,
-  doe: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Education equity data from the Nebraska Equity Atlas documents persistent graduation rate and academic achievement gaps affecting {primaryRace} students. Title I and Title II funding provides critical support to close these gaps. {orgName}'s programs — {currentPrograms} — directly address the documented educational disparities facing {targetPopulation} in {serviceArea}.`,
-  dol: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska workforce data from the Nebraska Equity Atlas documents elevated unemployment and wage disparities for {primaryRace} workers compared to the state average. WIOA funding provides a critical mechanism to address these disparities. {orgName}'s workforce programs — {currentPrograms} — are designed to serve {targetPopulation} and address documented employment and wage gaps in {serviceArea}.`,
+  hud: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. As documented in the Nebraska Equity Atlas, {serviceArea} faces {strengthAdjective} housing inequities — the LMI percentage of {lmiPct} demonstrates concentrated low-to-moderate income households requiring HUD CDBG/HOME investment. {primaryRace} residents in this service area face a {strengthAdjective} housing cost burden and homeownership gap compared to the Nebraska state average. {orgName} is uniquely positioned to deploy CDBG/HOME funds to address these documented disparities through targeted housing stabilization and community development programs.`,
+  cdc: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Health equity data from the Nebraska Equity Atlas documents a {strengthAdjective} disparity facing {primaryRace} Nebraskans — {strengthAdjective} uninsured rates, infant mortality gaps, and chronic disease disparities compared to statewide averages. {orgName} is positioned to deploy CDC/HRSA Health Equity funding to address these documented gaps through community health interventions, care navigation, and social determinants of health programs for {targetPopulation} in {serviceArea}.`,
+  doj: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska Equity Atlas data documents a {strengthAdjective} criminal justice disparity for {primaryRace} Nebraskans — {strengthAdjective} incarceration rates and arrest disparities compared to the state average compound these outcomes. {orgName} is positioned to deploy DOJ/BJA grant funding to address these disparities through {currentPrograms}, directly serving {targetPopulation} in {serviceArea}.`,
+  doe: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Education equity data from the Nebraska Equity Atlas documents a {strengthAdjective} graduation rate and academic achievement gap affecting {primaryRace} students. Title I and Title II funding provides critical support to close these gaps. {orgName}'s programs — {currentPrograms} — directly address the documented educational disparities facing {targetPopulation} in {serviceArea}.`,
+  dol: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska workforce data from the Nebraska Equity Atlas documents a {strengthAdjective} unemployment and wage disparity for {primaryRace} workers compared to the state average. WIOA funding provides a critical mechanism to address these disparities. {orgName}'s workforce programs — {currentPrograms} — are designed to serve {targetPopulation} and address documented employment and wage gaps in {serviceArea}.`,
 };
 
 // ============= GB-15: Program-type narrative templates =======================
 
 const PROGRAM_TYPE_TEMPLATES: Record<string, string> = {
   'HUD CDBG': `SECTION A — COMMUNITY NEED & LMI DOCUMENTATION
-{orgName} serves {serviceArea}, where {lmiPct} of residents qualify as low-to-moderate income per HUD CHAS data. This LMI concentration meets CDBG National Objective requirements. The Nebraska Equity Atlas documents compounding disparities: {primaryRace} residents face a homeownership gap of 30+ percentage points and elevated housing cost burden compared to the Nebraska state average. Mission: {orgMission}.
+{orgName} serves {serviceArea}, where {lmiPct} of residents qualify as low-to-moderate income per HUD CHAS data. This LMI concentration meets CDBG National Objective requirements. The Nebraska Equity Atlas documents a {strengthAdjective} disparity: {primaryRace} residents face a homeownership gap of {homeownershipGapPts} and a {strengthAdjective} housing cost burden compared to the Nebraska state average. Mission: {orgMission}.
 
 SECTION B — COMMUNITY DEVELOPMENT NEED
 Target population: {targetPopulation}. Key documented needs include affordable housing, neighborhood revitalization, and public services for LMI households in {serviceArea}.
@@ -177,7 +188,7 @@ SECTION D — IMPACT METRICS
 Projected outputs: number of LMI households served, housing units improved or created, public facilities upgraded. Performance tracked using HUD required reporting metrics aligned with CDBG consolidated plan goals.`,
 
   'DOL WIOA': `SECTION A — WORKFORCE NEED DOCUMENTATION
-Nebraska Equity Atlas data documents {primaryRace} unemployment at a significantly elevated rate compared to the Nebraska state average, with a documented annual wage gap. In {serviceArea}, {targetPopulation} face persistent barriers to employment and career advancement that WIOA funds are designed to address. LMI context: {lmiPct}.
+Nebraska Equity Atlas data documents {primaryRace} unemployment at a {strengthAdjective} rate compared to the Nebraska state average, with a documented annual wage gap. In {serviceArea}, {targetPopulation} face {strengthAdjective} barriers to employment and career advancement that WIOA funds are designed to address. LMI context: {lmiPct}.
 
 SECTION B — TRAINING & SERVICES PLAN
 {orgName} (mission: {orgMission}) will deploy WIOA funds to provide career readiness training, occupational skills training, supportive services, and job placement assistance for {targetPopulation}. Current programs: {currentPrograms}.
@@ -189,7 +200,7 @@ SECTION D — PERFORMANCE TARGETS
 Outcomes aligned with WIOA common performance measures: entered employment rate, employment retention (2nd quarter), median earnings, credential attainment, and measurable skills gains for {targetPopulation}.`,
 
   'USDA RCDI': `SECTION A — RURAL CAPACITY NEED
-{serviceArea} faces capacity gaps limiting economic and community development. The Nebraska Equity Atlas documents inequities in income, employment, and housing disproportionately affecting {primaryRace} residents and {targetPopulation}. LMI context: {lmiPct}.
+{serviceArea} faces capacity gaps limiting economic and community development. The Nebraska Equity Atlas documents {strengthAdjective} inequities in income, employment, and housing disproportionately affecting {primaryRace} residents and {targetPopulation}. LMI context: {lmiPct}.
 
 SECTION B — ORGANIZATIONAL CAPACITY
 {orgName} (mission: {orgMission}) is positioned to serve as a technical assistance intermediary for community-based organizations and local governments in {serviceArea}. Current programs: {currentPrograms}.
@@ -201,7 +212,7 @@ SECTION D — SUSTAINABILITY
 Capacity-building activities will strengthen grantees' long-term ability to access federal and private funding, building a sustainable rural development ecosystem in {serviceArea}.`,
 
   'ARP': `SECTION A — COVID-19 IMPACT DOCUMENTATION
-The American Rescue Plan targets communities disproportionately impacted by COVID-19. Nebraska Equity Atlas data documents that {primaryRace} residents and {targetPopulation} in {serviceArea} experienced elevated pandemic impacts including job loss, housing instability, and health disparities. LMI context: {lmiPct}.
+The American Rescue Plan targets communities disproportionately impacted by COVID-19. Nebraska Equity Atlas data documents that {primaryRace} residents and {targetPopulation} in {serviceArea} experienced {strengthAdjective} pandemic impacts including job loss, housing instability, and health disparities. LMI context: {lmiPct}.
 
 SECTION B — RECOVERY METRICS & EQUITY FOCUS
 {orgName} (mission: {orgMission}) will deploy ARP funds to address documented recovery gaps through: {currentPrograms}. Focus: economic recovery for {primaryRace} and low-income households in {serviceArea}.
@@ -213,7 +224,7 @@ SECTION D — REPORTING & ACCOUNTABILITY
 Performance tracked using Treasury ARP reporting requirements: households assisted, jobs created or retained, amounts obligated by expenditure category, and equity outcomes disaggregated by race and income.`,
 
   'Title I': `SECTION A — STUDENT DEMOGRAPHICS & ACHIEVEMENT GAP
-Nebraska Equity Atlas education data documents a persistent graduation rate gap and academic achievement disparities for {primaryRace} students compared to the Nebraska state average. In {serviceArea}, {targetPopulation} include Title I-eligible students facing documented barriers to educational equity. LMI context: {lmiPct}.
+Nebraska Equity Atlas education data documents a {strengthAdjective} graduation rate gap and academic achievement disparities for {primaryRace} students compared to the Nebraska state average. In {serviceArea}, {targetPopulation} include Title I-eligible students facing documented barriers to educational equity. LMI context: {lmiPct}.
 
 SECTION B — EVIDENCE-BASED PROGRAM INTERVENTIONS
 {orgName} (mission: {orgMission}) will implement Title I-funded evidence-based interventions: {currentPrograms}. These programs target the documented achievement gap using strategies with proven efficacy for high-need student populations.
@@ -534,14 +545,45 @@ export default function GrantBuilderClient({
   const [zctaEquityScore, setZctaEquityScore] = useState<number | null>(null);
   const [hp2030Matches, setHp2030Matches] = useState<Hp2030Match[]>([]);
 
+  const NARRATIVE_VERIFY_NOTICE =
+    '⚠ Auto-generated from Nebraska Equity Atlas data. Every statistical claim and the rate ratio cited above must be independently verified against source data before this language is submitted in any funding application.';
+
   function generateNarrative(): string {
-    const ptTemplate = programType ? PROGRAM_TYPE_TEMPLATES[programType] : undefined;
-    const template = PROGRAM_NARRATIVE_TEMPLATES[program] ?? ptTemplate ?? 'No narrative template available for this program.';
-    const stats = resolvedZip ? zctaStats[resolvedZip] : undefined;
+    const effectiveServiceArea =
+      orgServiceArea || resolvedCity || (resolvedZip ? `ZIP ${resolvedZip}` : '');
     const primaryRaceLabel =
       selectedRaces.length > 0
         ? selectedRaces[0]
         : 'the target population';
+
+    // Magnitude/confidence gate (root fix for the self-contradiction bug):
+    // pick the gap with the largest actual rate-ratio magnitude, not just
+    // topGaps[0], and classify strength from it. When no reliable gap data
+    // exists for this location/program at all, return an explicit notice
+    // instead of running a template that would otherwise assert a specific
+    // disparity the tool's own Section C already says it didn't find.
+    const strongestGap = strongestRateRatio(topGaps);
+    const tier = classifyStrength(strongestGap?.rate_ratio ?? null, topGaps.length > 0);
+    if (tier === 'insufficient_data') {
+      return (
+        `[INSUFFICIENT DATA FOR THIS SELECTION — DO NOT CITE A SPECIFIC DISPARITY] ` +
+        `The Nebraska Equity Atlas does not currently have a reliable computed equity gap for ` +
+        `${effectiveServiceArea || '[Service Area]'} under the selected program and race group. ` +
+        `${orgName || '[Organization Name]'} should document local need using additional sources ` +
+        `(e.g., HUD CHAS, County Health Rankings, direct community data collection, or a broader ` +
+        `geography such as the county or statewide view) before citing a specific disparity in this ` +
+        `needs statement. ${NARRATIVE_VERIFY_NOTICE}`
+      );
+    }
+    const strengthAdjective = STRENGTH_ADJECTIVE[tier];
+
+    const ptTemplate = programType ? PROGRAM_TYPE_TEMPLATES[programType] : undefined;
+    // More specific program-type templates (GB-15) win over the generic
+    // per-program ones when the user has selected a program type — this was
+    // previously unreachable because PROGRAM_NARRATIVE_TEMPLATES[program] is
+    // always defined and always won the old `??` order.
+    const template = ptTemplate ?? PROGRAM_NARRATIVE_TEMPLATES[program] ?? 'No narrative template available for this program.';
+    const stats = resolvedZip ? zctaStats[resolvedZip] : undefined;
     const primaryRaceKey = RACE_GROUP_KEY_MAP[primaryRaceLabel as RaceGroup] ?? 'ne_state_avg';
     const _secondRaceKey = selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
     const compKey = _secondRaceKey !== primaryRaceKey ? _secondRaceKey : 'ne_state_avg';
@@ -551,21 +593,37 @@ export default function GrantBuilderClient({
       (stats.poverty[compKey] ?? 0) > 0
         ? ((stats.poverty[primaryRaceKey] ?? 0) / (stats.poverty[compKey] ?? 1)).toFixed(1)
         : null;
-    const effectiveServiceArea =
-      orgServiceArea || resolvedCity || (resolvedZip ? `ZIP ${resolvedZip}` : '');
-    return template
-      .replace(/\{orgName\}/g, orgName || '[Organization Name]')
-      .replace(/\{orgMission\}/g, orgMission || '[Mission Statement]')
-      .replace(
-        /\{targetPopulation\}/g,
-        targetPopulation ||
-          (selectedRaces.length > 0 ? selectedRaces.join(', ') : '[Target Population]'),
-      )
-      .replace(/\{serviceArea\}/g, effectiveServiceArea || '[Service Area]')
-      .replace(/\{currentPrograms\}/g, currentPrograms || '[Current Programs]')
-      .replace(/\{lmiPct\}/g, lmiPct != null ? `${lmiPct.toFixed(1)}%` : '(LMI data unavailable)')
-      .replace(/\{povertyRatio\}/g, povertyRatio ?? '(insufficient data)')
-      .replace(/\{primaryRace\}/g, primaryRaceLabel);
+    // Real computed homeownership gap for {homeownershipGapPts} — replaces a
+    // previously-hardcoded, never-computed "30+ percentage points" constant
+    // that the HUD CDBG template asserted for every ZIP regardless of data.
+    const homeownershipPrimary = allRaceRows.find(
+      (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === primaryRaceKey,
+    )?.value;
+    const homeownershipWhite = allRaceRows.find(
+      (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === 'white',
+    )?.value;
+    const homeownershipGapPts =
+      homeownershipPrimary != null && homeownershipWhite != null
+        ? `${Math.abs(homeownershipWhite - homeownershipPrimary).toFixed(1)} percentage points`
+        : '(homeownership-gap data not available at this geography — verify before use)';
+    return (
+      template
+        .replace(/\{orgName\}/g, orgName || '[Organization Name]')
+        .replace(/\{orgMission\}/g, orgMission || '[Mission Statement]')
+        .replace(
+          /\{targetPopulation\}/g,
+          targetPopulation ||
+            (selectedRaces.length > 0 ? selectedRaces.join(', ') : '[Target Population]'),
+        )
+        .replace(/\{serviceArea\}/g, effectiveServiceArea || '[Service Area]')
+        .replace(/\{currentPrograms\}/g, currentPrograms || '[Current Programs]')
+        .replace(/\{lmiPct\}/g, lmiPct != null ? `${lmiPct.toFixed(1)}%` : '(LMI data unavailable)')
+        .replace(/\{povertyRatio\}/g, povertyRatio ?? '(insufficient data)')
+        .replace(/\{primaryRace\}/g, primaryRaceLabel)
+        .replace(/\{strengthAdjective\}/g, strengthAdjective)
+        .replace(/\{homeownershipGapPts\}/g, homeownershipGapPts) +
+      `\n\n${NARRATIVE_VERIFY_NOTICE}`
+    );
   }
 
   const showToast = (msg: string) => {
@@ -595,7 +653,7 @@ export default function GrantBuilderClient({
 
     // Accept raw 5-digit ZIP even if not in zctas list
     if (/^\d{5}$/.test(trimmed)) {
-      return { code: trimmed, name: '', score: 0 };
+      return { code: trimmed, name: '', score: null };
     }
 
     return undefined;
@@ -760,6 +818,7 @@ export default function GrantBuilderClient({
       return `<Cell><Data ss:Type="${type}">${escXml(val)}</Data></Cell>`;
     };
     const titleRow = `<Row>${cell(`${prog} — Equity Gaps — ${loc}`)}</Row>`;
+    const sourceRow = `<Row>${cell('Nebraska Equity Atlas (neequityatlas.com) — verify figures against source data before citing in a funding application')}</Row>`;
     const headerRow = `<Row>${['Indicator', 'Focal Race Value', 'Reference Race Value', 'Rate Ratio', 'Vintage', 'Domain']
       .map((h) => cell(h))
       .join('')}</Row>`;
@@ -776,7 +835,7 @@ export default function GrantBuilderClient({
           ].join('')}</Row>`,
       )
       .join('');
-    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Equity Gaps"><Table>${titleRow}${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
+    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Equity Gaps"><Table>${titleRow}${sourceRow}${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
     const blob = new Blob([xml], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8;',
     });
@@ -1660,7 +1719,15 @@ export default function GrantBuilderClient({
                 {/* Section E — Equity Narrative (GB-14 fix) */}
                 <SectionBlock title="E — Equity Narrative" icon="✍️">
                   {orgName || orgMission || targetPopulation || currentPrograms ? (
-                    <p style={{ fontSize: '13px', color: '#3D4551', margin: 0, lineHeight: 1.7 }}>
+                    <p
+                      style={{
+                        fontSize: '13px',
+                        color: '#3D4551',
+                        margin: 0,
+                        lineHeight: 1.7,
+                        whiteSpace: 'pre-line',
+                      }}
+                    >
                       {generateNarrative()}
                     </p>
                   ) : (
