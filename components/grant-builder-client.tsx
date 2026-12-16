@@ -338,6 +338,37 @@ async function fetchHp2030(): Promise<Record<string, Hp2030BenchmarkEntry>> {
   }
 }
 
+// ============= ZCTA centroid lookup, for a real-geometry GeoJSON export ========
+// Reuses the ZCTA boundary file's own CENTLON/CENTLAT fields (the same
+// centroid-per-row convention downloads-client.tsx already uses for its county
+// GeoJSON export) instead of writing `geometry: null` for every feature.
+
+let _zctaCentroidCache: Record<string, [number, number]> | null = null;
+
+async function fetchZctaCentroids(): Promise<Record<string, [number, number]>> {
+  if (_zctaCentroidCache) return _zctaCentroidCache;
+  try {
+    const res = await fetch('/data/nebraska-zips.geojson', {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return {};
+    const geo = (await res.json()) as {
+      features: { properties: { ZCTA5?: string; CENTLON?: string; CENTLAT?: string } }[];
+    };
+    const centroids: Record<string, [number, number]> = {};
+    for (const f of geo.features ?? []) {
+      const zcta = f.properties?.ZCTA5;
+      const lon = f.properties?.CENTLON != null ? parseFloat(f.properties.CENTLON) : NaN;
+      const lat = f.properties?.CENTLAT != null ? parseFloat(f.properties.CENTLAT) : NaN;
+      if (zcta && !isNaN(lon) && !isNaN(lat)) centroids[zcta] = [lon, lat];
+    }
+    _zctaCentroidCache = centroids;
+    return centroids;
+  } catch {
+    return {};
+  }
+}
+
 // ============= ZCTA health insurance allrace (GB-05) =========================
 
 let _healthInsCache: AllRaceZctaRow[] | null = null;
@@ -480,6 +511,7 @@ export default function GrantBuilderClient({
   const [built, setBuilt] = useState(false);
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [exportingGeojson, setExportingGeojson] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   // Resolved data
@@ -713,33 +745,48 @@ export default function GrantBuilderClient({
     showToast('Needs statement generated from Nebraska equity data.');
   }
 
-  function handleExportCsv() {
+  // Real SpreadsheetML (.xlsx) export — was previously mislabeled: the "Excel
+  // Data Table (.xlsx)" button downloaded a CSV with a renamed extension. This
+  // reuses the same hand-built SpreadsheetML XML approach downloads-client.tsx
+  // already uses for its own .xlsx export, so the file genuinely opens as Excel.
+  function handleExportXlsx() {
     const prog = GRANT_PROGRAMS.find((p) => p.key === program)?.label ?? 'Grant';
     const loc = resolvedCity ? `${resolvedCity} (${resolvedZip})` : resolvedZip || 'Nebraska';
-    const rows: string[][] = [
-      ['Indicator', 'Focal Race Value', 'Reference Race Value', 'Rate Ratio', 'Vintage', 'Source'],
-    ];
-    for (const g of topGaps) {
-      rows.push([
-        `"${g.label}"`,
-        g.black != null ? String(g.black.toFixed(2)) : '',
-        g.white != null ? String(g.white.toFixed(2)) : '',
-        g.rate_ratio != null ? String(g.rate_ratio.toFixed(3)) : '',
-        g.vintage ?? 'ACS 2019–2023',
-        g.domain ?? '',
-      ]);
-    }
-    const csvLines = rows.map((r) => r.join(','));
-    csvLines.unshift(`# ${prog} — Equity Gaps — ${loc}`);
-    csvLines.unshift('# Nebraska Equity Atlas (neequityatlas.com)');
-    const blob = new Blob([csvLines.join('\n')], { type: 'text/csv' });
+    const escXml = (s: string | number) =>
+      String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const cell = (val: string | number | null) => {
+      if (val == null) return '<Cell><Data ss:Type="String"></Data></Cell>';
+      const type = typeof val === 'number' ? 'Number' : 'String';
+      return `<Cell><Data ss:Type="${type}">${escXml(val)}</Data></Cell>`;
+    };
+    const titleRow = `<Row>${cell(`${prog} — Equity Gaps — ${loc}`)}</Row>`;
+    const headerRow = `<Row>${['Indicator', 'Focal Race Value', 'Reference Race Value', 'Rate Ratio', 'Vintage', 'Domain']
+      .map((h) => cell(h))
+      .join('')}</Row>`;
+    const dataRows = topGaps
+      .map(
+        (g) =>
+          `<Row>${[
+            cell(g.label),
+            cell(g.black != null ? Number(g.black.toFixed(2)) : null),
+            cell(g.white != null ? Number(g.white.toFixed(2)) : null),
+            cell(g.rate_ratio != null ? Number(g.rate_ratio.toFixed(3)) : null),
+            cell(g.vintage ?? 'ACS 2019–2023'),
+            cell(g.domain ?? ''),
+          ].join('')}</Row>`,
+      )
+      .join('');
+    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Equity Gaps"><Table>${titleRow}${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
+    const blob = new Blob([xml], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8;',
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `equity-gaps-${resolvedZip || 'nebraska'}-${program}.csv`;
+    a.download = `equity-gaps-${resolvedZip || 'nebraska'}-${program}.xlsx`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Downloading equity gaps CSV…');
+    showToast('Downloading equity gaps Excel file…');
   }
 
   async function handleExportDocx() {
@@ -809,6 +856,53 @@ export default function GrantBuilderClient({
       showToast('Export failed. Please try again.');
     } finally {
       setExporting(false);
+    }
+  }
+
+  // Real-geometry GeoJSON export — was previously `geometry: null` on every
+  // feature (an attribute table with a GeoJSON wrapper, not actual geospatial
+  // data). Looks up the resolved ZIP's centroid from the ZCTA boundary file
+  // already shipped in /public/data, the same centroid-per-row convention
+  // downloads-client.tsx uses for its own county GeoJSON export.
+  async function handleExportGeojson() {
+    setExportingGeojson(true);
+    try {
+      const centroids = resolvedZip ? await fetchZctaCentroids() : {};
+      const centroid = resolvedZip ? centroids[resolvedZip] : undefined;
+      const geometry = centroid ? { type: 'Point' as const, coordinates: centroid } : null;
+      const data = {
+        type: 'FeatureCollection',
+        metadata: {
+          location: resolvedCity || resolvedZip || 'Nebraska',
+          generated: new Date().toISOString(),
+          ...(geometry
+            ? {}
+            : {
+                note: 'No ZIP-level geometry available for this selection (a statewide/city/county view, or a ZIP code not found in the Nebraska ZCTA boundary file) — features below carry no geometry.',
+              }),
+        },
+        features: topGaps.map((g) => ({
+          type: 'Feature' as const,
+          properties: {
+            indicator: g.label,
+            black_rate: g.black,
+            white_rate: g.white,
+            rate_ratio: g.rate_ratio,
+            domain: g.domain,
+          },
+          geometry,
+        })),
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/geo+json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `equity-data-${resolvedZip || 'nebraska'}.geojson`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloading GeoJSON…');
+    } finally {
+      setExportingGeojson(false);
     }
   }
 
@@ -1434,7 +1528,7 @@ export default function GrantBuilderClient({
                     : fmt === 'xlsx'
                       ? 'Excel Data Table (.xlsx)'
                       : fmt === 'pdf'
-                        ? 'PDF Report (.pdf)'
+                        ? 'Print View (browser Print to PDF)'
                         : 'GeoJSON (mapping)'}
                 </label>
               ))}
@@ -1681,9 +1775,9 @@ export default function GrantBuilderClient({
                   )}
                   {exportFormats.xlsx && (
                     <button
-                      onClick={handleExportCsv}
+                      onClick={handleExportXlsx}
                       disabled={topGaps.length === 0}
-                      title={topGaps.length === 0 ? 'Generate needs statement first to export data' : 'Download equity gaps as CSV'}
+                      title={topGaps.length === 0 ? 'Generate needs statement first to export data' : 'Download equity gaps as Excel (.xlsx)'}
                       style={{
                         padding: '8px 16px',
                         fontSize: '13px',
@@ -1696,7 +1790,7 @@ export default function GrantBuilderClient({
                         fontFamily: 'inherit',
                       }}
                     >
-                      ⬇ Download CSV
+                      ⬇ Download Excel (.xlsx)
                     </button>
                   )}
                   {exportFormats.pdf && (
@@ -1719,35 +1813,21 @@ export default function GrantBuilderClient({
                   )}
                   {exportFormats.geojson && (
                     <button
-                      onClick={() => {
-                        const data = {
-                          type: 'FeatureCollection',
-                          metadata: { location: resolvedCity || resolvedZip || 'Nebraska', generated: new Date().toISOString() },
-                          features: topGaps.map((g) => ({
-                            type: 'Feature',
-                            properties: { indicator: g.label, black_rate: g.black, white_rate: g.white, rate_ratio: g.rate_ratio, domain: g.domain },
-                            geometry: null,
-                          })),
-                        };
-                        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-                        const a = document.createElement('a');
-                        a.href = URL.createObjectURL(blob);
-                        a.download = `equity-data-${resolvedZip || 'nebraska'}.geojson`;
-                        a.click();
-                      }}
+                      onClick={() => void handleExportGeojson()}
+                      disabled={exportingGeojson}
                       style={{
                         padding: '8px 16px',
                         fontSize: '13px',
                         fontWeight: 700,
-                        background: '#1B6B2B',
+                        background: exportingGeojson ? '#71767A' : '#1B6B2B',
                         color: '#fff',
                         border: 'none',
                         borderRadius: '4px',
-                        cursor: 'pointer',
+                        cursor: exportingGeojson ? 'not-allowed' : 'pointer',
                         fontFamily: 'inherit',
                       }}
                     >
-                      ⬇ Export GeoJSON
+                      {exportingGeojson ? 'Exporting…' : '⬇ Export GeoJSON'}
                     </button>
                   )}
                 </div>
