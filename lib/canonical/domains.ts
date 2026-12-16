@@ -126,3 +126,53 @@ export function getDomainCatalog(): DomainCatalogEntry[] {
   }
   return [...catalog.values()];
 }
+
+// ─── UI-filter alias table (results-client.tsx vs search-sidebar.tsx) ───────
+//
+// A DIFFERENT concern from ALIAS_MAP/resolveDomainAlias() above, kept as a
+// separate table rather than merged into it. ALIAS_MAP resolves to
+// domains_meta.json's catalog key; this one resolves ALL_DATA_FILES' file
+// tags and search-sidebar.tsx's filter checkbox values to the same slug in
+// their OWN shared vocabulary, which is not always domains_meta.json's
+// vocabulary (e.g. 'population' here, which has no domains_meta.json entry
+// at all — see EXTRA_CATALOG_ENTRIES above).
+//
+// Critically, 'workforce' needs the OPPOSITE resolution in the two tables:
+// ALL_DATA_FILES tags one file literally 'workforce' (short form), and
+// search-sidebar.tsx's filter checkbox for it also sends 'workforce' — they
+// already match with no alias needed. resolveDomainAlias('workforce')
+// intentionally resolves UP to 'workforce_development' for the catalog use
+// case; doing the same here would break the one case that already works.
+// Verified directly against results-client.tsx's own local
+// DOMAIN_SLUG_ALIASES/DOMAIN_ALIAS_REVERSE tables (commit 434f3d9) rather
+// than guessed — this mirrors that table's structure and values exactly,
+// keyed the same way (canonical slug -> old/data-layer slugs it covers).
+// criminal_justice/social_justice deliberately excluded: domains_meta.json
+// lists them as two distinct rows with distinct url_slugs, not an alias
+// pair.
+const UI_FILTER_ALIASES: Record<string, string[]> = {
+  civic_engagement: ['civic'],
+  housing_infrastructure: ['housing', 'infrastructure'],
+  demographics: ['population'],
+  environmental_health: ['environment'],
+  economics: ['qwi', 'employment', 'labor'],
+  health: ['chr', 'county_health', 'chr_health', 'acs_health'],
+};
+
+const UI_FILTER_ALIAS_REVERSE: Record<string, string> = (() => {
+  const out: Record<string, string> = {};
+  for (const [canonical, legacySlugs] of Object.entries(UI_FILTER_ALIASES)) {
+    for (const legacy of legacySlugs) out[legacy] = canonical;
+  }
+  return out;
+})();
+
+/**
+ * Normalizes a results-client.tsx file tag or a search-sidebar.tsx filter
+ * value to the UI-filter vocabulary's own canonical slug, so either side's
+ * spelling compares equal regardless of which form it started in. Not the
+ * same vocabulary as resolveDomainAlias() — see the comment above.
+ */
+export function resolveUiFilterSlug(slug: string): string {
+  return UI_FILTER_ALIAS_REVERSE[slug] ?? slug;
+}

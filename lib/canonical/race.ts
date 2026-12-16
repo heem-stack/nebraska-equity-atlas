@@ -103,8 +103,15 @@ const LABEL_MAP: Record<string, CanonicalRace> = {
   'all races': 'all',
   all: 'all',
   total: 'all',
+  // Bare short forms seen in budget_state_appropriations.json's `race` field
+  // (flagged by interpretability-audit: 'multi' wasn't recognized by either
+  // table, only the full word 'multiracial'/'two or more races' was).
+  // 'other' had the same gap, found while verifying — the value 'other' was
+  // only ever a LABEL_MAP *target*, never a recognized bare key itself.
+  multi: 'multiracial',
   'some other race alone': 'other',
   'unknown/not reported': 'other',
+  other: 'other',
   poc: 'people_of_color',
   'people of color': 'people_of_color',
 };
