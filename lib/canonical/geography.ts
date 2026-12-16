@@ -64,6 +64,19 @@ export function classifyGeoLevel(row: {
 export function normalizeGeoId(rawId: string | number | null | undefined, level: GeoLevel): string {
   if (rawId == null) return '';
   const code = String(rawId).trim();
+
+  // Non-numeric ids (e.g. city-level rows encoded as "City:Omaha", "City:Grand Island") are
+  // never composite FIPS codes, however long -- the length/slicing logic below assumes a
+  // purely numeric string. Without this check, a name like "City:Bellevue" (> 11 chars) hit
+  // the 'place' branch's positional code.slice(-7) and came out as "ellevue": confirmed to
+  // corrupt 77 of 115 real city ids before this fix (geo_indicators_city.json / _supplemental),
+  // worse than the blank geography_id it replaced. Strip the known "City:" prefix and return
+  // the real name unsliced; a future, differently-prefixed non-numeric id falls through to the
+  // plain `code` return below rather than being guessed at.
+  if (!/^\d+$/.test(code)) {
+    return code.replace(/^City:/i, '');
+  }
+
   if (code.length <= 11) return code; // already minimal (state/county/zcta/tract-length)
 
   switch (level) {
