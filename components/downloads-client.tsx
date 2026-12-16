@@ -2,6 +2,8 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { getDomainLabel } from '@/lib/canonical/domains';
+import { normalizeRace } from '@/lib/canonical/race';
+import { resolveGeo, type GeoLevel } from '@/lib/canonical/geography';
 
 type RawRow = {
   indicator?: string;
@@ -13,6 +15,10 @@ type RawRow = {
   race_label?: string;
   race_group?: string;
   geo_code_long?: string;
+  geography_id?: string;
+  geo_id?: string;
+  geo_type?: string;
+  geography_level?: string;
   value?: number | string | null;
   domain?: string;
 };
@@ -37,30 +43,36 @@ type ExportRow = {
   year: number;
 };
 
-// D1: Race group definitions with label matching
-// Handles: display labels (e.g. "Black or African American", "White, non-Hispanic"),
-//          lowercase slugs (e.g. "black"), and numeric/string codes (e.g. 2, "02", "2")
+// Race group definitions. Matching is delegated to lib/canonical/race.ts's normalizeRace(),
+// the single table covering every numeric code and the ~38 raw label variants found across
+// this app's data files -- replaces this file's own narrower, independently-maintained regex
+// set, which silently excluded any label variant it hadn't been taught (undercounting race
+// coverage in any export where the user deselects even one race checkbox). The raw string here
+// is passed as code/label/group simultaneously since this file's own fallback chain
+// (raceth_label ?? race_label ?? raceth ?? race_code ?? race_group) already flattened whichever
+// field it came from into one string -- normalizeRace() checks its code table first, then its
+// label table, so passing the same value for all three resolves correctly regardless of origin.
+function matchRace(r: string, race: ReturnType<typeof normalizeRace>['race']): boolean {
+  return normalizeRace({ code: r, label: r, group: r }).race === race;
+}
+
 const RACE_GROUPS = [
   { code: 'Black', label: 'Black/African American',
-    match: (r: string) => /\bblack\b|^02$|^2$/i.test(r.trim()) },
+    match: (r: string) => matchRace(r, 'black') },
   { code: 'White', label: 'White (Non-Hispanic)',
-    match: (r: string) => /^white\b|^wnh$|^01$|^1$/i.test(r.trim()) },
+    match: (r: string) => matchRace(r, 'white') },
   { code: 'Hispanic', label: 'Hispanic/Latino',
-    match: (r: string) => {
-      const t = r.trim();
-      if (/\bnon.?hispanic/i.test(t)) return false;
-      return /\bhispanic\b|\blatino\b|^03$|^3$/i.test(t);
-    }},
+    match: (r: string) => matchRace(r, 'hispanic') },
   { code: 'Asian', label: 'Asian',
-    match: (r: string) => /^asian\b|^04$|^4$/i.test(r.trim()) },
+    match: (r: string) => matchRace(r, 'asian') },
   { code: 'AIAN', label: 'AIAN',
-    match: (r: string) => /\baian\b|\bamerican\s+indian\b|^05$|^5$/i.test(r.trim()) },
+    match: (r: string) => matchRace(r, 'aian') },
   { code: 'NHPI', label: 'NHPI',
-    match: (r: string) => /\bnhpi\b|\bnative\s+hawaiian\b|\bpacific\s+islander\b|^06$|^6$/i.test(r.trim()) },
+    match: (r: string) => matchRace(r, 'nhpi') },
   { code: 'Multiracial', label: 'Multiracial',
-    match: (r: string) => /\bmultiracial\b|\btwo\s+or\s+more\b|^07$|^7$/i.test(r.trim()) },
+    match: (r: string) => matchRace(r, 'multiracial') },
   { code: 'Total', label: 'NE State Avg',
-    match: (r: string) => r.trim() === '' || /^total$|^all\s*races$|^ne$|\bstate\s*avg\b|^00$|^0$/i.test(r.trim()) },
+    match: (r: string) => r.trim() === '' || matchRace(r, 'all') },
 ] as const;
 
 // D2: Nebraska 93 counties with FIPS codes for county dropdown
@@ -123,7 +135,9 @@ function extractYear(vintage: string | undefined): string {
   return `${matches[0]}–${matches[matches.length - 1]}`;
 }
 
-// D2: Geography file classification
+// D2: Geography file classification -- used only to pick which files to FETCH (an
+// optimization), never to decide which ROWS are included; that's classifyGeoLevel()'s job
+// now, applied per-row below, since several files mix multiple geo levels under one filename.
 function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city' {
   if (path.includes('zcta')) return 'zip';
   if (path.includes('county')) return 'county';
@@ -131,6 +145,15 @@ function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city'
   if (path.includes('city')) return 'city';
   return 'state';
 }
+
+// Maps this page's geography-filter UI values to lib/canonical/geography.ts's GeoLevel.
+const GEO_FILTER_TO_LEVEL: Record<'state' | 'county' | 'zip' | 'qct' | 'city', GeoLevel> = {
+  state: 'state',
+  county: 'county',
+  zip: 'zcta',
+  qct: 'tract',
+  city: 'place',
+};
 
 // DL-9: Files containing geo-specific data not listed in downloads_meta.json domainFiles
 const GEO_SUPPLEMENTAL_FILES: Partial<Record<'state' | 'county' | 'zip' | 'qct' | 'city', string[]>> = {
@@ -174,58 +197,23 @@ const COUNTY_CENTROIDS: Record<string, [number, number]> = {
   '31181': [-98.509, 40.179], '31183': [-98.521, 41.914], '31185': [-97.598, 40.871],
 };
 
-// Fixed domain per file
-const FILE_DOMAIN_MAP: Record<string, string> = {
-  '/data/geo_indicators_housing.json': 'housing',
-  '/data/geo_indicators_education.json': 'education',
-  '/data/geo_indicators_other.json': 'other',
-  '/data/geo_indicators_economics__employment.json': 'economics',
-  '/data/geo_indicators_economics__wages_median.json': 'economics',
-  '/data/geo_indicators_economics__business_revenue.json': 'economics',
-  '/data/geo_indicators_economics__job_growth.json': 'economics',
-  '/data/geo_indicators_economics__occupational_segregation.json': 'economics',
-  '/data/geo_indicators_economics__wages_15_hr_min.json': 'economics',
-  '/data/geo_indicators_zcta.json': 'zcta',
-  '/data/geo_indicators_zcta_economics.json': 'zcta',
-  '/data/geo_indicators_zcta_housing.json': 'zcta',
-  '/data/geo_indicators_zcta_indicators.json': 'zcta',
-  '/data/geo_indicators_social_justice.json': 'social_justice',
-  '/data/geo_indicators_health_expanded.json': 'health',
-  '/data/geo_indicators_education_kidscount.json': 'education',
-  '/data/geo_indicators_criminal_justice.json': 'criminal_justice',
-  '/data/geo_indicators_economics__full_coverage.json': 'economics',
-  '/data/geo_indicators_housing_expanded.json': 'housing',
-  '/data/geo_indicators_education_expanded.json': 'education',
-  '/data/geo_indicators_economics__unbanked_households.json': 'economics',
-  '/data/geo_indicators_economics__snap_takeup.json': 'economics',
-  '/data/geo_indicators_economics__quarterly_earnings_qwi.json': 'economics',
-  '/data/geo_indicators_demographics_part1.json': 'demographics',
-  '/data/geo_indicators_demographics_part2.json': 'demographics',
-  '/data/geo_indicators_demographics_part3.json': 'demographics',
-  '/data/geo_indicators_social_justice_jj2025.json': 'social_justice',
-  '/data/geo_indicators_health_wonder_mortality.json': 'health',
-  '/data/geo_indicators_health_brfss.json': 'health',
-  '/data/geo_indicators_economics_commute_disability.json': 'economics',
-  // BUG-DL1: files present on disk and in results-client but previously missing from downloads
-  '/data/geo_indicators_zcta_income_allrace.json': 'economics',
-  '/data/geo_indicators_health_nchs_mortality.json': 'health',
-  '/data/geo_indicators_workforce.json': 'workforce',
-  '/data/geo_indicators_workforce_allrace.json': 'workforce',
-  '/data/geo_indicators_demographics_canonical.json': 'demographics',
-  '/data/geo_indicators_social_services_allrace.json': 'social_services',
-  '/data/geo_indicators_justice_canonical.json': 'social_justice',
-  '/data/geo_indicators_zcta_comprehensive.json': 'zcta',
-  '/data/geo_indicators_health_cdc_expanded.json': 'health',
-  '/data/geo_indicators_civic.json': 'civic',
-  '/data/geo_indicators_county_allrace.json': 'other',
-  '/data/geo_indicators_city.json': 'other',
-  '/data/geo_indicators_city_supplemental.json': 'other',
-  '/data/geo_indicators_acs_allrace_zcta.json': 'economics',
-  '/data/geo_indicators_economics__wages_$15_hr.json': 'economics',
-  '/data/geo_indicators_tract.json': 'other',
-};
+// Domain-per-file used to be a second, independently hand-maintained map (FILE_DOMAIN_MAP)
+// that drifted from domainFiles (the catalog's own file list) for years -- e.g. 100% of
+// Infrastructure/Environmental Health, 53%/44%/41% of Education/Health/Economics, and 33% of
+// ZCTA's wired files had no entry (or a wrong one) and silently exported zero rows despite the
+// catalog claiming they existed. Fixed by deriving the file->domain lookup from domainFiles
+// itself at render time (buildFileToDomain(), below) so there is only ONE list to maintain --
+// the same "stop maintaining two things that must agree" fix used for domainBreakdown earlier.
+// Verified zero files are wired under more than one domain, so this reverse lookup is unambiguous.
+function buildFileToDomain(domainFiles: Record<string, string[]>): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const [domain, files] of Object.entries(domainFiles)) {
+    for (const f of files) map[f] = domain;
+  }
+  return map;
+}
 
-function getRowDomain(file: string, indicatorId: string, row?: RawRow): string {
+function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined, fileToDomain: Record<string, string>): string {
   if (file === '/data/geo_indicators_health.json') {
     if (indicatorId.startsWith('nea_housing_precarity')) return 'housing';
     if (indicatorId.startsWith('nea_poverty')) return 'social_justice';
@@ -233,25 +221,30 @@ function getRowDomain(file: string, indicatorId: string, row?: RawRow): string {
     return 'health';
   }
   // canonical_extended_allrace.json mixes multiple domains in one file (health, social_justice,
-  // education, economics, population, housing, civic, demographics) -- a single FILE_DOMAIN_MAP
-  // entry can't classify it correctly. It's the only real source for `population`-domain data
+  // education, economics, population, housing, civic, demographics) -- a single file->domain
+  // lookup can't classify it correctly. It's the only real source for `population`-domain data
   // (no dedicated geo_indicators_population*.json exists), so trust the row's own `domain`
   // field here rather than the file-level map, which doesn't apply to this file.
   if (file === '/data/canonical_extended_allrace.json' && row?.domain) {
     return row.domain;
   }
-  return FILE_DOMAIN_MAP[file] ?? 'other';
+  return fileToDomain[file] ?? 'other';
 }
 
 function mapRaw(raw: RawRow, domain: string): ExportRow {
   const id = raw.indicator_id ?? raw.indicator ?? '';
   const yr = typeof raw.year === 'string' ? parseInt(raw.year, 10) : (raw.year ?? 0);
   const rawVal = typeof raw.value === 'string' ? parseFloat(raw.value) : raw.value;
+  // Was raw.geo_code_long ?? '' only -- some fetched files (e.g. canonical_extended_allrace.json,
+  // used for population exports) use `geography_id` instead, so rows from those files exported
+  // with a blank geography_id -- confirmed live via a real production export (population rows
+  // all showed geography_id: "" despite the source having geography_id: "NE" on every row).
+  const resolved = resolveGeo(raw);
   return {
     indicator_id: id,
     indicator_name: formatLabel(id),
     domain,
-    geography_id: raw.geo_code_long ?? '',
+    geography_id: resolved.id,
     race_group: (() => { const v = raw.raceth_label ?? raw.race_label ?? raw.raceth ?? raw.race_code ?? raw.race_group; return v != null ? String(v) : ''; })(),
     value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
@@ -460,6 +453,11 @@ export default function DownloadsClient() {
     [filtered],
   );
 
+  const fileToDomain = useMemo(
+    () => (meta ? buildFileToDomain(meta.domainFiles) : {}),
+    [meta],
+  );
+
   function toggleRace(code: string) {
     setSelectedRaces(prev =>
       prev.includes(code) ? prev.filter(c => c !== code) : [...prev, code]
@@ -499,10 +497,26 @@ export default function DownloadsClient() {
       for (const { file, rows } of results) {
         for (const row of rows) {
           const id = row.indicator_id ?? row.indicator ?? '';
-          const domain = getRowDomain(file, id, row);
+          const domain = getRowDomain(file, id, row, fileToDomain);
           if (activeDomain !== 'all' && domain !== activeDomain) continue;
-          // D2: filter by specific geo_id if provided
-          if (geoId && row.geo_code_long && !String(row.geo_code_long).startsWith(geoId)) continue;
+          // Row-level geography safety check: classifyFile() picks files by filename, but
+          // several files are schema-mixed across geo levels (national/state/CBSA/county/ZCTA
+          // rows all in one file) -- a file classified "state" can still contain mostly non-
+          // state rows. This confirms each row's OWN geo_type/geography_level actually matches
+          // the requested level before including it. Rows with no determinable level
+          // (classifyGeoLevel/resolveGeo return undefined for anything unrecognized) are passed
+          // through rather than dropped, so this only tightens accuracy, never silently removes
+          // previously-included data.
+          const resolvedRow = resolveGeo(row);
+          if (resolvedRow.level !== undefined && resolvedRow.level !== GEO_FILTER_TO_LEVEL[geoFilter]) continue;
+          // D2: filter by specific geo_id if provided -- normalize both sides so a composite
+          // geo_code_long ("4000000000031055") correctly matches a plain 5-digit FIPS ("31055")
+          // instead of failing a raw .startsWith() comparison. Falls back to the raw id when the
+          // level can't be determined, rather than guessing a level to normalize against.
+          if (geoId) {
+            const comparableId = resolvedRow.level !== undefined ? resolvedRow.id : (row.geo_code_long ?? row.geography_id ?? row.geo_id ?? '');
+            if (comparableId !== geoId) continue;
+          }
           exportRows.push(mapRaw(row, domain));
         }
       }
