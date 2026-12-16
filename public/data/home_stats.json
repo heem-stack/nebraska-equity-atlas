@@ -111,7 +111,7 @@
     },
     {
       "indicator_id": "acs_homeownership_rate",
-      "domain": "economics",
+      "domain": "housing",
       "label": "Homeownership Rate",
       "unit": "percent_0_100",
       "black": 30.39,
