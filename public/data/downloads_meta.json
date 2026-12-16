@@ -1,16 +1,16 @@
 {
-  "totalRows": 359971,
-  "totalIndicators": 523,
+  "totalRows": 361350,
+  "totalIndicators": 531,
   "totalDomains": 14,
   "domainBreakdown": {
     "education": 29018,
-    "housing": 10361,
-    "economics": 67575,
+    "housing": 10732,
+    "economics": 68213,
     "demographics": 162958,
     "zcta": 59215,
-    "health": 12750,
+    "health": 12832,
     "environmental_health": 1374,
-    "other": 7167,
+    "other": 7455,
     "civic": 628,
     "social_justice": 1066,
     "social_services": 2557,
@@ -4726,6 +4726,78 @@
       "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
       "source": "Nebraska Equity Atlas",
       "rowCount": 2628
+    },
+    {
+      "id": "nea_health_chr_average_grade_performance",
+      "domain": "health",
+      "name": "Average Grade Performance",
+      "description": "Average Grade Performance Ã¢â‚¬â€ County Health Rankings 2024",
+      "vintage": "County Health Rankings 2024",
+      "source": "Robert Wood Johnson / County Health Rankings",
+      "rowCount": 10
+    },
+    {
+      "id": "nea_health_chr_children_in_poverty",
+      "domain": "health",
+      "name": "Children In Poverty",
+      "description": "Children In Poverty Ã¢â‚¬â€ County Health Rankings 2024",
+      "vintage": "County Health Rankings 2024",
+      "source": "Robert Wood Johnson / County Health Rankings",
+      "rowCount": 24
+    },
+    {
+      "id": "nea_health_chr_household_income",
+      "domain": "health",
+      "name": "Household Income",
+      "description": "Household Income Ã¢â‚¬â€ County Health Rankings 2024",
+      "vintage": "County Health Rankings 2024",
+      "source": "Robert Wood Johnson / County Health Rankings",
+      "rowCount": 20
+    },
+    {
+      "id": "nea_health_chr_lbw",
+      "domain": "health",
+      "name": "Lbw",
+      "description": "Lbw Ã¢â‚¬â€ County Health Rankings 2024",
+      "vintage": "County Health Rankings 2024",
+      "source": "Robert Wood Johnson / County Health Rankings",
+      "rowCount": 12
+    },
+    {
+      "id": "nea_homeownership_20230207",
+      "domain": "housing",
+      "name": "Homeownership 20230207",
+      "description": "Homeownership 20230207 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 371
+    },
+    {
+      "id": "nea_life_expectancy_20221216",
+      "domain": "health",
+      "name": "Life Expectancy 20221216",
+      "description": "Life Expectancy 20221216 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 16
+    },
+    {
+      "id": "nea_neighborhood_poverty_20230105",
+      "domain": "other",
+      "name": "Neighborhood Poverty 20230105",
+      "description": "Neighborhood Poverty 20230105 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 288
+    },
+    {
+      "id": "unemployment_rate",
+      "domain": "economics",
+      "name": "Unemployment Rate",
+      "description": "Unemployment Rate Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 638
     }
   ],
   "domainFiles": {
