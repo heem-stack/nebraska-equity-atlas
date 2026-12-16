@@ -8,6 +8,7 @@ import {
 import MapLegend, { type MapLegendStop } from '@/components/map-legend';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { getRaceLabel } from '@/lib/canonical/race';
+import { getDomainLabel } from '@/lib/canonical/domains';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -85,16 +86,33 @@ const RACE_GROUPS = [
 
 type RaceValue = typeof RACE_GROUPS[number]['value'];
 
+// Labels come from lib/canonical/domains.ts's getDomainLabel() (the same
+// source Downloads uses) rather than a second hand-typed copy, except for two
+// confirmed mismatches: getDomainLabel('workforce') resolves through that
+// module's indicator-coverage alias ('workforce' -> 'workforce_development')
+// to "Workforce Development", not Budget's established "Workforce"; and
+// getDomainLabel('child_family_welfare') title-cases to "Child Family
+// Welfare" with no ampersand. Both are confirmed here, not guessed, so a
+// blind repoint doesn't silently change either visible label.
+const DOMAIN_LABEL_OVERRIDES: Record<string, string> = {
+  workforce: 'Workforce',
+  child_family_welfare: 'Child & Family Welfare',
+};
+
+function resolveDomainLabel(d: string): string {
+  return DOMAIN_LABEL_OVERRIDES[d] ?? getDomainLabel(d);
+}
+
 const DOMAINS = [
-  { value: 'health',              label: 'Health' },
-  { value: 'education',           label: 'Education' },
-  { value: 'infrastructure',      label: 'Infrastructure' },
-  { value: 'criminal_justice',    label: 'Criminal Justice' },
-  { value: 'social_services',     label: 'Social Services' },
-  { value: 'child_family_welfare',label: 'Child & Family Welfare' },
-  { value: 'workforce',           label: 'Workforce' },
-  { value: 'housing',             label: 'Housing' },
-  { value: 'other',               label: 'Other' },
+  { value: 'health',              label: resolveDomainLabel('health') },
+  { value: 'education',           label: resolveDomainLabel('education') },
+  { value: 'infrastructure',      label: resolveDomainLabel('infrastructure') },
+  { value: 'criminal_justice',    label: resolveDomainLabel('criminal_justice') },
+  { value: 'social_services',     label: resolveDomainLabel('social_services') },
+  { value: 'child_family_welfare',label: resolveDomainLabel('child_family_welfare') },
+  { value: 'workforce',           label: resolveDomainLabel('workforce') },
+  { value: 'housing',             label: resolveDomainLabel('housing') },
+  { value: 'other',               label: resolveDomainLabel('other') },
 ];
 
 const DOMAIN_COLORS: Record<string, string> = {
@@ -188,7 +206,7 @@ function classifyRR(rr: number, domain?: string): { label: string; color: string
 }
 
 function domainLabel(d: string): string {
-  return DOMAINS.find(x => x.value === d)?.label ?? d;
+  return resolveDomainLabel(d);
 }
 
 // ─── Choropleth Sub-Component ─────────────────────────────────────────────────
