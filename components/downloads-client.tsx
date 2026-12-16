@@ -13,6 +13,7 @@ type RawRow = {
   race_group?: string;
   geo_code_long?: string;
   value?: number | string | null;
+  domain?: string;
 };
 
 type IndicatorMeta = { id: string; domain: string; rowCount: number; name?: string; description?: string; vintage?: string; source?: string; data_year?: number | string };
@@ -223,12 +224,20 @@ const FILE_DOMAIN_MAP: Record<string, string> = {
   '/data/geo_indicators_tract.json': 'other',
 };
 
-function getRowDomain(file: string, indicatorId: string): string {
+function getRowDomain(file: string, indicatorId: string, row?: RawRow): string {
   if (file === '/data/geo_indicators_health.json') {
     if (indicatorId.startsWith('nea_housing_precarity')) return 'housing';
     if (indicatorId.startsWith('nea_poverty')) return 'social_justice';
     if (indicatorId.startsWith('nea_working_poor')) return 'economics';
     return 'health';
+  }
+  // canonical_extended_allrace.json mixes multiple domains in one file (health, social_justice,
+  // education, economics, population, housing, civic, demographics) -- a single FILE_DOMAIN_MAP
+  // entry can't classify it correctly. It's the only real source for `population`-domain data
+  // (no dedicated geo_indicators_population*.json exists), so trust the row's own `domain`
+  // field here rather than the file-level map, which doesn't apply to this file.
+  if (file === '/data/canonical_extended_allrace.json' && row?.domain) {
+    return row.domain;
   }
   return FILE_DOMAIN_MAP[file] ?? 'other';
 }
@@ -493,7 +502,7 @@ export default function DownloadsClient() {
       for (const { file, rows } of results) {
         for (const row of rows) {
           const id = row.indicator_id ?? row.indicator ?? '';
-          const domain = getRowDomain(file, id);
+          const domain = getRowDomain(file, id, row);
           if (activeDomain !== 'all' && domain !== activeDomain) continue;
           // D2: filter by specific geo_id if provided
           if (geoId && row.geo_code_long && !String(row.geo_code_long).startsWith(geoId)) continue;
