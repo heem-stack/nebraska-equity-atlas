@@ -48,25 +48,30 @@ function formatValue(value: number | null, unit: string): string {
   return Math.round(value).toLocaleString();
 }
 
+// Indicators where a LOWER rate is the disparity (homeownership, income) — the opposite
+// of poverty/unemployment/uninsured, which also use unit 'percent_0_100' but where a
+// HIGHER rate is the disparity. Direction must key off indicator_id, not unit: unit alone
+// can't distinguish acs_homeownership_rate (percent_0_100, inverted) from acs_poverty_rate
+// (percent_0_100, not inverted).
+const INVERTED_INDICATORS = ['acs_homeownership_rate', 'acs_median_household_income'];
+
 /** Color a bar by rate ratio vs state avg. */
-function rrColor(rr: number | null, unit: string): string {
+function rrColor(rr: number | null, unit: string, indicatorId?: string): string {
   if (rr == null) return '#ccc';
-  // For homeownership / income: lower rr = worse for minority groups (inverted)
-  const invertedMetrics = ['acs_homeownership_rate', 'acs_median_household_income'];
-  const isGoodHigh = rr >= 1;
-  if (unit === 'percent_0_100') {
-    // higher rate = higher disparity for poverty/unemployment/uninsured
-    if (rr >= 2.0) return '#b50909';
-    if (rr >= 1.5) return '#d54309';
-    if (rr >= 1.1) return '#e5a000';
-    if (rr <= 0.5) return '#1b4f72';
+  const isInverted = indicatorId != null && INVERTED_INDICATORS.includes(indicatorId);
+  if (isInverted) {
+    // income / homeownership — lower is worse
+    if (rr <= 0.5) return '#b50909';
+    if (rr <= 0.75) return '#d54309';
+    if (rr <= 0.9) return '#e5a000';
+    if (rr >= 1.1) return '#00a91c';
     return '#6b7280';
   }
-  // income / homeownership — lower is worse
-  if (rr <= 0.5) return '#b50909';
-  if (rr <= 0.75) return '#d54309';
-  if (rr <= 0.9) return '#e5a000';
-  if (rr >= 1.1) return '#00a91c';
+  // higher rate = higher disparity for poverty/unemployment/uninsured
+  if (rr >= 2.0) return '#b50909';
+  if (rr >= 1.5) return '#d54309';
+  if (rr >= 1.1) return '#e5a000';
+  if (rr <= 0.5) return '#1b4f72';
   return '#6b7280';
 }
 
@@ -105,7 +110,7 @@ function RaceBarChart({ indicator }: { indicator: HeadlineIndicator }) {
       {entries.map(e => {
         const pct = maxVal > 0 ? Math.min(100, ((e.rate ?? 0) / maxVal) * 100) : 0;
         const isRef = e.key === 'ne_state_avg';
-        const barColor = isRef ? '#5c616b' : rrColor(e.rr, unit);
+        const barColor = isRef ? '#5c616b' : rrColor(e.rr, unit, indicator.indicator_id);
 
         return (
           <div

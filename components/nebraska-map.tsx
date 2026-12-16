@@ -23,10 +23,20 @@ type IndicatorRow = {
   value: number | null;
 };
 
+const ZIP_GAP_STOPS: { value: number; color: string }[] = [
+  { value: 0, color: '#dbeafe' },
+  { value: 25, color: '#fef9c3' },
+  { value: 50, color: '#fed7aa' },
+  { value: 75, color: '#fecaca' },
+  { value: 100, color: '#dc2626' },
+];
+const ZIP_NO_DATA_COLOR = '#e5e5e5';
+
 export default function NebraskaMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const [hoveredCounty, setHoveredCounty] = useState<string | null>(null);
+  const [hoveredCounty, setHoveredCounty] = useState<{ name: string; rate: number | null } | null>(null);
+  const [hoveredZip, setHoveredZip] = useState<{ zcta: string; gap: number | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -120,19 +130,13 @@ export default function NebraskaMap() {
             source: 'nebraska-zips',
             paint: {
               'fill-color': [
-                'interpolate',
-                ['linear'],
-                ['coalesce', ['get', 'equityGap'], 0],
-                0,
-                '#dbeafe',
-                25,
-                '#fef9c3',
-                50,
-                '#fed7aa',
-                75,
-                '#fecaca',
-                100,
-                '#dc2626',
+                'case',
+                ['==', ['get', 'equityGap'], null],
+                ZIP_NO_DATA_COLOR,
+                [
+                  'interpolate', ['linear'], ['get', 'equityGap'],
+                  ...ZIP_GAP_STOPS.flatMap((s) => [s.value, s.color]),
+                ],
               ],
               'fill-opacity': 0.55,
             },
@@ -219,12 +223,20 @@ export default function NebraskaMap() {
             }
           });
 
-          map.on('mouseenter', 'zip-fill', () => {
-            if (map) map.getCanvas().style.cursor = 'pointer';
+          map.on('mousemove', 'zip-fill', (e) => {
+            if (!map || !e.features?.length) return;
+            const feature = e.features[0];
+            const zcta = feature.properties?.ZCTA5CE20 ?? feature.properties?.ZCTA5 ?? null;
+            if (zcta) {
+              setHoveredZip({ zcta, gap: feature.properties?.equityGap ?? null });
+            }
+            map.getCanvas().style.cursor = 'pointer';
           });
 
           map.on('mouseleave', 'zip-fill', () => {
-            if (map) map.getCanvas().style.cursor = '';
+            if (!map) return;
+            setHoveredZip(null);
+            map.getCanvas().style.cursor = '';
           });
 
           let hoveredId: string | number | null = null;
@@ -239,7 +251,10 @@ export default function NebraskaMap() {
             if (hoveredId !== null) {
               map.setFeatureState({ source: 'counties', id: hoveredId }, { hovered: true });
             }
-            setHoveredCounty(feature.properties?.NAMELSAD ?? null);
+            const name = feature.properties?.NAMELSAD ?? null;
+            if (name) {
+              setHoveredCounty({ name, rate: feature.properties?.povertyRate ?? null });
+            }
             map.getCanvas().style.cursor = 'pointer';
           });
 
@@ -277,7 +292,7 @@ export default function NebraskaMap() {
   return (
     <div className="nebraska-map-wrapper" style={{ position: 'relative' }}>
       <div ref={containerRef} style={{ width: '100%', height: '420px', borderRadius: '4px' }} />
-      {hoveredCounty && (
+      {(hoveredZip || hoveredCounty) && (
         <div
           style={{
             position: 'absolute',
@@ -292,10 +307,12 @@ export default function NebraskaMap() {
             pointerEvents: 'none',
           }}
         >
-          {hoveredCounty}
+          {hoveredZip
+            ? `ZIP ${hoveredZip.zcta} — equity gap score ${hoveredZip.gap != null ? hoveredZip.gap : 'no data'}`
+            : `${hoveredCounty!.name}${hoveredCounty!.rate != null ? ` — ${hoveredCounty!.rate.toFixed(1)}% poverty` : ' — no data'}`}
         </div>
       )}
-      {/* Choropleth legend — poverty rate */}
+      {/* Choropleth legends */}
       <div
         style={{
           position: 'absolute',
@@ -323,6 +340,17 @@ export default function NebraskaMap() {
             <span>{label}</span>
           </div>
         ))}
+        <div style={{ fontWeight: 700, margin: '0.5rem 0 0.25rem' }}>ZIP Equity Gap Score</div>
+        {ZIP_GAP_STOPS.map(({ color, value }) => (
+          <div key={value} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
+            <span>{value}</span>
+          </div>
+        ))}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <span style={{ display: 'inline-block', width: 14, height: 14, background: ZIP_NO_DATA_COLOR, border: '1px solid #aaa', borderRadius: 2 }} />
+          <span>No data</span>
+        </div>
       </div>
     </div>
   );

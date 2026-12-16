@@ -266,7 +266,7 @@ export default function Home() {
         <section style={{ marginTop: '2.5rem' }}>
           <h2>Statewide Snapshot</h2>
           <p style={{ color: '#3d4551', fontSize: '0.95rem', marginBottom: '1rem' }}>
-            Poverty Rate by race group — Nebraska statewide.
+            Key indicators by race group — Nebraska statewide.
           </p>
           <Suspense fallback={null}>
             <RaceBarChart />
