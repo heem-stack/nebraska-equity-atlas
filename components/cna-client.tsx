@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
+import { getRaceLabel } from '@/lib/canonical/race';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -89,6 +90,22 @@ interface BPRSIndicator {
   rateRatio?: number;
 }
 
+// home_stats.json's indicator_ids use a different naming scheme than
+// hp2030_benchmarks.json's keys for the same underlying metrics (e.g.
+// "acs_poverty_rate" vs "economics.acs_ne_poverty_rate_black_vs_white_2023").
+// Without this map the lookup in buildIndicatorList() matches nothing at
+// all — confirmed 0/20 hp2030 keys match a home_stats.json id directly as
+// of 2026-12-16 — so every indicator shows "no data" and autoFillLogic()
+// asserts unsupported disparity claims for all of them. Extend this
+// whenever a new HP2030 key's underlying metric already has a
+// home_stats.json id.
+const HP2030_TO_HOMESTATS_ID: Record<string, string> = {
+  'economics.acs_ne_poverty_rate_black_vs_white_2023': 'acs_poverty_rate',
+  'health.acs_ne_uninsured_black_vs_white_nh_2023': 'health.uninsured',
+  'economics.homeownership_2023': 'acs_homeownership_rate',
+  'economics.median_household_income_2023': 'acs_median_household_income',
+};
+
 interface PEARLRow {
   P: boolean;
   E: boolean;
@@ -143,7 +160,7 @@ function buildIndicatorList(
   const indicators: BPRSIndicator[] = [];
   for (const [key, bm] of Object.entries(hp2030)) {
     if (key === '_meta') continue;
-    const headline = rateMap.get(key);
+    const headline = rateMap.get(key) ?? rateMap.get(HP2030_TO_HOMESTATS_ID[key] ?? '');
     indicators.push({
       id: key,
       label: headline?.label ?? labelFromKey(key),
@@ -205,23 +222,8 @@ function pearlPasses(row: PEARLRow) {
 
 // ============= Main component =================================================
 
-const RACE_LABELS_CNA: Record<string, string> = {
-  black: 'Black/African American',
-  white: 'White (non-Hispanic)',
-  hispanic: 'Hispanic/Latino',
-  asian: 'Asian/Pacific Islander',
-  aian: 'American Indian/Alaska Native',
-  nhpi: 'Native Hawaiian/Pacific Islander',
-  multiracial: 'Two or More Races',
-  ne_state_avg: 'Nebraska Average',
-};
-
 export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }: CNAPageProps) {
   const [step, setStep] = useState<StepKey>('setup');
-
-  // Focal/reference race for comparisons
-  const [focalRace, setFocalRace] = useState<string>('black');
-  const [referenceRace, setReferenceRace] = useState<string>('white');
 
   // Setup
   const [orgName, setOrgName] = useState('');
@@ -259,8 +261,16 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     [domainsMeta],
   );
 
-  const fLabel = RACE_LABELS_CNA[focalRace] ?? focalRace;
-  const cLabel = RACE_LABELS_CNA[referenceRace] ?? referenceRace;
+  // Fixed Black/White comparison: home_stats.json's HeadlineIndicator/EquityGapItem
+  // types only carry `black`/`white` fields (no per-race data for other groups), and
+  // currentBlackRate/currentWhiteRate below are read from exactly those two fields.
+  // A user-selectable focal/reference race was previously offered here but had no
+  // effect on which data was shown — it only changed this label text while the
+  // numbers underneath stayed Black/White regardless of selection. Keep the labels
+  // tied to the data that's actually displayed until a real per-race data source is
+  // wired in (see cna-universal-framework-gap-analysis.md).
+  const fLabel = getRaceLabel('black');
+  const cLabel = getRaceLabel('white');
 
   // Compute BPRS score for an indicator
   function getBPRS(ind: BPRSIndicator): number {
@@ -569,22 +579,22 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
           </div>
         </div>
 
-        {/* Race Comparison Selection */}
+        {/* Race Comparison — fixed to Black/White, the only pair the underlying
+            data actually supports (see note at fLabel/cLabel above). */}
         <div style={{ marginTop: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           <div>
             <label style={labelStyle}>Focal Population</label>
-            <select style={inputStyle} value={focalRace} onChange={(e) => setFocalRace(e.target.value)}>
-              {Object.entries(RACE_LABELS_CNA).map(([k, v]) => (
-                <option key={k} value={k}>{v}</option>
-              ))}
+            <select style={inputStyle} value="black" disabled>
+              <option value="black">{fLabel}</option>
             </select>
+            <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
+              Only a Black/White comparison is available in the current dataset.
+            </p>
           </div>
           <div>
             <label style={labelStyle}>Reference Population</label>
-            <select style={inputStyle} value={referenceRace} onChange={(e) => setReferenceRace(e.target.value)}>
-              {Object.entries(RACE_LABELS_CNA).map(([k, v]) => (
-                <option key={k} value={k}>{v}</option>
-              ))}
+            <select style={inputStyle} value="white" disabled>
+              <option value="white">{cLabel}</option>
             </select>
           </div>
         </div>
