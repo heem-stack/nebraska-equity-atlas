@@ -32,9 +32,10 @@ const RACE_CODE_TO_GROUP: Record<string, string> = {
   P: 'nhpi',   NHP: 'nhpi',   NHPI: 'nhpi',
   MUL: 'multiracial', TWO_PLUS: 'multiracial', M: 'multiracial',
   ALL: 'all',  OTHER: 'other', UNKNOWN: 'other',
-  // geo_indicators_justice_canonical.json uses numeric codes '01'–'06'
-  '01': 'black', '02': 'white', '03': 'hispanic',
-  '04': 'asian', '05': 'aian',  '06': 'nhpi',
+  // NOTE: numeric codes '01'-'06' were removed here (2026-12-16) — confirmed dead code (no live
+  // caller ever passes mapRaceCode() a numeric code) and confirmed WRONG direction vs. the
+  // verified-correct table (01=white, 02=black) now in lib/canonical/race.ts::normalizeRace().
+  // Do not re-add a numeric mapping here; use lib/canonical/race.ts instead.
 };
 
 const RACE_LABEL_TO_GROUP: Record<string, string> = {
@@ -256,7 +257,10 @@ const STAGING_PREFIX_TO_DOMAIN: Record<string, string> = {
   nea:              'economics',
   qwi:              'economics',
   // forkD uses dot notation: criminal_justice.*, education.*
-  criminal_justice: 'social_justice',
+  // 2026-12-16: was 'social_justice' — confirmed wrong; criminal_justice and social_justice are
+  // two distinct canonical domains (see lib/canonical/domains.ts), and this mapping hid 76
+  // criminal-justice staging rows from the Criminal Justice domain filter entirely.
+  criminal_justice: 'criminal_justice',
   education:        'education',
   // forkE uses dot notation: demographics.*
   demographics:     'demographics',
@@ -401,42 +405,14 @@ export function getLegislationBills(): Bill[] {
     }));
 }
 
-// ─── SCHEMA-BUG-5: Domain taxonomy normalization ──────────────────────────────
-// canonical_extended domains → human-readable display labels
-export const DOMAIN_DISPLAY: Record<string, string> = {
-  economics:     'Economic Security',
-  education:     'Education',
-  health:        'Health',
-  social_justice:'Criminal Justice',
-  workforce:     'Employment',
-  demographic:   'Demographics',
-  demographics:  'Demographics',
-  infrastructure:'Infrastructure',
-  geographic:    'Geographic',
-  civic:         'Civic',
-  housing:       'Housing',
-};
-
-// wireframe UI label → one or more canonical domain slugs
-export const UI_DOMAIN_TO_CANONICAL: Record<string, string[]> = {
-  'Economic Security': ['economics'],
-  'Education':         ['education'],
-  'Health':            ['health'],
-  // Housing-specific indicators live under the economics domain
-  'Housing':           ['economics'],
-  'Criminal Justice':  ['social_justice'],
-  'Employment':        ['workforce'],
-  'Demographics':      ['demographic'],
-};
-
-export function normalizeDisplayDomain(canonical: string): string {
-  return DOMAIN_DISPLAY[canonical] ?? canonical;
-}
-
-/** Returns all canonical domain slugs that map to a UI display label. */
-export function uiDomainToCanonical(uiLabel: string): string[] {
-  return UI_DOMAIN_TO_CANONICAL[uiLabel] ?? [uiLabel.toLowerCase()];
-}
+// NOTE (2026-12-16): SCHEMA-BUG-5's DOMAIN_DISPLAY / UI_DOMAIN_TO_CANONICAL /
+// normalizeDisplayDomain() / uiDomainToCanonical() were removed here. Confirmed zero importers
+// anywhere in the codebase (dead code), and the mapping was wrong besides (mislabeled
+// social_justice as 'Criminal Justice', reverse-mapped 'Criminal Justice' back to
+// ['social_justice']). Three other correct, live domain-display maps already exist
+// (app/search/page.tsx, components/analyze-client.tsx, lib/indicator-labels.ts); the new
+// lib/canonical/domains.ts::getDomainLabel()/resolveDomainAlias() is the intended long-term
+// replacement for all of them, not a patched version of this block.
 
 // ─── rei_scores.json — Racial Equity Index scores by geography ────────────────
 export type ReiScore = {
