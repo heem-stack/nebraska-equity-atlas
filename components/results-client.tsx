@@ -20,6 +20,7 @@ import {
   computeEquityGapScoreFromRows,
   computeIndexOfDisparity,
   computeRateRatio,
+  computePAR,
   findWorstGroup,
   type HP2030Row,
 } from '@/lib/equity-gap';
@@ -540,6 +541,136 @@ function normalizeGeoCode(code: string): string {
   return code.length > 10 ? code.slice(-5) : code;
 }
 
+/**
+ * 2026-12-16: raw count / universe / sample-size-denominator measures that must never be
+ * treated as a comparable, ratio-able indicator value, even if inferUnit() below manages to
+ * guess a plausible-looking unit for them (it did, for one of these — see below). Confirmed by
+ * direct inspection of public/data/*.json: a sample-size/base-count companion measure sits
+ * alongside a real percentage/rate measure under the SAME indicator_id, and nothing upstream
+ * marks which is which. The symptom: a Nebraska county's "NE State Avg" for the count measure
+ * can be in the hundreds of thousands (a population/sample-size figure) while a single race
+ * group's count is in the single digits — producing rate ratios like 315x labeled "Critical"
+ * for a quantity that was never a rate to begin with.
+ *
+ * Root-cause note: patching inferUnit()'s word-matching (it classified 'U_MEDWAGE_ipums' as
+ * 'usd' purely because the substring "WAGE" appears in it) would only fix that one case and
+ * leave the next naming convention through. The actual fix is to exclude these rows from the
+ * displayable/comparable set entirely, before they ever reach inferUnit(), pivotRows(), or any
+ * ratio math — a sample-size denominator isn't a quantity of interest to compare across race
+ * groups the way a real wage or rate is.
+ *
+ * Confirmed naming conventions in this pipeline's data (not exhaustive — this is a measure-NAME
+ * heuristic, same category of approach as inferUnit() itself, not a semantic guarantee):
+ *   - 'U_' prefix (IPUMS "universe"/sample-size denominator) — e.g. U_MEDWAGE_ipums alongside
+ *     the real MEDWAGE_CURRdlrs_ipums wage measure (nea_wages_median_20221021).
+ *   - 'N_'/'n_' prefix where a parallel 'P_'/'p_' percentage measure exists for the same
+ *     indicator — e.g. n_student_cat alongside p_student_cat_of_total_cat
+ *     (nea_chronic_absenteeism_20250806); N_builtyr_cat1-4 alongside P_builtyr_cat1-4
+ *     (nea_lead_exposure_20251209).
+ *   - 'dif_' (absolute count) prefix where a parallel 'pdif_' (percent) measure exists —
+ *     e.g. dif_pop_comb alongside pdif_pop_comb (nea_population_growth_20230523).
+ * The durable fix belongs in the pipeline (an explicit measure_type/is_denominator tag at
+ * export time, so this UI-side pattern match isn't needed at all) — flagged to pipeline-audit
+ * as a follow-up; this is the UI-side stopgap.
+ */
+/**
+ * 2026-12-16: a second, no-underscore IPUMS naming convention for the exact same
+ * count-vs-percent pair problem as isNonComparableCountMeasure() above (n/N prefix for the raw
+ * weighted count, p/P prefix for the real percentage), verified by PAIRING logic rather than a
+ * bare /^[npNP]/ regex — a bare prefix match would also catch the real percent measures by
+ * their own name (e.g. 'pUNEMP_ipums' itself starts with 'p'), which is exactly backwards.
+ *
+ * Verified against every measure name in public/data/*.json (671 distinct names) by checking,
+ * for each name starting with n/N, whether a plausible percent sibling exists under the same
+ * stem: either (a) replace the leading n/N with p/P (covers nUNEMP_ipums/pUNEMP_ipums,
+ * nHHOWN_ipums/pHHOWN_ipums, etc.), or (b) keep the name whole and prepend p/P (covers the one
+ * irregular case, NMALL_ipums/pNMALL_ipums). This produced exactly these 19 names, confirmed
+ * by sampling real values for every one — each runs in the thousands-to-tens-of-millions
+ * (IPUMS-weighted population counts), while its percent sibling runs 0-1 (or occasionally
+ * 0-100) — and zero false positives against the rest of the corpus.
+ *
+ * This is a verified, static snapshot of the pairing result, not a live runtime pairing check —
+ * doing it live would need the fetch pipeline to merge all files' rows before filtering any one
+ * of them (a larger architectural change than this fix warrants; flagged to pipeline-audit
+ * alongside the other naming-convention findings as the place to solve this permanently, via an
+ * explicit measure_type tag at export time). If a new IPUMS file introduces another such pair,
+ * re-run the same pairing check (strip leading n/N, look for a p/P-prefixed sibling under the
+ * matching stem, keeping the two transformation rules above) against the current corpus and add
+ * the result here.
+ */
+const IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING = new Set([
+  'NMALL_ipums',
+  'Nemp_civ_16pls_ipums',
+  'nAge_ipums',
+  'nBURD_ipums',
+  'nCRDC_schdisc',
+  'nDSCNYUTS_ipums',
+  'nEMP_ipums',
+  'nEduAttain_25to64_ipums',
+  'nHHOWN_ipums',
+  'nUNEMP_ipums',
+  'nVEHICHH_ZERO_ipums',
+  'nWAGE15DLRSPLS_ipums',
+  'nWRKPOV_100_ipums',
+  'nWRKPOV_150_ipums',
+  'nWRKPOV_200_ipums',
+]);
+
+function isNonComparableCountMeasure(measure: string | undefined): boolean {
+  if (!measure) return false;
+  return /^U_|^[Nn]_|^dif_/.test(measure) || IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING.has(measure);
+}
+
+/**
+ * 2026-12-16: real population-share-by-race data, for Levin's Population Attributable Risk
+ * formula (lib/equity-gap.ts's computePAR()). Checked what's actually available before writing
+ * this, per the stats-validation finding that PAR% was using (RR-1)/RR (Excess Fraction) with
+ * no population-share input at all:
+ *   - State level: canonical_extended_allrace.json ships a pre-computed percentage directly,
+ *     indicator_id 'population.race_share_2023' (e.g. Black alone = 4.76% of Nebraska). Used
+ *     as-is (divided by 100 for a proportion).
+ *   - County/ZCTA level: geo_indicators_acs_allrace_county.json /
+ *     geo_indicators_acs_allrace_zcta.json ship raw population COUNTS by race,
+ *     indicator_id 'acs_total_population', for exactly 7 groups: white, black, hispanic,
+ *     asian, aian, nhpi, multiracial — no separate state-average total to divide by, so the
+ *     share is computed here as each group's count over the sum of all 7.
+ *   Caveat, disclosed rather than hidden: Hispanic/Latino is a Census ETHNICITY that overlaps
+ *   with the race categories (a person can be both "White" and "Hispanic"), so summing all 7
+ *   as if they were mutually exclusive double-counts Hispanic individuals who also marked a
+ *   race category, modestly overstating the denominator. This matches how the rest of this
+ *   app already treats "hispanic" as one more parallel race-group bucket (CANONICAL_RACE_ORDER,
+ *   RACE_DISPLAY_LABELS, etc. all do this), so it's not a new inconsistency, but it is still an
+ *   approximation worth knowing about — not a claim of Census-exact demographic math.
+ *   No such file exists below county/ZCTA level in this app's data (tract-level population
+ *   exists but not consistently by the same 7 race groups), so returns null there and PAR%
+ *   should be omitted rather than shown wrong.
+ */
+function computePopulationShareByRace(rows: ExtIndicatorRow[]): Record<string, number> | null {
+  const sharePct = rows.filter(r => r.indicator_id === 'population.race_share_2023' && r.value != null);
+  if (sharePct.length > 0) {
+    const out: Record<string, number> = {};
+    for (const r of sharePct) {
+      if (r.race_group) out[r.race_group] = (r.value as number) / 100;
+    }
+    return out;
+  }
+
+  const popCounts = rows.filter(r => r.indicator_id === 'acs_total_population' && r.value != null);
+  if (popCounts.length > 0) {
+    const byRace: Record<string, number> = {};
+    for (const r of popCounts) {
+      if (r.race_group) byRace[r.race_group] = (byRace[r.race_group] ?? 0) + (r.value as number);
+    }
+    const total = Object.values(byRace).reduce((s, v) => s + v, 0);
+    if (total <= 0) return null;
+    const out: Record<string, number> = {};
+    for (const [race, count] of Object.entries(byRace)) out[race] = count / total;
+    return out;
+  }
+
+  return null; // no population-share data available for this geography — callers must omit PAR%, not guess.
+}
+
 /** STAT-BUG-1: Infer a comparable unit dimension from measure + indicator_id.
  *  Returns a value in COMPARABLE_UNIT_DIMS so validateUnitCompatibility() can
  *  return 'compatible' instead of 'unknown' for matched pairs. */
@@ -618,10 +749,34 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
   const isExactZeroRate =
     val === 0 &&
     (indId.includes('unemployment') || indId.includes('homeownership') || indId.includes('homeown'));
+  // 2026-12-16: extends the same BUG-3/6 pattern to the TOP boundary and to more rate-style
+  // indicators, after confirming the exact boundary-value artifact is systemic, not isolated —
+  // scanned every ZCTA-level file's suppressed:false rows for the same value repeating across
+  // different ZIP codes for the same indicator (a value repeating exactly, by chance, across
+  // unrelated geographies is the signature of a small-cell margin-of-error artifact, not real
+  // agreement). Found poverty_rate=100 unsuppressed across 38 different ZIPs and
+  // homeownership_rate=100 across 19 — the app's own existing data-quality caption already
+  // tells users "estimates may... display extreme values (e.g., 0% or 100%)," this just
+  // actually enforces that instead of only warning about it.
+  const isExactBoundaryRate =
+    (val === 0 || val === 100) &&
+    (indId.includes('unemployment') || indId.includes('homeownership') || indId.includes('homeown') ||
+     indId.includes('poverty') || indId.includes('bachelors') || indId.includes('bachelor'));
+  // 2026-12-16: median-household-income-style indicators specifically produced the identical
+  // value $2,499 across 6+ different ZIP codes (acs_mhi_allrace_zcta/median_household_income),
+  // which is not a plausible coincidence for a continuous dollar figure — this is a known ACS
+  // artifact for median-income tables when the true median falls in the open-ended bottom
+  // income bracket. No MOE/sample-size field exists on these rows to detect this more
+  // precisely, so this is a disclosed floor heuristic, not a precise statistical test: $5,000
+  // is comfortably above the confirmed $2,499 artifact and well below any plausible real
+  // median household income, even for a small low-income subgroup.
+  const isImplausibleLowIncome =
+    typeof val === 'number' && val > 0 && val < 5000 &&
+    (indId.includes('median_household_income') || indId.includes('mhi') || indId.includes('household_income'));
   const isSuppressed = rawVal === null ||
     (raw.suppressed === 1 || raw.suppressed === true) ||
     (typeof rawVal === 'string' && ['n/a', '*', 's', 'd'].includes(rawVal.toLowerCase())) ||
-    isExactZeroRate;
+    isExactZeroRate || isExactBoundaryRate || isImplausibleLowIncome;
   return {
     indicator_id: indId,
     indicator_label: raw.indicator || raw.indicator_name || undefined, // LOC-7: fall back to indicator_name field
@@ -1174,6 +1329,7 @@ function ResultsTable({
   raceB,
   onRowClick,
   selectedIndicatorId,
+  populationShareByRace,
 }: {
   rows: PivotRow[];
   sortKey: SortKey;
@@ -1185,6 +1341,9 @@ function ResultsTable({
   raceB: string;
   onRowClick?: (indicatorId: string) => void;
   selectedIndicatorId?: string | null;
+  /** Real population-share-by-race for this geography, for Levin's PAR% formula; null when
+   *  no such data exists at this geography level — PAR% is then omitted, not guessed. */
+  populationShareByRace: Record<string, number> | null;
 }) {
   const thBase: CSSProperties = {
     padding: '0.625rem 1rem',
@@ -1372,11 +1531,15 @@ function ResultsTable({
                   ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${fmt(row.blackValue - row.whiteValue)}`
                   : '—'}
               </td>
-              {/* R6: PAR% = ((RR-1)/RR)*100 — only meaningful when RR > 1 (focal group bears excess burden) */}
+              {/* 2026-12-16: genuine Levin's Population Attributable Risk, not Excess Fraction
+                  — needs raceA's real population share for this geography; omitted (not
+                  guessed) when that data doesn't exist at this geography level. */}
               <td style={tdNum}>
-                {row.rateRatio != null && row.rateRatio > 1
-                  ? `${(((row.rateRatio - 1) / row.rateRatio) * 100).toFixed(1)}%`
-                  : '—'}
+                {(() => {
+                  if (row.rateRatio == null || row.rateRatio <= 1) return '—';
+                  const par = computePAR(row.rateRatio, populationShareByRace?.[raceA] ?? null);
+                  return par != null ? `${par.toFixed(1)}%` : '—';
+                })()}
               </td>
               <td style={{ ...tdNum, color: row.indexOfDisparity != null && row.indexOfDisparity > 50 ? '#b50909' : row.indexOfDisparity != null && row.indexOfDisparity > 25 ? '#c05600' : '#1b1b1b' }}>
                 {row.indexOfDisparity != null ? `${row.indexOfDisparity.toFixed(1)}%` : '—'}
@@ -1723,7 +1886,15 @@ function normalCDF(z: number): number {
  *  Also applies BH-FDR correction at q=0.05 and highlights significant disparities.
  *  SE approximated at 0.3 (conservative for ACS 5-year sub-county estimates).
  *  95% CI shown as N/A when SE/n not available from data source. */
-function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
+function DisparityMetricsPanel({
+  pivotRows: pRows,
+  populationShareByRace,
+}: {
+  pivotRows: PivotRow[];
+  /** Real population-share-by-race for this geography, for Levin's PAR% formula; null when
+   *  no such data exists at this geography level — PAR% is then omitted, not guessed. */
+  populationShareByRace: Record<string, number> | null;
+}) {
   type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number; bhSig: boolean };
   const [showAll, setShowAll] = useState(false);
 
@@ -1831,7 +2002,17 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
           </thead>
           <tbody>
             {displayMetrics.map(({ row, race, rr, rateDiff, bhSig }, i) => {
-              const par = rr > 1 ? `${(((rr - 1) / rr) * 100).toFixed(1)}%` : '—';
+              // 2026-12-16: genuine Levin's PAR%, direction-adjusted — `rr` here is always
+              // race/ref regardless of indicator direction (correct for the symmetric p-value
+              // math above, via |ln(rr)|), but PAR% is NOT symmetric under rr -> 1/rr, so a
+              // higher_better indicator where the focal race is worse off (rr < 1) needs the
+              // direction-adjusted ratio (ref/race = 1/rr), not the raw one, or real
+              // disparities on higher_better indicators would never show a PAR% at all.
+              const direction = getIndicatorDirection(row.indicator_id);
+              const parRR = direction === 'higher_better' ? 1 / rr : rr;
+              const parShare = populationShareByRace?.[race] ?? null;
+              const parVal = parRR > 1 ? computePAR(parRR, parShare) : null;
+              const par = parVal != null ? `${parVal.toFixed(1)}%` : '—';
               const rdStr = `${rateDiff >= 0 ? '+' : ''}${rateDiff.toFixed(2)}`;
               // Use the row's own indexOfDisparity (the shared AHRQ-method computeIndexOfDisparity()
               // call in pivotRows()) rather than a locally recomputed value, so this panel and the
@@ -2056,6 +2237,9 @@ export default function ResultsClient({
                   // BUG-2: county name URL → FIPS match (e.g. "Douglas County" → "31055")
                   !!(countyFipsFromName && (normalizeGeoCode(gcl) === countyFipsFromName || gcl.endsWith(countyFipsFromName)));
               })
+              // Drop raw count/universe/sample-size-denominator rows before they ever reach
+              // mapRaw()/inferUnit()/pivotRows() — see isNonComparableCountMeasure() above.
+              .filter(r => !isNonComparableCountMeasure(r.measure))
               .map(r =>
                 mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain),
               ),
@@ -2111,6 +2295,11 @@ export default function ResultsClient({
   const raceA = activeRaces.find(r => r !== raceB && r !== 'all') ?? 'black';
 
   const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data, raceA, raceB), [allGeoRows, hp2030Data, raceA, raceB]);
+
+  // Real population-share-by-race for this geography, for Levin's PAR% formula — null when
+  // no such data exists for this geography level, in which case PAR% is omitted rather than
+  // shown with the wrong (Excess Fraction) formula. See computePopulationShareByRace() above.
+  const populationShareByRace = useMemo(() => computePopulationShareByRace(allGeoRows), [allGeoRows]);
 
   // R4: REI-NE Score derived from local gapScore (static JSON — no external API)
 
@@ -2814,7 +3003,7 @@ export default function ResultsClient({
       )}
 
       {/* R6: Statistically significant disparities (BH-FDR) */}
-      <DisparityMetricsPanel pivotRows={pivotedAll} />
+      <DisparityMetricsPanel pivotRows={pivotedAll} populationShareByRace={populationShareByRace} />
 
       {/* ── Main content: table/forest + right panel ── */}
       <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
@@ -2833,6 +3022,7 @@ export default function ResultsClient({
                 raceB={raceB}
                 onRowClick={id => setMapIndicatorId(id)}
                 selectedIndicatorId={mapIndicatorId}
+                populationShareByRace={populationShareByRace}
               />
               {/* R6: Per-row disparity drill-down — appears when a table row is clicked */}
               {mapIndicatorId && (() => {
