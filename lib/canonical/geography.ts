@@ -12,12 +12,25 @@
  *     FIPS/GNIS code. Porting the prior branch's blanket "slice last 7
  *     chars" place logic here would silently mangle every place id.
  *
- *  2. Composite IPUMS-style padded codes — geo_indicators_staging_economic.json
- *     (the only staging file with county-level rows): 17-char codes like
- *     "02000000000031000" (state) and "04000000000031055" (county). Only
- *     state and county forms have been observed in this branch's live
- *     staging data; no zcta/tract/place composite form exists anywhere in
- *     the current staging files, so none is guessed here.
+ *  2. Composite IPUMS-style padded codes — 17-char codes like
+ *     "02000000000031000" (state), "04000000000031055" (county), and
+ *     "07000000003128000" (place: "07" + padding + a 7-digit Census Place
+ *     FIPS, e.g. Lincoln City's "3128000" — confirmed against
+ *     geo_indicators_economics__business_revenue.json's `GEO_NAME: "Lincoln
+ *     City, NE"` row). A broader data-warehouse audit (2026-12-16) found
+ *     this place composite form IS present and live, in several
+ *     results-client.tsx ALL_DATA_FILES entries (business_revenue,
+ *     employment, full_coverage, poverty_allrace, wages_*, housing,
+ *     education, environmental_health, other, workforce, social_justice) —
+ *     correcting this module's earlier claim that "no zcta/tract/place
+ *     composite form exists," which only checked the 5
+ *     geo_indicators_staging_*.json files, not this much larger file set.
+ *     results-client.tsx's OWN local normalizeGeoCode() (not this module)
+ *     blanket-slices every geo_code_long to the last 5 chars regardless of
+ *     level — for this place form that truncates the 7-digit FIPS to its
+ *     last 5 (e.g. "3128000" -> "28000"), corrupting geography_id for every
+ *     place-level row from those files. Flagged to search-results-audit,
+ *     not fixed here — that file is their territory.
  *
  * lib/data.ts's normalizeGeoCode() already handled the county composite
  * form correctly (`.slice(-5)` happens to land on the right 5 chars), but
@@ -46,7 +59,14 @@ const SCOPE_TO_LEVEL: Record<string, GeoLevel> = {
   '3': 'cbsa', '03': 'cbsa', cbsa: 'cbsa',
   '4': 'county', '04': 'county', county: 'county', counties: 'county',
   '5': 'county_subdivision', '05': 'county_subdivision', county_subdivision: 'county_subdivision',
-  '7': 'zcta', '07': 'zcta', zcta: 'zcta', ZCTA: 'zcta',
+  // '7'/'07' is place in the composite-code family (confirmed via GEO_NAME
+  // "Lincoln City, NE" on a "07"-typed row), not zcta — corrected from this
+  // module's first draft, which copied lib/data.ts's GEO_TYPE_MAP entry
+  // without re-verifying it against this specific composite-code family.
+  // lib/data.ts's own '7'/'07'->'zcta' entry is unreached today (no live
+  // staging row uses geo_type '7'), so it was never actually exercised either.
+  '7': 'place', '07': 'place',
+  zcta: 'zcta', ZCTA: 'zcta',
   tract: 'tract',
   place: 'place',
   school: 'school',
@@ -60,11 +80,20 @@ export function classifyGeoLevel(raw: string): GeoLevel | undefined {
 
 /**
  * Normalizes a geo id for the given level. Level-aware (unlike a blanket
- * `.slice(-N)`), and leaves place ids untouched since they are not FIPS
- * codes on this branch.
+ * `.slice(-N)`). Place has two coexisting, incompatible id schemes on this
+ * branch: geo_crosswalk.json's hand-rolled `city_<slug>` (not a FIPS code —
+ * passed through unchanged) and a 17-char composite form carrying a real
+ * 7-digit Census Place FIPS in its last 7 chars (decoded). There is no
+ * bridge between the two schemes (geo_crosswalk.json's place table uses
+ * city_<slug> only, never a Place FIPS) — resolveGeo() cannot join a
+ * decoded Place FIPS id back to geo_crosswalk.json; that gap is separate
+ * from this function's job of decoding the id correctly in the first place.
  */
 export function normalizeGeoId(rawId: string, level: GeoLevel): string {
-  if (level === 'place') return rawId;
+  if (level === 'place') {
+    if (/^city_/i.test(rawId)) return rawId; // geo_crosswalk.json's own scheme
+    return rawId.length > 7 ? rawId.slice(-7) : rawId;
+  }
   if (level === 'zcta') return rawId.slice(-5);
   if (level === 'tract') return rawId.length > 11 ? rawId.slice(-11) : rawId;
   if (level === 'county') return rawId.slice(-5);
