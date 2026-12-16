@@ -3,6 +3,11 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { normalizeRace } from '@/lib/canonical/race';
 import { normalizeGeoId, classifyGeoLevel, type GeoLevel } from '@/lib/canonical/geography';
+import { inferUnit, unitLabel } from '@/lib/canonical/units';
+import { resolveGeoName } from '@/lib/geo-name';
+import TechnicalId from '@/components/technical-id';
+import { GlossaryIcon } from '@/components/glossary-term';
+import DomainStatusBadge from '@/components/domain-status-badge';
 
 type RawRow = {
   indicator?: string;
@@ -35,8 +40,10 @@ type ExportRow = {
   indicator_name: string;
   domain: string;
   geography_id: string;
+  geography_name: string;
   race_group: string;
   value: number | null;
+  unit: string;
   year: number;
 };
 
@@ -261,13 +268,22 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
   // shared parser so both minimal and composite (17/18-digit) formats resolve to the real FIPS.
   const level = classifyGeoLevel(raw);
   const rawGeoId = raw.geo_code_long ?? raw.geography_id ?? '';
+  const geoId = rawGeoId ? normalizeGeoId(rawGeoId, level) : '';
   return {
     indicator_id: id,
     indicator_name: formatLabel(id),
     domain,
-    geography_id: rawGeoId ? normalizeGeoId(rawGeoId, level) : '',
+    geography_id: geoId,
+    // D8: human-readable name alongside the raw FIPS/ZIP id, via the same resolveGeoName()
+    // app/results/page.tsx already uses for its page title — avoids a second, independently
+    // maintained name lookup for this file.
+    geography_name: geoId ? resolveGeoName(geoId) : '',
     race_group: (() => { const v = raw.raceth_label ?? raw.race_label ?? raw.raceth ?? raw.race_code ?? raw.race_group; return v != null ? String(v) : ''; })(),
     value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
+    // D8: unit dimension (%, $, count, ...) via the shared lib/canonical/units.ts inference —
+    // every export format previously carried a bare `value` column with no indication of what
+    // it measured.
+    unit: inferUnit(undefined, id),
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
   };
 }
@@ -549,18 +565,18 @@ export default function DownloadsClient() {
       const suffix = activeDomain !== 'all' ? `-${activeDomain}` : '';
 
       if (format === 'csv') {
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'geography_name', 'race_group', 'value', 'unit', 'year'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(',')
+          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.geography_name}"`, `"${r.race_group}"`, r.value ?? '', r.unit, r.year].join(',')
         );
         triggerDownload(
           new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
           `nebraska-equity-atlas${suffix}.csv`
         );
       } else if (format === 'shapefile') {
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'geography_name', 'race_group', 'value', 'unit', 'year'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(',')
+          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.geography_name}"`, `"${r.race_group}"`, r.value ?? '', r.unit, r.year].join(',')
         );
         const csvData = new TextEncoder().encode([headers.join(','), ...rows].join('\n'));
         const readmeData = new TextEncoder().encode(
@@ -574,9 +590,9 @@ export default function DownloadsClient() {
           `nebraska-equity-atlas${suffix}.zip`
         );
       } else if (format === 'pdf') {
-        const headers = ['Indicator ID', 'Indicator', 'Domain', 'Geography', 'Race Group', 'Value', 'Year'];
+        const headers = ['Indicator ID', 'Indicator', 'Domain', 'Geography', 'Geography Name', 'Race Group', 'Value', 'Unit', 'Year'];
         const tableRows = exportRows.slice(0, 500).map(r =>
-          `<tr><td>${r.indicator_id}</td><td>${r.indicator_name}</td><td>${r.domain}</td><td>${r.geography_id}</td><td>${r.race_group}</td><td>${r.value ?? '—'}</td><td>${r.year}</td></tr>`
+          `<tr><td>${r.indicator_id}</td><td>${r.indicator_name}</td><td>${r.domain}</td><td>${r.geography_id}</td><td>${r.geography_name}</td><td>${r.race_group}</td><td>${r.value ?? '—'}</td><td>${r.unit}</td><td>${r.year}</td></tr>`
         ).join('');
         const html = `<!DOCTYPE html><html><head><title>Nebraska Equity Atlas${suffix}</title><style>body{font-family:sans-serif;font-size:10px;margin:16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:3px 5px;text-align:left}th{background:#1a3f5c;color:#fff}tr:nth-child(even){background:#f5f5f5}h2{font-size:14px;margin-bottom:4px}p{margin:4px 0 8px}button{padding:6px 12px;margin-bottom:12px;cursor:pointer}@media print{button{display:none}}</style></head><body><h2>Nebraska Equity Atlas — Data Report${suffix ? ` (${suffix})` : ''}</h2><p>Generated: ${new Date().toLocaleDateString()} · ${exportRows.length.toLocaleString()} records</p><button onclick="window.print()">Print / Save as PDF</button><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${tableRows}</tbody></table>${exportRows.length > 500 ? `<p><em>Showing first 500 of ${exportRows.length.toLocaleString()} records. Download CSV for full dataset.</em></p>` : ''}</body></html>`;
         const win = window.open('', '_blank');
@@ -598,8 +614,10 @@ export default function DownloadsClient() {
             indicator_name: r.indicator_name,
             domain: r.domain,
             geography_id: r.geography_id,
+            geography_name: r.geography_name,
             race_group: r.race_group,
             value: r.value,
+            unit: r.unit,
             year: r.year,
           },
         }));
@@ -609,9 +627,9 @@ export default function DownloadsClient() {
         );
       } else if (format === 'stata') {
         // Stata-ready CSV: standard CSV importable with `import delimited` in Stata
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'geography_name', 'race_group', 'value', 'unit', 'year'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name.replace(/"/g, '""')}"`, r.domain, r.geography_id, `"${r.race_group.replace(/"/g, '""')}"`, r.value ?? '', r.year].join(',')
+          [r.indicator_id, `"${r.indicator_name.replace(/"/g, '""')}"`, r.domain, r.geography_id, `"${r.geography_name.replace(/"/g, '""')}"`, `"${r.race_group.replace(/"/g, '""')}"`, r.value ?? '', r.unit, r.year].join(',')
         );
         triggerDownload(
           new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
@@ -629,7 +647,7 @@ export default function DownloadsClient() {
           if (s == null) return '';
           return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         };
-        const cols = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'] as const;
+        const cols = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'geography_name', 'race_group', 'value', 'unit', 'year'] as const;
         const headerRow = `<Row>${cols.map((c) => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('')}</Row>`;
         const dataRows = exportRows.map((r) =>
           `<Row>${cols.map((c) => {
@@ -718,6 +736,7 @@ export default function DownloadsClient() {
               onClick={() => setActiveDomain(activeDomain === d ? 'all' : d)}
             >
               {DOMAIN_LABELS[d] ?? d}
+              <DomainStatusBadge domain={d} />
             </button>
           ))}
         </div>
@@ -902,9 +921,7 @@ export default function DownloadsClient() {
                       {ind.description}
                     </div>
                   )}
-                  <div style={{ fontSize: '0.75rem', color: 'var(--g-ink-light)', marginTop: '2px', fontFamily: 'monospace' }}>
-                    {ind.id}
-                  </div>
+                  <TechnicalId id={ind.id} />
                 </td>
                 <td>
                   <span
@@ -937,7 +954,7 @@ export default function DownloadsClient() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
             <span style={{ fontSize: '1.25rem' }}>🦆</span>
             <div style={{ flex: 1 }}>
-              <strong>sobn.duckdb</strong> — Full analytical database snapshot
+              <strong>sobn.duckdb</strong><GlossaryIcon glossaryKey="sobn" /> — Full analytical database snapshot
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>DuckDB format · All 380+ indicators · All geographies · All race groups</div>
             </div>
             <a href="/data/sobn.duckdb" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download</a>

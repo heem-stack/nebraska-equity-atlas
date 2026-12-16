@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { resolveCityToGeographies, getCityCountyFips } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
+import { GlossaryIcon } from '@/components/glossary-term';
+import DomainStatusBadge from '@/components/domain-status-badge';
 
 // S6: 8 race groups including NE State Average (raceth='00')
 const RACES: Array<{ label: string; slug: string }> = [
@@ -27,13 +29,22 @@ const CATEGORIES: Array<{ label: string; slug: string; comingSoon?: boolean }> =
   { label: 'Civic Engagement', slug: 'civic' },
   { label: 'Workforce Development', slug: 'workforce' },
   { label: 'Demographics', slug: 'demographics' },
+  // Population is a genuinely distinct domain from Demographics (domains_meta.json's own
+  // `domain` field keeps them separate, even though their `url_slug`/`display_label` fields
+  // confusingly collide) — canonical_extended_allrace.json has real rows tagged domain
+  // 'population' that the Demographics checkbox alone does not surface.
+  { label: 'Population', slug: 'population' },
   { label: 'Social Services', slug: 'social_services' },
   { label: 'Housing & Infrastructure', slug: 'housing' },
   { label: 'Criminal Justice', slug: 'criminal_justice' },
   { label: 'Environmental Health', slug: 'environmental_health', comingSoon: true },
   { label: 'Health Insurance', slug: 'health_insurance' },
   { label: 'Child & Family Welfare', slug: 'child_family_welfare', comingSoon: true },
-  { label: 'Policy & Legislation', slug: 'policy_legislation' },
+  // 'Policy & Legislation' removed: matched zero ALL_DATA_FILES entries (not an indicator
+  // domain at all — legislation/bill-tracking data lives in a separate feature at
+  // /legislation, powered by lib/data.ts's getLegislationBills() etc., structurally
+  // incompatible with race-disaggregated indicator rows). Checking it always returned an
+  // empty results table.
 ];
 
 // S7: Added QCT; S4: County listed for sub-selector trigger
@@ -316,6 +327,7 @@ export default function SearchSidebar() {
               onChange={() => setGeoTypeSlug(slug)}
             />
             {label}
+            {slug === 'zcta' && <GlossaryIcon glossaryKey="zcta" />}
           </label>
         ))}
       </div>
@@ -401,6 +413,7 @@ export default function SearchSidebar() {
               onChange={e => { if (!comingSoon) { e.preventDefault(); toggleDomain(slug); } }}
             />
             {label}
+            {!comingSoon && <DomainStatusBadge domain={slug} />}
             {comingSoon && (
               <span style={{ marginLeft: '0.375rem', fontSize: '0.6875rem', color: '#71767a', fontStyle: 'italic' }}>
                 (Coming Soon)

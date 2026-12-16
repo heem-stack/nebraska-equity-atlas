@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Geometry } from 'geojson';
+import { raceSlug, type CanonicalRace } from '@/lib/canonical/race';
+import MapLegend, { type MapLegendStop } from '@/components/map-legend';
+import MapTooltip from '@/components/map-tooltip';
 
 type CountyFeature = {
   type: 'Feature';
@@ -28,30 +31,23 @@ interface Props {
   indicatorName?: string;
   /** Initial race group slug ('black', 'white', etc.); defaults to 'black' */
   raceth?: string;
+  /** Unit dimension (lib/canonical/units.ts) for the legend/tooltip values; defaults to 'count'. */
+  unit?: string;
 }
 
-const RACE_LABELS: Record<string, string> = {
-  total: 'All/Total', black: 'Black', white: 'White', hispanic: 'Hispanic',
-  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multi: 'Multiracial',
+const BREAK_COLORS = ['#fff5f0', '#fca082', '#fc5d3d', '#d12b1a', '#67000d'];
+
+// Vocabulary matches lib/canonical/race.ts's CanonicalRace exactly — 'all' (not 'total') and
+// 'multiracial' (not 'multi'). The old local normalizeRaceth() here had numeric codes 03/05
+// swapped (hispanic/aian) relative to the confirmed ground truth (geo_indicators_county_
+// allrace.json's own raceth_label field: 03=Hispanic/Latino, 05=American Indian/Alaska
+// Native) — raceSlug() is the single verified-correct mapping, shared with results-client.tsx.
+const RACE_LABELS: Record<CanonicalRace, string> = {
+  all: 'All/Total', black: 'Black', white: 'White', hispanic: 'Hispanic',
+  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
 };
 
-const RACE_ORDER = ['total', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multi'];
-
-function normalizeRaceth(rt: string): string {
-  const numToStr: Record<string, string> = {
-    '00': 'total', '01': 'white', '02': 'black', '03': 'aian',
-    '04': 'asian', '05': 'hispanic', '06': 'nhpi', '07': 'multi',
-  };
-  return numToStr[rt] ?? rt;
-}
-
-// Map results-client slugs → canonical data keys
-function toCanonicalRaceth(slug: string): string {
-  const map: Record<string, string> = {
-    all: 'total', multiracial: 'multi',
-  };
-  return map[slug] ?? normalizeRaceth(slug);
-}
+const RACE_ORDER: CanonicalRace[] = ['all', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
 
 // Module-level cache so the JSON is only fetched once per page load
 let _countyDataPromise: Promise<CountyDataRow[]> | null = null;
@@ -66,27 +62,30 @@ export default function ResultsChoroplethMap({
   indicatorId,
   indicatorName,
   raceth: initialRaceth = 'black',
+  unit = 'count',
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('maplibre-gl').Map | null>(null);
   const geojsonRef = useRef<CountyGeoJSON | null>(null);
-  const allRatesRef = useRef<Map<string, Map<string, number>>>(new Map());
+  const allRatesRef = useRef<Map<CanonicalRace, Map<string, number>>>(new Map());
 
   const [hoveredInfo, setHoveredInfo] = useState<{ name: string; value: number | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [activeRaceth, setActiveRaceth] = useState(() => toCanonicalRaceth(initialRaceth));
-  const [availableRaceths, setAvailableRaceths] = useState<string[]>([]);
+  const [activeRaceth, setActiveRaceth] = useState<CanonicalRace>(() => raceSlug(initialRaceth));
+  const [availableRaceths, setAvailableRaceths] = useState<CanonicalRace[]>([]);
+  /** Actual quintile breakpoints (value, color) for the currently-applied rates — drives the
+   *  legend's real numeric ranges instead of bare "Q1"–"Q5" labels. */
+  const [legendBreaks, setLegendBreaks] = useState<{ value: number; color: string }[]>([]);
 
   // Load county data and index by {raceth → {fips → value}}
   useEffect(() => {
     getCountyData()
       .then(data => {
-        const byRaceth = new Map<string, Map<string, number>>();
+        const byRaceth = new Map<CanonicalRace, Map<string, number>>();
         for (const row of data) {
           const id = row.indicator_id ?? row.indicator ?? '';
           if (id !== indicatorId) continue;
-          const rt = normalizeRaceth(String(row.raceth ?? ''));
-          if (!rt) continue;
+          const rt = raceSlug(row.raceth ?? '');
           if (!byRaceth.has(rt)) byRaceth.set(rt, new Map());
           // RES-3: normalize to 5-digit FIPS string to match GeoJSON feature IDs
           const fips = String(row.geo_code_long?.slice(-5) ?? '').padStart(5, '0');
@@ -98,8 +97,8 @@ export default function ResultsChoroplethMap({
         const available = RACE_ORDER.filter(r => byRaceth.has(r));
         setAvailableRaceths(available);
 
-        const target = toCanonicalRaceth(initialRaceth);
-        const picked = available.includes(target) ? target : (available[0] ?? 'total');
+        const target = raceSlug(initialRaceth);
+        const picked = available.includes(target) ? target : (available[0] ?? 'all');
         setActiveRaceth(picked);
         applyRates(byRaceth.get(picked) ?? new Map());
       })
@@ -116,12 +115,14 @@ export default function ResultsChoroplethMap({
     const q = (pct: number) =>
       vals.length === 0 ? 0 : vals[Math.min(Math.floor(vals.length * pct), vals.length - 1)];
 
-    const breakColors = ['#fca082', '#fc5d3d', '#d12b1a', '#67000d'];
-    const stepExpr: unknown[] = ['step', ['to-number', ['get', 'rate'], 0], '#fff5f0'];
+    const breakColors = BREAK_COLORS.slice(1);
+    const stepExpr: unknown[] = ['step', ['to-number', ['get', 'rate'], 0], BREAK_COLORS[0]];
     let prev = -Infinity;
+    const appliedBreaks: { value: number; color: string }[] = [];
     [q(0.2), q(0.4), q(0.6), q(0.8)].forEach((v, i) => {
-      if (v > prev) { stepExpr.push(v, breakColors[i]); prev = v; }
+      if (v > prev) { stepExpr.push(v, breakColors[i]); prev = v; appliedBreaks.push({ value: v, color: breakColors[i] }); }
     });
+    setLegendBreaks(appliedBreaks);
 
     const enriched: CountyGeoJSON = {
       ...geojson,
@@ -146,7 +147,7 @@ export default function ResultsChoroplethMap({
   }
 
   // Handle race switcher clicks
-  function handleRaceSwitch(rt: string) {
+  function handleRaceSwitch(rt: CanonicalRace) {
     setActiveRaceth(rt);
     applyRates(allRatesRef.current.get(rt) ?? new Map());
   }
@@ -284,48 +285,31 @@ export default function ResultsChoroplethMap({
           style={{ width: '100%', height: '260px', borderRadius: '4px', border: '1px solid #DFE1E2', overflow: 'hidden' }}
         />
 
-        {/* Hover tooltip */}
+        {/* Hover tooltip — always shows the value with its unit attached */}
         {hoveredInfo && (
-          <div style={{
-            position: 'absolute', bottom: '0.75rem', left: '0.75rem',
-            background: 'rgba(255,255,255,0.95)', padding: '0.3rem 0.6rem',
-            borderRadius: '3px', fontSize: '0.8125rem', fontWeight: 600,
-            border: '1px solid #c9d2dc', pointerEvents: 'none',
-          }}>
-            {hoveredInfo.name}
-            {hoveredInfo.value != null && (
-              <span style={{ fontWeight: 400, marginLeft: '0.4rem' }}>
-                {Number(hoveredInfo.value).toFixed(1)}
-              </span>
-            )}
-          </div>
+          <MapTooltip name={hoveredInfo.name} value={hoveredInfo.value} unit={unit} />
         )}
 
-        {/* Quintile legend */}
-        <div style={{
-          position: 'absolute', bottom: '0.75rem', right: '0.75rem',
-          background: 'rgba(255,255,255,0.93)', padding: '0.35rem 0.55rem',
-          borderRadius: '3px', fontSize: '0.7rem', border: '1px solid #c9d2dc',
-          pointerEvents: 'none', lineHeight: 1.5,
-        }}>
-          <div style={{ fontWeight: 700, marginBottom: '0.15rem' }}>Rate (quintiles)</div>
-          {[
-            { color: '#fff5f0', label: 'Q1 (low)' },
-            { color: '#fca082', label: 'Q2' },
-            { color: '#fc5d3d', label: 'Q3' },
-            { color: '#d12b1a', label: 'Q4' },
-            { color: '#67000d', label: 'Q5 (high)' },
-            { color: '#d4d4d4', label: 'No data' },
-          ].map(({ color, label }) => (
-            <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-              <span style={{
-                display: 'inline-block', width: 11, height: 11, background: color,
-                border: '1px solid #aaa', borderRadius: 2, flexShrink: 0,
-              }} />
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
+        {/* Quintile legend — real numeric ranges in the indicator's own unit, not bare Q1–Q5 */}
+        <MapLegend
+          title={`${indicatorName || 'Rate'} (quintiles)`}
+          unit={unit}
+          stops={(() => {
+            // Bucket boundaries mirror the MapLibre `step` expression built in applyRates():
+            // values below the first break use the base color; each break's own value is the
+            // lower bound of its bucket, up to the next break (or open-ended for the last).
+            const stops: MapLegendStop[] = [
+              { color: BREAK_COLORS[0], max: legendBreaks[0]?.value },
+              ...legendBreaks.map((b, i) => ({
+                color: b.color,
+                min: b.value,
+                max: legendBreaks[i + 1]?.value,
+              })),
+              { color: '#d4d4d4' },
+            ];
+            return stops;
+          })()}
+        />
       </div>
     </div>
   );

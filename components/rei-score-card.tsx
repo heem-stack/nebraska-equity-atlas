@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 interface ReiEntry {
   geo_id: string;
@@ -174,7 +175,11 @@ export default function ReiScoreCard({ geo }: Props) {
 
   return (
     <div style={panelSt}>
-      <div style={headerSt}>REI-NE — Race Equity Index for Nebraska</div>
+      <div style={{ ...headerSt, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <GlossaryTerm glossaryKey="rei" style={{ color: 'inherit', textTransform: 'uppercase' }}>
+          REI-NE — Race Equity Index for Nebraska
+        </GlossaryTerm>
+      </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
 
@@ -187,6 +192,12 @@ export default function ReiScoreCard({ geo }: Props) {
           <div style={{ fontSize: '0.625rem', color: '#71767a', marginTop: '0.25rem' }}>
             100 = perfect equity · {entry.n_domains} domains
           </div>
+          <a
+            href="/help#glossary"
+            style={{ fontSize: '0.625rem', color: '#005EA2', display: 'inline-block', marginTop: '0.2rem' }}
+          >
+            Full methodology →
+          </a>
         </div>
 
         {/* ── Domain bars ── */}

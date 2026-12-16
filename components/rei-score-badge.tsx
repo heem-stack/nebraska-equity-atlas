@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 interface ReiEntry {
   geo_id: string;
@@ -71,7 +72,8 @@ export default function ReiScoreBadge({ geo, hideIfNoMatch = true }: Props) {
   const tier = reiTier(rei);
 
   return (
-    <span
+    <GlossaryTerm
+      glossaryKey="rei"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -86,8 +88,6 @@ export default function ReiScoreBadge({ geo, hideIfNoMatch = true }: Props) {
         verticalAlign: 'middle',
         whiteSpace: 'nowrap',
       }}
-      title={`REI-NE: ${Math.round(rei)} / 100 — ${tier}. Higher score = less racial disparity. 100 = perfect parity.`}
-      aria-label={`Racial Equity Index: ${Math.round(rei)} out of 100 — ${tier}`}
     >
       <span
         style={{
@@ -102,6 +102,6 @@ export default function ReiScoreBadge({ geo, hideIfNoMatch = true }: Props) {
       />
       <span style={{ fontWeight: 700, color }}>REI {Math.round(rei)}</span>
       <span style={{ color: '#71767a', fontSize: '0.75rem' }}>· {tier}</span>
-    </span>
+    </GlossaryTerm>
   );
 }

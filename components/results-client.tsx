@@ -9,11 +9,6 @@ import {
 } from 'react';
 import dynamic from 'next/dynamic';
 
-const NebraskaChoropleths = dynamic(
-  () => import('@/components/nebraska-choropleth-map'),
-  { ssr: false },
-);
-
 const ResultsChoroplethMap = dynamic(
   () => import('@/components/results-choropleth-map'),
   { ssr: false },
@@ -29,10 +24,16 @@ import {
 } from '@/lib/equity-gap';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import {
-  mapRacethlabel,
   normalizeGeoType as libNormalizeGeoType,
   normalizeGeoCode as libNormalizeGeoCode,
 } from '@/lib/data';
+import { normalizeRace } from '@/lib/canonical/race';
+import { metricKey } from '@/lib/canonical/indicator-id';
+import { resolveDomainAlias } from '@/lib/canonical/domains';
+import { formatValue, formatRateDiff, formatPAR, unitLabel, inferUnit } from '@/lib/canonical/units';
+import { GlossaryTerm } from '@/components/glossary-term';
+import SuppressedNote from '@/components/suppressed-note';
+import DomainStatusBadge from '@/components/domain-status-badge';
 import ReiScoreCard from '@/components/rei-score-card';
 import DisparityMetricsTable from '@/components/disparity-metrics-table';
 
@@ -63,13 +64,13 @@ const DOMAIN_LABELS: Record<string, string> = {
   social_services: 'Social Services',
 };
 
-/** CJ-02: Domain slug aliases — maps canonical slugs to old/data-layer slugs */
-const DOMAIN_SLUG_ALIASES: Record<string, string[]> = {
-  civic_engagement: ['civic'],
-  workforce_development: ['workforce'],
-  housing_infrastructure: ['housing', 'infrastructure'],
-  criminal_justice: ['social_justice'],
-};
+// Domain-slug aliasing now lives in lib/canonical/domains.ts's resolveDomainAlias() — see the
+// two call sites below. The old DOMAIN_SLUG_ALIASES was keyed new-slug→old-slug but applied to
+// the UI's old-slug filter value, so it never matched (civic/workforce/housing checkboxes
+// silently dropped files tagged with the newer civic_engagement/housing_infrastructure tags).
+// It also folded criminal_justice into social_justice asymmetrically — domains_meta.json's
+// `domain` field confirms they're genuinely distinct; resolveDomainAlias() has no entry for
+// that pair at all, by design.
 
 /** R10: FIPS → Nebraska county name lookup */
 const NE_COUNTY_FIPS: Record<string, string> = {
@@ -232,6 +233,9 @@ export interface PivotRow {
   domain: string;
   year: number;
   measure: string;
+  /** Unit dimension for every value on this row (usd, percent_0_100, count, ...) — see
+   *  lib/canonical/units.ts. Used so the table/export always shows what a value measures. */
+  unit: string;
   blackValue: number | null;
   whiteValue: number | null;
   blackSuppressed: boolean;
@@ -413,27 +417,8 @@ const ALL_DATA_FILES: FileEntry[] = [
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
-/** Numeric raceth codes from iter.duckdb → canonical slug — R9: zero-padded variants added */
-const RACETH_CODE_MAP: Record<string, string> = {
-  '0': 'all', '00': 'all',
-  '1': 'white',  '01': 'white',
-  '2': 'black',  '02': 'black',
-  '3': 'hispanic', '03': 'hispanic',
-  '4': 'asian',  '04': 'asian',
-  '5': 'aian',   '05': 'aian',
-  '6': 'nhpi',   '06': 'nhpi',
-  '7': 'multiracial', '07': 'multiracial',
-  '8': 'asian',  '08': 'asian',
-  '9': 'nhpi',   '09': 'nhpi',
-};
-
 /** R2/R3: canonical order for all 8 race groups; NE State Avg (all) first */
 const CANONICAL_RACE_ORDER = ['all', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'] as const;
-
-function normalizeRace(raw: string): string {
-  const lower = raw.toLowerCase().trim();
-  return RACE_ALIASES[lower] ?? lower;
-}
 
 /** BUG-GEOTYPE-1 + BUG-MAP-2: Map numeric geo_type codes OR string slug names →
  *  canonical forms, case-insensitive. Handles both IPUMS numeric codes ('4'→'county')
@@ -468,43 +453,9 @@ function normalizeGeoCode(code: string): string {
   return code.length > 10 ? code.slice(-5) : code;
 }
 
-/** STAT-BUG-1: Infer a comparable unit dimension from measure + indicator_id.
- *  Returns a value in COMPARABLE_UNIT_DIMS so validateUnitCompatibility() can
- *  return 'compatible' instead of 'unknown' for matched pairs. */
-function inferUnit(measure: string, indicatorId: string): string {
-  const m = measure ?? '';
-  const id = (indicatorId ?? '').toLowerCase();
-
-  // Dollar amounts: 'dlrs' in measure name, or income/wage/earning in id
-  if (/dlrs/i.test(m) || /wage/i.test(m) ||
-      id.includes('income') || id.includes('wage') || id.includes('earning') ||
-      id.includes('salary') || id.includes('revenue') || id.includes('median_earn')) {
-    return 'usd';
-  }
-
-  // Rate per 100k
-  if (id.includes('rate_per_100k') || id.includes('mortality') || id.includes('incarcera')) {
-    return 'rate_per_100k';
-  }
-
-  // Percentages: measure starts with p + upper/digit, pct_, p_, race_p_
-  if (/^p[A-Z0-9]/.test(m) || /^pct[_A-Z]/i.test(m) || /^p_/.test(m) || /^race_p_/i.test(m) ||
-      /^p[a-z]+[A-Z]/.test(m)) {
-    return 'percent_0_100';
-  }
-
-  // Counts: measure starts with n + upper/digit, n_, race_n_
-  if (/^n[A-Z0-9]/.test(m) || /^n_/.test(m) || /^race_n_/i.test(m)) {
-    return 'count';
-  }
-
-  // Index scores
-  if (id.includes('index') || id.includes('score') || id.includes('gini')) {
-    return 'index';
-  }
-
-  return 'count'; // safe default — avoids mixed_units false-positives
-}
+// STAT-BUG-1: unit inference moved to lib/canonical/units.ts's inferUnit() — the single
+// formatting/unit module every display surface (this file, disparity-metrics-table.tsx,
+// downloads-client.tsx, both map components) now shares, instead of each re-deriving it.
 
 /** UI-BUG-4: Strip nea_ prefix and _YYYYMMDD suffix; prefer raw indicator label */
 export function cleanLabel(id: string, rawLabel?: string): string {
@@ -515,14 +466,6 @@ export function cleanLabel(id: string, rawLabel?: string): string {
   s = s.replace(/^nea_/, '');
   s = s.replace(/_\d{8}$/, '');
   return s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}
-
-function fmt(n: number | null | undefined): string {
-  if (n == null) return 'N/A';
-  if (Math.abs(n) >= 10_000)
-    return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
-  if (Math.abs(n) >= 100) return n.toFixed(1);
-  return n.toFixed(2);
 }
 
 function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
@@ -541,13 +484,21 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     measure: raw.measure || undefined,
     domain,
     geography_id: libNormalizeGeoCode(raw.geo_code_long ?? raw.geography_id ?? raw.geo_id ?? '', raw.geo_type ?? raw.geography_level ?? ''),
-    race_group: (raw.race_label || raw.raceth_label)
-      ? mapRacethlabel(raw.race_label || raw.raceth_label || '')
-      : (raw.race_group
-          ? normalizeRace(raw.race_group)
-          : (raw.race_code
-              ? normalizeRace(raw.race_code)
-              : (RACETH_CODE_MAP[String(raw.raceth ?? '')] ?? normalizeRace(raw.raceth || '')))),
+    // Single normalization entry point (lib/canonical/race.ts) replaces the old 4-branch
+    // precedence chain. Same field-priority order as before (race_label > raceth_label >
+    // race_group > race_code > raceth), but now a purely-numeric raceth_label (e.g. "01", seen
+    // in geo_indicators_justice_canonical.json) is correctly routed to the numeric-code table
+    // instead of being treated as an unrecognized label and kept as the literal string "01" —
+    // that was silently dropping this file's race breakdown entirely (RACE_DISPLAY_LABELS has
+    // no "01"/"02" keys). When normalizeRace() can't confidently resolve a value (e.g. the
+    // non-race "Overall" label used by some ZCTA-level files), fall back to the raw lowercased
+    // value, exactly as before, so existing `race_group !== 'overall'`-style exclusions
+    // downstream keep working unchanged.
+    race_group: (() => {
+      const picked = raw.race_label || raw.raceth_label || raw.race_group || raw.race_code || raw.raceth || '';
+      const resolved = normalizeRace(picked);
+      return resolved.confident ? resolved.race : String(picked).toLowerCase().trim();
+    })(),
     value:
       val == null || (typeof val === 'number' && Number.isNaN(val)) ? null : val,
     year: yr ?? 0,
@@ -584,7 +535,11 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
   const byKey = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
     // RES-4: include unit in key to prevent cross-unit comparisons (e.g. annual salary vs hourly wage)
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
+    // Group by metricKey(), not the raw indicator_id — collapses the 2026-12-16-confirmed
+    // same-year id collision (e.g. 'acs5_2022.median_household_income' vs bare
+    // 'median_household_income' in geo_indicators_county_allrace.json) into one group,
+    // while genuinely different vintages (different `year`) still stay separate.
+    const key = `${metricKey(row.indicator_id)}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     let bucket = byKey.get(key);
     if (!bucket) { bucket = []; byKey.set(key, bucket); }
     bucket.push(row);
@@ -592,7 +547,11 @@ function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
 
   return rows.map(row => {
     if (row.race_group !== 'black' || row.value == null) return row;
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
+    // Group by metricKey(), not the raw indicator_id — collapses the 2026-12-16-confirmed
+    // same-year id collision (e.g. 'acs5_2022.median_household_income' vs bare
+    // 'median_household_income' in geo_indicators_county_allrace.json) into one group,
+    // while genuinely different vintages (different `year`) still stay separate.
+    const key = `${metricKey(row.indicator_id)}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     const group = byKey.get(key) ?? [];
     const white = group.find(r => r.race_group === 'white');
     if (!white || white.value == null) return row;
@@ -625,7 +584,11 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
   const groups = new Map<string, ExtIndicatorRow[]>();
   for (const row of rows) {
     // RES-4: include unit in key to prevent cross-unit rate ratio computation (annual $ vs hourly $)
-    const key = `${row.indicator_id}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
+    // Group by metricKey(), not the raw indicator_id — collapses the 2026-12-16-confirmed
+    // same-year id collision (e.g. 'acs5_2022.median_household_income' vs bare
+    // 'median_household_income' in geo_indicators_county_allrace.json) into one group,
+    // while genuinely different vintages (different `year`) still stay separate.
+    const key = `${metricKey(row.indicator_id)}|||${normalizeMeasureForKey(row.measure)}|||${row.year}|||${row.unit ?? ''}`;
     let bucket = groups.get(key);
     if (!bucket) {
       bucket = [];
@@ -712,6 +675,7 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       domain: ref.domain,
       year: ref.year,
       measure: ref.measure ?? '',
+      unit: ref.unit ?? 'count',
       blackValue: bVal,
       whiteValue: wVal,
       blackSuppressed: focalRow?.suppressed ?? false,
@@ -831,7 +795,7 @@ function EquityBadge({
         whiteSpace: 'nowrap',
       }}
     >
-      {ratio.toFixed(2)}× {tierLabel}
+      {isFinite(ratio) ? ratio.toFixed(2) : '∞'}× {tierLabel}
     </span>
   );
 }
@@ -1145,11 +1109,21 @@ function ResultsTable({
             ))}
             <Th k="rateRatio" label="Rate Ratio" align="right" />
             <Th k="rateDiff" label="Rate Diff" align="right" />
-            <th style={{ ...thBase, textAlign: 'right' }} title="Population Attributable Risk %: share of burden attributable to racial disparity">PAR%</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Index of Disparity: mean deviation from NE State Average reference across all racial/ethnic groups (AHRQ IoD)">Overall IoD</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Between-Group Variance: variance of rates across all available race groups">BGV</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Natural log of Rate Ratio; 95% CI unavailable without sample sizes">ln(RR)</th>
-            <th style={thBase}>Equity Gap</th>
+            <th style={{ ...thBase, textAlign: 'right', cursor: 'default' }}>
+              <GlossaryTerm glossaryKey="par" style={{ color: 'inherit' }}>PAR%</GlossaryTerm>
+            </th>
+            <th style={{ ...thBase, textAlign: 'right', cursor: 'default' }}>
+              <GlossaryTerm glossaryKey="index-of-disparity" style={{ color: 'inherit' }}>Overall IoD</GlossaryTerm>
+            </th>
+            <th style={{ ...thBase, textAlign: 'right', cursor: 'default' }}>
+              <GlossaryTerm glossaryKey="bgv" style={{ color: 'inherit' }}>BGV</GlossaryTerm>
+            </th>
+            <th style={{ ...thBase, textAlign: 'right', cursor: 'default' }}>
+              <GlossaryTerm glossaryKey="ln-rr" style={{ color: 'inherit' }}>ln(RR)</GlossaryTerm>
+            </th>
+            <th style={{ ...thBase, cursor: 'default' }}>
+              <GlossaryTerm glossaryKey="equity-gap" style={{ color: 'inherit' }}>Equity Gap</GlossaryTerm>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -1167,6 +1141,11 @@ function ResultsTable({
             >
               <td style={td}>
                 <span style={{ fontWeight: 500 }}>{row.displayLabel}</span>
+                {unitLabel(row.unit) && (
+                  <span style={{ marginLeft: '0.3rem', fontSize: '0.6875rem', color: '#71767A', fontWeight: 400 }}>
+                    ({unitLabel(row.unit)})
+                  </span>
+                )}
                 {row.year > 0 && (
                   <span
                     style={{ display: 'block', fontSize: '0.75rem', color: '#71767A' }}
@@ -1191,22 +1170,22 @@ function ResultsTable({
               </td>
               {activeRaces.map(race => (
                 <td key={race} style={{ ...tdNum, color: RACE_COLORS[race] ?? '#1b1b1b', fontWeight: race === raceA ? 600 : 400 }}>
-                  {row.groupSuppressed[race] ? '—†' : row.groupValues[race] != null ? fmt(row.groupValues[race] as number) : '—'}
+                  {row.groupSuppressed[race] ? '—†' : row.groupValues[race] != null ? formatValue(row.groupValues[race], row.unit) : '—'}
                 </td>
               ))}
               <td style={tdNum}>
-                {row.rateRatio != null ? row.rateRatio.toFixed(2) : '—'}
+                {row.rateRatio != null ? (isFinite(row.rateRatio) ? row.rateRatio.toFixed(2) : '∞') : '—'}
               </td>
               {/* Rate Difference = focal race (raceA) − reference race (raceB) */}
               <td style={tdNum}>
                 {row.blackValue != null && row.whiteValue != null && !row.blackSuppressed && !row.whiteSuppressed
-                  ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${(row.blackValue - row.whiteValue).toFixed(2)}`
+                  ? formatRateDiff(row.blackValue - row.whiteValue, row.unit)
                   : '—'}
               </td>
               {/* R6: PAR% = ((RR-1)/RR)*100 */}
               <td style={tdNum}>
                 {row.rateRatio != null && row.rateRatio > 0
-                  ? `${(((row.rateRatio - 1) / row.rateRatio) * 100).toFixed(1)}%`
+                  ? formatPAR(((row.rateRatio - 1) / row.rateRatio) * 100)
                   : '—'}
               </td>
               <td style={{ ...tdNum, color: row.indexOfDisparity != null && row.indexOfDisparity > 50 ? '#b50909' : row.indexOfDisparity != null && row.indexOfDisparity > 25 ? '#c05600' : '#1b1b1b' }}>
@@ -1247,9 +1226,7 @@ function ResultsTable({
       >
         <span>{sorted.length} of {rows.length} indicator{rows.length !== 1 ? 's' : ''}</span>
         {/* LOC-4: footnote for suppressed values */}
-        {rows.some(r => Object.values(r.groupSuppressed).some(Boolean)) && (
-          <span style={{ fontSize: '0.7rem', color: '#71767a' }}>† Suppressed (small sample or unreliable estimate)</span>
-        )}
+        {rows.some(r => Object.values(r.groupSuppressed).some(Boolean)) && <SuppressedNote />}
         {/* R1: pagination controls */}
         {totalPages > 1 && (
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -1511,10 +1488,10 @@ function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
           >
             <span style={{ color: '#1a4480', fontWeight: 600 }}>
               {RACE_DISPLAY_LABELS[item.race] ?? item.race}:{' '}
-              {fmt(item.raceVal)}
+              {formatValue(item.raceVal, item.row.unit)}
             </span>
             <span style={{ color: '#71767a' }}>
-              NE Avg: {fmt(item.refVal)}
+              NE Avg: {formatValue(item.refVal, item.row.unit)}
             </span>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -1815,11 +1792,13 @@ export default function ResultsClient({
       return;
     }
     setLoading(true);
-    // CJ-02: expand domain filter to include old slug aliases
-    const expandedDomainFilter = domainFilter.flatMap(d => [d, ...(DOMAIN_SLUG_ALIASES[d] ?? [])]);
+    // Resolve each file's own domain tag to its canonical form (civic_engagement -> civic,
+    // etc.) before comparing to the user's filter, which already uses canonical slugs — fixes
+    // the civic/housing/workforce checkboxes silently dropping files tagged with the newer
+    // long-form domain, without needing to expand the filter side at all.
     const filesToFetch =
       domainFilter.length > 0
-        ? ALL_DATA_FILES.filter(f => expandedDomainFilter.includes(f.domain) || f.domain === 'zcta' || f.domain === 'all')
+        ? ALL_DATA_FILES.filter(f => domainFilter.includes(resolveDomainAlias(f.domain)) || f.domain === 'zcta' || f.domain === 'all')
         : ALL_DATA_FILES.filter(f => f.domain !== 'demographics');
 
     // react-best-practices: Promise.all — no sequential waterfall
@@ -1884,11 +1863,13 @@ export default function ResultsClient({
       setHp2030Data(hp2030 as Record<string, HP2030Row>);
       // STAT-BUG-2: enrich Black rows with computed Cohen's d
       const enriched = enrichCohensD((rowArrays as ExtIndicatorRow[][]).flat());
-      // LOC-6: deduplicate by (indicator_id, geography_id, year, race_group, measure) to prevent
-      // duplicate rows from the same indicator appearing in multiple data files
+      // LOC-6: deduplicate by (metric, geography_id, year, race_group, measure) to prevent
+      // duplicate rows from the same indicator appearing in multiple data files — uses
+      // metricKey() rather than the raw indicator_id so the same metric under two id spellings
+      // (same year) is recognized as one data point, not two.
       const _dedupSeen = new Set<string>();
       const deduped = enriched.filter(row => {
-        const k = `${row.indicator_id}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}`;
+        const k = `${metricKey(row.indicator_id)}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}`;
         if (_dedupSeen.has(k)) return false;
         _dedupSeen.add(k);
         return true;
@@ -1905,9 +1886,8 @@ export default function ResultsClient({
   const rows = useMemo(
     () =>
       allGeoRows.filter(r => {
-        const expandedDomainFilter2 = domainFilter.flatMap(d => [d, ...(DOMAIN_SLUG_ALIASES[d] ?? [])]);
         const domainOk =
-          domainFilter.length === 0 || expandedDomainFilter2.includes(r.domain);
+          domainFilter.length === 0 || domainFilter.includes(resolveDomainAlias(r.domain));
         // BUG-GEOTYPE-1 + BUG-MAP-2: normalize both sides so numeric codes and
         // slug case mismatches ('zcta' vs 'ZCTA') both match correctly
         const geoTypeOk =
@@ -2375,6 +2355,7 @@ export default function ResultsClient({
             style={tabBtn(activeDomain === d)}
           >
             {DOMAIN_LABELS[d] ?? d}
+            <DomainStatusBadge domain={d} />
           </button>
         ))}
       </div>
@@ -2418,6 +2399,11 @@ export default function ResultsClient({
                 : (pivotedAll[0]?.displayLabel ?? '')
             }
             raceth={raceA}
+            unit={
+              mapIndicatorId
+                ? (pivotedAll.find(r => r.indicator_id === mapIndicatorId)?.unit ?? 'count')
+                : (pivotedAll[0]?.unit ?? 'count')
+            }
           />
         </div>
       )}

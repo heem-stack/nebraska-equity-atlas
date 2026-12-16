@@ -3,6 +3,8 @@
 import { useMemo, type CSSProperties } from 'react';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { computeGroupDisparities } from '@/lib/disparity-metrics';
+import { formatValue, formatRateRatio, formatRateDiff, formatPAR, formatCI, unitLabel } from '@/lib/canonical/units';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 /** Minimal subset of PivotRow fields needed here — avoids a cross-file type export. */
 export interface DisparityRowInput {
@@ -10,6 +12,8 @@ export interface DisparityRowInput {
   displayLabel: string;
   groupValues: Record<string, number | null>;
   groupSuppressed?: Record<string, boolean>;
+  /** Unit dimension (see lib/canonical/units.ts); when absent, values render unitless. */
+  unit?: string;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -30,35 +34,12 @@ const RACE_LABELS: Record<string, string> = {
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+// Rate/RR/RD/PAR%/CI formatting now comes from lib/canonical/units.ts (shared with
+// results-client.tsx and downloads-client.tsx) rather than this file's own copy.
 
-function fmtRate(v: number | null, suppressed?: boolean): string {
+function fmtRate(v: number | null, suppressed?: boolean, unit?: string): string {
   if (suppressed) return '—';
-  if (v == null) return '—';
-  if (Math.abs(v) >= 1000) return v.toLocaleString('en-US', { maximumFractionDigits: 0 });
-  if (Math.abs(v) >= 100) return v.toFixed(1);
-  return v.toFixed(2);
-}
-
-function fmtRR(v: number | null): string {
-  if (v == null) return '—';
-  return v.toFixed(2) + '×';
-}
-
-function fmtRD(v: number | null): string {
-  if (v == null) return '—';
-  const sign = v > 0 ? '+' : '';
-  if (Math.abs(v) >= 100) return sign + v.toFixed(1);
-  return sign + v.toFixed(2);
-}
-
-function fmtPAR(v: number | null): string {
-  if (v == null) return '—';
-  return v.toFixed(1) + '%';
-}
-
-function fmtCI(ci: [number, number] | null): string {
-  if (ci == null) return '—';
-  return `[${ci[0].toFixed(2)}, ${ci[1].toFixed(2)}]`;
+  return formatValue(v, unit);
 }
 
 /** Returns tier-based background/text color for RR */
@@ -150,7 +131,8 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
           color: '#71767a',
         }}
       >
-        Reference: NE State Average ({fmtRate(referenceRate, refSuppressed)}).
+        Reference: NE State Average ({fmtRate(referenceRate, refSuppressed, row.unit)}
+        {unitLabel(row.unit) ? ` ${unitLabel(row.unit)}` : ''}).
         RR &gt; 1 = worse outcome relative to state avg.
         {disparityRows.some(r => r.lnRRci95 != null)
           ? ' 95% CI and BH-FDR significance shown when sample sizes available.'
@@ -169,8 +151,19 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
         >
           <thead>
             <tr style={{ backgroundColor: '#1b2a4a', color: '#FFFFFF' }}>
-              {(['Race Group', 'Rate', 'NE Avg', 'RR', 'RD', 'PAR%', '95% CI', 'Sig'] as const).map(
-                col => (
+              {(
+                [
+                  { col: 'Race Group', glossaryKey: null },
+                  { col: 'Rate', glossaryKey: null },
+                  { col: 'NE Avg', glossaryKey: null },
+                  { col: 'RR', glossaryKey: 'rate-ratio' },
+                  { col: 'RD', glossaryKey: 'rate-diff' },
+                  { col: 'PAR%', glossaryKey: 'par' },
+                  { col: '95% CI', glossaryKey: 'ln-rr' },
+                  { col: 'Sig', glossaryKey: 'bh-fdr' },
+                ] as const
+              ).map(
+                ({ col, glossaryKey }) => (
                   <th
                     key={col}
                     style={{
@@ -182,7 +175,11 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
                       letterSpacing: '0.02em',
                     }}
                   >
-                    {col}
+                    {glossaryKey ? (
+                      <GlossaryTerm glossaryKey={glossaryKey} style={{ color: 'inherit' }}>{col}</GlossaryTerm>
+                    ) : (
+                      col
+                    )}
                   </th>
                 ),
               )}
@@ -202,7 +199,7 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
                   color: '#565c65',
                 }}
               >
-                {fmtRate(referenceRate, refSuppressed)}
+                {fmtRate(referenceRate, refSuppressed, row.unit)}
               </td>
               <td colSpan={6} style={{ padding: '0.4375rem 0.75rem', color: '#71767a', fontSize: '0.75rem' }}>
                 (reference)
@@ -228,10 +225,10 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
                     {RACE_LABELS[dr.race] ?? dr.race}
                   </td>
                   <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right' }}>
-                    {fmtRate(dr.rate, suppressed)}
+                    {fmtRate(dr.rate, suppressed, row.unit)}
                   </td>
                   <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right', color: '#71767a' }}>
-                    {fmtRate(referenceRate, refSuppressed)}
+                    {fmtRate(referenceRate, refSuppressed, row.unit)}
                   </td>
                   <td
                     style={{
@@ -241,13 +238,13 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
                       ...rrStyle(dr.rr, false),
                     }}
                   >
-                    {suppressed ? '—' : fmtRR(dr.rr)}
+                    {suppressed ? '—' : formatRateRatio(dr.rr)}
                   </td>
                   <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right' }}>
-                    {suppressed ? '—' : fmtRD(dr.rd)}
+                    {suppressed ? '—' : formatRateDiff(dr.rd, row.unit)}
                   </td>
                   <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right' }}>
-                    {suppressed ? '—' : fmtPAR(dr.parPct)}
+                    {suppressed ? '—' : formatPAR(dr.parPct)}
                   </td>
                   <td
                     style={{
@@ -257,7 +254,7 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
                       color: '#71767a',
                     }}
                   >
-                    {suppressed ? '—' : fmtCI(dr.lnRRci95)}
+                    {suppressed ? '—' : formatCI(dr.lnRRci95)}
                   </td>
                   <td
                     style={{
@@ -312,7 +309,11 @@ export default function DisparityMetricsTable({ row, onClose }: DisparityMetrics
             <span style={{ color: '#1b1b1b' }}>{label}</span>
           </span>
         ))}
-        <span>★ = significant after BH-FDR (q=0.05, requires SE/n data)</span>
+        <span>
+          ★ = significant after{' '}
+          <GlossaryTerm glossaryKey="bh-fdr" style={{ color: 'inherit' }}>BH-FDR</GlossaryTerm>
+          {' '}(q=0.05, requires SE/n data)
+        </span>
       </div>
     </section>
   );

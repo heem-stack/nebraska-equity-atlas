@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { RACE_COLORS } from '@/lib/types';
+import { unitSymbol } from '@/lib/canonical/units';
+import SuppressedNote from '@/components/suppressed-note';
 
 const RACE_ORDER = ['ne_state_avg', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];
 
@@ -60,19 +62,24 @@ export default function RaceBarChart({ indicatorId }: { indicatorId?: string }) 
 }
 
 function RaceBarContent({ indicator }: { indicator: HeadlineIndicator }) {
-  const { rates_by_race, label, domain } = indicator;
+  const { rates_by_race, label, domain, unit } = indicator;
   if (!rates_by_race) return null;
 
-  const entries = RACE_ORDER
-    .map(k => ({
-      raceth: k,
-      raceth_label: rates_by_race[k]?.label ?? RACE_LABELS[k] ?? k,
-      value: rates_by_race[k]?.rate ?? null,
-    }))
-    .filter(e => e.value != null);
+  const allEntries = RACE_ORDER.map(k => ({
+    raceth: k,
+    raceth_label: rates_by_race[k]?.label ?? RACE_LABELS[k] ?? k,
+    value: rates_by_race[k]?.rate ?? null,
+    // A race group present in the data but with a null rate is suppressed (small sample),
+    // distinct from a group absent from rates_by_race entirely (not collected for this
+    // indicator) — only the latter is silently omitted from the chart.
+    present: k in rates_by_race,
+  }));
+  const entries = allEntries.filter(e => e.value != null);
+  const suppressedCount = allEntries.filter(e => e.present && e.value == null).length;
 
   if (!entries.length) return null;
 
+  const { suffix } = unitSymbol(unit);
   const maxVal = Math.max(...entries.map(e => e.value!));
   const W = 480, H = entries.length * 36 + 40;
   const barMaxW = 280;
@@ -96,12 +103,18 @@ function RaceBarContent({ indicator }: { indicator: HeadlineIndicator }) {
               <rect x={130} y={y} width={barW} height={22} rx={3} fill={color} opacity={isRef ? 0.55 : 0.85} />
               {isRef && <rect x={130} y={y} width={barW} height={22} rx={3} fill="none" stroke={color} strokeWidth={1.5} strokeDasharray="4 2" />}
               <text x={130 + barW + 6} y={y + 14} fontSize={11} fill="#3d4551" fontFamily="Public Sans, sans-serif">
-                {row.value != null ? row.value.toFixed(1) : ''}
+                {row.value != null ? `${row.value.toFixed(1)}${suffix}` : ''}
               </text>
             </g>
           );
         })}
       </svg>
+      {suppressedCount > 0 && (
+        <p style={{ marginTop: '0.25rem' }}>
+          <SuppressedNote />
+          {' '}— {suppressedCount} group{suppressedCount !== 1 ? 's' : ''} not shown.
+        </p>
+      )}
     </div>
   );
 }

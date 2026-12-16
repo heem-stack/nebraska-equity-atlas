@@ -2,6 +2,14 @@
 
 import { useState } from 'react';
 import type { HomeStats } from '@/lib/types';
+import { GLOSSARY, getGlossaryEntry } from '@/lib/glossary';
+
+interface GlossaryItem {
+  key?: string;
+  term: string;
+  definition: string;
+  related?: string[];
+}
 
 interface FAQ {
   q: string;
@@ -78,7 +86,7 @@ const CATEGORIES = [
   { id: 'analyze', label: 'Analyze & Reports', icon: '📈', desc: 'Visualizing equity gaps and generating reports' },
 ];
 
-const GLOSSARY_TERMS = [
+const GLOSSARY_TERMS: GlossaryItem[] = [
   {
     term: 'ACS',
     definition:
@@ -119,6 +127,13 @@ const GLOSSARY_TERMS = [
     definition:
       'Years of Potential Life Lost — a public health measure of premature mortality that weights deaths by how many years before age 75 they occurred. YPLL is higher when deaths happen at younger ages, making it sensitive to disparities in injury, violence, and preventable disease.',
   },
+  // The entries below are pulled from lib/glossary.ts — the shared registry also used by the
+  // inline <GlossaryTerm>/<GlossaryIcon> popovers on the Results, Search and Downloads pages —
+  // so the full-page glossary and the inline popovers never carry two different wordings of
+  // the same term.
+  ...GLOSSARY.filter((e) =>
+    ['rate-diff', 'par', 'bgv', 'ln-rr', 'bh-fdr', 'equity-gap', 'black-white-gap', 'zcta', 'sobn'].includes(e.key),
+  ).map((e) => ({ key: e.key, term: e.term, definition: e.definition, related: e.related })),
 ];
 
 interface HelpClientProps {
@@ -221,14 +236,14 @@ export default function HelpClient({ stats }: HelpClientProps) {
       </section>
 
       {/* Glossary */}
-      <section className="help-faq-section" style={{ marginTop: '3rem' }}>
+      <section id="glossary" className="help-faq-section" style={{ marginTop: '3rem' }}>
         <h2 className="help-faq-heading">Glossary</h2>
         <ul className="usa-accordion">
           {GLOSSARY_TERMS.map((entry) => {
             const id = `gloss-${entry.term.replace(/\s+/g, '-')}`;
             const isOpen = openId === id;
             return (
-              <li key={id} style={{ listStyle: 'none' }}>
+              <li key={id} id={id} style={{ listStyle: 'none' }}>
                 <h3 className="usa-accordion__heading">
                   <button
                     className="usa-accordion__button"
@@ -246,6 +261,41 @@ export default function HelpClient({ stats }: HelpClientProps) {
                   role="region"
                 >
                   {entry.definition}
+                  {entry.related && entry.related.length > 0 && (
+                    <div style={{ marginTop: '0.5rem' }}>
+                      <span style={{ fontSize: '0.8125rem', color: '#71767a', marginRight: '0.375rem' }}>
+                        Related:
+                      </span>
+                      {entry.related.map((relKey) => {
+                        const rel = getGlossaryEntry(relKey);
+                        if (!rel) return null;
+                        const relId = `gloss-${rel.term.replace(/\s+/g, '-')}`;
+                        return (
+                          <button
+                            key={relKey}
+                            type="button"
+                            onClick={() => {
+                              setOpenId(relId);
+                              document.getElementById(relId)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                            }}
+                            style={{
+                              display: 'inline-block',
+                              margin: '0 0.375rem 0.25rem 0',
+                              padding: '0.1rem 0.5rem',
+                              fontSize: '0.75rem',
+                              borderRadius: '99px',
+                              border: '1px solid #005EA2',
+                              backgroundColor: '#E1F3F8',
+                              color: '#005EA2',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {rel.term}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </li>
             );
