@@ -1,6 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getDomainCatalog } from '@/lib/canonical/domains';
+
+// 'zcta' is excluded: lib/canonical/domains.ts's own docstring flags it as not a real
+// subject-matter domain — its indicators are the same bachelors/homeownership/MHI rows
+// already counted under their real domain, just mistagged by geography level. Counting
+// it here would double-count those indicators in the site-wide total.
+const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
 
 interface RaceEntry {
   label: string;
@@ -170,9 +177,14 @@ export default function HomeStats() {
 
   if (!stats) return null;
 
+  const subjectDomains = getDomainCatalog().filter(
+    (d) => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug)
+  );
+  const totalIndicators = subjectDomains.reduce((sum, d) => sum + d.indicatorCount, 0);
+
   const statTiles = [
-    { label: 'Indicators', value: (stats.totalIndicators ?? 0).toLocaleString() },
-    { label: 'Domains', value: String(stats.totalDomains ?? 0) },
+    { label: 'Indicators', value: totalIndicators.toLocaleString() },
+    { label: 'Domains', value: String(subjectDomains.length) },
     { label: 'Race / Ethnicity Groups', value: String(stats.totalRaceGroups ?? 0) },
     { label: 'Geographic Units', value: (stats.totalGeoUnits ?? 0).toLocaleString() },
   ];
