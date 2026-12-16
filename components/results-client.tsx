@@ -33,6 +33,7 @@ import {
 import { metricKey } from '@/lib/canonical/indicator-id';
 import { resolveUiFilterSlug } from '@/lib/canonical/domains';
 import { getRaceLabel, isKnownRace } from '@/lib/canonical/race';
+import { resolveGeo, classifyGeoLevel, normalizeGeoId as canonicalNormalizeGeoId } from '@/lib/canonical/geography';
 import ReiScoreCard from '@/components/rei-score-card';
 import DisparityMetricsTable from '@/components/disparity-metrics-table';
 
@@ -782,7 +783,15 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     indicator_label: raw.indicator || raw.indicator_name || undefined, // LOC-7: fall back to indicator_name field
     measure: raw.measure || undefined,
     domain,
-    geography_id: libNormalizeGeoCode(raw.geo_code_long ?? raw.geography_id ?? raw.geo_id ?? '', raw.geo_type ?? raw.geography_level ?? ''),
+    // 2026-12-16: repointed from lib/data.ts's libNormalizeGeoCode to the canonical
+    // lib/canonical/geography.ts's resolveGeo() — confirmed byte-for-byte identical output for
+    // every level except 'place': libNormalizeGeoCode treats geo_type '7'/'07' as zcta (a stale
+    // entry in lib/data.ts's own GEO_TYPE_MAP) and blanket-slices to 5 chars, truncating a real
+    // 7-digit Census Place FIPS (e.g. Lincoln City's "3128000" -> wrong "28000"); resolveGeo()
+    // correctly classifies '7'/'07' as place and decodes the last 7 chars, confirmed against
+    // geo_indicators_economics__business_revenue.json's GEO_NAME:"Lincoln City, NE" row, live
+    // in 11 ALL_DATA_FILES entries per pipeline-audit's 2026-12-16 data-warehouse audit.
+    geography_id: resolveGeo(raw).id,
     // Defensive guard added 2026-12-16: a purely-numeric race_label/raceth_label (e.g. the
     // stray raceth_label:"07" row in geo_indicators_social_justice.json — raceth:"99",
     // raceth_label:"07", not even a self-consistent code) must not be trusted as a real label;
@@ -817,7 +826,11 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     z_score: null,
     p_value: null,
     fdr_significant: false,
-    geography_level: libNormalizeGeoType(raw.geo_type ?? raw.geography_level ?? ''),
+    // 2026-12-16: classifyGeoLevel() correctly resolves geo_type '7'/'07' to 'place' (confirmed
+    // via GEO_NAME "Lincoln City, NE"); libNormalizeGeoType's own GEO_TYPE_MAP still maps '7'/'07'
+    // to 'zcta' (same stale entry the geography_id fix above works around) — kept as the fallback
+    // for every other geo_type value, where the two functions already agree.
+    geography_level: classifyGeoLevel(raw.geo_type ?? raw.geography_level ?? '') ?? libNormalizeGeoType(raw.geo_type ?? raw.geography_level ?? ''),
     vintage_year: yr,
     cohens_d: null, // enriched after pivot — STAT-BUG-2
     index_of_disparity: null,
@@ -2223,19 +2236,28 @@ export default function ResultsClient({
                 const gid = r.geography_id ?? r.geo_id ?? '';
                 const gname = (r.geography_name ?? '').toLowerCase();
                 const geoLower = geo.toLowerCase();
+                // 2026-12-16: level-aware decode of gcl for this comparison only — the plain
+                // normalizeGeoCode(gcl) below blanket-slices to the last 5 chars, which is wrong
+                // for place-level composite codes (7-digit Census Place FIPS, e.g. "3128000" for
+                // Lincoln City truncated to "28000"); see the geography_id fix above for the
+                // confirmed scope (11 ALL_DATA_FILES entries). gcl.endsWith(geo) two lines below
+                // already matches a correctly-formed place search; this additionally covers a
+                // differently-padded search term by decoding gcl to its real canonical id first.
+                const gclLevel = classifyGeoLevel(r.geo_type ?? r.geography_level ?? '');
+                const normalizedGcl = gclLevel ? canonicalNormalizeGeoId(gcl, gclLevel) : normalizeGeoCode(gcl);
                 if (geoSet) {
                   return geoSet.has(gcl) || geoSet.has(gid) ||
                     [...geoSet].some(g => gcl.endsWith(g) || gid.endsWith(g));
                 }
                 return gcl === geo || gcl.endsWith(geo) ||
                   gid === geo || gid.endsWith(geo) ||
-                  normalizeGeoCode(gcl) === normalizeGeoCode(geo) ||
+                  normalizedGcl === normalizeGeoCode(geo) ||
                   (gid && normalizeGeoCode(gid) === normalizeGeoCode(geo)) ||
                   (gname.length > 0 && (gname === geoLower || gname.startsWith(geoLower + ','))) ||
                   // CITY-FIX: 'city_lincoln' in URL ↔ 'City:Lincoln' in geo_city_data.json geo_id
                   (gid && gid.replace(/[\s:]+/g, '_').toLowerCase() === geo.toLowerCase()) ||
                   // BUG-2: county name URL → FIPS match (e.g. "Douglas County" → "31055")
-                  !!(countyFipsFromName && (normalizeGeoCode(gcl) === countyFipsFromName || gcl.endsWith(countyFipsFromName)));
+                  !!(countyFipsFromName && (normalizedGcl === countyFipsFromName || gcl.endsWith(countyFipsFromName)));
               })
               // Drop raw count/universe/sample-size-denominator rows before they ever reach
               // mapRaw()/inferUnit()/pivotRows() — see isNonComparableCountMeasure() above.
