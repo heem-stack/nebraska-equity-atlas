@@ -1363,9 +1363,13 @@ export default function BudgetClient() {
                   </tbody>
                 </table>
               </div>
-              <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
-                Source: Nebraska Legislature Biennial Budget, NASBO State Expenditure Report.
-                Figures synthesized from published budget documents; consult OCIO.ne.gov for official data.
+              <p style={{ fontSize: 11, color: '#92400e', fontWeight: 600, marginTop: 10 }}>
+                Source: modeled estimate, not a compilation of historical records. Only the FY2024 baseline
+                comes from Nebraska Legislature Biennial Budget / NASBO State Expenditure Report figures;
+                FY2015–FY2023 are extrapolated backward using assumed year-over-year growth rates, and each
+                domain&apos;s Variance % uses one fixed, unsourced &quot;typical&quot; over/under-spend
+                assumption applied to every year, not a measured value per year. Consult OCIO.ne.gov for
+                official appropriations and expenditure data.
               </p>
             </>
           )}

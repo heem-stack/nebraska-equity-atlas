@@ -175,8 +175,20 @@ def main():
 
     output = {
         "metadata": {
-            "source": "Nebraska Legislature Biennial Budget, NASBO State Expenditure Report",
-            "note": "Actual vs. appropriated figures synthesized from published Nebraska budget documents. Equity estimates are model-based approximations using published disparity research.",
+            "source": "modeled estimate, not a compilation of historical records",
+            "is_synthetic": True,
+            "note": (
+                "Only the FY2024 baseline (DOMAIN_BASE_2024) is drawn from Nebraska Legislature Biennial "
+                "Budget / NASBO State Expenditure Report figures. FY2015-FY2023 appropriated/actual amounts "
+                "are extrapolated backward from that single baseline using assumed year-over-year growth "
+                "rates (GROWTH_BY_FY), and each domain's actual-vs-appropriated variance uses one fixed, "
+                "unsourced 'typical' over/under-spend assumption (ACTUAL_VARIANCE) applied identically to "
+                "every year, not a measured value per year. 'synthesized from published budget documents' "
+                "was the previous wording here and overstated how directly these figures trace to a real "
+                "source; corrected during the Budget page audit. Equity estimates are model-based "
+                "approximations using published disparity research, not direct program-by-race "
+                "expenditure records."
+            ),
             "vintage": "FY2015-FY2024",
             "generated": "2026-12-12",
         },
