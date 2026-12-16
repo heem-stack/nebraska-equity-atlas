@@ -299,7 +299,7 @@ export default function LegislationClient({
               key={src}
               role="tab"
               aria-selected={billSource === src}
-              onClick={() => { setBillSource(src); setDomainFilter([]); setChamberFilter([]); }}
+              onClick={() => { setBillSource(src); setDomainFilter([]); setChamberFilter([]); setStatusTab(''); }}
               className={`legislation-source-tab${billSource === src ? ' legislation-source-tab--active' : ''}`}
             >
               {label}
