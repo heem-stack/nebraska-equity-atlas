@@ -32,11 +32,20 @@ export interface EquityGapItem {
   indicator_id: string;
   label: string;
   domain: string;
+  // Generic "target race" / "comparison race" slots, not literally Black and
+  // White — getZctaGaps() already populates these from whichever two race
+  // groups the user selected; getDomainStats() does the same below.
   black: number;
   white: number;
   rate_ratio: number;
   unit: string;
   vintage?: string;
+  // Present on home_stats.json's headline_indicators only — per-race rate for
+  // every canonical race group, keyed the same way RACE_GROUP_KEY_MAP values
+  // are. Lets getDomainStats() compute the gap for whichever race the user
+  // actually selected instead of always returning the item's own fixed
+  // black-vs-white fields mislabeled with the selected race.
+  rates_by_race?: Record<string, { label: string; rate: number; rr: number }>;
 }
 
 export interface DomainSummaryItem {
@@ -119,20 +128,37 @@ const PROGRAM_REF_TABLE = [
 ];
 
 // ============= getDomainStats (null-guarded — GB-CRASH fix) ===================
-
-function getDomainStats(homeStats: HomeStats, domains: string[]): EquityGapItem[] {
+//
+// Race-aware as of the fix below: this previously ignored primaryRaceKey/
+// comparisonRaceKey entirely and always returned each headline indicator's
+// own fixed black/white/rate_ratio fields — so a user who selected, say,
+// Hispanic/Latino as their target population still got the Black-vs-White
+// rate ratio back, just re-labeled "Hispanic/Latino" in the UI (confirmed
+// live: selecting Black/African American vs. Hispanic/Latino for the same
+// ZIP produced the identical "Uninsured Rate — 1.64x" result, only the
+// displayed race label changed). Every home_stats.json headline indicator
+// already carries a rates_by_race breakdown for all 8 canonical race groups
+// (verified: 5/5 indicators, 0 missing) — this now reads the rate for the
+// two race keys actually selected instead of the item's default pairing.
+function getDomainStats(
+  homeStats: HomeStats,
+  domains: string[],
+  primaryRaceKey: string,
+  comparisonRaceKey: string,
+): EquityGapItem[] {
   if (!domains.length) return [];
 
-  const fromHeadline = (homeStats.headline_indicators ?? []).filter(
-    (h) =>
-      domains.some((d) => h.indicator_id.startsWith(d + '.')) &&
-      h.unit !== 'usd_and_count' &&
-      h.unit !== 'usd_and_percent' &&
-      h.rate_ratio > 0 &&
-      h.rate_ratio < 100 &&
-      h.black > 0 &&
-      h.white > 0,
-  );
+  const fromHeadline: EquityGapItem[] = [];
+  for (const h of homeStats.headline_indicators ?? []) {
+    if (!domains.some((d) => h.indicator_id.startsWith(d + '.'))) continue;
+    if (h.unit === 'usd_and_count' || h.unit === 'usd_and_percent') continue;
+    const target = h.rates_by_race?.[primaryRaceKey]?.rate;
+    const comparison = h.rates_by_race?.[comparisonRaceKey]?.rate;
+    if (target == null || comparison == null || comparison <= 0) continue;
+    const rr = target / comparison;
+    if (rr <= 0 || rr >= 100) continue;
+    fromHeadline.push({ ...h, black: target, white: comparison, rate_ratio: rr });
+  }
 
   const seen = new Set<string>();
   const merged: EquityGapItem[] = [];
@@ -143,6 +169,20 @@ function getDomainStats(homeStats: HomeStats, domains: string[]): EquityGapItem[
     }
   }
   return merged.slice(0, 8);
+}
+
+// Shared primary/comparison race-key derivation — previously duplicated at
+// every getDomainStats()/getZctaGaps() call site; factored out so fixing the
+// race-mislabeling bug above didn't mean copying this logic three more times.
+function derivePrimaryComparisonRaceKeys(selectedRaces: readonly string[]): {
+  primaryRaceKey: string;
+  comparisonRaceKey: string;
+} {
+  const primaryRaceKey = RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
+  const secondRaceKey =
+    selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
+  const comparisonRaceKey = secondRaceKey !== primaryRaceKey ? secondRaceKey : 'ne_state_avg';
+  return { primaryRaceKey, comparisonRaceKey };
 }
 
 // ============= Legislative context by program =================================
@@ -683,7 +723,8 @@ export default function GrantBuilderClient({
       const prog = GRANT_PROGRAMS.find((p) => p.key === program);
       const progDomain = prog?.domain ?? 'economics';
       const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [progDomain];
-      const gaps = homeStats ? getDomainStats(homeStats, domainsToQuery) : [];
+      const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
+      const gaps = homeStats ? getDomainStats(homeStats, domainsToQuery, primaryRaceKey, comparisonRaceKey) : [];
       setTopGaps(gaps);
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
@@ -700,7 +741,9 @@ export default function GrantBuilderClient({
       const progCity = GRANT_PROGRAMS.find((p) => p.key === program);
       const progDomainCity = progCity?.domain ?? 'economics';
       const domainsCity = selectedDomains.length > 0 ? selectedDomains : [progDomainCity];
-      setTopGaps(homeStats ? getDomainStats(homeStats, domainsCity) : []);
+      const { primaryRaceKey: primaryRaceKeyCity, comparisonRaceKey: comparisonRaceKeyCity } =
+        derivePrimaryComparisonRaceKeys(selectedRaces);
+      setTopGaps(homeStats ? getDomainStats(homeStats, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity) : []);
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -725,7 +768,11 @@ export default function GrantBuilderClient({
     const prog = GRANT_PROGRAMS.find((p) => p.key === program);
     const progDomain = prog?.domain ?? 'economics';
     const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [progDomain];
-    const gaps = homeStats ? getDomainStats(homeStats, domainsToQuery) : [];
+    const { primaryRaceKey: statewideFallbackPrimary, comparisonRaceKey: statewideFallbackComparison } =
+      derivePrimaryComparisonRaceKeys(selectedRaces);
+    const gaps = homeStats
+      ? getDomainStats(homeStats, domainsToQuery, statewideFallbackPrimary, statewideFallbackComparison)
+      : [];
     setTopGaps(gaps);
 
     // GB-01, GB-02, GW-01: load supplemental ZIP data
@@ -746,10 +793,7 @@ export default function GrantBuilderClient({
 
     if (zipRows.length > 0) {
       // Use selectedDomains and primary race for ZCTA gap lookup (ZCTA data covers: economics, education, demographics, housing)
-      const primaryRaceKey =
-        RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
-      const _zctaSecondRace = selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
-      const comparisonRaceKey = _zctaSecondRace !== primaryRaceKey ? _zctaSecondRace : 'ne_state_avg';
+      const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
       const zctaGaps = getZctaGaps(allRace, zip, domainsToQuery, primaryRaceKey, comparisonRaceKey);
       if (zctaGaps.length > 0) setTopGaps(zctaGaps);
     }
