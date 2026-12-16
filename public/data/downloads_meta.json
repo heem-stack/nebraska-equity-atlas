@@ -1,17 +1,17 @@
 {
-  "totalRows": 333208,
-  "totalIndicators": 474,
+  "totalRows": 359971,
+  "totalIndicators": 523,
   "totalDomains": 14,
   "domainBreakdown": {
-    "education": 25562,
-    "housing": 5468,
-    "economics": 58706,
-    "demographics": 158468,
-    "zcta": 59174,
-    "health": 12648,
+    "education": 29018,
+    "housing": 10361,
+    "economics": 67575,
+    "demographics": 162958,
+    "zcta": 59215,
+    "health": 12750,
     "environmental_health": 1374,
-    "other": 2845,
-    "civic": 38,
+    "other": 7167,
+    "civic": 628,
     "social_justice": 1066,
     "social_services": 2557,
     "workforce": 4088,
@@ -4285,6 +4285,447 @@
       "vintage": "ACS 5-Year 2024",
       "source": "U.S. Census Bureau ACS",
       "rowCount": 7
+    },
+    {
+      "id": "nea_housing_precarity_20250606",
+      "domain": "housing",
+      "name": "Precarity 20250606",
+      "description": "Precarity 20250606 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 1536
+    },
+    {
+      "id": "nea_working_poor_20221207",
+      "domain": "economics",
+      "name": "Working Poor 20221207",
+      "description": "Working Poor 20221207 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 1629
+    },
+    {
+      "id": "nea_health_cost_barrier_care",
+      "domain": "health",
+      "name": "Cost Barrier Care",
+      "description": "Cost Barrier Care Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_current_smoking",
+      "domain": "health",
+      "name": "Current Smoking",
+      "description": "Current Smoking Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_diabetes",
+      "domain": "health",
+      "name": "Diabetes",
+      "description": "Diabetes Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_fair_poor_health",
+      "domain": "health",
+      "name": "Fair Poor Health",
+      "description": "Fair Poor Health Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_homicide",
+      "domain": "health",
+      "name": "Homicide",
+      "description": "Homicide Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_low_birth_weight",
+      "domain": "health",
+      "name": "Low Birth Weight",
+      "description": "Low Birth Weight Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_no_personal_doctor",
+      "domain": "health",
+      "name": "No Personal Doctor",
+      "description": "No Personal Doctor Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_no_physical_activity",
+      "domain": "health",
+      "name": "No Physical Activity",
+      "description": "No Physical Activity Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_obesity",
+      "domain": "health",
+      "name": "Obesity",
+      "description": "Obesity Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_poor_mental_health",
+      "domain": "health",
+      "name": "Poor Mental Health",
+      "description": "Poor Mental Health Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_preterm_birth",
+      "domain": "health",
+      "name": "Preterm Birth",
+      "description": "Preterm Birth Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_suicide",
+      "domain": "health",
+      "name": "Suicide",
+      "description": "Suicide Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_uninsured",
+      "domain": "health",
+      "name": "Uninsured",
+      "description": "Uninsured Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_unintentional_injury",
+      "domain": "health",
+      "name": "Unintentional Injury",
+      "description": "Unintentional Injury Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2
+    },
+    {
+      "id": "nea_health_wonder_mortality_allcause",
+      "domain": "health",
+      "name": "Mortality Allcause",
+      "description": "Mortality Allcause Ã¢â‚¬â€ CDC WONDER 2018Ã¢â‚¬â€œ2022",
+      "vintage": "CDC WONDER 2018Ã¢â‚¬â€œ2022",
+      "source": "CDC WONDER",
+      "rowCount": 74
+    },
+    {
+      "id": "nea_housing_chas_cost_burden",
+      "domain": "housing",
+      "name": "Chas Cost Burden",
+      "description": "Chas Cost Burden Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 28
+    },
+    {
+      "id": "nea_housing_eviction_filings",
+      "domain": "housing",
+      "name": "Eviction Filings",
+      "description": "Eviction Filings Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 372
+    },
+    {
+      "id": "nea_housing_homeless_pit",
+      "domain": "housing",
+      "name": "Homeless Pit",
+      "description": "Homeless Pit Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 109
+    },
+    {
+      "id": "nea_housing_omaha_homeownership",
+      "domain": "housing",
+      "name": "Omaha Homeownership",
+      "description": "Omaha Homeownership Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 90
+    },
+    {
+      "id": "nea_housing_psh_occupancy",
+      "domain": "housing",
+      "name": "Psh Occupancy",
+      "description": "Psh Occupancy Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 190
+    },
+    {
+      "id": "nea_housing_burden_20230113",
+      "domain": "housing",
+      "name": "Burden 20230113",
+      "description": "Burden 20230113 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2568
+    },
+    {
+      "id": "nea_voter_registration",
+      "domain": "civic",
+      "name": "Voter Registration",
+      "description": "Voter Registration Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 558
+    },
+    {
+      "id": "nea_voter_turnout_cps",
+      "domain": "civic",
+      "name": "Voter Turnout Cps",
+      "description": "Voter Turnout Cps Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 32
+    },
+    {
+      "id": "nea_school_poverty_20230103",
+      "domain": "education",
+      "name": "School Poverty 20230103",
+      "description": "School Poverty 20230103 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 3456
+    },
+    {
+      "id": "omaha_code_violations_per_10k_zcta",
+      "domain": "zcta",
+      "name": "Omaha Code Violations Per 10k ((ZCTA))",
+      "description": "Omaha Code Violations Per 10k ((ZCTA)) Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 41
+    },
+    {
+      "id": "population_white",
+      "domain": "demographics",
+      "name": "Population White",
+      "description": "Population White Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 553
+    },
+    {
+      "id": "population_black",
+      "domain": "demographics",
+      "name": "Population Black",
+      "description": "Population Black Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 553
+    },
+    {
+      "id": "population_aian",
+      "domain": "demographics",
+      "name": "Population Aian",
+      "description": "Population Aian Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 553
+    },
+    {
+      "id": "population_asian",
+      "domain": "demographics",
+      "name": "Population Asian",
+      "description": "Population Asian Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 553
+    },
+    {
+      "id": "population_nhpi",
+      "domain": "demographics",
+      "name": "Population Nhpi",
+      "description": "Population Nhpi Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 553
+    },
+    {
+      "id": "population_multiracial",
+      "domain": "demographics",
+      "name": "Population Multiracial",
+      "description": "Population Multiracial Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 553
+    },
+    {
+      "id": "racial_composition",
+      "domain": "demographics",
+      "name": "Racial Composition",
+      "description": "Racial Composition Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 1172
+    },
+    {
+      "id": "nea_income_growth_20230405",
+      "domain": "other",
+      "name": "Income Growth 20230405",
+      "description": "Income Growth 20230405 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 160
+    },
+    {
+      "id": "nea_income_inequality_20221118",
+      "domain": "other",
+      "name": "Income Inequality 20221118",
+      "description": "Income Inequality 20221118 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 72
+    },
+    {
+      "id": "nea_job_and_gdp_growth_20230104",
+      "domain": "other",
+      "name": "Job And Gdp Growth 20230104",
+      "description": "Job And Gdp Growth 20230104 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 48
+    },
+    {
+      "id": "nea_job_and_wage_growth_20230316",
+      "domain": "other",
+      "name": "Job And Wage Growth 20230316",
+      "description": "Job And Wage Growth 20230316 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 36
+    },
+    {
+      "id": "nea_median_age_20221117",
+      "domain": "other",
+      "name": "Median Age 20221117",
+      "description": "Median Age 20221117 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 325
+    },
+    {
+      "id": "nea_people_of_color_20230621",
+      "domain": "other",
+      "name": "People Of Color 20230621",
+      "description": "People Of Color 20230621 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 216
+    },
+    {
+      "id": "nea_population_growth_20230523",
+      "domain": "other",
+      "name": "Population Growth 20230523",
+      "description": "Population Growth 20230523 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 560
+    },
+    {
+      "id": "nea_race_ethnicity_20230308",
+      "domain": "other",
+      "name": "Race Ethnicity 20230308",
+      "description": "Race Ethnicity 20230308 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 768
+    },
+    {
+      "id": "nea_racial_equity_in_income_20230418",
+      "domain": "other",
+      "name": "Racial Equity In Income 20230418",
+      "description": "Racial Equity In Income 20230418 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 45
+    },
+    {
+      "id": "nea_racial_generation_gap_20230302",
+      "domain": "other",
+      "name": "Racial Generation Gap 20230302",
+      "description": "Racial Generation Gap 20230302 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 120
+    },
+    {
+      "id": "nea_unemployment_20230110",
+      "domain": "other",
+      "name": "Unemployment 20230110",
+      "description": "Unemployment 20230110 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 982
+    },
+    {
+      "id": "nea_workforce_20220729",
+      "domain": "other",
+      "name": "Workforce 20220729",
+      "description": "Workforce 20220729 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 990
+    },
+    {
+      "id": "nea_occupation_segregation_20220718",
+      "domain": "economics",
+      "name": "Occupation Segregation 20220718",
+      "description": "Occupation Segregation 20220718 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 1984
+    },
+    {
+      "id": "nea_wages_15hr_20221122",
+      "domain": "economics",
+      "name": "Wages 15hr 20221122",
+      "description": "Wages 15hr 20221122 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2628
+    },
+    {
+      "id": "nea_wages_median_20221021",
+      "domain": "economics",
+      "name": "Wages Median 20221021",
+      "description": "Wages Median 20221021 Ã¢â‚¬â€ ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "vintage": "ACS / State Sources 2019Ã¢â‚¬â€œ2023",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 2628
     }
   ],
   "domainFiles": {
