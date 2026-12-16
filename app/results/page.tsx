@@ -5,6 +5,7 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 import { resolveGeoName } from '@/lib/geo-name';
 import ReiScoreBadge from '@/components/rei-score-badge';
 
+export const runtime = 'edge';
 
 interface Props {
   searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string; fundingProgram?: string };
