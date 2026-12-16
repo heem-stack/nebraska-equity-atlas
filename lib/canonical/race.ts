@@ -150,3 +150,41 @@ export function raceSlug(raw: { code?: string | null; label?: string | null; gro
   const { race, label } = normalizeRace(raw);
   return race ?? label.toLowerCase();
 }
+
+/**
+ * Canonical human-readable label for each race slug — the single source for
+ * display text, so disparity-metrics-table.tsx and equity-gap-panel.tsx don't
+ * each keep their own hand-copied map that drifts apart (interpretability-audit
+ * found aian/nhpi/all labels had already diverged between the two).
+ */
+export const RACE_LABELS: Record<CanonicalRace, string> = {
+  all: 'NE State Avg',
+  white: 'White',
+  black: 'Black/African American',
+  hispanic: 'Hispanic/Latino',
+  asian: 'Asian',
+  aian: 'American Indian/Alaska Native',
+  nhpi: 'Native Hawaiian/Pacific Islander',
+  multiracial: 'Multiracial',
+  people_of_color: 'People of Color',
+  other: 'Other',
+};
+
+/** Looks up a race's canonical display label; falls back to the raw slug for
+ *  anything not in the table (e.g. an already-unresolved fallback string).
+ *  'ne_state_avg' is search-sidebar.tsx's own filter slug for the same
+ *  reference group results-client.tsx calls 'all' — handled here rather than
+ *  widened into CanonicalRace, since it's a UI filter spelling, not a race. */
+export function getRaceLabel(race: CanonicalRace | string | undefined | null): string {
+  if (!race) return '';
+  if (race === 'ne_state_avg') return RACE_LABELS.all;
+  return RACE_LABELS[race as CanonicalRace] ?? race;
+}
+
+/** True if `race` has a known display label (a real CanonicalRace key, or the
+ *  'ne_state_avg' UI-filter alias) — for callers that need a presence check
+ *  rather than a label (e.g. filtering a list down to "known races only"). */
+export function isKnownRace(race: string | undefined | null): boolean {
+  if (!race) return false;
+  return race === 'ne_state_avg' || race in RACE_LABELS;
+}

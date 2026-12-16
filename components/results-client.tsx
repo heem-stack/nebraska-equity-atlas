@@ -31,6 +31,7 @@ import {
 } from '@/lib/data';
 import { metricKey } from '@/lib/canonical/indicator-id';
 import { resolveUiFilterSlug } from '@/lib/canonical/domains';
+import { getRaceLabel, isKnownRace } from '@/lib/canonical/race';
 import ReiScoreCard from '@/components/rei-score-card';
 import DisparityMetricsTable from '@/components/disparity-metrics-table';
 
@@ -108,21 +109,6 @@ const NE_COUNTY_FIPS: Record<string, string> = {
   '31169': 'Thayer', '31171': 'Thomas', '31173': 'Thurston', '31175': 'Valley',
   '31177': 'Washington', '31179': 'Wayne', '31181': 'Webster', '31183': 'Wheeler',
   '31185': 'York',
-};
-
-/** R12: Canonical display labels for race group slugs */
-const RACE_DISPLAY_LABELS: Record<string, string> = {
-  'all': 'NE State Avg',
-  'ne_state_avg': 'NE State Avg',
-  'black': 'Black/African American',
-  'white': 'White',
-  'hispanic': 'Hispanic/Latino',
-  'asian': 'Asian',
-  'aian': 'American Indian/Alaska Native',
-  'nhpi': 'Native Hawaiian/Pacific Islander',
-  'multiracial': 'Multiracial',
-  'people_of_color': 'People of Color',
-  'other': 'Other',
 };
 
 /** Map lowercase data race_labels + URL slugs → canonical race_group keys */
@@ -899,7 +885,7 @@ export function exportToCSV(rows: PivotRow[], geo: string): void {
   const headers = [
     'Indicator',
     'Domain',
-    ...raceKeys.map(r => RACE_DISPLAY_LABELS[r] ?? r),
+    ...raceKeys.map(r => getRaceLabel(r)),
     'Black/State Rate Ratio',
     'Equity Gap Tier',
     'Year',
@@ -1087,7 +1073,7 @@ function RaceGroupSelector({
   };
 
   const suppressedList = suppressedRaces
-    ? [...suppressedRaces].filter(r => RACE_DISPLAY_LABELS[r] !== undefined && !available.includes(r))
+    ? [...suppressedRaces].filter(r => isKnownRace(r) && !available.includes(r))
     : [];
 
   return (
@@ -1128,7 +1114,7 @@ function RaceGroupSelector({
             }}
           >
             {/* R12: canonical display label */}
-            {RACE_DISPLAY_LABELS[race] ?? race}
+            {getRaceLabel(race)}
           </button>
         );
       })}
@@ -1139,7 +1125,7 @@ function RaceGroupSelector({
           type="button"
           disabled
           title="Data suppressed: insufficient sample size for reliable estimate"
-          aria-label={`${RACE_DISPLAY_LABELS[race] ?? race} — data suppressed`}
+          aria-label={`${getRaceLabel(race)} — data suppressed`}
           style={{
             padding: '0.25rem 0.75rem',
             border: '2px solid #A9AEB1',
@@ -1154,7 +1140,7 @@ function RaceGroupSelector({
             textDecoration: 'line-through',
           }}
         >
-          {RACE_DISPLAY_LABELS[race] ?? race}
+          {getRaceLabel(race)}
         </button>
       ))}
     </div>
@@ -1322,7 +1308,7 @@ function ResultsTable({
             {activeRaces.map(race => (
               <th key={race} style={{ ...thBase, textAlign: 'right' }}>
                 <span style={{ color: RACE_COLORS[race] ?? '#1b1b1b' }}>
-                  {RACE_DISPLAY_LABELS[race] ?? race}
+                  {getRaceLabel(race)}
                 </span>
               </th>
             ))}
@@ -1705,7 +1691,7 @@ function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
             style={{ display: 'flex', gap: '0.5rem', fontSize: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}
           >
             <span style={{ color: '#1a4480', fontWeight: 600 }}>
-              {RACE_DISPLAY_LABELS[item.race] ?? item.race}:{' '}
+              {getRaceLabel(item.race)}:{' '}
               {fmt(item.raceVal)}
             </span>
             <span style={{ color: '#71767a' }}>
@@ -1741,17 +1727,15 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
   type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number; bhSig: boolean };
   const [showAll, setShowAll] = useState(false);
 
-  const { allMetrics, sigSet, iodByRow } = useMemo(() => {
+  const { allMetrics, sigSet } = useMemo(() => {
     const SE_DEFAULT = 0.3;
     const REF = 'all';
     const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF);
 
     const withP: Candidate[] = [];
-    const iodMap = new Map<string, number>();
     for (const row of pRows) {
       const refVal = row.groupValues[REF];
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
-      const validRRs: number[] = [];
       for (const race of compareRaces) {
         const raceVal = row.groupValues[race];
         if (raceVal == null || raceVal <= 0 || row.groupSuppressed[race]) continue;
@@ -1759,13 +1743,7 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
         const lnRR = Math.log(rr);
         const z = Math.abs(lnRR) / SE_DEFAULT;
         const p = 2 * (1 - normalCDF(z));
-        validRRs.push(rr);
         withP.push({ row, race, rr, rateDiff: raceVal - refVal, p, bhSig: false });
-      }
-      if (validRRs.length > 0) {
-        const meanRR = validRRs.reduce((s, v) => s + v, 0) / validRRs.length;
-        const iod = (validRRs.reduce((s, v) => s + Math.abs(v - meanRR), 0) / validRRs.length) * 100;
-        iodMap.set(row.key, iod);
       }
     }
 
@@ -1798,7 +1776,7 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
       seenPairs.add(k);
       return true;
     });
-    return { allMetrics: deduped, sigSet: sigKeys, iodByRow: iodMap };
+    return { allMetrics: deduped, sigSet: sigKeys };
   }, [pRows]);
 
   if (allMetrics.length === 0) return null;
@@ -1855,7 +1833,10 @@ function DisparityMetricsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) 
             {displayMetrics.map(({ row, race, rr, rateDiff, bhSig }, i) => {
               const par = rr > 1 ? `${(((rr - 1) / rr) * 100).toFixed(1)}%` : '—';
               const rdStr = `${rateDiff >= 0 ? '+' : ''}${rateDiff.toFixed(2)}`;
-              const iod = iodByRow.get(row.key);
+              // Use the row's own indexOfDisparity (the shared AHRQ-method computeIndexOfDisparity()
+              // call in pivotRows()) rather than a locally recomputed value, so this panel and the
+              // main table never disagree on what "IoD" means for the same row.
+              const iod = row.indexOfDisparity;
               const iodStr = iod != null ? iod.toFixed(1) : 'N/A';
               // BUG-4: compute 95% CI from ln(RR) ± 1.96 × SE_DEFAULT (assumed SE = 0.30)
               const lnRR = Math.log(rr);
@@ -2140,7 +2121,7 @@ export default function ResultsClient({
       // P2-03: also skip race groups where all values are null (suppressed at ZCTA level)
       // R12: only include slugs with known display labels (deduplicate; exclude raw numeric codes)
       if (r.race_group && r.race_group !== 'overall' && r.race_group !== 'total' && r.value != null
-          && RACE_DISPLAY_LABELS[r.race_group] !== undefined) {
+          && isKnownRace(r.race_group)) {
         seen.add(r.race_group);
       }
     }
@@ -2162,7 +2143,7 @@ export default function ResultsClient({
         r.race_group !== 'overall' &&
         r.race_group !== 'total' &&
         r.race_group !== 'all' &&
-        RACE_DISPLAY_LABELS[r.race_group] !== undefined
+        isKnownRace(r.race_group)
       ) {
         hasData.add(r.race_group);
         if (r.value != null) hasValue.add(r.race_group);
@@ -2341,8 +2322,8 @@ export default function ResultsClient({
   const gapAbs = reliableGapScore != null ? Math.abs(reliableGapScore) : null;
   const gapColor =
     reliableGapScore == null ? '#71767a' : gapAbs! > 25 ? (reliableGapScore > 0 ? '#00A91C' : '#D54309') : '#FDB81E';
-  const raceALabel = RACE_DISPLAY_LABELS[raceA] ?? raceA;
-  const raceBLabel = RACE_DISPLAY_LABELS[raceB] ?? raceB;
+  const raceALabel = getRaceLabel(raceA);
+  const raceBLabel = getRaceLabel(raceB);
   // R-01/R-03: Count critical gaps across ALL race groups vs reference (not just focal race).
   // This catches AIAN/Hispanic critical gaps even when the focal race (Black) is near parity.
   const criticalCount = pivotedAll.filter(r => {
@@ -2484,8 +2465,12 @@ export default function ResultsClient({
       {/* ── R4: REI-NE Domain Score Card ── */}
       {reiDomainScores.length > 0 && (
         <div style={{ marginBottom: '1.5rem' }}>
+          {/* interpretability-audit: this card shows avgIoD (Index of Disparity — higher
+              means MORE disparity), not the REI score (higher means LESS disparity, 0-100
+              scale). The old header "Race Equity Index — Domain Breakdown" implied the
+              opposite scale and could make a high-disparity domain look like a high score. */}
           <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#162E51', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Race Equity Index — Domain Breakdown
+            Disparity by Domain (Index of Disparity)
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '0.5rem' }}>
             {reiDomainScores.map(({ domain, avgIoD, criticalCount, worstGroup, nIndicators }) => {
@@ -2517,7 +2502,7 @@ export default function ResultsClient({
                   </div>
                   {worstGroup && (
                     <div style={{ fontSize: '0.625rem', color: '#565C65', marginTop: '0.125rem' }}>
-                      Worst: {RACE_DISPLAY_LABELS[worstGroup] ?? worstGroup}
+                      Worst: {getRaceLabel(worstGroup)}
                     </div>
                   )}
                 </div>
@@ -2665,7 +2650,7 @@ export default function ResultsClient({
               Some Race Group Data Suppressed
             </strong>
             <p style={{ fontSize: '0.8125rem', color: '#3D4551', margin: 0 }}>
-              Data for {[...suppressedRaces].map(r => RACE_DISPLAY_LABELS[r] ?? r).join(', ')} {suppressedRaces.size === 1 ? 'is' : 'are'} suppressed across all indicators at this ZIP code. This occurs when the ACS sample size is too small for reliable estimates. Values shown as &quot;—†&quot; in the table are suppressed.
+              Data for {[...suppressedRaces].map(r => getRaceLabel(r)).join(', ')} {suppressedRaces.size === 1 ? 'is' : 'are'} suppressed across all indicators at this ZIP code. This occurs when the ACS sample size is too small for reliable estimates. Values shown as &quot;—†&quot; in the table are suppressed.
             </p>
           </div>
         </div>

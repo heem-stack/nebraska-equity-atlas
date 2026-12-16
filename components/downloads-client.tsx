@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { getDomainLabel } from '@/lib/canonical/domains';
 
 type RawRow = {
   indicator?: string;
@@ -257,27 +258,23 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
   };
 }
 
+// Overrides only for domains whose canonical title-cased label (from
+// lib/canonical/domains.ts's getDomainLabel()) isn't the label we want to show;
+// anything not listed here falls back to getDomainLabel() instead of the raw
+// slug, so a domain added to domains_meta.json later doesn't need a matching
+// entry added here too (this is how 'infrastructure' was found missing:
+// interpretability-audit found downloads_meta.json carries real 'infrastructure'
+// rows, but neither this map nor DOMAIN_ORDER below had an entry for it, so
+// those indicators' domain badge showed the raw slug and the domain had no
+// filter button at all).
 const DOMAIN_LABELS: Record<string, string> = {
-  economics: 'Economics',
-  education: 'Education',
-  health: 'Health',
-  housing: 'Housing',
-  social_justice: 'Social Justice',
-  social_services: 'Social Services',
-  criminal_justice: 'Criminal Justice',
   workforce: 'Workforce Development',
-  demographics: 'Demographics',
   zcta: 'ZCTA / ZIP',
-  population: 'Population',
-  civic: 'Civic Engagement',
   environment: 'Environment',
-  environmental_health: 'Environmental Health',
-  health_insurance: 'Health Insurance',
   child_family_welfare: 'Child & Family Welfare',
-  other: 'Other',
 };
 
-const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environment', 'environmental_health', 'health_insurance', 'child_family_welfare', 'other'];
+const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'infrastructure', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environment', 'environmental_health', 'health_insurance', 'child_family_welfare', 'other'];
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;
@@ -690,7 +687,7 @@ export default function DownloadsClient() {
               }}
               onClick={() => setActiveDomain(activeDomain === d ? 'all' : d)}
             >
-              {DOMAIN_LABELS[d] ?? d}
+              {DOMAIN_LABELS[d] ?? getDomainLabel(d)}
             </button>
           ))}
         </div>
@@ -890,7 +887,7 @@ export default function DownloadsClient() {
                     className={`topic-pill topic-pill--${ind.domain}`}
                     style={{ display: 'inline-block', fontSize: '0.75rem', padding: '2px 8px' }}
                   >
-                    {DOMAIN_LABELS[ind.domain] ?? ind.domain}
+                    {DOMAIN_LABELS[ind.domain] ?? getDomainLabel(ind.domain)}
                   </span>
                 </td>
                 <td style={{ fontSize: '0.82rem' }}>{ind.source ?? '—'}</td>

@@ -1589,7 +1589,8 @@ export default function GrantBuilderClient({
                           >
                             {zctaEquityScore}/100
                           </strong>{' '}
-                          (higher = greater disparity)
+                          (higher = greater disparity — not the same scale as the Results
+                          page&rsquo;s REI score, where higher means less disparity)
                         </div>
                       )}
                       {hp2030Matches.slice(0, 4).map((m) => (

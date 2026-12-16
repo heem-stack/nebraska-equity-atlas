@@ -3,6 +3,7 @@
 import { useMemo, type CSSProperties } from 'react';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { computeGroupDisparities } from '@/lib/disparity-metrics';
+import { getRaceLabel } from '@/lib/canonical/race';
 import { Star } from 'lucide-react';
 
 /** Minimal subset of PivotRow fields needed here — avoids a cross-file type export. */
@@ -18,17 +19,6 @@ export interface DisparityRowInput {
 const CANONICAL_RACE_ORDER = [
   'all', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial',
 ] as const;
-
-const RACE_LABELS: Record<string, string> = {
-  all: 'NE State Avg (Ref)',
-  white: 'White',
-  black: 'Black/African American',
-  hispanic: 'Hispanic/Latino',
-  asian: 'Asian',
-  aian: 'American Indian/Alaska Native',
-  nhpi: 'Native Hawaiian/Pacific Islander',
-  multiracial: 'Multiracial',
-};
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -206,7 +196,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
             {/* Reference row */}
             <tr style={{ backgroundColor: '#F0F0F0' }}>
               <td style={{ padding: '0.4375rem 0.75rem', fontWeight: 600, color: '#565c65' }}>
-                {RACE_LABELS['all']}
+                {getRaceLabel('all')} (Ref)
               </td>
               <td
                 style={{
@@ -239,7 +229,7 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
                       fontWeight: dr.race === focalRace ? 700 : 400,
                     }}
                   >
-                    {RACE_LABELS[dr.race] ?? dr.race}
+                    {getRaceLabel(dr.race)}
                   </td>
                   <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right' }}>
                     {fmtRate(dr.rate, suppressed)}

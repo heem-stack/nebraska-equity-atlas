@@ -3,21 +3,11 @@
 import { useMemo } from 'react';
 import type { PivotRow } from './results-client';
 import { cleanLabel } from './results-client';
+import { getRaceLabel } from '@/lib/canonical/race';
 
 interface Props {
   pivotRows: PivotRow[];
 }
-
-const RACE_LABELS: Record<string, string> = {
-  all: 'NE State Avg',
-  white: 'White',
-  black: 'Black/African American',
-  hispanic: 'Hispanic/Latino',
-  asian: 'Asian',
-  aian: 'AI/AN',
-  nhpi: 'NH/PI',
-  multiracial: 'Multiracial',
-};
 
 /** UI-BUG-3: Dynamic top-5 worst equity gaps panel, ranked by worst group rate ratio. */
 export default function EquityGapPanel({ pivotRows }: Props) {
@@ -85,7 +75,7 @@ export default function EquityGapPanel({ pivotRows }: Props) {
               })()}×
             </span>
             <span style={{ fontSize: '0.75rem', color: '#1a4480', fontWeight: 600 }}>
-              {RACE_LABELS[row.worstGroup ?? ''] ?? row.worstGroup ?? 'N/A'}:{' '}
+              {row.worstGroup ? getRaceLabel(row.worstGroup) : 'N/A'}:{' '}
               {row.worstGroup && !row.groupSuppressed[row.worstGroup] && row.groupValues[row.worstGroup] != null
                 ? (row.groupValues[row.worstGroup] as number).toLocaleString(undefined, { maximumFractionDigits: 1 })
                 : '—'}

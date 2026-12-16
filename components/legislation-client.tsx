@@ -810,9 +810,16 @@ export default function LegislationClient({
                   ))}
                 </>
               )}
-              <span style={{ marginLeft: 'auto', fontSize: '0.72rem', opacity: 0.7 }}>
-                Index = percentile rank of median symmetric rate ratio across racial groups vs. reference · ACS 2022 economic indicators
-              </span>
+            </div>
+            {/* interpretability-audit: this was a trailing, dimmed (opacity 0.7) fragment of
+                the legend row above, easy to miss, and "symmetric rate ratio" was never
+                defined. Promoted to its own line, full opacity, with both fixed. */}
+            <div style={{ marginTop: '0.4rem', fontSize: '0.76rem', color: '#3d4551' }}>
+              Disparity Index = percentile rank of each county&rsquo;s median symmetric rate ratio
+              (the Rate Ratio adjusted so that, e.g., &ldquo;twice the reference rate&rdquo; and
+              &ldquo;half the reference rate&rdquo; count as equally far from parity) across racial
+              groups vs. the reference group · ACS 2022 economic indicators. This is a separate
+              0–100 scale from the Results page&rsquo;s REI score and is not directly comparable to it.
             </div>
 
             <div style={{ marginTop: '0.75rem', padding: '0.75rem', background: '#f0f7ff', borderRadius: 6, fontSize: '0.82rem', color: '#162e51', border: '1px solid #ccd9ea' }}>

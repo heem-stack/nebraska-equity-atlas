@@ -70,7 +70,7 @@ const RACE_GROUPS = [
   { value: 'aian',     label: 'American Indian / Alaska Native' },
   { value: 'asian',    label: 'Asian' },
   { value: 'nhpi',     label: 'Native Hawaiian / Pacific Islander' },
-  { value: 'multi',    label: 'Two or More Races' },
+  { value: 'multiracial', label: 'Two or More Races' },
   { value: 'other',    label: 'Some Other Race' },
   { value: 'poc',      label: 'People of Color' },
 ] as const;
@@ -302,8 +302,23 @@ export default function BudgetClient() {
     ])
       .then(([fed, state, ctg]) => {
         setFederal(fed as BudgetRecord[]);
-        setStateData(state as StateData);
-        setContracting(ctg as { contracts: ContractRecord[] });
+        // Normalize the data files' 'multi' race code to the canonical
+        // 'multiracial' slug RACE_GROUPS now uses, so `e.race === focalRace`
+        // comparisons agree. Deliberately narrow (not a full raceSlug() pass):
+        // 'poc' here is budget's own aggregate concept and must stay 'poc' to
+        // keep matching RACE_GROUPS' own 'poc' entry — raceSlug() would
+        // otherwise rewrite it to the canonical 'people_of_color' and silently
+        // break every POC comparison in this file.
+        const toCanonicalRace = (r: string) => (r === 'multi' ? 'multiracial' : r);
+        const normState = state as StateData;
+        setStateData({
+          ...normState,
+          equity_estimates: normState.equity_estimates.map(e => ({ ...e, race: toCanonicalRace(e.race) })),
+        });
+        const normCtg = ctg as { contracts: ContractRecord[] };
+        setContracting({
+          contracts: normCtg.contracts.map(c => ({ ...c, owner_race: toCanonicalRace(c.owner_race) })),
+        });
         setLoading(false);
       })
       .catch(err => {
