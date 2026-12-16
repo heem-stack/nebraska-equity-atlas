@@ -1,14 +1,15 @@
 {
-  "totalRows": 361350,
+  "totalRows": 361449,
   "totalIndicators": 531,
-  "totalDomains": 14,
+  "totalDomains": 17,
   "domainBreakdown": {
-    "education": 29018,
+    "education": 26286,
     "housing": 10732,
     "economics": 68213,
     "demographics": 162958,
     "zcta": 59215,
-    "health": 12832,
+    "health": 10539,
+    "child_family_welfare": 2732,
     "environmental_health": 1374,
     "other": 7455,
     "civic": 628,
@@ -17,6 +18,7 @@
     "workforce": 4088,
     "infrastructure": 1084,
     "criminal_justice": 106,
+    "health_insurance": 2392,
     "population": 24
   },
   "indicators": [
@@ -823,7 +825,7 @@
     },
     {
       "id": "kidscount_10005",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 10005",
       "description": "Kidscount 10005 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -832,7 +834,7 @@
     },
     {
       "id": "kidscount_10195",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 10195",
       "description": "Kidscount 10195 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -841,7 +843,7 @@
     },
     {
       "id": "kidscount_10196",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 10196",
       "description": "Kidscount 10196 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -850,7 +852,7 @@
     },
     {
       "id": "kidscount_103",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 103",
       "description": "Kidscount 103 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -859,7 +861,7 @@
     },
     {
       "id": "kidscount_10382",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 10382",
       "description": "Kidscount 10382 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -868,7 +870,7 @@
     },
     {
       "id": "kidscount_10449",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 10449",
       "description": "Kidscount 10449 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -877,7 +879,7 @@
     },
     {
       "id": "kidscount_10463",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 10463",
       "description": "Kidscount 10463 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -886,7 +888,7 @@
     },
     {
       "id": "kidscount_107",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 107",
       "description": "Kidscount 107 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -895,7 +897,7 @@
     },
     {
       "id": "kidscount_11050",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11050",
       "description": "Kidscount 11050 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -904,7 +906,7 @@
     },
     {
       "id": "kidscount_11051",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11051",
       "description": "Kidscount 11051 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -913,7 +915,7 @@
     },
     {
       "id": "kidscount_11052",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11052",
       "description": "Kidscount 11052 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -922,7 +924,7 @@
     },
     {
       "id": "kidscount_11053",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11053",
       "description": "Kidscount 11053 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -931,7 +933,7 @@
     },
     {
       "id": "kidscount_11054",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11054",
       "description": "Kidscount 11054 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -940,7 +942,7 @@
     },
     {
       "id": "kidscount_11055",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11055",
       "description": "Kidscount 11055 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -949,7 +951,7 @@
     },
     {
       "id": "kidscount_11056",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11056",
       "description": "Kidscount 11056 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -958,7 +960,7 @@
     },
     {
       "id": "kidscount_11057",
-      "domain": "education",
+      "domain": "child_family_welfare",
       "name": "Kidscount 11057",
       "description": "Kidscount 11057 Ã¢â‚¬â€ Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
       "vintage": "Annie E. Casey KidsCount 2022Ã¢â‚¬â€œ2023",
@@ -3145,12 +3147,12 @@
     },
     {
       "id": "health.uninsured_rate",
-      "domain": "health",
+      "domain": "health_insurance",
       "name": "Uninsured Rate",
       "description": "Uninsured Rate â€” 2019-2023",
       "vintage": "2019-2023",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 341
+      "rowCount": 440
     },
     {
       "id": "health.heart_disease",
@@ -4162,7 +4164,7 @@
     },
     {
       "id": "health_insurance.pct_uninsured_zcta",
-      "domain": "health",
+      "domain": "health_insurance",
       "name": "Percent Uninsured (ZCTA)",
       "description": "Percentage of population without health insurance coverage by ZCTA and race/ethnicity, used to identify geographic and racial disparities in health insurance access",
       "vintage": "ACS 5-Year 2023",
@@ -4812,15 +4814,12 @@
       "/data/geo_indicators_health_allrace_county.json",
       "/data/geo_indicators_health_behavioral_allrace.json",
       "/data/geo_indicators_health_chronic_allrace.json",
-      "/data/geo_indicators_health_insurance_allrace.json",
       "/data/geo_indicators_health_mortality_allrace.json",
-      "/data/geo_indicators_health_r1_allrace.json",
-      "/data/geo_indicators_zcta_health_insurance_allrace.json"
+      "/data/geo_indicators_health_r1_allrace.json"
     ],
     "education": [
       "/data/geo_indicators_education.json",
       "/data/geo_indicators_education_expanded.json",
-      "/data/geo_indicators_education_kidscount.json",
       "/data/geo_indicators_staging_edu_crim.json",
       "/data/geo_indicators_education_allrace_county.json",
       "/data/geo_indicators_education_allrace_v2.json",
@@ -4905,6 +4904,13 @@
     ],
     "population": [
       "/data/canonical_extended_allrace.json"
+    ],
+    "child_family_welfare": [
+      "/data/geo_indicators_education_kidscount.json"
+    ],
+    "health_insurance": [
+      "/data/geo_indicators_health_insurance_allrace.json",
+      "/data/geo_indicators_zcta_health_insurance_allrace.json"
     ]
   }
 }
