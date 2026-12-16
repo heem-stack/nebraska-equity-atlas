@@ -112,8 +112,10 @@ const COUNTY_ROWS: IndicatorRow[] = (countyAllraceData as unknown as RawCountyRo
   geography_level: r.geo_type,
 }));
 
+// Suppressed rows are passed through with the flag intact (not dropped
+// server-side) so the client can render them distinctly from a true gap
+// instead of the two being indistinguishable by the time they'd reach it.
 const CITY_ROWS: IndicatorRow[] = (cityData as unknown as RawCityRow[])
-  .filter((r) => !r.suppressed)
   .map((r) => ({
     indicator_id: r.indicator_id,
     domain: r.domain,
@@ -125,6 +127,7 @@ const CITY_ROWS: IndicatorRow[] = (cityData as unknown as RawCityRow[])
     year: r.year,
     label: r.label,
     geography_level: r.geography_level,
+    suppressed: r.suppressed,
   }));
 
 const ALL_ROWS: IndicatorRow[] = [...COUNTY_ROWS, ...CITY_ROWS];

@@ -88,8 +88,10 @@ const RACETH_MAP: Record<string, string> = { '00': 'ne_state_avg', '01': 'white'
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
 const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
+// Suppressed rows are passed through with the flag intact (not dropped
+// server-side) so the client can render them distinctly from a true gap
+// instead of the two being indistinguishable by the time they'd reach it.
 const CITY_DATA: IndicatorRow[] = (geoCityRaw as unknown as CityRaw[])
-  .filter(r => !r.suppressed)
   .map(r => ({
     indicator_id: r.indicator_id,
     domain: r.domain,
@@ -98,6 +100,7 @@ const CITY_DATA: IndicatorRow[] = (geoCityRaw as unknown as CityRaw[])
     value: r.value,
     year: r.year,
     geography_level: 'city',
+    suppressed: r.suppressed,
   } as IndicatorRow));
 const COUNTY_DATA = [
   ...(countyAllraceRaw as unknown as IndicatorRow[]),
