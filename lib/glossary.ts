@@ -103,6 +103,27 @@ export const GLOSSARY: GlossaryEntry[] = [
       'The range above and below a survey-based estimate (such as an ACS 5-year estimate) within which the true value is likely to fall, reflecting sampling uncertainty. A wider margin of error means less confidence in the precise number; indicators for smaller populations or smaller geographies typically carry wider margins of error.',
     related: ['suppressed'],
   },
+  {
+    key: 'evidence-based-estimate',
+    term: 'Evidence-Based Estimate',
+    definition:
+      "Some Equity Gap Index scores on the Legislation page are not computed directly from the Atlas's own indicator data (unlike scores marked as computed, which use the same Rate Ratio methodology as the Results page). These are documented estimates drawn from published research and reporting on Nebraska-specific disparities in that domain. They use the same 0–100 scale for comparability, but are a different kind of evidence than a directly computed score.",
+    related: ['rr'],
+  },
+  {
+    key: 'equity-gap-ratio',
+    term: 'Equity Gap Ratio',
+    definition:
+      "Budget's own measure of dispersion: the highest per-capita spending among all 9 racial groups divided by the lowest, for one domain in one fiscal year. Unlike the Rate Ratio, it always compares the widest-apart pair of groups rather than a chosen focal/reference pair, and it is always 1.0 or greater. It is not the same scale as REI or the Rate Ratio — a larger Equity Gap Ratio means a wider spread across groups, not a worse outcome for any one group in particular.",
+    related: ['rr'],
+  },
+  {
+    key: 'contracting-disparity',
+    term: 'Contracting Disparity Ratio',
+    definition:
+      "The focal race's share of state contract dollars in a domain divided by the reference race's share, for vendor-owner race rather than program-recipient race. Like the Rate Ratio, a ratio below 1.0 means the focal group's businesses received a smaller share of contract dollars than the reference group's; above 1.0 means a larger share. It measures contracting/procurement equity, a different concept from the Rate Ratio's per-capita program-spending equity, even though both use the same focal÷reference orientation and severity thresholds.",
+    related: ['rr'],
+  },
 ];
 
 export function getGlossaryEntry(key: string): GlossaryEntry | undefined {

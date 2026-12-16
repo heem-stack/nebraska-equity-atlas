@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import { getRaceLabel } from '@/lib/canonical/race';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 export interface Bill {
   id: string;
@@ -33,6 +35,7 @@ export interface EquityGapEntry {
   color: string;
   max_rr?: number;
   driving_race?: string;
+  methodology?: string;
 }
 
 
@@ -50,6 +53,7 @@ const DOMAIN_LABELS: Record<string, string> = {
   demographics: 'Demographics',
   infrastructure: 'Infrastructure',
   social_services: 'Social Services',
+  other: 'Other',
 };
 
 const DOMAIN_COLORS: Record<string, string> = {
@@ -65,6 +69,7 @@ const DOMAIN_COLORS: Record<string, string> = {
   demographics: '#005ea2',
   infrastructure: '#3d6b35',
   social_services: '#6b4c7d',
+  other: '#71767a',
 };
 
 const STATUS_COLORS: Record<string, string> = {
@@ -86,7 +91,7 @@ const ALL_DOMAINS = [
   'economics', 'education', 'health', 'housing',
   'criminal_justice', 'workforce', 'civil_rights',
   'social_justice', 'civic', 'demographics',
-  'infrastructure', 'social_services',
+  'infrastructure', 'social_services', 'other',
 ];
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
 const STATUS_TABS = [
@@ -98,34 +103,10 @@ const STATUS_TABS = [
 ];
 const PAGE_SIZE = 50;
 
-// County equity disparity index — computed dynamically from geo_indicators_county_allrace.json
-// Populated via countyEquityData prop passed from server component
-// Legacy fallback scores retained for counties without computed data
-const COUNTY_EQUITY_INDEX_FALLBACK: Record<string, number> = {
-  '31055': 60, // Douglas (Omaha)
-  '31173': 85, // Thurston — Omaha Nation reservation
-  '31043': 75, // Dakota — South Sioux City
-  '31037': 82, // Colfax — Schuyler, highest Hispanic % in state
-  '31079': 80, // Hall — Grand Island, meatpacking industry disparities
-  '31109': 78, // Lancaster — Lincoln, documented health/criminal justice gaps
-  '31047': 75, // Dawson — Lexington, Hispanic workforce disparities
-  '31141': 68, // Platte — Columbus, documented Hispanic disparities
-  '31119': 65, // Madison — Norfolk, growing Hispanic population
-  '31157': 62, // Scotts Bluff — high Hispanic, documented disparities
-  '31153': 55, // Sarpy — suburban Omaha
-  '31019': 52, // Buffalo — Kearney, emerging minority population
-  '31013': 48, // Box Butte — Alliance
-  '31107': 46, // Knox
-  '31021': 44, // Burt
-  '31089': 42, // Holt
-  '31027': 40, // Cedar
-};
-
-// Race code → display label (matches the full RACE_CODE_TO_LABEL in analyze-client)
-const RACE_DISPLAY: Record<string, string> = {
-  black: 'Black', white: 'White', hispanic: 'Hispanic', asian: 'Asian',
-  aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
-};
+// County equity disparity index — computed dynamically from geo_indicators_county_allrace.json,
+// passed in via the countyEquityData prop. A `null` score (14 low-population rural counties with
+// zero data_points) means genuinely no data, not a low score — see countyFillColor()/the map
+// render below, which must render a distinct "no data" state rather than defaulting to a number.
 
 // Map equity gap JSON domain keys → UI bill domain keys (they diverge on some entries)
 const DOMAIN_ALIAS: Record<string, string> = {
@@ -153,13 +134,17 @@ const DOMAIN_HIGH_IMPACT: Record<string, string[]> = {
   civic: ['31173', '31055', '31109', '31043'],
 };
 
+// Distinct from both the blue disparity ramp and the gray domain-highlight colors below, so a
+// county with no computed data reads as "no data," not as "zero"/"minimal" disparity.
+const NO_DATA_FILL = '#e8e4d8';
+
 function countyFillColor(
   fips: string,
   activeDomains: string[],
   equityData: Record<string, { score: number | null }> = {}
 ): string {
-  const computed = equityData[fips]?.score;
-  const score = computed ?? COUNTY_EQUITY_INDEX_FALLBACK[fips] ?? 20;
+  const score = equityData[fips]?.score;
+  if (score == null) return NO_DATA_FILL;
   if (activeDomains.length > 0) {
     const isHighImpact = activeDomains.some(d => (DOMAIN_HIGH_IMPACT[d] ?? []).includes(fips));
     if (isHighImpact) {
@@ -202,7 +187,7 @@ export default function LegislationClient({
   const [page, setPage] = useState(0);
   const [equityOnly, setEquityOnly] = useState(false);
   const [billSource, setBillSource] = useState<'federal' | 'state'>('state');
-  const [hoveredCounty, setHoveredCounty] = useState<{ fips: string; name: string; score: number; medianRR?: number | null } | null>(null);
+  const [hoveredCounty, setHoveredCounty] = useState<{ fips: string; name: string; score: number | null; medianRR?: number | null } | null>(null);
   const bills = useMemo(
     () => (billSource === 'federal' ? federalBills : stateBills),
     [billSource, federalBills, stateBills]
@@ -746,7 +731,7 @@ export default function LegislationClient({
                 role="img"
               >
                 {countySvgData.map(county => {
-                  const score = countyEquityData[county.fips]?.score ?? COUNTY_EQUITY_INDEX_FALLBACK[county.fips] ?? 20;
+                  const score = countyEquityData[county.fips]?.score ?? null;
                   const fill = countyFillColor(county.fips, domainFilter, countyEquityData);
                   const isHighlighted = domainFilter.length > 0 &&
                     domainFilter.some(d => (DOMAIN_HIGH_IMPACT[d] ?? []).includes(county.fips));
@@ -762,7 +747,9 @@ export default function LegislationClient({
                       onMouseLeave={() => setHoveredCounty(null)}
                       style={{ cursor: 'default', transition: 'opacity 0.15s' }}
                     >
-                      <title>{county.name} County · Equity Index: {score}/100</title>
+                      <title>
+                        {county.name} County · {score != null ? `Equity Index: ${score}/100` : 'No equity index data available for this county'}
+                      </title>
                     </path>
                   );
                 })}
@@ -777,11 +764,17 @@ export default function LegislationClient({
                 }}>
                   <strong>{hoveredCounty.name} County</strong>
                   <span style={{ marginLeft: '0.5rem', opacity: 0.85 }}>
-                    Disparity Index: {hoveredCounty.score}/100
-                    {hoveredCounty.medianRR != null && (
-                      <span style={{ marginLeft: '0.5rem', opacity: 0.75 }}>
-                        · median RR {hoveredCounty.medianRR.toFixed(2)}×
-                      </span>
+                    {hoveredCounty.score != null ? (
+                      <>
+                        Disparity Index: {hoveredCounty.score}/100
+                        {hoveredCounty.medianRR != null && (
+                          <span style={{ marginLeft: '0.5rem', opacity: 0.75 }}>
+                            · median RR {hoveredCounty.medianRR.toFixed(2)}×
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      'No equity index data (sample too small to compute for this county)'
                     )}
                   </span>
                 </div>
@@ -802,7 +795,7 @@ export default function LegislationClient({
               ) : (
                 <>
                   <span style={{ fontWeight: 600 }}>Equity disparity:</span>
-                  {([['#eff3ff','Low'],['#bdd7e7',''],['#6baed6',''],['#2171b5',''],['#08519c','High']] as [string, string][]).map(([bg, label]) => (
+                  {([['#eff3ff','Low'],['#bdd7e7',''],['#6baed6',''],['#2171b5',''],['#08519c','High'],[NO_DATA_FILL,'No data']] as [string, string][]).map(([bg, label]) => (
                     <span key={bg} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                       <span style={{ display: 'inline-block', width: 14, height: 14, background: bg, borderRadius: 2 }} />
                       {label}
@@ -891,6 +884,11 @@ export default function LegislationClient({
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
                       <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#162e51' }}>
                         {gap.label}
+                        {gap.methodology === 'evidence_based_estimate' && (
+                          <GlossaryTerm glossaryKey="evidence-based-estimate" style={{ marginLeft: '0.3rem' }}>
+                            <span style={{ fontSize: '0.72em', fontWeight: 400, opacity: 0.7 }}>(est.)</span>
+                          </GlossaryTerm>
+                        )}
                       </span>
                       <span style={{
                         background: gap.color, color: '#fff',
@@ -911,7 +909,7 @@ export default function LegislationClient({
                           Rate ratio: <strong style={{ color: '#162e51' }}>{gap.max_rr.toFixed(2)}×</strong>
                           {gap.driving_race && (
                             <span style={{ marginLeft: '0.25rem' }}>
-                              ({RACE_DISPLAY[gap.driving_race] ?? gap.driving_race} pop. most affected)
+                              ({getRaceLabel(gap.driving_race)} pop. most affected)
                             </span>
                           )}
                         </div>

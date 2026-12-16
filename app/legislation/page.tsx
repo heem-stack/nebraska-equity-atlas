@@ -1,11 +1,14 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
-import LegislationClient, { type Bill } from '@/components/legislation-client';
+import LegislationClient, { type Bill, type CountySvgFeature } from '@/components/legislation-client';
 import rawBills from '@/public/data/legislation_bills_v2.json';
 import federalBillsJson from '@/public/data/legislation_federal_bills.json';
 import stateBillsCurrentJson from '@/public/data/legislation_state_bills_current.json';
 import equityGapsJson from '@/public/data/legislation_equity_gaps.json';
 import demographicsJson from '@/public/data/legislation_legislator_demographics.json';
+import countiesGeoJson from '@/public/data/nebraska-counties.geojson';
+import countyEquityIndexJson from '@/public/data/county_equity_index.json';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
+import { GlossaryTerm } from '@/components/glossary-term';
 import type { Metadata } from 'next';
 
 export const runtime = 'edge';
@@ -89,6 +92,11 @@ const DOMAIN_MAP: Record<string, string> = {
   'Infrastructure': 'infrastructure',
   'Social Services': 'social_services',
   'Policy & Legislation': 'policy_legislation',
+  'Other': 'other',
+  // Federal bills' equity_domains/domain_tags already use lowercase canonical slugs directly
+  // (not display names like the state-bill map above) — 'other' covers ~17.5% of federal bills
+  // that would otherwise be dropped to domains: [] by the VALID_DOMAINS filter below.
+  'other': 'other',
 };
 
 const VALID_DOMAINS = new Set(Object.values(DOMAIN_MAP));
@@ -156,9 +164,13 @@ function fetchStateBills(): Bill[] {
   }));
 }
 
+// Status labels must match legislation-client.tsx's STATUS_COLORS/STATUS_DISPLAY_LABELS/
+// STATUS_TABS keys exactly (word order included) or a bill's status badge/filter tab silently
+// falls back to the generic default. ('6'/'Dead/Failed' previously read 'Failed/Dead' here —
+// the reversed word order affected 1,004 of 1,847 state bills, the largest single status bucket.)
 const STATUS_MAP: Record<string, string> = {
   '1': 'Introduced', '2': 'Engrossed', '3': 'Enrolled',
-  '4': 'Passed', '5': 'Vetoed', '6': 'Failed/Dead',
+  '4': 'Passed', '5': 'Vetoed', '6': 'Dead/Failed',
   '7': 'Override', '8': 'Chaptered', '9': 'Refer',
   '10': 'Report Pass', '11': 'Report DNP', '12': 'Draft',
 };
@@ -176,6 +188,40 @@ function mapDomains(equityDomains: string[] | null | undefined, equityDomain: st
 
 type EquityGapEntry = { domain: string; label: string; score: number; color: string; max_rr?: number; driving_race?: string; methodology?: string };
 type DemographicsEntry = { group: string; population_pct: number; legislature_pct: number };
+
+// --- County SVG choropleth ---
+type Coord = [number, number];
+type CountyGeometry = { type: string; coordinates: Coord[][] | Coord[][][] };
+type CountyGeoFeature = { id: string; properties: { NAME: string }; geometry: CountyGeometry };
+
+const LON_MIN = -104.055, LON_MAX = -95.305;
+const LAT_MIN = 40.0, LAT_MAX = 43.002;
+const SVG_W = 780, SVG_H = 334, SVG_PAD = 10;
+
+function lonToX(lon: number): string {
+  return (SVG_PAD + ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * SVG_W).toFixed(1);
+}
+function latToY(lat: number): string {
+  return (SVG_PAD + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * SVG_H).toFixed(1);
+}
+function ringsToPath(rings: Coord[][]): string {
+  return rings.map(ring =>
+    'M' + ring.map(([lon, lat]) => `${lonToX(lon)},${latToY(lat)}`).join('L') + 'Z'
+  ).join(' ');
+}
+
+function buildCountySvgData(): CountySvgFeature[] {
+  return (countiesGeoJson as unknown as { features: CountyGeoFeature[] }).features.map(f => {
+    const geom = f.geometry;
+    const rings: Coord[][] = geom.type === 'MultiPolygon'
+      ? (geom.coordinates as Coord[][][]).flat()
+      : (geom.coordinates as Coord[][]);
+    return { fips: f.id, name: f.properties.NAME, path: ringsToPath(rings) };
+  });
+}
+
+// Pre-compute county SVG paths once at module level
+const COUNTY_SVG_DATA: CountySvgFeature[] = buildCountySvgData();
 
 // L4: Equity gap scores from geo_indicators_*_allrace JSON files (max disparity across all 7 race groups vs NE State Average)
 const equityGaps = equityGapsJson as EquityGapEntry[];
@@ -217,7 +263,14 @@ export default function LegislationPage() {
           <div className="leg-gap-bars">
             {equityGaps.map((g) => (
               <div key={g.domain} className="leg-gap-bar-item" style={{ pointerEvents: 'none' }}>
-                <div className="leg-gap-bar-label">{g.label}</div>
+                <div className="leg-gap-bar-label">
+                  {g.label}
+                  {g.methodology === 'evidence_based_estimate' && (
+                    <GlossaryTerm glossaryKey="evidence-based-estimate" style={{ marginLeft: '0.3rem', pointerEvents: 'auto' }}>
+                      <span style={{ fontSize: '0.72em', opacity: 0.7 }}>(est.)</span>
+                    </GlossaryTerm>
+                  )}
+                </div>
                 <div className="leg-gap-bar-track">
                   <div
                     className="leg-gap-bar-fill"
@@ -233,7 +286,13 @@ export default function LegislationPage() {
 
         {/* Center: bills list with filters */}
         <div className="legislation-center">
-          <LegislationClient federalBills={federalBills} stateBills={stateBills} />
+          <LegislationClient
+            federalBills={federalBills}
+            stateBills={stateBills}
+            countySvgData={COUNTY_SVG_DATA}
+            domainEquityData={equityGaps}
+            countyEquityData={countyEquityIndexJson as unknown as Record<string, { score: number | null; median_rr: number | null }>}
+          />
         </div>
 
         {/* L5: Representation Gap — right panel */}
