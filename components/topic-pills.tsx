@@ -22,6 +22,16 @@ const TOPIC_SLUGS: Array<{ domain: string; label: string }> = [
   { domain: 'health_insurance',     label: 'Health Insurance' },
   { domain: 'child_family_welfare', label: 'Child & Family Welfare' },
   { domain: 'policy_legislation',   label: 'Policy & Legislation' },
+  // 'other' has 19 real indicators (Business Ownership, Diversity Index, Income
+  // Inequality, Unemployment, Workforce, etc. — see public/data/downloads_meta.json)
+  // wired into results-client.tsx's ALL_DATA_FILES with domain: 'other', but no
+  // search-sidebar.tsx checkbox and, until now, no Home pill either — they were
+  // completely unreachable through site navigation. Unlike 'population' and
+  // 'infrastructure' (intentionally folded into the 'demographics' and 'housing'
+  // pills via lib/canonical/domains.ts's UI_FILTER_ALIASES — not orphaned, just
+  // not separately browsable), 'other' has no alias mapping anything into it, so
+  // adding it here doesn't touch or duplicate any other pill's count.
+  { domain: 'other',                label: 'Other' },
 ];
 
 export default function TopicPills() {
