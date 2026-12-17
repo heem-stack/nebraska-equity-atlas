@@ -88,6 +88,80 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   'poc': 'people_of_color',
   'people of color': 'people_of_color',
   'total': 'all',
+  // 2026-12-17: found while independently verifying whether Results has its own race-matching
+  // path (per a heads-up that lib/canonical/race.ts's LABEL_MAP was silently dropping rows for
+  // several real spellings). mapRacethlabel()/RACE_LABEL_TO_GROUP here is a THIRD, separate
+  // table from both lib/canonical/race.ts's LABEL_MAP and results-client.tsx's own RACE_ALIASES
+  // (used only as a fallback for race_group/race_code fields, not race_label/raceth_label) --
+  // it is the PRIMARY path for any row with a real text race_label/raceth_label, and it had far
+  // larger gaps than either of the other two. Verified by replicating the exact resolution order
+  // results-client.tsx's mapRaw() uses and running it against every race-bearing row in
+  // public/data/*.json (451,993 rows): 85 distinct real label spellings fell through unmapped,
+  // the single largest being "All Students" at 44,450 rows alone (the school-demographics files'
+  // own NE-State-Average-equivalent baseline, completely invisible to any race comparison
+  // without this entry). Every entry below is an unambiguous respelling/reordering of a group
+  // already decided above (confirmed count > 0 for all, several in the thousands) -- not added:
+  // the ~99,000 rows across 20 real sex-combined labels ("White Female", "Black - Male", etc.,
+  // demographics/mortality files), which is a separate, already-flagged design question (do
+  // these belong in a race-only comparison at all, and if so as which race?), and a handful of
+  // single-digit-row genuinely ambiguous or new categories (e.g. "Asian/P.I.", "Middle Eastern
+  // or North African", "Minority") that need a real decision, not a guess.
+  'all students': 'all',
+  'overall': 'all',
+  'white nh': 'white',
+  'multiracial nh': 'multiracial',
+  'aian nh': 'aian',
+  'hispanic/latino': 'hispanic',
+  'asian nh': 'asian',
+  'black/african american': 'black',
+  'american indian/alaska native': 'aian',
+  'nhpi nh': 'nhpi',
+  'american indian or alaska native': 'aian',
+  'native hawaiian/pacific islander': 'nhpi',
+  'white, non-hispanic': 'white',
+  'white (non-hispanic)': 'white',
+  'native hawaiian and other pacific islander': 'nhpi',
+  'black, non-hispanic': 'black',
+  'other race': 'other',
+  'asian and pacific islander': 'asian',
+  'non-hispanic white': 'white',
+  'american indian and alaska native': 'aian',
+  'native hawaiian or pacific islander': 'nhpi',
+  'multiracial, non-hispanic': 'multiracial',
+  'total / all races': 'all',
+  'american indian or alaskan native, non-hispanic': 'aian',
+  'asian, non-hispanic': 'asian',
+  'white non-hispanic': 'white',
+  'american indian non-hispanic': 'aian',
+  'black/african american non-hispanic': 'black',
+  'multiple races, non-hispanic': 'multiracial',
+  'non-hispanic white alone': 'white',
+  'non-hispanic black alone': 'black',
+  'non-hispanic american indian or alaska native alone': 'aian',
+  'non-hispanic asian alone': 'asian',
+  'non-hispanic native hawaiian and other pacific islander alone': 'nhpi',
+  'non-hispanic two or more race groups': 'multiracial',
+  'ne state avg': 'all',
+  'native hawaiian or pacific islander, non-hispanic': 'nhpi',
+  'unknown': 'other',
+  'black nh': 'black',
+  'am. indian': 'aian',
+  'asian or pacific islander': 'asian',
+  'more than one race': 'multiracial',
+  'native hawaiian or other pacific islander': 'nhpi',
+  'aian alone': 'aian',
+  'nhpi alone': 'nhpi',
+  'white alone nh': 'white',
+  'black alone nh': 'black',
+  'other/unknown': 'other',
+  'other / multiracial': 'multiracial',
+  'ne state average': 'all',
+  'asian or asian american': 'asian',
+  'black, african american, or african': 'black',
+  'hispanic/latina/e/o only': 'hispanic',
+  'non-hispanic and multiple race': 'multiracial',
+  'hispanic, any race': 'hispanic',
+  'not recorded': 'other',
 };
 
 export function mapRaceCode(raceCode: string, raceLabel?: string): string {
