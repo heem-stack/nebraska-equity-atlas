@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { getRaceLabel } from '@/lib/canonical/race';
-import { resolveDomainAlias, getDomainLabel } from '@/lib/canonical/domains';
+import { resolveDomainAlias, getDomainLabel, getDomainCatalog } from '@/lib/canonical/domains';
 import { GlossaryTerm } from '@/components/glossary-term';
 
 // ============= Exported types (used by page.tsx server component) =============
@@ -276,19 +276,46 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
   // status 'partial' with 19 real indicators, 8 of which already appear in the BPRS list below,
   // yet the old filter hid "Economics" from this very summary. Exclude only domains with
   // genuinely zero data ('coming_soon'), not domains mid-rollout that already have real indicators.
+  //
+  // indicator_count is read live from getDomainCatalog() (downloads_meta.json's real,
+  // actively-maintained catalog — already the source home-stats.tsx/topic-pills.tsx use for this
+  // same number), not domainsMeta's own `indicator_count` field, which was found stale across 10
+  // of 14 domains (e.g. health: domainsMeta said 9, the real catalog has 177; social_justice:
+  // domainsMeta said 5, real catalog has 114) -- domainsMeta's field appears to have been set once
+  // and never kept in sync as downloads_meta.json's catalog grew. display_label/status/url_slug
+  // still come from domainsMeta, since getDomainCatalog()'s own label is a cruder auto-title-cased
+  // fallback (e.g. "Child Family Welfare" without the "&", "Civic" without "Engagement").
+  const domainCatalog = useMemo(() => {
+    const byslug = new Map(getDomainCatalog().map((c) => [c.slug, c.indicatorCount]));
+    return byslug;
+  }, []);
+
   const activeDomains = useMemo(
-    () => domainsMeta.filter((d) => d.status !== 'coming_soon'),
-    [domainsMeta],
+    () =>
+      domainsMeta
+        .filter((d) => d.status !== 'coming_soon')
+        .map((d) => ({ ...d, indicator_count: domainCatalog.get(d.domain) ?? d.indicator_count })),
+    [domainsMeta, domainCatalog],
   );
 
-  // Fixed Black/White comparison: home_stats.json's HeadlineIndicator/EquityGapItem
-  // types only carry `black`/`white` fields (no per-race data for other groups), and
-  // currentBlackRate/currentWhiteRate below are read from exactly those two fields.
-  // A user-selectable focal/reference race was previously offered here but had no
-  // effect on which data was shown — it only changed this label text while the
-  // numbers underneath stayed Black/White regardless of selection. Keep the labels
-  // tied to the data that's actually displayed until a real per-race data source is
-  // wired in (see cna-universal-framework-gap-analysis.md).
+  // Fixed Black/White comparison. NOTE: the premise the Tier-1 fix (commit 9788d32) was written
+  // under is false and was corrected 2026-12-17 -- home_stats.json's headline_indicators rows
+  // (confirmed live, e.g. "acs_poverty_rate") already carry a `rates_by_race` map with all 7
+  // race/ethnicity groups (white, black, hispanic, asian, aian, nhpi, multiracial) plus the NE
+  // state average; it's the HeadlineIndicator/EquityGapItem *type declarations* below that narrow
+  // every row down to just `black`/`white`/`rate_ratio`, discarding the richer field that was
+  // already there. currentBlackRate/currentWhiteRate are read from exactly those two narrowed
+  // fields. A user-selectable focal/reference race was previously offered here but had no effect
+  // on which data was shown — it only changed this label text while the numbers underneath stayed
+  // Black/White regardless of selection. Keep the labels tied to the data that's actually
+  // displayed until the real fix is built: thread rates_by_race through HeadlineIndicator and
+  // BPRSIndicator, re-enable the selectors keyed off its 7 groups, and update the 4 downstream
+  // consumers (this card, the .txt export, the .docx export, and autoFillLogic's narrative
+  // generation) to read the selected pair instead of hardcoded black/white. Only 4 of CNA's 20
+  // indicators have any home_stats.json match at all (poverty/uninsured/homeownership/income), so
+  // every other race pair would still show "no data" for the remaining 16 -- same gap as today,
+  // not a new one. See cna-data-completeness-audit.md UPDATE 5 for the full root-cause writeup and
+  // cna-universal-framework-gap-analysis.md for the longer-term plug-in framing.
   const fLabel = getRaceLabel('black');
   const cLabel = getRaceLabel('white');
 
@@ -637,7 +664,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
               <option value="black">{fLabel}</option>
             </select>
             <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
-              Only a Black/White comparison is available in the current dataset.
+              <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization currently scores
+              Black and White rates only, even though the Atlas tracks all seven race/ethnicity
+              groups — that fuller comparison just isn&apos;t wired in here yet.
             </p>
           </div>
           <div>
