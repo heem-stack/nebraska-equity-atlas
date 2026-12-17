@@ -8,6 +8,7 @@ import { buildGrantDoc } from '@/lib/grant-doc';
 import { classifyStrength, strongestRateRatio, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
 import { fetchData } from '@/lib/fetch-data';
 import { resolveDomainAlias, resolveUiFilterSlug } from '@/lib/canonical/domains';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -2227,6 +2228,14 @@ export default function GrantBuilderClient({
             </tbody>
           </table>
         </div>
+        <div style={{ marginTop: '10px', display: 'flex', flexWrap: 'wrap', gap: '6px 14px', fontSize: '11px', color: '#71767A' }}>
+          <span>Acronyms used above:</span>
+          {(['cdbg', 'lmi', 'qct', 'sdoh', 'wioa', 'voca'] as const).map((key) => (
+            <GlossaryTerm key={key} glossaryKey={key}>
+              {key.toUpperCase()}
+            </GlossaryTerm>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -2448,7 +2457,8 @@ function SectionBContent({
           ✓ ELIGIBLE — Qualified Census Tract
         </div>
         <p style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
-          ZIP {zip} is a Qualified Census Tract (QCT). This designation provides a 30% LIHTC basis
+          ZIP {zip} is a Qualified Census Tract (<GlossaryTerm glossaryKey="qct">QCT</GlossaryTerm>). This designation provides a 30%{' '}
+          <GlossaryTerm glossaryKey="lihtc">LIHTC</GlossaryTerm> basis
           boost and supports CDBG/HOME presumed-benefit determinations.
         </p>
       </div>
@@ -2473,7 +2483,8 @@ function SectionBContent({
           ✗ NOT ELIGIBLE — Not a QCT
         </div>
         <p style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
-          ZIP {zip} is not currently a Qualified Census Tract. LMI area determination may still
+          ZIP {zip} is not currently a Qualified Census Tract.{' '}
+          <GlossaryTerm glossaryKey="lmi">LMI</GlossaryTerm> area determination may still
           apply — check the LMI% in Section A above.
         </p>
       </div>
@@ -2550,7 +2561,9 @@ function SectionCContent({
               >
                 {rr.toFixed(2)}×
               </div>
-              <div style={{ fontSize: '11px', color: '#71767A' }}>rate ratio</div>
+              <div style={{ fontSize: '11px', color: '#71767A' }}>
+                <GlossaryTerm glossaryKey="rr">rate ratio</GlossaryTerm>
+              </div>
             </div>
           </div>
         );
