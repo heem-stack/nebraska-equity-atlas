@@ -2,6 +2,7 @@
 import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import TopicPills from '@/components/topic-pills';
+import { getDomainCatalog } from '@/lib/canonical/domains';
 
 const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
 const HomeStats = dynamic(() => import('@/components/home-stats'), { ssr: false });
@@ -10,10 +11,24 @@ const RaceBarChart = dynamic(() => import('@/components/race-bar-chart'), { ssr:
 
 export const runtime = 'edge';
 
+// Was a hand-typed "100+" in every description/OG/Twitter/JSON-LD string below -- confirmed
+// stale by a direct breadth audit: the live catalog (home-stats.tsx's own on-page tile, derived
+// the same way) currently totals 597 real indicators, so the SEO copy understated the site's
+// actual breadth by nearly 6x to every search engine and social-share preview. Rounded down to
+// the nearest 100 (same exclusion of the non-subject 'zcta' bucket home-stats.tsx already
+// applies) instead of hardcoding the exact live number, so normal single-digit catalog changes
+// don't require touching this file again, while staying always-true and self-correcting as the
+// catalog grows the same way the on-page stat tile already does.
+const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
+const totalIndicators = getDomainCatalog()
+  .filter((d) => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug))
+  .reduce((sum, d) => sum + d.indicatorCount, 0);
+const indicatorCountClaim = `${Math.floor(totalIndicators / 100) * 100}+`;
+
 export const metadata: Metadata = {
   title: { absolute: 'Nebraska Equity Atlas — Race, Equity & Disparity Data for Nebraska' },
   description:
-    'Nebraska Equity Atlas: free public race and disparity data for Nebraska at state, county, city, and ZIP code level. 100+ indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. All 93 Nebraska counties covered. Sourced from ACS, BLS, CDC, HUD, and FBI UCR.',
+    `Nebraska Equity Atlas: free public race and disparity data for Nebraska at state, county, city, and ZIP code level. ${indicatorCountClaim} indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. All 93 Nebraska counties covered. Sourced from ACS, BLS, CDC, HUD, and FBI UCR.`,
   keywords: [
     'Nebraska equity data',
     'Nebraska racial equity',
@@ -70,7 +85,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Nebraska Equity Atlas — Race & Equity Data for Nebraska',
     description:
-      'Explore 100+ race and equity indicators across Nebraska ZIP codes, cities, and counties. Free public data on health, economics, education, housing, and social justice.',
+      `Explore ${indicatorCountClaim} race and equity indicators across Nebraska ZIP codes, cities, and counties. Free public data on health, economics, education, housing, and social justice.`,
     type: 'website',
     url: 'https://neequityatlas.com',
     siteName: 'Nebraska Equity Atlas',
@@ -79,7 +94,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Equity Atlas — Race & Equity Data for Nebraska',
-    description: 'Explore 100+ race and equity indicators across Nebraska ZIP codes, cities, and counties.',
+    description: `Explore ${indicatorCountClaim} race and equity indicators across Nebraska ZIP codes, cities, and counties.`,
   },
   alternates: {
     canonical: 'https://neequityatlas.com',
@@ -92,7 +107,7 @@ const homeDatasetJsonLd = {
   '@id': 'https://neequityatlas.com/#datacatalog',
   name: 'Nebraska Equity Atlas — Race & Disparity Data Catalog',
   description:
-    'Free public race and disparity data for Nebraska. 100+ equity indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. Sourced from U.S. Census ACS, BLS, CDC BRFSS, HUD CHAS, and FBI UCR.',
+    `Free public race and disparity data for Nebraska. ${indicatorCountClaim} equity indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. Sourced from U.S. Census ACS, BLS, CDC BRFSS, HUD CHAS, and FBI UCR.`,
   url: 'https://neequityatlas.com',
   keywords: [
     'Nebraska racial equity',
