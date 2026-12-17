@@ -337,7 +337,11 @@ export default function LegislationClient({
               key={src}
               role="tab"
               aria-selected={billSource === src}
-              onClick={() => { setBillSource(src); setDomainFilter([]); setChamberFilter([]); setStatusTab(''); }}
+              /* Resets every filter, search included, when switching source -- a search term
+                 specific to the old source (a Nebraska bill number, e.g.) otherwise survives the
+                 switch and can silently zero out the new source's results with no clear
+                 explanation beyond a "Clear filters" button the user has no reason to expect. */
+              onClick={() => { setBillSource(src); setSearch(''); setDomainFilter([]); setChamberFilter([]); setStatusTab(''); }}
               className={`legislation-source-tab${billSource === src ? ' legislation-source-tab--active' : ''}`}
             >
               {label}
@@ -649,10 +653,19 @@ export default function LegislationClient({
                           <dt>{STATUS_DISPLAY_LABELS[bill.status] ?? bill.status} Date</dt>
                           <dd>
                             {bill.introduced
-                              ? new Date(bill.introduced).toLocaleDateString('en-US', {
+                              ? /* bill.introduced is a date-only string (e.g. "2026-04-17") with
+                                   no time component -- per spec, `new Date()` parses that as UTC
+                                   midnight. Formatting it in the viewer's local time zone (the
+                                   default with no `timeZone` option) shifts the displayed calendar
+                                   date back a day for anyone west of UTC, Nebraska's own Central
+                                   time included: this bill's real date, 2026-04-17, rendered as
+                                   "April 16, 2026" when checked live from a Chicago-zoned browser.
+                                   Anchoring the format to UTC displays the stored date as-is. */
+                                new Date(bill.introduced).toLocaleDateString('en-US', {
                                   year: 'numeric',
                                   month: 'long',
                                   day: 'numeric',
+                                  timeZone: 'UTC',
                                 })
                               : 'Unknown'}
                           </dd>
