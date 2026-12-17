@@ -142,41 +142,57 @@ const MAX_YEAR = 2024;
 const STATE_DATA_MIN_YEAR = 2015;
 const ALL_YEARS = Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i);
 
-// Nebraska county populations (2020 Census) — [name, population]
+// Nebraska county populations (2020 Decennial Census, table P1_001N) —
+// [name, population]. Verified/corrected directly against
+// api.census.gov/data/2020/dec/pl: the previous hardcoded values here were
+// wrong for 92 of 93 counties (Douglas +13,199/2.3%, Lincoln -1,744/-5%, etc.)
+// while the statewide sum was off by only 0.2% — every per-capita figure on
+// this page (Least-Served County, the per-capita choropleth and rankings)
+// divides real spending by this table, so the error was real, not cosmetic.
 const NE_COUNTY_POPS: Record<string, [string, number]> = {
-  "31001":["Adams",32697],"31003":["Antelope",6319],"31005":["Arthur",460],"31007":["Banner",731],
-  "31009":["Blaine",466],"31011":["Boone",5192],"31013":["Box Butte",10783],"31015":["Boyd",1898],
-  "31017":["Brown",2904],"31019":["Buffalo",50561],"31021":["Burt",6459],"31023":["Butler",8060],
-  "31025":["Cass",27390],"31027":["Cedar",8402],"31029":["Chase",3924],"31031":["Cherry",5783],
-  "31033":["Cheyenne",9830],"31035":["Clay",5832],"31037":["Colfax",10760],"31039":["Cuming",8846],
-  "31041":["Custer",10939],"31043":["Dakota",20968],"31045":["Dawes",8673],"31047":["Dawson",24439],
-  "31049":["Deuel",1794],"31051":["Dixon",5636],"31053":["Dodge",36565],"31055":["Douglas",571327],
-  "31057":["Dundy",1693],"31059":["Fillmore",5462],"31061":["Franklin",2990],"31063":["Frontier",2470],
-  "31065":["Furnas",4731],"31067":["Gage",21524],"31069":["Garden",1839],"31071":["Garfield",1980],
-  "31073":["Gosper",1990],"31075":["Grant",614],"31077":["Greeley",2340],"31079":["Hall",62719],
-  "31081":["Hamilton",9324],"31083":["Harlan",3380],"31085":["Hayes",923],"31087":["Hitchcock",2756],
-  "31089":["Holt",10001],"31091":["Hooker",695],"31093":["Howard",6366],"31095":["Jefferson",7054],
-  "31097":["Johnson",5039],"31099":["Kearney",6495],"31101":["Keith",8099],"31103":["Keya Paha",775],
-  "31105":["Kimball",3480],"31107":["Knox",8282],"31109":["Lancaster",331899],"31111":["Lincoln",36420],
-  "31113":["Logan",748],"31115":["Loup",583],"31117":["McPherson",457],"31119":["Madison",35560],
-  "31121":["Merrick",7762],"31123":["Morrill",4714],"31125":["Nance",3474],"31127":["Nemaha",6972],
-  "31129":["Nuckolls",4071],"31131":["Otoe",15741],"31133":["Pawnee",2560],"31135":["Perkins",2830],
-  "31137":["Phelps",9015],"31139":["Pierce",7096],"31141":["Platte",33470],"31143":["Polk",5213],
-  "31145":["Red Willow",10695],"31147":["Richardson",7781],"31149":["Rock",1326],"31151":["Saline",14883],
-  "31153":["Sarpy",187196],"31155":["Saunders",22311],"31157":["Scotts Bluff",36255],"31159":["Seward",17367],
-  "31161":["Sheridan",5195],"31163":["Sherman",3023],"31165":["Sioux",1255],"31167":["Stanton",5940],
-  "31169":["Thayer",5003],"31171":["Thomas",643],"31173":["Thurston",7141],"31175":["Valley",4059],
-  "31177":["Washington",20701],"31179":["Wayne",9566],"31181":["Webster",3346],"31183":["Wheeler",782],
-  "31185":["York",13561],
+  "31001":["Adams",31205],"31003":["Antelope",6295],"31005":["Arthur",434],"31007":["Banner",674],
+  "31009":["Blaine",431],"31011":["Boone",5379],"31013":["Box Butte",10842],"31015":["Boyd",1810],
+  "31017":["Brown",2903],"31019":["Buffalo",50084],"31021":["Burt",6722],"31023":["Butler",8369],
+  "31025":["Cass",26598],"31027":["Cedar",8380],"31029":["Chase",3893],"31031":["Cherry",5455],
+  "31033":["Cheyenne",9468],"31035":["Clay",6104],"31037":["Colfax",10582],"31039":["Cuming",9013],
+  "31041":["Custer",10545],"31043":["Dakota",21582],"31045":["Dawes",8199],"31047":["Dawson",24111],
+  "31049":["Deuel",1838],"31051":["Dixon",5606],"31053":["Dodge",37167],"31055":["Douglas",584526],
+  "31057":["Dundy",1654],"31059":["Fillmore",5551],"31061":["Franklin",2889],"31063":["Frontier",2519],
+  "31065":["Furnas",4636],"31067":["Gage",21704],"31069":["Garden",1874],"31071":["Garfield",1813],
+  "31073":["Gosper",1893],"31075":["Grant",611],"31077":["Greeley",2188],"31079":["Hall",62895],
+  "31081":["Hamilton",9429],"31083":["Harlan",3073],"31085":["Hayes",856],"31087":["Hitchcock",2616],
+  "31089":["Holt",10127],"31091":["Hooker",711],"31093":["Howard",6475],"31095":["Jefferson",7240],
+  "31097":["Johnson",5290],"31099":["Kearney",6688],"31101":["Keith",8335],"31103":["Keya Paha",769],
+  "31105":["Kimball",3434],"31107":["Knox",8391],"31109":["Lancaster",322608],"31111":["Lincoln",34676],
+  "31113":["Logan",716],"31115":["Loup",607],"31117":["McPherson",399],"31119":["Madison",35585],
+  "31121":["Merrick",7668],"31123":["Morrill",4555],"31125":["Nance",3380],"31127":["Nemaha",7074],
+  "31129":["Nuckolls",4095],"31131":["Otoe",15912],"31133":["Pawnee",2544],"31135":["Perkins",2858],
+  "31137":["Phelps",8968],"31139":["Pierce",7317],"31141":["Platte",34296],"31143":["Polk",5214],
+  "31145":["Red Willow",10702],"31147":["Richardson",7871],"31149":["Rock",1262],"31151":["Saline",14292],
+  "31153":["Sarpy",190604],"31155":["Saunders",22278],"31157":["Scotts Bluff",36084],"31159":["Seward",17609],
+  "31161":["Sheridan",5127],"31163":["Sherman",2959],"31165":["Sioux",1135],"31167":["Stanton",5842],
+  "31169":["Thayer",5034],"31171":["Thomas",669],"31173":["Thurston",6773],"31175":["Valley",4059],
+  "31177":["Washington",20865],"31179":["Wayne",9697],"31181":["Webster",3395],"31183":["Wheeler",774],
+  "31185":["York",14125],
 };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function fmt(n: number): string {
-  if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
-  if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
-  if (n >= 1e3) return `$${(n / 1e3).toFixed(0)}K`;
-  return `$${n.toFixed(0)}`;
+  // Magnitude thresholds must compare the absolute value, not n itself --
+  // n >= 1e6 is false for any negative number no matter how large its
+  // magnitude, so a negative variance (Budget vs. Actual's "Variance" column)
+  // always fell through to the last branch and printed as a raw, unscaled,
+  // uncomma'd number (e.g. "$-18700997"). Sign is pulled out and placed
+  // before the "$" (matching the "+" this function's callers already prepend
+  // for positive variances) rather than left inside toFixed()'s own output,
+  // which would read as "$-18.7M" -- dollar sign before the minus.
+  const sign = n < 0 ? '-' : '';
+  const abs = Math.abs(n);
+  if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+  if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(1)}M`;
+  if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(0)}K`;
+  return `${sign}$${abs.toFixed(0)}`;
 }
 
 // Domains where a HIGHER focal/reference ratio reflects worse system contact
