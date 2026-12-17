@@ -97,19 +97,47 @@ export default function TrendsClient({ data }: Props) {
   const [tooltip, setTooltip] = useState<{ x: number; y: number; year: number; series: Array<{ race: string; value: number }> } | null>(null);
   const clipId = useId();
 
+  // Only list domains that have at least one indicator with 2+ vintage years — same reasoning
+  // as the `indicators` filter below: a domain whose every indicator is single-year would
+  // otherwise offer a seemingly normal domain filter that always empties the indicator list.
   const domainOptions = useMemo(() => {
+    const yearsByIndicator = new Map<string, Set<number>>();
+    const domainByIndicator = new Map<string, string>();
+    for (const r of data) {
+      if (!r.domain) continue;
+      if (!domainByIndicator.has(r.indicator_id)) domainByIndicator.set(r.indicator_id, r.domain);
+      if (r.vintage_year == null) continue;
+      if (!yearsByIndicator.has(r.indicator_id)) yearsByIndicator.set(r.indicator_id, new Set());
+      yearsByIndicator.get(r.indicator_id)!.add(r.vintage_year);
+    }
     const s = new Set<string>();
-    for (const r of data) if (r.domain) s.add(r.domain);
+    for (const [id, years] of yearsByIndicator) {
+      if (years.size >= 2) s.add(domainByIndicator.get(id)!);
+    }
     return Array.from(s).sort((a, b) => domainLabel(a).localeCompare(domainLabel(b)));
   }, [data]);
 
+  // Only list indicators that can actually render a trend (2+ distinct vintage years) —
+  // the unfiltered data this page receives also carries ~90 single-vintage-year indicators
+  // (and some that share a label with a real multi-year one, e.g. three different ids all
+  // labeled "Poverty Rate", only one of which has 2019-2023 coverage); listing those led a
+  // user to a guaranteed "No trend to display" dead end with no way to tell, from the label
+  // alone, which identically-named option would actually work.
   const indicators = useMemo(() => {
-    const m = new Map<string, string>();
+    const yearsByIndicator = new Map<string, Set<number>>();
+    const labelByIndicator = new Map<string, string>();
     for (const r of data) {
       if (domain && r.domain !== domain) continue;
-      if (!m.has(r.indicator_id)) m.set(r.indicator_id, r.label || idToLabel(r.indicator_id));
+      if (!labelByIndicator.has(r.indicator_id)) labelByIndicator.set(r.indicator_id, r.label || idToLabel(r.indicator_id));
+      if (r.vintage_year == null) continue;
+      if (!yearsByIndicator.has(r.indicator_id)) yearsByIndicator.set(r.indicator_id, new Set());
+      yearsByIndicator.get(r.indicator_id)!.add(r.vintage_year);
     }
-    return Array.from(m.entries()).map(([value, label]) => ({ value, label }));
+    const result: { value: string; label: string }[] = [];
+    for (const [id, years] of yearsByIndicator) {
+      if (years.size >= 2) result.push({ value: id, label: labelByIndicator.get(id) ?? idToLabel(id) });
+    }
+    return result;
   }, [data, domain]);
 
   const indicatorUnit = useMemo(() => {
