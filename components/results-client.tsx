@@ -600,6 +600,16 @@ function normalizeGeoCode(code: string): string {
  * re-run the same pairing check (strip leading n/N, look for a p/P-prefixed sibling under the
  * matching stem, keeping the two transformation rules above) against the current corpus and add
  * the result here.
+ *
+ * 2026-12-17: one more pair found outside IPUMS entirely, via the same generic "does a percent
+ * sibling exist under the same stem" check (this time: replace '_n_' with '_p_'), run against
+ * every measure name in the current corpus (663 distinct) — 'race_n_hrnt' (Housing precarity,
+ * nea_housing_precarity_20250606) alongside 'race_p_hrnt', the only match. Confirmed by sampled
+ * values: race_n_hrnt runs in the millions (raw renter-household counts, e.g. US total
+ * ~10-24M), race_p_hrnt in a 0-100 percent range. Without this entry, DisparityMetricsPanel
+ * (which computes Rate Ratio/Rate Diff fresh from raw group values, not from pivotRows()'s own
+ * rateRatio field — see isAbsoluteCountMeasure() below) showed Housing precarity rows with a
+ * Rate Diff in the tens of thousands, looking like a rate but actually a raw count difference.
  */
 const IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING = new Set([
   'NMALL_ipums',
@@ -617,11 +627,34 @@ const IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING = new Set([
   'nWRKPOV_100_ipums',
   'nWRKPOV_150_ipums',
   'nWRKPOV_200_ipums',
+  'race_n_hrnt',
 ]);
 
 function isNonComparableCountMeasure(measure: string | undefined): boolean {
   if (!measure) return false;
   return /^U_|^[Nn]_|^dif_/.test(measure) || IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING.has(measure);
+}
+
+/**
+ * 2026-12-17: the three measure-level "this is an absolute headcount, not a ratio-able rate"
+ * checks that originally lived only inline inside pivotRows() (BUG-QWI, BUG-R3b, BUG-R3),
+ * extracted so DisparityMetricsPanel's own fresh RR/RD computation (which reads raw
+ * PivotRow.groupValues directly and never touched pivotRows()'s rateRatio field, so it bypassed
+ * all three) can apply the exact same rule, instead of silently showing Rate Diffs in the tens
+ * of thousands for e.g. "Employment Count by Race (QWI)" (measure 'employment_count', a raw
+ * headcount with no percent sibling to prefer — unlike isNonComparableCountMeasure() above,
+ * which catches count/percent *pairs* and drops the count side upstream before it ever reaches
+ * either table). pivotRows() keeps calling this via the same three conditions it always has, so
+ * behavior there is unchanged; DisparityMetricsPanel now calls it too, to skip the indicator
+ * entirely (for every race) rather than silently display an uncaught headcount as if it were a
+ * rate.
+ */
+function isAbsoluteCountMeasure(measure: string | undefined, indicatorId: string | undefined): boolean {
+  const ABSOLUTE_COUNT_MEASURES = new Set(['mean_employment', 'employment_count', 'emp_count', 'total_employment']);
+  if (ABSOLUTE_COUNT_MEASURES.has(measure ?? '')) return true;
+  if (/(total_population|acs_total_pop|pep_population|population_count)/i.test(indicatorId ?? '')) return true;
+  if (/^n[A-Z0-9]/.test(measure ?? '') && /(wage|salary|earn)/i.test(indicatorId ?? '')) return true;
+  return false;
 }
 
 /**
@@ -943,23 +976,17 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       }
     }
 
-    // BUG-QWI: QWI employment-count rows are absolute headcounts, not rates.
-    // Rate ratios across counties are meaningless for absolute counts (a large
-    // county will always have a bigger number regardless of disparity). Suppress
-    // rateRatio and gapTier for these measures.
-    const ABSOLUTE_COUNT_MEASURES = new Set(['mean_employment', 'employment_count', 'emp_count', 'total_employment']);
-    if (ABSOLUTE_COUNT_MEASURES.has(ref.measure ?? '')) rateRatio = null;
-    // BUG-R3b: population count indicators (total_population, pep_population) are absolute
-    // headcounts — a large county will always have a bigger number. Suppress rate ratios.
-    if (rateRatio != null && /(total_population|acs_total_pop|pep_population|population_count)/i.test(ref.indicator_id ?? '')) {
-      rateRatio = null;
-    }
-    // BUG-R3: wage indicators can include worker-count rows (e.g. nWorkers) alongside
-    // dollar-amount rows. Count-based values produce absurd rate ratios (e.g. 53×) for
-    // large-county totals vs small-county totals — suppress rate ratios for these.
-    if (rateRatio != null && /^n[A-Z0-9]/.test(ref.measure ?? '') && /(wage|salary|earn)/i.test(ref.indicator_id ?? '')) {
-      rateRatio = null;
-    }
+    // BUG-QWI/BUG-R3b/BUG-R3: absolute-headcount measures (QWI employment counts, population
+    // counts, wage-indicator worker-count rows) are meaningless as cross-geography rate ratios —
+    // see isAbsoluteCountMeasure() above, now shared with DisparityMetricsPanel/TopGapsPanel/
+    // ForestPlot/criticalCount's own fresh RR computations so none of them can disagree on which
+    // indicators are comparable. Also gates IoD/worstGroup/BGV below (2026-12-17) — those were
+    // still computed unconditionally from the same raw groupValues regardless of rateRatio, so
+    // e.g. "Employment Count by Race (QWI)" showed a real-looking IoD (93.5) in the live
+    // Disparity Metrics panel, which also showed a wrong, uncaught Rate Ratio/Rate Diff of its
+    // own there (that panel never read this function's rateRatio field — see its own fix above).
+    const isAbsCount = isAbsoluteCountMeasure(ref.measure, ref.indicator_id);
+    if (isAbsCount) rateRatio = null;
 
     // Legacy convenience aliases kept for existing UI consumers
     const bVal = focalRow?.suppressed ? null : (focalRow?.value ?? null);
@@ -993,15 +1020,15 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     // Index of Disparity — prefer Nebraska state average ('all') as reference per
     // AHRQ IoD guidance; fall back to White when 'all' is absent.
     const ioRef = 'all' in groupValues ? 'all' : raceB;
-    const iod = computeIndexOfDisparity(groupValues, ioRef);
+    const iod = isAbsCount ? null : computeIndexOfDisparity(groupValues, ioRef);
 
     // Worst group relative to reference, direction-adjusted
-    const worst = findWorstGroup(groupValues, raceB, direction);
+    const worst = isAbsCount ? null : findWorstGroup(groupValues, raceB, direction);
 
     // R11: Between-Group Variance across all non-null group values
     const gVals = Object.values(groupValues).filter((v): v is number => v != null);
     let bgv: number | null = null;
-    if (gVals.length >= 2) {
+    if (!isAbsCount && gVals.length >= 2) {
       const mean = gVals.reduce((s, v) => s + v, 0) / gVals.length;
       bgv = gVals.reduce((s, v) => s + (v - mean) ** 2, 0) / gVals.length;
     }
@@ -1633,6 +1660,9 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
   type PlotItem = { key: string; race: string; label: string; ratio: number; gapMag: number; gapTier: PivotRow['gapTier'] };
   const allItems: PlotItem[] = [];
   for (const row of rows) {
+    // 2026-12-17: same fresh-from-groupValues RR computation, same absolute-count blind spot
+    // as DisparityMetricsPanel/TopGapsPanel — see isAbsoluteCountMeasure() above.
+    if (isAbsoluteCountMeasure(row.measure, row.indicator_id)) continue;
     const refVal = row.groupValues[REF_RACE];
     if (refVal == null || refVal <= 0 || row.groupSuppressed[REF_RACE]) continue;
     const dir = getIndicatorDirection(row.indicator_id);
@@ -1810,6 +1840,10 @@ function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
     const tierPriority: Record<string, number> = { critical: 4, moderate: 3, low: 2 };
     const items: TopItem[] = [];
     for (const row of pRows) {
+      // 2026-12-17: same fresh-from-groupValues RR computation as DisparityMetricsPanel,
+      // same absolute-count blind spot — an uncaught headcount measure could otherwise rank as
+      // a false "worst gap" here. See isAbsoluteCountMeasure() above.
+      if (isAbsoluteCountMeasure(row.measure, row.indicator_id)) continue;
       const refVal = row.groupValues[REF];
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
       const dir = getIndicatorDirection(row.indicator_id);
@@ -1920,6 +1954,12 @@ function DisparityMetricsPanel({
 
     const withP: Candidate[] = [];
     for (const row of pRows) {
+      // 2026-12-17: this panel computes RR/RD fresh from raw groupValues, never through
+      // pivotRows()'s own rateRatio field — so it never saw that field's own absolute-count
+      // suppression (BUG-QWI/BUG-R3b/BUG-R3) and was showing e.g. "Employment Count by Race
+      // (QWI)" with a Rate Diff in the hundreds of thousands, looking like a rate. Same check,
+      // shared helper, applied here too — see isAbsoluteCountMeasure() above.
+      if (isAbsoluteCountMeasure(row.measure, row.indicator_id)) continue;
       const refVal = row.groupValues[REF];
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
       for (const race of compareRaces) {
@@ -2554,6 +2594,12 @@ export default function ResultsClient({
   // R-01/R-03: Count critical gaps across ALL race groups vs reference (not just focal race).
   // This catches AIAN/Hispanic critical gaps even when the focal race (Black) is near parity.
   const criticalCount = pivotedAll.filter(r => {
+    // 2026-12-17: same fresh-from-groupValues ratio computation below, same absolute-count
+    // blind spot — an uncaught headcount measure (e.g. QWI employment counts) would otherwise
+    // inflate this headline "Critical Gaps" stat with false positives. r.gapTier is already
+    // null for these (pivotRows() nulls it via isAbsoluteCountMeasure()), so only the
+    // below-this-line fresh computation needs the guard — see isAbsoluteCountMeasure() above.
+    if (isAbsoluteCountMeasure(r.measure, r.indicator_id)) return false;
     if (r.gapTier === 'critical') return true;
     // Check every race group vs the reference group for a >2× gap
     const refVal = r.groupValues[raceB];
