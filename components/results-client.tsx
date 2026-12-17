@@ -2190,11 +2190,20 @@ export default function ResultsClient({
       return;
     }
     setLoading(true);
-    // Resolve each file's own domain tag to its canonical form before comparing to the user's
-    // filter (which already uses canonical/old-form slugs) — see DOMAIN_ALIAS_REVERSE above.
+    // Resolve BOTH sides through resolveUiFilterSlug before comparing. search-sidebar.tsx's
+    // CATEGORIES list sends two legacy alias keys as the raw filter value — 'housing' (for its
+    // "Housing & Infrastructure" checkbox) and 'civic' (for "Civic Engagement") — which
+    // UI_FILTER_ALIAS_REVERSE maps UP to 'housing_infrastructure' / 'civic_engagement'. Every
+    // ALL_DATA_FILES entry tagged 'housing', 'infrastructure', 'housing_infrastructure', 'civic'
+    // or 'civic_engagement' resolves to one of those two canonical forms too, so comparing the
+    // raw (unresolved) domainFilter value against the resolved file tag never matched — those
+    // two checkboxes always returned zero files, hence "No data found" for any county that in
+    // fact has Housing or Civic Engagement data. Resolving domainFilter here as well fixes this
+    // without touching the 11 domains whose checkbox slug already equals its canonical form.
+    const resolvedDomainFilter = domainFilter.map(resolveUiFilterSlug);
     const filesToFetch =
       domainFilter.length > 0
-        ? ALL_DATA_FILES.filter(f => domainFilter.includes(resolveUiFilterSlug(f.domain)) || f.domain === 'zcta' || f.domain === 'all')
+        ? ALL_DATA_FILES.filter(f => resolvedDomainFilter.includes(resolveUiFilterSlug(f.domain)) || f.domain === 'zcta' || f.domain === 'all')
         : ALL_DATA_FILES.filter(f => f.domain !== 'demographics');
 
     // react-best-practices: Promise.all — no sequential waterfall
@@ -2295,17 +2304,22 @@ export default function ResultsClient({
   const normalizedGeoType = geoType ? (GEO_TYPE_MAP[geoType] ?? geoType) : '';
 
   const rows = useMemo(
-    () =>
-      allGeoRows.filter(r => {
+    () => {
+      // Same asymmetric-alias bug as the fetch-level filter above — resolve domainFilter's
+      // own values through resolveUiFilterSlug too, so 'housing'/'civic' match rows whose
+      // resolved domain is 'housing_infrastructure'/'civic_engagement'.
+      const resolvedDomainFilter = domainFilter.map(resolveUiFilterSlug);
+      return allGeoRows.filter(r => {
         const domainOk =
-          domainFilter.length === 0 || domainFilter.includes(resolveUiFilterSlug(r.domain));
+          domainFilter.length === 0 || resolvedDomainFilter.includes(resolveUiFilterSlug(r.domain));
         // BUG-GEOTYPE-1 + BUG-MAP-2: normalize both sides so numeric codes and
         // slug case mismatches ('zcta' vs 'ZCTA') both match correctly
         const geoTypeOk =
           !normalizedGeoType ||
           normalizeGeoType(r.geography_level ?? '') === normalizeGeoType(geoType);
         return domainOk && geoTypeOk;
-      }),
+      });
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [allGeoRows, domainKey, normalizedGeoType],
   );
