@@ -16,6 +16,7 @@ const ResultsChoroplethMap = dynamic(
 );
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
+import { GlossaryTerm } from '@/components/glossary-term';
 import {
   computeEquityGapScoreFromRows,
   computeIndexOfDisparity,
@@ -1487,10 +1488,10 @@ function ResultsTable({
             ))}
             <Th k="rateRatio" label="Rate Ratio" align="right" />
             <Th k="rateDiff" label="Rate Diff" align="right" />
-            <th style={{ ...thBase, textAlign: 'right' }} title="Population Attributable Risk % (PAR%): share of disparity burden attributable to racial inequality. Formula: ((RR−1)/RR)×100. Mathematically bounded at 100%. Shows — when focal group rate ≤ reference rate.">PAR%</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Index of Disparity (IoD): mean absolute deviation from NE State Average across all race groups, expressed as % of the reference rate. Can exceed 100% when group rates differ greatly from the state average. (AHRQ method)">Overall IoD</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Between-Group Variance: variance of rates across all available race groups">BGV</th>
-            <th style={{ ...thBase, textAlign: 'right' }} title="Natural log of Rate Ratio; 95% CI unavailable without sample sizes">ln(RR)</th>
+            <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="par">PAR%</GlossaryTerm></th>
+            <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="index-of-disparity">Overall IoD</GlossaryTerm></th>
+            <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="bgv">BGV</GlossaryTerm></th>
+            <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="ln-rr">ln(RR)</GlossaryTerm></th>
             <th style={thBase}>Equity Gap</th>
           </tr>
         </thead>
