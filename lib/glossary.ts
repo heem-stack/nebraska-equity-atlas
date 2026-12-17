@@ -258,6 +258,12 @@ export const GLOSSARY: GlossaryEntry[] = [
     definition:
       "A Census Bureau term for households where no member age 14 or older speaks English \"very well.\" The Bureau now favors \"limited English-speaking household\" for the same concept, dropping the word \"isolation.\" The Atlas reports this as a county-level rate by race/ethnicity, drawn from ACS data.",
   },
+  {
+    key: 'brfss',
+    term: 'BRFSS',
+    definition:
+      "The Behavioral Risk Factor Surveillance System — an ongoing phone survey of a sample of adults, run by the CDC with state health departments (including Nebraska DHHS). It is the source for the Atlas's self-reported health measures (chronic conditions, insurance/access barriers, health behaviors, and more). Unlike a census count or an administrative record (like a birth certificate or Medicaid claim), BRFSS estimates come from a sample, so they carry margins of error and can shift year to year from sampling noise alone. Because any single state's sample of a smaller racial/ethnic group is often too small to report on its own, the Atlas sometimes pools several years of BRFSS responses together to get a reliable race-specific estimate — if an indicator's name or vintage mentions \"pooled\" or a multi-year range, that's why.",
+  },
 ];
 
 export function getGlossaryEntry(key: string): GlossaryEntry | undefined {

@@ -1090,7 +1090,13 @@ export default function DownloadsClient() {
                     {DOMAIN_LABELS[ind.domain] ?? getDomainLabel(ind.domain)}
                   </span>
                 </td>
-                <td style={{ fontSize: '0.82rem' }}>{ind.source ?? '—'}</td>
+                <td style={{ fontSize: '0.82rem' }}>
+                  {ind.source && /brfss/i.test(ind.source) ? (
+                    <GlossaryTerm glossaryKey="brfss">{ind.source}</GlossaryTerm>
+                  ) : (
+                    ind.source ?? '—'
+                  )}
+                </td>
                 <td style={{ fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
                   {ind.data_year
                     ? String(ind.data_year)
