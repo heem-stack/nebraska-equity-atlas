@@ -8,9 +8,17 @@
 /
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 
-# Static data JSON files — long TTL (immutable per build, versioned by pipeline)
+# Static data JSON files — these are NOT content-hashed and are served at the same URL on
+# every deploy, so a long max-age + immutable (the prior setting) told every visiting browser to
+# never check for updates for a full year, even on an ordinary reload — meaning a data-accuracy
+# fix shipped here could be invisible to a returning user for up to a year. Found live on
+# production (Cache-Control: public, max-age=31536000, immutable on downloads_meta.json,
+# geo_city_data.json, geo_indicators_health.json) while verifying an unrelated catalog fix.
+# Short browser TTL + longer edge TTL + stale-while-revalidate, same pattern already used for
+# HTML above: a browser reload picks up a new deploy within the hour, while Cloudflare's edge
+# still serves cached responses fast and keeps serving (briefly stale) data while it refetches.
 /data/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 
 # JS/CSS bundles — Next.js content-hashes filenames, safe to cache forever
 /_next/static/*
