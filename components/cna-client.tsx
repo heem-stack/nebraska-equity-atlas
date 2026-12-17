@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { resolveDomainAlias, getDomainLabel } from '@/lib/canonical/domains';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -705,11 +706,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     return (
       <div style={stepStyle}>
         <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>
-          BPRS Priority Scoring
+          <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Priority Scoring
         </h2>
         <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
           Rate each indicator on <strong>Magnitude</strong> (1 = low impact, 10 = high impact in
-          your community) and <strong>Community Concern</strong> (1 = low, 10 = high). BPRS Score =
+          your community) and <strong>Community Concern</strong> (1 = low, 10 = high).{' '}
+          <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Score =
           Magnitude × Community Concern (max 100). Score the indicators most relevant to your CNA.
         </p>
 
@@ -768,7 +770,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                         {ind.domain}
                       </span>
                       <span style={{ fontSize: '11px', color: '#71767A' }}>
-                        HP2030 {ind.hp2030ObjectiveId}
+                        <GlossaryTerm glossaryKey="hp2030">HP2030</GlossaryTerm> {ind.hp2030ObjectiveId}
                       </span>
                     </div>
                     <div style={{ fontSize: '14px', fontWeight: 700, color: '#1B1B1B', marginTop: '4px' }}>
@@ -908,9 +910,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     }
     return (
       <div style={stepStyle}>
-        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>PEARL Screening</h2>
+        <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>
+          <GlossaryTerm glossaryKey="pearl">PEARL</GlossaryTerm> Screening
+        </h2>
         <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
-          Screen your top priorities using PEARL criteria. All five criteria must be met (Yes) for
+          Screen your top priorities using <GlossaryTerm glossaryKey="pearl">PEARL</GlossaryTerm>{' '}
+          criteria. All five criteria must be met (Yes) for
           a priority to advance; leaving any criterion unanswered marks the priority as not yet
           screened, not as rejected.
         </p>
