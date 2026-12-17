@@ -615,7 +615,21 @@ export default function BudgetClient() {
       // Education (largest budgets, below-average equity gaps) always took #1/#2,
       // while Housing (smaller budget, a genuinely elevated gap) always ranked last
       // — the opposite of what "biggest domains of spending impact" claims to show.
-    }).sort((a, b) => b.equityGapRatio - a.equityGapRatio);
+    })
+      // A year range entirely outside the equity estimates' real FY2015-FY2024
+      // coverage (e.g. FY2008-2012) leaves raceEstimates empty for every domain --
+      // but minPc > 0 ? ... : 1 silently defaulted equityGapRatio to a confident-
+      // looking "1.00x NEAR PARITY" instead of signaling no data, even though
+      // highestRace/lowestRace correctly fell through to undefined ("--" in the
+      // MOST UNDERSERVED column right next to it). The result was a fully-populated,
+      // ranked 9-row table mixing real dollar totals (from real federal spending
+      // data, which does cover FY2008) with a fabricated equity metric for a period
+      // that has no equity data at all. Dropping domains with no real raceEstimates
+      // here -- the same pattern already used for contractingEquity's
+      // `domainTotal > 0` filter -- lets the existing domainImpactScores.length===0
+      // guard below correctly render "No data for selected filters." instead.
+      .filter(d => d.highestRace !== undefined)
+      .sort((a, b) => b.equityGapRatio - a.equityGapRatio);
   }, [stateData, selectedDomains, domainTotals, yearMax]);
 
   // ── Derived: per-capita county spending (Section 2) ─────────────────────────
