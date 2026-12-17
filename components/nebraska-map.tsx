@@ -33,12 +33,31 @@ const ZIP_GAP_STOPS: { value: number; color: string }[] = [
 ];
 const ZIP_NO_DATA_COLOR = '#e5e5e5';
 
+/**
+ * 2026-12-17: root-caused via live Chrome testing (4 clicks at 4 different points, all
+ * reproduced) — clicking the map ALWAYS navigated to a ZIP code, never a county, even though
+ * the map visually shows ONLY the county poverty-rate choropleth (the ZIP fill layer sits
+ * underneath it, at 'fill-opacity': 0.55, fully covered by county-fill's 0.70-0.90 opacity, at
+ * every zoom level — there was no zoom-based visibility switch, so it was never actually
+ * visible). The click handler's own comment said "ZIP takes priority... more specific
+ * geography" — a deliberate choice that never accounted for the ZIP layer being invisible, so
+ * every click's RESULT silently disagreed with what the user could see and click on.
+ *
+ * Fix: show exactly one choropleth layer at a time, switched by zoom, so the legend, the visible
+ * colors, and what a click resolves to always agree. ZOOM_THRESHOLD picks the "zoomed into a
+ * local area" cutoff; the state fits the view at roughly zoom 6.3-6.6, so 8 is a deliberate
+ * step up, not an edge case near the state-wide starting zoom.
+ */
+const ZOOM_THRESHOLD = 8;
+
 export default function NebraskaMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const [hoveredCounty, setHoveredCounty] = useState<{ name: string; rate: number | null } | null>(null);
   const [hoveredZip, setHoveredZip] = useState<{ zcta: string; gap: number | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const [viewMode, setViewMode] = useState<'county' | 'zip'>('county');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -109,8 +128,15 @@ export default function NebraskaMap() {
           scrollZoom: false,
         });
 
+        // scrollZoom is off (so scrolling the page doesn't accidentally zoom the map), and
+        // double-click-to-zoom is easy to miss, so without a visible control there was no
+        // discoverable way to reach the ZIP-level view at all. Top-left, since the legend and
+        // hover tooltip already occupy the right/bottom corners.
+        map.addControl(new maplibre.NavigationControl({ showCompass: false, showZoom: true }), 'top-left');
+
         map.on('load', () => {
           if (!map) return;
+          setMapLoaded(true);
 
           // Add all sources
           map.addSource('nebraska-zips', {
@@ -192,14 +218,35 @@ export default function NebraskaMap() {
             },
           });
 
-          // Combined click handler: ZIP takes priority over county (more specific geography).
-          // Using queryRenderedFeatures prevents both layer handlers firing when county polygons
-          // cover the same point as ZIP polygons — which always caused county to win.
+          // Show exactly one choropleth at a time, switched by zoom — see ZOOM_THRESHOLD above.
+          // queryRenderedFeatures (used by the click handler and by MapLibre's own layer-specific
+          // event dispatch, e.g. 'mousemove' bound to a single layer id) excludes layers whose
+          // layout.visibility is 'none', so hiding the inactive layer here also makes clicks and
+          // hover naturally resolve to only the layer the user can actually see.
+          const applyZoomVisibility = () => {
+            if (!map) return;
+            const isZip = map.getZoom() >= ZOOM_THRESHOLD;
+            map.setLayoutProperty('zip-fill', 'visibility', isZip ? 'visible' : 'none');
+            map.setLayoutProperty('zip-outline', 'visibility', isZip ? 'visible' : 'none');
+            map.setLayoutProperty('county-fill', 'visibility', isZip ? 'none' : 'visible');
+            map.setLayoutProperty('county-outline', 'visibility', isZip ? 'none' : 'visible');
+            setViewMode(isZip ? 'zip' : 'county');
+            if (!isZip) {
+              setHoveredZip(null);
+            } else {
+              setHoveredCounty(null);
+            }
+          };
+          applyZoomVisibility();
+          map.on('zoomend', applyZoomVisibility);
+
+          // Combined click handler. With only one choropleth visible at a time (above), this
+          // never has to choose between a ZIP and a county match — queryRenderedFeatures only
+          // returns features from the layer currently on screen.
           map.on('click', (e) => {
             if (!map) return;
             const features = map.queryRenderedFeatures(e.point, { layers: ['zip-fill', 'county-fill'] });
             if (!features.length) return;
-            // Prefer ZIP (more specific geography) over county
             const zipFeature = features.find((f) => f.layer.id === 'zip-fill');
             if (zipFeature) {
               const zcta = zipFeature.properties?.ZCTA5CE20;
@@ -328,31 +375,68 @@ export default function NebraskaMap() {
           lineHeight: 1.6,
         }}
       >
-        <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>Poverty Rate (all)</div>
-        {[
-          { color: '#ffffb2', label: '< 10%' },
-          { color: '#fecc5c', label: '10–15%' },
-          { color: '#fd8d3c', label: '15–20%' },
-          { color: '#e31a1c', label: '20–25%' },
-          { color: '#800026', label: '> 25%' },
-        ].map(({ color, label }) => (
-          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
-            <span>{label}</span>
-          </div>
-        ))}
-        <div style={{ fontWeight: 700, margin: '0.5rem 0 0.25rem' }}>ZIP Equity Gap Score</div>
-        {ZIP_GAP_STOPS.map(({ color, value }) => (
-          <div key={value} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
-            <span>{value}</span>
-          </div>
-        ))}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-          <span style={{ display: 'inline-block', width: 14, height: 14, background: ZIP_NO_DATA_COLOR, border: '1px solid #aaa', borderRadius: 2 }} />
-          <span>No data</span>
-        </div>
+        {/* 2026-12-17: shows only the legend for whichever layer is actually on screen (see
+            ZOOM_THRESHOLD/applyZoomVisibility above) — previously both legends always showed
+            together, including one for a layer (ZIP) that was never visible at any zoom level,
+            and clicking the map could return a different geography type than either legend
+            implied. The one-line note below tells users the other view exists and how to reach
+            it, since zoom level alone isn't a discoverable switch. */}
+        {viewMode === 'county' ? (
+          <>
+            <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>County Poverty Rate (all)</div>
+            {[
+              { color: '#ffffb2', label: '< 10%' },
+              { color: '#fecc5c', label: '10–15%' },
+              { color: '#fd8d3c', label: '15–20%' },
+              { color: '#e31a1c', label: '20–25%' },
+              { color: '#800026', label: '> 25%' },
+            ].map(({ color, label }) => (
+              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
+                <span>{label}</span>
+              </div>
+            ))}
+            <div style={{ marginTop: '0.4rem', maxWidth: 170, color: '#475569', fontStyle: 'italic' }}>
+              Zoom in (+) to see ZIP-level equity gap scores instead.
+            </div>
+          </>
+        ) : (
+          <>
+            <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>ZIP Equity Gap Score</div>
+            {ZIP_GAP_STOPS.map(({ color, value }) => (
+              <div key={value} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
+                <span>{value}</span>
+              </div>
+            ))}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span style={{ display: 'inline-block', width: 14, height: 14, background: ZIP_NO_DATA_COLOR, border: '1px solid #aaa', borderRadius: 2 }} />
+              <span>No data</span>
+            </div>
+            <div style={{ marginTop: '0.4rem', maxWidth: 170, color: '#475569', fontStyle: 'italic' }}>
+              Zoom out (−) to see county poverty rates instead.
+            </div>
+          </>
+        )}
       </div>
+      {!mapLoaded && !error && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: '#f0f4f8',
+            borderRadius: '4px',
+            color: '#475569',
+            fontSize: '0.875rem',
+            pointerEvents: 'none',
+          }}
+        >
+          Loading map…
+        </div>
+      )}
     </div>
   );
 }
