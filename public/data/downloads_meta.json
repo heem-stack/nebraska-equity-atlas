@@ -6638,7 +6638,6 @@
       "/data/geo_indicators_health_expanded.json",
       "/data/geo_indicators_health_nchs_mortality.json",
       "/data/geo_indicators_health_wonder_mortality.json",
-      "/data/geo_indicators_staging_health.json",
       "/data/geo_indicators_health_allrace_county.json",
       "/data/geo_indicators_health_behavioral_allrace.json",
       "/data/geo_indicators_health_chronic_allrace.json",
@@ -6647,7 +6646,6 @@
       "/data/canonical_extended.json",
       "/data/canonical_trends_allrace.json",
       "/data/health_zcta.json",
-      "/data/pipeline_staging/forkA_health.json",
       "/data/geo_city_data.json"
     ],
     "education": [
@@ -6660,7 +6658,6 @@
       "/data/geo_indicators_education_r1_allrace.json",
       "/data/canonical_extended.json",
       "/data/canonical_trends_allrace.json",
-      "/data/pipeline_staging/forkD_edu_crim.json",
       "/data/geo_city_data.json"
     ],
     "criminal_justice": [
@@ -6683,7 +6680,6 @@
       "/data/geo_indicators_demographics_allrace_v2.json",
       "/data/geo_indicators_demographics_canonical.json",
       "/data/canonical_extended.json",
-      "/data/pipeline_staging/forkE_demographics.json",
       "/data/geo_city_data.json"
     ],
     "economics": [
@@ -6717,7 +6713,6 @@
       "/data/pipeline_staging/nea_business_jobs_rows.json",
       "/data/pipeline_staging/nea_poverty_new_rows.json",
       "/data/pipeline_staging/qwi_analysis.json",
-      "/data/pipeline_staging/forkB_economic.json",
       "/data/geo_city_data.json"
     ],
     "housing": [
@@ -6725,7 +6720,6 @@
       "/data/geo_indicators_housing_expanded.json",
       "/data/geo_indicators_staging_housing.json",
       "/data/pipeline_staging/fork3_neighborhood_city_rows.json",
-      "/data/pipeline_staging/forkC_housing.json",
       "/data/geo_city_data.json"
     ],
     "zcta": [

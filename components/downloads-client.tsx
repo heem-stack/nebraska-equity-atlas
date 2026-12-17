@@ -315,13 +315,18 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
       return 'criminal_justice';
     }
   }
-  // 2026-12-17: forkB_economic.json is wired as a whole file under 'economics', but its
-  // nea.neighborhood_poverty_exposure rows were reclassified to 'housing' (a neighborhood-context
-  // measure, not an income-level one) -- the same indicator_id also appears in
-  // fork3_neighborhood_city_rows.json (wired entirely under 'housing'), so both files' rows for
-  // this one id need to land in the same domain for the catalog's 53-row total to be reachable
-  // as a single indicator rather than split 32/21 across two domains.
-  if (file === '/data/pipeline_staging/forkB_economic.json' && indicatorId === 'nea.neighborhood_poverty_exposure') {
+  // 2026-12-17: forkB_economic.json was REMOVED from domainFiles shortly after being added --
+  // downloads-audit found it (and forkA/C/D/E) is a near-exact duplicate of an already-wired
+  // sibling file (geo_indicators_staging_economic.json), confirmed byte-for-byte identical on
+  // nea.unemployment_rate; wiring both caused every forkA-E indicator to export 2-5x duplicated
+  // rows. The override below now targets the surviving staging_economic.json file instead, so
+  // its nea.neighborhood_poverty_exposure rows still land in 'housing' (a neighborhood-context
+  // measure, not an income-level one) rather than the file-level 'economics' default -- same
+  // reasoning as before, just pointed at the file that's actually still fetched. The same id
+  // also appears in fork3_neighborhood_city_rows.json (wired entirely under 'housing', no
+  // staging-file collision found for that one), so both files' rows for this one id land
+  // together, matching the catalog's single 53-row entry rather than splitting 32/21.
+  if (file === '/data/geo_indicators_staging_economic.json' && indicatorId === 'nea.neighborhood_poverty_exposure') {
     return 'housing';
   }
   // 2026-12-17: geo_city_data.json is wired under 6 different domains (education, demographics,
