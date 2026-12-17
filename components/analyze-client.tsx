@@ -23,6 +23,7 @@ import {
 import { fetchAvailableYears } from '@/lib/api';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { DOMAIN_LABELS as CANONICAL_DOMAIN_LABELS } from '@/lib/domain-constants';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 
 type CanSummary = {
@@ -457,7 +458,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   const [selectedGeo, setSelectedGeo] = useState<string>('state');
   const [selectedGeoId, setSelectedGeoId] = useState<string>('NE');
   const [chartData, setChartData] = useState<Record<string, Array<{ race_group: string; rate: number }>>>({});
-  const [availableYears, setAvailableYears] = useState<number[]>([2018,2019,2020,2021,2022,2023,2024,2025]);
+  const [availableYears, setAvailableYears] = useState<number[]>([2018,2019,2020,2021,2022,2023,2024]);
   const [selectedYear, setSelectedYear] = useState<number>(2024);
   const [purify, setPurify] = useState<((s: string) => string) | null>(null);
   // Dynamic race comparison ? no hardcoded Black/White; user-selectable focal/reference
@@ -2741,8 +2742,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
                         return (
                           <div style={{ marginTop: '8px', paddingTop: '6px', borderTop: '1px dashed var(--g-rule,#e5e7eb)', fontSize: '0.72rem' }}>
                             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', color: 'var(--g-ink-light)', marginBottom: '4px' }}>
-                              <span title="Mean Absolute % Deviation from State Average across racial groups"><strong>MAPD:</strong> {iod.toFixed(1)}%</span>
-                              <span title="Population Attributable Risk % ? share of disparity eliminated if all groups matched the best rate"><strong>PAR%:</strong> {par.toFixed(1)}%</span>
+                              <span><GlossaryTerm glossaryKey="mapd"><strong>MAPD</strong></GlossaryTerm>: {iod.toFixed(1)}%</span>
+                              <span><GlossaryTerm glossaryKey="par-chart"><strong>PAR%</strong></GlossaryTerm>: {par.toFixed(1)}%</span>
                             </div>
                             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                               {nonRef.map(r => {
@@ -2750,7 +2751,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
                                 const rr = r.rate / refRate;
                                 return (
                                   <span key={r.race_group} style={{ color: rd > 0 ? '#D54309' : rd < 0 ? '#00A91C' : 'var(--g-ink-light)' }}>
-                                    <strong>{r.race_group}:</strong> RD {rd >= 0 ? '+' : ''}{rd.toFixed(1)}{cfg.unit} &#x2014; RR {rr.toFixed(2)}x
+                                    <strong>{r.race_group}:</strong> <GlossaryTerm glossaryKey="rate-diff">RD</GlossaryTerm> {rd >= 0 ? '+' : ''}{rd.toFixed(1)}{cfg.unit} &#x2014; <GlossaryTerm glossaryKey="rr">RR</GlossaryTerm> {rr.toFixed(2)}x
                                   </span>
                                 );
                               })}

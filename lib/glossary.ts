@@ -40,14 +40,28 @@ export const GLOSSARY: GlossaryEntry[] = [
     term: 'PAR% (Population Attributable Risk)',
     definition:
       "An estimate of how much of a negative outcome's burden could theoretically be reduced if a disadvantaged group's rate matched the reference population's rate. Calculated with Levin's formula: ((RR − 1) / RR) × 100. PAR% is only meaningful when the Rate Ratio is greater than 1 (the focal group's rate exceeds the reference rate); it is mathematically bounded at 100%.",
-    related: ['rr', 'rate-diff'],
+    related: ['rr', 'rate-diff', 'par-chart'],
+  },
+  {
+    key: 'par-chart',
+    term: 'PAR% (Analyze chart)',
+    definition:
+      "This Analyze chart's own PAR% is calculated differently from the Results page's PAR% above: it compares the reference group's rate to the best (lowest) rate observed among the groups shown — (reference − best) ÷ reference × 100 — rather than using Levin's formula on one focal group's Rate Ratio. Both describe 'how much of the gap could be closed,' but by different arithmetic, so the two numbers aren't directly comparable across pages.",
+    related: ['par', 'rr'],
   },
   {
     key: 'index-of-disparity',
     term: 'IoD (Index of Disparity)',
     definition:
       "A single summary number for how spread out outcomes are across all racial/ethnic groups for an indicator, computed as the mean absolute deviation of each group's rate from the NE State Average, expressed as a percentage of that average (AHRQ method). 0 means every group has the same rate (perfect equity); higher values mean wider disparities. Because it's a percentage of deviation rather than a 0–100 scale, IoD can exceed 100% when group rates differ greatly from the state average.",
-    related: ['bgv', 'rr', 'rei'],
+    related: ['bgv', 'rr', 'rei', 'mapd'],
+  },
+  {
+    key: 'mapd',
+    term: 'MAPD (Mean Absolute % Deviation)',
+    definition:
+      "This Analyze chart's label for the same AHRQ-style calculation as the Results page's Index of Disparity (IoD): the average, across all non-reference race groups, of how far each group's rate deviates from the NE State Average, as a percentage of that average. It's computed per-chart here rather than page-wide, so its number won't exactly match the Results page's IoD for the same indicator, but the underlying formula is the same.",
+    related: ['index-of-disparity'],
   },
   {
     key: 'bgv',
@@ -123,6 +137,72 @@ export const GLOSSARY: GlossaryEntry[] = [
     definition:
       "The focal race's share of state contract dollars in a domain divided by the reference race's share, for vendor-owner race rather than program-recipient race. Like the Rate Ratio, a ratio below 1.0 means the focal group's businesses received a smaller share of contract dollars than the reference group's; above 1.0 means a larger share. It measures contracting/procurement equity, a different concept from the Rate Ratio's per-capita program-spending equity, even though both use the same focal÷reference orientation and severity thresholds.",
     related: ['rr'],
+  },
+  {
+    key: 'qct',
+    term: 'QCT (Qualified Census Tract)',
+    definition:
+      'A census tract HUD designates because at least 50% of its households earn less than 60% of the area median income, or because it has a poverty rate of 25% or higher. Properties built or rehabilitated in a QCT qualify for a 30% basis boost under the Low-Income Housing Tax Credit program, and QCT status can also support CDBG/HOME "presumed benefit" low-income-area determinations.',
+    related: ['lihtc', 'cdbg', 'lmi'],
+  },
+  {
+    key: 'lihtc',
+    term: 'LIHTC (Low-Income Housing Tax Credit)',
+    definition:
+      "A federal tax-credit program (IRC Section 42) that subsidizes the construction and rehabilitation of affordable rental housing. A property in a Qualified Census Tract or Difficult Development Area receives a 30% increase (\"basis boost\") to the credit amount it can claim.",
+    related: ['qct'],
+  },
+  {
+    key: 'sdoh',
+    term: 'SDOH (Social Determinants of Health)',
+    definition:
+      'The non-medical conditions — housing, income, education, neighborhood environment, access to food and transportation — that shape health outcomes alongside clinical care. Many of the Atlas\'s indicators outside the Health domain (housing, economics, education) double as SDOH measures for health-equity grant applications and needs assessments.',
+  },
+  {
+    key: 'cdbg',
+    term: 'CDBG (Community Development Block Grant)',
+    definition:
+      'A HUD formula grant program that funds local community-development activities — housing rehabilitation, infrastructure, public services — that primarily benefit low- and moderate-income (LMI) residents or areas.',
+    related: ['lmi', 'qct'],
+  },
+  {
+    key: 'lmi',
+    term: 'LMI (Low- and Moderate-Income)',
+    definition:
+      "HUD's standard income threshold for many housing and community-development programs: a household or area counts as LMI if its income is at or below 80% of the area median income (AMI). \"LMI%\" on a map or table usually means the share of an area's households that meet this threshold.",
+    related: ['cdbg'],
+  },
+  {
+    key: 'voca',
+    term: 'VOCA (Victims of Crime Act)',
+    definition:
+      'A 1984 federal law that funds state crime-victim compensation and services through the Crime Victims Fund, built from criminal fines and penalties rather than general tax revenue. VOCA funding supports the victim-services grants referenced in some Nebraska criminal-justice legislation.',
+  },
+  {
+    key: 'wioa',
+    term: 'WIOA (Workforce Innovation and Opportunity Act)',
+    definition:
+      "The federal law governing most publicly funded job-training and employment programs, administered in Nebraska partly through the Department of Labor. A workforce-development program's eligibility or funding stream often depends on WIOA.",
+  },
+  {
+    key: 'bprs',
+    term: 'BPRS (Basic Priority Rating System)',
+    definition:
+      'A public-health needs-prioritization method: each candidate issue is scored on two 1–10 scales — Magnitude (how large or widespread the problem is) and Community Concern (how much the community cares about it) — then the two scores are multiplied for a 1–100 priority score. Higher BPRS scores mark higher-priority issues to address first, before the PEARL feasibility screen.',
+    related: ['pearl'],
+  },
+  {
+    key: 'pearl',
+    term: 'PEARL',
+    definition:
+      "A five-criterion feasibility screen — Propriety, Economics, Acceptability, Resources, Legality — applied to a community's top BPRS-scored priorities to check whether addressing one is actually feasible for the organization before committing to it in a plan. All five criteria must be met (\"Yes\") to proceed without further review.",
+    related: ['bprs'],
+  },
+  {
+    key: 'hp2030',
+    term: 'HP2030 (Healthy People 2030)',
+    definition:
+      "The U.S. Department of Health and Human Services' decade-long set of national health objectives and numeric targets (2020–2030). The Atlas cross-references some indicators against their matching HP2030 target where one exists, shown as a reference line or benchmark value — it's a national goal, not a Nebraska-specific one.",
   },
 ];
 
