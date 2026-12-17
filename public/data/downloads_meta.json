@@ -1,6 +1,6 @@
 {
-  "totalRows": 361826,
-  "totalIndicators": 613,
+  "totalRows": 365492,
+  "totalIndicators": 619,
   "totalDomains": 18,
   "domainBreakdown": {
     "zcta": 59215,
@@ -9,7 +9,7 @@
     "housing": 10732,
     "demographics": 162963,
     "social_justice": 1073,
-    "health": 10608,
+    "health": 14274,
     "civic": 633,
     "criminal_justice": 106,
     "health_insurance": 2392,
@@ -5539,6 +5539,60 @@
       "vintage": "ACS 2019-2023 5-year",
       "source": "procedure data/trackC/Population/acs5_2023_ne_b08201_state.json",
       "rowCount": 1
+    },
+    {
+      "id": "coi30_health_socioeconomic_zcta",
+      "domain": "health",
+      "name": "COI30 Health Socioeconomic Index",
+      "description": "COI30 Health Socioeconomic Index — Child Opportunity Index 3.0 (diversitydatakids.org), ZCTA level, 2024",
+      "vintage": "COI 3.0, 2024",
+      "source": "diversitydatakids.org Child Opportunity Index 3.0",
+      "rowCount": 611
+    },
+    {
+      "id": "coi30_health_socioeconomic_quintile_zcta",
+      "domain": "health",
+      "name": "COI30 Health Socioeconomic Quintile",
+      "description": "COI30 Health Socioeconomic Quintile — Child Opportunity Index 3.0 (diversitydatakids.org), ZCTA level, 2024",
+      "vintage": "COI 3.0, 2024",
+      "source": "diversitydatakids.org Child Opportunity Index 3.0",
+      "rowCount": 611
+    },
+    {
+      "id": "coi30_health_socioeconomic_rank_zcta",
+      "domain": "health",
+      "name": "COI30 Health Socioeconomic Percentile Rank",
+      "description": "COI30 Health Socioeconomic Percentile Rank — Child Opportunity Index 3.0 (diversitydatakids.org), ZCTA level, 2024",
+      "vintage": "COI 3.0, 2024",
+      "source": "diversitydatakids.org Child Opportunity Index 3.0",
+      "rowCount": 611
+    },
+    {
+      "id": "coi30_health_environment_zcta",
+      "domain": "health",
+      "name": "COI30 Health Environment Index",
+      "description": "COI30 Health Environment Index — Child Opportunity Index 3.0 (diversitydatakids.org), ZCTA level, 2024",
+      "vintage": "COI 3.0, 2024",
+      "source": "diversitydatakids.org Child Opportunity Index 3.0",
+      "rowCount": 611
+    },
+    {
+      "id": "coi30_health_environment_quintile_zcta",
+      "domain": "health",
+      "name": "COI30 Health Environment Quintile",
+      "description": "COI30 Health Environment Quintile — Child Opportunity Index 3.0 (diversitydatakids.org), ZCTA level, 2024",
+      "vintage": "COI 3.0, 2024",
+      "source": "diversitydatakids.org Child Opportunity Index 3.0",
+      "rowCount": 611
+    },
+    {
+      "id": "coi30_health_environment_rank_zcta",
+      "domain": "health",
+      "name": "COI30 Health Environment Percentile Rank",
+      "description": "COI30 Health Environment Percentile Rank — Child Opportunity Index 3.0 (diversitydatakids.org), ZCTA level, 2024",
+      "vintage": "COI 3.0, 2024",
+      "source": "diversitydatakids.org Child Opportunity Index 3.0",
+      "rowCount": 611
     }
   ],
   "domainFiles": {
@@ -5556,7 +5610,8 @@
       "/data/geo_indicators_health_mortality_allrace.json",
       "/data/geo_indicators_health_r1_allrace.json",
       "/data/canonical_extended.json",
-      "/data/canonical_trends_allrace.json"
+      "/data/canonical_trends_allrace.json",
+      "/data/health_zcta.json"
     ],
     "education": [
       "/data/geo_indicators_education.json",
