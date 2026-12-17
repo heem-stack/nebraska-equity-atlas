@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { getRaceLabel } from '@/lib/canonical/race';
-import { GlossaryTerm } from '@/components/glossary-term';
+import { GlossaryTerm, GlossaryIcon } from '@/components/glossary-term';
 
 export interface Bill {
   id: string;
@@ -488,6 +488,7 @@ export default function LegislationClient({
               Show equity-relevant bills only
             </span>
           </button>
+          <GlossaryIcon glossaryKey="equity-flagged" />
           <span style={{ fontSize: '0.78rem', color: '#71767a', marginLeft: 'auto' }}>
             {filteredEquityCount} of {filteredBills.length} bills flagged for equity relevance
           </span>
@@ -567,12 +568,12 @@ export default function LegislationClient({
                         </span>
                         {bill.equity_flagged && (
                           <span className="legislation-equity-badge legislation-equity-badge--flagged">
-                            Equity Flagged
+                            <GlossaryTerm glossaryKey="equity-flagged">Equity Flagged</GlossaryTerm>
                           </span>
                         )}
                         {bill.equity_keyword && (
                           <span className="legislation-equity-badge legislation-equity-badge--keyword">
-                            Equity Keyword
+                            <GlossaryTerm glossaryKey="equity-keyword">Equity Keyword</GlossaryTerm>
                           </span>
                         )}
                       </div>

@@ -199,6 +199,20 @@ export const GLOSSARY: GlossaryEntry[] = [
     related: ['bprs'],
   },
   {
+    key: 'equity-flagged',
+    term: 'Equity Flagged',
+    definition:
+      "A bill the Atlas's classifier marked as higher-confidence for equity relevance. For Nebraska state bills, this means the domain-classification confidence score was 0.8 or higher. The federal bill feed uses a different underlying calculation, so treat \"Equity Flagged\" as a signal to review a bill's domain classification yourself rather than a score that's directly comparable between the state and federal tabs.",
+    related: ['equity-keyword'],
+  },
+  {
+    key: 'equity-keyword',
+    term: 'Equity Keyword',
+    definition:
+      "This badge means different things depending on the bill's source. For Nebraska state bills, it means the bill's text literally matched one of a fixed list of 9 equity-related keywords — independent of the classification confidence score used for \"Equity Flagged.\" For federal bills, the relationship is reversed: \"Equity Keyword\" is itself derived from that same confidence score (0.7 or higher) rather than an independent keyword match. A bill can show either badge, both, or neither.",
+    related: ['equity-flagged'],
+  },
+  {
     key: 'hp2030',
     term: 'HP2030 (Healthy People 2030)',
     definition:
