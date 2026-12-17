@@ -182,9 +182,13 @@ function getDomainStats(
   homeStats: HomeStats,
   domains: string[],
   primaryRaceKey: string,
-  comparisonRaceKey: string,
+  comparisonRaceKey: string | null,
 ): EquityGapItem[] {
-  if (!domains.length) return [];
+  // Null means derivePrimaryComparisonRaceKeys() found no valid comparison
+  // race (the only selected race is the reference group itself) -- never
+  // fabricate a self-comparison; an empty result lets the caller's
+  // insufficient_data path fire honestly instead.
+  if (!domains.length || comparisonRaceKey == null) return [];
 
   const fromHeadline: EquityGapItem[] = [];
   for (const h of homeStats.headline_indicators ?? []) {
@@ -225,12 +229,25 @@ function getDomainStats(
 // race-mislabeling bug above didn't mean copying this logic three more times.
 function derivePrimaryComparisonRaceKeys(selectedRaces: readonly string[]): {
   primaryRaceKey: string;
-  comparisonRaceKey: string;
+  // null means no valid, distinct comparison race exists for this selection
+  // -- found live: when the user's only selected race IS the reference
+  // group itself ("Nebraska State Average", key 'ne_state_avg'), the old
+  // logic's only fallback value was ALSO 'ne_state_avg', so primaryRaceKey
+  // and comparisonRaceKey ended up identical. getDomainStats()/getZctaGaps()
+  // then computed target === comparison for every indicator, producing a
+  // fake 1.00x "gap" on Poverty/Unemployment/Homeownership simultaneously
+  // (confirmed live on neequityatlas.com/grant-builder) -- not a real
+  // zero-disparity result, just the reference group compared to itself.
+  // getDomainStats()/getZctaGaps() both return [] when this is null, so
+  // generateNarrative()'s existing insufficient_data path (topGaps.length
+  // === 0) fires honestly instead of presenting a fabricated-looking gap.
+  comparisonRaceKey: string | null;
 } {
   const primaryRaceKey = RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
   const secondRaceKey =
     selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
-  const comparisonRaceKey = secondRaceKey !== primaryRaceKey ? secondRaceKey : 'ne_state_avg';
+  const fallback = primaryRaceKey === 'ne_state_avg' ? null : 'ne_state_avg';
+  const comparisonRaceKey = secondRaceKey !== primaryRaceKey ? secondRaceKey : fallback;
   return { primaryRaceKey, comparisonRaceKey };
 }
 
@@ -563,8 +580,13 @@ function getZctaGaps(
   zip: string,
   domains: string[],
   primaryRaceKey = 'black',
-  comparisonRaceKey = 'white',
+  comparisonRaceKey: string | null = 'white',
 ): EquityGapItem[] {
+  // Null means derivePrimaryComparisonRaceKeys() found no valid comparison
+  // race (the only selected race is the reference group itself) -- never
+  // fabricate a self-comparison; an empty result lets the caller's
+  // insufficient_data path fire honestly instead.
+  if (comparisonRaceKey == null) return [];
   // Normalized via normalizeDataDomain(): this file's acs_homeownership_rate
   // has domain 'housing', never 'housing_infrastructure' (ALL_DOMAINS' key)
   // -- without this, homeownership could never appear in Top Equity Gaps
