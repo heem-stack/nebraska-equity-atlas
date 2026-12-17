@@ -661,6 +661,14 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
           <div style={{ fontSize: '13px', fontWeight: 700, color: '#005EA2', marginBottom: '8px' }}>
             Nebraska Equity Atlas — Available Data
           </div>
+          <p style={{ fontSize: '11px', color: '#71767A', margin: '0 0 10px' }}>
+            These tiles count every indicator available Atlas-wide for your selected geography.
+            The next step, <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization,
+            draws from a fixed set of 20 Healthy People 2030-aligned indicators spanning only 7 of
+            these domains — Economics, Health, Education, Workforce Development, Infrastructure,
+            Social Justice, and Civic Engagement — so indicators in the remaining domains shown
+            above aren&apos;t scored there.
+          </p>
           <div
             style={{
               display: 'grid',
