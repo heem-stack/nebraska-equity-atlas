@@ -239,6 +239,12 @@ export const GLOSSARY: GlossaryEntry[] = [
     definition:
       "The U.S. Department of Health and Human Services' decade-long set of national health objectives and numeric targets (2020–2030). The Atlas cross-references some indicators against their matching HP2030 target where one exists, shown as a reference line or benchmark value — it's a national goal, not a Nebraska-specific one.",
   },
+  {
+    key: 'linguistic-isolation',
+    term: 'Linguistic Isolation',
+    definition:
+      "A Census Bureau term for households where no member age 14 or older speaks English \"very well.\" The Bureau now favors \"limited English-speaking household\" for the same concept, dropping the word \"isolation.\" The Atlas reports this as a county-level rate by race/ethnicity, drawn from ACS data.",
+  },
 ];
 
 export function getGlossaryEntry(key: string): GlossaryEntry | undefined {

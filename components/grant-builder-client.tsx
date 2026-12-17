@@ -8,6 +8,7 @@ import { buildGrantDoc } from '@/lib/grant-doc';
 import { classifyStrength, strongestRateRatio, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
 import { fetchData } from '@/lib/fetch-data';
 import { resolveDomainAlias, resolveUiFilterSlug } from '@/lib/canonical/domains';
+import { raceSlug } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
 
 // ============= Exported types (used by page.tsx server component) =============
@@ -631,6 +632,79 @@ function getZctaGaps(
     .slice(0, 8);
 }
 
+// ============= getCountyGaps (DEM005 only — see County branch comment) ========
+//
+// Deliberately narrow. Full history: getCountyGaps() was built once already
+// against all of DEM001-005, then removed (commit c179d8a) after live
+// verification showed DEM002 had values outside a 0-100 share range and
+// DEM004 clustered near 0.5 regardless of race — neither looked like a real
+// rate. pipeline-audit later resolved the data dictionary: DEM001
+// (Population Share), DEM002 (Population Growth 2010-2020 — explains the
+// out-of-range values, which are legitimate growth percentages, not a bug),
+// and DEM003 (Median Age) are confirmed real; DEM004 (Foreign-Born Rate by
+// Race) remains a confirmed, unresolved computation bug. This round's own
+// instructions are explicit that DEM001-003 are a framing decision, not a
+// quick wire-in: a "rate ratio" between two race groups means something
+// different for a disparity rate (poverty, unemployment) than it does for a
+// Population Share or a Median Age, and presenting the latter with the same
+// narrative-strength language ("severe disparity") as the former would be
+// misleading in a document meant for a real grant application. Only DEM005
+// (Linguistic Isolation — a genuine rate, 0-1 scale, one row per county per
+// race group) is wired in here; DEM001-003 are left out on purpose, DEM004
+// stays excluded as broken.
+//
+// Unit note: canonical_extended_allrace.json stores DEM005 as a 0-1 fraction
+// (e.g. 0.0173 = 1.73%), unlike home_stats.json's 0-100 scale. Multiplied by
+// 100 below so the exported black/white raw values land on the same scale as
+// every other EquityGapItem in the XLSX/GeoJSON exports — rate_ratio itself
+// is scale-invariant, so this changes nothing already on screen, only the
+// raw per-race numbers in those exports.
+//
+// 'ne_state_avg' note: this file has exactly one 'All races' row total, at
+// geography_id='NE' (statewide) — no county carries its own 'All races'
+// baseline. getZctaGaps() above has the identical limitation at the ZIP
+// level (no 'ne_state_avg' row in that file either) and already returns []
+// for that case rather than inventing a cross-geography baseline; this
+// mirrors that exact precedent instead of making a new judgment call.
+function getCountyGaps(
+  rows: IndicatorRow[],
+  fips: string,
+  domains: string[],
+  primaryRaceKey: string,
+  comparisonRaceKey: string | null,
+): EquityGapItem[] {
+  if (comparisonRaceKey == null) return [];
+  if (!domains.includes(normalizeDataDomain('demographics'))) return [];
+
+  const countyRows = rows.filter((r) => r.indicator_id === 'DEM005' && r.geography_id === fips);
+  if (countyRows.length === 0) return [];
+
+  let target: number | undefined;
+  let comparison: number | undefined;
+  for (const row of countyRows) {
+    if (row.value == null) continue;
+    const slug = raceSlug({ group: row.race_group });
+    if (slug === primaryRaceKey) target = row.value;
+    if (slug === comparisonRaceKey) comparison = row.value;
+  }
+  if (target == null || comparison == null || comparison === 0) return [];
+  const rr = target / comparison;
+  if (rr <= 0 || rr >= 100) return [];
+
+  return [
+    {
+      indicator_id: 'DEM005',
+      label: 'Linguistic Isolation',
+      domain: 'demographics',
+      black: target * 100,
+      white: comparison * 100,
+      rate_ratio: rr,
+      unit: 'percent_0_100',
+      vintage: 'ACS 2019–2023',
+    },
+  ];
+}
+
 // ============= Component props ================================================
 
 interface GrantBuilderClientProps {
@@ -872,24 +946,15 @@ export default function GrantBuilderClient({
 
     // County geography: resolves the typed name to a real, validated county
     // (geoData's crosswalk entries) instead of accepting any text — a
-    // genuine improvement on its own — but still falls back to statewide
-    // data for Top Equity Gaps rather than wiring up getCountyGaps() against
-    // the `data` prop. Investigated that path fully (getCountyGaps() is
-    // written and correct) and deliberately held it back: the ONLY domain
-    // with any actual county-level rows in canonical_extended_allrace.json
-    // is 'demographics' (DEM001-DEM005) — every other domain in that file is
-    // state-level only (geography_id='NE' exclusively, confirmed by
-    // counting rows per domain). Worse, DEM001-005's own values don't look
-    // like reliable rate/share data suitable for an equity-gap ratio: DEM002
-    // has negative values and values over 100 for the same county (e.g.
-    // Hispanic -82.40, "Two or more races" 139.05 — not a percentage or
-    // share), and DEM004's values cluster tightly around 0.5 across every
-    // race group, looking like an unrelated metric (e.g. a sex ratio), not
-    // a disparity measure. Computing "Top Equity Gaps" from these would risk
-    // generating a misleading statistic in a real grant document with the
-    // same confidence and narrative-strength language as a genuine ACS
-    // poverty-rate gap. Reported rather than guessed at what DEM001-005
-    // actually measure without a data dictionary.
+    // genuine improvement on its own. Top Equity Gaps combines two sources:
+    // real county-level data (getCountyGaps(), DEM005 only — see that
+    // function's comment for the full history of why DEM001-004 stay out)
+    // plus the existing statewide getDomainStats() fallback for every other
+    // domain, since canonical_extended_allrace.json has no county-level rows
+    // outside 'demographics' (every other domain in that file is state-level
+    // only, geography_id='NE' exclusively, confirmed by counting rows per
+    // domain). County-level real data is listed first so it isn't crowded
+    // out by the statewide fallback before the 8-item slice.
     if (geoMode === 'county') {
       const resolvedCounty = resolveCounty(trimmed);
       if (!resolvedCounty) {
@@ -904,9 +969,17 @@ export default function GrantBuilderClient({
       const domainsCounty = selectedDomains.length > 0 ? selectedDomains : [progDomainCounty];
       const { primaryRaceKey: primaryRaceKeyCounty, comparisonRaceKey: comparisonRaceKeyCounty } =
         derivePrimaryComparisonRaceKeys(selectedRaces);
-      setTopGaps(
-        homeStats ? getDomainStats(homeStats, domainsCounty, primaryRaceKeyCounty, comparisonRaceKeyCounty) : [],
+      const countyGaps = getCountyGaps(
+        data,
+        resolvedCounty.fips,
+        domainsCounty,
+        primaryRaceKeyCounty,
+        comparisonRaceKeyCounty,
       );
+      const statewideFallbackCounty = homeStats
+        ? getDomainStats(homeStats, domainsCounty, primaryRaceKeyCounty, comparisonRaceKeyCounty)
+        : [];
+      setTopGaps([...countyGaps, ...statewideFallbackCounty].slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -2282,7 +2355,7 @@ function StatRow({
   value,
   flag,
 }: {
-  label: string;
+  label: React.ReactNode;
   value: string;
   flag?: 'red' | 'gold' | 'green';
 }) {
@@ -2340,10 +2413,16 @@ function SectionAContent({
     <div>
       {lmiPct !== null && (
         <StatRow
-          label="Low-to-Moderate Income (LMI) %"
+          label={<GlossaryTerm glossaryKey="lmi">Low-to-Moderate Income (LMI) %</GlossaryTerm>}
           value={`${lmiPct.toFixed(1)}%`}
           flag={lmiPct >= 51 ? 'green' : lmiPct >= 40 ? 'gold' : undefined}
         />
+      )}
+      {lmiPct !== null && (
+        <p style={{ fontSize: '11px', color: '#71767A', margin: '2px 0 6px' }}>
+          Most CDBG national-objective activities require an area&rsquo;s LMI share to reach 51%
+          or more (green); 40&ndash;50% can still qualify under certain program categories (gold).
+        </p>
       )}
       {!stats && lmiPct !== null && (
         <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 6px' }}>
@@ -2545,7 +2624,12 @@ function SectionCContent({
                 }}
                 title={gap.label}
               >
-                {i + 1}. {gap.label}
+                {i + 1}.{' '}
+                {gap.indicator_id === 'DEM005' ? (
+                  <GlossaryTerm glossaryKey="linguistic-isolation">{gap.label}</GlossaryTerm>
+                ) : (
+                  gap.label
+                )}
               </div>
               <div style={{ fontSize: '11px', color: '#71767A', marginTop: 2 }}>
                 {gap.vintage ?? 'ACS 2019–2023'}
