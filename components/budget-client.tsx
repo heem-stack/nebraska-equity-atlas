@@ -128,18 +128,30 @@ const DOMAIN_COLORS: Record<string, string> = {
   other:                '#7f8c8d',
 };
 
-// 2015 was an arbitrary leftover from the old synthetic federal dataset, not
-// a real limit -- USASpending.gov's search API serves real data back to
-// FY2008 (its own hard floor: a FY2007 query is rejected outright), and
-// fetch_budget_data.py now pulls that full range. State appropriations and
-// contracting remain modeled/illustrative data (see their own disclosures)
-// with no real source to extend to, so STATE_DATA_MIN_YEAR stays at their
-// existing window; selecting an earlier year on State or Combined source
-// shows real federal data for the gap, with state/contracting sections
-// empty for those years via the UI's existing "No data" states.
+// USASpending.gov's search API serves real data back to FY2008 (its own hard
+// floor: a FY2007 query is rejected outright) and fetch_budget_data.py pulls
+// that full range. Real federal data now reaches FY2025 (verified directly
+// against USASpending.gov on 2026-12-17 -- FY2025 returns a complete
+// 93/93-county breakdown; FY2026, though calendar-complete, comes back under
+// half of FY2024/2025's totals, consistent with USASpending.gov's own
+// reporting lag rather than a real spending drop, so it's left out until a
+// later refresh).
+//
+// The equity-estimates (per-race per-capita) and state-contracting datasets
+// are modeled/illustrative (see their own disclosures) and only cover through
+// FY2024, so STATE_DATA_MAX_YEAR keeps every snapshot-year table that reads
+// them pinned there even as the slider's real federal ceiling moves to 2025.
+// State appropriations (budgeted vs. actual) had no such floor/ceiling
+// question to begin with: a real alternative source was searched for and not
+// found (Census's Annual Survey of State Government Finances API exposes
+// Nebraska's revenue detail but not its expenditure-by-function detail; the
+// Census govs/state FTP archive of real per-state finance files stops at
+// FY2015), so that entire synthetic appropriations/"Budget vs. Actual" feature
+// was removed from this page on 2026-12-17 rather than left presenting
+// fabricated budget figures as real ones.
 const MIN_YEAR = 2008;
-const MAX_YEAR = 2024;
-const STATE_DATA_MIN_YEAR = 2015;
+const MAX_YEAR = 2025;
+const STATE_DATA_MAX_YEAR = 2024;
 const ALL_YEARS = Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i);
 
 // Nebraska county populations (2020 Decennial Census, table P1_001N) —
@@ -395,7 +407,7 @@ export default function BudgetClient() {
   const [geoLevel, setGeoLevel] = useState<'state' | 'county'>('county');
   const [focalRace, setFocalRace] = useState<RaceValue>('black');
   const [referenceRace, setReferenceRace] = useState<RaceValue>('white');
-  const [viewMode, setViewMode] = useState<'spending' | 'budget_vs_actual' | 'contracting'>('spending');
+  const [viewMode, setViewMode] = useState<'spending' | 'contracting'>('spending');
   const [domainOpen, setDomainOpen] = useState(false);
   // True when budget_federal_spending.json's own metadata says it was produced
   // by the synthetic fallback (the real USASpending.gov pull returned too few
@@ -459,14 +471,12 @@ export default function BudgetClient() {
     );
   }, [federal, yearMin, yearMax, selectedDomains, geoLevel]);
 
-  const stateFiltered = useMemo<StateRecord[]>(() => {
-    if (!stateData) return [];
-    return stateData.appropriations.filter(r =>
-      r.fiscal_year >= yearMin &&
-      r.fiscal_year <= yearMax &&
-      selectedDomains.includes(r.domain)
-    );
-  }, [stateData, yearMin, yearMax, selectedDomains]);
+  // No real source for state appropriations was found (see MAX_YEAR's comment
+  // above), so the "State"/"Combined" spending source and the Budget vs.
+  // Actual view were removed entirely rather than built from stateFiltered's
+  // fabricated appropriated/actual figures -- the Source toggle below only
+  // ever sets 'federal', so the `source !== 'federal'` / `source === 'state'`
+  // branches left elsewhere in this file are dead but harmless.
 
   // ── Derived: domain totals for bar chart ────────────────────────────────────
   const domainTotals = useMemo<{ domain: string; label: string; amount: number }[]>(() => {
@@ -476,15 +486,10 @@ export default function BudgetClient() {
         totals.set(r.domain, (totals.get(r.domain) ?? 0) + r.amount_usd);
       }
     }
-    if (source !== 'federal') {
-      for (const r of stateFiltered) {
-        totals.set(r.domain, (totals.get(r.domain) ?? 0) + r.amount_usd);
-      }
-    }
     return [...totals.entries()]
       .sort((a, b) => b[1] - a[1])
       .map(([domain, amount]) => ({ domain, label: domainLabel(domain), amount }));
-  }, [federalFiltered, stateFiltered, source]);
+  }, [federalFiltered, source]);
 
   // ── Derived: year trend data ─────────────────────────────────────────────────
   const trendData = useMemo<{ year: number; federal: number; state: number; combined: number }[]>(() => {
@@ -496,10 +501,6 @@ export default function BudgetClient() {
       const yr = byYear.get(r.fiscal_year);
       if (yr) yr.federal += r.amount_usd;
     }
-    for (const r of stateFiltered) {
-      const yr = byYear.get(r.fiscal_year);
-      if (yr) yr.state += r.amount_usd;
-    }
     return [...byYear.entries()]
       .sort((a, b) => a[0] - b[0])
       .map(([year, { federal: fed, state: st }]) => ({
@@ -508,7 +509,7 @@ export default function BudgetClient() {
         state: st,
         combined: fed + st,
       }));
-  }, [federalFiltered, stateFiltered, yearMin, yearMax]);
+  }, [federalFiltered, yearMin, yearMax]);
 
   // ── Derived: county spending for choropleth ──────────────────────────────────
   const spendingByFips = useMemo<Map<string, number>>(() => {
@@ -523,24 +524,10 @@ export default function BudgetClient() {
     return m;
   }, [federal, selectedDomains, yearMin, yearMax, source]);
 
-  // ── Derived: budget vs actual data ───────────────────────────────────────────
-  const budgetVsActual = useMemo<{ year: number; appropriated: number; actual: number }[]>(() => {
-    const byYear = new Map<number, { appropriated: number; actual: number }>();
-    for (const r of stateFiltered) {
-      const existing = byYear.get(r.fiscal_year) ?? { appropriated: 0, actual: 0 };
-      existing.appropriated += r.appropriated_usd;
-      existing.actual += r.actual_usd;
-      byYear.set(r.fiscal_year, existing);
-    }
-    return [...byYear.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([year, { appropriated, actual }]) => ({ year, appropriated, actual }));
-  }, [stateFiltered]);
-
   // ── Derived: equity estimates for table (2-race comparison) ─────────────────
   const equityRows = useMemo(() => {
     if (!stateData) return [];
-    const latestYear = Math.min(yearMax, MAX_YEAR);
+    const latestYear = Math.min(yearMax, STATE_DATA_MAX_YEAR);
     return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
       const focalEst = stateData.equity_estimates.find(
         e => e.race === focalRace && e.domain === domainDef.value && e.fiscal_year === latestYear
@@ -558,7 +545,7 @@ export default function BudgetClient() {
   // ── Derived: all-race per-capita matrix (all 9 races × all selected domains) ─
   const allRaceMatrix = useMemo(() => {
     if (!stateData) return [];
-    const latestYear = Math.min(yearMax, MAX_YEAR);
+    const latestYear = Math.min(yearMax, STATE_DATA_MAX_YEAR);
     return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
       const raceData = RACE_GROUPS.map(rg => {
         const est = stateData.equity_estimates.find(
@@ -598,7 +585,7 @@ export default function BudgetClient() {
   // ── Derived: domain impact scorecard (Section 1) ─────────────────────────────
   const domainImpactScores = useMemo(() => {
     if (!stateData) return [];
-    const latestYear = Math.min(yearMax, MAX_YEAR);
+    const latestYear = Math.min(yearMax, STATE_DATA_MAX_YEAR);
     const totalBudget = domainTotals.reduce((s, d) => s + d.amount, 0) || 1;
 
     return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
@@ -701,7 +688,7 @@ export default function BudgetClient() {
   // ── Derived: contracting equity — per-domain race breakdown ─────────────────
   const contractingEquity = useMemo(() => {
     if (!contracting) return [];
-    const latestYear = Math.min(yearMax, MAX_YEAR);
+    const latestYear = Math.min(yearMax, STATE_DATA_MAX_YEAR);
     return DOMAINS.filter(d => selectedDomains.includes(d.value)).map(domainDef => {
       const domainContracts = contracting.contracts.filter(
         c => c.domain === domainDef.value && c.fiscal_year === latestYear
@@ -769,7 +756,6 @@ export default function BudgetClient() {
   // ── Derived: summary stat tiles ──────────────────────────────────────────────
   const stats = useMemo(() => {
     const fedTotal = federalFiltered.filter(r => r.geo_type === 'state').reduce((s, r) => s + r.amount_usd, 0);
-    const stTotal  = stateFiltered.reduce((s, r) => s + r.amount_usd, 0);
     const topDomain = domainTotals[0]?.label ?? '—';
     // Per-capita, not raw totals — a raw-total minimum just finds whichever
     // county has the fewest residents (e.g. McPherson, population 457), not the
@@ -785,8 +771,8 @@ export default function BudgetClient() {
       const rec = federal?.find(r => r.geo_fips === minFips && r.geo_type === 'county');
       return rec?.geo_name ?? minFips;
     })();
-    return { fedTotal, stTotal, topDomain, lowestCounty };
-  }, [federalFiltered, stateFiltered, domainTotals, perCapitaByFips, federal]);
+    return { fedTotal, topDomain, lowestCounty };
+  }, [federalFiltered, domainTotals, perCapitaByFips, federal]);
 
   // ── Render guards ────────────────────────────────────────────────────────────
   if (loading) {
@@ -832,19 +818,6 @@ export default function BudgetClient() {
       {/* ── Controls ── */}
       <section className="budget-controls" style={{ background: '#f8fafc', borderRadius: 10, padding: '1rem 1.25rem', marginBottom: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
 
-        {/* Source toggle */}
-        <div>
-          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Spending Source</label>
-          <div style={{ display: 'flex', gap: 4 }}>
-            {(['federal', 'state', 'combined'] as const).map(s => (
-              <button key={s} onClick={() => setSource(s)}
-                style={{ padding: '4px 12px', borderRadius: 6, border: '1px solid', cursor: 'pointer', fontSize: 13, fontWeight: source === s ? 700 : 400, background: source === s ? '#1a4971' : '#fff', color: source === s ? '#fff' : '#374151', borderColor: source === s ? '#1a4971' : '#d1d5db' }}>
-                {s.charAt(0).toUpperCase() + s.slice(1)}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Year range */}
         <div style={{ minWidth: 200 }}>
           <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Year Range: FY{yearMin}–FY{yearMax}</label>
@@ -854,9 +827,9 @@ export default function BudgetClient() {
             <input type="range" min={MIN_YEAR} max={MAX_YEAR} value={yearMax}
               onChange={e => setYearMax(Math.max(+e.target.value, yearMin))} style={{ width: 90 }} />
           </div>
-          {yearMin < STATE_DATA_MIN_YEAR && source !== 'federal' && (
+          {yearMax > STATE_DATA_MAX_YEAR && (
             <p style={{ fontSize: 10, color: '#9ca3af', margin: '4px 0 0' }}>
-              State appropriations and contracting data start at FY{STATE_DATA_MIN_YEAR}; federal spending covers the full range shown.
+              Racial equity estimates and State Contracting data reflect FY{STATE_DATA_MAX_YEAR}; federal spending covers the full range shown.
             </p>
           )}
         </div>
@@ -924,7 +897,7 @@ export default function BudgetClient() {
         <div>
           <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>View</label>
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-            {([['spending', 'Spending'], ['budget_vs_actual', 'Budget vs. Actual'], ['contracting', 'State Contracting']] as const).map(([v, l]) => (
+            {([['spending', 'Spending'], ['contracting', 'State Contracting']] as const).map(([v, l]) => (
               <button key={v} onClick={() => setViewMode(v)}
                 style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid', cursor: 'pointer', fontSize: 13, fontWeight: viewMode === v ? 700 : 400, background: viewMode === v ? '#1a4971' : '#fff', color: viewMode === v ? '#fff' : '#374151', borderColor: viewMode === v ? '#1a4971' : '#d1d5db' }}>
                 {l}
@@ -942,7 +915,6 @@ export default function BudgetClient() {
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
         {[
           { label: 'Total Federal (filtered)', value: fmt(stats.fedTotal), sub: `FY${yearMin}–FY${yearMax}` },
-          { label: 'Total State (filtered)', value: fmt(stats.stTotal), sub: `FY${yearMin}–FY${yearMax}` },
           { label: 'Top Domain', value: stats.topDomain, sub: 'by spending' },
           { label: 'Least-Served County', value: stats.lowestCounty, sub: 'lowest per-capita federal spending' },
         ].map(tile => (
@@ -982,7 +954,7 @@ export default function BudgetClient() {
           <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Domains by Racial Disparity in Per-Capita Spending</h2>
             <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '1rem' }}>
-              Ranked by equity gap (highest ÷ lowest per-capita spending across all 9 racial groups, FY{Math.min(yearMax, MAX_YEAR)}) —
+              Ranked by equity gap (highest ÷ lowest per-capita spending across all 9 racial groups, FY{Math.min(yearMax, STATE_DATA_MAX_YEAR)}) —
               the domain with the widest racial disparity in per-capita allocation ranks #1, regardless of total budget size, shown separately alongside it.
             </p>
             {domainImpactScores.length === 0 ? (
@@ -1087,7 +1059,7 @@ export default function BudgetClient() {
             <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
               <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>All-Race Per-Capita Spending Matrix</h2>
               <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
-                Estimated state per-capita spending by domain and all 9 racial groups (FY{Math.min(yearMax, MAX_YEAR)}).
+                Estimated state per-capita spending by domain and all 9 racial groups (FY{Math.min(yearMax, STATE_DATA_MAX_YEAR)}).
                 Cell shading reflects relative per-capita within each domain row.
               </p>
               <div style={{ overflowX: 'auto' }}>
@@ -1247,7 +1219,7 @@ export default function BudgetClient() {
           <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Spending Equity by Domain</h2>
             <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
-              Estimated state per-capita spending in FY{Math.min(yearMax, MAX_YEAR)}: <strong>{focalLabel}</strong> vs. <strong>{referenceLabel}</strong>.
+              Estimated state per-capita spending in FY{Math.min(yearMax, STATE_DATA_MAX_YEAR)}: <strong>{focalLabel}</strong> vs. <strong>{referenceLabel}</strong>.
               Rate Ratio (RR) = focal ÷ reference. For positive domains, RR &lt; 1.0 indicates under-investment.
             </p>
             {focalRace === referenceRace ? (
@@ -1332,80 +1304,6 @@ export default function BudgetClient() {
             </section>
           )}
         </>
-      ) : viewMode === 'budget_vs_actual' ? (
-        /* ── Budget vs. Actual View ── */
-        <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Budgeted vs. Actual State Spending</h2>
-          <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '1rem' }}>
-            Nebraska state appropriations (budgeted) vs. actual expenditures by fiscal year. Positive variance = over-budget; negative = unspent.
-          </p>
-          {source === 'federal' ? (
-            <p style={{ color: '#6b7280', fontSize: 14 }}>Switch source to <strong>State</strong> or <strong>Combined</strong> to view budget vs. actual data.</p>
-          ) : (
-            <>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={budgetVsActual} margin={{ left: 10, right: 20, top: 4, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="year" tick={{ fontSize: 12 }} />
-                  <YAxis tickFormatter={fmt} tick={{ fontSize: 11 }} />
-                  <Tooltip formatter={(v: number) => fmt(v)} />
-                  <Legend />
-                  <Bar dataKey="appropriated" name="Appropriated (Budget)" fill="#2b6a99" radius={[2, 2, 0, 0]} />
-                  <Bar dataKey="actual" name="Actual Expenditures" fill="#27ae60" radius={[2, 2, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-
-              {/* Domain-level budget vs actual breakdown */}
-              <h3 style={{ fontSize: 14, fontWeight: 700, margin: '1.5rem 0 0.75rem', color: '#374151' }}>By Domain (FY{Math.min(yearMax, MAX_YEAR)})</h3>
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                  <thead>
-                    <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
-                      <th style={{ textAlign: 'left', padding: '8px 12px', fontWeight: 700 }}>Domain</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Appropriated</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Actual</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Variance</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>Variance %</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {stateData?.appropriations
-                      .filter(r => r.fiscal_year === Math.min(yearMax, MAX_YEAR) && selectedDomains.includes(r.domain))
-                      .sort((a, b) => b.actual_usd - a.actual_usd)
-                      .map((r, i) => {
-                        const variance = r.actual_usd - r.appropriated_usd;
-                        const varPct = r.appropriated_usd > 0 ? (variance / r.appropriated_usd) * 100 : 0;
-                        return (
-                          <tr key={r.domain} style={{ borderBottom: '1px solid #f0f0f0', background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
-                            <td style={{ padding: '8px 12px', fontWeight: 600 }}>
-                              <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: DOMAIN_COLORS[r.domain] ?? '#ccc', marginRight: 6 }} />
-                              {domainLabel(r.domain)}
-                            </td>
-                            <td style={{ padding: '8px 12px', textAlign: 'right' }}>{fmt(r.appropriated_usd)}</td>
-                            <td style={{ padding: '8px 12px', textAlign: 'right' }}>{fmt(r.actual_usd)}</td>
-                            <td style={{ padding: '8px 12px', textAlign: 'right', color: variance >= 0 ? '#c0392b' : '#27ae60', fontWeight: 600 }}>
-                              {variance >= 0 ? '+' : ''}{fmt(variance)}
-                            </td>
-                            <td style={{ padding: '8px 12px', textAlign: 'right', color: variance >= 0 ? '#c0392b' : '#27ae60', fontWeight: 600 }}>
-                              {variance >= 0 ? '+' : ''}{varPct.toFixed(1)}%
-                            </td>
-                          </tr>
-                        );
-                      })}
-                  </tbody>
-                </table>
-              </div>
-              <p style={{ fontSize: 11, color: '#92400e', fontWeight: 600, marginTop: 10 }}>
-                Source: modeled estimate, not a compilation of historical records. Only the FY2024 baseline
-                comes from Nebraska Legislature Biennial Budget / NASBO State Expenditure Report figures;
-                FY2015–FY2023 are extrapolated backward using assumed year-over-year growth rates, and each
-                domain&apos;s Variance % uses one fixed, unsourced &quot;typical&quot; over/under-spend
-                assumption applied to every year, not a measured value per year. Consult OCIO.ne.gov for
-                official appropriations and expenditure data.
-              </p>
-            </>
-          )}
-        </section>
       ) : viewMode === 'contracting' ? (
         /* ── State Contracting View ── */
         <>
@@ -1505,7 +1403,7 @@ export default function BudgetClient() {
           <section style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1.25rem', marginBottom: '1.5rem' }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#111827' }}>Contracting Equity by Domain</h2>
             <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
-              Per-domain breakdown of contract dollars by vendor ownership race (FY{Math.min(yearMax, MAX_YEAR)}).
+              Per-domain breakdown of contract dollars by vendor ownership race (FY{Math.min(yearMax, STATE_DATA_MAX_YEAR)}).
               Disparity ratio = {focalLabel} share ÷ {referenceLabel} share. Lower ratio = greater contracting gap for {focalLabel}.
             </p>
             {contractingEquity.length === 0 ? (

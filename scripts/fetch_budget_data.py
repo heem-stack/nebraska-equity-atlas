@@ -101,7 +101,20 @@ DOMAIN_LABELS = {
 # dataset's arbitrary 10-year window. Real data is available back to FY2008,
 # so FISCAL_YEARS now covers the full real range instead of leaving 7 years
 # of genuinely available USASpending.gov data unused.
-FISCAL_YEARS = list(range(2008, 2025))
+#
+# Upper bound: verified directly (2026-12-17) that FY2025 (Oct 2024-Sep 2025)
+# is complete -- the state-level geography total ($8,399,322,163.36) and a
+# 93/93-county breakdown both return full results with no sign of partial
+# reporting. FY2026 (Oct 2025-Sep 2026, already calendar-complete by today's
+# date) returns only $3,223,508,650.40 -- well below FY2024's and FY2025's
+# totals despite being a full year -- consistent with USASpending.gov's known
+# reporting lag (sub-award and account-level data can take months to post
+# after fiscal year end), not a real spending drop. Including it now would
+# draw a misleading cliff on the Year-over-Year Trend chart. FY2027 (just
+# started) is obviously partial ($36M). So the real, usable upper bound today
+# is FY2025; re-run this script again in a few months to pick up FY2026 once
+# it has had time to finish reporting.
+FISCAL_YEARS = list(range(2008, 2026))
 
 # Nebraska county populations (2020 Decennial Census, table P1_001N).
 # Verified/corrected against api.census.gov/data/2020/dec/pl directly: the

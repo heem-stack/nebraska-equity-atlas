@@ -2,7 +2,7 @@
   "metadata": {
     "source": "USASpending.gov API v2 (search/spending_by_geography, search/spending_by_category/cfda)",
     "is_synthetic": false,
-    "generated": "2026-12-17T14:58:17+00:00"
+    "generated": "2026-12-17T16:52:13+00:00"
   },
   "records": [
     {
@@ -111090,6 +111090,7152 @@
       "domain": "housing",
       "fiscal_year": 2024,
       "amount_usd": 909.77,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 3860917413.36,
+      "award_count": 188
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1108879402.74,
+      "award_count": 60
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 2124422213.83,
+      "award_count": 152
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 645868180.59,
+      "award_count": 97
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 339145743.87,
+      "award_count": 44
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 144734677.16,
+      "award_count": 3
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 127181209.21,
+      "award_count": 18
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 30364054.99,
+      "award_count": 21
+    },
+    {
+      "geo_fips": "31",
+      "geo_name": "Nebraska",
+      "geo_type": "state",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 17809267.6,
+      "award_count": 40
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 416900144.47,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 119736304.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 229394165.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 69740558.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 36620806.53,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 15628386.04,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 13732970.38,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 3278697.15,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31055",
+      "geo_name": "Douglas County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 1923036.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 59387284.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 17056396.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 32677121.25,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 9934519.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 5216621.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 2226258.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 1956256.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 467049.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31019",
+      "geo_name": "Buffalo County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 273935.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 595403668.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 171003622.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 327613528.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 99601271.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 52300683.57,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 22319969.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 19612996.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 4682532.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31153",
+      "geo_name": "Sarpy County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 2746420.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1398266126.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 401590695.03,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 769378700.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 233906997.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 122824695.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 52416971.09,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 46059824.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 10996616.87,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31109",
+      "geo_name": "Lancaster County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 6449787.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 5576107.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1601492.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 3068184.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 932791.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 489809.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 209032.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 183680.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 43853.11,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31179",
+      "geo_name": "Wayne County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 25720.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 212028621.7,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 60895933.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 116666135.45,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 35468912.04,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 18624745.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 7948342.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 6984365.01,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 1667491.96,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31173",
+      "geo_name": "Thurston County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 978025.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 21571366.14,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 6195430.01,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 11869378.31,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3608535.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1894844.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 808648.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 710575.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 169647.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31047",
+      "geo_name": "Dawson County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 99502.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 46319533.42,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 13303256.99,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 25486752.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 7748498.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 4068740.91,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 1736385.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 1525796.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 364278.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31157",
+      "geo_name": "Scotts Bluff County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 213658.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 213856402.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 61420883.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 117671849.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 35774669.87,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 18785299.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 8016860.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 7044573.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 1681866.48,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31119",
+      "geo_name": "Madison County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 986456.2,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 36792846.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 10567133.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 20244810.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 6154839.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 3231909.9,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 1379257.87,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 1211981.03,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 289356.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31079",
+      "geo_name": "Hall County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 169714.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 19922439.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 5721847.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 10962076.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3332697.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1750001.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 746834.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 656258.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 156679.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31107",
+      "geo_name": "Knox County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 91896.31,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 13163597.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3780666.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7243107.17,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2202054.01,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1156299.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 493465.36,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 433617.73,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 103524.67,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31001",
+      "geo_name": "Adams County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 60719.77,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 30943683.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 8887217.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 17026380.25,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 5176370.86,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 2718115.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 1159989.59,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 1019305.68,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 243355.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31111",
+      "geo_name": "Lincoln County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 142734.04,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 10288445.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2954905.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 5661090.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1721088.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 903744.39,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 385684.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 338908.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 80913.13,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31035",
+      "geo_name": "Clay County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 47457.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 13604416.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3907272.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7485662.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2275795.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1195021.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 509990.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 448138.6,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 106991.47,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31003",
+      "geo_name": "Antelope County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 62753.14,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 239610552.6,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 68817635.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 131842752.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 40082916.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 21047562.12,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 8982309.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 7892932.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 1884409.12,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31141",
+      "geo_name": "Platte County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 1105252.46,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 20336752.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 5840841.34,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 11190047.42,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3402005.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1786394.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 762366.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 669906.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 159937.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31053",
+      "geo_name": "Dodge County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 93807.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 12344547.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3545430.59,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 6792435.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2065040.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1084353.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 462761.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 406637.68,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 97083.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31041",
+      "geo_name": "Custer County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 56941.74,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 8894150.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2554455.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 4893896.56,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1487845.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 781268.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 333416.09,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 292979.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 69947.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31131",
+      "geo_name": "Otoe County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 41026.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 40274074.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 11566963.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 22160312.91,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 6737192.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 3537703.46,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 1509759.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 1326655.02,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 316734.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31101",
+      "geo_name": "Keith County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 185772.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 5027359.12,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1443888.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 2766242.39,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 840994.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 441606.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 188461.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 165604.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 39537.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31025",
+      "geo_name": "Cass County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 23189.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 16372570.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 4702303.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 9008804.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2738862.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1438178.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 613760.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 539323.44,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 128761.53,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31045",
+      "geo_name": "Dawes County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 75521.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 967808.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 277960.73,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 532524.96,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 161898.57,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 85013.03,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 36280.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 31880.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 7611.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31023",
+      "geo_name": "Butler County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 4464.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 13619621.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3911639.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7494028.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2278339.34,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1196357.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 510560.39,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 448639.46,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 107111.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31067",
+      "geo_name": "Gage County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 62823.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 15343047.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 4406618.44,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 8442323.02,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2566640.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1347744.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 575166.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 505410.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 120664.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31027",
+      "geo_name": "Cedar County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 70772.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 12090571.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3472487.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 6652687.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2022554.39,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1062044.45,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 453240.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 398271.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 95085.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31039",
+      "geo_name": "Cuming County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 55770.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 12306008.74,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3534361.96,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 6771229.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2058593.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1080968.6,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 461316.84,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 405368.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 96780.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31151",
+      "geo_name": "Saline County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 56763.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 7033936.44,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2020190.13,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 3870336.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1176662.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 617866.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 263682.02,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 231702.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 55318.16,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31185",
+      "geo_name": "York County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 32445.46,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 8290075.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2380961.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 4561511.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1386793.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 728206.16,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 310771.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 273080.65,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 65197.02,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31021",
+      "geo_name": "Burt County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 38239.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 11165480.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3206795.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 6143668.04,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1867801.83,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 980783.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 418561.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 367798.42,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 87810.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31159",
+      "geo_name": "Seward County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 51503.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 18876534.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 5421457.7,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 10386580.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3157734.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1658128.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 707626.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 621805.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 148453.87,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31161",
+      "geo_name": "Sheridan County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 87071.86,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 8738463.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2509740.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 4808231.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1461801.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 767592.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 327579.84,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 287850.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 68723.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31013",
+      "geo_name": "Box Butte County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 40307.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 3164400.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 908835.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1741172.25,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 529352.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 277963.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 118624.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 104237.47,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 24886.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31083",
+      "geo_name": "Harlan County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 14596.44,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 11616506.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3336332.57,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 6391839.36,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1943251.03,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1020402.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 435469.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 382655.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 91357.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31031",
+      "geo_name": "Cherry County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 53583.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 3964133.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1138523.63,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 2181215.46,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 663134.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 348212.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 148603.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 130581.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 31175.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31095",
+      "geo_name": "Jefferson County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 18285.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 6953548.01,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1997102.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 3826104.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1163214.57,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 610804.63,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 260668.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 229054.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 54685.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31127",
+      "geo_name": "Nemaha County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 32074.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 359555.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 103266.68,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 197841.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 60147.8,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 31583.65,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 13478.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 11844.01,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 2827.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31011",
+      "geo_name": "Boone County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 1658.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 19574372.83,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 5621881.16,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 10770557.36,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3274471.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1719426.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 733786.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 644792.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 153942.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31033",
+      "geo_name": "Cheyenne County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 90290.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 14713218.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 4225727.47,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 8095767.02,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2461280.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1292419.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 551556.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 484663.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 115711.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31043",
+      "geo_name": "Dakota County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 67867.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 2748776.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 789465.59,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1512480.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 459825.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 241454.48,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 103043.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 90546.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 21617.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31123",
+      "geo_name": "Morrill County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 12679.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 12681122.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3642097.03,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 6977631.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2121343.92,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1113918.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 475378.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 417724.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 99730.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31065",
+      "geo_name": "Furnas County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 58494.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 4416784.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1268527.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 2430281.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 738855.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 387973.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 165572.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 145491.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 34735.65,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31155",
+      "geo_name": "Saunders County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 20373.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 4161050.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1195079.42,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 2289566.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 696075.48,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 365509.63,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 155985.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 137067.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 32724.44,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31171",
+      "geo_name": "Thomas County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 19193.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 15897687.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 4565914.36,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 8747506.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2659422.47,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1396464.23,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 595958.53,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 523680.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 125026.83,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31093",
+      "geo_name": "Howard County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 73331.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 13569207.57,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3897160.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7466289.2,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2269905.95,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1191928.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 508670.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 446978.8,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 106714.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31105",
+      "geo_name": "Kimball County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 62590.73,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 9154685.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2629282.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 5037252.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1531428.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 804154.11,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 343182.8,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 301561.48,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 71996.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31099",
+      "geo_name": "Kearney County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 42227.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 9153961.99,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2629074.6,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 5036854.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1531307.76,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 804090.56,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 343155.68,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 301537.65,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 71991.03,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31143",
+      "geo_name": "Polk County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 42224.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 433166.02,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 124407.96,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 238344.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 72461.57,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 38049.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 16238.15,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 14268.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 3406.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31077",
+      "geo_name": "Greeley County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 1998.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 12479246.14,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3584116.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 6866551.36,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2087573.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1096185.9,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 467811.01,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 411074.74,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 98142.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31089",
+      "geo_name": "Holt County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 57563.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 8376533.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2405792.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 4609084.31,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1401256.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 735800.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 314012.12,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 275928.63,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 65876.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31145",
+      "geo_name": "Red Willow County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 38638.47,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 3871600.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1111947.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 2130300.38,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 647655.26,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 340084.14,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 145135.15,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 127533.11,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 30448.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31147",
+      "geo_name": "Richardson County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 17858.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1807947.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 519253.74,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 994800.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 302439.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 158811.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 67774.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 59555.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 14218.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31037",
+      "geo_name": "Colfax County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 8339.53,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1844993.77,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 529893.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1015185.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 308637.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 162065.57,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 69163.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 60775.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 14509.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31163",
+      "geo_name": "Sherman County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 8510.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 5757256.47,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1653519.73,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 3167859.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 963094.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 505721.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 215822.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 189647.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 45277.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31177",
+      "geo_name": "Washington County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 26556.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 3567719.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1024671.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1963093.91,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 596821.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 313391.07,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 133743.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 117523.09,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 28058.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31181",
+      "geo_name": "Webster County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 16456.83,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 5920454.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1700391.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 3257657.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 990394.95,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 520056.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 221940.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 195023.74,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 46561.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31017",
+      "geo_name": "Brown County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 27309.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 2504131.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 719201.99,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1377867.31,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 418900.09,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 219964.67,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 93872.67,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 82487.76,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 19693.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31051",
+      "geo_name": "Dixon County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 11550.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 10577094.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3037807.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 5819915.83,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1769374.48,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 929099.53,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 396504.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 348416.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 83183.2,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31063",
+      "geo_name": "Frontier County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 48789.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 9765942.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2804839.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 5373589.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1633682.11,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 857847.39,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 366097.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 321696.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 76803.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31081",
+      "geo_name": "Hamilton County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 45047.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 13843822.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3976031.68,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7617392.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2315844.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1216051.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 518965.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 456024.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 108874.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31049",
+      "geo_name": "Deuel County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 63857.45,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 8063446.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2315871.92,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 4436812.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1348882.46,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 708298.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 302275.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 265615.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 63414.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31097",
+      "geo_name": "Johnson County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 37194.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 19331113.42,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 5552015.55,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 10636706.87,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3233778.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1698058.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 724667.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 636779.84,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 152028.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31059",
+      "geo_name": "Fillmore County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 89168.7,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 8226591.73,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 2362728.12,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 4526580.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 1376173.91,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 722629.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 308391.24,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 270989.45,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 64697.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31169",
+      "geo_name": "Thayer County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 37946.83,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 3159447.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 907412.99,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1738447.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 528523.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 277528.15,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 118438.6,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 104074.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 24847.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31175",
+      "geo_name": "Valley County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 14573.6,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 334481.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 96065.17,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 184044.34,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 55953.27,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 29381.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 12538.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 11018.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 2630.52,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31029",
+      "geo_name": "Chase County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 1542.86,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 14474385.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 4157133.28,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7964352.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2421327.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1271440.39,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 542603.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 476795.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 113833.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31015",
+      "geo_name": "Boyd County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 66766.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 771085.15,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 221460.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 424280.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 128989.9,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 67732.67,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 28905.76,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 25400.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 6064.17,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31125",
+      "geo_name": "Nance County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 3556.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 2935945.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 843221.86,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1615468.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 491135.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 257895.59,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 110060.16,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 96712.03,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 23089.65,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31137",
+      "geo_name": "Phelps County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 13542.65,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1024319.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 294190.95,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 563619.25,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 171351.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 89976.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 38398.79,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 33741.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 8055.73,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31129",
+      "geo_name": "Nuckolls County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 4724.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1380258.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 396418.75,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 759470.14,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 230894.59,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 121242.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 51741.91,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 45466.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 10855.0,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31007",
+      "geo_name": "Banner County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 6366.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1816169.31,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 521615.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 999324.78,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 303815.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 159533.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 68082.96,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 59825.84,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 14283.2,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31071",
+      "geo_name": "Garfield County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 8377.45,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 14256109.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 4094443.1,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7844248.76,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2384813.45,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1252266.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 534420.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 469605.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 112116.7,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31133",
+      "geo_name": "Pawnee County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 65759.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1415307.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 406485.2,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 778755.72,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 236757.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 124321.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 53055.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 46621.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 11130.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31135",
+      "geo_name": "Perkins County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 6528.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 301606.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 86623.16,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 165955.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 50453.77,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 26493.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 11306.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 9935.11,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 2371.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31057",
+      "geo_name": "Dundy County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 1391.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1581400.62,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 454188.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 870146.2,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 264542.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 138911.36,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 59282.16,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 52092.4,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 12436.87,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31121",
+      "geo_name": "Merrick County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 7294.53,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1626788.15,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 467223.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 895120.12,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 272134.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 142898.23,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 60983.6,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 53587.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 12793.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31149",
+      "geo_name": "Rock County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 7503.89,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 3800208.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 1091443.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 2091017.73,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 635712.53,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 333813.01,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 142458.86,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 125181.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 29886.61,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31167",
+      "geo_name": "Stanton County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 17529.23,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 588051.31,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 168891.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 323567.99,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 98371.34,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 51654.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 22044.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 19370.8,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 4624.71,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31085",
+      "geo_name": "Hayes County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 2712.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 13718102.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 3939924.06,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 7548216.84,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2294813.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1205007.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 514252.17,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 451883.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 107885.56,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31103",
+      "geo_name": "Keya Paha County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 63277.54,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 1862337.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 534874.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1024728.14,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 311538.5,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 163589.04,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 69813.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 61346.64,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 14646.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31139",
+      "geo_name": "Pierce County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 8590.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 2825215.44,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 811419.38,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 1554539.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 472612.22,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 248168.94,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 105909.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 93064.49,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 22218.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31165",
+      "geo_name": "Sioux County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 13031.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 94068.97,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 27017.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 51760.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 15736.2,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 8263.09,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 3526.37,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 3098.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31061",
+      "geo_name": "Franklin County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 739.8,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 981049.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 281763.63,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 539810.66,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 164113.58,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 86176.13,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 36776.74,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 32316.44,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 7715.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31115",
+      "geo_name": "Loup County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 4525.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 165988.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 47672.8,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 91332.88,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 27767.08,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 14580.51,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 6222.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 5467.76,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 1305.41,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31183",
+      "geo_name": "Wheeler County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 765.65,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31073",
+      "geo_name": "Gosper County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 20311.86,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31073",
+      "geo_name": "Gosper County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 5833.69,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31073",
+      "geo_name": "Gosper County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 11176.35,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31073",
+      "geo_name": "Gosper County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3397.84,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31073",
+      "geo_name": "Gosper County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1784.21,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31073",
+      "geo_name": "Gosper County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 761.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31073",
+      "geo_name": "Gosper County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 669.09,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 148939.8,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 42776.43,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 81952.29,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 24915.19,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 13082.98,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 5583.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 4906.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "workforce",
+      "fiscal_year": 2025,
+      "amount_usd": 1171.33,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31005",
+      "geo_name": "Arthur County",
+      "geo_type": "county",
+      "domain": "criminal_justice",
+      "fiscal_year": 2025,
+      "amount_usd": 687.02,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31075",
+      "geo_name": "Grant County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 17450.32,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31075",
+      "geo_name": "Grant County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 5011.84,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31075",
+      "geo_name": "Grant County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 9601.82,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31075",
+      "geo_name": "Grant County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 2919.15,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31075",
+      "geo_name": "Grant County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1532.85,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31075",
+      "geo_name": "Grant County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 654.16,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31075",
+      "geo_name": "Grant County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 574.83,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31113",
+      "geo_name": "Logan County",
+      "geo_type": "county",
+      "domain": "health",
+      "fiscal_year": 2025,
+      "amount_usd": 22495.81,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31113",
+      "geo_name": "Logan County",
+      "geo_type": "county",
+      "domain": "infrastructure",
+      "fiscal_year": 2025,
+      "amount_usd": 6460.93,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31113",
+      "geo_name": "Logan County",
+      "geo_type": "county",
+      "domain": "other",
+      "fiscal_year": 2025,
+      "amount_usd": 12378.04,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31113",
+      "geo_name": "Logan County",
+      "geo_type": "county",
+      "domain": "social_services",
+      "fiscal_year": 2025,
+      "amount_usd": 3763.18,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31113",
+      "geo_name": "Logan County",
+      "geo_type": "county",
+      "domain": "education",
+      "fiscal_year": 2025,
+      "amount_usd": 1976.05,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31113",
+      "geo_name": "Logan County",
+      "geo_type": "county",
+      "domain": "child_family_welfare",
+      "fiscal_year": 2025,
+      "amount_usd": 843.3,
+      "award_count": 1
+    },
+    {
+      "geo_fips": "31113",
+      "geo_name": "Logan County",
+      "geo_type": "county",
+      "domain": "housing",
+      "fiscal_year": 2025,
+      "amount_usd": 741.03,
       "award_count": 1
     }
   ]
