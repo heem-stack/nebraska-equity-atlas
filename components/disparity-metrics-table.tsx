@@ -4,7 +4,16 @@ import { useMemo, type CSSProperties } from 'react';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { computeGroupDisparities } from '@/lib/disparity-metrics';
 import { getRaceLabel } from '@/lib/canonical/race';
+import { GlossaryTerm } from '@/components/glossary-term';
 import { Star } from 'lucide-react';
+
+const COLUMN_GLOSSARY_KEYS: Partial<Record<string, string>> = {
+  RR: 'rr',
+  RD: 'rate-diff',
+  'PAR%': 'par',
+  '95% CI': 'ln-rr',
+  Sig: 'bh-fdr',
+};
 
 /** Minimal subset of PivotRow fields needed here — avoids a cross-file type export. */
 export interface DisparityRowInput {
@@ -174,21 +183,30 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
           <thead>
             <tr style={{ backgroundColor: '#1b2a4a', color: '#FFFFFF' }}>
               {(['Race Group', 'Rate', 'NE Avg', 'RR', 'RD', 'PAR%', '95% CI', 'Sig'] as const).map(
-                col => (
-                  <th
-                    key={col}
-                    style={{
-                      padding: '0.5rem 0.75rem',
-                      textAlign: col === 'Race Group' ? 'left' : 'right',
-                      fontWeight: 700,
-                      whiteSpace: 'nowrap',
-                      fontSize: '0.75rem',
-                      letterSpacing: '0.02em',
-                    }}
-                  >
-                    {col}
-                  </th>
-                ),
+                col => {
+                  const glossaryKey = COLUMN_GLOSSARY_KEYS[col];
+                  return (
+                    <th
+                      key={col}
+                      style={{
+                        padding: '0.5rem 0.75rem',
+                        textAlign: col === 'Race Group' ? 'left' : 'right',
+                        fontWeight: 700,
+                        whiteSpace: 'nowrap',
+                        fontSize: '0.75rem',
+                        letterSpacing: '0.02em',
+                      }}
+                    >
+                      {glossaryKey ? (
+                        <GlossaryTerm glossaryKey={glossaryKey} style={{ color: 'inherit' }}>
+                          <span style={{ color: '#fff' }}>{col}</span>
+                        </GlossaryTerm>
+                      ) : (
+                        col
+                      )}
+                    </th>
+                  );
+                },
               )}
             </tr>
           </thead>

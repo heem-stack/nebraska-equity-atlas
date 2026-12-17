@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { fetchData } from '@/lib/fetch-data';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 interface ReiEntry {
   geo_id: string;
@@ -72,37 +73,39 @@ export default function ReiScoreBadge({ geo, hideIfNoMatch = true }: Props) {
   const tier = reiTier(rei);
 
   return (
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.375rem',
-        fontSize: '0.8125rem',
-        lineHeight: 1,
-        padding: '0.3125rem 0.625rem',
-        borderRadius: '1rem',
-        border: `1.5px solid ${color}`,
-        backgroundColor: `${color}18`,
-        color: '#1B1B1B',
-        verticalAlign: 'middle',
-        whiteSpace: 'nowrap',
-      }}
-      title={`REI-NE: ${Math.round(rei)} / 100 — ${tier}. Higher score = less racial disparity. 100 = perfect parity.`}
-      aria-label={`Racial Equity Index: ${Math.round(rei)} out of 100 — ${tier}`}
-    >
+    <GlossaryTerm glossaryKey="rei">
       <span
         style={{
-          display: 'inline-block',
-          width: 8,
-          height: 8,
-          borderRadius: '50%',
-          backgroundColor: color,
-          flexShrink: 0,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '0.375rem',
+          fontSize: '0.8125rem',
+          lineHeight: 1,
+          padding: '0.3125rem 0.625rem',
+          borderRadius: '1rem',
+          border: `1.5px solid ${color}`,
+          backgroundColor: `${color}18`,
+          color: '#1B1B1B',
+          verticalAlign: 'middle',
+          whiteSpace: 'nowrap',
         }}
-        aria-hidden
-      />
-      <span style={{ fontWeight: 700, color }}>REI {Math.round(rei)}</span>
-      <span style={{ color: '#71767a', fontSize: '0.75rem' }}>· {tier}</span>
-    </span>
+        title={`REI-NE: ${Math.round(rei)} / 100 — ${tier}. Higher score = less racial disparity. 100 = perfect parity.`}
+        aria-label={`Racial Equity Index: ${Math.round(rei)} out of 100 — ${tier}`}
+      >
+        <span
+          style={{
+            display: 'inline-block',
+            width: 8,
+            height: 8,
+            borderRadius: '50%',
+            backgroundColor: color,
+            flexShrink: 0,
+          }}
+          aria-hidden
+        />
+        <span style={{ fontWeight: 700, color }}>REI {Math.round(rei)}</span>
+        <span style={{ color: '#71767a', fontSize: '0.75rem' }}>· {tier}</span>
+      </span>
+    </GlossaryTerm>
   );
 }

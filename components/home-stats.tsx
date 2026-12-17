@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { getDomainCatalog } from '@/lib/canonical/domains';
+import { GlossaryTerm } from '@/components/glossary-term';
 import { RACE_LABELS } from '@/lib/canonical/race';
 
 // 'zcta' is excluded: lib/canonical/domains.ts's own docstring flags it as not a real
@@ -160,7 +161,7 @@ function RaceBarChart({ indicator }: { indicator: HeadlineIndicator }) {
         );
       })}
       <div style={{ fontSize: '0.68rem', color: '#71767a', marginTop: '0.3rem' }}>
-        × = ratio vs NE State Avg{indicator.vintage ? ` · ${indicator.vintage}` : ''}
+        × = <GlossaryTerm glossaryKey="rr">ratio</GlossaryTerm> vs NE State Avg{indicator.vintage ? ` · ${indicator.vintage}` : ''}
       </div>
     </div>
   );
@@ -310,9 +311,13 @@ export default function HomeStats() {
 
         return (
           <>
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.75rem', color: '#3d4551' }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.25rem', color: '#3d4551' }}>
               Top Statewide Racial Equity Gaps
             </h3>
+            <p style={{ fontSize: '0.8rem', color: '#71767a', marginBottom: '0.75rem' }}>
+              For each indicator, the race/ethnicity group furthest from the Nebraska state average, ranked by
+              how far its Ratio is from 1.0 in either direction.
+            </p>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
                 <thead>
@@ -321,7 +326,9 @@ export default function HomeStats() {
                     <th style={{ textAlign: 'left', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Highest Disparity Group</th>
                     <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Rate</th>
                     <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>NE Avg</th>
-                    <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>Ratio</th>
+                    <th style={{ textAlign: 'right', padding: '0.5rem 0.75rem', fontWeight: 600 }}>
+                      <GlossaryTerm glossaryKey="rr">Ratio</GlossaryTerm>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>

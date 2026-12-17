@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from 'react';
 import { fetchData } from '@/lib/fetch-data';
+import { GlossaryTerm, GlossaryIcon } from '@/components/glossary-term';
 
 interface ReiEntry {
   geo_id: string;
@@ -181,7 +182,9 @@ export default function ReiScoreCard({ geo }: Props) {
 
   return (
     <div style={panelSt}>
-      <div style={headerSt}>REI-NE — Race Equity Index for Nebraska</div>
+      <div style={headerSt}>
+        <GlossaryTerm glossaryKey="rei">REI-NE — Race Equity Index for Nebraska</GlossaryTerm>
+      </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
 
@@ -194,11 +197,10 @@ export default function ReiScoreCard({ geo }: Props) {
           <div style={{ fontSize: '0.625rem', color: '#71767a', marginTop: '0.25rem' }}>
             100 = perfect equity · {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''}
           </div>
-          <div
-            title={`REI score calculated from ${entry.n_domains} domains with race-stratified data (Economics, Education, Housing, Social Justice where available)`}
-            style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.1rem', cursor: 'help' }}
-          >
-            REI from {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''} with race data ⓘ
+          <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.2rem' }}>
+            REI from {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''} with race data
+            (Economics, Education, Housing, Social Justice where available)
+            <GlossaryIcon glossaryKey="rei" />
           </div>
         </div>
 

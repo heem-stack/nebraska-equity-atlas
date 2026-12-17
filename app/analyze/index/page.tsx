@@ -4,6 +4,7 @@ import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import Breadcrumb from '@/components/breadcrumb';
 import EquityIndexBarChart from '@/components/equity-index-bar-chart';
 import DomainRadarChart from '@/components/domain-radar-chart';
+import { GlossaryTerm } from '@/components/glossary-term';
 import { computeEquityIndex, NON_REF_RACES, RACE_DISPLAY_NAMES } from '@/lib/equity-index';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
@@ -104,7 +105,7 @@ export default function EquityIndexPage() {
             }}
           >
             <div style={{ fontSize: 12, color: '#71767a', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Composite Parity Score
+              <GlossaryTerm glossaryKey="analyze-parity-score">Composite Parity Score</GlossaryTerm>
             </div>
             <div
               style={{
@@ -127,13 +128,17 @@ export default function EquityIndexPage() {
         </div>
 
         {/* Domain score table */}
-        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Domain Summary — Parity Score by Race</h2>
+        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>
+          Domain Summary — <GlossaryTerm glossaryKey="analyze-parity-score">Parity Score</GlossaryTerm> by Race
+        </h2>
         <div style={{ overflowX: 'auto', marginBottom: '2rem' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
               <tr style={{ borderBottom: '2px solid #dfe1e2' }}>
                 <th style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>Domain</th>
-                <th style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>Overall</th>
+                <th style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>
+                  <GlossaryTerm glossaryKey="analyze-parity-score">Overall</GlossaryTerm>
+                </th>
                 {NON_REF_RACES.map((race) => (
                   <th key={race} style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>
                     {RACE_DISPLAY_NAMES[race]}
@@ -189,7 +194,9 @@ export default function EquityIndexPage() {
         </div>
 
         {/* Top 30 worst indicators */}
-        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>Worst Disparities — All Indicators</h2>
+        <h2 style={{ marginBottom: '0.75rem', fontSize: '1.1rem' }}>
+          Worst Disparities — All Indicators (by <GlossaryTerm glossaryKey="analyze-parity-score">Parity Score</GlossaryTerm>)
+        </h2>
         <EquityIndexBarChart indicators={result.rankedIndicators} maxItems={30} />
       </div>
     </main>
