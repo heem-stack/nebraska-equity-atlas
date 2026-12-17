@@ -128,8 +128,8 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'equity-gap-ratio',
     term: 'Equity Gap Ratio',
     definition:
-      "Budget's own measure of dispersion: the highest per-capita spending among all 9 racial groups divided by the lowest, for one domain in one fiscal year. Unlike the Rate Ratio, it always compares the widest-apart pair of groups rather than a chosen focal/reference pair, and it is always 1.0 or greater. It is not the same scale as REI or the Rate Ratio — a larger Equity Gap Ratio means a wider spread across groups, not a worse outcome for any one group in particular.",
-    related: ['rr'],
+      "Budget's own measure of dispersion: the highest per-capita spending among all 9 racial groups divided by the lowest, for one domain in one fiscal year. Unlike the Rate Ratio, it always compares the widest-apart pair of groups rather than a chosen focal/reference pair, and it is always 1.0 or greater. It is not the same scale as REI or the Rate Ratio — a larger Equity Gap Ratio means a wider spread across groups, not a worse outcome for any one group in particular. These figures are model-based estimates derived from published disparity research and Nebraska DHHS data, not direct program-by-race expenditure records, and their per-capita basis splits a single statewide population total by ACS race-share percentages — a different, less precise basis than the real county-level Census population used for the page's federal per-capita figures (see \"Least-Served County\").",
+    related: ['rr', 'least-served-county'],
   },
   {
     key: 'contracting-disparity',
@@ -137,6 +137,13 @@ export const GLOSSARY: GlossaryEntry[] = [
     definition:
       "The focal race's share of state contract dollars in a domain divided by the reference race's share, for vendor-owner race rather than program-recipient race. Like the Rate Ratio, a ratio below 1.0 means the focal group's businesses received a smaller share of contract dollars than the reference group's; above 1.0 means a larger share. It measures contracting/procurement equity, a different concept from the Rate Ratio's per-capita program-spending equity, even though both use the same focal÷reference orientation and severity thresholds.",
     related: ['rr'],
+  },
+  {
+    key: 'least-served-county',
+    term: 'Least-Served County',
+    definition:
+      "The Nebraska county with the lowest total federal awards divided by its 2020 Census population — lowest per-capita federal spending, not lowest total spending, and not \"underserved\" in a programmatic or needs-based sense. A small-population county can rank at either extreme (highest or lowest per-capita) based on a single large award, so this stat is sensitive to population size, not just dollars received.",
+    related: ['equity-gap-ratio'],
   },
   {
     key: 'qct',
