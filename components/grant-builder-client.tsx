@@ -183,14 +183,16 @@ function normalizeDataDomain(raw: string): string {
 function getDomainStats(
   homeStats: HomeStats,
   domains: string[],
-  primaryRaceKey: string,
+  primaryRaceKey: string | null,
   comparisonRaceKey: string | null,
 ): EquityGapItem[] {
   // Null means derivePrimaryComparisonRaceKeys() found no valid comparison
   // race (the only selected race is the reference group itself) -- never
   // fabricate a self-comparison; an empty result lets the caller's
-  // insufficient_data path fire honestly instead.
-  if (!domains.length || comparisonRaceKey == null) return [];
+  // insufficient_data path fire honestly instead. primaryRaceKey null means
+  // no Target Population checkbox is selected at all -- see that function's
+  // comment; same honesty guard applies.
+  if (!domains.length || primaryRaceKey == null || comparisonRaceKey == null) return [];
 
   const fromHeadline: EquityGapItem[] = [];
   for (const h of homeStats.headline_indicators ?? []) {
@@ -230,7 +232,19 @@ function getDomainStats(
 // every getDomainStats()/getZctaGaps() call site; factored out so fixing the
 // race-mislabeling bug above didn't mean copying this logic three more times.
 function derivePrimaryComparisonRaceKeys(selectedRaces: readonly string[]): {
-  primaryRaceKey: string;
+  // null means no Target Population checkbox is selected at all -- found
+  // live: unchecking every race (including the default "Nebraska State
+  // Average") left the old logic's primaryRaceKey silently defaulting to
+  // 'black' via its `?? 'black'` fallback, so Top Equity Gaps kept showing
+  // full, confident-looking Black-vs-NE-State-Average rate ratios while the
+  // panel's own "Source:" line showed the literal placeholder
+  // "[Target Population]" -- a direct, user-visible contradiction between
+  // "no population selected" and "here is a specific population's gap data"
+  // (confirmed live on neequityatlas.com/grant-builder, statewide mode).
+  // getDomainStats()/getZctaGaps()/getCountyGaps() already return [] on a
+  // null comparisonRaceKey (see below); extended to do the same here so an
+  // empty selection honestly produces no gaps instead of an undisclosed one.
+  primaryRaceKey: string | null;
   // null means no valid, distinct comparison race exists for this selection
   // -- found live: when the user's only selected race IS the reference
   // group itself ("Nebraska State Average", key 'ne_state_avg'), the old
@@ -245,6 +259,7 @@ function derivePrimaryComparisonRaceKeys(selectedRaces: readonly string[]): {
   // === 0) fires honestly instead of presenting a fabricated-looking gap.
   comparisonRaceKey: string | null;
 } {
+  if (selectedRaces.length === 0) return { primaryRaceKey: null, comparisonRaceKey: null };
   const primaryRaceKey = RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
   const secondRaceKey =
     selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
@@ -581,14 +596,16 @@ function getZctaGaps(
   rows: AllRaceZctaRow[],
   zip: string,
   domains: string[],
-  primaryRaceKey = 'black',
+  primaryRaceKey: string | null = 'black',
   comparisonRaceKey: string | null = 'white',
 ): EquityGapItem[] {
   // Null means derivePrimaryComparisonRaceKeys() found no valid comparison
   // race (the only selected race is the reference group itself) -- never
   // fabricate a self-comparison; an empty result lets the caller's
-  // insufficient_data path fire honestly instead.
-  if (comparisonRaceKey == null) return [];
+  // insufficient_data path fire honestly instead. primaryRaceKey null means
+  // no Target Population checkbox is selected at all -- see that function's
+  // comment; same honesty guard applies.
+  if (primaryRaceKey == null || comparisonRaceKey == null) return [];
   // Normalized via normalizeDataDomain(): this file's acs_homeownership_rate
   // has domain 'housing', never 'housing_infrastructure' (ALL_DOMAINS' key)
   // -- without this, homeownership could never appear in Top Equity Gaps
@@ -670,10 +687,10 @@ function getCountyGaps(
   rows: IndicatorRow[],
   fips: string,
   domains: string[],
-  primaryRaceKey: string,
+  primaryRaceKey: string | null,
   comparisonRaceKey: string | null,
 ): EquityGapItem[] {
-  if (comparisonRaceKey == null) return [];
+  if (primaryRaceKey == null || comparisonRaceKey == null) return [];
   if (!domains.includes(normalizeDataDomain('demographics'))) return [];
 
   const countyRows = rows.filter((r) => r.indicator_id === 'DEM005' && r.geography_id === fips);
