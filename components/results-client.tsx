@@ -356,7 +356,15 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_other.json', domain: 'other' },
   { url: '/data/geo_indicators_economics__employment.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__wages_median.json', domain: 'economics' },
-  { url: '/data/geo_indicators_economics__business_revenue.json', domain: 'economics' },
+  // geo_indicators_economics__business_revenue.json (measure "recperfirm") intentionally
+  // excluded: every (geo, race, year) cell has ~40-50 duplicate rows with wildly different
+  // values and no distinguishing field -- almost certainly a dropped NAICS-sector dimension
+  // from the source Census ABS/SBO extract (confirmed NAICS2017 is a real dimension on that
+  // Census survey; the pipeline that built this file left it out). Rate ratios built from
+  // "whichever duplicate loads first" are not real numbers -- one combination (Douglas/AIAN,
+  // 2012) was showing as the single worst "Critical Gap" on this page from pure load-order
+  // noise. Full fix needs the NAICS dimension recovered at the source; the file still exports
+  // via Downloads for anyone who wants the raw (duplicated) rows, just not ranked here.
   { url: '/data/geo_indicators_economics__job_growth.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__occupational_segregation.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__wages_15_hr_min.json', domain: 'economics' },
