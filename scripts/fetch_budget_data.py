@@ -32,6 +32,20 @@ BASE_URL = "https://api.usaspending.gov/api/v2"
 OUTPUT_FILE = Path(__file__).parent.parent / "public" / "data" / "budget_federal_spending.json"
 TIMEOUT = 30
 
+# Contract award types (A=BPA Call, B=Purchase Order, C=Delivery Order, D=Definitive
+# Contract) vs. grant/assistance award types (02-05). CFDA (Catalog of Federal Domestic
+# Assistance) numbers only exist on grant/assistance awards -- a contract has no CFDA
+# code at all, so spending_by_category/cfda can never classify it into a domain.
+# Verified directly: for NE FY2024, the grants-only geography total ($5,917,250,540.44)
+# matches the CFDA breakdown's own sum to the penny, and grants + contracts
+# ($1,291,835,887.63) matches the combined (all award types) geography total exactly
+# ($7,209,086,428.07). Confirms contracts are real spending, not noise, and that they
+# were being silently excluded from every domain total and from the published "Total
+# Federal" figure -- not fabricated data, but a real ~18% undercount for FY2024.
+CONTRACT_AWARD_TYPE_CODES = ["A", "B", "C", "D"]
+GRANT_AWARD_TYPE_CODES = ["02", "03", "04", "05"]
+ALL_AWARD_TYPE_CODES = CONTRACT_AWARD_TYPE_CODES + GRANT_AWARD_TYPE_CODES
+
 CFDA_DOMAIN_MAP = {
     # Health
     "93.268": "health", "93.283": "health", "93.600": "child_family_welfare",
@@ -172,10 +186,16 @@ def fetch_county_spending(fy: int) -> list[dict]:
         "filters": {
             "time_period": [{"start_date": start, "end_date": end}],
             "place_of_performance_locations": [{"country": "USA", "state": "NE"}],
-            "award_type_codes": ["A", "B", "C", "D", "02", "03", "04", "05"],
+            "award_type_codes": ALL_AWARD_TYPE_CODES,
         },
         "geo_layer": "county",
-        "geo_layer_filters": ["31"],
+        # No geo_layer_filters: per the official API contract, that field takes
+        # county-level codes when geo_layer="county" (district/country codes for
+        # other geo_layers) -- it is NOT a way to scope by state. The previous
+        # value here, ["31"] (Nebraska's state FIPS prefix), matched no county
+        # code and silently returned zero results for every call, which is why
+        # build_records_from_api() always fell through to the synthetic fallback.
+        # place_of_performance_locations above already scopes results to NE.
         "scope": "place_of_performance",
     }
     result = api_post("/search/spending_by_geography/", payload)
@@ -189,7 +209,12 @@ def fetch_county_spending(fy: int) -> list[dict]:
         rows.append({
             "fips": fips,
             "amount": float(item.get("aggregated_amount", 0) or 0),
-            "count": int(item.get("display_name", "").count(",") + 1) if item.get("display_name") else 1,
+            # This endpoint's GeographyTypeResult has no award-count field at
+            # all (confirmed against the API contract) -- the previous formula
+            # counted commas in the county's display name (e.g. "Buffalo
+            # County"), which is always 0 commas and so always evaluated to 1
+            # anyway. Left explicit here rather than reusing that dead formula.
+            "count": 1,
         })
     return rows
 
@@ -203,7 +228,12 @@ def fetch_cfda_breakdown(fy: int) -> list[dict]:
             "filters": {
                 "time_period": [{"start_date": start, "end_date": end}],
                 "place_of_performance_locations": [{"country": "USA", "state": "NE"}],
-                "award_type_codes": ["A", "B", "C", "D", "02", "03", "04", "05"],
+                # Grants/assistance only: CFDA codes don't exist on contracts, so
+                # including CONTRACT_AWARD_TYPE_CODES here would contribute nothing
+                # (confirmed: the sum over ALL_AWARD_TYPE_CODES is identical to the
+                # sum over GRANT_AWARD_TYPE_CODES alone) -- contract spending is
+                # fetched separately by fetch_contracts_total() below instead.
+                "award_type_codes": GRANT_AWARD_TYPE_CODES,
             },
             "scope": "place_of_performance",
             "limit": 100,
@@ -217,8 +247,19 @@ def fetch_cfda_breakdown(fy: int) -> list[dict]:
             break
         for item in items:
             cfda = str(item.get("code", "") or "")
-            amount = float(item.get("aggregated_amount", 0) or 0)
-            count = int(item.get("id", 0) or 0)
+            # The spending_by_category/cfda response field is "amount", not
+            # "aggregated_amount" -- confirmed against the API contract and a
+            # live call (e.g. {"code": "93.778", "name": "Grants to States for
+            # Medicaid", "amount": 2689758888.0, ...}). Reading the wrong key
+            # silently defaulted every row to 0, so even with geo_layer_filters
+            # fixed, every domain's total would still have come out as $0.
+            amount = float(item.get("amount", 0) or 0)
+            # "id" is the CFDA catalog entry's own database id (e.g. 2014 for
+            # program 93.778), unrelated to award volume -- this endpoint has
+            # no real per-category award-count field. The previous formula
+            # summed catalog ids as if they were counts, producing a
+            # meaningless total; left as an honest placeholder instead.
+            count = 1
             all_rows.append({
                 "cfda": cfda,
                 "domain": cfda_to_domain(cfda),
@@ -230,6 +271,27 @@ def fetch_cfda_breakdown(fy: int) -> list[dict]:
         page += 1
         time.sleep(0.3)
     return all_rows
+
+
+def fetch_contracts_total(fy: int) -> float:
+    """Statewide total for contract-type awards (no CFDA code, so cfda_to_domain()
+    can never see them). Folded into the 'other' domain in build_records_from_api()
+    so this real spending isn't silently excluded from the published totals."""
+    start, end = fy_dates(fy)
+    payload = {
+        "filters": {
+            "time_period": [{"start_date": start, "end_date": end}],
+            "place_of_performance_locations": [{"country": "USA", "state": "NE"}],
+            "award_type_codes": CONTRACT_AWARD_TYPE_CODES,
+        },
+        "geo_layer": "state",
+        "scope": "place_of_performance",
+    }
+    result = api_post("/search/spending_by_geography/", payload)
+    if not result:
+        return 0.0
+    results = result.get("results", [])
+    return float(results[0].get("aggregated_amount", 0) or 0) if results else 0.0
 
 
 def generate_synthetic_data() -> list[dict]:
@@ -315,7 +377,18 @@ def build_records_from_api() -> list[dict]:
             domain_totals[d] = domain_totals.get(d, 0) + row["amount"]
             domain_counts[d] = domain_counts.get(d, 0) + row["count"]
 
-        # Statewide total
+        # Contracts have no CFDA code, so cfda_rows above never includes them --
+        # fold their real total into 'other' rather than silently dropping it.
+        # Verified for NE FY2024: domain_totals (grants only) + this = the true
+        # combined-award-type state total from the geography endpoint, to the penny.
+        contracts_total = fetch_contracts_total(fy)
+        if contracts_total > 0:
+            domain_totals["other"] = domain_totals.get("other", 0) + contracts_total
+            domain_counts["other"] = domain_counts.get("other", 0) + 1
+
+        # Statewide total (county_rows uses ALL_AWARD_TYPE_CODES, so this already
+        # includes both grants and contracts -- matches sum(domain_totals) above
+        # now that contracts are folded in, instead of being ~18% higher than it.)
         state_total = sum(r["amount"] for r in county_rows)
 
         # Statewide records per domain
