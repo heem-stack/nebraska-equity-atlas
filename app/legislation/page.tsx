@@ -116,6 +116,15 @@ function toArr(val: string[] | string | null | undefined): string[] {
   return [];
 }
 
+// Matches both bare sentinels ("Not Available", "N/A", "None", "Unknown") and the
+// "Sponsor "-prefixed form LegiScan's federal feed actually uses ("Sponsor Not Available",
+// 403 of 1225 federal bills) -- a prior narrowing of this check (commit 9d9b772) dropped the
+// prefix and let that literal placeholder string leak into the UI as a real sponsor name.
+// Single shared helper so the two call sites below can't drift apart again the same way.
+function isPlaceholderSponsor(sponsor: string): boolean {
+  return /^(sponsor\s+)?(not available|n\/a|none|unknown)$/i.test(sponsor.trim());
+}
+
 function mapNewBill(b: NewBillJson): Bill {
   const rawDomains = toArr(b.equity_domains);
   const domains = (rawDomains.length ? rawDomains : toArr(b.domain_tags))
@@ -130,7 +139,7 @@ function mapNewBill(b: NewBillJson): Bill {
     domains,
     summary: b.description || b.title,
     introduced: b.status_date || b.last_action_date || '',
-    sponsor: (b.sponsor && !/^(not available|n\/a|none|unknown)$/i.test(b.sponsor.trim())) ? b.sponsor : '',
+    sponsor: (b.sponsor && !isPlaceholderSponsor(b.sponsor)) ? b.sponsor : '',
     chamber: b.chamber || '',
     lastAction: b.last_action || '',
     equity_flagged: b.domain_confidence >= 0.8,
@@ -147,7 +156,7 @@ function fetchStateBills(): Bill[] {
   // Build sponsor lookup from enriched current file (adds sponsor to matched bills)
   const sponsorMap = new Map<string, string>();
   for (const b of stateBillsCurrentJson as unknown as NewBillJson[]) {
-    if (b.sponsor && !/^(not available|n\/a|none|unknown)$/i.test(b.sponsor.trim())) {
+    if (b.sponsor && !isPlaceholderSponsor(b.sponsor)) {
       sponsorMap.set(b.bill_id, b.sponsor);
     }
   }
