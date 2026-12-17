@@ -114,6 +114,49 @@ const LABEL_MAP: Record<string, CanonicalRace> = {
   other: 'other',
   poc: 'people_of_color',
   'people of color': 'people_of_color',
+
+  /**
+   * 2026-12-17: downloads-audit live-reproduced a severe bug from this table's gaps — selecting
+   * "White" only on an Economics/trends. indicator returned 0 rows instead of 23, because the
+   * real label 'White (Non-Hispanic)' matched none of the keys above and normalizeRace()
+   * returned undefined, which then matches NO race filter at all (not even "all"). Scanned every
+   * unresolved raw raceth_label/race_label string across every wired domain file (Economics,
+   * Health, Housing, Social Justice, Criminal Justice, Demographics) — up to 89% of rows in some
+   * domains were silently excluded from every non-default race selection this way. These are the
+   * slash-joined / parenthetical / comma-variant / "and"-joined spellings found, each confirmed
+   * to mean one of the existing CanonicalRace values (not a new judgment call).
+   *
+   * Deliberately NOT added here (need a human/provenance decision, not a table entry):
+   * sex-combined labels ('Black - Female', 'White Male', etc. — conflate race with sex),
+   * 'All Students' (not a race label), 'Minority' (Housing, 27 rows — ambiguous whether it means
+   * people_of_color or something narrower), and the bare code '07' (Social Justice, 32 rows —
+   * CODE_MAP above only defines 01-06; no codebook reference to confirm what 07 represents).
+   */
+  'american indian and alaska native': 'aian',
+  'native hawaiian and other pacific islander': 'nhpi',
+  'white (non-hispanic)': 'white',
+  'white nh': 'white',
+  'american indian or alaska native': 'aian',
+  'white, non-hispanic': 'white',
+  'black/african american': 'black',
+  'hispanic/latino': 'hispanic',
+  'american indian/alaska native': 'aian',
+  'native hawaiian/pacific islander': 'nhpi',
+  'black, non-hispanic': 'black',
+  'asian, non-hispanic': 'asian',
+  'american indian or alaskan native, non-hispanic': 'aian',
+  'native hawaiian or pacific islander, non-hispanic': 'nhpi',
+  'multiracial, non-hispanic': 'multiracial',
+  'ne state avg': 'all',
+  'black nh': 'black',
+  'white non-hispanic': 'white',
+  'american indian, alaska native, or indigenous': 'aian',
+  'asian or asian american': 'asian',
+  'black, african american, or african': 'black',
+  'hispanic/latina/e/o only': 'hispanic',
+  'total / all races': 'all',
+  'other / multiracial': 'multiracial',
+  unknown: 'other',
 };
 
 /**
