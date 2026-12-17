@@ -32,7 +32,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'rate-diff',
     term: 'RD (Rate Difference)',
     definition:
-      "The absolute difference between a racial/ethnic group's rate and the reference population's rate (NE State Average by default), in the same units as the indicator (percentage points, dollars, per-100,000, etc.). Unlike the Rate Ratio, which measures relative disparity, RD measures the raw size of the gap. A positive RD means the group's rate is higher than the reference; a negative RD means lower.",
+      "The absolute difference between a racial/ethnic group's rate and the reference population's rate (NE State Average by default), in the same units as the indicator (percentage points, dollars, per-100,000, etc.) — each value on this page is labeled with that unit (pts, $, per 100k) so it's clear at a glance. Unlike the Rate Ratio, which measures relative disparity and is comparable across indicators, RD measures the raw size of the gap and should only be compared within the same indicator: a $68,000 income gap and a 2-point uninsured-rate gap are not on the same scale. A positive RD means the group's rate is higher than the reference; a negative RD means lower.",
     related: ['rr', 'par'],
   },
   {

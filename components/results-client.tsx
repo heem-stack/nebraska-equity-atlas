@@ -751,6 +751,40 @@ function inferUnit(measure: string, indicatorId: string): string {
     return 'percent_0_100';
   }
 
+  /**
+   * 2026-12-17: '_pct'-SUFFIXED measures (e.g. 'poverty_rate_pct', 'homeownership_pct',
+   * 'recidivism_pct', 'snap_households_pct', 'employment_share_pct') were previously falling
+   * through to the 'count' default below — none of the four prefix patterns above match an
+   * all-lowercase name like "poverty_rate_pct" (no uppercase letter, no leading p/pct_/p_).
+   * Found while wiring real units onto the Results page's Rate Diff column: poverty_rate_pct's
+   * Rate Diff was showing with no unit tag at all. Verified against every '_pct'-suffixed
+   * measure name actually present in public/data/*.json (33 distinct): all but one sample in a
+   * genuine 0–100 percent range. The one exception, 'mobility_pct' (school-mobility data,
+   * nea_demographics_school_mobility_2024), ranges up to 1500 — a real mislabeling upstream in
+   * that one dataset, not a percent at all — so it's excluded here rather than tagged wrong;
+   * flagged to pipeline-audit as its own fix.
+   */
+  if (/_pct$/i.test(m) && m !== 'mobility_pct') {
+    return 'percent_0_100';
+  }
+
+  /**
+   * 2026-12-17: many rows ship NO 'measure' field at all (raw.measure is absent, so mapRaw()
+   * sets it to undefined and m above is '') — the percent/dollar/count signal then has to come
+   * from indicator_id instead. The exact row the user flagged (health_insurance.pct_uninsured_zcta,
+   * ZCTA 68008, Black=90.2 vs all=3.73, Rate Diff +86.47) is one of these: no 'measure' field,
+   * but 'pct_' sits right in the id. Verified against every indicator_id containing "pct"
+   * across public/data/*.json among rows with no 'measure' field (9 distinct ids): all 7 using
+   * 'pct_' or ending '_pct' are genuine 0–100 percentages; the 2 that aren't
+   * ('nea.poverty_deep_150pct', 'nea.working_poor_rate_150pct') don't match either pattern,
+   * since their "150pct" has no underscore next to "pct" — it names a 150%-of-poverty-line
+   * threshold, not the value's own unit, and those rows' actual values are 0–1 proportions, not
+   * 0–100 percentages, so they correctly fall through to a different unit below.
+   */
+  if (/pct_/.test(id) || /_pct$/.test(id)) {
+    return 'percent_0_100';
+  }
+
   // Counts: measure starts with n + upper/digit, n_, race_n_
   if (/^n[A-Z0-9]/.test(m) || /^n_/.test(m) || /^race_n_/i.test(m)) {
     return 'count';
@@ -790,6 +824,33 @@ function fmt(n: number | null | undefined): string {
     return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
   if (Math.abs(n) >= 100) return n.toFixed(1);
   return n.toFixed(2);
+}
+
+/**
+ * 2026-12-17: Rate Diff is a raw, unstandardized difference in the indicator's own unit
+ * (dollars, percentage points, per-100,000, etc.) — unlike Rate Ratio, it is NOT comparable
+ * across indicators that measure different things. A user flagged exactly this confusion:
+ * a "+68,092" income gap sitting next to a "+86.47" uninsured-rate gap looks like the income
+ * gap is 800x worse, when the two numbers aren't even in the same unit. Tagging every Rate
+ * Diff value with its unit, inline, means the table no longer needs a read-the-footnote step
+ * to avoid that misreading. Reuses inferUnit() (STAT-BUG-1, above) so this always agrees with
+ * the same unit-dimension logic the rest of the page already uses for unit-mixing guards.
+ */
+function formatRateDiffWithUnit(value: number, unit: string): string {
+  const sign = value >= 0 ? '+' : '';
+  switch (unit) {
+    case 'usd':
+      return `${sign}$${Math.round(value).toLocaleString('en-US')}`;
+    case 'percent_0_100':
+      return `${sign}${value.toFixed(2)} pts`;
+    case 'rate_per_100k':
+      return `${sign}${fmt(value)} per 100k`;
+    case 'index':
+      return `${sign}${fmt(value)} idx`;
+    case 'count':
+    default:
+      return `${sign}${fmt(value)}`;
+  }
 }
 
 function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
@@ -1586,10 +1647,13 @@ function ResultsTable({
               <td style={tdNum}>
                 {row.rateRatio != null ? row.rateRatio.toFixed(2) : '—'}
               </td>
-              {/* Rate Difference = focal race (raceA) − reference race (raceB) */}
+              {/* Rate Difference = focal race (raceA) − reference race (raceB), tagged with its
+                  unit (dollars, percentage points, per-100k, etc.) so it's never misread as
+                  directly comparable to another indicator's Rate Diff — see
+                  formatRateDiffWithUnit() above. */}
               <td style={tdNum}>
                 {row.blackValue != null && row.whiteValue != null && !row.blackSuppressed && !row.whiteSuppressed
-                  ? `${row.blackValue - row.whiteValue >= 0 ? '+' : ''}${fmt(row.blackValue - row.whiteValue)}`
+                  ? formatRateDiffWithUnit(row.blackValue - row.whiteValue, inferUnit(row.measure, row.indicator_id))
                   : '—'}
               </td>
               {/* 2026-12-16: genuine Levin's Population Attributable Risk, not Excess Fraction
@@ -2094,7 +2158,10 @@ function DisparityMetricsPanel({
               const parShare = populationShareByRace?.[race] ?? null;
               const parVal = parRR > 1 ? computePAR(parRR, parShare) : null;
               const par = parVal != null ? `${parVal.toFixed(1)}%` : '—';
-              const rdStr = `${rateDiff >= 0 ? '+' : ''}${rateDiff.toFixed(2)}`;
+              // 2026-12-17: tag Rate Diff with its unit — see formatRateDiffWithUnit() above —
+              // so a dollar gap and a percentage-point gap are never misread as the same scale.
+              const rdUnit = inferUnit(row.measure, row.indicator_id);
+              const rdStr = formatRateDiffWithUnit(rateDiff, rdUnit);
               // Use the row's own indexOfDisparity (the shared AHRQ-method computeIndexOfDisparity()
               // call in pivotRows()) rather than a locally recomputed value, so this panel and the
               // main table never disagree on what "IoD" means for the same row.
