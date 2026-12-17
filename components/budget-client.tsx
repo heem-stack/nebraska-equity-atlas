@@ -128,8 +128,18 @@ const DOMAIN_COLORS: Record<string, string> = {
   other:                '#7f8c8d',
 };
 
-const MIN_YEAR = 2015;
+// 2015 was an arbitrary leftover from the old synthetic federal dataset, not
+// a real limit -- USASpending.gov's search API serves real data back to
+// FY2008 (its own hard floor: a FY2007 query is rejected outright), and
+// fetch_budget_data.py now pulls that full range. State appropriations and
+// contracting remain modeled/illustrative data (see their own disclosures)
+// with no real source to extend to, so STATE_DATA_MIN_YEAR stays at their
+// existing window; selecting an earlier year on State or Combined source
+// shows real federal data for the gap, with state/contracting sections
+// empty for those years via the UI's existing "No data" states.
+const MIN_YEAR = 2008;
 const MAX_YEAR = 2024;
+const STATE_DATA_MIN_YEAR = 2015;
 const ALL_YEARS = Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i);
 
 // Nebraska county populations (2020 Census) — [name, population]
@@ -828,6 +838,11 @@ export default function BudgetClient() {
             <input type="range" min={MIN_YEAR} max={MAX_YEAR} value={yearMax}
               onChange={e => setYearMax(Math.max(+e.target.value, yearMin))} style={{ width: 90 }} />
           </div>
+          {yearMin < STATE_DATA_MIN_YEAR && source !== 'federal' && (
+            <p style={{ fontSize: 10, color: '#9ca3af', margin: '4px 0 0' }}>
+              State appropriations and contracting data start at FY{STATE_DATA_MIN_YEAR}; federal spending covers the full range shown.
+            </p>
+          )}
         </div>
 
         {/* Domain filter */}

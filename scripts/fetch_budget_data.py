@@ -93,7 +93,15 @@ DOMAIN_LABELS = {
     "other": "Other",
 }
 
-FISCAL_YEARS = list(range(2015, 2025))
+# USASpending.gov's search endpoints refuse any start_date before 2007-10-01
+# (confirmed: a FY2007 query -- start 2006-10-01 -- returns HTTP 422
+# "start_date falls before the earliest available search date of 2007-10-01";
+# FY2008 -- start 2007-10-01 exactly -- succeeds with real data). FY2015 was
+# never a real limit of the API; it was inherited from the old synthetic
+# dataset's arbitrary 10-year window. Real data is available back to FY2008,
+# so FISCAL_YEARS now covers the full real range instead of leaving 7 years
+# of genuinely available USASpending.gov data unused.
+FISCAL_YEARS = list(range(2008, 2025))
 
 # Nebraska county populations (2020 Census)
 NE_COUNTY_POPS = {
