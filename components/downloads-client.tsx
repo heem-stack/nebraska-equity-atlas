@@ -315,19 +315,25 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
       return 'criminal_justice';
     }
   }
-  // 2026-12-17: forkB_economic.json was REMOVED from domainFiles shortly after being added --
-  // downloads-audit found it (and forkA/C/D/E) is a near-exact duplicate of an already-wired
-  // sibling file (geo_indicators_staging_economic.json), confirmed byte-for-byte identical on
-  // nea.unemployment_rate; wiring both caused every forkA-E indicator to export 2-5x duplicated
-  // rows. The override below now targets the surviving staging_economic.json file instead, so
-  // its nea.neighborhood_poverty_exposure rows still land in 'housing' (a neighborhood-context
-  // measure, not an income-level one) rather than the file-level 'economics' default -- same
-  // reasoning as before, just pointed at the file that's actually still fetched. The same id
-  // also appears in fork3_neighborhood_city_rows.json (wired entirely under 'housing', no
-  // staging-file collision found for that one), so both files' rows for this one id land
-  // together, matching the catalog's single 53-row entry rather than splitting 32/21.
-  if (file === '/data/geo_indicators_staging_economic.json' && indicatorId === 'nea.neighborhood_poverty_exposure') {
-    return 'housing';
+  // 2026-12-17: geo_indicators_staging_economic.json is wired under BOTH 'economics' and
+  // 'housing' in domainFiles -- its nea.neighborhood_poverty_exposure rows belong in 'housing'
+  // (a neighborhood-context measure, not an income-level one; the same id also appears in
+  // fork3_neighborhood_city_rows.json, wired entirely under 'housing', so both files' rows for
+  // this one id land together, matching the catalog's single 53-row entry rather than splitting
+  // 32/21), while every other id in the file (nea.unemployment_rate, wages, poverty rates, etc.)
+  // belongs in 'economics'.
+  //
+  // downloads-audit caught a real regression in an earlier version of this fix: wiring the file
+  // into domainFiles.housing (needed so the Housing export actually fetches it at all -- without
+  // that, the override below was dead code and the 32 rows were unreachable under any domain)
+  // made buildFileToDomain()'s single file->domain map ambiguous for this file, since a plain
+  // object can only remember the LAST domain written for a given key -- 'housing' comes after
+  // 'economics' in domainFiles' own key order, so the generic fileToDomain[file] fallback below
+  // would have silently reclassified every OTHER id in this file (unemployment, wages, poverty)
+  // as 'housing' too, removing them from Economics exports. Returning an explicit domain for
+  // every id in this file (never falling through to fileToDomain for it) avoids that.
+  if (file === '/data/geo_indicators_staging_economic.json') {
+    return indicatorId === 'nea.neighborhood_poverty_exposure' ? 'housing' : 'economics';
   }
   // 2026-12-17: geo_city_data.json is wired under 6 different domains (education, demographics,
   // housing, economics, health, social_justice) since its 36 ids genuinely span all 6 -- a

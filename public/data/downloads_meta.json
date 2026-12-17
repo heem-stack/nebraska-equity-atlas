@@ -6720,7 +6720,8 @@
       "/data/geo_indicators_housing_expanded.json",
       "/data/geo_indicators_staging_housing.json",
       "/data/pipeline_staging/fork3_neighborhood_city_rows.json",
-      "/data/geo_city_data.json"
+      "/data/geo_city_data.json",
+      "/data/geo_indicators_staging_economic.json"
     ],
     "zcta": [
       "/data/geo_indicators_zcta.json",
