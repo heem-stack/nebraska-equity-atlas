@@ -1933,6 +1933,10 @@ function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
             <EquityBadge ratio={item.ratio} gapTier={item.gapTier} />
             <span style={{ fontSize: '0.75rem', color: '#565C65' }}>
               {DOMAIN_LABELS[item.row.domain] ?? item.row.domain}
+              {/* 2026-12-17: same year-disambiguation fix as DisparityMetricsPanel above — this
+                  panel is exactly where the user spotted two different-looking "Median Household
+                  Income" rows with no way to tell they're different years/sources. */}
+              {item.row.year > 0 ? ` · ${item.row.year}` : ''}
             </span>
           </div>
         </div>
@@ -2066,12 +2070,15 @@ function DisparityMetricsPanel({
             <tr style={{ backgroundColor: '#DFE1E2' }}>
               <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Indicator</th>
               <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Race Group</th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Ratio</th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>Rate Diff</th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>PAR%</th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>IoD</th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}>95% CI</th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}>Sig.</th>
+              {/* 2026-12-17: this table never had GlossaryTerm tooltips, unlike the main pivot
+                  table below — user-reported gap (terse one-line footnote only, no per-column
+                  help). Reuses the same glossary keys/wiring the main table already uses. */}
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="rr">Rate Ratio</GlossaryTerm></th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="rate-diff">Rate Diff</GlossaryTerm></th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="par">PAR%</GlossaryTerm></th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="index-of-disparity">IoD</GlossaryTerm></th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="ln-rr">95% CI</GlossaryTerm></th>
+              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="bh-fdr">Sig.</GlossaryTerm></th>
             </tr>
           </thead>
           <tbody>
@@ -2112,8 +2119,15 @@ function DisparityMetricsPanel({
                 >
                   <td style={{ padding: '0.5rem 1rem' }}>
                     <span style={{ fontWeight: 500 }}>{row.displayLabel}</span>
+                    {/* 2026-12-17: year added — this panel showed near-identical-looking rows
+                        for two genuinely distinct indicators (different ACS vintage/source) with
+                        no way to tell them apart here, unlike the main pivot table below, which
+                        already shows year under the indicator name. User-reported confusion
+                        between "Median Household Income" (2022) and "Median Household Income by
+                        Race" (2023) on the same ZIP page — both real, not a duplicate-id bug. */}
                     <span style={{ display: 'block', fontSize: '0.6875rem', color: '#565C65' }}>
                       {DOMAIN_LABELS[row.domain] ?? row.domain}
+                      {row.year > 0 ? ` · ${row.year}` : ''}
                     </span>
                   </td>
                   <td style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap' }}>
@@ -2761,6 +2775,65 @@ export default function ResultsClient({
         >
           <strong>ZIP/ZCTA data quality note:</strong> American Community Survey (ACS) estimates at the ZIP code level have smaller sample sizes than county or state data. For race/ethnic groups with small local populations — especially AIAN, NHPI, and other smaller groups — estimates may have high margins of error, display extreme values (e.g., 0% or 100%), or be fully absent. Use ZIP-level comparisons with caution and consider county-level data for more reliable estimates.
         </div>
+      )}
+
+      {/* ── 2026-12-17: plain-language disparity explainer ──
+          User-reported, screenshot-driven: a page showing Health Insurance IoD=780.0 next to
+          Economics IoD=17.3 (a ~45x scale gap on the same page, same formula) with only the
+          terse "IoD = mean |RR−mean| ×100" footnote below. Root-caused both flagged numbers
+          against the real ACS source data for this exact page (ZIP 68008): Health Insurance's
+          780.0 is driven by a Black uninsured-rate estimate of 90.2% against a reference of
+          3.73%, for a race subgroup of only ~83 people in this ZCTA — correctly computed from a
+          statistically volatile small-sample input, not a computation bug (same root cause the
+          page's own ZIP/ZCTA note already warns about generically; this box makes the mechanism
+          concrete). This explainer is Results-page-specific (what these particular columns mean
+          given the data actually on screen), not a sitewide glossary rewrite — coordinate with
+          interpretability-audit before duplicating broader glossary work. */}
+      {reiDomainScores.length > 0 && (
+        <details style={{ marginBottom: '1rem', border: '1px solid #99C9E8', borderRadius: '4px', backgroundColor: '#EFF6FB' }}>
+          <summary style={{ cursor: 'pointer', padding: '0.625rem 1rem', fontWeight: 700, fontSize: '0.8125rem', color: '#162E51' }}>
+            How to read the disparity numbers on this page
+          </summary>
+          <div style={{ padding: '0 1rem 0.875rem', fontSize: '0.8125rem', color: '#3D4551', lineHeight: 1.5 }}>
+            <p style={{ margin: '0 0 0.5rem' }}>
+              <strong>Rate Ratio</strong> compares one race group&rsquo;s rate to the NE State Average for that
+              one indicator (2.0× = twice the state average; 0.5× = half). Whether a <em>high</em> ratio is the
+              bad outcome depends on the indicator — high is bad for something like poverty or unemployment,
+              but a <em>low</em> ratio (under 1×) is the bad outcome for something like homeownership or income.
+              The colored badges (Critical / Moderate / Low / Inverse) only describe how far the ratio is from
+              1.0× — Critical is over 2×, Moderate is 1.5&ndash;2×, Low is 0.9&ndash;1.5× (close to the state
+              average), Inverse is under 0.9×. They do not judge whether that direction is good or bad for this
+              particular indicator — check that yourself before reading a badge as a bad result.
+            </p>
+            <p style={{ margin: '0 0 0.5rem' }}>
+              <strong>Index of Disparity (IoD)</strong> summarizes how spread out <em>all</em> the race groups&rsquo;
+              rates are for one indicator, as a percentage of the state average — it is not a 0&ndash;100 score,
+              so it can run well past 100. An IoD of 20 means groups typically differ from the state average by
+              about a fifth; an IoD of 780 means they differ by nearly eight times the state average. Two
+              domains on this same page can land on very different IoD scales (17 vs. 780, for example) simply
+              because one domain&rsquo;s underlying values are more extreme, not because the math is
+              inconsistent between them — and the &ldquo;Disparity by Domain&rdquo; cards below use High /
+              Moderate / Low labels of their own (above/below 25 and 10), a different cutoff scheme from the
+              per-indicator badges above, so the same word can mean a different threshold in each place.
+            </p>
+            <p style={{ margin: '0 0 0.5rem' }}>
+              <strong>Both IoD and Rate Ratio are sensitive to small sample sizes</strong>, especially at the ZIP
+              code level: a result built from only a few dozen or a few hundred people in one race group can
+              swing to an extreme value from ordinary survey sampling noise alone, not because a real disparity
+              that large exists. A domain with very few indicators and a small subgroup population can show a
+              far higher IoD than a domain with many, more stable indicators — that is a sample-size effect, see
+              the ZIP/ZCTA data quality note above, not a sign that one domain&rsquo;s calculation is broken.
+            </p>
+            <p style={{ margin: 0 }}>
+              <strong>PAR%</strong> estimates how much of a gap could theoretically close if the group&rsquo;s
+              rate matched the state average; it only shows when the group is worse off in that indicator&rsquo;s
+              own direction. <strong>95% CI</strong> is an approximate confidence range around the Rate Ratio, and
+              <strong> Sig.</strong> marks results that passed a statistical correction for testing many
+              comparisons at once — neither one accounts for the small-sample issue above, so a wide, uncertain
+              estimate can still be marked statistically significant.
+            </p>
+          </div>
+        </details>
       )}
 
       {/* ── R4: REI-NE Domain Score Card ── */}
