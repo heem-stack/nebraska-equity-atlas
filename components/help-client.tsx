@@ -167,23 +167,23 @@ const GLOSSARY_TERMS: GlossaryItem[] = [
     definition:
       'A standardized equity indicator tracked consistently across geographies and race/ethnicity groups in the Nebraska Equity Atlas. Canonical indicators are drawn from authoritative federal and state data sources (ACS, BLS, NDE, BJS) and are used as the primary evidence base for equity analysis, grant writing, and legislative reporting.',
   },
-  // Appended from the shared glossary module (lib/glossary.ts) — only the terms not
-  // already hand-written above (REI and RR are covered by their own entries here).
-  ...GLOSSARY.filter((e) =>
-    [
-      'rate-diff',
-      'par',
-      'index-of-disparity',
-      'bgv',
-      'ln-rr',
-      'bh-fdr',
-      'black-white-gap',
-      'zcta',
-      'sobn',
-      'suppressed',
-      'moe',
-    ].includes(e.key)
-  ).map((e) => ({ key: e.key, term: e.term, definition: e.definition, related: e.related })),
+  // Appended from the shared glossary module (lib/glossary.ts) — every entry
+  // except the ones already hand-written above under their own wording
+  // (REI, RR, and HP2030 Benchmark). This used to be an allowlist of specific
+  // keys to include, which meant every new lib/glossary.ts entry (added across
+  // many later rounds of work — equity-gap-ratio, contracting-disparity,
+  // least-served-county, mbe, qct/lihtc/sdoh/cdbg/lmi/voca/wioa, bprs/pearl,
+  // equity-flagged/equity-keyword, par-chart, mapd, analyze-parity-score,
+  // evidence-based-estimate, linguistic-isolation, and whatever comes after
+  // this comment) silently never appeared here, even though every inline
+  // GlossaryTerm popover site-wide links its "Full glossary →" button to this
+  // page promising the term is covered. Switched to an exclude-list of the
+  // only keys genuinely duplicated by hand above, so a future addition to
+  // lib/glossary.ts shows up automatically instead of needing this file
+  // updated in lockstep.
+  ...GLOSSARY.filter((e) => !['rei', 'rr', 'hp2030'].includes(e.key)).map((e) => ({
+    key: e.key, term: e.term, definition: e.definition, related: e.related,
+  })),
 ];
 
 interface HelpClientProps {
