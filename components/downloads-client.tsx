@@ -488,7 +488,13 @@ export default function DownloadsClient() {
     const geoIdParam = params.get('geo_id');
     const domainParam = params.get('domain');
     const raceParam = params.get('race_groups');
-    if (geo && ['state', 'county', 'zip', 'qct', 'city'].includes(geo)) {
+    // 2026-12-17: this whitelist was missing the 5 geo levels 9da0d93 added to the dropdown/
+    // export logic (us, cbsa, county_subdivision, school, district) -- found live: navigating to
+    // ?geo=school&domain=education loaded with Geography silently reset to "State (Nebraska)",
+    // and the URL-sync effect below then rewrote the address bar to strip geo=school entirely,
+    // with no warning. Anyone who bookmarked, shared, or reloaded a Downloads link filtered to
+    // one of these 5 levels lost that filter silently.
+    if (geo && ['state', 'county', 'zip', 'qct', 'city', 'us', 'cbsa', 'county_subdivision', 'school', 'district'].includes(geo)) {
       setGeoFilter(geo as GeoFilterOption);
     }
     if (geoIdParam) setGeoId(geoIdParam);
@@ -709,7 +715,18 @@ export default function DownloadsClient() {
         ).join('');
         const html = `<!DOCTYPE html><html><head><title>Nebraska Equity Atlas${suffix}</title><style>body{font-family:sans-serif;font-size:10px;margin:16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:3px 5px;text-align:left}th{background:#1a3f5c;color:#fff}tr:nth-child(even){background:#f5f5f5}h2{font-size:14px;margin-bottom:4px}p{margin:4px 0 8px}button{padding:6px 12px;margin-bottom:12px;cursor:pointer}@media print{button{display:none}}</style></head><body><h2>Nebraska Equity Atlas — Data Report${suffix ? ` (${suffix})` : ''}</h2><p>Generated: ${new Date().toLocaleDateString()} · ${exportRows.length.toLocaleString()} records</p><button onclick="window.print()">Print / Save as PDF</button><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${tableRows}</tbody></table>${exportRows.length > 500 ? `<p><em>Showing first 500 of ${exportRows.length.toLocaleString()} records. Download CSV for full dataset.</em></p>` : ''}</body></html>`;
         const win = window.open('', '_blank');
-        if (win) { win.document.write(html); win.document.close(); }
+        if (win) {
+          win.document.write(html);
+          win.document.close();
+        } else {
+          // 2026-12-17: unlike every other format (blob+anchor-download, immune to popup
+          // blockers), PDF Report uses window.open(), which many browsers block outside a
+          // "trusted" click context -- the `exporting` state still correctly resets via the
+          // `finally` block below, so the UI never hangs, but there was previously zero
+          // user-facing indication that anything had gone wrong: the button would just do
+          // nothing. Making the failure visible, not switching this format to blob+anchor.
+          alert('Your browser blocked the PDF report popup. Please allow popups for this site and try again.');
+        }
       } else if (format === 'json') {
         triggerDownload(
           new Blob([JSON.stringify(exportRows, null, 2)], { type: 'application/json' }),
@@ -958,11 +975,24 @@ export default function DownloadsClient() {
             <option value="xlsx">Excel (SpreadsheetML)</option>
             <option value="json">JSON</option>
             <option value="geojson">GeoJSON</option>
-            <option value="shapefile">Shapefile (.zip)</option>
+            {/* 2026-12-17: renamed from "Shapefile (.zip)" -- the export itself is a valid ZIP
+                but contains only a CSV attribute table + a README explaining there's no real
+                .shp/.shx/.dbf geometry, at any geography level. The format PICKER should say
+                that too, before the download starts, not just after opening the zip. */}
+            <option value="shapefile">CSV Attribute Table (.zip, no geometry)</option>
             <option value="pdf">PDF Report</option>
             <option value="stata">Stata-compatible CSV (.csv)</option>
             <option value="r">R JSON (jsonlite-compatible)</option>
           </select>
+          {/* 2026-12-17: GeoJSON only has real point geometry at the County level
+              (ResultsChoroplethMap/export logic's COUNTY_CENTROIDS lookup) -- every other
+              geography level's "GeoJSON" export has geometry: null on every feature, with
+              nothing in the UI saying so before the download starts. */}
+          {format === 'geojson' && geoFilter !== 'county' && (
+            <span style={{ fontSize: '0.8rem', color: 'var(--g-ink-light)', maxWidth: 280 }}>
+              GeoJSON currently includes real point geometry only at the County level — other geographies export the same data without coordinates.
+            </span>
+          )}
         </div>
         <button
           className="btn btn--primary"
@@ -983,6 +1013,19 @@ export default function DownloadsClient() {
               })()}
         </button>
       </div>
+      {/*
+       * 2026-12-17: this row/size estimate is computed from each indicator's catalog rowCount --
+       * a single flat total across every geography level that indicator has data for -- and never
+       * reflects the Geography level filter above, since downloads_meta.json has no per-geography
+       * breakdown to compute from. Adding geoFilter to a useMemo's dependency list wouldn't fix
+       * this: the computation itself doesn't reference geoFilter, so its output can't change.
+       * A real fix means extending the catalog with per-geography-level row counts at build time
+       * -- a data-pipeline change, not a component-level one. Labeling the number honestly here
+       * instead, so it's not read as reflecting the current geography selection.
+       */}
+      <p style={{ fontSize: '0.8rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-2)', marginBottom: 0 }}>
+        This count is a total across all geography levels the selected indicators cover, not just &quot;{GEO_FILTER_LABELS[geoFilter].option}&quot; — the actual export is filtered to that geography and may contain fewer rows.
+      </p>
 
       {/* Data quality note */}
       <p style={{ fontSize: '0.82rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-4)', marginBottom: 0 }}>
