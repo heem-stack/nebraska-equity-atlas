@@ -413,8 +413,15 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
           `[Black/White comparison data is not yet available for this indicator in the Atlas — cite local data or another source for this claim before submission.] `) +
         `HP2030 objective ${ind.hp2030ObjectiveId}: ${ind.hp2030Description.slice(0, 120)}…`,
     );
+    // Name the domains of the indicators actually scored, not an arbitrary fixed slice of
+    // the statewide "Available Data" catalog -- that always named the same 3 domains
+    // (Civic Engagement / Economics / Education, domains_meta.json's own file order)
+    // regardless of the real top priority's domain, so e.g. a Health or Workforce
+    // Development priority still got Economics/Education stakeholders named and never
+    // its own. scoredIndicators is already sorted by BPRS score descending.
+    const priorityDomains = Array.from(new Set(scoredIndicators.map((i) => i.domain)));
     setLogicInputs(
-      `Funding, trained staff, community health workers, data from Nebraska Equity Atlas, partnerships with ${activeDomains.slice(0, 3).map((d) => d.display_label).join(' / ')} stakeholders`,
+      `Funding, trained staff, community health workers, data from Nebraska Equity Atlas, partnerships with ${(priorityDomains.length > 0 ? priorityDomains : [ind.domain]).slice(0, 3).join(' / ')} stakeholders`,
     );
     setLogicActivities(
       `Community outreach and education; screening and referral services; policy advocacy; coalition building; data-driven program evaluation using Atlas ${ind.domain} indicators`,
