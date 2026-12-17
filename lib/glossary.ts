@@ -92,6 +92,19 @@ export const GLOSSARY: GlossaryEntry[] = [
     related: ['ln-rr'],
   },
   {
+    key: 'aian',
+    term: 'AIAN',
+    definition:
+      'American Indian and Alaska Native — a U.S. Census Bureau race category encompassing people who have origins in any of the original peoples of North and South America (including Central America) and who maintain tribal affiliation or community attachment. The Atlas includes AIAN as a focal population for rate-ratio and REI calculations; the largest AIAN concentrations in Nebraska are in Thurston County (Omaha Nation) and Douglas County.',
+  },
+  {
+    key: 'nhpi',
+    term: 'NHPI',
+    definition:
+      'Native Hawaiian and Other Pacific Islander — a U.S. Census Bureau race category for people who have origins in Hawaii, Guam, Samoa, or other Pacific Islands. The Atlas includes NHPI as a focal population where sample sizes permit reliable estimation; due to small population counts, many NHPI estimates are suppressed or carry wide margins of error at the county level.',
+    related: ['suppressed', 'moe'],
+  },
+  {
     key: 'black-white-gap',
     term: 'Black-White Gap',
     definition:

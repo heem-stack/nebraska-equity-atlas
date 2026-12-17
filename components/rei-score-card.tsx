@@ -234,7 +234,13 @@ export default function ReiScoreCard({ geo }: Props) {
             <div key={race} style={{ marginBottom: '0.4rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
                 <span style={{ color: RACE_COLORS[race] ?? '#1B1B1B', fontWeight: 600 }}>
-                  {RACE_LABELS[race] ?? race}
+                  {race === 'aian' || race === 'nhpi' ? (
+                    <GlossaryTerm glossaryKey={race} style={{ color: 'inherit' }}>
+                      {RACE_LABELS[race]}
+                    </GlossaryTerm>
+                  ) : (
+                    RACE_LABELS[race] ?? race
+                  )}
                 </span>
                 <span style={{ color: disp > 0 ? domainColor(disp) : '#00A91C' }}>{disp}%</span>
               </div>

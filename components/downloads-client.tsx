@@ -5,6 +5,7 @@ import { getDomainLabel } from '@/lib/canonical/domains';
 import { normalizeRace } from '@/lib/canonical/race';
 import { resolveGeo, type GeoLevel } from '@/lib/canonical/geography';
 import { fetchData } from '@/lib/fetch-data';
+import { GlossaryTerm } from '@/components/glossary-term';
 
 type RawRow = {
   indicator?: string;
@@ -1130,7 +1131,8 @@ export default function DownloadsClient() {
             <strong style={{ fontSize: '0.85rem' }}>Race Groups (8 codes)</strong>
             <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-1)', lineHeight: 1.6 }}>
               Black/African American · White (Non-Hispanic) · Hispanic/Latino ·
-              Asian · AIAN · NHPI · Multiracial · NE State Avg (Total)
+              Asian · <GlossaryTerm glossaryKey="aian">AIAN</GlossaryTerm> ·{' '}
+              <GlossaryTerm glossaryKey="nhpi">NHPI</GlossaryTerm> · Multiracial · NE State Avg (Total)
             </div>
           </div>
           <div style={{ padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>

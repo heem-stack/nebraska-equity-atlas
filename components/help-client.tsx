@@ -97,16 +97,10 @@ interface GlossaryItem {
 }
 
 const GLOSSARY_TERMS: GlossaryItem[] = [
-  {
-    term: 'AIAN',
-    definition:
-      'American Indian and Alaska Native — a U.S. Census Bureau race category encompassing people who have origins in any of the original peoples of North and South America (including Central America), and who maintain tribal affiliation or community attachment. In Nebraska Equity Atlas, AIAN is a focal population option for all rate-ratio and REI calculations. The largest AIAN concentrations in Nebraska are in Thurston County (Omaha Nation) and Douglas County.',
-  },
-  {
-    term: 'NHPI',
-    definition:
-      'Native Hawaiian and Other Pacific Islander — a U.S. Census Bureau race category for people who have origins in Hawaii, Guam, Samoa, or other Pacific Islands. In Nebraska Equity Atlas, NHPI is included as a focal population where sample sizes permit reliable estimation. Due to small population counts, many NHPI estimates are suppressed or carry wide margins of error at the county level.',
-  },
+  // AIAN and NHPI moved to lib/glossary.ts (2026-12-17) so the definitions
+  // used here match the ones GlossaryTerm/GlossaryIcon popovers show
+  // site-wide, instead of two separately hand-maintained copies drifting
+  // apart; they're appended below via the GLOSSARY.filter(...) spread.
   {
     term: 'Disparity Ratio',
     definition:

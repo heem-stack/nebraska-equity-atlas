@@ -141,7 +141,11 @@ export default function EquityIndexPage() {
                 </th>
                 {NON_REF_RACES.map((race) => (
                   <th key={race} style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}>
-                    {RACE_DISPLAY_NAMES[race]}
+                    {race === 'aian' || race === 'nhpi' ? (
+                      <GlossaryTerm glossaryKey={race}>{RACE_DISPLAY_NAMES[race]}</GlossaryTerm>
+                    ) : (
+                      RACE_DISPLAY_NAMES[race]
+                    )}
                   </th>
                 ))}
                 <th style={{ textAlign: 'left', padding: '6px 10px', color: '#71767a', fontWeight: 600 }}># Ind.</th>

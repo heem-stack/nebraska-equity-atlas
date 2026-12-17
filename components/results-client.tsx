@@ -2263,7 +2263,11 @@ function DisparityMetricsPanel({
                     </span>
                   </td>
                   <td style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap' }}>
-                    {RACE_LABELS[race] ?? race}
+                    {race === 'aian' || race === 'nhpi' ? (
+                      <GlossaryTerm glossaryKey={race}>{RACE_LABELS[race]}</GlossaryTerm>
+                    ) : (
+                      RACE_LABELS[race] ?? race
+                    )}
                   </td>
                   <td style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>
                     <EquityBadge ratio={rr} gapTier={gapTier} />
