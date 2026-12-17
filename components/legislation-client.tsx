@@ -200,6 +200,23 @@ export default function LegislationClient({
   // L6: always show all 12 canonical domains
   const availableDomains = ALL_DOMAINS;
 
+  // The state-bills tab label was hardcoded to "109th Legislature" -- wrong as soon as a
+  // second legislature's bills (page.tsx derives each bill's real session from its LegiScan
+  // URL) were added to stateBills, since the tab covers all of them, not just one. Derive the
+  // actual legislature(s) present instead, so it keeps itself accurate as more are added.
+  const stateLegislatureLabel = useMemo(() => {
+    const ordinals = stateBills
+      .map((b) => b.session.match(/^\d+(?:st|nd|rd|th)/)?.[0])
+      .filter((o): o is string => !!o);
+    if (ordinals.length === 0) return 'Nebraska Bills';
+    const byNumber = (o: string) => parseInt(o, 10);
+    const min = ordinals.reduce((a, b) => (byNumber(b) < byNumber(a) ? b : a));
+    const max = ordinals.reduce((a, b) => (byNumber(b) > byNumber(a) ? b : a));
+    return min === max
+      ? `Nebraska Bills (${min} Legislature)`
+      : `Nebraska Bills (${min}–${max} Legislature)`;
+  }, [stateBills]);
+
   const equityCount = useMemo(
     () => bills.filter((b) => b.equity_flagged || b.equity_keyword).length,
     [bills]
@@ -292,7 +309,7 @@ export default function LegislationClient({
       <div className="legislation-source-tabs" role="tablist" aria-label="Select bill source">
         {(['state', 'federal'] as const).map((src) => {
           const count = src === 'federal' ? federalBills.length : stateBills.length;
-          const label = src === 'federal' ? 'Federal Bills (119th Congress)' : 'Nebraska Bills (109th Legislature)';
+          const label = src === 'federal' ? 'Federal Bills (119th Congress)' : stateLegislatureLabel;
           return (
             <button
               type="button"

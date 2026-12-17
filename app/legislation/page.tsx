@@ -152,6 +152,31 @@ function fetchFederalBills(): Bill[] {
   return (federalBillsJson as unknown as NewBillJson[]).map(mapNewBill);
 }
 
+const ORDINAL_SUFFIX = (n: number): string => {
+  if (n % 100 >= 11 && n % 100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1: return `${n}st`;
+    case 2: return `${n}nd`;
+    case 3: return `${n}rd`;
+    default: return `${n}th`;
+  }
+};
+
+// legislation_bills_v2.json carries no session field of its own -- the only clue to which
+// Nebraska Legislature a bill belongs to is the session-start year in its LegiScan URL
+// (.../LB1/2025 vs .../LB1/2023). Needed once the 108th Legislature's bills were added
+// alongside the 109th's: bill numbering restarts every biennium, so without this, 1,728 of
+// 3,866 state bills shared a bill number with an unrelated bill from the other legislature
+// (e.g. two different bills both "LB1") with no way to tell them apart in the UI.
+// The 109th Legislature (2025-2026) is the anchor; each legislature spans exactly 2 years,
+// so this scales to further sessions pipeline-audit may add without a lookup table to update.
+function sessionLabelFromUrl(url: string): string {
+  const startYear = Number(url.match(/\/(\d{4})$/)?.[1]);
+  if (!startYear) return 'Nebraska Legislature';
+  const ordinal = 109 - (2025 - startYear) / 2;
+  return `${ORDINAL_SUFFIX(ordinal)} Legislature (${startYear}-${startYear + 1})`;
+}
+
 function fetchStateBills(): Bill[] {
   // Build sponsor lookup from enriched current file (adds sponsor to matched bills)
   const sponsorMap = new Map<string, string>();
@@ -160,10 +185,10 @@ function fetchStateBills(): Bill[] {
       sponsorMap.set(b.bill_id, b.sponsor);
     }
   }
-  // Always use rawBills (all 1847 bills) as the base
+  // Always use rawBills (all bills across every Nebraska Legislature in the data) as the base
   return (rawBills as unknown as RawBill[]).map((b) => ({
     id: b.bill_id, number: b.bill_number, title: b.title,
-    description: b.description || b.title, session: 'Nebraska Legislature',
+    description: b.description || b.title, session: sessionLabelFromUrl(b.url || ''),
     status: mapStatus(b.status), domains: mapDomains(b.equity_domains, b.equity_domain),
     summary: b.description || b.title, introduced: b.status_date,
     sponsor: sponsorMap.get(b.bill_id) ?? '',
