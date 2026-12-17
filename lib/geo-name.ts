@@ -95,8 +95,20 @@ const COUNTY_NAMES: Record<string, string> = {
   '31185': 'York County, Nebraska',
 };
 
-export function resolveGeoName(rawGeoId: string): string {
+export function resolveGeoName(rawGeoId: string, geoType?: string): string {
   if (!rawGeoId) return '';
+  // 2026-12-17: added while wiring search-sidebar.tsx's new 'National (US)' and 'Metro Area
+  // (CBSA)' Search options -- this function previously guessed the geography TYPE purely from
+  // the shape of rawGeoId (digit count, prefix, etc.), with no access to the geoType URL param
+  // at all. Their fixed geo ids (search-sidebar.tsx's FIXED_GEO_IDS) are all-digit and longer
+  // than 5 chars, which the generic fallback below truncates to the first 5 digits and
+  // misreads as a ZIP code -- confirmed live, geo=1000000000000000&geoType=us rendered the page
+  // title "ZIP Code 10000, Nebraska" instead of "United States". Checking geoType first avoids
+  // touching any of the existing shape-based heuristics for the geo types that already worked.
+  // Only one real CBSA exists in this dataset (Omaha-Council Bluffs, confirmed by scanning every
+  // wired file's geo_type=='3' rows), so this is a fixed name for now, same as 'NE' below.
+  if (geoType === 'us' || geoType === 'national') return 'United States';
+  if (geoType === 'cbsa') return 'Omaha-Council Bluffs, NE-IA Metro Area';
   if (rawGeoId === 'NE' || rawGeoId === '31') return 'Nebraska (Statewide)';
   // Normalize IPUMS long FIPS (>5 all-digit chars) to standard 5-char county FIPS
   const geoId = rawGeoId.length > 5 && /^\d+$/.test(rawGeoId) ? rawGeoId.substring(0, 5) : rawGeoId;

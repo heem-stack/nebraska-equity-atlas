@@ -14,7 +14,7 @@ interface Props {
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const geo = searchParams.geo ?? '';
-  const geoName = resolveGeoName(geo);
+  const geoName = resolveGeoName(geo, searchParams.geoType);
   const title = geoName
     ? `${geoName} — Racial Equity Indicators`
     : 'Nebraska Racial Equity Results';
@@ -82,7 +82,7 @@ const resultsBreadcrumbLd = breadcrumbJsonLd([
 export default function ResultsPage({ searchParams }: Props) {
   const { geo = '', geos = '', races = '', domains = '', geoType = '', fundingProgram = '' } = searchParams;
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
-  const geoName = resolveGeoName(geo);
+  const geoName = resolveGeoName(geo, geoType);
 
   return (
     <main>

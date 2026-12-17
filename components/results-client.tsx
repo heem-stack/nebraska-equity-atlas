@@ -559,6 +559,14 @@ function normalizeGeoType(raw: string): string {
     // Numeric codes from IPUMS/data files
     '1': 'national',
     '2': 'state',
+    // 2026-12-17: '3' is CBSA (Metropolitan/Micropolitan Statistical Area) -- confirmed via
+    // GEO_NAME "Omaha-Council Bluffs, NE-IA Metropolitan Statistical Area" on geo_type='3' rows,
+    // same evidence lib/canonical/geography.ts's SCOPE_TO_LEVEL already used for '3'->'cbsa'.
+    // Added while wiring search-sidebar.tsx's new 'Metro Area (CBSA)' Search option -- without
+    // this entry, normalizeGeoType('3') fell through to the raw string '3', which never matched
+    // normalizeGeoType('cbsa') ('cbsa', unchanged), so the Results page's geoType filter (line
+    // ~2463) silently showed zero rows for every CBSA search.
+    '3': 'cbsa',
     '4': 'county',
     '7': 'ZCTA',
     // String slug canonicalization (BUG-MAP-2)
@@ -573,7 +581,13 @@ function normalizeGeoType(raw: string): string {
     // 'place' entries in geo_crosswalk.json (city_lincoln etc.) hold the same data as 'city' rows
     place: 'city',
     msa: 'msa',
+    cbsa: 'cbsa',
     national: 'national',
+    // 2026-12-17: search-sidebar.tsx's new 'National (US)' option sends geoType=us, but every
+    // real us-level row's geography_level is the numeric code '1' above, which this map already
+    // sends to 'national' -- without this entry, normalizeGeoType('us') fell through to the raw
+    // string 'us', a permanent mismatch against 'national'. Same bug as the cbsa one above.
+    us: 'national',
     state: 'state',
   };
   return map[raw.toLowerCase()] ?? raw;
@@ -670,6 +684,23 @@ const IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING = new Set([
   'nWRKPOV_150_ipums',
   'nWRKPOV_200_ipums',
   'race_n_hrnt',
+  // 2026-12-17: found while verifying search-sidebar.tsx's new 'National (US)' Search option
+  // against real data -- geo_indicators_other.json's 'us'-level rows were unreachable through
+  // any Search path before that fix, so this was live on the site (state-level rows share the
+  // same measure names) but never surfaced through a user-facing search result until now. Same
+  // "raw IPUMS/LEHD employment count has a real percent sibling under a related name" pattern as
+  // the rest of this set, confirmed by sampled values:
+  //  - 'automation_employment_lc' (Automation Risk) pairs with 'automation_risk_lc' -- the
+  //    count runs 158 to 78,476,040 nationally, the percent sibling 0.44-0.66.
+  //  - 'frj_employment_lc' (Future-ready jobs) pairs with 'pct_future_ready_lc' -- the count
+  //    runs 50 to 55,551,776 nationally, the percent sibling 0.09-0.47.
+  //  - 'pop_ogatlas' (People of Color / Race/Ethnicity) pairs with 'ppop_ogatlas' -- the count
+  //    runs 70 to 205,119,650 nationally, the percent sibling 0.0005-0.95.
+  // Without these, the new US/CBSA Search options showed e.g. "Future-ready jobs" Rate Ratios
+  // like 0.00x/17.95x built from raw national employment counts instead of the real percentage.
+  'automation_employment_lc',
+  'frj_employment_lc',
+  'pop_ogatlas',
 ]);
 
 function isNonComparableCountMeasure(measure: string | undefined): boolean {
@@ -692,7 +723,14 @@ function isNonComparableCountMeasure(measure: string | undefined): boolean {
  * rate.
  */
 function isAbsoluteCountMeasure(measure: string | undefined, indicatorId: string | undefined): boolean {
-  const ABSOLUTE_COUNT_MEASURES = new Set(['mean_employment', 'employment_count', 'emp_count', 'total_employment']);
+  // 2026-12-17: 'num_in_at_flood_risk' (Toxic flood risk) and 'num_in_uhi_band' (Urban heating)
+  // added -- found the same way as the two new IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING entries
+  // above (verifying the new US/CBSA Search options against real geo_indicators_other.json /
+  // geo_indicators_environmental_health.json rows), but these two have no percent sibling under
+  // any name in either file -- confirmed by listing every measure for both indicators across
+  // both files. Raw headcounts with nothing to prefer instead belong here, not in the sibling
+  // set, same reasoning the 'employment_count' entry below already documents.
+  const ABSOLUTE_COUNT_MEASURES = new Set(['mean_employment', 'employment_count', 'emp_count', 'total_employment', 'num_in_at_flood_risk', 'num_in_uhi_band']);
   if (ABSOLUTE_COUNT_MEASURES.has(measure ?? '')) return true;
   if (/(total_population|acs_total_pop|pep_population|population_count)/i.test(indicatorId ?? '')) return true;
   if (/^n[A-Z0-9]/.test(measure ?? '') && /(wage|salary|earn)/i.test(indicatorId ?? '')) return true;
@@ -781,13 +819,17 @@ function inferUnit(measure: string, indicatorId: string): string {
    * all-lowercase name like "poverty_rate_pct" (no uppercase letter, no leading p/pct_/p_).
    * Found while wiring real units onto the Results page's Rate Diff column: poverty_rate_pct's
    * Rate Diff was showing with no unit tag at all. Verified against every '_pct'-suffixed
-   * measure name actually present in public/data/*.json (33 distinct): all but one sample in a
-   * genuine 0–100 percent range. The one exception, 'mobility_pct' (school-mobility data,
-   * nea_demographics_school_mobility_2024), ranges up to 1500 — a real mislabeling upstream in
-   * that one dataset, not a percent at all — so it's excluded here rather than tagged wrong;
-   * flagged to pipeline-audit as its own fix.
+   * measure name actually present in public/data/*.json (33 distinct): all genuinely 0–100
+   * percentages, 'mobility_pct' (School Mobility Rate, nea_demographics_school_mobility_2024)
+   * included — 3,650 of its 3,651 numeric rows are a real 0–100 percent; the single exception
+   * (value 1500, one school building) is a data-entry error in that one source row, not a sign
+   * the measure itself is some other unit. An earlier pass here excluded 'mobility_pct'
+   * entirely to dodge mislabeling that one bad row, which instead stripped the unit tag from
+   * the other 3,650 legitimate percentage rows — fixed by classifying the measure normally and
+   * leaving the single bad value as the pre-existing data-quality issue it is (already flagged
+   * to pipeline-audit), not something unit-inference should paper over.
    */
-  if (/_pct$/i.test(m) && m !== 'mobility_pct') {
+  if (/_pct$/i.test(m)) {
     return 'percent_0_100';
   }
 

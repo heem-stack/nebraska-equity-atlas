@@ -41,14 +41,53 @@ const CATEGORIES: Array<{ label: string; slug: string }> = [
 ];
 
 // S7: Added QCT; S4: County listed for sub-selector trigger
+// 2026-12-17: added 'us' and 'cbsa' -- lib/canonical/geography.ts recognizes 10 real GeoLevel
+// values, and this list was missing 5 of them (us, cbsa, county_subdivision, school, district).
+// Of those 5, only 'us' and 'cbsa' are ready to surface here today:
+//  - 'us' (National): exactly one real geography (the whole country, GEO_NAME "United States"
+//    on every wired file that carries it), same single-geography shape as 'state' above, so it
+//    needs no text input -- searchNow() below hardcodes its geo id the same way 'state' does.
+//  - 'cbsa' (Metro Area): only one real CBSA exists in this dataset (Omaha-Council Bluffs,
+//    NE-IA MSA) -- confirmed by scanning every wired file's geo_type=='3' rows -- so it's also a
+//    single fixed selection, no text input, same pattern as 'us'.
+// 'school', 'district', and 'county_subdivision' are deliberately NOT added here:
+//  - 'school' has 108,206 real rows, but geo_code_long at this level is the SCHOOL DISTRICT
+//    code, not a unique per-building id -- 341 of 2,748 distinct codes are shared by multiple
+//    different schools within the same indicator (e.g. code "01-0018" alone spans 8 different
+//    Hastings-area schools under nea_demographics_enrollment_2025). A usable picker needs a
+//    name-based autocomplete (matched by exact GEO_NAME, not by this ambiguous code) -- a real,
+//    scoped feature, not a quick addition; see the scope estimate given to the coordinator.
+//  - 'district' has 38,246 real rows (nea_demographics_disability_sped_2425), but every single
+//    row's GEO_NAME is corrupted placeholder text ("00 County, NE", "89 County, NE", etc., not
+//    real district names) -- there is no usable name or label to search by at all today. A
+//    pipeline-level fix (not a UI fix) is needed before this level can be surfaced anywhere.
+//  - 'county_subdivision' has only 372 rows, all in one file (geo_indicators_housing_expanded.json,
+//    Eviction Filings), and every one of them is actually COUNTY-level data (all 93 GEO_NAMEs are
+//    "<County Name> County") mistagged with the subdivision level code -- no genuine county
+//    subdivision-level data exists anywhere in this dataset to surface.
 const GEO_TYPES: Array<{ label: string; slug: string }> = [
   { label: 'Statewide', slug: 'state' },
+  { label: 'National (US)', slug: 'us' },
   { label: 'County', slug: 'county' },
+  { label: 'Metro Area (CBSA)', slug: 'cbsa' },
   { label: 'City/Place', slug: 'city' },
   { label: 'ZIP/ZCTA', slug: 'zcta' },
   { label: 'Census Tract', slug: 'census_tract' },
   { label: 'Qualified Census Tract (QCT)', slug: 'qct' },
 ];
+
+// 2026-12-17: fixed geo ids for the two single-geography GEO_TYPES added above -- searchNow()
+// uses these in place of the free-text input, the same way 'state' already hardcodes 'NE'.
+// 'us': the exact geo_code_long every wired us-level file uses (verified across all 18 files
+// that carry real us-level rows); matched via the fetch filter's `gcl === geo` exact-match path.
+// 'cbsa': the bare 5-digit CBSA code (not the full composite id) -- the composite id has two
+// different paddings across files (16-char "3000000000036540" vs 17-char "03000000000036540"),
+// but both end in this bare code, so this relies on the fetch filter's `gcl.endsWith(geo)`
+// fallback path, which both paddings satisfy.
+const FIXED_GEO_IDS: Record<string, string> = {
+  us: '1000000000000000',
+  cbsa: '36540',
+};
 
 // S5: Funding program options
 const FUNDING_PROGRAMS = [
@@ -186,11 +225,14 @@ export default function SearchSidebar() {
 
   const searchNow = () => {
     // S-01: statewide searches use 'NE' as the geo code, no text input needed
-    let q = geoType === 'state' ? 'NE' : geo.trim();
+    // 2026-12-17: 'us' and 'cbsa' are the same kind of single-geography type as 'state' -- see
+    // FIXED_GEO_IDS above for why each of these two exact values is correct.
+    let q = geoType === 'state' ? 'NE' : FIXED_GEO_IDS[geoType] ?? geo.trim();
     if (!q) return;
 
-    // S-02: skip ZIP validation for county FIPS codes (also 5 digits)
-    if (geoType !== 'county' && /^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
+    // S-02: skip ZIP validation for county FIPS codes (also 5 digits) and for the fixed CBSA
+    // code above (also exactly 5 digits, e.g. "36540", but not a ZCTA)
+    if (geoType !== 'county' && geoType !== 'cbsa' && /^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
       setZipError(
         `ZIP code ${q} has no equity data in this atlas. Try a Nebraska ZIP like 68104 (Omaha) or 68501 (Lincoln).`,
       );
