@@ -315,6 +315,23 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
       return 'criminal_justice';
     }
   }
+  // 2026-12-17: forkB_economic.json is wired as a whole file under 'economics', but its
+  // nea.neighborhood_poverty_exposure rows were reclassified to 'housing' (a neighborhood-context
+  // measure, not an income-level one) -- the same indicator_id also appears in
+  // fork3_neighborhood_city_rows.json (wired entirely under 'housing'), so both files' rows for
+  // this one id need to land in the same domain for the catalog's 53-row total to be reachable
+  // as a single indicator rather than split 32/21 across two domains.
+  if (file === '/data/pipeline_staging/forkB_economic.json' && indicatorId === 'nea.neighborhood_poverty_exposure') {
+    return 'housing';
+  }
+  // 2026-12-17: geo_city_data.json is wired under 6 different domains (education, demographics,
+  // housing, economics, health, social_justice) since its 36 ids genuinely span all 6 -- a
+  // single file->domain map can only remember one of those. Its rows carry their own `domain`
+  // field (confirmed: e.g. 'owner_occupancy_rate' rows say "housing", 'poverty_rate' rows say
+  // "social_justice"), so trust that, same reasoning as canonical_extended_allrace.json above.
+  if (file === '/data/geo_city_data.json' && row?.domain) {
+    return row.domain;
+  }
   return fileToDomain[file] ?? 'other';
 }
 

@@ -5593,6 +5593,1041 @@
       "vintage": "COI 3.0, 2024",
       "source": "diversitydatakids.org Child Opportunity Index 3.0",
       "rowCount": 611
+    },
+    {
+      "id": "nea.labor_force_participation_rate",
+      "domain": "economics",
+      "name": "Labor Force Participation Rate",
+      "description": "Labor Force Participation Rate — 2022",
+      "vintage": "2022",
+      "source": "NEA Employment Nebraska Geos",
+      "rowCount": 41
+    },
+    {
+      "id": "nea.employment_population_ratio",
+      "domain": "economics",
+      "name": "Employment-to-Population Ratio",
+      "description": "Employment-to-Population Ratio — 2022",
+      "vintage": "2022",
+      "source": "NEA Employment Nebraska Geos",
+      "rowCount": 41
+    },
+    {
+      "id": "nea.joblessness_rate",
+      "domain": "economics",
+      "name": "Joblessness Rate",
+      "description": "Joblessness Rate — 2022",
+      "vintage": "2022",
+      "source": "NEA Employment Nebraska Geos",
+      "rowCount": 41
+    },
+    {
+      "id": "nea.business_revenue_per_firm",
+      "domain": "economics",
+      "name": "Business Revenue per Firm",
+      "description": "Business Revenue per Firm — 2012, 2022",
+      "vintage": "2012, 2022",
+      "source": "cx__dl_trackc_nea_business_revenue_nebraska_geos",
+      "rowCount": 35
+    },
+    {
+      "id": "nea.qwi_avg_quarterly_earnings",
+      "domain": "economics",
+      "name": "Average Quarterly Earnings (QWI)",
+      "description": "Average Quarterly Earnings (QWI) — 2024-2025",
+      "vintage": "2024-2025",
+      "source": "cx__dl_trackc_qwi_rh_ne_* (14 QWI source variants, county+state)",
+      "rowCount": 28
+    },
+    {
+      "id": "nea.poverty_rate",
+      "domain": "economics",
+      "name": "Poverty Rate",
+      "description": "Poverty Rate — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 37
+    },
+    {
+      "id": "nea.poverty_deep_150pct",
+      "domain": "economics",
+      "name": "Deep Poverty Rate (Under 150% FPL)",
+      "description": "Deep Poverty Rate (Under 150% FPL) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 41
+    },
+    {
+      "id": "nea.poverty_200pct",
+      "domain": "economics",
+      "name": "Poverty Rate (Under 200% FPL)",
+      "description": "Poverty Rate (Under 200% FPL) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 37
+    },
+    {
+      "id": "nea.poverty_children_lt5",
+      "domain": "economics",
+      "name": "Child Poverty Rate, Under Age 5",
+      "description": "Child Poverty Rate, Under Age 5 — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 32
+    },
+    {
+      "id": "nea.poverty_children_5to17",
+      "domain": "economics",
+      "name": "Child Poverty Rate, Ages 5-17",
+      "description": "Child Poverty Rate, Ages 5-17 — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 38
+    },
+    {
+      "id": "nea.poverty_young_adults",
+      "domain": "economics",
+      "name": "Poverty Rate, Young Adults",
+      "description": "Poverty Rate, Young Adults — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 21
+    },
+    {
+      "id": "nea.poverty_working_age",
+      "domain": "economics",
+      "name": "Poverty Rate, Working-Age Adults",
+      "description": "Poverty Rate, Working-Age Adults — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 34
+    },
+    {
+      "id": "nea.poverty_seniors",
+      "domain": "economics",
+      "name": "Poverty Rate, Seniors",
+      "description": "Poverty Rate, Seniors — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_poverty_nebraska_geos",
+      "rowCount": 19
+    },
+    {
+      "id": "nea.working_poor_rate",
+      "domain": "economics",
+      "name": "Working Poor Rate",
+      "description": "Working Poor Rate — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_working_poor_nebraska_geos",
+      "rowCount": 37
+    },
+    {
+      "id": "nea.working_poor_rate_150pct",
+      "domain": "economics",
+      "name": "Working Poor Rate (Under 150% FPL)",
+      "description": "Working Poor Rate (Under 150% FPL) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_working_poor_nebraska_geos",
+      "rowCount": 37
+    },
+    {
+      "id": "nea.occupational_employment_share",
+      "domain": "economics",
+      "name": "Occupational Employment Share",
+      "description": "Occupational Employment Share — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_occupational_segregation_nebraska_geos",
+      "rowCount": 47
+    },
+    {
+      "id": "nea.future_ready_jobs_pct",
+      "domain": "economics",
+      "name": "Future-Ready Jobs (%)",
+      "description": "Future-Ready Jobs (%) — 2019",
+      "vintage": "2019",
+      "source": "cx__dl_trackc_nea_future_ready_jobs_nebraska_geos",
+      "rowCount": 7
+    },
+    {
+      "id": "nea.school_poverty_high",
+      "domain": "economics",
+      "name": "High School Poverty Rate",
+      "description": "High School Poverty Rate — 2010, 2023",
+      "vintage": "2010, 2023",
+      "source": "cx__dl_trackc_nea_school_poverty_nebraska_geos",
+      "rowCount": 23
+    },
+    {
+      "id": "nea.unemployment_rate",
+      "domain": "economics",
+      "name": "Unemployment Rate (NEA Track C)",
+      "description": "Unemployment Rate (NEA Track C) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_unemployment_nebraska_geos",
+      "rowCount": 22
+    },
+    {
+      "id": "nea.median_hourly_wages_25_64",
+      "domain": "economics",
+      "name": "Median Hourly Wages, Ages 25-64",
+      "description": "Median Hourly Wages, Ages 25-64 — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_wages_median_nebraska_geos",
+      "rowCount": 20
+    },
+    {
+      "id": "nea.business_ownership_per_100lf",
+      "domain": "economics",
+      "name": "Business Ownership per 100 Labor Force",
+      "description": "Business Ownership per 100 Labor Force — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_business_ownership_nebraska_geos",
+      "rowCount": 22
+    },
+    {
+      "id": "nea.household_income_p20",
+      "domain": "economics",
+      "name": "Household Income, 20th Percentile",
+      "description": "Household Income, 20th Percentile — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_income_inequality_nebraska_geos",
+      "rowCount": 4
+    },
+    {
+      "id": "nea.household_income_p95",
+      "domain": "economics",
+      "name": "Household Income, 95th Percentile",
+      "description": "Household Income, 95th Percentile — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_income_inequality_nebraska_geos",
+      "rowCount": 4
+    },
+    {
+      "id": "nea.workers_earning_above_15hr",
+      "domain": "economics",
+      "name": "Workers Earning Above $15/Hour",
+      "description": "Workers Earning Above $15/Hour — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+      "rowCount": 20
+    },
+    {
+      "id": "nea.income_growth_p20_2000_2022",
+      "domain": "economics",
+      "name": "Income Growth, 20th Percentile (2000-2022)",
+      "description": "Income Growth, 20th Percentile (2000-2022) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+      "rowCount": 4
+    },
+    {
+      "id": "nea.income_growth_p50_2000_2022",
+      "domain": "economics",
+      "name": "Income Growth, Median (2000-2022)",
+      "description": "Income Growth, Median (2000-2022) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+      "rowCount": 4
+    },
+    {
+      "id": "nea.income_growth_p80_2000_2022",
+      "domain": "economics",
+      "name": "Income Growth, 80th Percentile (2000-2022)",
+      "description": "Income Growth, 80th Percentile (2000-2022) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+      "rowCount": 4
+    },
+    {
+      "id": "nea.gdp_racial_equity_gap_usd",
+      "domain": "economics",
+      "name": "Racial Equity Income Gap (USD)",
+      "description": "Racial Equity Income Gap (USD) — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_racial_equity_income_nebraska_geos",
+      "rowCount": 4
+    },
+    {
+      "id": "qwi.avg_annual_earnings",
+      "domain": "economics",
+      "name": "Average Annual Earnings (QWI)",
+      "description": "Average Annual Earnings (QWI) — 2024",
+      "vintage": "2024",
+      "source": "cx__dl_trackc_qwi_rh_ne_* (10 QWI source variants, county+state)",
+      "rowCount": 16
+    },
+    {
+      "id": "qwi.avg_employment",
+      "domain": "economics",
+      "name": "Average Employment (QWI)",
+      "description": "Average Employment (QWI) — 2024",
+      "vintage": "2024",
+      "source": "cx__dl_trackc_qwi_rh_ne_state_allind_* (7 QWI source variants, state)",
+      "rowCount": 7
+    },
+    {
+      "id": "nea.neighborhood_poverty_exposure",
+      "domain": "housing",
+      "name": "Neighborhood Poverty Exposure",
+      "description": "Neighborhood Poverty Exposure — 2022",
+      "vintage": "2022",
+      "source": "cx__dl_trackc_nea_neighborhood_poverty_nebraska_geos",
+      "rowCount": 53
+    },
+    {
+      "id": "nea_housing_burden_renters_20230113",
+      "domain": "housing",
+      "name": "Renter Housing Cost Burden Rate",
+      "description": "Renter Housing Cost Burden Rate — 2000, 2010, 2022",
+      "vintage": "2000, 2010, 2022",
+      "source": "cx__dl_trackc_nea_housing_burden_nebraska_geos",
+      "rowCount": 16
+    },
+    {
+      "id": "nea_housing_severe_burden_renters_20230113",
+      "domain": "housing",
+      "name": "Renter Severe Housing Cost Burden Rate",
+      "description": "Renter Severe Housing Cost Burden Rate — 2000, 2010, 2022",
+      "vintage": "2000, 2010, 2022",
+      "source": "cx__dl_trackc_nea_housing_burden_nebraska_geos",
+      "rowCount": 16
+    },
+    {
+      "id": "nea_eviction_risk_elevated_20250606",
+      "domain": "housing",
+      "name": "Eviction Risk, Elevated",
+      "description": "Eviction Risk, Elevated — 2023",
+      "vintage": "2023",
+      "source": "cx__dl_trackc_nea_housing_precarity_nebraska_geos",
+      "rowCount": 7
+    },
+    {
+      "id": "nea_eviction_risk_high_20250606",
+      "domain": "housing",
+      "name": "Eviction Risk, High",
+      "description": "Eviction Risk, High — 2023",
+      "vintage": "2023",
+      "source": "cx__dl_trackc_nea_housing_precarity_nebraska_geos",
+      "rowCount": 7
+    },
+    {
+      "id": "nea_displacement_risk_elevated_20250606",
+      "domain": "housing",
+      "name": "Displacement Risk, Elevated",
+      "description": "Displacement Risk, Elevated — 2023",
+      "vintage": "2023",
+      "source": "cx__dl_trackc_nea_housing_precarity_nebraska_geos",
+      "rowCount": 7
+    },
+    {
+      "id": "nea_displacement_risk_high_20250606",
+      "domain": "housing",
+      "name": "Displacement Risk, High",
+      "description": "Displacement Risk, High — 2023",
+      "vintage": "2023",
+      "source": "cx__dl_trackc_nea_housing_precarity_nebraska_geos",
+      "rowCount": 7
+    },
+    {
+      "id": "cfpb_hmda_mortgage_denial_rate_ne_2024",
+      "domain": "housing",
+      "name": "Mortgage Denial Rate (HMDA, 2024)",
+      "description": "Mortgage Denial Rate (HMDA, 2024) — 2024",
+      "vintage": "2024",
+      "source": "cx__src_trackc__cfpb_hmda_2024_ne_aggregations",
+      "rowCount": 6
+    },
+    {
+      "id": "acs5_2023_b25003_homeownership_rate",
+      "domain": "housing",
+      "name": "Homeownership Rate (ACS 2023)",
+      "description": "Homeownership Rate (ACS 2023) — 2023",
+      "vintage": "2023",
+      "source": "acs_api.acs5_2023_ne_mhi_tenure_racebasis",
+      "rowCount": 3
+    },
+    {
+      "id": "acs5_2023_b25003_renter_rate",
+      "domain": "housing",
+      "name": "Renter Rate (ACS 2023)",
+      "description": "Renter Rate (ACS 2023) — 2023",
+      "vintage": "2023",
+      "source": "acs_api.acs5_2023_ne_mhi_tenure_racebasis",
+      "rowCount": 3
+    },
+    {
+      "id": "education.preschool_enrollment_race",
+      "domain": "education",
+      "name": "Preschool Enrollment Rate",
+      "description": "Preschool Enrollment Rate — 2022",
+      "vintage": "2022",
+      "source": "dl_pums_ne_preschool_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "education.school_discipline_rate_race",
+      "domain": "education",
+      "name": "School Discipline Rate",
+      "description": "School Discipline Rate — 2018",
+      "vintage": "2018",
+      "source": "cx__src_trackc__policing_schools_nea_school_discipline_20250206_data_nebraska_geos",
+      "rowCount": 7
+    },
+    {
+      "id": "demographics.pep_population_share",
+      "domain": "demographics",
+      "name": "Population Share by Race (Population Estimates)",
+      "description": "Population Share by Race (Population Estimates) — 2020-2025",
+      "vintage": "2020-2025",
+      "source": "cx__dl_trackc_pep_v2025_ne_state_by_race_2020_2025",
+      "rowCount": 42
+    },
+    {
+      "id": "demographics.pep_population_total",
+      "domain": "demographics",
+      "name": "Total Population by Race (Population Estimates)",
+      "description": "Total Population by Race (Population Estimates) — 2020-2025",
+      "vintage": "2020-2025",
+      "source": "cx__dl_trackc_pep_v2025_ne_state_by_race_2020_2025",
+      "rowCount": 42
+    },
+    {
+      "id": "demographics.sahie_uninsured_by_race",
+      "domain": "demographics",
+      "name": "Uninsured Rate by Race (SAHIE)",
+      "description": "Uninsured Rate by Race (SAHIE) — 2023-2024",
+      "vintage": "2023-2024",
+      "source": "src_trackc__sahie_2023_2024_ne_state_by_race",
+      "rowCount": 14
+    },
+    {
+      "id": "demographics.nativity_foreign_born_share",
+      "domain": "demographics",
+      "name": "Foreign-Born Population Share",
+      "description": "Foreign-Born Population Share — 1990, 2000, 2010, 2022",
+      "vintage": "1990, 2000, 2010, 2022",
+      "source": "cx__dl_trackc_nea_nativity_and_ancestry_nebraska_geos",
+      "rowCount": 24
+    },
+    {
+      "id": "demographics.pep_pct_under18_by_race",
+      "domain": "demographics",
+      "name": "Population Under 18 by Race (%)",
+      "description": "Population Under 18 by Race (%) — 2025",
+      "vintage": "2025",
+      "source": "dl_trackc_pep_v2025_ne_age_by_race_2025",
+      "rowCount": 3
+    },
+    {
+      "id": "demographics.pep_pct_65plus_by_race",
+      "domain": "demographics",
+      "name": "Population 65+ by Race (%)",
+      "description": "Population 65+ by Race (%) — 2025",
+      "vintage": "2025",
+      "source": "dl_trackc_pep_v2025_ne_age_by_race_2025",
+      "rowCount": 3
+    },
+    {
+      "id": "health.current_asthma",
+      "domain": "health",
+      "name": "Current Asthma Prevalence",
+      "description": "Current Asthma Prevalence — 2024",
+      "vintage": "2024",
+      "source": "dl_round23_brfss_2023_2025_allrace",
+      "rowCount": 5
+    },
+    {
+      "id": "health.binge_drinking",
+      "domain": "health",
+      "name": "Binge Drinking Prevalence",
+      "description": "Binge Drinking Prevalence — 2024",
+      "vintage": "2024",
+      "source": "dl_round23_brfss_2023_2025_allrace",
+      "rowCount": 5
+    },
+    {
+      "id": "health.depression_diagnosis",
+      "domain": "health",
+      "name": "Depression Diagnosis Prevalence",
+      "description": "Depression Diagnosis Prevalence — 2024",
+      "vintage": "2024",
+      "source": "dl_round23_brfss_2023_2025_allrace",
+      "rowCount": 5
+    },
+    {
+      "id": "health.no_dental_visit",
+      "domain": "health",
+      "name": "No Dental Visit (Past Year)",
+      "description": "No Dental Visit (Past Year) — 2024",
+      "vintage": "2024",
+      "source": "dl_round23_brfss_2023_2025_allrace",
+      "rowCount": 5
+    },
+    {
+      "id": "health.no_routine_checkup",
+      "domain": "health",
+      "name": "No Routine Checkup (Past Year)",
+      "description": "No Routine Checkup (Past Year) — 2024",
+      "vintage": "2024",
+      "source": "dl_round23_brfss_2023_2025_allrace",
+      "rowCount": 5
+    },
+    {
+      "id": "health.no_flu_vaccination",
+      "domain": "health",
+      "name": "No Flu Vaccination",
+      "description": "No Flu Vaccination — 2024",
+      "vintage": "2024",
+      "source": "dl_round23_brfss_2023_2025_allrace",
+      "rowCount": 5
+    },
+    {
+      "id": "health.hypertension",
+      "domain": "health",
+      "name": "Hypertension Prevalence",
+      "description": "Hypertension Prevalence — 2024",
+      "vintage": "2024",
+      "source": "dl_round23_brfss_2023_2025_allrace",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.fair_or_poor_general_health",
+      "domain": "health",
+      "name": "Fair or Poor General Health",
+      "description": "Fair or Poor General Health — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.14_days_physical_health_not_good_past_30",
+      "domain": "health",
+      "name": "Days of Poor Physical Health, Past 30 Days (14+)",
+      "description": "Days of Poor Physical Health, Past 30 Days (14+) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.14_days_mental_health_not_good_past_30",
+      "domain": "health",
+      "name": "Days of Poor Mental Health, Past 30 Days (14+)",
+      "description": "Days of Poor Mental Health, Past 30 Days (14+) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.no_health_insurance_adults_1864",
+      "domain": "health",
+      "name": "No Health Insurance, Adults 18-64",
+      "description": "No Health Insurance, Adults 18-64 — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.could_not_see_a_doctor_because_of_cost_past_12_months",
+      "domain": "health",
+      "name": "Could Not See a Doctor Due to Cost (Past 12 Months)",
+      "description": "Could Not See a Doctor Due to Cost (Past 12 Months) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.no_routine_checkup_within_the_past_year",
+      "domain": "health",
+      "name": "No Routine Checkup (Past Year)",
+      "description": "No Routine Checkup (Past Year) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.no_leisuretime_physical_activity_past_30_days",
+      "domain": "health",
+      "name": "No Leisure-Time Physical Activity (Past 30 Days)",
+      "description": "No Leisure-Time Physical Activity (Past 30 Days) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.overweight_or_obese_bmi_25",
+      "domain": "health",
+      "name": "Overweight or Obese (BMI >= 25)",
+      "description": "Overweight or Obese (BMI >= 25) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.current_cigarette_smoker",
+      "domain": "health",
+      "name": "Current Cigarette Smoker",
+      "description": "Current Cigarette Smoker — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.binge_drinking_past_30_days",
+      "domain": "health",
+      "name": "Binge Drinking (Past 30 Days)",
+      "description": "Binge Drinking (Past 30 Days) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.heavy_drinking",
+      "domain": "health",
+      "name": "Heavy Drinking",
+      "description": "Heavy Drinking — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_high_blood_pressure",
+      "domain": "health",
+      "name": "Ever Told High Blood Pressure",
+      "description": "Ever Told High Blood Pressure — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_high_cholesterol",
+      "domain": "health",
+      "name": "Ever Told High Cholesterol",
+      "description": "Ever Told High Cholesterol — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_diabetes_excl_gestational",
+      "domain": "health",
+      "name": "Ever Told Diabetes (Excluding Gestational)",
+      "description": "Ever Told Diabetes (Excluding Gestational) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_coronary_heart_disease_or_heart_attack",
+      "domain": "health",
+      "name": "Ever Told Coronary Heart Disease or Heart Attack",
+      "description": "Ever Told Coronary Heart Disease or Heart Attack — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_stroke",
+      "domain": "health",
+      "name": "Ever Told Stroke",
+      "description": "Ever Told Stroke — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.current_asthma",
+      "domain": "health",
+      "name": "Current Asthma",
+      "description": "Current Asthma — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_arthritis",
+      "domain": "health",
+      "name": "Ever Told Arthritis",
+      "description": "Ever Told Arthritis — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_depressive_disorder",
+      "domain": "health",
+      "name": "Ever Told Depressive Disorder",
+      "description": "Ever Told Depressive Disorder — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_kidney_disease",
+      "domain": "health",
+      "name": "Ever Told Kidney Disease",
+      "description": "Ever Told Kidney Disease — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_copdemphysemachronic_bronchitis",
+      "domain": "health",
+      "name": "Ever Told COPD, Emphysema, or Chronic Bronchitis",
+      "description": "Ever Told COPD, Emphysema, or Chronic Bronchitis — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.ever_told_cancer_any_type",
+      "domain": "health",
+      "name": "Ever Told Cancer (Any Type)",
+      "description": "Ever Told Cancer (Any Type) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.deaf_or_serious_difficulty_hearing",
+      "domain": "health",
+      "name": "Deaf or Serious Difficulty Hearing",
+      "description": "Deaf or Serious Difficulty Hearing — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.blind_or_serious_difficulty_seeing",
+      "domain": "health",
+      "name": "Blind or Serious Difficulty Seeing",
+      "description": "Blind or Serious Difficulty Seeing — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.flu_shot_or_spray_past_12_months",
+      "domain": "health",
+      "name": "Flu Shot or Spray (Past 12 Months)",
+      "description": "Flu Shot or Spray (Past 12 Months) — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.did_not_graduate_high_school",
+      "domain": "health",
+      "name": "Did Not Graduate High School",
+      "description": "Did Not Graduate High School — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.college_graduate",
+      "domain": "health",
+      "name": "College Graduate",
+      "description": "College Graduate — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.household_income_under_25000",
+      "domain": "health",
+      "name": "Household Income Under $25,000",
+      "description": "Household Income Under $25,000 — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.household_income_100000_or_more",
+      "domain": "health",
+      "name": "Household Income $100,000 or More",
+      "description": "Household Income $100,000 or More — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.out_of_work",
+      "domain": "health",
+      "name": "Out of Work",
+      "description": "Out of Work — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss.unable_to_work",
+      "domain": "health",
+      "name": "Unable to Work",
+      "description": "Unable to Work — 2025",
+      "vintage": "2025",
+      "source": "dl_brfss_2025_ne_prevalence_by_race",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.fair_or_poor_general_health_hrqol4",
+      "domain": "health",
+      "name": "Fair or Poor General Health (HRQOL-4)",
+      "description": "Fair or Poor General Health (HRQOL-4) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.14_physically_unhealthy_days_hrqol4",
+      "domain": "health",
+      "name": "Physically Unhealthy Days, 14+ (HRQOL-4)",
+      "description": "Physically Unhealthy Days, 14+ (HRQOL-4) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.14_mentally_unhealthy_days_frequent_mental_distress_hrqol4",
+      "domain": "health",
+      "name": "Frequent Mental Distress, 14+ Unhealthy Days (HRQOL-4)",
+      "description": "Frequent Mental Distress, 14+ Unhealthy Days (HRQOL-4) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.14_activitylimitation_days_hrqol4_all_adults_skip_0_days",
+      "domain": "health",
+      "name": "Activity Limitation Days, 14+ (HRQOL-4)",
+      "description": "Activity Limitation Days, 14+ (HRQOL-4) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.ever_told_depressive_disorder",
+      "domain": "health",
+      "name": "Ever Told Depressive Disorder (Pooled)",
+      "description": "Ever Told Depressive Disorder (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.no_personal_doctor_or_healthcare_provider",
+      "domain": "health",
+      "name": "No Personal Doctor or Healthcare Provider",
+      "description": "No Personal Doctor or Healthcare Provider — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.could_not_see_a_doctor_because_of_cost_12_months",
+      "domain": "health",
+      "name": "Could Not See a Doctor Due to Cost (Pooled)",
+      "description": "Could Not See a Doctor Due to Cost (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.no_dental_visit_within_the_past_year",
+      "domain": "health",
+      "name": "No Dental Visit (Past Year, Pooled)",
+      "description": "No Dental Visit (Past Year, Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.insufficient_sleep_7_hours",
+      "domain": "health",
+      "name": "Insufficient Sleep (Under 7 Hours)",
+      "description": "Insufficient Sleep (Under 7 Hours) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.no_health_insurance_adults_1864",
+      "domain": "health",
+      "name": "No Health Insurance, Adults 18-64 (Pooled)",
+      "description": "No Health Insurance, Adults 18-64 (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.ever_told_diabetes_excl_gestational",
+      "domain": "health",
+      "name": "Ever Told Diabetes, Excluding Gestational (Pooled)",
+      "description": "Ever Told Diabetes, Excluding Gestational (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.no_leisuretime_physical_activity",
+      "domain": "health",
+      "name": "No Leisure-Time Physical Activity (Pooled)",
+      "description": "No Leisure-Time Physical Activity (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.current_cigarette_smoker",
+      "domain": "health",
+      "name": "Current Cigarette Smoker (Pooled)",
+      "description": "Current Cigarette Smoker (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.ever_told_high_blood_pressure",
+      "domain": "health",
+      "name": "Ever Told High Blood Pressure (Pooled)",
+      "description": "Ever Told High Blood Pressure (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.obesity_bmi_30",
+      "domain": "health",
+      "name": "Obesity (BMI >= 30)",
+      "description": "Obesity (BMI >= 30) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.deaf_or_serious_difficulty_hearing",
+      "domain": "health",
+      "name": "Deaf or Serious Difficulty Hearing (Pooled)",
+      "description": "Deaf or Serious Difficulty Hearing (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.blind_or_serious_difficulty_seeing",
+      "domain": "health",
+      "name": "Blind or Serious Difficulty Seeing (Pooled)",
+      "description": "Blind or Serious Difficulty Seeing (Pooled) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.serious_difficulty_walking_or_climbing_stairs",
+      "domain": "health",
+      "name": "Serious Difficulty Walking or Climbing Stairs",
+      "description": "Serious Difficulty Walking or Climbing Stairs — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.serious_difficulty_concentratingrememberingdeciding",
+      "domain": "health",
+      "name": "Serious Difficulty Concentrating, Remembering, or Deciding",
+      "description": "Serious Difficulty Concentrating, Remembering, or Deciding — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.received_food_stampssnap_past_12_months",
+      "domain": "health",
+      "name": "Received SNAP/Food Stamps (Past 12 Months)",
+      "description": "Received SNAP/Food Stamps (Past 12 Months) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.food_insecurity_food_bought_did_not_last_sdh_module",
+      "domain": "health",
+      "name": "Food Insecurity: Food Did Not Last (SDH Module)",
+      "description": "Food Insecurity: Food Did Not Last (SDH Module) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.could_not_pay_bills_sdh_module",
+      "domain": "health",
+      "name": "Could Not Pay Bills (SDH Module)",
+      "description": "Could Not Pay Bills (SDH Module) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.lack_of_reliable_transportation_sdh_module",
+      "domain": "health",
+      "name": "Lack of Reliable Transportation (SDH Module)",
+      "description": "Lack of Reliable Transportation (SDH Module) — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.feels_socially_isolatedlonely_usually_or_always",
+      "domain": "health",
+      "name": "Feels Socially Isolated or Lonely, Usually/Always",
+      "description": "Feels Socially Isolated or Lonely, Usually/Always — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.rarely_or_never_gets_emotional_support",
+      "domain": "health",
+      "name": "Rarely or Never Gets Emotional Support",
+      "description": "Rarely or Never Gets Emotional Support — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "brfss_pooled.dissatisfied_or_very_dissatisfied_with_life",
+      "domain": "health",
+      "name": "Dissatisfied or Very Dissatisfied With Life",
+      "description": "Dissatisfied or Very Dissatisfied With Life — 2021-2025 (pooled)",
+      "vintage": "2021-2025 (pooled)",
+      "source": "dl_brfss_pooled_2021_2025_ne_by_race_r9",
+      "rowCount": 5
+    },
+    {
+      "id": "owner_occupancy_rate",
+      "domain": "housing",
+      "name": "Owner Occupancy Rate (City)",
+      "description": "Owner Occupancy Rate (City) — 2022",
+      "vintage": "2022",
+      "source": "census_acs5_2022",
+      "rowCount": 115
+    },
+    {
+      "id": "poverty_rate",
+      "domain": "social_justice",
+      "name": "Poverty Rate (City)",
+      "description": "Poverty Rate (City) — 2022",
+      "vintage": "2022",
+      "source": "census_acs5_2022",
+      "rowCount": 414
+    },
+    {
+      "id": "total_population",
+      "domain": "demographics",
+      "name": "Total Population (City)",
+      "description": "Total Population (City) — 2022",
+      "vintage": "2022",
+      "source": "census_acs5_2022",
+      "rowCount": 115
     }
   ],
   "domainFiles": {
@@ -5611,7 +6646,9 @@
       "/data/geo_indicators_health_r1_allrace.json",
       "/data/canonical_extended.json",
       "/data/canonical_trends_allrace.json",
-      "/data/health_zcta.json"
+      "/data/health_zcta.json",
+      "/data/pipeline_staging/forkA_health.json",
+      "/data/geo_city_data.json"
     ],
     "education": [
       "/data/geo_indicators_education.json",
@@ -5622,7 +6659,9 @@
       "/data/geo_indicators_education_crdc_allrace.json",
       "/data/geo_indicators_education_r1_allrace.json",
       "/data/canonical_extended.json",
-      "/data/canonical_trends_allrace.json"
+      "/data/canonical_trends_allrace.json",
+      "/data/pipeline_staging/forkD_edu_crim.json",
+      "/data/geo_city_data.json"
     ],
     "criminal_justice": [
       "/data/geo_indicators_criminal_justice_allrace.json",
@@ -5643,7 +6682,9 @@
       "/data/geo_indicators_staging_demographics.json",
       "/data/geo_indicators_demographics_allrace_v2.json",
       "/data/geo_indicators_demographics_canonical.json",
-      "/data/canonical_extended.json"
+      "/data/canonical_extended.json",
+      "/data/pipeline_staging/forkE_demographics.json",
+      "/data/geo_city_data.json"
     ],
     "economics": [
       "/data/geo_indicators_economics__employment.json",
@@ -5666,12 +6707,26 @@
       "/data/geo_indicators_economics__poverty_allrace.json",
       "/data/geo_indicators_economics__wages_$15_hr.json",
       "/data/canonical_extended.json",
-      "/data/canonical_trends_allrace.json"
+      "/data/canonical_trends_allrace.json",
+      "/data/pipeline_staging/employment_ep_ratio_rows.json",
+      "/data/pipeline_staging/employment_joblessness_rows.json",
+      "/data/pipeline_staging/employment_lfpr_rows.json",
+      "/data/pipeline_staging/fork4_business_city_rows.json",
+      "/data/pipeline_staging/fork4_qwi_county_rows.json",
+      "/data/pipeline_staging/fork5_poverty_city_rows.json",
+      "/data/pipeline_staging/nea_business_jobs_rows.json",
+      "/data/pipeline_staging/nea_poverty_new_rows.json",
+      "/data/pipeline_staging/qwi_analysis.json",
+      "/data/pipeline_staging/forkB_economic.json",
+      "/data/geo_city_data.json"
     ],
     "housing": [
       "/data/geo_indicators_housing.json",
       "/data/geo_indicators_housing_expanded.json",
-      "/data/geo_indicators_staging_housing.json"
+      "/data/geo_indicators_staging_housing.json",
+      "/data/pipeline_staging/fork3_neighborhood_city_rows.json",
+      "/data/pipeline_staging/forkC_housing.json",
+      "/data/geo_city_data.json"
     ],
     "zcta": [
       "/data/geo_indicators_zcta.json",
@@ -5690,7 +6745,8 @@
     ],
     "social_justice": [
       "/data/geo_indicators_social_justice.json",
-      "/data/canonical_extended.json"
+      "/data/canonical_extended.json",
+      "/data/geo_city_data.json"
     ],
     "social_services": [
       "/data/geo_indicators_social_services_allrace.json"
