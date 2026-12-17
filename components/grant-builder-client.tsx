@@ -97,12 +97,20 @@ interface Hp2030Match {
 
 // ============= Grant program configuration ====================================
 
+// Domain values below must match ALL_DOMAINS exactly — they're the sole
+// domain filter whenever selectedDomains is empty (getDomainStats()/
+// getZctaGaps()'s indicator_id-prefix match). Found via completeness audit:
+// hud pointed at 'economics' (ALL_DOMAINS has a dedicated 'housing_infrastructure'
+// domain HUD CDBG/HOME should use) and dol pointed at the literal string
+// 'workforce', which doesn't exist anywhere in ALL_DOMAINS (the real key is
+// 'workforce_development') — both silently matched zero indicators in the
+// single-domain fallback case.
 const GRANT_PROGRAMS = [
-  { key: 'hud', label: 'HUD CDBG / HOME (Housing)', agency: 'HUD', domain: 'economics', keyStat: 'housing cost burden', dbSource: 'CHAS LMI tables' },
+  { key: 'hud', label: 'HUD CDBG / HOME (Housing)', agency: 'HUD', domain: 'housing_infrastructure', keyStat: 'housing cost burden', dbSource: 'CHAS LMI tables' },
   { key: 'cdc', label: 'CDC / HRSA (Health Equity)', agency: 'HHS', domain: 'health', keyStat: 'uninsured rate', dbSource: 'County Health Rankings' },
   { key: 'doj', label: 'DOJ / BJA (Justice)', agency: 'DOJ', domain: 'social_justice', keyStat: 'incarceration rate', dbSource: 'BJS / FBI CDE' },
   { key: 'doe', label: 'DOE Title I/II (Education)', agency: 'ED', domain: 'education', keyStat: 'graduation rate gap', dbSource: 'NDE / IPEDS' },
-  { key: 'dol', label: 'DOL / WIOA (Workforce)', agency: 'DOL', domain: 'workforce', keyStat: 'unemployment gap', dbSource: 'BLS / ACS' },
+  { key: 'dol', label: 'DOL / WIOA (Workforce)', agency: 'DOL', domain: 'workforce_development', keyStat: 'unemployment gap', dbSource: 'BLS / ACS' },
 ] as const;
 
 type ProgramKey = (typeof GRANT_PROGRAMS)[number]['key'];
