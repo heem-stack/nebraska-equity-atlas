@@ -7,6 +7,7 @@ import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { classifyStrength, strongestRateRatio, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
 import { fetchData } from '@/lib/fetch-data';
+import { resolveDomainAlias, resolveUiFilterSlug } from '@/lib/canonical/domains';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -140,6 +141,30 @@ const PROGRAM_REF_TABLE = [
   { program: 'WIOA Workforce', agency: 'DOL', sections: 'Unemployment gaps, wage disparities, occupation segregation', db: 'Bureau of Labor Statistics' },
 ];
 
+// ============= Domain-vocabulary bridge ========================================
+//
+// Found during the County-mode implementation below, then confirmed to also
+// break two existing data paths: this app's data files use at least two
+// different legacy domain spellings that don't match ALL_DOMAINS' canonical
+// long-form keys at all, so a raw `domains.includes(row.domain)` check
+// silently excludes real data regardless of what the user selects:
+//   - geo_indicators_acs_allrace_zcta.json: acs_homeownership_rate's domain
+//     is 'housing', never 'housing_infrastructure' — this indicator could
+//     never appear in Top Equity Gaps for ANY domain selection.
+//   - home_stats.json: acs_unemployment_rate's domain is 'workforce', never
+//     'workforce_development' — same silent exclusion.
+// lib/canonical/domains.ts already has two purpose-built, non-overlapping
+// alias tables for exactly this (resolveDomainAlias for the main-catalog
+// short forms 'workforce'/'demographic', resolveUiFilterSlug for the
+// UI-filter vocabulary's short forms 'housing'/'civic'/'population'/
+// 'environment') — composing both normalizes every domain spelling found
+// across all of this component's data sources to ALL_DOMAINS' own keys
+// (verified against all 6 ZCTA-file domains, all 5 home_stats.json domains,
+// and all 8 canonical_extended_allrace.json domains — every one now matches).
+function normalizeDataDomain(raw: string): string {
+  return resolveUiFilterSlug(resolveDomainAlias(raw));
+}
+
 // ============= getDomainStats (null-guarded — GB-CRASH fix) ===================
 //
 // Race-aware as of the fix below: this previously ignored primaryRaceKey/
@@ -163,7 +188,18 @@ function getDomainStats(
 
   const fromHeadline: EquityGapItem[] = [];
   for (const h of homeStats.headline_indicators ?? []) {
-    if (!domains.some((d) => h.indicator_id.startsWith(d + '.'))) continue;
+    // Filter by the indicator's own `domain` field, not an indicator_id
+    // prefix match — found while investigating County mode's data sources
+    // and checking this same pattern: home_stats.json's own indicator_ids don't
+    // consistently use a "domain." prefix (e.g. domain='economics' but
+    // indicator_id='acs_poverty_rate', not 'economics.poverty_rate'), so the
+    // old `indicator_id.startsWith(d + '.')` check only ever matched
+    // 'health.uninsured' — poverty, unemployment, homeownership, and income
+    // could never surface in Top Equity Gaps for Statewide/City/County mode
+    // regardless of which domains were selected. Also normalized through
+    // normalizeDataDomain() — h.domain is 'workforce' here, not
+    // 'workforce_development' — see that function's comment.
+    if (!domains.includes(normalizeDataDomain(h.domain))) continue;
     if (h.unit === 'usd_and_count' || h.unit === 'usd_and_percent') continue;
     const target = h.rates_by_race?.[primaryRaceKey]?.rate;
     const comparison = h.rates_by_race?.[comparisonRaceKey]?.rate;
@@ -529,11 +565,18 @@ function getZctaGaps(
   primaryRaceKey = 'black',
   comparisonRaceKey = 'white',
 ): EquityGapItem[] {
-  const zipRows = rows.filter((r) => r.geography_id === zip && domains.includes(r.domain));
+  // Normalized via normalizeDataDomain(): this file's acs_homeownership_rate
+  // has domain 'housing', never 'housing_infrastructure' (ALL_DOMAINS' key)
+  // -- without this, homeownership could never appear in Top Equity Gaps
+  // for any domain selection at all, confirmed during the completeness audit.
+  const zipRows = rows.filter((r) => r.geography_id === zip && domains.includes(normalizeDataDomain(r.domain)));
   const byIndicator = new Map<string, { target?: number; comparison?: number; domain: string }>();
   for (const row of zipRows) {
     if (!byIndicator.has(row.indicator_id)) {
-      byIndicator.set(row.indicator_id, { domain: row.domain });
+      // Store the normalized domain so EquityGapItem.domain (shown in the
+      // XLSX export's Domain column and the GeoJSON export) reads
+      // 'housing_infrastructure' rather than the data file's raw 'housing'.
+      byIndicator.set(row.indicator_id, { domain: normalizeDataDomain(row.domain) });
     }
     const entry = byIndicator.get(row.indicator_id)!;
     if (row.race_group === primaryRaceKey && row.value != null) entry.target = row.value;
@@ -569,6 +612,9 @@ function getZctaGaps(
 
 interface GrantBuilderClientProps {
   data?: IndicatorRow[];
+  // Was declared but never passed from page.tsx nor destructured here —
+  // now wired up to carry the geo crosswalk's county entries (name + FIPS),
+  // needed to resolve County mode's free-text input to a geography_id.
   geoData?: GeoCrosswalkEntry[];
   zctas?: ZctaItem[];
   zctaStats?: Record<string, ZctaStats>;
@@ -579,6 +625,7 @@ interface GrantBuilderClientProps {
 
 export default function GrantBuilderClient({
   data = [],
+  geoData = [],
   zctas = [],
   zctaStats = {},
   homeStats,
@@ -739,6 +786,32 @@ export default function GrantBuilderClient({
     return undefined;
   }
 
+  // Resolve free-text county input to a FIPS code + canonical name, mirroring
+  // resolveLocation() above. geoData's county entries come from geo_crosswalk.json
+  // (names like "Douglas County, NE") — matches "Douglas", "Douglas County",
+  // and "Douglas County, NE" alike by stripping the ", NE" suffix and trailing
+  // "County" from both sides before comparing.
+  function resolveCounty(input: string): { fips: string; name: string } | undefined {
+    const trimmed = input.trim();
+    if (!trimmed) return undefined;
+    const counties = geoData.filter((g) => g.geography_type === 'county');
+
+    const byFips = counties.find((c) => c.geography_id === trimmed);
+    if (byFips) return { fips: byFips.geography_id, name: byFips.name };
+
+    const simplify = (s: string) =>
+      s
+        .toLowerCase()
+        .replace(/,?\s*ne$/i, '')
+        .replace(/\s+county$/i, '')
+        .trim();
+    const lc = simplify(trimmed);
+    const byName = counties.find((c) => simplify(c.name) === lc || simplify(c.name).startsWith(lc));
+    if (byName) return { fips: byName.geography_id, name: byName.name };
+
+    return undefined;
+  }
+
   async function handleBuild() {
     const trimmed = location.trim();
 
@@ -774,8 +847,57 @@ export default function GrantBuilderClient({
       return;
     }
 
-    // City and county geography: use statewide data with the entered label
-    if (geoMode === 'city' || geoMode === 'county') {
+    // County geography: resolves the typed name to a real, validated county
+    // (geoData's crosswalk entries) instead of accepting any text — a
+    // genuine improvement on its own — but still falls back to statewide
+    // data for Top Equity Gaps rather than wiring up getCountyGaps() against
+    // the `data` prop. Investigated that path fully (getCountyGaps() is
+    // written and correct) and deliberately held it back: the ONLY domain
+    // with any actual county-level rows in canonical_extended_allrace.json
+    // is 'demographics' (DEM001-DEM005) — every other domain in that file is
+    // state-level only (geography_id='NE' exclusively, confirmed by
+    // counting rows per domain). Worse, DEM001-005's own values don't look
+    // like reliable rate/share data suitable for an equity-gap ratio: DEM002
+    // has negative values and values over 100 for the same county (e.g.
+    // Hispanic -82.40, "Two or more races" 139.05 — not a percentage or
+    // share), and DEM004's values cluster tightly around 0.5 across every
+    // race group, looking like an unrelated metric (e.g. a sex ratio), not
+    // a disparity measure. Computing "Top Equity Gaps" from these would risk
+    // generating a misleading statistic in a real grant document with the
+    // same confidence and narrative-strength language as a genuine ACS
+    // poverty-rate gap. Reported rather than guessed at what DEM001-005
+    // actually measure without a data dictionary.
+    if (geoMode === 'county') {
+      const resolvedCounty = resolveCounty(trimmed);
+      if (!resolvedCounty) {
+        showToast('County not found. Try a Nebraska county name, e.g. "Douglas County".');
+        setLoading(false);
+        return;
+      }
+      setResolvedZip('');
+      setResolvedCity(resolvedCounty.name);
+      const progCounty = GRANT_PROGRAMS.find((p) => p.key === program);
+      const progDomainCounty = progCounty?.domain ?? 'economics';
+      const domainsCounty = selectedDomains.length > 0 ? selectedDomains : [progDomainCounty];
+      const { primaryRaceKey: primaryRaceKeyCounty, comparisonRaceKey: comparisonRaceKeyCounty } =
+        derivePrimaryComparisonRaceKeys(selectedRaces);
+      setTopGaps(
+        homeStats ? getDomainStats(homeStats, domainsCounty, primaryRaceKeyCounty, comparisonRaceKeyCounty) : [],
+      );
+      setQctEligible(null);
+      setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
+      setBuilt(true);
+      setLoading(false);
+      showToast(`Needs statement generated using Nebraska equity data for ${resolvedCounty.name}.`);
+      return;
+    }
+
+    // City geography: no real per-city, race-disaggregated data source has
+    // been wired up yet (separate from County above — would need a
+    // different file, geo_indicators_city.json / geo_city_data.json, with a
+    // shape not yet audited) — falls back to statewide data with the typed
+    // city name as the display label only, same as before this round.
+    if (geoMode === 'city') {
       setResolvedZip('');
       setResolvedCity(trimmed);
       const progCity = GRANT_PROGRAMS.find((p) => p.key === program);

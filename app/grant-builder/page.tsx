@@ -87,6 +87,11 @@ function buildZctaList(): ZctaItem[] {
 export default function GrantBuilderPage() {
   const ALL_ZCTAS = buildZctaList();
   const ZCTA_STATS: Record<string, ZctaStats> = {};
+  // Passed through so County geography mode can resolve a typed county name
+  // to a FIPS code (geo_crosswalk.json's county entries carry both) — this
+  // prop existed in the client component's interface but was never actually
+  // supplied, confirmed during the completeness audit.
+  const GEO_DATA = getGeoCrosswalk();
   return (
     <main>
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Grant Needs Statement Builder' }]} />
@@ -100,7 +105,13 @@ export default function GrantBuilderPage() {
           </p>
         </div>
       </header>
-      <GrantBuilderClient data={ALL_ROWS} zctas={ALL_ZCTAS} zctaStats={ZCTA_STATS} homeStats={HOME_STATS} />
+      <GrantBuilderClient
+        data={ALL_ROWS}
+        geoData={GEO_DATA}
+        zctas={ALL_ZCTAS}
+        zctaStats={ZCTA_STATS}
+        homeStats={HOME_STATS}
+      />
     </main>
   );
 }
