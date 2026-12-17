@@ -18,8 +18,8 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'rei',
     term: 'REI',
     definition:
-      "Racial Equity Index — the Atlas's composite 0–100 score summarizing how closely a racial/ethnic group's outcomes align with the reference population (NE State Average, or White/non-Hispanic by convention) across a domain's indicators. 100 means perfect parity; lower scores mean greater disparity.",
-    related: ['index-of-disparity', 'black-white-gap'],
+      "Racial Equity Index — the Atlas's composite 0–100 score summarizing how closely a racial/ethnic group's outcomes align with the reference population (NE State Average, or White/non-Hispanic by convention) across a domain's indicators. 100 means perfect parity; lower scores mean greater disparity. This is the REI-NE score shown on the Results page (precomputed per geography). The Analyze section's \"Nebraska Racial Equity Index\" page shows a differently-computed \"Parity Score\" under a similar name — see that entry for how the two differ.",
+    related: ['index-of-disparity', 'black-white-gap', 'analyze-parity-score'],
   },
   {
     key: 'rr',
@@ -64,6 +64,13 @@ export const GLOSSARY: GlossaryEntry[] = [
     related: ['index-of-disparity'],
   },
   {
+    key: 'analyze-parity-score',
+    term: 'Parity Score (Equity Index page)',
+    definition:
+      "The score shown on the Analyze section's \"Nebraska Racial Equity Index\" page — not the same number or formula as the REI shown on the Results page, despite the similar name. It's computed directly from each indicator's Rate Ratio: 100 ÷ RR when RR is 1 or more, or RR × 100 when RR is below 1, averaged across indicators for the domain and composite scores. 100 means full parity; lower means greater disparity. Because the formula differs from the Results page's REI-NE pipeline, the two scores for the same race group and domain won't generally match — treat them as two different equity measures, not two readings of the same one.",
+    related: ['rei', 'rr'],
+  },
+  {
     key: 'bgv',
     term: 'BGV (Between-Group Variance)',
     definition:
@@ -74,7 +81,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'ln-rr',
     term: 'ln(RR)',
     definition:
-      'The natural log of the Rate Ratio, used to build a symmetric confidence interval around it. The Atlas estimates the 95% confidence interval as ln(RR) ± 1.96 × SE, with SE approximated at 0.30 — a conservative assumption for ACS 5-year sub-county estimates, since exact sample sizes are not available in the underlying data. This interval is an approximation, not an exact calculation.',
+      'The natural log of the Rate Ratio, used to build a symmetric confidence interval around it. In the main Results table, the Atlas estimates the 95% confidence interval as ln(RR) ± 1.96 × SE, with SE approximated at 0.30 — a conservative assumption for ACS 5-year sub-county estimates, since exact sample sizes are not available there. This interval is an approximation, not an exact calculation. The "Race/Ethnicity Disparity Breakdown" panel you get by clicking a row uses a more precise, data-driven SE instead, calculated from real sample sizes when they are available for that indicator and race group — so its 95% CI can differ from the main table\'s. When sample sizes aren\'t available, that panel shows "95% CI unavailable" rather than falling back to the 0.30 approximation.',
     related: ['rr', 'bh-fdr'],
   },
   {
@@ -136,7 +143,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     term: 'Contracting Disparity Ratio',
     definition:
       "The focal race's share of state contract dollars in a domain divided by the reference race's share, for vendor-owner race rather than program-recipient race. Like the Rate Ratio, a ratio below 1.0 means the focal group's businesses received a smaller share of contract dollars than the reference group's; above 1.0 means a larger share. It measures contracting/procurement equity, a different concept from the Rate Ratio's per-capita program-spending equity, even though both use the same focal÷reference orientation and severity thresholds.",
-    related: ['rr'],
+    related: ['rr', 'mbe'],
+  },
+  {
+    key: 'mbe',
+    term: 'MBE (Minority Business Enterprise)',
+    definition:
+      "This page's label for a state contract vendor whose business is majority-owned by someone who isn't white, drawn from the real NDAS system's self-reported MBE/WBE vendor certifications. It classifies who owns the business receiving the contract, not who the contracted work served or benefited. See Contracting Disparity Ratio for the same ownership-race breakdown by individual race rather than one combined non-white total.",
+    related: ['contracting-disparity'],
   },
   {
     key: 'least-served-county',

@@ -1320,12 +1320,14 @@ export default function BudgetClient() {
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 {[
                   { label: 'Total Contracts (filtered)', value: fmt(ctgTotal), sub: `FY${yearMin}–FY${yearMax}` },
-                  { label: 'MBE / Non-White Share', value: `${mbeShare}%`, sub: 'of contract dollars' },
+                  { label: 'MBE / Non-White Share', value: `${mbeShare}%`, sub: 'of contract dollars', glossaryKey: 'mbe' as const },
                   { label: 'Top Domain', value: topDomain, sub: 'by contract value' },
                   { label: 'Top Minority Vendor Group', value: topMinorityRace, sub: 'by contract dollars' },
                 ].map(tile => (
                   <div key={tile.label} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1rem 1.25rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
-                    <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 600, marginBottom: 4 }}>{tile.label}</div>
+                    <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 600, marginBottom: 4 }}>
+                      {tile.glossaryKey ? <GlossaryTerm glossaryKey={tile.glossaryKey}>{tile.label}</GlossaryTerm> : tile.label}
+                    </div>
                     <div style={{ fontSize: 22, fontWeight: 800, color: '#1a4971', letterSpacing: '-0.5px' }}>{tile.value}</div>
                     <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 2 }}>{tile.sub}</div>
                   </div>
