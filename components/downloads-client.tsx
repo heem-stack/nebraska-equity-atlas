@@ -10,6 +10,7 @@ type RawRow = {
   indicator?: string;
   indicator_id?: string;
   year?: number | string;
+  vintage_year?: number | string;
   raceth?: string | number;
   raceth_label?: string;
   race_code?: string;
@@ -254,7 +255,12 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
 
 function mapRaw(raw: RawRow, domain: string): ExportRow {
   const id = raw.indicator_id ?? raw.indicator ?? '';
-  const yr = typeof raw.year === 'string' ? parseInt(raw.year, 10) : (raw.year ?? 0);
+  // Some files (geo_indicators_infrastructure_allrace.json, geo_indicators_health_cdc_expanded.json)
+  // carry no `year` field at all, only `vintage_year` -- confirmed live, exports of those files
+  // showed year: 0 for every row. Falls back the same way the rest of mapRaw() already does for
+  // other inconsistently-named source fields.
+  const yearRaw = raw.year ?? raw.vintage_year;
+  const yr = typeof yearRaw === 'string' ? parseInt(yearRaw, 10) : (yearRaw ?? 0);
   const rawVal = typeof raw.value === 'string' ? parseFloat(raw.value) : raw.value;
   // Was raw.geo_code_long ?? '' only -- some fetched files (e.g. canonical_extended_allrace.json,
   // used for population exports) use `geography_id` instead, so rows from those files exported
@@ -544,6 +550,15 @@ export default function DownloadsClient() {
           exportRows.push(mapRaw(row, domain));
         }
       }
+
+      // Catalog-membership filter: some ids (poverty_rate, total_population, owner_occupancy_rate
+      // confirmed live) were deliberately left out of downloads_meta.json's indicators[] as
+      // ambiguous/unresolved, but the export loop above only filters rows by domain, never checks
+      // whether the row's own id is actually in the catalog -- so those excluded ids still leaked
+      // into every export regardless. The catalog decision and the export are two separate code
+      // paths that must agree; this is the one place that enforces it.
+      const catalogIds = new Set(meta?.indicators.map(i => `${i.domain}|${i.id}`) ?? []);
+      exportRows = exportRows.filter(r => catalogIds.has(`${r.domain}|${r.indicator_id}`));
 
       // D1: filter by selected race groups
       const allRacesSelected = selectedRaces.length === RACE_GROUPS.length;
