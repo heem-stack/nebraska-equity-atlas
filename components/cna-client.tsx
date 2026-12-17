@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
-import { getRaceLabel } from '@/lib/canonical/race';
+import { getRaceLabel, RACE_LABELS } from '@/lib/canonical/race';
 import { resolveDomainAlias, getDomainLabel, getDomainCatalog } from '@/lib/canonical/domains';
 import { GlossaryTerm } from '@/components/glossary-term';
 
@@ -254,6 +254,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
   // PEARL data: indicatorId → PEARLRow
   const [pearl, setPearl] = useState<Record<string, PEARLRow>>({});
 
+  // Domain filter chips on the BPRS step were rendered as plain <span>s with a comment calling
+  // them "Domain filter chips" but no onClick ever existed -- confirmed live (clicking produced
+  // no change) and in source (buildIndicatorList/renderPrioritize never read a filter value). This
+  // state + the chips' onClick below make them do what the comment always said they should.
+  const [domainFilter, setDomainFilter] = useState<string | null>(null);
+
   // Logic model (for top priority)
   const [logicProblem, setLogicProblem] = useState('');
   const [logicInputs, setLogicInputs] = useState('');
@@ -295,6 +301,17 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
       domainsMeta
         .filter((d) => d.status !== 'coming_soon')
         .map((d) => ({ ...d, indicator_count: domainCatalog.get(d.domain) ?? d.indicator_count })),
+    [domainsMeta, domainCatalog],
+  );
+
+  // Live total for the Export footer, replacing home_stats.json's static `totalIndicators` (112)
+  // -- the same stale-static-count pattern home-stats.tsx was already fixed to stop using
+  // site-wide (see that file's own totalIndicators/totalRaceGroups comment), just never ported
+  // here. Summed over domainsMeta's own domains (the real "subject domain" set; matches
+  // home-stats.tsx's NON_SUBJECT_DOMAIN_SLUGS filter, since domainsMeta already excludes the
+  // zcta/population/other/geographic buckets that filter exists to drop).
+  const totalIndicatorsLive = useMemo(
+    () => domainsMeta.reduce((sum, d) => sum + (domainCatalog.get(d.domain) ?? d.indicator_count), 0),
     [domainsMeta, domainCatalog],
   );
 
@@ -691,12 +708,14 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
             Nebraska Equity Atlas — Available Data
           </div>
           <p style={{ fontSize: '11px', color: '#71767A', margin: '0 0 10px' }}>
-            These tiles count every indicator available Atlas-wide for your selected geography.
-            The next step, <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization,
-            draws from a fixed set of 20 Healthy People 2030-aligned indicators spanning only 7 of
-            these domains — Economics, Health, Education, Workforce Development, Infrastructure,
-            Social Justice, and Civic Engagement — so indicators in the remaining domains shown
-            above aren&apos;t scored there.
+            These counts reflect the Atlas&apos;s statewide catalog, not confirmed coverage for the
+            geography you picked above — smaller places often have less data than the state or
+            county level does. The next step,{' '}
+            <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization, draws from a fixed
+            set of 20 Healthy People 2030-aligned indicators spanning only 7 of these domains —
+            Economics, Health, Education, Workforce Development, Infrastructure, Social Justice,
+            and Civic Engagement — so indicators in the remaining domains shown above aren&apos;t
+            scored there.
           </p>
           <div
             style={{
@@ -752,32 +771,55 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
           Magnitude × Community Concern (max 100). Score the indicators most relevant to your CNA.
         </div>
 
-        {/* Domain filter chips */}
+        {/* Domain filter chips -- click to show only that domain, click again (or "All") to clear */}
         <div style={{ marginBottom: '12px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {domainFilter && (
+            <button
+              type="button"
+              onClick={() => setDomainFilter(null)}
+              style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                padding: '3px 10px',
+                borderRadius: '12px',
+                background: '#fff',
+                color: '#3D4551',
+                border: '1px solid #DFE1E2',
+                cursor: 'pointer',
+              }}
+            >
+              × All
+            </button>
+          )}
           {Object.keys(DOMAIN_COLORS).map((dom) => {
             const count = indicators.filter((i) => i.domain === dom).length;
             if (count === 0) return null;
+            const active = domainFilter === dom;
             return (
-              <span
+              <button
                 key={dom}
+                type="button"
+                onClick={() => setDomainFilter(active ? null : dom)}
+                aria-pressed={active}
                 style={{
                   fontSize: '11px',
                   fontWeight: 700,
                   padding: '3px 10px',
                   borderRadius: '12px',
-                  background: `${domainColor(dom)}22`,
-                  color: domainColor(dom),
+                  background: active ? domainColor(dom) : `${domainColor(dom)}22`,
+                  color: active ? '#fff' : domainColor(dom),
                   border: `1px solid ${domainColor(dom)}55`,
+                  cursor: 'pointer',
                 }}
               >
                 {dom} ({count})
-              </span>
+              </button>
             );
           })}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {indicators.map((ind) => {
+          {indicators.filter((ind) => !domainFilter || ind.domain === domainFilter).map((ind) => {
             const scores = bprs[ind.id] ?? { magnitude: 0, concern: 0 };
             const bprsScore = scores.magnitude * scores.concern;
             const hasData = ind.currentBlackRate != null;
@@ -1310,7 +1352,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
           }}
         >
           Data powered by the Nebraska Equity Atlas · neequityatlas.com ·{' '}
-          {homeStats.totalIndicators ?? indicators.length}+ indicators · {homeStats.totalRaceGroups ?? 7} race groups
+          {totalIndicatorsLive}+ indicators ·{' '}
+          {Object.keys(RACE_LABELS).filter((r) => r !== 'all').length} race groups
         </div>
       </div>
     );
