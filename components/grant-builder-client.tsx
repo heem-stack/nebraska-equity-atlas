@@ -115,7 +115,11 @@ const RACE_GROUPS = [
   'Asian',
   'American Indian/Alaska Native',
   'Native Hawaiian/Pacific Islander',
-  'Two or More Races',
+  // Was 'Two or More Races' — corrected to match lib/canonical/race.ts's
+  // RACE_LABELS.multiracial, the single source of truth this label had
+  // drifted from (interpretability-audit-main-reconciliation.md flagged
+  // the same race-key/label drift pattern elsewhere in the app).
+  'Multiracial',
 ] as const;
 
 type RaceGroup = (typeof RACE_GROUPS)[number];
@@ -297,6 +301,17 @@ const ALL_DOMAINS = [
 
 type DomainKey = (typeof ALL_DOMAINS)[number];
 
+// Investigated repointing this to lib/canonical/domains.ts's getDomainLabel()
+// (the same canonical-module-duplication fix applied to downloads-client.tsx)
+// and deliberately did NOT: getDomainLabel() title-cases the raw slug with no
+// per-domain override, so it would return "Housing Infrastructure" and "Child
+// Family Welfare" for 2 of these 13 keys — losing the "&" and regressing two
+// already-correct labels to fix a label-drift risk that doesn't exist here
+// (ALL_DOMAINS' 13 slugs were verified against domains_meta.json's own
+// taxonomy in the original audit and match exactly, unlike Budget's 'multi'
+// vs 'multiracial' key mismatch). Fixing getDomainLabel()'s title-casing to
+// special-case "&" domains is a shared-module change affecting every other
+// page that calls it, out of scope for a Grant-Builder-only fix.
 const DOMAIN_LABELS: Record<DomainKey, string> = {
   education: 'Education',
   health: 'Health',
@@ -334,7 +349,7 @@ const RACE_GROUP_KEY_MAP: Partial<Record<RaceGroup, string>> = {
   Asian: 'asian',
   'American Indian/Alaska Native': 'aian',
   'Native Hawaiian/Pacific Islander': 'nhpi',
-  'Two or More Races': 'multiracial',
+  Multiracial: 'multiracial',
 };
 
 // ============= Module-level data caches =======================================
@@ -483,6 +498,22 @@ function getCountyFipsFromZip(zip: string): string | null {
   return null;
 }
 
+// Unit inference for ZCTA-level indicators only. Deliberately NOT lib/canonical/
+// units.ts's shared inferUnit() — checked it against this file's actual 6
+// indicator_ids (acs_poverty_rate, acs_median_household_income,
+// acs_unemployment_rate, acs_homeownership_rate, acs_bachelors_or_higher,
+// acs_total_population) and it would mis-classify 5 of 6 as 'count', because
+// its percent-detection relies on a "measure" code prefix (p.../pct_.../
+// race_p_...) that AllRaceZctaRow doesn't carry at all — only indicator_id.
+// This was previously a hardcoded 'rate' literal for every indicator
+// regardless of whether it's actually a percentage, a dollar amount, or a
+// population count.
+function inferZctaUnit(indicatorId: string): string {
+  if (indicatorId.includes('income')) return 'usd';
+  if (indicatorId.includes('population')) return 'count';
+  return 'percent_0_100'; // poverty_rate, unemployment_rate, homeownership_rate, bachelors_or_higher
+}
+
 function getZctaGaps(
   rows: AllRaceZctaRow[],
   zip: string,
@@ -517,7 +548,7 @@ function getZctaGaps(
       black: entry.target,
       white: entry.comparison,
       rate_ratio: rr,
-      unit: 'rate',
+      unit: inferZctaUnit(id),
       vintage: 'ACS 2023',
     });
   }
@@ -939,6 +970,13 @@ export default function GrantBuilderClient({
         'Source: Nebraska Equity Atlas (neequityatlas.com)',
         'U.S. Census Bureau, American Community Survey 5-Year Estimates (2019–2023)',
         'HUD CHAS, BLS, NDE, HMDA, Vera Institute, County Health Rankings',
+        '',
+        // Unconditional, unlike Section E's copy of this same notice: Sections
+        // A-D (demographics, QCT status, equity gaps, legislative context) cite
+        // real figures regardless of whether the user filled in any org profile
+        // field, so this document needs the disclaimer even when Section E
+        // (and its own embedded notice) is skipped entirely.
+        NARRATIVE_VERIFY_NOTICE,
       ]
         .filter((l) => l !== '')
         .join('\n');
@@ -977,6 +1015,10 @@ export default function GrantBuilderClient({
       const data = {
         type: 'FeatureCollection',
         metadata: {
+          source: 'Nebraska Equity Atlas (neequityatlas.com)',
+          // Parity with the XLSX export's sourceRow and the DOCX footer's
+          // unconditional notice — this file also leaves the tool's domain.
+          disclaimer: 'Verify figures against source data before citing in a funding application.',
           location: resolvedCity || resolvedZip || 'Nebraska',
           generated: new Date().toISOString(),
           ...(geometry
