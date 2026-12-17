@@ -738,6 +738,58 @@ function isAbsoluteCountMeasure(measure: string | undefined, indicatorId: string
 }
 
 /**
+ * 2026-12-17: the Nebraska choropleth map (ResultsChoroplethMap, rendered below) has exactly one
+ * data source, geo_indicators_county_allrace.json, which covers only these 35 indicator_ids out
+ * of the ~490 on this page -- confirmed by listing every distinct indicator_id in that file.
+ * Picking a map-covered indicator as the default (before falling back to "first loaded row",
+ * below) means the map shows real data on first load instead of gray "No data" for every county,
+ * which is what happened for the vast majority of page loads before this fix: the old fallback
+ * almost never landed on one of these 35 among the ~490 possible first rows. A verified, static
+ * snapshot of this file's coverage, not a live lookup (same "re-verify if the source file's
+ * coverage changes" caveat as IPUMS_COUNT_MEASURES_WITH_PERCENT_SIBLING above) -- the map
+ * component fetches this same file independently, so duplicating that fetch here just to read
+ * the id list live isn't worth the extra round trip for a list that only changes with a pipeline
+ * update.
+ */
+const MAP_COVERED_INDICATOR_IDS = new Set([
+  'acs5_2022.bachelors_or_higher',
+  'acs5_2022.homeownership_rate',
+  'acs5_2022.median_household_income',
+  'acs5_2022.poverty_rate',
+  'acs5_2022.total_population',
+  'acs5_2022.unemployment_rate',
+  'algebra1_enrollment',
+  'algebra2_enrollment',
+  'ap_enrollment',
+  'biology_enrollment',
+  'calculus_enrollment',
+  'chemistry_enrollment',
+  'computer_science_enrollment',
+  'dual_enrollment',
+  'expulsion_no_ed',
+  'expulsion_rate',
+  'geometry_enrollment',
+  'gifted_talented',
+  'grade_retention',
+  'homeownership_rate',
+  'iss_suspension',
+  'law_referral',
+  'median_household_income',
+  'occupational_representation',
+  'oos_suspension_1',
+  'oos_suspension_multiple',
+  'per_capita_income',
+  'physics_enrollment',
+  'poverty_rate',
+  'restraint_seclusion',
+  'sat_act',
+  'school_arrest',
+  'specialed_oos_suspension',
+  'specialed_removal_events',
+  'unemployment_rate',
+]);
+
+/**
  * 2026-12-16: real population-share-by-race data, for Levin's Population Attributable Risk
  * formula (lib/equity-gap.ts's computePAR()). Checked what's actually available before writing
  * this, per the stats-validation finding that PAR% was using (RR-1)/RR (Excess Fraction) with
@@ -2666,6 +2718,26 @@ export default function ResultsClient({
     [rowsForPivot, raceA, raceB],
   );
 
+  /**
+   * 2026-12-17: the row the choropleth map (and its "Showing map for" label) falls back to
+   * before the user clicks any table row. Was computed separately (and identically) in three
+   * places below -- the label text, indicatorId, and indicatorName -- with no guard against the
+   * three drifting out of sync; computed once here instead, same "stop maintaining two things
+   * that must agree" reasoning used elsewhere in this file. Prefers a MAP_COVERED_INDICATOR_IDS
+   * match (see above) so the map shows real county data on first load instead of gray "No data"
+   * for the ~455 indicators that file doesn't cover; pivotedAll is already domain-filtered, so
+   * this can't pick an indicator outside the currently-selected domain tab -- when no covered
+   * indicator exists in the current filter, it falls through unchanged to the prior behavior.
+   */
+  const defaultMapRow = useMemo(
+    () =>
+      pivotedAll.find(r => MAP_COVERED_INDICATOR_IDS.has(r.indicator_id)) ??
+      pivotedAll.find(r => r.domain && r.domain.toLowerCase() !== 'other') ??
+      pivotedAll[0],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pivotedAll],
+  );
+
   const availableDomains = useMemo(() => {
     const seen = new Set<string>();
     for (const r of pivotedAll) seen.add(r.domain);
@@ -3307,16 +3379,16 @@ export default function ResultsClient({
             <strong style={{ color: '#162E51' }}>
               {mapIndicatorId
                 ? (pivotedAll.find(r => r.indicator_id === mapIndicatorId)?.displayLabel ?? mapIndicatorId)
-                : ((pivotedAll.find(r => r.domain && r.domain.toLowerCase() !== 'other') ?? pivotedAll[0])?.displayLabel ?? 'first indicator')}
+                : (defaultMapRow?.displayLabel ?? 'first indicator')}
             </strong>
             {!mapIndicatorId && ' — click any row to update the map'}
           </p>
           <ResultsChoroplethMap
-            indicatorId={mapIndicatorId ?? (pivotedAll.find(r => r.domain && r.domain.toLowerCase() !== 'other') ?? pivotedAll[0])?.indicator_id ?? 'acs5_2022.poverty_rate'}
+            indicatorId={mapIndicatorId ?? defaultMapRow?.indicator_id ?? 'acs5_2022.poverty_rate'}
             indicatorName={
               mapIndicatorId
                 ? (pivotedAll.find(r => r.indicator_id === mapIndicatorId)?.displayLabel ?? mapIndicatorId)
-                : ((pivotedAll.find(r => r.domain && r.domain.toLowerCase() !== 'other') ?? pivotedAll[0])?.displayLabel ?? '')
+                : (defaultMapRow?.displayLabel ?? '')
             }
             raceth={raceA}
           />
