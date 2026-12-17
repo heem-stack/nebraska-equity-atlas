@@ -14,19 +14,19 @@ import type { Metadata } from 'next';
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: '119th Congress Equity Legislation Tracker — Nebraska Equity Atlas',
+  title: 'Nebraska Racial Equity Legislation Tracker — Nebraska Equity Atlas',
   description:
-    'Track 119th U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic equity. Filter by domain, chamber, or status.',
+    'Track U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic equity. Filter by domain, chamber, or status.',
   keywords: [
     'Nebraska racial equity legislation',
     'Nebraska equity bills tracker',
-    '119th Congress equity bills',
+    'Congress equity bills',
     'Nebraska racial justice laws',
     'Nebraska health equity legislation',
     'Nebraska education equity bills',
     'Nebraska housing equity laws',
     'Nebraska racial equity policy',
-    'federal racial equity legislation 2025',
+    'federal racial equity legislation',
     'Nebraska civil rights bills',
     'Nebraska disparity legislation tracker',
     'racial equity bills Congress',
@@ -36,11 +36,11 @@ export const metadata: Metadata = {
     'Nebraska policy impact Omaha',
     'Nebraska policy impact Lincoln',
     'Nebraska equity bills state level',
-    'Nebraska racial justice legislation 2025',
+    'Nebraska racial justice legislation',
     'Nebraska community equity policy',
   ],
   openGraph: {
-    title: '119th Congress Equity Legislation Tracker',
+    title: 'Nebraska Racial Equity Legislation Tracker',
     description:
       'Track federal and Nebraska state legislation affecting racial equity across health, education, economics, housing, and social justice.',
     type: 'website',
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '119th Congress Equity Legislation Tracker',
+    title: 'Nebraska Racial Equity Legislation Tracker',
     description: 'Track bills affecting racial equity across health, education, economics, housing, and social justice.',
   },
   alternates: {
@@ -280,7 +280,7 @@ export default function LegislationPage() {
         <div className="page-header__inner">
           <h1>Nebraska Racial Equity Legislation Tracker</h1>
           <p className="page-header__lead">
-            Track 119th Congress federal bills and Nebraska state legislation affecting racial and ethnic
+            Track U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic
             equity. Filter by domain, chamber, or status to find legislation relevant to your work.
           </p>
         </div>
