@@ -292,6 +292,28 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
   if ((file === '/data/canonical_extended.json' || file === '/data/canonical_trends_allrace.json') && row?.domain) {
     return row.domain;
   }
+  // geo_indicators_social_justice.json carries no row-level domain field at all, and 71 of its
+  // 92 indicator_ids are criminal-justice-topical (NIBRS arrests by offense type, incarceration,
+  // jail population, parole revocation, juvenile-probation outcomes, traffic-stop disparity) --
+  // the whole file was previously wired under the single file-level tag 'social_justice', which
+  // made these ~71 indicators unreachable from the Criminal Justice filter even though they're
+  // fully present and catalogued. Routed by indicator_id pattern here since there's no row field
+  // to trust; the remaining ~21 ids (poverty, eviction, homelessness, SNAP, NEOC civil-rights
+  // charges, federally-assisted-housing tenancy) are genuinely social-justice-topical and keep the
+  // file-level default.
+  if (file === '/data/geo_indicators_social_justice.json' && indicatorId) {
+    if (
+      indicatorId.startsWith('nea_sj_nibrs_') ||
+      indicatorId.startsWith('nea_sj_jj_') ||
+      indicatorId === 'nea_sj_bjs_incarceration_rate_per100k' ||
+      indicatorId === 'nea_sj_traffic_stop_disparity_index' ||
+      indicatorId === 'nea_sj_parole_revocation_rate' ||
+      indicatorId === 'nea_sj_parole_revocation_rate_pooled' ||
+      indicatorId === 'nea_sj_jail_population_2024'
+    ) {
+      return 'criminal_justice';
+    }
+  }
   return fileToDomain[file] ?? 'other';
 }
 

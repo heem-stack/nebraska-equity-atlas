@@ -68,23 +68,28 @@ const INDICATOR_OVERRIDES: Record<string, { name: string; description: string; v
   'health.allcause_mortality_age_adjusted': { name: 'All-Cause Mortality (Age-Adjusted)', description: 'Age-adjusted all-cause mortality rate per 100,000', vintage: 'CDC WONDER 2020–2022', source: 'CDC WONDER' },
   'economics.hmda_home_purchase_denial_race_2024': { name: 'Mortgage Denial Rate (2024)', description: 'Home purchase mortgage application denial rate by race', vintage: 'HMDA 2024', source: 'CFPB HMDA' },
   'nea_broadband_access': { name: 'Broadband Internet Access', description: 'Households with broadband internet subscription', vintage: 'ACS 2019–2023', source: 'U.S. Census Bureau ACS' },
-  // Annie E. Casey KidsCount indicators
-  'kidscount_103': { name: 'Children in Poverty', description: 'Share of children living below the federal poverty level', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_107': { name: 'Children in Single-Parent Families', description: 'Share of children living in single-parent families', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_10005': { name: 'Children in Working Families with Low Incomes', description: 'Share of children in families with low incomes where at least one parent works', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_10195': { name: 'Teen Births (per 1,000 Females Ages 15–19)', description: 'Birth rate per 1,000 females ages 15–19', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_10196': { name: 'Births to Unmarried Mothers', description: 'Share of births to unmarried mothers', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_10382': { name: 'Young Adults Not in School and Not Working', description: 'Share of young adults ages 16–24 who are neither enrolled in school nor employed', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_10449': { name: 'Fourth-Grade Reading Proficiency (NAEP)', description: 'Share of 4th-grade students at or above proficiency in reading on the NAEP assessment', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_10463': { name: 'Eighth-Grade Math Proficiency (NAEP)', description: 'Share of 8th-grade students at or above proficiency in math on the NAEP assessment', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11050': { name: 'Children with High Preschool Participation', description: 'Share of children ages 3–4 enrolled in preschool or nursery school', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11051': { name: 'School Readiness — Child Approaches to Learning', description: 'Share of kindergarteners demonstrating school readiness in approaches to learning', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11052': { name: 'School Readiness — Social and Emotional Development', description: 'Share of kindergarteners demonstrating school readiness in social and emotional development', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11053': { name: 'School Readiness — Physical Well-Being and Motor Development', description: 'Share of kindergarteners demonstrating school readiness in physical well-being and motor development', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11054': { name: 'School Readiness — Language and Literacy Development', description: 'Share of kindergarteners demonstrating school readiness in language and literacy development', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11055': { name: 'School Readiness — Cognition and General Knowledge', description: 'Share of kindergarteners demonstrating school readiness in cognition and general knowledge', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11056': { name: 'High School Graduation Rate (4-Year Adjusted Cohort)', description: 'Adjusted 4-year cohort high school graduation rate', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
-  'kidscount_11057': { name: 'Children in Poverty (Under Age 6)', description: 'Share of children under age 6 living below the federal poverty level', vintage: '2022–2023', source: 'Annie E. Casey KidsCount' },
+  // Annie E. Casey KidsCount indicators. These 16 ids are live in
+  // geo_indicators_education_kidscount.json / downloads_meta.json (fixed there via a live lookup
+  // against datacenter.aecf.org, see that file's own history) -- the labels below were previously
+  // guessed generic KIDS COUNT measure names that happened to share these ids but describe
+  // different real measures (only kidscount_107 was coincidentally correct). Corrected to match
+  // the verified labels so this map can't contradict the live data if anything starts reading it.
+  'kidscount_103': { name: 'Child Population by Race/Ethnicity', description: 'Child population counts by race and ethnicity', vintage: '2000–2025', source: 'Annie E. Casey KidsCount' },
+  'kidscount_107': { name: 'Children in Single-Parent Families by Race/Ethnicity', description: 'Share of children living in single-parent families by race and ethnicity', vintage: '2005–2024', source: 'Annie E. Casey KidsCount' },
+  'kidscount_10005': { name: 'Births to Women Receiving Late or No Prenatal Care by Race/Ethnicity', description: 'Share of births to mothers receiving late or no prenatal care, by race and ethnicity', vintage: '2016–2024', source: 'Annie E. Casey KidsCount' },
+  'kidscount_10195': { name: 'Children Without Health Insurance by Race/Ethnicity (2008–2016 vintage)', description: 'Share of children without health insurance by race and ethnicity', vintage: '2008–2016', source: 'Annie E. Casey KidsCount' },
+  'kidscount_10196': { name: 'Children Without Health Insurance by Race/Ethnicity (2017–2024 vintage)', description: 'Share of children without health insurance by race and ethnicity', vintage: '2017–2024', source: 'Annie E. Casey KidsCount' },
+  'kidscount_10382': { name: 'Children Who Have Health Insurance by Insurance Type and Race/Ethnicity', description: 'Share of children with health insurance, by insurance type and race/ethnicity', vintage: '2017–2023', source: 'Annie E. Casey KidsCount' },
+  'kidscount_10449': { name: 'Children Age 19 and Under by Race/Ethnicity (Nebraska)', description: 'Nebraska child population ages 19 and under by race and ethnicity', vintage: '2010–2024', source: 'Annie E. Casey KidsCount' },
+  'kidscount_10463': { name: 'Children Age 4 and Under by Race/Ethnicity (Nebraska)', description: 'Nebraska child population ages 4 and under by race and ethnicity', vintage: '2010–2021', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11050': { name: 'Infant Mortality by Race/Ethnicity (2004–2017 vintage)', description: 'Infant deaths per 1,000 live births by race and ethnicity', vintage: '2004–2017', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11051': { name: 'Infant Mortality by Race/Ethnicity (2018–2024 vintage)', description: 'Infant deaths per 1,000 live births by race and ethnicity', vintage: '2018–2024', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11052': { name: 'Child and Teen Death Rate by Race/Ethnicity (2005–2017 vintage)', description: 'Deaths among children and teens per 100,000 by race and ethnicity', vintage: '2005–2017', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11053': { name: 'Child and Teen Death Rate by Race/Ethnicity (2018–2024 vintage)', description: 'Deaths among children and teens per 100,000 by race and ethnicity', vintage: '2018–2024', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11054': { name: 'Teen Deaths from All Causes by Race/Ethnicity (2004–2017 vintage)', description: 'Teen deaths from all causes per 100,000 by race and ethnicity', vintage: '2004–2017', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11055': { name: 'Teen Deaths from All Causes by Race/Ethnicity (2018–2024 vintage)', description: 'Teen deaths from all causes per 100,000 by race and ethnicity', vintage: '2018–2024', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11056': { name: 'Child Deaths by Race/Ethnicity (2005–2017 vintage)', description: 'Child deaths per 100,000 by race and ethnicity', vintage: '2005–2017', source: 'Annie E. Casey KidsCount' },
+  'kidscount_11057': { name: 'Child Deaths by Race/Ethnicity (2018–2024 vintage)', description: 'Child deaths per 100,000 by race and ethnicity', vintage: '2018–2024', source: 'Annie E. Casey KidsCount' },
 }
 
 // Strip known noise prefixes to get a cleaner display name

@@ -382,7 +382,25 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_zcta_housing.json', domain: 'housing' },
   { url: '/data/health_zcta.json', domain: 'health' },
   { url: '/data/geo_indicators_zcta_income_allrace.json', domain: 'economics' },
-  { url: '/data/geo_indicators_social_justice.json', domain: 'social_justice' },
+  // 71 of this file's 92 indicator_ids are criminal-justice-topical (NIBRS arrests by offense
+  // type, incarceration, jail population, parole revocation, juvenile-probation outcomes,
+  // traffic-stop disparity) -- the file has no row-level domain field, and was previously tagged
+  // 'social_justice' wholesale, making those 71 unreachable from the Criminal Justice filter.
+  // Mirrors downloads-client.tsx's getRowDomain() special case for the same file.
+  {
+    url: '/data/geo_indicators_social_justice.json',
+    domain: 'social_justice',
+    domainFn: (r: RawRow) => {
+      const id = r.indicator_id ?? '';
+      if (
+        id.startsWith('nea_sj_nibrs_') || id.startsWith('nea_sj_jj_') ||
+        id === 'nea_sj_bjs_incarceration_rate_per100k' || id === 'nea_sj_traffic_stop_disparity_index' ||
+        id === 'nea_sj_parole_revocation_rate' || id === 'nea_sj_parole_revocation_rate_pooled' ||
+        id === 'nea_sj_jail_population_2024'
+      ) return 'criminal_justice';
+      return 'social_justice';
+    },
+  },
   { url: '/data/geo_indicators_health_expanded.json', domain: 'health' },
   { url: '/data/geo_indicators_education_kidscount.json', domain: 'child_family_welfare' },
   { url: '/data/geo_indicators_criminal_justice.json', domain: 'criminal_justice' },
@@ -394,7 +412,10 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_economics__unbanked_households.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__snap_takeup.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__quarterly_earnings_qwi.json', domain: 'economics' },
-  { url: '/data/geo_indicators_social_justice_jj2025.json', domain: 'social_justice' },
+  // All 5 indicator_ids here (juvenile court petitions/probation/recidivism/counsel/adult-court
+  // transfer) are criminal-justice-topical, not split like geo_indicators_social_justice.json --
+  // a plain file-level tag is correct, just was pointed at the wrong domain.
+  { url: '/data/geo_indicators_social_justice_jj2025.json', domain: 'criminal_justice' },
   { url: '/data/geo_indicators_health_wonder_mortality.json', domain: 'health' },
   { url: '/data/geo_indicators_health_brfss.json', domain: 'health' },
   { url: '/data/geo_indicators_health_nchs_mortality.json', domain: 'health' },
@@ -451,7 +472,9 @@ const ALL_DATA_FILES: FileEntry[] = [
     domainFn: (r: RawRow) => (r.indicator_id ?? '').toLowerCase().includes('homeowner') ? 'housing' : 'economics' },
   { url: '/data/geo_indicators_education_r1_allrace.json', domain: 'education' },
   { url: '/data/geo_indicators_health_r1_allrace.json', domain: 'health' },
-  { url: '/data/geo_indicators_social_justice_r1_allrace.json', domain: 'social_justice' },
+  // All 11 indicator_ids here (arrests/jail/search/stop-rate variants, juvenile placement) are
+  // criminal-justice-topical -- same reasoning as the jj2025.json fix above.
+  { url: '/data/geo_indicators_social_justice_r1_allrace.json', domain: 'criminal_justice' },
   { url: '/data/geo_indicators_civic_r1_allrace.json', domain: 'civic_engagement' },
   // R1: ACS all-race ZCTA export — 6 ACS indicators (poverty, unemployment, income, homeownership, education, population) across all races at ZCTA level
   { url: '/data/geo_indicators_acs_allrace_zcta.json', domain: 'economics' },

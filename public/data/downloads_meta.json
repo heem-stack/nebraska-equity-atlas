@@ -8,10 +8,10 @@
     "education": 26358,
     "housing": 10732,
     "demographics": 162963,
-    "social_justice": 1073,
+    "social_justice": 449,
     "health": 14274,
     "civic": 633,
-    "criminal_justice": 106,
+    "criminal_justice": 730,
     "health_insurance": 2392,
     "geographic": 1,
     "infrastructure": 1087,
@@ -286,7 +286,7 @@
     },
     {
       "id": "arrest_given_stop",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Arrest Rate Given Stop",
       "description": "Arrest Rate Given Stop — 2016-2024",
       "vintage": "2016-2024",
@@ -295,7 +295,7 @@
     },
     {
       "id": "arrest_given_stop_jailed",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Arrest Rate Given Stop (Jailed)",
       "description": "Arrest Rate Given Stop (Jailed) — 2016-2024",
       "vintage": "2016-2024",
@@ -304,7 +304,7 @@
     },
     {
       "id": "arrests",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Arrests",
       "description": "Arrests — 2016-2024",
       "vintage": "2016-2024",
@@ -313,7 +313,7 @@
     },
     {
       "id": "arrests_share_pct",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Arrest Share (%)",
       "description": "Arrest Share (%) — 2016-2024",
       "vintage": "2016-2024",
@@ -2446,7 +2446,7 @@
     },
     {
       "id": "jail_rate",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Jail Rate",
       "description": "Jail Rate — 2016-2024",
       "vintage": "2016-2024",
@@ -2455,7 +2455,7 @@
     },
     {
       "id": "jail_rate_vera",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Jail Rate (Vera)",
       "description": "Jail Rate (Vera) — 2016-2024",
       "vintage": "2016-2024",
@@ -2500,7 +2500,7 @@
     },
     {
       "id": "justice.juvenile_placement_rate",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Juvenile Placement Rate",
       "description": "Juvenile Placement Rate — 2020-2024",
       "vintage": "2020-2024",
@@ -2527,7 +2527,7 @@
     },
     {
       "id": "juvenile_placement_rate",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Juvenile Placement Rate",
       "description": "Juvenile Placement Rate — 2016-2024",
       "vintage": "2016-2024",
@@ -2536,7 +2536,7 @@
     },
     {
       "id": "juvenile_placement_rate_ojjdp",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Juvenile Placement Rate (OJJDP)",
       "description": "Juvenile Placement Rate (OJJDP) — 2016-2024",
       "vintage": "2016-2024",
@@ -3841,7 +3841,7 @@
     },
     {
       "id": "nea_jj_adult_court_2025",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Jj Adult Court 2025",
       "description": "Jj Adult Court 2025 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -3850,7 +3850,7 @@
     },
     {
       "id": "nea_jj_counsel_2025",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Jj Counsel 2025",
       "description": "Jj Counsel 2025 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -3859,7 +3859,7 @@
     },
     {
       "id": "nea_jj_petitions_2025",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Jj Petitions 2025",
       "description": "Jj Petitions 2025 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -3868,7 +3868,7 @@
     },
     {
       "id": "nea_jj_probation_activity_2025",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Jj Probation Activity 2025",
       "description": "Jj Probation Activity 2025 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -3877,7 +3877,7 @@
     },
     {
       "id": "nea_jj_recidivism_2025",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Jj Recidivism 2025",
       "description": "Jj Recidivism 2025 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4102,7 +4102,7 @@
     },
     {
       "id": "nea_sj_bjs_incarceration_rate_per100k",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Bjs Incarceration Rate Per100k",
       "description": "Sj Bjs Incarceration Rate Per100k — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4129,7 +4129,7 @@
     },
     {
       "id": "nea_sj_jail_population_2024",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Jail Population 2024",
       "description": "Sj Jail Population 2024 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4138,7 +4138,7 @@
     },
     {
       "id": "nea_sj_jj_motions_revoke_per100",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Jj Motions Revoke Per100",
       "description": "Sj Jj Motions Revoke Per100 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4147,7 +4147,7 @@
     },
     {
       "id": "nea_sj_jj_placed_out_home_per100",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Jj Placed Out Home Per100",
       "description": "Sj Jj Placed Out Home Per100 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4156,7 +4156,7 @@
     },
     {
       "id": "nea_sj_jj_probation_length_months",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Jj Probation Length Months",
       "description": "Sj Jj Probation Length Months — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4165,7 +4165,7 @@
     },
     {
       "id": "nea_sj_jj_probation_revoked_per100",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Jj Probation Revoked Per100",
       "description": "Sj Jj Probation Revoked Per100 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4174,7 +4174,7 @@
     },
     {
       "id": "nea_sj_jj_recidivism_rate",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Jj Recidivism Rate",
       "description": "Sj Jj Recidivism Rate — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4183,7 +4183,7 @@
     },
     {
       "id": "nea_sj_jj_satisfactory_release_per100",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Jj Satisfactory Release Per100",
       "description": "Sj Jj Satisfactory Release Per100 — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4228,7 +4228,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_all_other_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests All Other Offenses",
       "description": "Sj Nibrs Arrests All Other Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4237,7 +4237,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_animal_cruelty",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Animal Cruelty",
       "description": "Sj Nibrs Arrests Animal Cruelty — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4246,7 +4246,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_arson",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Arson",
       "description": "Sj Nibrs Arrests Arson — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4255,7 +4255,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_assault_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Assault Offenses",
       "description": "Sj Nibrs Arrests Assault Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4264,7 +4264,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_all_other_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr All Other Offenses",
       "description": "Sj Nibrs Arrests Black Rr All Other Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4273,7 +4273,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_animal_cruelty",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Animal Cruelty",
       "description": "Sj Nibrs Arrests Black Rr Animal Cruelty — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4282,7 +4282,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_arson",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Arson",
       "description": "Sj Nibrs Arrests Black Rr Arson — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4291,7 +4291,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_assault_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Assault Offenses",
       "description": "Sj Nibrs Arrests Black Rr Assault Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4300,7 +4300,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_bribery",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Bribery",
       "description": "Sj Nibrs Arrests Black Rr Bribery — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4309,7 +4309,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_burglary_breaking_&_entering",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Burglary Breaking & Entering",
       "description": "Sj Nibrs Arrests Black Rr Burglary Breaking & Entering — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4318,7 +4318,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_counterfeiting_forgery",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Counterfeiting Forgery",
       "description": "Sj Nibrs Arrests Black Rr Counterfeiting Forgery — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4327,7 +4327,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_curfew_loitering_vagrancy_viol",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Curfew Loitering Vagrancy Viol",
       "description": "Sj Nibrs Arrests Black Rr Curfew Loitering Vagrancy Viol — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4336,7 +4336,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_destruction_damage_vandalism_o",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Destruction Damage Vandalism O",
       "description": "Sj Nibrs Arrests Black Rr Destruction Damage Vandalism O — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4345,7 +4345,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_disorderly_conduct",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Disorderly Conduct",
       "description": "Sj Nibrs Arrests Black Rr Disorderly Conduct — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4354,7 +4354,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_driving_under_the_influence",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Driving Under The Influence",
       "description": "Sj Nibrs Arrests Black Rr Driving Under The Influence — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4363,7 +4363,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_drug_narcotic_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Drug Narcotic Offenses",
       "description": "Sj Nibrs Arrests Black Rr Drug Narcotic Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4372,7 +4372,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_embezzlement",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Embezzlement",
       "description": "Sj Nibrs Arrests Black Rr Embezzlement — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4381,7 +4381,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_extortion_blackmail",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Extortion Blackmail",
       "description": "Sj Nibrs Arrests Black Rr Extortion Blackmail — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4390,7 +4390,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_family_offenses,_nonviolent",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Family Offenses, Nonviolent",
       "description": "Sj Nibrs Arrests Black Rr Family Offenses, Nonviolent — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4399,7 +4399,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_fraud_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Fraud Offenses",
       "description": "Sj Nibrs Arrests Black Rr Fraud Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4408,7 +4408,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_homicide_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Homicide Offenses",
       "description": "Sj Nibrs Arrests Black Rr Homicide Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4417,7 +4417,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_human_trafficking",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Human Trafficking",
       "description": "Sj Nibrs Arrests Black Rr Human Trafficking — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4426,7 +4426,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_kidnapping_abduction",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Kidnapping Abduction",
       "description": "Sj Nibrs Arrests Black Rr Kidnapping Abduction — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4435,7 +4435,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_larceny_theft_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Larceny Theft Offenses",
       "description": "Sj Nibrs Arrests Black Rr Larceny Theft Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4444,7 +4444,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_liquor_law_violations",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Liquor Law Violations",
       "description": "Sj Nibrs Arrests Black Rr Liquor Law Violations — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4453,7 +4453,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_motor_vehicle_theft",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Motor Vehicle Theft",
       "description": "Sj Nibrs Arrests Black Rr Motor Vehicle Theft — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4462,7 +4462,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_pornography_obscene_material",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Pornography Obscene Material",
       "description": "Sj Nibrs Arrests Black Rr Pornography Obscene Material — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4471,7 +4471,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_prostitution_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Prostitution Offenses",
       "description": "Sj Nibrs Arrests Black Rr Prostitution Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4480,7 +4480,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_robbery",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Robbery",
       "description": "Sj Nibrs Arrests Black Rr Robbery — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4489,7 +4489,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Sex Offenses",
       "description": "Sj Nibrs Arrests Black Rr Sex Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4498,7 +4498,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses,_non-forcible",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Sex Offenses, Non-forcible",
       "description": "Sj Nibrs Arrests Black Rr Sex Offenses, Non-forcible — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4507,7 +4507,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_stolen_property_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Stolen Property Offenses",
       "description": "Sj Nibrs Arrests Black Rr Stolen Property Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4516,7 +4516,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_trespass_of_real_property",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Trespass Of Real Property",
       "description": "Sj Nibrs Arrests Black Rr Trespass Of Real Property — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4525,7 +4525,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_black_rr_weapon_law_violations",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Black Rr Weapon Law Violations",
       "description": "Sj Nibrs Arrests Black Rr Weapon Law Violations — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4534,7 +4534,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_bribery",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Bribery",
       "description": "Sj Nibrs Arrests Bribery — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4543,7 +4543,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_burglary_breaking_&_entering",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Burglary Breaking & Entering",
       "description": "Sj Nibrs Arrests Burglary Breaking & Entering — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4552,7 +4552,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_counterfeiting_forgery",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Counterfeiting Forgery",
       "description": "Sj Nibrs Arrests Counterfeiting Forgery — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4561,7 +4561,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_curfew_loitering_vagrancy_viol",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Curfew Loitering Vagrancy Viol",
       "description": "Sj Nibrs Arrests Curfew Loitering Vagrancy Viol — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4570,7 +4570,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_destruction_damage_vandalism_o",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Destruction Damage Vandalism O",
       "description": "Sj Nibrs Arrests Destruction Damage Vandalism O — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4579,7 +4579,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_disorderly_conduct",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Disorderly Conduct",
       "description": "Sj Nibrs Arrests Disorderly Conduct — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4588,7 +4588,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_driving_under_the_influence",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Driving Under The Influence",
       "description": "Sj Nibrs Arrests Driving Under The Influence — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4597,7 +4597,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_drug_narcotic_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Drug Narcotic Offenses",
       "description": "Sj Nibrs Arrests Drug Narcotic Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4606,7 +4606,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_embezzlement",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Embezzlement",
       "description": "Sj Nibrs Arrests Embezzlement — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4615,7 +4615,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_extortion_blackmail",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Extortion Blackmail",
       "description": "Sj Nibrs Arrests Extortion Blackmail — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4624,7 +4624,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_family_offenses,_nonviolent",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Family Offenses, Nonviolent",
       "description": "Sj Nibrs Arrests Family Offenses, Nonviolent — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4633,7 +4633,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_fraud_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Fraud Offenses",
       "description": "Sj Nibrs Arrests Fraud Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4642,7 +4642,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_homicide_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Homicide Offenses",
       "description": "Sj Nibrs Arrests Homicide Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4651,7 +4651,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_human_trafficking",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Human Trafficking",
       "description": "Sj Nibrs Arrests Human Trafficking — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4660,7 +4660,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_kidnapping_abduction",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Kidnapping Abduction",
       "description": "Sj Nibrs Arrests Kidnapping Abduction — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4669,7 +4669,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_larceny_theft_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Larceny Theft Offenses",
       "description": "Sj Nibrs Arrests Larceny Theft Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4678,7 +4678,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_liquor_law_violations",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Liquor Law Violations",
       "description": "Sj Nibrs Arrests Liquor Law Violations — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4687,7 +4687,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_motor_vehicle_theft",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Motor Vehicle Theft",
       "description": "Sj Nibrs Arrests Motor Vehicle Theft — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4696,7 +4696,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_pornography_obscene_material",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Pornography Obscene Material",
       "description": "Sj Nibrs Arrests Pornography Obscene Material — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4705,7 +4705,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_prostitution_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Prostitution Offenses",
       "description": "Sj Nibrs Arrests Prostitution Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4714,7 +4714,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_robbery",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Robbery",
       "description": "Sj Nibrs Arrests Robbery — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4723,7 +4723,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_sex_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Sex Offenses",
       "description": "Sj Nibrs Arrests Sex Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4732,7 +4732,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_sex_offenses,_non-forcible",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Sex Offenses, Non-forcible",
       "description": "Sj Nibrs Arrests Sex Offenses, Non-forcible — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4741,7 +4741,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_stolen_property_offenses",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Stolen Property Offenses",
       "description": "Sj Nibrs Arrests Stolen Property Offenses — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4750,7 +4750,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_trespass_of_real_property",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Trespass Of Real Property",
       "description": "Sj Nibrs Arrests Trespass Of Real Property — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4759,7 +4759,7 @@
     },
     {
       "id": "nea_sj_nibrs_arrests_weapon_law_violations",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Nibrs Arrests Weapon Law Violations",
       "description": "Sj Nibrs Arrests Weapon Law Violations — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4768,7 +4768,7 @@
     },
     {
       "id": "nea_sj_parole_revocation_rate",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Parole Revocation Rate",
       "description": "Sj Parole Revocation Rate — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4777,7 +4777,7 @@
     },
     {
       "id": "nea_sj_parole_revocation_rate_pooled",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Parole Revocation Rate Pooled",
       "description": "Sj Parole Revocation Rate Pooled — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -4822,7 +4822,7 @@
     },
     {
       "id": "nea_sj_traffic_stop_disparity_index",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Sj Traffic Stop Disparity Index",
       "description": "Sj Traffic Stop Disparity Index — ACS / State Sources 2019–2023",
       "vintage": "ACS / State Sources 2019–2023",
@@ -5182,7 +5182,7 @@
     },
     {
       "id": "search_rate",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Search Rate",
       "description": "Search Rate — 2016-2024",
       "vintage": "2016-2024",
@@ -5290,7 +5290,7 @@
     },
     {
       "id": "stop_count",
-      "domain": "social_justice",
+      "domain": "criminal_justice",
       "name": "Stop Count",
       "description": "Stop Count — 2016-2024",
       "vintage": "2016-2024",
@@ -5626,7 +5626,9 @@
     ],
     "criminal_justice": [
       "/data/geo_indicators_criminal_justice_allrace.json",
-      "/data/geo_indicators_justice_canonical.json"
+      "/data/geo_indicators_justice_canonical.json",
+      "/data/geo_indicators_social_justice_jj2025.json",
+      "/data/geo_indicators_social_justice_r1_allrace.json"
     ],
     "civic": [
       "/data/geo_indicators_civic.json",
@@ -5688,8 +5690,6 @@
     ],
     "social_justice": [
       "/data/geo_indicators_social_justice.json",
-      "/data/geo_indicators_social_justice_jj2025.json",
-      "/data/geo_indicators_social_justice_r1_allrace.json",
       "/data/canonical_extended.json"
     ],
     "social_services": [
