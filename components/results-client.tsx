@@ -790,6 +790,35 @@ const MAP_COVERED_INDICATOR_IDS = new Set([
 ]);
 
 /**
+ * 2026-12-17: a 'pdif_' measure is a percent-DIFFERENCE-over-time (growth rate), the naming
+ * convention documented above at the dif_/pdif_ comment — not a point-in-time prevalence percent
+ * (that's the unrelated 'p_'/'pct_' prefix). A Rate Ratio (Gordis Epidemiology) is Incidence
+ * (exposed) / Incidence (nonexposed): both sides are non-negative incidences of the same bounded
+ * quantity, which is what makes the division stable and interpretable. A growth rate has none of
+ * those properties — it can be negative (population decline), and it can sit arbitrarily close
+ * to zero for either group for reasons that have nothing to do with the real size of the racial
+ * gap (a reference group's population simply holding flat over a decade). Dividing by a
+ * near-zero growth rate produces an arbitrarily large, statistically meaningless ratio: this is
+ * confirmed, not assumed — pdif_pop_comb (Population Growth, nea_population_growth_20230523,
+ * public/data/geo_indicators_other.json) carries real values from -0.5722 to +1.8627 (-57.22%
+ * to +186.27% decade-over-decade growth) that cross and cluster near zero for several
+ * geography/race pairs, which is exactly how it produced a "38x — Critical" label for what was
+ * actually a single-digit-percentage-point gap. AHRQ/CDC disparity-reporting guidance has no
+ * "rate ratio of two growth rates" concept at all; growth-rate gaps are reported as a plain
+ * percentage-point difference. So this is gated exactly like isAbsoluteCountMeasure() above:
+ * null out rateRatio/gapTier/indexOfDisparity/worstGroup (every metric that divides by a
+ * reference value) for these rows, while the existing Rate Difference column
+ * (row.blackValue - row.whiteValue, already computed independently of rateRatio) keeps showing
+ * the real, interpretable percentage-point gap. BGV is deliberately NOT gated here (unlike for
+ * isAbsCount): BGV is a plain population-weighted variance of the raw percentage values, not a
+ * division by a reference value, so it stays stable and meaningful even when one group's growth
+ * rate is near zero.
+ */
+function isGrowthRateMeasure(measure: string | undefined): boolean {
+  return /^pdif_/.test(measure ?? '');
+}
+
+/**
  * 2026-12-16: real population-share-by-race data, for Levin's Population Attributable Risk
  * formula (lib/equity-gap.ts's computePAR()). Checked what's actually available before writing
  * this, per the stats-validation finding that PAR% was using (RR-1)/RR (Excess Fraction) with
@@ -1183,7 +1212,11 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     // Disparity Metrics panel, which also showed a wrong, uncaught Rate Ratio/Rate Diff of its
     // own there (that panel never read this function's rateRatio field — see its own fix above).
     const isAbsCount = isAbsoluteCountMeasure(ref.measure, ref.indicator_id);
-    if (isAbsCount) rateRatio = null;
+    // 2026-12-17: see isGrowthRateMeasure() above — a percent-change/growth-rate measure
+    // (pdif_pop_comb) cannot be meaningfully expressed as a Rate Ratio; gated the same way
+    // isAbsCount is, below.
+    const isGrowthRate = isGrowthRateMeasure(ref.measure);
+    if (isAbsCount || isGrowthRate) rateRatio = null;
 
     // Legacy convenience aliases kept for existing UI consumers
     const bVal = focalRow?.suppressed ? null : (focalRow?.value ?? null);
@@ -1215,14 +1248,19 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     }
 
     // Index of Disparity — prefer Nebraska state average ('all') as reference per
-    // AHRQ IoD guidance; fall back to White when 'all' is absent.
+    // AHRQ IoD guidance; fall back to White when 'all' is absent. Growth-rate measures are
+    // excluded too: IoD divides each group's deviation by the reference value (lib/equity-gap.ts
+    // computeIndexOfDisparity()), the exact same near-zero-denominator instability as Rate Ratio.
     const ioRef = 'all' in groupValues ? 'all' : raceB;
-    const iod = isAbsCount ? null : computeIndexOfDisparity(groupValues, ioRef);
+    const iod = (isAbsCount || isGrowthRate) ? null : computeIndexOfDisparity(groupValues, ioRef);
 
-    // Worst group relative to reference, direction-adjusted
-    const worst = isAbsCount ? null : findWorstGroup(groupValues, raceB, direction);
+    // Worst group relative to reference, direction-adjusted — findWorstGroup() also divides by
+    // the reference value, so growth-rate measures are excluded for the same reason as IoD above.
+    const worst = (isAbsCount || isGrowthRate) ? null : findWorstGroup(groupValues, raceB, direction);
 
-    // R11: Between-Group Variance across all non-null group values
+    // R11: Between-Group Variance across all non-null group values. Deliberately NOT gated on
+    // isGrowthRate — BGV is a plain population-weighted variance of the raw values, not a
+    // division by a reference value, so it stays stable and meaningful for growth-rate percentages.
     const gVals = Object.values(groupValues).filter((v): v is number => v != null);
     let bgv: number | null = null;
     if (!isAbsCount && gVals.length >= 2) {
@@ -1824,6 +1862,15 @@ function ResultsTable({
         {rows.some(r => Object.values(r.groupSuppressed).some(Boolean)) && (
           <span style={{ fontSize: '0.7rem', color: '#71767a' }}>† Suppressed (small sample or unreliable estimate)</span>
         )}
+        {/* 2026-12-17: footnote for the isGrowthRateMeasure() exclusion above — shown only when
+            a row on the CURRENT page is actually affected (paged, not the full filtered/sorted
+            set), so it doesn't appear on every page just because Population Growth exists
+            somewhere in the 454 indicators. */}
+        {paged.some(r => isGrowthRateMeasure(r.measure)) && (
+          <span style={{ fontSize: '0.7rem', color: '#71767a' }}>
+            Growth-rate indicators (e.g. Population Growth) show N/A for Rate Ratio — a ratio of two growth rates is unstable near zero; see Rate Diff for the real gap.
+          </span>
+        )}
         {/* R1: pagination controls */}
         {totalPages > 1 && (
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -1861,8 +1908,9 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
   const allItems: PlotItem[] = [];
   for (const row of rows) {
     // 2026-12-17: same fresh-from-groupValues RR computation, same absolute-count blind spot
-    // as DisparityMetricsPanel/TopGapsPanel — see isAbsoluteCountMeasure() above.
-    if (isAbsoluteCountMeasure(row.measure, row.indicator_id)) continue;
+    // as DisparityMetricsPanel/TopGapsPanel — see isAbsoluteCountMeasure() above. Also excludes
+    // growth-rate measures (pdif_pop_comb) — see isGrowthRateMeasure() above.
+    if (isAbsoluteCountMeasure(row.measure, row.indicator_id) || isGrowthRateMeasure(row.measure)) continue;
     const refVal = row.groupValues[REF_RACE];
     if (refVal == null || refVal <= 0 || row.groupSuppressed[REF_RACE]) continue;
     const dir = getIndicatorDirection(row.indicator_id);
@@ -2042,8 +2090,9 @@ function TopGapsPanel({ pivotRows: pRows }: { pivotRows: PivotRow[] }) {
     for (const row of pRows) {
       // 2026-12-17: same fresh-from-groupValues RR computation as DisparityMetricsPanel,
       // same absolute-count blind spot — an uncaught headcount measure could otherwise rank as
-      // a false "worst gap" here. See isAbsoluteCountMeasure() above.
-      if (isAbsoluteCountMeasure(row.measure, row.indicator_id)) continue;
+      // a false "worst gap" here. See isAbsoluteCountMeasure() above. Also excludes growth-rate
+      // measures (pdif_pop_comb) — see isGrowthRateMeasure() above.
+      if (isAbsoluteCountMeasure(row.measure, row.indicator_id) || isGrowthRateMeasure(row.measure)) continue;
       const refVal = row.groupValues[REF];
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
       const dir = getIndicatorDirection(row.indicator_id);
@@ -2162,8 +2211,9 @@ function DisparityMetricsPanel({
       // pivotRows()'s own rateRatio field — so it never saw that field's own absolute-count
       // suppression (BUG-QWI/BUG-R3b/BUG-R3) and was showing e.g. "Employment Count by Race
       // (QWI)" with a Rate Diff in the hundreds of thousands, looking like a rate. Same check,
-      // shared helper, applied here too — see isAbsoluteCountMeasure() above.
-      if (isAbsoluteCountMeasure(row.measure, row.indicator_id)) continue;
+      // shared helper, applied here too — see isAbsoluteCountMeasure() above. Also excludes
+      // growth-rate measures (pdif_pop_comb) — see isGrowthRateMeasure() above.
+      if (isAbsoluteCountMeasure(row.measure, row.indicator_id) || isGrowthRateMeasure(row.measure)) continue;
       const refVal = row.groupValues[REF];
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
       for (const race of compareRaces) {
@@ -2840,7 +2890,11 @@ export default function ResultsClient({
     // inflate this headline "Critical Gaps" stat with false positives. r.gapTier is already
     // null for these (pivotRows() nulls it via isAbsoluteCountMeasure()), so only the
     // below-this-line fresh computation needs the guard — see isAbsoluteCountMeasure() above.
-    if (isAbsoluteCountMeasure(r.measure, r.indicator_id)) return false;
+    // Also excludes growth-rate measures (pdif_pop_comb) for the same reason — see
+    // isGrowthRateMeasure() above; without this, the "fallback when reference group has no
+    // data" branch below would still recompute a fresh, unguarded ratio for them even though
+    // r.gapTier is already null.
+    if (isAbsoluteCountMeasure(r.measure, r.indicator_id) || isGrowthRateMeasure(r.measure)) return false;
     if (r.gapTier === 'critical') return true;
     // Check every race group vs the reference group for a >2× gap
     const refVal = r.groupValues[raceB];
