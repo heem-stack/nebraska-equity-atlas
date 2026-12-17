@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
-import domainsMetaJson from '@/public/data/domains_meta.json';
+import { getDomainCatalog } from '@/lib/canonical/domains';
 
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
@@ -85,7 +85,10 @@ export const metadata: Metadata = {
   },
 };
 
-type DomainMeta = { domain: string; indicator_count: number };
+// 'zcta' excluded: its indicators are the same bachelors/homeownership/MHI rows already
+// counted under their real subject domain, just mistagged by geography level — same
+// exclusion home-stats.tsx's live-derived totals already apply, kept consistent here.
+const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
 const DOMAIN_DISPLAY: Record<string, string> = {
   civic: 'Civic Engagement',
   economics: 'Economics',
@@ -106,7 +109,14 @@ const DOMAIN_DISPLAY: Record<string, string> = {
   workforce_development: 'Workforce Development',
   housing_infrastructure: 'Housing & Infrastructure',
 };
-const domainBrowseList = (domainsMetaJson as DomainMeta[]).filter(d => d.indicator_count > 0);
+// 2026-12-17: this used to read domains_meta.json's own indicator_count fields directly —
+// a separately-maintained snapshot that drifted badly out of sync with the real wired
+// catalog (128 vs. 613+ real indicators at last check). getDomainCatalog() derives live
+// from downloads_meta.json's actual indicators[], the same source home-stats.tsx's
+// coverage tiles already use — same live-derive treatment, applied here too.
+const domainBrowseList = getDomainCatalog().filter(
+  d => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug),
+);
 
 const searchBreadcrumbLd = breadcrumbJsonLd([
   { name: 'Home', url: 'https://neequityatlas.com' },
@@ -138,12 +148,12 @@ export default function SearchPage() {
                 Browse by Domain
               </h2>
               <p style={{ fontSize: '0.875rem', color: '#565c65', marginBottom: '1rem' }}>
-                {domainBrowseList.reduce((s, d) => s + d.indicator_count, 0)} indicators across {domainBrowseList.length} domains. Select a geography on the left to explore data.
+                {domainBrowseList.reduce((s, d) => s + d.indicatorCount, 0)} indicators across {domainBrowseList.length} domains. Select a geography on the left to explore data.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {domainBrowseList.map(d => (
                   <li
-                    key={d.domain}
+                    key={d.slug}
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -153,7 +163,7 @@ export default function SearchPage() {
                       fontSize: '0.875rem',
                     }}
                   >
-                    <span>{DOMAIN_DISPLAY[d.domain] ?? d.domain}</span>
+                    <span>{DOMAIN_DISPLAY[d.slug] ?? d.label}</span>
                     <span style={{
                       color: '#005ea2',
                       fontWeight: 600,
@@ -162,7 +172,7 @@ export default function SearchPage() {
                       borderRadius: '99px',
                       padding: '0.0625rem 0.5rem',
                     }}>
-                      {d.indicator_count}
+                      {d.indicatorCount}
                     </span>
                   </li>
                 ))}
