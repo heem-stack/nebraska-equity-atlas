@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { getDomainCatalog } from '@/lib/canonical/domains';
+import { RACE_LABELS } from '@/lib/canonical/race';
 
 // 'zcta' is excluded: lib/canonical/domains.ts's own docstring flags it as not a real
 // subject-matter domain — its indicators are the same bachelors/homeownership/MHI rows
@@ -186,10 +187,21 @@ export default function HomeStats() {
   );
   const totalIndicators = subjectDomains.reduce((sum, d) => sum + d.indicatorCount, 0);
 
+  // 'all' excluded: it's RACE_LABELS' entry for the NE State Avg reference row (the baseline
+  // every race group is compared against), not a race/ethnicity group itself. This was a
+  // static stats.totalRaceGroups read from home_stats.json -- confirmed by this round's breadth
+  // audit as the same class of risk the Geographic Units tile already hit once (a number that
+  // happens to be correct today but has no live connection to the data, so a future change to
+  // the canonical race table wouldn't be reflected here without someone remembering to hand-edit
+  // the JSON again). Switched to the same canonical source lib/canonical/race.ts already is for
+  // every other race-group display on the site, matching how Indicators/Domains above are
+  // already computed live rather than read from a static count.
+  const totalRaceGroups = Object.keys(RACE_LABELS).filter((r) => r !== 'all').length;
+
   const statTiles = [
     { label: 'Indicators', value: totalIndicators.toLocaleString() },
     { label: 'Domains', value: String(subjectDomains.length) },
-    { label: 'Race / Ethnicity Groups', value: String(stats.totalRaceGroups ?? 0) },
+    { label: 'Race / Ethnicity Groups', value: String(totalRaceGroups) },
     { label: 'Geographic Units', value: (stats.totalGeoUnits ?? 0).toLocaleString() },
   ];
 
@@ -205,7 +217,7 @@ export default function HomeStats() {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
           gap: '1rem',
-          marginBottom: '2rem',
+          marginBottom: '0.5rem',
         }}
       >
         {statTiles.map(t => (
@@ -224,6 +236,10 @@ export default function HomeStats() {
           </div>
         ))}
       </div>
+      <p style={{ fontSize: '0.8rem', color: '#71767a', marginBottom: '2rem' }}>
+        These counts match everything available in Search and Downloads. Geographic units include
+        Nebraska&apos;s ZIP codes, census tracts, counties, and places.
+      </p>
 
       {/* Headline equity gaps — all race groups */}
       {headlines.length > 0 && (

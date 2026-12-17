@@ -1,11 +1,20 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
 import DownloadsClient from '@/components/downloads-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
-import homeStats from '@/public/data/home_stats.json';
+import downloadsMeta from '@/public/data/downloads_meta.json';
 
 import type { Metadata } from 'next';
 
-const indicatorCount = homeStats.totalIndicators;
+// Was a hand-typed read of home_stats.json's dead `totalIndicators` field (112) -- confirmed
+// stale by the same breadth audit that caught app/page.tsx's "100+" claim: this page's own
+// on-page stat tile (downloads-client.tsx) already shows the live downloads_meta.json count
+// (619+), so the SEO description/OG/Twitter/JSON-LD text was telling search engines and
+// social-share previews a number ~5.5x smaller than what a visitor actually finds on the page.
+// Filters test/placeholder ids the same way downloads-client.tsx does, so this always matches
+// what the live page renders rather than drifting from it.
+const indicatorCount = downloadsMeta.indicators.filter(
+  (i) => !/^(nea_test|testing)/i.test(i.id)
+).length;
 
 export const runtime = 'edge';
 

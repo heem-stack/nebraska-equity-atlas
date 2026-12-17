@@ -1,11 +1,25 @@
 ﻿import { getHomeStats } from '@/lib/data';
 import homeStatsJson from '@/public/data/home_stats.json';
+import { getDomainCatalog } from '@/lib/canonical/domains';
 import Breadcrumb from '@/components/breadcrumb';
 import HelpClient from '@/components/help-client';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 
 import type { Metadata } from 'next';
 
+// This page's "Live dataset stats" tiles were reading home_stats.json's totalIndicators (112)
+// and totalDomains (13) -- dead fields home-stats.tsx stopped using when it switched to the
+// live catalog, confirmed stale by the same breadth audit that caught app/page.tsx's "100+"
+// claim. The indicators/domains tiles below now use the identical computation as Home's own
+// stat tiles, so this page can't silently drift back out of sync with what Home and Search
+// actually show (totalRaceGroups/totalGeoUnits are unaffected -- home-stats.tsx still reads
+// those two from this same static file, so they already match Home).
+const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
+const subjectDomains = getDomainCatalog().filter(
+  (d) => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug)
+);
+const totalIndicators = subjectDomains.reduce((sum, d) => sum + d.indicatorCount, 0);
+const totalDomains = subjectDomains.length;
 
 export const metadata: Metadata = {
   title: 'Help Center — How to Use Nebraska Equity Atlas',
@@ -74,11 +88,11 @@ export default function HelpPage() {
       <div className="container" style={{ padding: 'var(--space-6, 1.5rem) var(--space-4, 1rem) 0' }}>
         <div className="stat-tiles">
           <div className="stat-tile">
-            <div className="stat-tile__value">{homeStatsJson.totalIndicators.toLocaleString()}</div>
+            <div className="stat-tile__value">{totalIndicators.toLocaleString()}</div>
             <div className="stat-tile__label">Equity indicators</div>
           </div>
           <div className="stat-tile">
-            <div className="stat-tile__value">{homeStatsJson.totalDomains}</div>
+            <div className="stat-tile__value">{totalDomains}</div>
             <div className="stat-tile__label">Domains</div>
           </div>
           <div className="stat-tile">
