@@ -90,6 +90,10 @@ export async function fetchAvailableYears(): Promise<number[]> {
     if (!res.ok) throw new Error('failed');
     return res.json();
   } catch {
-    return [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+    // BASE (data.pprpinnovations.com/api) is not a real backend for this static-JSON site --
+    // this fallback is effectively the only value ever returned. 2025 doesn't belong here: no
+    // ACS5 2025 release exists yet (confirmed 404) and no analyze-client indicator has 2025 data,
+    // so including it just offers a selectable year that always resolves to "not available".
+    return [2018, 2019, 2020, 2021, 2022, 2023, 2024];
   }
 }

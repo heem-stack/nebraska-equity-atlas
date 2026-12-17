@@ -103,11 +103,11 @@
     "domain": "child_family_welfare",
     "url_slug": "child-family-welfare",
     "display_label": "Child & Family Welfare",
-    "indicator_count": 0,
-    "race_groups": 0,
-    "earliest_year": null,
-    "latest_year": null,
-    "status": "coming_soon"
+    "indicator_count": 16,
+    "race_groups": 19,
+    "earliest_year": "2000",
+    "latest_year": "2025",
+    "status": "active"
   },
   {
     "domain": "health_insurance",

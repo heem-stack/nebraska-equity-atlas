@@ -176,7 +176,7 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
               marginBottom: '-2px',
             }}
           >
-            {tab === 'trends' ? '5-Year Trends (2019–2023)' : 'HP2030 Target Scorecard'}
+            {tab === 'trends' ? '5-Year Trends (2015–2024)' : 'HP2030 Target Scorecard'}
           </button>
         ))}
       </div>
@@ -245,7 +245,7 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
                     </LineChart>
                   </ResponsiveContainer>
                   <p style={{ fontSize: 11, color: '#71767a', marginTop: '0.5rem' }}>
-                    Source: ACS 5-Year Estimates, 2019–2023. Nebraska state-level data by race/ethnicity.
+                    Source: ACS 5-Year Estimates, 2015–2024. Nebraska state-level data by race/ethnicity.
                   </p>
                 </div>
               );
