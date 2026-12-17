@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { getRaceLabel } from '@/lib/canonical/race';
+import { resolveDomainAlias, getDomainLabel } from '@/lib/canonical/domains';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -88,6 +89,8 @@ interface BPRSIndicator {
   currentBlackRate?: number;
   currentWhiteRate?: number;
   rateRatio?: number;
+  unit?: string;
+  vintage?: string;
 }
 
 // home_stats.json's indicator_ids use a different naming scheme than
@@ -106,12 +109,16 @@ const HP2030_TO_HOMESTATS_ID: Record<string, string> = {
   'economics.median_household_income_2023': 'acs_median_household_income',
 };
 
+// Each criterion is boolean|null: null means "not yet answered," distinct from an
+// explicit "No" — previously getPEARL() defaulted every unscreened priority to all-true,
+// which pearlPasses() read as a genuine "✓ PROCEED" determination indistinguishable from
+// one a user actually screened. See pearlStatus() below.
 interface PEARLRow {
-  P: boolean;
-  E: boolean;
-  A: boolean;
-  R: boolean;
-  L: boolean;
+  P: boolean | null;
+  E: boolean | null;
+  A: boolean | null;
+  R: boolean | null;
+  L: boolean | null;
 }
 
 // ============= HP2030 indicator catalog from benchmarks json =================
@@ -119,6 +126,7 @@ interface PEARLRow {
 function buildIndicatorList(
   hp2030: HP2030Benchmarks,
   homeStats: HomeStats,
+  domainsMeta: DomainMeta[],
 ): BPRSIndicator[] {
   const rateMap = new Map<string, HeadlineIndicator>();
   for (const h of homeStats.headline_indicators ?? []) {
@@ -143,18 +151,16 @@ function buildIndicatorList(
     return tail;
   }
 
+  // Resolves an HP2030 key's prefix to a domain display label via the shared
+  // canonical alias table and the domainsMeta prop's own curated display_label
+  // (e.g. "workforce" -> "workforce_development" -> "Workforce Development"),
+  // instead of a hand-maintained copy of the domain taxonomy that can drift —
+  // this file previously had its own 7-entry map that would silently leak a
+  // raw, non-title-cased prefix for any HP2030 key whose prefix it didn't list.
   function domainFromKey(k: string): string {
     const prefix = k.split('.')[0];
-    const map: Record<string, string> = {
-      economics: 'Economics',
-      health: 'Health',
-      education: 'Education',
-      workforce: 'Workforce',
-      infrastructure: 'Infrastructure',
-      social_justice: 'Social Justice',
-      civic: 'Civic Engagement',
-    };
-    return map[prefix] ?? prefix;
+    const resolved = resolveDomainAlias(prefix);
+    return domainsMeta.find((d) => d.domain === resolved)?.display_label ?? getDomainLabel(resolved);
   }
 
   const indicators: BPRSIndicator[] = [];
@@ -172,6 +178,8 @@ function buildIndicatorList(
       currentBlackRate: headline?.black,
       currentWhiteRate: headline?.white,
       rateRatio: headline?.rate_ratio,
+      unit: headline?.unit,
+      vintage: headline?.vintage,
     });
   }
   return indicators.sort((a, b) => a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label));
@@ -183,7 +191,7 @@ const DOMAIN_COLORS: Record<string, string> = {
   Economics: '#005EA2',
   Health: '#4CAF50',
   Education: '#FF9800',
-  Workforce: '#9C27B0',
+  'Workforce Development': '#9C27B0',
   Infrastructure: '#607D8B',
   'Social Justice': '#D54309',
   'Civic Engagement': '#1976D2',
@@ -216,8 +224,12 @@ const PEARL_LABELS: { key: keyof PEARLRow; label: string; desc: string }[] = [
   { key: 'L', label: 'Legality', desc: 'Are there any legal constraints or opportunities?' },
 ];
 
-function pearlPasses(row: PEARLRow) {
-  return row.P && row.E && row.A && row.R && row.L;
+type PearlStatus = 'proceed' | 'review' | 'incomplete';
+
+function pearlStatus(row: PEARLRow): PearlStatus {
+  const values = [row.P, row.E, row.A, row.R, row.L];
+  if (values.some((v) => v === null)) return 'incomplete';
+  return values.every((v) => v === true) ? 'proceed' : 'review';
 }
 
 // ============= Main component =================================================
@@ -249,7 +261,10 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
   const [logicOutcomes, setLogicOutcomes] = useState('');
   const [logicLongTerm, setLogicLongTerm] = useState('');
 
-  const indicators = useMemo(() => buildIndicatorList(hp2030, homeStats), [hp2030, homeStats]);
+  const indicators = useMemo(
+    () => buildIndicatorList(hp2030, homeStats, domainsMeta),
+    [hp2030, homeStats, domainsMeta],
+  );
 
   const selectedGeo = useMemo(
     () => geoOptions.find((g) => g.geography_id === selectedGeoId),
@@ -305,13 +320,28 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
 
   function updatePEARL(id: string, key: keyof PEARLRow, val: boolean) {
     setPearl((prev) => {
-      const existing = prev[id] ?? { P: true, E: true, A: true, R: true, L: true };
+      const existing = prev[id] ?? { P: null, E: null, A: null, R: null, L: null };
       return { ...prev, [id]: { ...existing, [key]: val } };
     });
   }
 
   function getPEARL(id: string): PEARLRow {
-    return pearl[id] ?? { P: true, E: true, A: true, R: true, L: true };
+    return pearl[id] ?? { P: null, E: null, A: null, R: null, L: null };
+  }
+
+  // Maps a rate ratio to a strength adjective using the same tier boundaries as
+  // lib/equity-gap.ts's interpretEquityGapScore() (minimal/moderate/substantial/
+  // severe/extreme), expressed here in symmetric rate-ratio terms since that's
+  // what this tool has on hand — so the auto-drafted claim's wording actually
+  // scales with the evidence instead of always asserting the same "significant"
+  // regardless of whether the ratio is 1.05× or 5×.
+  function disparityStrength(rateRatio: number): string {
+    const r = rateRatio > 0 ? Math.max(rateRatio, 1 / rateRatio) : Infinity;
+    if (r < 1.2) return 'a modest';
+    if (r < 1.5) return 'a moderate';
+    if (r < 2.0) return 'a substantial';
+    if (r < 3.0) return 'a severe';
+    return 'an extreme';
   }
 
   // Auto-fill logic model from top priority
@@ -321,8 +351,11 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     if (!ind) return;
     const geo = selectedGeo?.name ?? 'Nebraska';
     setLogicProblem(
-      `${ind.label} in ${geo} shows significant racial disparities affecting ${fLabel} residents. ` +
-        (ind.rateRatio ? `The rate ratio between ${fLabel} and ${cLabel} residents is ${ind.rateRatio.toFixed(2)}×. ` : '') +
+      (ind.rateRatio != null
+        ? `${ind.label} in ${geo} shows ${disparityStrength(ind.rateRatio)} racial disparity affecting ${fLabel} residents. ` +
+          `The rate ratio between ${fLabel} and ${cLabel} residents is ${ind.rateRatio.toFixed(2)}×. `
+        : `${ind.label} in ${geo} is a locally identified priority for ${fLabel} residents. ` +
+          `[Black/White comparison data is not yet available for this indicator in the Atlas — cite local data or another source for this claim before submission.] `) +
         `HP2030 objective ${ind.hp2030ObjectiveId}: ${ind.hp2030Description.slice(0, 120)}…`,
     );
     setLogicInputs(
@@ -353,6 +386,10 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
       'ORGANIZATION MISSION',
       orgMission || '[Not specified]',
       '',
+      'NOTE: The Problem Statement and Logic Model text below was auto-drafted from Nebraska ' +
+        'Equity Atlas data and HP2030 benchmarks. Verify all claims, rates, and ratios before ' +
+        'submitting this assessment to a funder or regulator.',
+      '',
       '═══════════════════════════════════════',
       'SECTION 1 — BPRS PRIORITY INDICATORS',
       '═══════════════════════════════════════',
@@ -362,7 +399,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
       lines.push(
         `${i + 1}. ${ind.label} [${ind.domain}]`,
         `   BPRS Score: ${score} (Magnitude × Community Concern)`,
-        ind.currentBlackRate != null ? `   ${fLabel} rate: ${formatRate(ind.currentBlackRate)} | ${cLabel} rate: ${formatRate(ind.currentWhiteRate)}` : '',
+        ind.currentBlackRate != null ? `   ${fLabel} rate: ${formatRate(ind.currentBlackRate, ind.unit)} | ${cLabel} rate: ${formatRate(ind.currentWhiteRate, ind.unit)}` : '',
         `   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`,
         '',
       );
@@ -372,14 +409,17 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
       'SECTION 2 — PEARL SCREENING',
       '═══════════════════════════════════════',
     );
+    const yesNo = (v: boolean | null) => (v === null ? 'Not answered' : v ? 'Yes' : 'No');
+    const statusLabel = (s: PearlStatus) =>
+      s === 'proceed' ? 'PROCEED' : s === 'review' ? 'REVIEW REQUIRED' : 'NOT YET SCREENED';
     selectedPriorities.forEach((id) => {
       const ind = indicators.find((x) => x.id === id);
       const p = getPEARL(id);
       if (!ind) return;
       lines.push(
         `${ind.label}`,
-        `  P-Propriety: ${p.P ? 'Yes' : 'No'}  E-Economics: ${p.E ? 'Yes' : 'No'}  A-Acceptability: ${p.A ? 'Yes' : 'No'}  R-Resources: ${p.R ? 'Yes' : 'No'}  L-Legality: ${p.L ? 'Yes' : 'No'}`,
-        `  → ${pearlPasses(p) ? 'PROCEED' : 'REVIEW REQUIRED'}`,
+        `  P-Propriety: ${yesNo(p.P)}  E-Economics: ${yesNo(p.E)}  A-Acceptability: ${yesNo(p.A)}  R-Resources: ${yesNo(p.R)}  L-Legality: ${yesNo(p.L)}`,
+        `  → ${statusLabel(pearlStatus(p))}`,
         '',
       );
     });
@@ -422,6 +462,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     const geo = selectedGeo?.name ?? 'Nebraska';
     const narrativeLines: string[] = [
       orgMission ? `Mission: ${orgMission}\n` : '',
+      'NOTE: The Problem Statement and Logic Model text below was auto-drafted from Nebraska ' +
+        'Equity Atlas data and HP2030 benchmarks. Verify all claims, rates, and ratios before ' +
+        'submitting this assessment to a funder or regulator.\n',
       'SECTION 1 — BPRS PRIORITY INDICATORS',
       ...scoredIndicators.slice(0, 5).map((ind, i) => {
         const score = getBPRS(ind);
@@ -432,7 +475,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
         const ind = indicators.find((x) => x.id === id);
         const p = getPEARL(id);
         if (!ind) return '';
-        return `${ind.label}: ${pearlPasses(p) ? 'PROCEED' : 'REVIEW REQUIRED'}`;
+        const s = pearlStatus(p);
+        return `${ind.label}: ${s === 'proceed' ? 'PROCEED' : s === 'review' ? 'REVIEW REQUIRED' : 'NOT YET SCREENED'}`;
       }),
       '\nSECTION 3 — LOGIC MODEL',
       `Problem Statement: ${logicProblem || '[Not completed]'}`,
@@ -728,8 +772,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                     </div>
                     {hasData && (
                       <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
-                        {fLabel}: <strong>{formatRate(ind.currentBlackRate)}</strong> · {cLabel}:{' '}
-                        {formatRate(ind.currentWhiteRate)} ·{' '}
+                        {fLabel}: <strong>{formatRate(ind.currentBlackRate, ind.unit)}</strong> · {cLabel}:{' '}
+                        {formatRate(ind.currentWhiteRate, ind.unit)} ·{' '}
                         {ind.rateRatio != null && (
                           <span
                             style={{ color: ind.rateRatio > 2 ? '#D54309' : '#3D4551', fontWeight: 700 }}
@@ -863,17 +907,23 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
         <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>PEARL Screening</h2>
         <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
           Screen your top priorities using PEARL criteria. All five criteria must be met (Yes) for
-          a priority to advance.
+          a priority to advance; leaving any criterion unanswered marks the priority as not yet
+          screened, not as rejected.
         </p>
         {toScreen.map((ind) => {
           const row = getPEARL(ind.id);
-          const passes = pearlPasses(row);
+          const status = pearlStatus(row);
+          const borderColor = status === 'proceed' ? '#4CAF50' : status === 'review' ? '#D54309' : '#A9AEB1';
+          const bannerBg = status === 'proceed' ? '#E8F5E9' : status === 'review' ? '#FEF0EB' : '#F0F0F0';
+          const badgeColor = status === 'proceed' ? '#1B6B2B' : status === 'review' ? '#D54309' : '#71767A';
+          const badgeBg = status === 'proceed' ? '#C8E6C9' : status === 'review' ? '#FFD6C9' : '#E0E0E0';
+          const badgeText = status === 'proceed' ? '✓ PROCEED' : status === 'review' ? '⚠ REVIEW' : '○ NOT YET SCREENED';
           return (
             <div
               key={ind.id}
               style={{
                 marginBottom: '16px',
-                border: `1px solid ${passes ? '#4CAF50' : '#D54309'}`,
+                border: `1px solid ${borderColor}`,
                 borderRadius: '6px',
                 overflow: 'hidden',
               }}
@@ -881,7 +931,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
               <div
                 style={{
                   padding: '10px 16px',
-                  background: passes ? '#E8F5E9' : '#FEF0EB',
+                  background: bannerBg,
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
@@ -894,13 +944,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                   style={{
                     fontSize: '12px',
                     fontWeight: 800,
-                    color: passes ? '#1B6B2B' : '#D54309',
+                    color: badgeColor,
                     padding: '2px 10px',
                     borderRadius: '4px',
-                    background: passes ? '#C8E6C9' : '#FFD6C9',
+                    background: badgeBg,
                   }}
                 >
-                  {passes ? '✓ PROCEED' : '⚠ REVIEW'}
+                  {badgeText}
                 </span>
               </div>
               <div style={{ padding: '12px 16px' }}>
@@ -919,7 +969,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                       style={{
                         width: '20px',
                         textAlign: 'center',
-                        color: row[key] ? '#1B6B2B' : '#D54309',
+                        color: row[key] === true ? '#1B6B2B' : row[key] === false ? '#D54309' : '#71767A',
                         fontSize: '15px',
                       }}
                     >
@@ -933,7 +983,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                         type="radio"
                         name={`${ind.id}-${key}`}
                         value="yes"
-                        checked={row[key]}
+                        checked={row[key] === true}
                         onChange={() => updatePEARL(ind.id, key, true)}
                       />{' '}
                       Yes
@@ -943,7 +993,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                         type="radio"
                         name={`${ind.id}-${key}`}
                         value="no"
-                        checked={!row[key]}
+                        checked={row[key] === false}
                         onChange={() => updatePEARL(ind.id, key, false)}
                       />{' '}
                       No
@@ -995,6 +1045,11 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
             ✦ Auto-fill from data
           </button>
         </p>
+        <p style={{ margin: '0 0 16px', fontSize: '12px', color: '#D54309', fontWeight: 600 }}>
+          ⚠ Auto-filled text is a drafting aid, not a verified finding. Review every claim —
+          especially disparity language and rate figures — against your own sources before
+          submitting this assessment.
+        </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '16px' }}>
           {[
@@ -1034,7 +1089,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
   function renderExport() {
     const geo = selectedGeo?.name ?? 'Nebraska';
     const topPriorities = scoredIndicators.slice(0, 5);
-    const passing = topPriorities.filter((ind) => pearlPasses(getPEARL(ind.id)));
+    const passing = topPriorities.filter((ind) => pearlStatus(getPEARL(ind.id)) === 'proceed');
     return (
       <div style={stepStyle}>
         <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>Export CNA Report</h2>
@@ -1121,7 +1176,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
               <p style={{ fontSize: '13px', color: '#71767A' }}>None screened</p>
             ) : (
               topPriorities.map((ind) => {
-                const passes = pearlPasses(getPEARL(ind.id));
+                const status = pearlStatus(getPEARL(ind.id));
                 return (
                   <div
                     key={ind.id}
@@ -1132,10 +1187,10 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                       style={{
                         fontWeight: 700,
                         fontSize: '11px',
-                        color: passes ? '#1B6B2B' : '#D54309',
+                        color: status === 'proceed' ? '#1B6B2B' : status === 'review' ? '#D54309' : '#71767A',
                       }}
                     >
-                      {passes ? '✓ PROCEED' : '⚠ REVIEW'}
+                      {status === 'proceed' ? '✓ PROCEED' : status === 'review' ? '⚠ REVIEW' : '○ NOT SCREENED'}
                     </span>
                   </div>
                 );
