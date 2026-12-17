@@ -708,12 +708,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
         <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>
           <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Priority Scoring
         </h2>
-        <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
+        <div style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
           Rate each indicator on <strong>Magnitude</strong> (1 = low impact, 10 = high impact in
           your community) and <strong>Community Concern</strong> (1 = low, 10 = high).{' '}
           <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Score =
           Magnitude × Community Concern (max 100). Score the indicators most relevant to your CNA.
-        </p>
+        </div>
 
         {/* Domain filter chips */}
         <div style={{ marginBottom: '12px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -913,12 +913,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
         <h2 style={{ margin: '0 0 6px', fontSize: '20px', color: '#1B1B1B' }}>
           <GlossaryTerm glossaryKey="pearl">PEARL</GlossaryTerm> Screening
         </h2>
-        <p style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
+        <div style={{ margin: '0 0 20px', fontSize: '13px', color: '#71767A' }}>
           Screen your top priorities using <GlossaryTerm glossaryKey="pearl">PEARL</GlossaryTerm>{' '}
           criteria. All five criteria must be met (Yes) for
           a priority to advance; leaving any criterion unanswered marks the priority as not yet
           screened, not as rejected.
-        </p>
+        </div>
         {toScreen.map((ind) => {
           const row = getPEARL(ind.id);
           const status = pearlStatus(row);

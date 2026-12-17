@@ -2456,11 +2456,11 @@ function SectionBContent({
         >
           ✓ ELIGIBLE — Qualified Census Tract
         </div>
-        <p style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
+        <div style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
           ZIP {zip} is a Qualified Census Tract (<GlossaryTerm glossaryKey="qct">QCT</GlossaryTerm>). This designation provides a 30%{' '}
           <GlossaryTerm glossaryKey="lihtc">LIHTC</GlossaryTerm> basis
           boost and supports CDBG/HOME presumed-benefit determinations.
-        </p>
+        </div>
       </div>
     );
   }
@@ -2482,11 +2482,11 @@ function SectionBContent({
         >
           ✗ NOT ELIGIBLE — Not a QCT
         </div>
-        <p style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
+        <div style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
           ZIP {zip} is not currently a Qualified Census Tract.{' '}
           <GlossaryTerm glossaryKey="lmi">LMI</GlossaryTerm> area determination may still
           apply — check the LMI% in Section A above.
-        </p>
+        </div>
       </div>
     );
   }
