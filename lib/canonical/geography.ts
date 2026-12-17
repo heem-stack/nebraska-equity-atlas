@@ -110,14 +110,20 @@ export function normalizeGeoId(rawId: string, level: GeoLevel): string {
 }
 
 export function resolveGeo(row: {
-  geography_id?: string;
-  geo_code_long?: string;
-  geo_id?: string;
+  geography_id?: string | number;
+  geo_code_long?: string | number;
+  geo_id?: string | number;
   geo_type?: string;
   geography_level?: string;
 }): { level: GeoLevel | undefined; id: string } {
   const level = classifyGeoLevel(row.geo_type ?? row.geography_level ?? '');
-  const rawId = row.geo_code_long ?? row.geography_id ?? row.geo_id ?? '';
+  // Coerce to string at this boundary: confirmed live (geo_indicators_civic_allrace.json's
+  // geo_code_long is a JSON number, 31, not "31") that real row data sometimes violates the
+  // string type this function and normalizeGeoId() declare -- JSON isn't type-checked at
+  // runtime, so a `?? ''` fallback alone doesn't help when the field IS present but numeric.
+  // Crashed normalizeGeoId's `.slice()` call before this fix (reproduced live via the
+  // Downloads page's Civic-domain export, not something newly introduced).
+  const rawId = String(row.geo_code_long ?? row.geography_id ?? row.geo_id ?? '');
   return { level, id: level ? normalizeGeoId(rawId, level) : rawId };
 }
 

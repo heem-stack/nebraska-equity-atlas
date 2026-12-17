@@ -282,6 +282,16 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
   if (file === '/data/geo_indicators_justice_canonical.json' && row?.domain) {
     return row.domain;
   }
+  // canonical_extended.json is a 77-row "highlights" file spanning 8 different domains (civic,
+  // demographics, economics, education, geographic, health, infrastructure, social_justice,
+  // workforce), one row per indicator_id -- same reasoning as canonical_extended_allrace.json
+  // above, a single file->domain map can't classify it. canonical_trends_allrace.json has the
+  // same problem at a smaller scale: its 5 indicator_ids split across 3 domains (economics,
+  // education, health), not one. Both newly wired into downloads_meta.json's catalog; trust
+  // each row's own domain for both.
+  if ((file === '/data/canonical_extended.json' || file === '/data/canonical_trends_allrace.json') && row?.domain) {
+    return row.domain;
+  }
   return fileToDomain[file] ?? 'other';
 }
 
@@ -326,7 +336,11 @@ const DOMAIN_LABELS: Record<string, string> = {
   child_family_welfare: 'Child & Family Welfare',
 };
 
-const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'infrastructure', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environment', 'environmental_health', 'health_insurance', 'child_family_welfare', 'other'];
+// 'geographic' added for canonical_extended.json's 1 food-access-disparity row, newly wired
+// into downloads_meta.json -- same missing-entry pattern as the comment above describes for
+// 'infrastructure'. getDomainLabel() already has a label for it (lib/canonical/domains.ts's
+// EXTRA_CATALOG_ENTRIES), so no DOMAIN_LABELS entry is needed, only this one.
+const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'infrastructure', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environment', 'environmental_health', 'health_insurance', 'child_family_welfare', 'geographic', 'other'];
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;
