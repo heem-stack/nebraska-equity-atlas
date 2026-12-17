@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import supplementalData from '@/public/data/analyze_supplemental_data.json';
 import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
@@ -448,6 +448,9 @@ const INDICATOR_LABELS: Record<string, string> = {
 
 export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, defaultDomain = 'all' }: Props) {
   const [outputs, setOutputs] = useState<Record<string, string>>({});
+  // Set by cv() when a tool's result actually used one of the pooled 2020-2024 ACS indicators;
+  // read and reset by out() so the disclosure applies only to that one result, not a later one.
+  const cvUsedPooledEstimateRef = useRef(false);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [domain, setDomain] = useState(defaultDomain);
   const [indSearch, setIndSearch] = useState('');
@@ -590,19 +593,35 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   const getA = (c: CvResult | CanSummary | null) => getGroupValue(c, focusRace);
   const getB = (c: CvResult | CanSummary | null) => getGroupValue(c, compareRace);
 
+  // These 4 indicators' race-group figures are a pooled 2020-2024 ACS 5-year estimate (IPUMS
+  // microdata, person-weighted across 5 release years), not a single ACS release — confirmed by
+  // cross-referencing a fresh single-year 2023 API pull in canonical_extended.json ("Fresh 2023
+  // vintage; confirms 2020-2024 pooled canonical value"). The companion "All races"/NE State Avg
+  // figure for the same indicator_id may come from a different vintage. `out()` below appends a
+  // disclosure automatically whenever a tool's result actually used one of these — set here,
+  // inside cv() itself, so a `cv(a) ?? cv(b)` fallback chain only flags it when the pooled id is
+  // the one that actually resolved, not whenever it merely appears in a chain.
+  const POOLED_RACE_INDICATOR_IDS = new Set([
+    'acs5_2024.poverty_rate', 'acs5_2024.homeownership',
+    'acs5_2024.median_household_income', 'acs5_2024.bachelor_s_or_higher_25',
+  ]);
+
   function cv(id: string): CvResult | null {
     const c = canMap.get(id);
     if (c && getGroupValue(c, focusRace) != null) {
+      if (POOLED_RACE_INDICATOR_IDS.has(id)) cvUsedPooledEstimateRef.current = true;
       const base = { black: c.black, white: c.white ?? null, hispanic: c.hispanic, asian: c.asian, aian: c.aian, nhpi: c.nhpi, multiracial: c.multiracial ?? null, other: c.other ?? null, ne_state_avg: c.ne_state_avg };
       return { ...base, rr: getDynRR(base as unknown as CvResult), focal: getGroupValue(base as unknown as CvResult, focusRace), ref: getGroupValue(base as unknown as CvResult, compareRace) };
     }
     const r = realMap.get(id);
     if (r && getGroupValue(r as unknown as CvResult, focusRace) != null) {
+      if (POOLED_RACE_INDICATOR_IDS.has(id)) cvUsedPooledEstimateRef.current = true;
       const base = { black: r.black, white: r.white ?? null, hispanic: r.hispanic, asian: r.asian, aian: r.aian, nhpi: r.nhpi, multiracial: r.multiracial ?? null, other: r.other ?? null, ne_state_avg: r.ne_state_avg };
       return { ...base, rr: getDynRR(base as unknown as CvResult), focal: getGroupValue(base as unknown as CvResult, focusRace), ref: getGroupValue(base as unknown as CvResult, compareRace) };
     }
     const ct = canonicalToolMap.get(id);
     if (ct && getGroupValue(ct as unknown as CvResult, focusRace) != null) {
+      if (POOLED_RACE_INDICATOR_IDS.has(id)) cvUsedPooledEstimateRef.current = true;
       const base = { black: ct.black, white: ct.white ?? null, hispanic: null, asian: null, aian: null, nhpi: null, multiracial: null, ne_state_avg: null };
       return { ...base, rr: getDynRR(base as unknown as CvResult), focal: getGroupValue(base as unknown as CvResult, focusRace), ref: getGroupValue(base as unknown as CvResult, compareRace) };
     }
@@ -681,7 +700,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function inp(id: string, def = ''): string { return inputs[id] ?? def; }
   function setInp(id: string, v: string) { setInputs(prev => ({ ...prev, [id]: v })); }
   function out(id: string, html: string) {
-    setOutputs(prev => ({ ...prev, [id]: html }));
+    const finalHtml = cvUsedPooledEstimateRef.current
+      ? html + cite('Race-group figures above are a pooled 2020–2024 ACS 5-year estimate (not a single ACS release); the NE State Avg/comparison figure for this indicator may reflect a different ACS vintage.')
+      : html;
+    cvUsedPooledEstimateRef.current = false;
+    setOutputs(prev => ({ ...prev, [id]: finalHtml }));
     const cfg = TOOL_PRIMARY[id];
     if (cfg) {
       const rows = cvAll(cfg.id);
@@ -2457,10 +2480,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       inputs: <div className="az-field"><label>County</label><select value={inp('ph1-county','Douglas')} onChange={e=>{setInp('ph1-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
     { id:'ph2', domain:'health', badge:'PH-2', color:'ph', title:'Health Disparity Screener', desc:'Compare rates across racial and ethnic groups for any health indicator.', onRun:runPH2,
       inputs: <div className="az-field"><label>Indicator</label><input type="text" placeholder="Search health indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>ind.domain==='health'&&(!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase()))).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></div> },
-    { id:'ph3', domain:'health', badge:'PH-3', color:'ph', title:'Uninsured Rate Access Panel', desc:'Statewide uninsurance and Medicaid enrollment analysis by race and ethnicity.', onRun:runPH3, inputs:null },
+    { id:'ph3', domain:'health', badge:'PH-3', color:'ph', title:'Uninsured Rate Access Panel', desc:'Statewide uninsurance and Medicaid enrollment analysis by race and ethnicity.', onRun:() => runPH3(), inputs:null },
     { id:'ph4', domain:'health', badge:'PH-4', color:'ph', title:'Mental Health Resource Gap', desc:'HPSA shortage areas combined with uninsurance as access barriers.', onRun:runPH4,
       inputs: <div className="az-field"><label>County</label><select value={inp('ph4-county','Douglas')} onChange={e=>{setInp('ph4-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
-    { id:'ph5', domain:'health', badge:'PH-5', color:'ph', title:'Environmental Burden Index', desc:'Food access desert exposure and poverty concentration by race.', onRun:runPH5, inputs:null },
+    { id:'ph5', domain:'health', badge:'PH-5', color:'ph', title:'Environmental Burden Index', desc:'Food access desert exposure and poverty concentration by race.', onRun:() => runPH5(), inputs:null },
     { id:'hi1', domain:'health_insurance', badge:'HI-1', color:'ph', title:'Uninsured Rate Gap Analyzer', desc:'Uninsured rate by race with disparity ratio, absolute gap, and HP2030 benchmark comparison.', onRun:runHI1, inputs:null },
     { id:'hi2', domain:'health_insurance', badge:'HI-2', color:'ph', title:'Insurance Disparity Screener', desc:'Compare health insurance coverage indicators across racial and ethnic groups.', onRun:runHI2,
       inputs: <div className="az-field"><label>Indicator</label><input type="text" placeholder="Search indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('hi2-ind','acs5_2024.uninsured')} onChange={e=>setInp('hi2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase())).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></div> },
@@ -2484,7 +2507,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'cp5', domain:'construction', badge:'CP-5', color:'cp', title:'Community Benefit Tracker', desc:'Project baseline metrics: poverty, income gap, living wage deficit.', onRun:runCP5, inputs:null },
     { id:'bb1', domain:'infrastructure', badge:'BB-1', color:'cp', title:'Broadband Access Equity', desc:'Broadband subscription rates by race — digital divide analysis across Nebraska.', onRun:runBB1, inputs:null },
     { id:'tr1', domain:'infrastructure', badge:'TR-1', color:'cp', title:'Public Transit Access Equity', desc:'Public transit commute rates by race — transportation access disparity analysis.', onRun:runTR1, inputs:null },
-    { id:'ec1', domain:'economics', badge:'EC-1', color:'ec', title:'Income Inequality Decomposition', desc:'Income and poverty gap by race with per capita breakdown.', onRun:runEC1,
+    { id:'ec1', domain:'economics', badge:'EC-1', color:'ec', title:'Income Inequality Decomposition', desc:'Income and poverty gap by race with per capita breakdown.', onRun:() => runEC1(),
       inputs: <div className="az-field"><label>Geography</label><select value={inp('ec1-geo','Nebraska statewide')} onChange={e=>{setInp('ec1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'ec2', domain:'economics', badge:'EC-2', color:'ec', title:'Labor Market Discrimination Index', desc:'Unemployment ratio and occupational concentration — structural barriers.', onRun:runEC2,
       inputs: <div className="az-field"><label>Geography</label><select value={inp('ec2-geo','Nebraska statewide')} onChange={e=>{setInp('ec2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
@@ -2546,9 +2569,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       inputs: <div className="az-field"><label>Geography</label><select value={inp('wf2-geo','Nebraska statewide')} onChange={e=>{setInp('wf2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'wf3', domain:'workforce_development', badge:'WF-3', color:'ec', title:'Workforce Representation Index', desc:'Private-sector employment share and employer firm ownership rates by race.', onRun:runWF3,
       inputs: <div className="az-field"><label>Geography</label><select value={inp('wf3-geo','Nebraska statewide')} onChange={e=>{setInp('wf3-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
-    { id:'wf4', domain:'workforce_development', badge:'WF-4', color:'ec', title:'Economic Participation Barriers', desc:'SNAP enrollment, poverty rate, and wage parity score — barriers to workforce entry by race.', onRun:runWF4,
+    { id:'wf4', domain:'workforce_development', badge:'WF-4', color:'ec', title:'Economic Participation Barriers', desc:'SNAP enrollment, poverty rate, and wage parity score — barriers to workforce entry by race.', onRun:() => runWF4(),
       inputs: <div className="az-field"><label>Geography</label><select value={inp('wf4-geo','Nebraska statewide')} onChange={e=>{setInp('wf4-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
-    { id:'wf5', domain:'workforce_development', badge:'WF-5', color:'ec', title:'Workforce Development Needs Statement', desc:'Auto-generate a data-driven workforce development needs statement for grant applications or program design.', onRun:runWF5,
+    { id:'wf5', domain:'workforce_development', badge:'WF-5', color:'ec', title:'Workforce Development Needs Statement', desc:'Auto-generate a data-driven workforce development needs statement for grant applications or program design.', onRun:() => runWF5(),
       inputs: <div className="az-field"><label>Geography</label><select value={inp('wf5-geo','Nebraska statewide')} onChange={e=>{setInp('wf5-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
     { id:'ed1', domain:'education', badge:'ED-1', color:'ph', title:'Educational Attainment Gap', desc:"Bachelor's degree attainment, HS diploma rates, and graduation by race.", onRun:runED1, inputs:null },
     { id:'ed2', domain:'education', badge:'ED-2', color:'ph', title:'Graduation Rate Progress', desc:'4-year graduation rate by race vs HP2030 AH-R01 target (90%) — gap and annual increase needed.', onRun:runED2, inputs:null },

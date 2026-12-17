@@ -277,27 +277,27 @@
         },
         {
             "id": "DEM001",
-            "label": "Population: Black/African American",
+            "label": "Population Share by Race",
             "domain": "demographics"
         },
         {
             "id": "DEM002",
-            "label": "Population: Hispanic/Latino",
+            "label": "Population Growth 2010-2020 by Race",
             "domain": "demographics"
         },
         {
             "id": "DEM003",
-            "label": "Population: White, Non-Hispanic",
+            "label": "Median Age by Race",
             "domain": "demographics"
         },
         {
             "id": "DEM004",
-            "label": "Population: Asian",
+            "label": "Foreign-Born Rate by Race",
             "domain": "demographics"
         },
         {
             "id": "DEM005",
-            "label": "Population: American Indian/Alaska Native",
+            "label": "Linguistic Isolation by Race",
             "domain": "demographics"
         }
     ]
