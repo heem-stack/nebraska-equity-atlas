@@ -157,6 +157,67 @@ const LABEL_MAP: Record<string, CanonicalRace> = {
   'total / all races': 'all',
   'other / multiracial': 'multiracial',
   unknown: 'other',
+
+  /**
+   * 2026-12-17: pipeline-etl-audit's year/race/geo completeness sweep (the user's "full access
+   * to all data" round) found 28 more real, unambiguous spellings this table still missed, found
+   * by re-running downloads-audit's same unresolved-label scan across all 14 domainFiles buckets
+   * (not just the 6 the 4305ed5 pass covered) with per-row domain filtering on the shared
+   * canonical_extended.json / canonical_trends_allrace.json / geo_city_data.json files (those files mix
+   * several domains' rows together; counting them unfiltered was this script's own first-draft
+   * bug, caught before any of these numbers were trusted). Two are high-impact: 'overall' (6,699
+   * ZCTA rows — Child Opportunity Index composite scores, which carry no race breakdown at all;
+   * confirmed every row in geo_indicators_zcta_economics.json/zcta_housing.json is raceth_label
+   * "Overall" with code "1", a different single-purpose codebook than the 01-06 CODE_MAP above,
+   * so this is safe to resolve via the label path only) and 'multiracial nh' (923 rows across
+   * social_services and demographics). 'ne_state_avg' (50 rows, canonical_trends_allrace.json)
+   * is the literal underscore spelling of the already-mapped 'ne state avg' — confirmed it was
+   * reaching normalizeRace() unresolved despite getRaceLabel()/isKnownRace() already special-
+   * casing the string 'ne_state_avg' as a *display* fallback; that special case never fixed the
+   * underlying *filter* path, since normalizeRace() returned race: undefined for it, which
+   * matches no filter at all, 'all' included. The 12 child_family_welfare (KIDS COUNT) entries
+   * are a new domain for this table — no prior pass scanned it; their race_group values are
+   * long government-report phrasing ('Non-Hispanic White alone', 'Asian and Pacific Islander',
+   * etc.), each matched to the existing CanonicalRace it unambiguously names, following the
+   * combined Asian+Pacific-Islander precedent this table already set ('asian + pacific islander'
+   * above, 'AAPI' in CODE_MAP) rather than treating it as a new judgment call.
+   *
+   * Deliberately left out, same reasons the 4305ed5 pass gave for their siblings: 'Minority'
+   * (Housing) and 'Asian/P.I.' were flagged by that pass as ambiguous-target cases, but 'Asian/
+   * P.I.' actually matches the Asian+PI precedent above and IS added here; 'Total less than 18'
+   * (child_family_welfare, 52 rows) is an age-group total, not a race label, matching the 'All
+   * Students' precedent above; the bare codes '07', '08', '09' (social_justice, 32/24/24 rows)
+   * remain unmapped -- CODE_MAP only defines 01-06 and there is still no codebook reference
+   * confirming what these three represent.
+   */
+  'native hawaiian or other pacific islander': 'nhpi',
+  'more than one race': 'multiracial',
+  'aian alone': 'aian',
+  'nhpi alone': 'nhpi',
+  'white alone nh': 'white',
+  'black alone nh': 'black',
+  'am. indian': 'aian',
+  'asian/p.i.': 'asian',
+  'asian or pacific islander': 'asian',
+  'other race': 'other',
+  white_nh: 'white',
+  'multiracial nh': 'multiracial',
+  overall: 'all',
+  'not recorded': 'other',
+  'other/unknown': 'other',
+  ne_state_avg: 'all',
+  'asian and pacific islander': 'asian',
+  'non-hispanic white': 'white',
+  'non-hispanic white alone': 'white',
+  'non-hispanic black alone': 'black',
+  'non-hispanic american indian or alaska native alone': 'aian',
+  'non-hispanic asian alone': 'asian',
+  'non-hispanic native hawaiian and other pacific islander alone': 'nhpi',
+  'non-hispanic two or more race groups': 'multiracial',
+  'american indian non-hispanic': 'aian',
+  'asian/native hawaiian/other pacific islander non-hispanic': 'asian',
+  'black/african american non-hispanic': 'black',
+  'multiple races, non-hispanic': 'multiracial',
 };
 
 /**
