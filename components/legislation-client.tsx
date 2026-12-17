@@ -200,22 +200,43 @@ export default function LegislationClient({
   // L6: always show all 12 canonical domains
   const availableDomains = ALL_DOMAINS;
 
-  // The state-bills tab label was hardcoded to "109th Legislature" -- wrong as soon as a
-  // second legislature's bills (page.tsx derives each bill's real session from its LegiScan
-  // URL) were added to stateBills, since the tab covers all of them, not just one. Derive the
-  // actual legislature(s) present instead, so it keeps itself accurate as more are added.
-  const stateLegislatureLabel = useMemo(() => {
-    const ordinals = stateBills
+  // Both bill-source tab labels were hardcoded to a single session ("109th Legislature",
+  // "119th Congress") -- wrong as soon as a second session's bills were merged into either
+  // source (state first, via the 108th Legislature; federal next, via the 118th Congress),
+  // since each tab covers all sessions present, not just one. Derive the actual ordinal
+  // range from the bills themselves instead, so each label keeps itself accurate as more
+  // sessions are added, on either source, without needing a matching code change here.
+  const ordinalRange = (bills: Bill[]): { min: string; max: string } | null => {
+    const ordinals = bills
       .map((b) => b.session.match(/^\d+(?:st|nd|rd|th)/)?.[0])
       .filter((o): o is string => !!o);
-    if (ordinals.length === 0) return 'Nebraska Bills';
+    if (ordinals.length === 0) return null;
     const byNumber = (o: string) => parseInt(o, 10);
-    const min = ordinals.reduce((a, b) => (byNumber(b) < byNumber(a) ? b : a));
-    const max = ordinals.reduce((a, b) => (byNumber(b) > byNumber(a) ? b : a));
-    return min === max
-      ? `Nebraska Bills (${min} Legislature)`
-      : `Nebraska Bills (${min}–${max} Legislature)`;
+    return {
+      min: ordinals.reduce((a, b) => (byNumber(b) < byNumber(a) ? b : a)),
+      max: ordinals.reduce((a, b) => (byNumber(b) > byNumber(a) ? b : a)),
+    };
+  };
+
+  const stateLegislatureLabel = useMemo(() => {
+    const range = ordinalRange(stateBills);
+    if (!range) return 'Nebraska Bills';
+    return range.min === range.max
+      ? `Nebraska Bills (${range.min} Legislature)`
+      : `Nebraska Bills (${range.min}–${range.max} Legislature)`;
   }, [stateBills]);
+
+  const federalCongressRange = useMemo(() => ordinalRange(federalBills), [federalBills]);
+  const federalCongressLabel = federalCongressRange
+    ? federalCongressRange.min === federalCongressRange.max
+      ? `Federal Bills (${federalCongressRange.max} Congress)`
+      : `Federal Bills (${federalCongressRange.min}–${federalCongressRange.max} Congress)`
+    : 'Federal Bills';
+  // A Congress starts January 3 of an odd year and runs 2 years; anchored on the 119th
+  // starting 2025 so this keeps working as further Congresses are added either direction.
+  const currentCongressStartYear = federalCongressRange
+    ? 2025 - (119 - parseInt(federalCongressRange.max, 10)) * 2
+    : 2025;
 
   const equityCount = useMemo(
     () => bills.filter((b) => b.equity_flagged || b.equity_keyword).length,
@@ -309,7 +330,7 @@ export default function LegislationClient({
       <div className="legislation-source-tabs" role="tablist" aria-label="Select bill source">
         {(['state', 'federal'] as const).map((src) => {
           const count = src === 'federal' ? federalBills.length : stateBills.length;
-          const label = src === 'federal' ? 'Federal Bills (119th Congress)' : stateLegislatureLabel;
+          const label = src === 'federal' ? federalCongressLabel : stateLegislatureLabel;
           return (
             <button
               type="button"
@@ -331,8 +352,10 @@ export default function LegislationClient({
         <div style={{ background: '#f8f9fa', border: '1px solid #e5e7eb', borderRadius: 6, padding: '0.6rem 1rem', marginTop: '0.5rem', marginBottom: '0.5rem', fontSize: '0.825rem', color: '#3d4551', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
           <span style={{ fontSize: '1em', flexShrink: 0, marginTop: 1 }}>ℹ️</span>
           <span>
-            <strong>Data currency:</strong> Federal bills reflect the 119th Congress (January 3, 2025–present).
-            Bill status is updated from{' '}
+            <strong>Data currency:</strong> {federalCongressRange && federalCongressRange.min !== federalCongressRange.max
+              ? <>Federal bills span the {federalCongressRange.min}–{federalCongressRange.max} Congress. Only the current {federalCongressRange.max} Congress (January 3, {currentCongressStartYear}–present) is still active; earlier Congresses are historical and no longer update.</>
+              : <>Federal bills reflect the {federalCongressRange?.max ?? '119th'} Congress (January 3, {currentCongressStartYear}–present).</>}
+            {' '}Bill status is updated from{' '}
             <a href="https://legiscan.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--g-primary, #005ea2)' }}>LegiScan</a>{' '}
             and may lag by up to 48 hours. Bills not yet tracked may appear after the next scheduled data refresh.
           </span>
