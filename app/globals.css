@@ -739,6 +739,13 @@ footer a { color: rgba(255,255,255,0.8); }
 }
 .legislation-chip:hover { border-color: var(--g-primary); color: var(--g-primary); }
 .legislation-chip--active { background: var(--g-primary); border-color: var(--g-primary); color: #fff; }
+/* :hover (a class + pseudo-class, specificity 0,2,0) otherwise beats --active (one class,
+   0,1,0) and repaints the text var(--g-primary) -- the same color as --active's background --
+   making an already-selected chip's label invisible while the pointer rests on it. Domain
+   chips dodge this with an inline color:#fff override (legislation-client.tsx); chamber chips
+   (U.S. House/Senate) have no such override and go blank on hover. This rule just needs to
+   out-specificity :hover for the active state, same effect as that inline style. */
+.legislation-chip--active:hover { color: #fff; }
 .legislation-status-select {
   width: 100%;
   padding: var(--space-2) var(--space-3);

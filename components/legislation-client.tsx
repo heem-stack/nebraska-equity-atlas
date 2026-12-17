@@ -638,7 +638,15 @@ export default function LegislationClient({
                               <dd>{bill.sponsor}</dd>
                             </>
                           )}
-                          <dt>Introduced</dt>
+                          {/* BUG-L10: page.tsx has no real introduction-date field to map --
+                              bill.introduced comes from status_date (when the bill reached its
+                              CURRENT status), falling back to last_action_date. Labeling that
+                              "Introduced" was actively wrong for any bill past that stage: two
+                              Appropriation bills (LB365A, LB1127A) showed "Introduced April 16"
+                              after "Last Action: Approved by Governor April 14" -- introduced
+                              two days after being signed into law. Label the date for what it
+                              actually is instead of pretending it marks introduction. */}
+                          <dt>{STATUS_DISPLAY_LABELS[bill.status] ?? bill.status} Date</dt>
                           <dd>
                             {bill.introduced
                               ? new Date(bill.introduced).toLocaleDateString('en-US', {
