@@ -271,8 +271,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
     [geoOptions, selectedGeoId],
   );
 
+  // 'active' alone under-reports what BPRS Prioritization already shows: e.g. economics is
+  // status 'partial' with 19 real indicators, 8 of which already appear in the BPRS list below,
+  // yet the old filter hid "Economics" from this very summary. Exclude only domains with
+  // genuinely zero data ('coming_soon'), not domains mid-rollout that already have real indicators.
   const activeDomains = useMemo(
-    () => domainsMeta.filter((d) => d.status === 'active'),
+    () => domainsMeta.filter((d) => d.status !== 'coming_soon'),
     [domainsMeta],
   );
 
