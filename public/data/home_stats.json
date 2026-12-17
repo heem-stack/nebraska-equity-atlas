@@ -17,43 +17,43 @@
       "rates_by_race": {
         "ne_state_avg": {
           "label": "NE State Avg",
-          "rate": 10.41,
+          "rate": 10.3,
           "rr": 1.0
         },
         "white": {
           "label": "White",
           "rate": 8.31,
-          "rr": 0.8
+          "rr": 0.81
         },
         "black": {
           "label": "Black",
           "rate": 24.15,
-          "rr": 2.32
+          "rr": 2.34
         },
         "hispanic": {
           "label": "Hispanic",
           "rate": 15.76,
-          "rr": 1.51
+          "rr": 1.53
         },
         "asian": {
           "label": "Asian",
           "rate": 9.52,
-          "rr": 0.91
+          "rr": 0.92
         },
         "aian": {
           "label": "AIAN",
           "rate": 23.08,
-          "rr": 2.22
+          "rr": 2.24
         },
         "nhpi": {
           "label": "NHPI",
           "rate": 23.62,
-          "rr": 2.27
+          "rr": 2.29
         },
         "multiracial": {
           "label": "Multiracial",
           "rate": 14.36,
-          "rr": 1.38
+          "rr": 1.39
         }
       }
     },
@@ -121,7 +121,7 @@
       "rates_by_race": {
         "ne_state_avg": {
           "label": "NE State Avg",
-          "rate": 66.55,
+          "rate": 66.541235,
           "rr": 1.0
         },
         "white": {
@@ -225,33 +225,33 @@
       "rates_by_race": {
         "ne_state_avg": {
           "label": "NE State Avg",
-          "rate": 72872.0,
+          "rate": 74985,
           "rr": 1.0
         },
         "white": {
           "label": "White",
           "rate": 78072.0,
-          "rr": 1.07
+          "rr": 1.04
         },
         "black": {
           "label": "Black",
           "rate": 48201.0,
-          "rr": 0.66
+          "rr": 0.64
         },
         "hispanic": {
           "label": "Hispanic",
           "rate": 65399.0,
-          "rr": 0.9
+          "rr": 0.87
         },
         "asian": {
           "label": "Asian",
           "rate": 83105.0,
-          "rr": 1.14
+          "rr": 1.11
         },
         "aian": {
           "label": "AIAN",
           "rate": 52121.0,
-          "rr": 0.72
+          "rr": 0.7
         },
         "nhpi": {
           "label": "NHPI",
@@ -261,7 +261,7 @@
         "multiracial": {
           "label": "Multiracial",
           "rate": 66456.0,
-          "rr": 0.91
+          "rr": 0.89
         }
       }
     }
