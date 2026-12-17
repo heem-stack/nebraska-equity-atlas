@@ -150,6 +150,16 @@ function extractYear(vintage: string | undefined): string {
 // row-level check ever getting a chance to catch it, since the file was never even fetched.
 // 'state' is only returned when the name is positively state-scoped; an unknown-by-name file is
 // now always fetched and left to the row-level resolveGeo() filter below to sort out correctly.
+// This page's geography-filter UI values. Was missing 5 of lib/canonical/geography.ts's 10 real
+// GeoLevel values entirely (us, cbsa, county_subdivision, school, district) -- confirmed live,
+// those 5 levels account for 150,000+ rows across 23 wired files (school: 108,206 rows in the
+// demographics files alone; district: 38,523; us/cbsa: ~27,000 combined across economics,
+// education, housing, workforce, civic, social_justice, environmental_health), every one of them
+// EXCLUDED from every export regardless of which of the 5 old filter options was picked, since
+// the row-level resolveGeo() check `resolvedRow.level !== GEO_FILTER_TO_LEVEL[geoFilter]` had no
+// filter value that could ever match those 5 levels. Added all 5 so their data is reachable.
+type GeoFilterOption = 'state' | 'county' | 'zip' | 'qct' | 'city' | 'us' | 'cbsa' | 'county_subdivision' | 'school' | 'district';
+
 function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city' | undefined {
   if (path.includes('zcta')) return 'zip';
   if (path.includes('county')) return 'county';
@@ -160,16 +170,38 @@ function classifyFile(path: string): 'state' | 'county' | 'zip' | 'qct' | 'city'
 }
 
 // Maps this page's geography-filter UI values to lib/canonical/geography.ts's GeoLevel.
-const GEO_FILTER_TO_LEVEL: Record<'state' | 'county' | 'zip' | 'qct' | 'city', GeoLevel> = {
+const GEO_FILTER_TO_LEVEL: Record<GeoFilterOption, GeoLevel> = {
   state: 'state',
   county: 'county',
   zip: 'zcta',
   qct: 'tract',
   city: 'place',
+  us: 'us',
+  cbsa: 'cbsa',
+  county_subdivision: 'county_subdivision',
+  school: 'school',
+  district: 'district',
+};
+
+// Dropdown option labels and stat-tile descriptions, single source instead of a long ternary chain.
+const GEO_FILTER_LABELS: Record<GeoFilterOption, { option: string; stat: string; idLabel: string; idPlaceholder: string }> = {
+  state: { option: 'State (Nebraska)', stat: 'state-level', idLabel: '', idPlaceholder: '' },
+  county: { option: 'County (93 counties)', stat: 'county-level', idLabel: 'County (optional)', idPlaceholder: '' },
+  zip: { option: 'ZIP / ZCTA', stat: 'ZIP code', idLabel: 'ZIP code (optional)', idPlaceholder: 'e.g. 68104' },
+  qct: { option: 'Census Tract (QCT)', stat: 'census tract', idLabel: 'Tract GEOID (optional)', idPlaceholder: 'e.g. 31055...' },
+  city: { option: 'City / Place', stat: 'city-level', idLabel: 'City/Place name (optional)', idPlaceholder: 'e.g. Omaha' },
+  us: { option: 'National (US)', stat: 'national', idLabel: '', idPlaceholder: '' },
+  cbsa: { option: 'Metro Area (CBSA)', stat: 'metro area', idLabel: 'CBSA code (optional)', idPlaceholder: 'e.g. 36540' },
+  county_subdivision: { option: 'County Subdivision', stat: 'county subdivision', idLabel: 'Subdivision GEOID (optional)', idPlaceholder: '' },
+  // Two distinct real levels, confirmed against the actual data -- 'school' is individual schools
+  // (e.g. enrollment by race per named school), 'district' is school-district-level aggregates
+  // (e.g. special education counts per district); not the same thing despite the similar names.
+  school: { option: 'School (individual)', stat: 'individual school', idLabel: 'School name (optional)', idPlaceholder: 'e.g. Kenesaw...' },
+  district: { option: 'School District', stat: 'school district', idLabel: 'District name (optional)', idPlaceholder: '' },
 };
 
 // DL-9: Files containing geo-specific data not listed in downloads_meta.json domainFiles
-const GEO_SUPPLEMENTAL_FILES: Partial<Record<'state' | 'county' | 'zip' | 'qct' | 'city', string[]>> = {
+const GEO_SUPPLEMENTAL_FILES: Partial<Record<GeoFilterOption, string[]>> = {
   city: ['/data/geo_indicators_city.json', '/data/geo_indicators_city_supplemental.json'],
   qct: ['/data/geo_indicators_tract.json'],
   zip: ['/data/geo_indicators_acs_allrace_zcta.json'],
@@ -374,7 +406,7 @@ export default function DownloadsClient() {
   const [selectedRaces, setSelectedRaces] = useState<string[]>(RACE_GROUPS.map(g => g.code));
 
   // D2: Geography filter
-  const [geoFilter, setGeoFilter] = useState<'state' | 'county' | 'zip' | 'qct' | 'city'>('state');
+  const [geoFilter, setGeoFilter] = useState<GeoFilterOption>('state');
   const [geoId, setGeoId] = useState('');
 
   // D11: Indicator search
@@ -392,7 +424,7 @@ export default function DownloadsClient() {
     const domainParam = params.get('domain');
     const raceParam = params.get('race_groups');
     if (geo && ['state', 'county', 'zip', 'qct', 'city'].includes(geo)) {
-      setGeoFilter(geo as 'state' | 'county' | 'zip' | 'qct' | 'city');
+      setGeoFilter(geo as GeoFilterOption);
     }
     if (geoIdParam) setGeoId(geoIdParam);
     if (domainParam) setActiveDomain(domainParam);
@@ -706,7 +738,7 @@ export default function DownloadsClient() {
         </div>
         <div className="stat-tile">
           <div className="stat-tile__value">NE</div>
-          <div className="stat-tile__label">Geography ({geoFilter === 'state' ? 'state-level' : geoFilter === 'county' ? 'county-level' : geoFilter === 'zip' ? 'ZIP code' : geoFilter === 'qct' ? 'census tract' : 'city-level'})</div>
+          <div className="stat-tile__label">Geography ({GEO_FILTER_LABELS[geoFilter].stat})</div>
         </div>
       </div>
 
@@ -755,14 +787,12 @@ export default function DownloadsClient() {
           <select
             id="dl-geo"
             value={geoFilter}
-            onChange={(e) => { setGeoFilter(e.target.value as 'state' | 'county' | 'zip' | 'qct' | 'city'); setGeoId(''); }}
+            onChange={(e) => { setGeoFilter(e.target.value as GeoFilterOption); setGeoId(''); }}
             style={{ padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-sm)', border: '2px solid var(--g-border)', fontFamily: 'var(--font-body)', fontSize: '0.9rem' }}
           >
-            <option value="state">State (Nebraska)</option>
-            <option value="county">County (93 counties)</option>
-            <option value="zip">ZIP / ZCTA</option>
-            <option value="qct">Census Tract (QCT)</option>
-            <option value="city">City / Place</option>
+            {(Object.keys(GEO_FILTER_LABELS) as GeoFilterOption[]).map(opt => (
+              <option key={opt} value={opt}>{GEO_FILTER_LABELS[opt].option}</option>
+            ))}
           </select>
         </div>
         {geoFilter === 'county' && (
@@ -783,17 +813,17 @@ export default function DownloadsClient() {
             </select>
           </div>
         )}
-        {geoFilter !== 'state' && geoFilter !== 'county' && (
+        {geoFilter !== 'state' && geoFilter !== 'county' && geoFilter !== 'us' && (
           <div>
             <label htmlFor="dl-geo-id" style={{ display: 'block', fontWeight: 600, fontSize: '0.9rem', marginBottom: 'var(--space-1)' }}>
-              {geoFilter === 'zip' ? 'ZIP code (optional)' : geoFilter === 'city' ? 'City/Place name (optional)' : 'Tract GEOID (optional)'}:
+              {GEO_FILTER_LABELS[geoFilter].idLabel}:
             </label>
             <input
               id="dl-geo-id"
               type="text"
               value={geoId}
               onChange={(e) => setGeoId(e.target.value)}
-              placeholder={geoFilter === 'zip' ? 'e.g. 68104' : geoFilter === 'city' ? 'e.g. Omaha' : 'e.g. 31055...'}
+              placeholder={GEO_FILTER_LABELS[geoFilter].idPlaceholder}
               style={{ padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-sm)', border: '2px solid var(--g-border)', fontFamily: 'var(--font-body)', fontSize: '0.9rem', width: '160px' }}
             />
           </div>
@@ -885,7 +915,7 @@ export default function DownloadsClient() {
         <strong>Data quality note:</strong> Data suppressed for groups with &lt;10 observations.
         Rate ratios unavailable when denominator is &lt;1%.
         {geoFilter !== 'state' && (
-          <> Geography filter applied: <strong>{geoFilter}</strong>{geoId ? ` — ID: ${geoId}` : ' (all)'}.</>
+          <> Geography filter applied: <strong>{GEO_FILTER_LABELS[geoFilter].option}</strong>{geoId ? ` — ID: ${geoId}` : ' (all)'}.</>
         )}
       </p>
 
