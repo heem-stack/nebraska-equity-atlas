@@ -694,12 +694,31 @@ export default function BudgetClient() {
         c => c.domain === domainDef.value && c.fiscal_year === latestYear
       );
       const domainTotal = domainContracts.reduce((s, c) => s + c.amount_usd, 0);
-      const raceBreakdown = RACE_GROUPS.filter(r => r.value !== 'poc').map(rg => {
-        const amt = domainContracts
-          .filter(c => c.owner_race === rg.value)
-          .reduce((s, c) => s + c.amount_usd, 0);
-        return { race: rg.value, label: rg.label, amount: amt, share: domainTotal > 0 ? amt / domainTotal : 0 };
-      }).sort((a, b) => b.amount - a.amount);
+      const raceBreakdown: { race: RaceValue; label: string; amount: number; share: number }[] =
+        RACE_GROUPS.filter(r => r.value !== 'poc').map(rg => {
+          const amt = domainContracts
+            .filter(c => c.owner_race === rg.value)
+            .reduce((s, c) => s + c.amount_usd, 0);
+          return { race: rg.value, label: rg.label, amount: amt, share: domainTotal > 0 ? amt / domainTotal : 0 };
+        }).sort((a, b) => b.amount - a.amount);
+      // 'poc' was excluded above because owner_race is never literally "poc" in
+      // the raw contract records -- but RACE_GROUPS (and the Focal/Reference
+      // selectors built from it) list "People of Color" as a selectable option
+      // on every view, including this one. Without this aggregate, picking it
+      // here made refRaceData/focalRaceData below silently resolve to
+      // undefined -- every cell in the Contracting Equity table rendered "—"
+      // with no explanation, while the caption still confidently stated a
+      // disparity ratio formula. Aggregate it the same "all non-white" way the
+      // MBE stat tile and contractingTrend's mbe field already define it
+      // elsewhere on this page, so selecting it here returns a real number
+      // instead of a silent blank.
+      const pocAmount = domainContracts
+        .filter(c => c.owner_race !== 'white')
+        .reduce((s, c) => s + c.amount_usd, 0);
+      raceBreakdown.push({
+        race: 'poc', label: RACE_GROUPS.find(r => r.value === 'poc')!.label,
+        amount: pocAmount, share: domainTotal > 0 ? pocAmount / domainTotal : 0,
+      });
       // Equity gap: focal race share ÷ reference race share (dynamic per selector).
       // Kept in the same focal÷reference orientation as the spending-equity Rate
       // Ratio above (rr = focalPc / refPc) so classifyRR's thresholds mean the
