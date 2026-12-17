@@ -603,7 +603,16 @@ export default function DownloadsClient() {
       // whether the row's own id is actually in the catalog -- so those excluded ids still leaked
       // into every export regardless. The catalog decision and the export are two separate code
       // paths that must agree; this is the one place that enforces it.
-      const catalogIds = new Set(meta?.indicators.map(i => `${i.domain}|${i.id}`) ?? []);
+      //
+      // Built from `filtered` (not `meta.indicators` directly) so the search box's own filtering
+      // is enforced here too -- found live: searching "trends.homeownership_rate" showed "1
+      // indicator * 60 rows" in the preview, but Download ignored `search` entirely and exported
+      // the full unfiltered domain (9,717 rows across 69 unrelated indicators), silently giving
+      // the user something completely different from what the UI told them they were about to
+      // get. `filtered` already combines activeDomain + search correctly for the preview; reusing
+      // it here means the preview and the export can never diverge again, by construction, rather
+      // than needing the search condition duplicated and kept in sync by hand.
+      const catalogIds = new Set(filtered.map(i => `${i.domain}|${i.id}`));
       exportRows = exportRows.filter(r => catalogIds.has(`${r.domain}|${r.indicator_id}`));
 
       // D1: filter by selected race groups
