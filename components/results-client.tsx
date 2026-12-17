@@ -64,6 +64,9 @@ const DOMAIN_LABELS: Record<string, string> = {
   health_insurance: 'Health Insurance',
   child_family_welfare: 'Child & Family Welfare',
   social_services: 'Social Services',
+  // Matches downloads-client.tsx's DOMAIN_ORDER label for the same slug (its one row: USDA
+  // food-access/LILA share) — added alongside wiring the file into ALL_DATA_FILES.
+  geographic: 'Food Access',
 };
 
 // CJ-02's old local DOMAIN_SLUG_ALIASES table (and the local resolveDomainAliasLocal() built
@@ -426,6 +429,14 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_education_crdc_allrace.json', domain: 'education' },
   // CAN-02: canonical all-race extended export — 24K rows; domainFn routes each row to its own domain
   { url: '/data/canonical_extended_allrace.json', domain: 'all', domainFn: (r: RawRow) => r.domain || 'all' },
+  // canonical_extended.json's lone 'geographic'-domain row (USDA food-access/LILA share, state-level
+  // only) never made it into canonical_extended_allrace.json's superset and was never wired here —
+  // downloads-client.tsx already recognizes the 'geographic' domain for this exact row, so /search
+  // or /results?domains=geographic silently returned nothing. canonical_extended.json's row is
+  // wide-format (separate black/white columns, no geo id), incompatible with mapRaw()'s per-race-row
+  // schema, so it's re-expressed here as two standard long-format rows (geography_level/geography_id,
+  // same schema geo_indicators_education_r1_allrace.json already uses) instead of wiring the raw file.
+  { url: '/data/geo_indicators_geographic.json', domain: 'geographic' },
   // R1: gap-fill exports from sobn.duckdb — 80 indicators (economics=16, education=26, health=24, social_justice=11, civic=3) missing from prior JSON files
   // RES-6: homeownership indicators belong in housing, not economics
   { url: '/data/geo_indicators_economics_r1_allrace.json', domain: 'economics',
@@ -2662,7 +2673,16 @@ export default function ResultsClient({
   });
 
   // DG-OM5/DG-OM3/DG-OM4/BUG-OM1: ZCTA-level context flags
-  const isZctaLevel = normalizedGeoType === 'ZCTA' || /^\d{5}$/.test(geo ?? '');
+  // 2026-12-17: the /^\d{5}$/ fallback (for links that omit geoType and rely on the geo value's
+  // own shape) was firing on every NE county page too — a county FIPS (2-digit state + 3-digit
+  // county, e.g. "31055") is ALSO exactly 5 digits, so this showed the ZIP/ZCTA data-quality note
+  // and the "not published at the ZIP code level" partial-coverage warning on ordinary county
+  // results pages (confirmed live on /results?geo=31055&geoType=county for multiple domain
+  // filters). Only fall back to guessing from the digit shape when geoType itself is unset —
+  // search-sidebar.tsx does build a geoType-less /results?geo=<5-digit ZIP> URL in one branch
+  // (no explicit geo-type selection), so that fallback still has a real case to cover — but never
+  // override an explicitly-known, non-ZCTA geoType like 'county'.
+  const isZctaLevel = normalizedGeoType === 'ZCTA' || (!normalizedGeoType && /^\d{5}$/.test(geo ?? ''));
   const hasUnemploymentIndicator = pivotedAll.some(
     r => r.indicator_id?.toLowerCase().includes('unemployment') || r.displayLabel?.toLowerCase().includes('unemployment'),
   );

@@ -1,0 +1,22 @@
+[
+  {
+    "indicator": "Share of Nebraska population living in Low-Income Low-Access food tracts (%)",
+    "indicator_id": "health.usda_lila_black_share",
+    "domain": "geographic",
+    "year": 2019,
+    "raceth_label": "Black",
+    "geography_level": "state",
+    "geography_id": "31",
+    "value": 14.39705616215238
+  },
+  {
+    "indicator": "Share of Nebraska population living in Low-Income Low-Access food tracts (%)",
+    "indicator_id": "health.usda_lila_black_share",
+    "domain": "geographic",
+    "year": 2019,
+    "raceth_label": "White",
+    "geography_level": "state",
+    "geography_id": "31",
+    "value": 10.960932268398947
+  }
+]

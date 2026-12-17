@@ -96,7 +96,21 @@ export function normalizeGeoId(rawId: string, level: GeoLevel): string {
   }
   if (level === 'zcta') return rawId.slice(-5);
   if (level === 'tract') return rawId.length > 11 ? rawId.slice(-11) : rawId;
-  if (level === 'county') return rawId.slice(-5);
+  if (level === 'county') {
+    // geo_indicators_civic.json uses a 16-char composite id with the same
+    // trailing 3-char suffix convention the 'state' branch below already
+    // accounts for, but applied after the 5-digit county FIPS instead of
+    // after the state FIPS, e.g. "4000000031055000" (Douglas County) where
+    // the real FIPS "31055" sits before a literal "000" suffix, not in the
+    // last 5 chars. Confirmed live: all 558 county rows across every one of
+    // the 93 NE counties in that file share this exact 16-char/"000"-suffix
+    // shape, and no real NE county FIPS suffix is "000" (NE's own are all
+    // odd, 001-199), so detecting it by length+suffix is safe and leaves
+    // the standard 17-char no-suffix form (used by every other wired file)
+    // unaffected.
+    if (rawId.length === 16 && rawId.endsWith('000')) return rawId.slice(-8, -3);
+    return rawId.slice(-5);
+  }
   if (level === 'state') {
     if (rawId.length > 5) {
       // Composite form: state FIPS sits in the 3 chars before the trailing
