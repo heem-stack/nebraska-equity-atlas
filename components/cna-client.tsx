@@ -306,13 +306,19 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
 
   // Live total for the Export footer, replacing home_stats.json's static `totalIndicators` (112)
   // -- the same stale-static-count pattern home-stats.tsx was already fixed to stop using
-  // site-wide (see that file's own totalIndicators/totalRaceGroups comment), just never ported
-  // here. Summed over domainsMeta's own domains (the real "subject domain" set; matches
-  // home-stats.tsx's NON_SUBJECT_DOMAIN_SLUGS filter, since domainsMeta already excludes the
-  // zcta/population/other/geographic buckets that filter exists to drop).
+  // site-wide. Uses the FULL getDomainCatalog() output and excludes only 'zcta' -- the exact
+  // NON_SUBJECT_DOMAIN_SLUGS filter home-stats.tsx applies -- so this matches Home/Search's own
+  // stated indicator count instead of silently being a different, stricter one. (This fix's first
+  // version summed only over domainsMeta's named domains, which also dropped the
+  // population/other/geographic buckets -- 24 indicators home-stats.tsx does count -- for no
+  // CNA-specific reason; caught and corrected per home-audit's root-cause trace, 2026-12-17: 603
+  // live vs. the 579 that version produced, gap = population(4) + other(19) + geographic(1).)
   const totalIndicatorsLive = useMemo(
-    () => domainsMeta.reduce((sum, d) => sum + (domainCatalog.get(d.domain) ?? d.indicator_count), 0),
-    [domainsMeta, domainCatalog],
+    () =>
+      getDomainCatalog()
+        .filter((d) => d.indicatorCount > 0 && d.slug !== 'zcta')
+        .reduce((sum, d) => sum + d.indicatorCount, 0),
+    [],
   );
 
   // Fixed Black/White comparison. NOTE: the premise the Tier-1 fix (commit 9788d32) was written
