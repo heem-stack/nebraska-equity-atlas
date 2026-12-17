@@ -732,7 +732,18 @@ export default function BudgetClient() {
       const disparity = refRaceData && focalRaceData && refRaceData.share > 0
         ? +(focalRaceData.share / refRaceData.share).toFixed(2) : null;
       return { ...domainDef, domainTotal, raceBreakdown, refRaceData, focalRaceData, disparity };
-    });
+      // Drop domains with no actual contract records for latestYear (e.g. a year
+      // range entirely before contracting data's FY2015 start) instead of
+      // keeping a $0/0.0%/0.0%/"--" row for every domain -- the sibling
+      // contractingByDomain/contractingByRace derivations below already exclude
+      // no-data domains/races this same way (via .has() on a totals Map built
+      // only from real records), which is what makes their "No data for
+      // selected filters." empty state fire correctly; this derivation instead
+      // unconditionally mapped every selected domain to a row regardless of
+      // whether any record existed, so its own identical "No data..." guard
+      // (contractingEquity.length === 0) could only ever fire when zero domains
+      // were selected, never when the data was genuinely empty for the year.
+    }).filter(d => d.domainTotal > 0);
   }, [contracting, yearMax, selectedDomains, focalRace, referenceRace]);
 
   // ── Derived: contracting trend by year ───────────────────────────────────────
