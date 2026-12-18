@@ -658,14 +658,32 @@ let _allRaceCache: AllRaceZctaRow[] | null = null;
 let _equityGapCache: Record<string, number> | null = null;
 let _hp2030Cache: Record<string, Hp2030BenchmarkEntry> | null = null;
 
+// Split into one file per year 2026-12-18 -- the combined file exceeded Cloudflare Pages' 25 MiB
+// per-file limit and was silently failing every production deploy since this session's ZCTA backfill.
+const ALL_RACE_ZCTA_YEAR_FILES = [
+  '/data/geo_indicators_acs_allrace_zcta_2015.json',
+  '/data/geo_indicators_acs_allrace_zcta_2016.json',
+  '/data/geo_indicators_acs_allrace_zcta_2017.json',
+  '/data/geo_indicators_acs_allrace_zcta_2018.json',
+  '/data/geo_indicators_acs_allrace_zcta_2019.json',
+  '/data/geo_indicators_acs_allrace_zcta_2020.json',
+  '/data/geo_indicators_acs_allrace_zcta_2021.json',
+  '/data/geo_indicators_acs_allrace_zcta_2022.json',
+  '/data/geo_indicators_acs_allrace_zcta_2023.json',
+  '/data/geo_indicators_acs_allrace_zcta_2024.json',
+];
+
 async function fetchAllRace(): Promise<AllRaceZctaRow[]> {
   if (_allRaceCache) return _allRaceCache;
   try {
-    const res = await fetchData('/data/geo_indicators_acs_allrace_zcta.json', {
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!res.ok) return [];
-    _allRaceCache = (await res.json()) as AllRaceZctaRow[];
+    const results = await Promise.all(
+      ALL_RACE_ZCTA_YEAR_FILES.map(async url => {
+        const res = await fetchData(url, { signal: AbortSignal.timeout(10000) });
+        if (!res.ok) return [];
+        return (await res.json()) as AllRaceZctaRow[];
+      }),
+    );
+    _allRaceCache = results.flat();
     return _allRaceCache;
   } catch {
     return [];

@@ -209,7 +209,20 @@ const GEO_FILTER_LABELS: Record<GeoFilterOption, { option: string; stat: string;
 const GEO_SUPPLEMENTAL_FILES: Partial<Record<GeoFilterOption, string[]>> = {
   city: ['/data/geo_indicators_city.json', '/data/geo_indicators_city_supplemental.json'],
   qct: ['/data/geo_indicators_tract.json'],
-  zip: ['/data/geo_indicators_acs_allrace_zcta.json'],
+  // Split into one file per year 2026-12-18 -- the combined file exceeded Cloudflare Pages' 25 MiB
+  // per-file limit and was silently failing every production deploy since this session's ZCTA backfill.
+  zip: [
+    '/data/geo_indicators_acs_allrace_zcta_2015.json',
+    '/data/geo_indicators_acs_allrace_zcta_2016.json',
+    '/data/geo_indicators_acs_allrace_zcta_2017.json',
+    '/data/geo_indicators_acs_allrace_zcta_2018.json',
+    '/data/geo_indicators_acs_allrace_zcta_2019.json',
+    '/data/geo_indicators_acs_allrace_zcta_2020.json',
+    '/data/geo_indicators_acs_allrace_zcta_2021.json',
+    '/data/geo_indicators_acs_allrace_zcta_2022.json',
+    '/data/geo_indicators_acs_allrace_zcta_2023.json',
+    '/data/geo_indicators_acs_allrace_zcta_2024.json',
+  ],
 };
 
 // DL-6: Approximate Nebraska county centroids [lng, lat] keyed by 5-digit FIPS

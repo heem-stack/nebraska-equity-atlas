@@ -492,8 +492,22 @@ const ALL_DATA_FILES: FileEntry[] = [
   // criminal-justice-topical -- same reasoning as the jj2025.json fix above.
   { url: '/data/geo_indicators_social_justice_r1_allrace.json', domain: 'criminal_justice' },
   { url: '/data/geo_indicators_civic_r1_allrace.json', domain: 'civic_engagement' },
-  // R1: ACS all-race ZCTA export — 6 ACS indicators (poverty, unemployment, income, homeownership, education, population) across all races at ZCTA level
-  { url: '/data/geo_indicators_acs_allrace_zcta.json', domain: 'economics' },
+  // R1: ACS all-race ZCTA export — 6 ACS indicators (poverty, unemployment, income, homeownership, education, population) across all races at ZCTA level.
+  // Split into one file per year (2026-12-18): the combined file reached 42.4 MB, over Cloudflare
+  // Pages' 25 MiB per-file static-asset limit, which silently failed every production deploy since
+  // it crossed that size (confirmed via the Pages deployment API: every build since this session's
+  // ZCTA backfill failed at "Validating asset output directory" with that exact error). Each
+  // per-year file stays well under the limit (~4.2-5.2 MB) with room to grow.
+  { url: '/data/geo_indicators_acs_allrace_zcta_2015.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2016.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2017.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2018.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2019.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2020.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2021.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2022.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2023.json', domain: 'economics' },
+  { url: '/data/geo_indicators_acs_allrace_zcta_2024.json', domain: 'economics' },
   // R1: education all-race county export -- REMOVED 2026-12-17 (pipeline-etl-audit's full-access
   // sweep): confirmed every one of this file's 1,350 rows has value: "" -- 0/1350 populated, no
   // exceptions across any race/geo/year. 806 of those rows carry real, already-catalogued

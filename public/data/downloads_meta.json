@@ -6730,7 +6730,16 @@
       "/data/geo_indicators_zcta_housing.json",
       "/data/geo_indicators_zcta_income_allrace.json",
       "/data/geo_indicators_zcta_indicators.json",
-      "/data/geo_indicators_acs_allrace_zcta.json"
+      "/data/geo_indicators_acs_allrace_zcta_2015.json",
+      "/data/geo_indicators_acs_allrace_zcta_2016.json",
+      "/data/geo_indicators_acs_allrace_zcta_2017.json",
+      "/data/geo_indicators_acs_allrace_zcta_2018.json",
+      "/data/geo_indicators_acs_allrace_zcta_2019.json",
+      "/data/geo_indicators_acs_allrace_zcta_2020.json",
+      "/data/geo_indicators_acs_allrace_zcta_2021.json",
+      "/data/geo_indicators_acs_allrace_zcta_2022.json",
+      "/data/geo_indicators_acs_allrace_zcta_2023.json",
+      "/data/geo_indicators_acs_allrace_zcta_2024.json"
     ],
     "other": [
       "/data/geo_indicators_other.json",
