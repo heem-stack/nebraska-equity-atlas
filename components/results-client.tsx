@@ -442,7 +442,19 @@ const ALL_DATA_FILES: FileEntry[] = [
       r.indicator_id?.startsWith('criminal_justice.') ? 'social_justice' : 'education',
   },
   { url: '/data/geo_indicators_staging_demographics.json', domain: 'demographics' },
-  { url: '/data/geo_indicators_tract.json', domain: 'economics', domainFn: (r: RawRow) => r.domain || 'economics' },
+  // 2026-12-17: file-level tag was 'economics' despite domainFn already routing each row to its
+  // own real domain (confirmed: 2,204 economics / 3,871 demographics / 540 housing / 553
+  // education rows). Same bug class as geo_indicators_county_allrace.json's already-known
+  // Housing/Demographics map gap -- the static 'economics' tag meant filesToFetch's
+  // domain-filtered branch (`resolvedDomainFilter.includes(resolveUiFilterSlug(f.domain))`)
+  // only ever included this file when 'economics'/'all'/'zcta' was selected, so a tract-level
+  // Demographics, Housing, or Education search silently got none of this file's rows even
+  // though real tract data exists -- confirmed live: geo=31001965400 (a real census tract with
+  // 13 rows across 4 domains) returned "No data found" for domains=demographics and real data
+  // for domains=economics. 'all' makes it always-fetched like every other already-correct
+  // multi-domain file (canonical_extended_allrace.json, geo_city_data.json, etc.), with
+  // domainFn still doing the real per-row routing.
+  { url: '/data/geo_indicators_tract.json', domain: 'all', domainFn: (r: RawRow) => r.domain || 'economics' },
   // City supplemental (county proxy data for major cities) — 2026-12-10
   { url: '/data/geo_indicators_city_supplemental.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   // geo_city_data.json — 1,953 rows, 115 cities, uses geo_id field — 2026-12-12
@@ -2574,7 +2586,25 @@ export default function ResultsClient({
                 return gcl === geo || gcl.endsWith(geo) ||
                   gid === geo || gid.endsWith(geo) ||
                   normalizedGcl === normalizeGeoCode(geo) ||
-                  (gid && normalizeGeoCode(gid) === normalizeGeoCode(geo)) ||
+                  // 2026-12-17: this fallback used to compare normalizeGeoCode(gid) ===
+                  // normalizeGeoCode(geo) -- the plain, level-UNAWARE blanket ".slice(-5)".
+                  // For an 11-digit census tract id that slice keeps only the trailing 6-digit
+                  // tract number, dropping the 5-digit county FIPS prefix entirely -- so two
+                  // different counties' tracts sharing the same tract number (e.g. Adams
+                  // County's "31001965400" and Platte County's "31141965400", both tract
+                  // "965400") compared equal. Confirmed live: searching geo=31001965400
+                  // (Adams Co.) returned Platte County's total population (5,361) and economics
+                  // figures ($73,223 median income) instead of Adams County's own
+                  // (4,509 / $97,868, geo_indicators_tract.json) -- a different geography's data
+                  // silently substituted, not a suppression or a false "no data" bug. Now
+                  // level-aware like the normalizedGcl comparison above: canonicalNormalizeGeoId
+                  // leaves an 11-digit tract id unchanged (county + tract together), so this
+                  // only matches the exact same tract -- falls back to the old blanket slice
+                  // only when the level is unrecognized, so every other geography type (county,
+                  // ZCTA, state, etc.) keeps its prior matching behavior unchanged.
+                  (gid && (gclLevel
+                    ? canonicalNormalizeGeoId(gid, gclLevel) === canonicalNormalizeGeoId(geo, gclLevel)
+                    : normalizeGeoCode(gid) === normalizeGeoCode(geo))) ||
                   (gname.length > 0 && (gname === geoLower || gname.startsWith(geoLower + ','))) ||
                   // CITY-FIX: 'city_lincoln' in URL ↔ 'City:Lincoln' in geo_city_data.json geo_id
                   (gid && gid.replace(/[\s:]+/g, '_').toLowerCase() === geo.toLowerCase()) ||

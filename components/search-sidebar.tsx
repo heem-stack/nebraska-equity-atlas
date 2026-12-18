@@ -6,6 +6,15 @@ import { resolveCityToGeographies, getCityCountyFips } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
 
 // S6: 9 race groups including NE State Average (raceth='00') and People of Color aggregate
+// 2026-12-17: added 'Other' (slug 'other') -- results-client.tsx's CANONICAL_RACE_ORDER has 10
+// groups, not 9; 'other' was the one missing here. Real data exists under it (lib/data.ts's
+// RACE_LABEL_TO_GROUP maps dozens of real label spellings -- 'other race', 'unknown', etc. --
+// to 'other', ~thousands of rows). Without this checkbox, 'other' is still shown by default
+// (ResultsClient's activeRaces defaults to the full CANONICAL_RACE_ORDER when no `races` URL
+// param is present), but the moment a user unchecks even one other race box here, the resulting
+// `races=` URL param silently excludes 'other' with no checkbox to add it back from this page
+// (it's still recoverable via the Results page's own in-page race-filter buttons, which do
+// include "Other", but Search's checklist should offer every real race group on equal footing).
 const RACES: Array<{ label: string; slug: string }> = [
   { label: 'Nebraska State Average', slug: 'ne_state_avg' },
   { label: 'Black / African American', slug: 'black' },
@@ -16,6 +25,7 @@ const RACES: Array<{ label: string; slug: string }> = [
   { label: 'Native Hawaiian / Pacific Islander', slug: 'nhpi' },
   { label: 'Two or More Races', slug: 'multiracial' },
   { label: 'People of Color', slug: 'people_of_color' },
+  { label: 'Other', slug: 'other' },
 ];
 const ALL_RACE_SLUGS = RACES.map(r => r.slug);
 
@@ -38,6 +48,16 @@ const CATEGORIES: Array<{ label: string; slug: string }> = [
   // indicator domain at all. Legislation/bill-tracking data lives in the separate /legislation
   // feature, structurally incompatible with race-disaggregated indicator rows. Checking this
   // box always returned an empty results table.
+  // 2026-12-17: added 'Other' and 'Geographic' -- both are real, live, already-wired domains
+  // (results-client.tsx's ALL_DATA_FILES has `{ domain: 'other' }` entries, e.g.
+  // geo_indicators_other.json, and a `{ domain: 'geographic' }` entry,
+  // geo_indicators_geographic.json), and both are visibly listed with real indicator counts in
+  // the page's own "Browse by Domain" panel ("Other: 19", "Geographic: 1") -- but neither had a
+  // checkbox here, so `?domains=other`/`?domains=geographic` only worked if a user typed the URL
+  // by hand. The site's own domain-count display was advertising domains this filter couldn't
+  // reach.
+  { label: 'Other', slug: 'other' },
+  { label: 'Geographic', slug: 'geographic' },
 ];
 
 // S7: Added QCT; S4: County listed for sub-selector trigger
@@ -232,7 +252,13 @@ export default function SearchSidebar() {
 
     // S-02: skip ZIP validation for county FIPS codes (also 5 digits) and for the fixed CBSA
     // code above (also exactly 5 digits, e.g. "36540", but not a ZCTA)
-    if (geoType !== 'county' && geoType !== 'cbsa' && /^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
+    // 2026-12-17: also skip for 'qct' -- a real QCT value is an 11-digit tract FIPS, never a
+    // ZIP, but a user who (reasonably) types a shorter code (e.g. a county FIPS) while QCT is
+    // selected was hitting the literal "ZIP code ... has no equity data" error, which is
+    // confusing/wrong copy for a field that was never being read as a ZIP in the first place --
+    // confirmed live (coordinator's report: typing "31055" with QCT selected produced exactly
+    // this message).
+    if (geoType !== 'county' && geoType !== 'cbsa' && geoType !== 'qct' && /^\d{5}$/.test(q) && !VALID_NE_ZCTAS.has(q)) {
       setZipError(
         `ZIP code ${q} has no equity data in this atlas. Try a Nebraska ZIP like 68104 (Omaha) or 68501 (Lincoln).`,
       );
@@ -325,12 +351,28 @@ export default function SearchSidebar() {
 
   const hasFilters = urlRaces.length > 0 || domains.length > 0 || geoType || fundingProgram;
 
+  // 2026-12-17: the geo text input's label/placeholder were a single fixed string regardless of
+  // which Geography Type radio was selected -- fine for County/City/ZIP (a ZIP, city or county
+  // name all fit "e.g. 68104 or Lincoln"), but gave no guidance at all for Census Tract or QCT,
+  // which need an 11-digit tract FIPS code (e.g. "31055000100"), a completely different format a
+  // user has no way to guess from "Enter a ZIP code, city, or county". Confirmed via live
+  // click-through: typing the right 11-digit value in the (unconditionally rendered, so it was
+  // never literally missing) field works correctly for both -- this was a labeling gap, not a
+  // missing field or a dead geoType. 'state'/'us'/'cbsa' need no input at all (see FIXED_GEO_IDS
+  // above), so the field doesn't need its own text there either.
+  const GEO_INPUT_HINTS: Partial<Record<string, { label: string; placeholder: string }>> = {
+    census_tract: { label: 'Enter a Census Tract FIPS code', placeholder: 'e.g. 31055000100 (11 digits)' },
+    qct: { label: 'Enter the Census Tract FIPS code for the QCT', placeholder: 'e.g. 31043094200 (11 digits)' },
+  };
+  const geoInputHint = GEO_INPUT_HINTS[geoType];
+  const geoInputDisabled = geoType === 'state' || geoType === 'us' || geoType === 'cbsa';
+
   return (
     <aside className="search-sidebar">
       {/* Geo text input */}
       <div className="sidebar-group">
         <label className="zip-search__label" htmlFor="sidebar-geo-input">
-          Enter a ZIP code, city, or county
+          {geoInputDisabled ? 'No location needed for this geography type' : (geoInputHint?.label ?? 'Enter a ZIP code, city, or county')}
         </label>
         <div className="zip-search__row">
           <input
@@ -340,7 +382,8 @@ export default function SearchSidebar() {
             value={geo}
             onChange={e => { setGeo(e.target.value); setZipError(null); }}
             onKeyDown={e => e.key === 'Enter' && searchNow()}
-            placeholder="e.g. 68104 or Lincoln"
+            placeholder={geoInputDisabled ? '' : (geoInputHint?.placeholder ?? 'e.g. 68104 or Lincoln')}
+            disabled={geoInputDisabled}
             aria-describedby={zipError ? 'zip-error' : undefined}
           />
         </div>
@@ -478,7 +521,14 @@ export default function SearchSidebar() {
         <button
           className="zip-search__btn"
           onClick={searchNow}
-          disabled={geoType !== 'state' && !geo.trim()}
+          // 2026-12-17: 'us' and 'cbsa' are fixed single-geography types exactly like 'state'
+          // (see FIXED_GEO_IDS and the searchNow() comment above) -- they need no typed value,
+          // but this check only ever exempted 'state', so with the geo text input left empty
+          // (the natural thing to do for a type the sidebar's own comments describe as needing
+          // "no text input") the button stayed permanently disabled and the form could never be
+          // submitted. Confirmed live: selecting "National (US)" with the text field empty left
+          // Search Now disabled with no way to proceed.
+          disabled={geoType !== 'state' && geoType !== 'us' && geoType !== 'cbsa' && !geo.trim()}
           style={{ width: '100%' }}
         >
           Search Now
