@@ -2636,9 +2636,29 @@ export default function ResultsClient({
       // duplicate rows from the same indicator appearing in multiple data files — uses
       // metricKey() rather than the raw indicator_id so the same metric under two id spellings
       // (same year) is recognized as one data point, not two.
+      //
+      // BUG (found 2026-12-17, City+Social Justice domain always "No data found"): this key
+      // was missing `domain`, so two genuinely DIFFERENT indicators that merely share a generic
+      // metricKey() suffix got silently merged into one. Confirmed live: geo_city_data.json
+      // carries both `indicator_id: "poverty_rate", domain: "social_justice"` (All=12.49% for
+      // Omaha) and `indicator_id: "acs5_2022.poverty_rate", domain: "economics"` (All=11.01% for
+      // Omaha) -- two distinct real ACS poverty estimates, not two spellings of the same one
+      // (their values differ by ~1.5pts, consistently across every race group). metricKey()
+      // strips the "acs5_2022." prefix, so both collapse to the same "poverty_rate" metric, and
+      // since neither row has a `measure` field, the key's other segments were identical too --
+      // the dedup Set kept whichever came first, which was always the economics-tagged row,
+      // silently discarding every social_justice-tagged duplicate in this file. The result:
+      // selecting the Social Justice domain for any city found zero rows (this was its only
+      // social_justice contribution for most cities) and always rendered "No data found for
+      // City:X", even though live JSON for the location was present and loaded successfully.
+      // Adding `domain` to the key (same RES-4-style pattern already used for `unit`, elsewhere
+      // in this file, to stop a different kind of same-metric false collision) keeps the
+      // intended cross-file dedup for a single indicator consistently tagged the same domain in
+      // every file, while no longer merging two indicators that only an incidental ID suffix
+      // made look alike.
       const _dedupSeen = new Set<string>();
       const deduped = enriched.filter(row => {
-        const k = `${metricKey(row.indicator_id)}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}`;
+        const k = `${metricKey(row.indicator_id)}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}|${row.domain}`;
         if (_dedupSeen.has(k)) return false;
         _dedupSeen.add(k);
         return true;
