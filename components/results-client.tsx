@@ -307,6 +307,12 @@ type RawRow = {
   // zcta_health_insurance_allrace.json name their human-readable-label field this instead of
   // `indicator` -- see mapRaw()'s indicator_label fallback chain for the full story.
   indicator_label?: string;
+  // 2026-12-18: geo_indicators_infrastructure_allrace.json (INF003/INF006) names its
+  // human-readable-label field this instead of any of the above -- a 4th spelling of the same
+  // field, found by the full-data-access audit. Checked: no row in that file also has
+  // indicator/indicator_label/indicator_name, so adding it to mapRaw()'s fallback chain can't
+  // shadow or conflict with them, same as the indicator_label fix before it.
+  label?: string;
 };
 
 /** IndicatorRow extended with fields we capture from RawRow */
@@ -356,13 +362,23 @@ type ViewMode = 'table' | 'forest';
 
 // ─── Data files ───────────────────────────────────────────────────────────────
 
-type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r: RawRow) => string };
+type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r: RawRow) => string; excludeIndicatorIds?: Set<string> };
 
 const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health.json', domain: 'health' },
   { url: '/data/geo_indicators_housing.json', domain: 'housing' },
   { url: '/data/geo_indicators_education.json', domain: 'education' },
-  { url: '/data/geo_indicators_other.json', domain: 'other' },
+  // 2026-12-18 (full-access audit): nea_neighborhood_poverty_20230105 is a genuine content
+  // duplicate of the row already served under domain 'social_justice' by
+  // geo_indicators_social_justice.json (same indicator_id, identical values confirmed for every
+  // geo/year/race) -- but the two files disagree on `measure` ("phipov_acsglyt" here vs
+  // "pct_in_high_poverty_neighborhood" there), so the fetch-level dedup key (which includes
+  // measure) never collides them, and it was rendering twice under "Other" and "Social Justice"
+  // at once, double-counting it in both domains' Index of Disparity and the page's overall
+  // Critical Gaps count. Dropping this file's copy, not the social_justice one: that file's own
+  // domainFn already treats this indicator as deliberately-categorized social_justice content,
+  // while this file is a catch-all with no such per-row reasoning.
+  { url: '/data/geo_indicators_other.json', domain: 'other', excludeIndicatorIds: new Set(['nea_neighborhood_poverty_20230105']) },
   { url: '/data/geo_indicators_economics__employment.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__wages_median.json', domain: 'economics' },
   // geo_indicators_economics__business_revenue.json (measure "recperfirm") intentionally
@@ -777,6 +793,15 @@ function isAbsoluteCountMeasure(measure: string | undefined, indicatorId: string
   if (ABSOLUTE_COUNT_MEASURES.has(measure ?? '')) return true;
   if (/(total_population|acs_total_pop|pep_population|population_count)/i.test(indicatorId ?? '')) return true;
   if (/^n[A-Z0-9]/.test(measure ?? '') && /(wage|salary|earn)/i.test(indicatorId ?? '')) return true;
+  // 2026-12-18: geo_indicators_staging_economic.json's qwi.avg_employment rows carry no `measure`
+  // field at all (unit: "count" instead), so none of the checks above catch them -- confirmed
+  // live: NE State Avg (852,929) is the literal sum of every race's own headcount, and dividing a
+  // race's raw QWI employment count by that total produces a "rate ratio" that's really just
+  // population share, not a real disparity measure. It dominated every slot of "Top 5 Worst
+  // Equity Gaps" statewide (RR up to 16.44x) and crowded out every genuine disparity on the page.
+  // Narrow exact match, not a broad regex: this file's sibling qwi.avg_annual_earnings is a real
+  // per-worker average (confirmed sane RR of 1.35x live) and must keep computing normally.
+  if (indicatorId === 'qwi.avg_employment') return true;
   return false;
 }
 
@@ -1099,7 +1124,12 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     // contributes a 2023 row with a different `measure`, so it survives as its own pivot row.
     // Checked every wired file with an `indicator_label` key: none also has an `indicator` key,
     // so adding it to the chain can't shadow or conflict with the existing fallback.
-    indicator_label: raw.indicator || raw.indicator_label || raw.indicator_name || undefined, // LOC-7: fall back to indicator_name field
+    // 2026-12-18: added `raw.label` as a 4th fallback for geo_indicators_infrastructure_allrace.json
+    // (INF003/INF006), which named its label field `label` instead of any of the first three --
+    // same bug class, same fix pattern. Without this, cleanLabel() fell back to slugifying the
+    // bare indicator_id, showing the raw codes "INF003"/"INF006" on the Results table instead of
+    // "With Internet subscription"/"Foreign-born population share".
+    indicator_label: raw.indicator || raw.indicator_label || raw.indicator_name || raw.label || undefined, // LOC-7: fall back to indicator_name field
     measure: raw.measure || undefined,
     domain,
     // 2026-12-16: repointed from lib/data.ts's libNormalizeGeoCode to the canonical
@@ -2611,9 +2641,20 @@ export default function ResultsClient({
           .then(data =>
             data
               .filter(r => {
-                const gcl = r.geo_code_long ?? '';
+                // String(...) coercion added 2026-12-18 (full-access audit Bug 2): JSON isn't
+                // type-checked against RawRow's declared `string` field types at runtime --
+                // geo_indicators_civic_allrace.json's 5 rows ship geo_code_long as a JSON NUMBER
+                // (31), not "31" (same violation lib/canonical/geography.ts's resolveGeo() already
+                // had to guard against for a different file, via this identical String(...) fix).
+                // Without it, gcl/gid were a number here, and canonicalNormalizeGeoId(gcl, gclLevel)
+                // below calls .slice() on it -- "e.slice is not a function" -- which threw out of
+                // this .filter() callback and aborted the WHOLE array for this file, silently
+                // dropping all 5 civic_allrace rows (not just the bad one) from every search that
+                // included this file, any geography, not only the Statewide one that happened to
+                // surface it live. Confirmed via live runtime instrumentation, not a guess.
+                const gcl = String(r.geo_code_long ?? '');
                 // geo_city_data.json uses geo_id (not geography_id); fall back so CITY-FIX regex matches
-                const gid = r.geography_id ?? r.geo_id ?? '';
+                const gid = String(r.geography_id ?? r.geo_id ?? '');
                 const gname = (r.geography_name ?? '').toLowerCase();
                 const geoLower = geo.toLowerCase();
                 // 2026-12-16: level-aware decode of gcl for this comparison only — the plain
@@ -2675,6 +2716,9 @@ export default function ResultsClient({
               // Drop raw count/universe/sample-size-denominator rows before they ever reach
               // mapRaw()/inferUnit()/pivotRows() — see isNonComparableCountMeasure() above.
               .filter(r => !isNonComparableCountMeasure(r.measure))
+              // 2026-12-18: per-entry duplicate-indicator exclusion — see excludeIndicatorIds on
+              // geo_indicators_other.json's ALL_DATA_FILES entry above for why.
+              .filter(r => !entry.excludeIndicatorIds?.has(r.indicator_id ?? ''))
               .map(r =>
                 mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain),
               ),
@@ -3134,7 +3178,7 @@ export default function ResultsClient({
             color: '#1b1b1b',
           }}
         >
-          <strong>Limited data coverage</strong> — Only {pivotedAll.length} indicator{pivotedAll.length !== 1 ? 's' : ''} are available for this location. Smaller cities may have limited federal data coverage. For more comprehensive data, try searching a nearby county instead.
+          <strong>Limited data coverage</strong> — Only {pivotedAll.length} indicator{pivotedAll.length !== 1 ? 's' : ''} {pivotedAll.length !== 1 ? 'are' : 'is'} available for this location. Smaller cities may have limited federal data coverage. For more comprehensive data, try searching a nearby county instead.
         </div>
       )}
 

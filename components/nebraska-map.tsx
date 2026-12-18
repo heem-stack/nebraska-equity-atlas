@@ -365,11 +365,16 @@ export default function NebraskaMap() {
         </div>
       )}
       {/* Choropleth legends */}
+      {/* 2026-12-18 (mobile audit): position/bottom/right moved out of this inline style and into
+          the .map-legend CSS class (app/globals.css) so a narrow-viewport media query can switch
+          this from an absolute corner overlay to a static block below the map. At 375px wide the
+          map itself is only ~343px, and this box (5-6 swatch rows plus a wrapped caption) was
+          covering close to half of it -- pointerEvents:none means a tap still reaches the county/
+          ZIP underneath, but the user can't see what they're tapping, which is just as unusable
+          in practice. Below the map there's no competing content to overlap. */}
       <div
+        className="map-legend"
         style={{
-          position: 'absolute',
-          bottom: '1rem',
-          right: '1rem',
           background: 'rgba(255,255,255,0.92)',
           padding: '0.5rem 0.75rem',
           borderRadius: '3px',
