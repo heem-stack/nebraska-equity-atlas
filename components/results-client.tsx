@@ -390,7 +390,20 @@ const ALL_DATA_FILES: FileEntry[] = [
   // Critical Gaps count. Dropping this file's copy, not the social_justice one: that file's own
   // domainFn already treats this indicator as deliberately-categorized social_justice content,
   // while this file is a catch-all with no such per-row reasoning.
-  { url: '/data/geo_indicators_other.json', domain: 'other', excludeIndicatorIds: new Set(['nea_neighborhood_poverty_20230105']) },
+  // 2026-12-18 (home-audit, full-access audit): 8 more ids in this file are stale duplicates of
+  // indicators whose real data already lives in dedicated, correctly-domained files --
+  // nea_air_pollution_20230309/nea_lead_exposure_20251209/nea_toxic_flood_risk/
+  // nea_urban_heating_20250925/nea_tree_canopy_20250730 are already served by
+  // geo_indicators_environmental_health.json (whose rowCount matches the catalog's
+  // environmental_health:5 exactly); nea_eliminate_rent_burden_20221027/nea_homeownership_20230207
+  // by geo_indicators_housing_expanded.json; nea_life_expectancy_20221216 by
+  // geo_indicators_health.json. This file has no per-row domain field of its own -- every row
+  // gets this entry's blanket domain:'other' tag -- so without excluding them, these 8 indicators'
+  // real data was being served a second time, mislabeled 'other', same bug class as
+  // nea_neighborhood_poverty_20230105 above. nea_test is NOT excluded: it's a real, standalone,
+  // uncatalogued indicator (Nativity and Ancestry, 104 genuine NE statewide rows) with no
+  // duplicate anywhere else -- confirmed and added to downloads_meta.json's catalog instead.
+  { url: '/data/geo_indicators_other.json', domain: 'other', excludeIndicatorIds: new Set(['nea_neighborhood_poverty_20230105', 'nea_air_pollution_20230309', 'nea_eliminate_rent_burden_20221027', 'nea_homeownership_20230207', 'nea_lead_exposure_20251209', 'nea_life_expectancy_20221216', 'nea_toxic_flood_risk', 'nea_urban_heating_20250925', 'nea_tree_canopy_20250730']) },
   { url: '/data/geo_indicators_economics__employment.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__wages_median.json', domain: 'economics' },
   // geo_indicators_economics__business_revenue.json (measure "recperfirm") intentionally

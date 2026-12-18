@@ -4911,6 +4911,15 @@
       "rowCount": 990
     },
     {
+      "id": "nea_test",
+      "domain": "other",
+      "name": "Nativity and Ancestry",
+      "description": "Nativity and Ancestry — real IPUMS-derived data despite the leftover 'test' id; 104 genuine NE statewide rows across 1990/2000/2010/2022, no duplicate elsewhere",
+      "vintage": "IPUMS 1990–2022",
+      "source": "Nebraska Equity Atlas",
+      "rowCount": 738
+    },
+    {
       "id": "nea_working_poor_20221207",
       "domain": "economics",
       "name": "Working Poor 20221207",
@@ -5863,6 +5872,24 @@
       "vintage": "2024",
       "source": "cx__dl_trackc_qwi_rh_ne_state_allind_* (7 QWI source variants, state)",
       "rowCount": 7
+    },
+    {
+      "id": "qwi_employment_count_2024",
+      "domain": "economics",
+      "name": "Employment Count by Race (QWI)",
+      "description": "Employment Count by Race (QWI) — 2024",
+      "vintage": "2024",
+      "source": "QWI 2024 Round 31",
+      "rowCount": 693
+    },
+    {
+      "id": "qwi_employment_share_2024",
+      "domain": "economics",
+      "name": "Employment Share by Race (QWI)",
+      "description": "Employment Share by Race (QWI) — 2024",
+      "vintage": "2024",
+      "source": "QWI 2024 Round 31",
+      "rowCount": 600
     },
     {
       "id": "nea.neighborhood_poverty_exposure",
