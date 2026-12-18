@@ -50,6 +50,14 @@ export interface EquityGapItem {
   // actually selected instead of always returning the item's own fixed
   // black-vs-white fields mislabeled with the selected race.
   rates_by_race?: Record<string, { label: string; rate: number; rr: number }>;
+  // Which geography the numbers above actually came from -- set by whichever
+  // of getDomainStats()/getZctaGaps()/getCountyGaps() produced this item.
+  // Added so handleBuild() can tell the user when a ZIP/County/City view is
+  // actually showing the statewide fallback instead of real local data
+  // (see Bug A's comment on derivePrimaryComparisonRaceKeys() and
+  // handleBuild()'s geographyScopeNotice below) -- previously nothing
+  // distinguished the two cases, so a user had no way to know.
+  scope?: 'zip' | 'county' | 'statewide';
 }
 
 export interface DomainSummaryItem {
@@ -214,7 +222,7 @@ function getDomainStats(
     if (target == null || comparison == null || comparison <= 0) continue;
     const rr = target / comparison;
     if (rr <= 0 || rr >= 100) continue;
-    fromHeadline.push({ ...h, black: target, white: comparison, rate_ratio: rr });
+    fromHeadline.push({ ...h, black: target, white: comparison, rate_ratio: rr, scope: 'statewide' });
   }
 
   const seen = new Set<string>();
@@ -532,6 +540,26 @@ async function fetchZctaHealthIns(): Promise<AllRaceZctaRow[]> {
   }
 }
 
+// Two of hp2030_benchmarks.json's 20 entries are dollar-denominated (median
+// household income, median home value), not percentages -- confirmed via
+// hp2030_benchmarks.json's own target values (77418, 229300; every other
+// entry's target is a plausible percent, 1-94.3). Both rendering sites below
+// used to suffix every benchmark's target and current value with "%"
+// unconditionally, so these two displayed as nonsense like "≥ 77418%" and
+// "35958.0%" -- caught live while building a needs statement for ZIP 68102.
+// benchmark_type ('hp2030' vs 'evidence_based') describes the source, not the
+// unit, so it can't disambiguate this; keyed on the two dollar entries' own
+// HP2030 keys instead, same approach inferZctaUnit() already uses nearby.
+const HP2030_DOLLAR_KEYS = new Set([
+  'economics.median_household_income_2023',
+  'economics.acs_ne_median_home_value_black_vs_white_2023',
+]);
+
+function formatHp2030Value(key: string, value: number): string {
+  if (HP2030_DOLLAR_KEYS.has(key)) return `$${Math.round(value).toLocaleString()}`;
+  return `${value.toFixed(1)}%`;
+}
+
 // HP2030 indicator alias map: maps HP2030 benchmark keys to ZCTA indicator IDs
 const HP2030_INDICATOR_ALIASES: Record<string, string> = {
   'economics.homeownership_2023': 'acs_homeownership_rate',
@@ -630,7 +658,15 @@ function getZctaGaps(
     if (rr <= 0 || rr >= 100) continue;
     result.push({
       indicator_id: id,
-      label: id
+      // This cleanup chain only ever saw acs_*/bls_*-style ids before the
+      // Fix 5 above started passing the health-insurance file's rows
+      // through -- its one indicator_id, 'health_insurance.pct_uninsured_zcta',
+      // is domain-prefixed with a literal '.' rather than source-prefixed with
+      // '_', and 'pct' isn't expanded anywhere else in this chain, so it fell
+      // through as the literal id title-cased: "Health Insurance.Pct Uninsured
+      // Zcta". Mapped to the same plain-English label home_stats.json's own
+      // health.uninsured headline indicator already uses for the same concept.
+      label: (id === 'health_insurance.pct_uninsured_zcta' ? 'uninsured_rate' : id)
         .replace(/^(acs|bls|nde|cdc|hud|fbi|hrsa|dol)_/, '')
         .replace(/_ne_|_black_vs_white_nh_|_black_vs_white_|_black_vs_white|_black_/g, ' ')
         .replace(/_/g, ' ')
@@ -642,6 +678,7 @@ function getZctaGaps(
       rate_ratio: rr,
       unit: inferZctaUnit(id),
       vintage: 'ACS 2023',
+      scope: 'zip',
     });
   }
   return result
@@ -718,6 +755,7 @@ function getCountyGaps(
       rate_ratio: rr,
       unit: 'percent_0_100',
       vintage: 'ACS 2019–2023',
+      scope: 'county',
     },
   ];
 }
@@ -773,6 +811,10 @@ export default function GrantBuilderClient({
   const [lmiPct, setLmiPct] = useState<number | null>(null);
   const [lmiManual, setLmiManual] = useState(''); // GB-06: manual LMI% from HUD CHAS
   const [topGaps, setTopGaps] = useState<EquityGapItem[]>([]);
+  // Snapshot of selectedRaces as of the last successful Build -- see
+  // handleBuild()'s comment for why this exists separately from the live
+  // selectedRaces state.
+  const [builtRaces, setBuiltRaces] = useState<RaceGroup[]>([]);
 
   // Org profile fields (GB-14 fix)
   const [orgName, setOrgName] = useState('');
@@ -792,9 +834,16 @@ export default function GrantBuilderClient({
   function generateNarrative(): string {
     const effectiveServiceArea =
       orgServiceArea || resolvedCity || (resolvedZip ? `ZIP ${resolvedZip}` : '');
+    // Reads builtRaces (the snapshot taken when topGaps was last computed),
+    // not the live selectedRaces -- see handleBuild()'s comment. Confirmed
+    // live: toggling Target Population checkboxes after Build, without
+    // clicking Build again, used to relabel the still-displayed rate-ratio
+    // numbers as describing a population they were never computed from (a
+    // narrative asserting "Asian residents face a severe disparity" while
+    // topGaps still held Black-vs-White numbers from the last real Build).
     const primaryRaceLabel =
-      selectedRaces.length > 0
-        ? selectedRaces[0]
+      builtRaces.length > 0
+        ? builtRaces[0]
         : 'the target population';
 
     // Magnitude/confidence gate (root fix for the self-contradiction bug):
@@ -854,7 +903,7 @@ export default function GrantBuilderClient({
         .replace(
           /\{targetPopulation\}/g,
           targetPopulation ||
-            (selectedRaces.length > 0 ? selectedRaces.join(', ') : '[Target Population]'),
+            (builtRaces.length > 0 ? builtRaces.join(', ') : '[Target Population]'),
         )
         .replace(/\{serviceArea\}/g, effectiveServiceArea || '[Service Area]')
         .replace(/\{currentPrograms\}/g, currentPrograms || '[Current Programs]')
@@ -929,7 +978,18 @@ export default function GrantBuilderClient({
   async function handleBuild() {
     const trimmed = location.trim();
 
-    if (!trimmed) {
+    // Statewide mode needs no typed location at all -- its own branch below
+    // ignores `location` entirely and reads Nebraska-wide homeStats data
+    // directly. This check used to run unconditionally before that branch,
+    // so Statewide mode could never Build on a fresh page load: the location
+    // input is `readOnly` in that mode (shows the "Nebraska (auto-filled)"
+    // placeholder only, never a real value) and `location` state is never
+    // actually set to anything, so `trimmed` was always '' and this guard
+    // fired every time, telling the user to "enter a ZIP code" for a field
+    // they cannot type into. Confirmed live on neequityatlas.com/grant-builder:
+    // switching to Statewide and clicking Build with no prior ZIP/city ever
+    // typed in another mode always failed this check, 100% reproducible.
+    if (!trimmed && geoMode !== 'statewide') {
       showToast('Enter a ZIP code or city name to build a needs statement.');
       return;
     }
@@ -942,6 +1002,10 @@ export default function GrantBuilderClient({
     setAllRaceRows([]);
     setZctaEquityScore(null);
     setHp2030Matches([]);
+    // Snapshot selectedRaces now, once per Build, for compLabel and
+    // generateNarrative() to read instead of the live (possibly
+    // since-changed) selectedRaces state -- see those two call sites.
+    setBuiltRaces(selectedRaces);
 
     // Statewide geography: skip ZIP resolution, use Nebraska-wide homeStats data
     if (geoMode === 'statewide') {
@@ -1066,10 +1130,21 @@ export default function GrantBuilderClient({
     const eqScore = equityGapMap[zip] ?? null;
     setZctaEquityScore(eqScore !== 0 ? eqScore : null);
 
-    if (zipRows.length > 0) {
-      // Use selectedDomains and primary race for ZCTA gap lookup (ZCTA data covers: economics, education, demographics, housing)
+    if (zipAllRows.length > 0) {
+      // Use selectedDomains and primary race for ZCTA gap lookup (ZCTA data covers: economics, education, demographics, housing, health insurance)
+      //
+      // Passes zipAllRows (allRace + the health-insurance file), not just
+      // allRace -- getZctaGaps() previously only ever saw the allRace rows,
+      // so a real ZIP-level health_insurance.pct_uninsured_zcta row (already
+      // fetched and shown in Section A via zipAllRows) could never reach Top
+      // Equity Gaps: selecting Health Insurance domain silently fell back to
+      // home_stats.json's statewide health.uninsured number instead, with no
+      // disclosure. Confirmed live for ZIP 68104, Asian vs. AIAN: the
+      // statewide fallback showed 0.53x while the real ZIP-specific ratio
+      // (10.69% vs. 63.16%, this file) is 0.17x -- a far more severe, and
+      // real, local disparity the tool was silently hiding.
       const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
-      const zctaGaps = getZctaGaps(allRace, zip, domainsToQuery, primaryRaceKey, comparisonRaceKey);
+      const zctaGaps = getZctaGaps(zipAllRows, zip, domainsToQuery, primaryRaceKey, comparisonRaceKey);
       if (zctaGaps.length > 0) setTopGaps(zctaGaps);
     }
 
@@ -1138,6 +1213,7 @@ export default function GrantBuilderClient({
     };
     const titleRow = `<Row>${cell(`${prog} — Equity Gaps — ${loc}`)}</Row>`;
     const sourceRow = `<Row>${cell('Nebraska Equity Atlas (neequityatlas.com) — verify figures against source data before citing in a funding application')}</Row>`;
+    const scopeNoticeRow = geoScopeNotice ? `<Row>${cell(`Note: ${geoScopeNotice}`)}</Row>` : '';
     const headerRow = `<Row>${['Indicator', 'Focal Race Value', 'Reference Race Value', 'Rate Ratio', 'Vintage', 'Domain']
       .map((h) => cell(h))
       .join('')}</Row>`;
@@ -1154,7 +1230,7 @@ export default function GrantBuilderClient({
           ].join('')}</Row>`,
       )
       .join('');
-    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Equity Gaps"><Table>${titleRow}${sourceRow}${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
+    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Equity Gaps"><Table>${titleRow}${sourceRow}${scopeNoticeRow}${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
     const blob = new Blob([xml], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8;',
     });
@@ -1205,6 +1281,7 @@ export default function GrantBuilderClient({
           (g, i) =>
             `${i + 1}. ${g.label} — Rate ratio: ${g.rate_ratio.toFixed(2)}× (${g.vintage ?? 'ACS 2019–2023'})`,
         ),
+        geoScopeNotice ? `Note: ${geoScopeNotice}` : '',
         '',
         'SECTION D — LEGISLATIVE CONTEXT',
         LEGISLATIVE_CONTEXT[program],
@@ -1303,7 +1380,31 @@ export default function GrantBuilderClient({
     month: 'long',
     day: 'numeric',
   });
-  const compLabel = selectedRaces.length > 0 ? selectedRaces.join(', ') : '[Target Population]';
+  // builtRaces, not live selectedRaces -- see handleBuild()'s comment and
+  // generateNarrative()'s matching note. Screenshot-confirmed live: without
+  // this, toggling Target Population checkboxes after Build (no rebuild)
+  // relabeled an unchanged "1.64x Uninsured Rate" result, computed from
+  // Black vs. White, as "Source: ... Asian, American Indian/Alaska Native".
+  const compLabel = builtRaces.length > 0 ? builtRaces.join(', ') : '[Target Population]';
+  // Surfaces Bug A (derivePrimaryComparisonRaceKeys()'s comment has the full
+  // root cause) to the user instead of leaving it silent: when every
+  // displayed gap's scope is 'statewide' under a ZIP/County heading, Top
+  // Equity Gaps is not showing data for the geography the user actually
+  // asked about -- most often because 'Nebraska State Average' (checked by
+  // default) was the first selected race, and it has no row at ZIP or county
+  // level in the source files (getZctaGaps()/getCountyGaps() both already
+  // document this same limitation). City mode never has city-specific data
+  // at all yet (no such source file exists), so it always gets this notice.
+  const geoScopeNotice: string | null =
+    topGaps.length === 0
+      ? null
+      : geoMode === 'city'
+        ? 'Grant Builder has no city-specific equity data yet. These figures are Nebraska statewide averages, not specific to this city or place.'
+        : (geoMode === 'zip' || geoMode === 'qct') && topGaps.every((g) => g.scope === 'statewide')
+          ? 'These figures are Nebraska statewide averages, not ZIP-specific data: the population group(s) selected have no usable data at this ZIP code.'
+          : geoMode === 'county' && topGaps.every((g) => g.scope === 'statewide')
+            ? 'These figures are Nebraska statewide averages, not county-specific data: the population group(s) selected have no usable data at this county.'
+            : null;
 
   return (
     <div
@@ -2029,6 +2130,7 @@ export default function GrantBuilderClient({
                     gaps={topGaps}
                     progLabel={prog?.label ?? ''}
                     compLabel={compLabel}
+                    scopeNotice={geoScopeNotice}
                   />
                 </SectionBlock>
 
@@ -2114,7 +2216,8 @@ export default function GrantBuilderClient({
                             </div>
                             <div style={{ fontSize: '11px', color: '#71767A', marginTop: 2 }}>
                               HP2030 target ({m.entry.year}):{' '}
-                              {m.entry.direction === 'decrease' ? '≤' : '≥'} {m.entry.target}%
+                              {m.entry.direction === 'decrease' ? '≤' : '≥'}{' '}
+                              {formatHp2030Value(m.key, m.entry.target)}
                             </div>
                           </div>
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
@@ -2127,7 +2230,7 @@ export default function GrantBuilderClient({
                                     color: m.targetMet ? '#00A91C' : '#D54309',
                                   }}
                                 >
-                                  {m.blackValue.toFixed(1)}%
+                                  {formatHp2030Value(m.key, m.blackValue)}
                                 </div>
                                 <div style={{ fontSize: '11px', color: '#71767A' }}>current</div>
                               </>
@@ -2599,10 +2702,12 @@ function SectionCContent({
   gaps,
   progLabel,
   compLabel,
+  scopeNotice,
 }: {
   gaps: EquityGapItem[];
   progLabel: string;
   compLabel: string;
+  scopeNotice?: string | null;
 }) {
   if (gaps.length === 0) {
     return (
@@ -2672,6 +2777,11 @@ function SectionCContent({
       <p style={{ fontSize: '11px', color: '#71767A', margin: '8px 0 0' }}>
         Source: Nebraska Equity Atlas · {compLabel}
       </p>
+      {scopeNotice && (
+        <p style={{ fontSize: '11px', color: '#7A5500', margin: '4px 0 0' }}>
+          Note: {scopeNotice}
+        </p>
+      )}
     </div>
   );
 }
