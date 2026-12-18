@@ -182,6 +182,20 @@ export function resolveGeo(row: {
   // Crashed normalizeGeoId's `.slice()` call before this fix (reproduced live via the
   // Downloads page's Civic-domain export, not something newly introduced).
   const rawId = String(row.geo_code_long ?? row.geography_id ?? row.geo_id ?? '');
+  if (level === 'state') {
+    // This app is single-state (Nebraska) scope -- no genuine state-level row can be FIPS "00".
+    // Confirmed 3 malformed geo_code_long/geography_id shapes across 8 wired files that defeat
+    // normalizeGeoId()'s composite-extraction logic and produce "00" instead of "31": an
+    // all-zero composite with no real FIPS embedded, a 5-char code with the FIPS at the start
+    // instead of embedded before a 3-char suffix, and a 17-char code with the FIPS at the start
+    // followed by zeros. Trusting the postcondition (any "00" result here is wrong) instead of
+    // special-casing each shape, since a new malformed shape in a future file would otherwise
+    // slip through uncaught. 3 more files skip geo_code_long and carry the literal string "NE"
+    // in geography_id directly -- valid but inconsistent with the FIPS convention every other
+    // file uses; mapped to "31" too so the same real place always gets the same geography_id.
+    const normalized = normalizeGeoId(rawId, level);
+    return { level, id: (normalized === '00' || rawId === 'NE') ? '31' : normalized };
+  }
   return { level, id: level ? normalizeGeoId(rawId, level) : rawId };
 }
 

@@ -5028,7 +5028,7 @@
       "rowCount": 492
     },
     {
-      "id": "POP001",
+      "id": "population.nebraska_total_2023",
       "domain": "population",
       "name": "Nebraska Total 2023",
       "description": "population.nebraska_total_2023 — real source id preserved here for traceability",
@@ -5037,7 +5037,7 @@
       "rowCount": 1
     },
     {
-      "id": "POP002",
+      "id": "population.race_share_2023",
       "domain": "population",
       "name": "Race Share 2023",
       "description": "population.race_share_2023 — real source id preserved here for traceability",
@@ -5046,7 +5046,7 @@
       "rowCount": 9
     },
     {
-      "id": "POP003",
+      "id": "acs5_2024.population",
       "domain": "population",
       "name": "Population",
       "description": "acs5_2024.population — real source id preserved here for traceability",
@@ -5055,7 +5055,7 @@
       "rowCount": 7
     },
     {
-      "id": "POP004",
+      "id": "acs5_2024.median_age",
       "domain": "population",
       "name": "Median Age",
       "description": "acs5_2024.median_age — real source id preserved here for traceability",
@@ -6713,7 +6713,7 @@
       "/data/pipeline_staging/nea_poverty_new_rows.json",
       "/data/pipeline_staging/qwi_analysis.json",
       "/data/geo_city_data.json",
-      "/data/pipeline_staging/nea_wages_missing_rows.json",
+      "/data/geo_indicators_zcta_income_allrace.json",
       "/data/geo_indicators_workforce.json"
     ],
     "housing": [
@@ -6729,7 +6729,6 @@
       "/data/geo_indicators_zcta_comprehensive.json",
       "/data/geo_indicators_zcta_economics.json",
       "/data/geo_indicators_zcta_housing.json",
-      "/data/geo_indicators_zcta_income_allrace.json",
       "/data/geo_indicators_zcta_indicators.json",
       "/data/geo_indicators_acs_allrace_zcta_2015.json",
       "/data/geo_indicators_acs_allrace_zcta_2016.json",
