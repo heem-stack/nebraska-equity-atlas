@@ -1,5 +1,5 @@
 {
-  "totalRows": 601377,
+  "totalRows": 630987,
   "totalIndicators": 619,
   "totalDomains": 18,
   "domainBreakdown": {
@@ -19,7 +19,7 @@
     "environmental_health": 1374,
     "other": 7455,
     "population": 24,
-    "social_services": 2557,
+    "social_services": 32167,
     "workforce": 4096
   },
   "indicators": [
@@ -5247,46 +5247,46 @@
       "id": "SS001",
       "domain": "social_services",
       "name": "Poverty Rate By Race",
-      "description": "Poverty Rate By Race — ACS 5-Year 2019–2023",
-      "vintage": "ACS 5-Year 2019–2023",
+      "description": "Poverty Rate By Race — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 541
+      "rowCount": 6463
     },
     {
       "id": "SS002",
       "domain": "social_services",
       "name": "Child Poverty Rate By Race",
-      "description": "Child Poverty Rate By Race — ACS 5-Year 2019–2023",
-      "vintage": "ACS 5-Year 2019–2023",
+      "description": "Child Poverty Rate By Race — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 426
+      "rowCount": 6348
     },
     {
       "id": "SS003",
       "domain": "social_services",
       "name": "SNAP Participation Rate By Race",
-      "description": "SNAP Participation Rate By Race — ACS 5-Year 2019–2023",
-      "vintage": "ACS 5-Year 2019–2023",
+      "description": "SNAP Participation Rate By Race — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 474
+      "rowCount": 6396
     },
     {
       "id": "SS005",
       "domain": "social_services",
       "name": "Housing Instability Renter Share By Race",
-      "description": "Housing Instability (Renter Share) By Race — ACS 5-Year 2019–2023",
-      "vintage": "ACS 5-Year 2019–2023",
+      "description": "Housing Instability Renter Share By Race — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 475
+      "rowCount": 6397
     },
     {
       "id": "SS006",
       "domain": "social_services",
       "name": "Disability Rate By Race",
-      "description": "Disability Rate By Race — ACS 5-Year 2019–2023",
-      "vintage": "ACS 5-Year 2019–2023",
+      "description": "Disability Rate By Race — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 641
+      "rowCount": 6563
     },
     {
       "id": "stop_count",
