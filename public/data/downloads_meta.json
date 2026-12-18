@@ -6713,7 +6713,8 @@
       "/data/pipeline_staging/nea_business_jobs_rows.json",
       "/data/pipeline_staging/nea_poverty_new_rows.json",
       "/data/pipeline_staging/qwi_analysis.json",
-      "/data/geo_city_data.json"
+      "/data/geo_city_data.json",
+      "/data/pipeline_staging/nea_wages_missing_rows.json"
     ],
     "housing": [
       "/data/geo_indicators_housing.json",
@@ -6741,7 +6742,8 @@
     "social_justice": [
       "/data/geo_indicators_social_justice.json",
       "/data/canonical_extended.json",
-      "/data/geo_city_data.json"
+      "/data/geo_city_data.json",
+      "/data/geo_indicators_justice_canonical.json"
     ],
     "social_services": [
       "/data/geo_indicators_social_services_allrace.json"

@@ -24,6 +24,10 @@ type RawRow = {
   geography_level?: string;
   value?: number | string | null;
   domain?: string;
+  // canonical_extended.json's wide schema only -- see the expansion in the main fetch loop.
+  black?: number | string | null;
+  white?: number | string | null;
+  vintage?: string;
 };
 
 type IndicatorMeta = { id: string; domain: string; rowCount: number; name?: string; description?: string; vintage?: string; source?: string; data_year?: number | string };
@@ -628,7 +632,34 @@ export default function DownloadsClient() {
 
       let exportRows: ExportRow[] = [];
       for (const { file, rows } of results) {
-        for (const row of rows) {
+        // BUG (downloads-audit, 2026-12-17): canonical_extended.json's 77 "highlights" rows use
+        // a WIDE schema -- one row per indicator_id with separate black/white numeric columns --
+        // instead of the long/tidy schema (raceth_label + value) every other wired file uses.
+        // mapRaw() only reads the long schema, so every row from this file exported with
+        // value: null, race_group: '' -- confirmed live on 3 sampled ids, including the only
+        // source for the entire Geographic domain. Expand each row into up to 2 long-form rows
+        // (Black, White) before the normal per-row processing below.
+        //
+        // geo_code_long is hardcoded to Nebraska's state FIPS and geo_type to 'state' for every
+        // row, overriding the source's own geography_level -- confirmed none of these 77 rows
+        // carry an actual county/tract/zcta identifier field anywhere; a geography_level of
+        // 'county' or 'tract' here describes the SCOPE of the underlying analysis (e.g. "range
+        // across census tracts"), not a specific geography, so every row is really one
+        // Nebraska-wide summary statistic regardless of that label -- tagging it by the literal
+        // geography_level value would wrongly exclude these rows from the State geography filter
+        // and leak a bogus single '31' row into County/Tract filters instead.
+        const expandedRows: RawRow[] =
+          file === '/data/canonical_extended.json'
+            ? rows.flatMap((row) => {
+                const year = row.vintage_year ?? (extractYear(row.vintage) || undefined);
+                const base = { ...row, geo_code_long: '31', geo_type: 'state', year };
+                return [
+                  { ...base, raceth_label: 'Black', value: row.black },
+                  { ...base, raceth_label: 'White', value: row.white },
+                ];
+              })
+            : rows;
+        for (const row of expandedRows) {
           const id = row.indicator_id ?? row.indicator ?? '';
           const domain = getRowDomain(file, id, row, fileToDomain);
           if (activeDomain !== 'all' && domain !== activeDomain) continue;

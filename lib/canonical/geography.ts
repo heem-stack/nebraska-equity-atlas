@@ -93,6 +93,24 @@ const SCOPE_TO_LEVEL: Record<string, GeoLevel> = {
   // already a bare 5-digit county FIPS (e.g. "31109" = Lancaster County), not a level needing
   // decoding -- same mistagged-as-county-data pattern search-sidebar.tsx already documented for
   // 'county_subdivision', just a different raw spelling.
+
+  // 2026-12-17 (downloads-audit): 'city'/'City' were left out above deliberately, per the
+  // comment at this table's start, because geo_city_data.json/geo_indicators_city.json's
+  // ~12,500 rows use the colon-separated "City:<name>" scheme, not the 17-char composite form
+  // normalizeGeoId()'s place branch decodes -- adding a blind 'city'->'place' entry would have
+  // corrupted those ids. But employment_lfpr_rows.json/employment_joblessness_rows.json/
+  // employment_ep_ratio_rows.json (41 rows combined) ALSO use geo_type 'city' and DO use the
+  // 17-char composite form ("07000000003128000" = Lincoln City's 7-digit Place FIPS, same family
+  // as 'national'/'metro' above) -- confirmed by direct inspection of all 3 files. Since
+  // classifyGeoLevel() only sees the geo_type STRING, not the id's own shape, one 'city' entry
+  // has to serve both id schemes; normalizeGeoId()'s place branch below is taught to recognize
+  // and pass through the colon scheme unchanged, the same way it already does for geo_crosswalk.
+  // json's "city_<slug>" scheme. Without this, ALL of city/national/metro's composite-form rows
+  // in these 3 files leaked through every geography filter (classifyGeoLevel returned undefined
+  // for 'city', so the filter's `level !== undefined` guard never excluded them) -- confirmed
+  // live: geoFilter=state on nea.labor_force_participation_rate returned 28 rows spanning
+  // national/state/metro/city levels, only 1 of which was actually state-level.
+  city: 'place', City: 'place',
 };
 
 /** Classifies a raw geo_type/geography_level value into a canonical level. */
@@ -114,6 +132,10 @@ export function classifyGeoLevel(raw: string): GeoLevel | undefined {
 export function normalizeGeoId(rawId: string, level: GeoLevel): string {
   if (level === 'place') {
     if (/^city_/i.test(rawId)) return rawId; // geo_crosswalk.json's own scheme
+    // geo_city_data.json/geo_indicators_city.json's "City:<name>" scheme (e.g. "City:Ainsworth")
+    // -- confirmed these never carry a real Place FIPS, so pass through unchanged rather than
+    // blind-slicing the last 7 chars, which would corrupt it (e.g. "City:Ainsworth" -> "nsworth").
+    if (rawId.includes(':')) return rawId;
     return rawId.length > 7 ? rawId.slice(-7) : rawId;
   }
   if (level === 'zcta') return rawId.slice(-5);
