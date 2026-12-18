@@ -787,11 +787,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (!c) { out('ph2', wrap(row('flag-gold', 'Selected Health Indicator', `Race-specific data not available for ${fLabel} in this indicator — try selecting a different indicator above`), cite('Source: ACS 2020–2024 5-year estimates; Nebraska health domain indicators.'))); return; }
     const lw = (c.rr ?? 1) < 1;
     const cls = rrClass(c.rr ?? 1, lw);
+    // 2026-12-18: these used to push hispanic/asian/aian/nhpi unconditionally, so whichever of
+    // them was the current focusRace (already shown in its own row just above) got listed a
+    // second time inside "Other Races" -- e.g. focus=AIAN showed "AIAN 18.4" once, then
+    // "Other Races: ... 18.4 AIAN" again. Exclude the race already shown as fLabel/cLabel.
     const others2: string[] = [];
-    if (c.hispanic != null) others2.push(`${fmt(c.hispanic)} Hispanic`);
-    if (c.asian != null) others2.push(`${fmt(c.asian)} Asian`);
-    if (c.aian != null) others2.push(`${fmt(c.aian)} AIAN`);
-    if (c.nhpi != null) others2.push(`${fmt(c.nhpi)} NHPI`);
+    if (c.hispanic != null && focusRace !== 'hispanic' && compareRace !== 'hispanic') others2.push(`${fmt(c.hispanic)} Hispanic`);
+    if (c.asian != null && focusRace !== 'asian' && compareRace !== 'asian') others2.push(`${fmt(c.asian)} Asian`);
+    if (c.aian != null && focusRace !== 'aian' && compareRace !== 'aian') others2.push(`${fmt(c.aian)} AIAN`);
+    if (c.nhpi != null && focusRace !== 'nhpi' && compareRace !== 'nhpi') others2.push(`${fmt(c.nhpi)} NHPI`);
     out('ph2', wrap(
       row('', 'Indicator', INDICATOR_LABELS[indId] ?? indId.replace(/_/g, ' ').replace(/\b\w/g, x => x.toUpperCase())),
       row(cls, fLabel, `${fmt(getGroupValue(c, focusRace) ?? 0)}`),
@@ -813,11 +817,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const r = cv('acs5_2024.uninsured');
     if (!r) { out(outId, wrap(row('flag-gold', `${fLabel} Medicaid/Coverage Profile`, `Race-specific uninsured data not available for ${fLabel} in ACS 5-year NE estimates — NE State Avg uninsured rate: 7.8%`), row('', 'Available NE Data', 'Black 12.5% | Hispanic 19.4% | AIAN 18.4% | White 5.1% | Asian 6.2%'), cite('Source: ACS 2020–2024 5-year estimates (Table B27020); KFF Medicaid Race NE 2024.'))); return; }
     const medicaid_black = supplementalData['PH-3'].medicaid_black; // KFF Medicaid Race/Ethnicity Data NE 2024
+    // 2026-12-18: same self-listing bug as PH-2 -- exclude the current focusRace (PH-3 has no
+    // separate compareRace row, so only focusRace needs excluding here).
     const ph3cmpParts: string[] = [];
-    if (r.white != null) ph3cmpParts.push(`${fmt(r.white)}% White`);
-    if (r.hispanic != null) ph3cmpParts.push(`${fmt(r.hispanic)}% Hispanic`);
-    if (r.asian != null) ph3cmpParts.push(`${fmt(r.asian)}% Asian`);
-    if (r.aian != null) ph3cmpParts.push(`${fmt(r.aian)}% AIAN`);
+    if (r.white != null && focusRace !== 'white') ph3cmpParts.push(`${fmt(r.white)}% White`);
+    if (r.hispanic != null && focusRace !== 'hispanic') ph3cmpParts.push(`${fmt(r.hispanic)}% Hispanic`);
+    if (r.asian != null && focusRace !== 'asian') ph3cmpParts.push(`${fmt(r.asian)}% Asian`);
+    if (r.aian != null && focusRace !== 'aian') ph3cmpParts.push(`${fmt(r.aian)}% AIAN`);
     out(outId, wrap(
       row('flag-red', `${fLabel} Uninsured Rate`, `${fmt(getGroupValue(r, focusRace) ?? 0)}%`),
       ph3cmpParts.length ? row('', 'Comparison Races', ph3cmpParts.join(' — ')) : '',
@@ -979,7 +985,19 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     out('up1', wrap(
       row('flag-red', `HOLC "Hazardous" (D-grade) Areas — ${geo}`, `${up1.holc_hazardous_zones} redlined zones (1935-37)`),
       row('', 'Total HOLC Areas Mapped', `${up1.holc_total_zones} zones (A through D)`),
-      row('flag-red', `${fLabel} Concentration — Douglas Co.`, `${up1.black_concentration_pct}% of all NE Black residents`),
+      // 2026-12-18: this used to show up1.black_concentration_pct (a single Black-only figure
+      // from the Univ. Richmond Mapping Inequality / HOLC analysis, confirmed via
+      // analyze_supplemental_data.json: UP-1 has no per-race equivalent) under a label that read
+      // ${fLabel} -- so selecting e.g. Hispanic produced "Hispanic Concentration -- Douglas Co.:
+      // 66.2% of all NE Black residents", label and value from two different races in one
+      // sentence. Deriving a real per-race version would mean combining DEM001's county-level
+      // population SHARES with each county's total population count (not present alongside
+      // DEM001) across all 93 counties + statewide, to back out a genuine population count and
+      // the ratio this card actually means -- a real data-pipeline undertaking, not a UI fix, and
+      // not safely done inside this change. Gate the value on 'black' instead, honest for
+      // everyone else, consistent with the established pattern for single-race-only
+      // supplemental data elsewhere in this file (e.g. DM-1's Metro Omaha concentration row).
+      row('flag-red', `${fLabel} Concentration — Douglas Co.`, focusRace === 'black' ? `${up1.black_concentration_pct}% of all NE Black residents` : `Historical HOLC/Mapping Inequality concentration data is Black-specific — not separately available for ${fLabel}`),
       row('flag-gold', 'Dissimilarity Index (Proxy)', `~${up1.dissimilarity_index} (High segregation; >60 = high)`),
       cite('Source: Univ. Richmond Mapping Inequality (HOLC 1935-37); ACS 2019-2023.'),
     ));
@@ -1095,13 +1113,37 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCP1() {
     const county = inp('cp1-county', 'Douglas');
     const cp1 = supplementalData['CP-1']; // EEO-4 PUF 2023; ABS 2022
+    // 2026-12-18: every row here used to read a Black-only supplementalData constant (govt
+    // employment share, population share, a precomputed near-parity ratio, employer firm count)
+    // under a dynamic ${fLabel} label -- so any non-Black selection showed Black's own numbers
+    // mislabeled as the selected race's. Checked what real per-race data actually exists before
+    // fixing: EEO-4 govt-employment share is only published for Black + White (confirmed via
+    // supplementalData['CL-1'], the only other place this metric appears); population share has
+    // full real per-race coverage via cv('population.race_share_2023') (same source DM-1 already
+    // uses); employer-firm ownership has real per-race ABS 2022 SHARE data for White/Asian/Black
+    // via cv('economics.abs_employer_firms_share_race') -- a genuinely different, more complete
+    // metric than the old single Black firm-count constant. Wire in what's real; honest fallback
+    // for the rest, instead of fabricating or defaulting to Black's numbers.
+    const cl1 = supplementalData['CL-1']; // EEO-4 PUF 2023 (govt employment) -- Black + White only
+    const govtShare = focusRace === 'black' ? cp1.govt_employment_share : (focusRace === 'white' ? cl1.govt_employment_white_pct : null);
+    const popShare = cv('population.race_share_2023');
+    const popSharePct = getGroupValue(popShare, focusRace);
+    const nearParity = (govtShare != null && popSharePct != null && popSharePct > 0) ? govtShare / popSharePct : null;
+    const firmShare = cv('economics.abs_employer_firms_share_race');
+    const firmShareVal = firmShare ? getGroupValue(firmShare, focusRace) : null;
     out('cp1', wrap(
-      row('flag-red', `${fLabel} Share of NE State/Local Govt Employment`, `${cp1.govt_employment_share}%`),
-      row('', `${fLabel} Population Share (NE)`, `~${cp1.ne_black_population_share_pct}% (2020-2024 ACS estimate)`),
-      row('flag-gold', 'Near-Parity Ratio', `${cp1.near_parity_ratio} (employment — population share)`),
-      row('flag-red', `${fLabel} Employer Firms — NE`, `${cp1.black_employer_firms} firms (ABS 2022)`),
+      govtShare != null
+        ? row('flag-red', `${fLabel} Share of NE State/Local Govt Employment`, `${fmt(govtShare, 2)}%`)
+        : row('flag-gold', `${fLabel} Share of NE State/Local Govt Employment`, `EEO-4 government-employment share not separately published for ${fLabel} in NE — available for Black and White`),
+      popSharePct != null
+        ? row('', `${fLabel} Population Share (NE)`, `~${popSharePct < 0.1 ? popSharePct.toFixed(3) : fmt(popSharePct, 1)}% (2020-2024 ACS estimate)`)
+        : row('', `${fLabel} Population Share (NE)`, `Population share data not separately available for ${fLabel}`),
+      nearParity != null ? row('flag-gold', 'Near-Parity Ratio', `${fmt(nearParity, 3)} (employment ÷ population share)`) : '',
+      firmShareVal != null
+        ? row('flag-red', `${fLabel}-Owned Employer Firms Share (NE)`, `${fmt(firmShareVal, 2)}% of NE employer firms (ABS 2022)`)
+        : row('flag-gold', `${fLabel}-Owned Employer Firms Share (NE)`, `ABS 2022 employer-firm ownership share not separately published for ${fLabel} — available for White, Asian, Black`),
       row('', 'DBE/MBE Registry Note', `${county} area: NDOT.nebraska.gov certified DBE directory`),
-      cite('Source: EEO-4 PUF 2023; ABS 2022 (Black-owned employer firms).'),
+      cite('Source: EEO-4 PUF 2023; ABS 2022 (employer firms by race of owner); ACS 2020-2024 (population share).'),
     ));
   }
 
@@ -1111,13 +1153,24 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const amt = parseFloat(rawAmt.replace(/[^0-9.]/g, '')) || 5000000;
     const dbe_goal = 0.04 * amt;
     const cp2 = supplementalData['CP-2']; // ABS 2022; USDOT DBE regulations 49 CFR Part 26
+    // 2026-12-18: the firm-share and market-share rows used to read cp2.black_employer_firms /
+    // cp2.black_market_share_pct unconditionally under ${fLabel} -- same bug as CP-1. Real
+    // per-race ABS 2022 ownership-share data exists (White/Asian/Black) via
+    // cv('economics.abs_employer_firms_share_race'); wire it in and fall back honestly for the
+    // other 7 races instead of showing Black's 3.8% market share as if it were theirs.
+    const firmShare = cv('economics.abs_employer_firms_share_race');
+    const firmShareVal = firmShare ? getGroupValue(firmShare, focusRace) : null;
     out('cp2', wrap(
       row('', 'Project Amount', fmtDollar(amt)),
       row('flag-gold', 'Recommended DBE Participation Goal', `4.0% — ${fmtDollar(dbe_goal)}`),
-      row('flag-red', `${fLabel}-Owned Employer Firms (NE)`, `${cp2.black_employer_firms} firms — limited supply-side pipeline`),
-      row('', 'Disparity Ratio Basis', `${fLabel} employer firms: ${cp2.black_employer_firms} of estimated ${cp2.white_employer_firms_est}+ statewide = ~${cp2.black_market_share_pct}% market share`),
+      firmShareVal != null
+        ? row('flag-red', `${fLabel}-Owned Employer Firms Share (NE)`, `${fmt(firmShareVal, 2)}% of NE employer firms (ABS 2022) — supply-side pipeline basis`)
+        : row('flag-gold', `${fLabel}-Owned Employer Firms Share (NE)`, `ABS 2022 employer-firm ownership share not separately published for ${fLabel} — available for White, Asian, Black`),
+      firmShareVal != null
+        ? row('', 'Disparity Ratio Basis', `${fLabel} employer firms: ${fmt(firmShareVal, 2)}% of NE employer firms (ABS 2022 share) — reference counts: ${cp2.black_employer_firms} Black-owned of an estimated ${cp2.white_employer_firms_est}+ statewide`)
+        : row('', 'Disparity Ratio Basis', `NE employer-firm counts by race (ABS 2022): ${cp2.black_employer_firms} Black-owned of an estimated ${cp2.white_employer_firms_est}+ statewide`),
       row('flag-gold', '4/5ths Rule Applied', 'Goal of 4.0% meets Uniform Certification threshold'),
-      cite('Source: ABS 2022 (NE Black employer firms); USDOT DBE regulations 49 CFR Part 26.'),
+      cite('Source: ABS 2022 (employer firms by race of owner); USDOT DBE regulations 49 CFR Part 26.'),
     ));
   }
 
@@ -1300,11 +1353,23 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const hmdaFv = hmda ? (getGroupValue(hmda, focusRace) ?? 0) : 0;
     const hmdaCv = hmda ? getGroupValue(hmda, compareRace) : null;
     const ratio = hmda ? (hmdaCv ? (hmdaFv / hmdaCv).toFixed(2) : hmdaFv > 0 ? '1.00' : null) : null;
-    const ec3 = supplementalData['EC-3']; // ABS 2022
+    const ec3 = supplementalData['EC-3']; // ABS 2022; SBA FOIA 2026-06-30 (Black-owned firms only -- no per-race equivalent exists)
+    // 2026-12-18: the firm-count row used ec3.black_employer_firms unconditionally under
+    // ${fLabel}, same bug as CP-1/CP-2. Real per-race ABS 2022 ownership-SHARE data exists
+    // (White/Asian/Black) via cv('economics.abs_employer_firms_share_race') -- wire it in.
+    // The SBA 7(a) loan rows are genuinely Black-only: they come from a specific SBA FOIA
+    // request scoped to Black-owned firms (confirmed: no per-race SBA indicator exists anywhere
+    // in the canonical data), so there's no honest way to make them dynamic -- relabel them
+    // explicitly as Black-specific instead of leaving them silently wrong for every other race.
+    const firmShare = cv('economics.abs_employer_firms_share_race');
+    const firmShareVal = firmShare ? getGroupValue(firmShare, focusRace) : null;
     out('ec3', wrap(
-      row('flag-red', `${fLabel}-Owned Employer Firms (NE) — ${geo}`, `${ec3.black_employer_firms} firms (ABS 2022)`),
-      row('', 'SBA 7(a) NE Loans (FY 2020–FY 2026)', `$${ec3.sba_7a_total_amount_millions}M total — ${ec3.sba_7a_total_loans.toLocaleString()} loans`),
-      row('flag-red', 'SBA Douglas + Lancaster Concentration', `${ec3.sba_douglas_lancaster_loan_pct}% of loans — where most ${fLabel} businesses are`),
+      firmShareVal != null
+        ? row('flag-red', `${fLabel}-Owned Employer Firms Share (NE) — ${geo}`, `${fmt(firmShareVal, 2)}% of NE employer firms (ABS 2022)`)
+        : row('flag-gold', `${fLabel}-Owned Employer Firms Share (NE) — ${geo}`, `ABS 2022 employer-firm ownership share not separately published for ${fLabel} — available for White, Asian, Black`),
+      row('', 'Black-Owned Employer Firms (NE, count)', `${ec3.black_employer_firms} firms (ABS 2022)`),
+      row('', 'SBA 7(a) NE Loans, Black-Owned Firms (FY 2020–FY 2026)', `$${ec3.sba_7a_total_amount_millions}M total — ${ec3.sba_7a_total_loans.toLocaleString()} loans`),
+      row('flag-red', 'SBA Douglas + Lancaster Concentration — Black-Owned Firms', `${ec3.sba_douglas_lancaster_loan_pct}% of loans — SBA loan data is only tracked by race for Black-owned firms`),
       hmda
         ? row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `${fmt(hmdaFv)}% (proxy for capital access)`)
         : row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `HMDA 2024 NE State Avg: 15.5% — race-specific: Black 13.7%, White 7.3%, AIAN 19.3%, Asian 10.0%, NHPI 27.3%`),
@@ -2417,7 +2482,17 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const bach = cv('acs5_2024.bachelor_s_or_higher_25') ?? cv('education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023');
     const hs = cv('education.acs_ne_less_than_hs_black_vs_white_nh_2023');
     const grad = cv('education.graduation_4yr_cohort_race') ?? cv('education.nde_ne_graduation_rate_state_2024_2025');
-    if (!bach && !hs && !grad) { out('ed1', wrap(row('flag-gold', `${fLabel} Education Attainment`, `Education attainment data not separately available for ${fLabel} in ACS 5-year NE`), row('', 'Available NE Data', `All 87.9%, AIAN 74.1%, Asian 85.0%, Black 79.0%, Hispanic 76.8%, NHPI 76.9%, Multiracial 85.4%, White 93.6% (4-yr graduation)`), cite('Source: ACS 5-Year 2024; NDE 2024-25.'))); return; }
+    // 2026-12-18: bach/hs/grad are all NE-statewide-only indicators (confirmed zero county/city
+    // rows in the canonical data) -- this fallback fires for ANY focus race once a county/city
+    // geography is selected, not specifically for races lacking data (verified live: even Black,
+    // which has full data, hits this branch at a city geography). The old message ("not
+    // separately available for ${fLabel}") wrongly implied a race-specific gap, then listed all
+    // 7 named races as "available" directly below it -- self-contradictory for any of them. It
+    // also showed 4-yr GRADUATION-rate numbers mislabeled as "Education Attainment" data (the
+    // list even said "(4-yr graduation)" right next to a header about attainment). Reworded to
+    // name the real cause (geography), and swapped in the real bachelor's-degree-attainment
+    // numbers this tool is actually about.
+    if (!bach && !hs && !grad) { out('ed1', wrap(row('flag-gold', `${fLabel} Education Attainment`, `Education attainment data is only available at the NE statewide level — not computed for the selected geography`), row('', "NE Statewide Bachelor's Degree or Higher (ACS 2024)", 'All 34.6%, AIAN 14.8%, Black 20.8%, Hispanic 16.2%, Asian 44.9%, White 36.9%'), cite('Source: ACS 5-Year 2024; NDE 2024-25.'))); return; }
     out('ed1', wrap(
       bach ? dynRaceRows(bach, "Bachelor's Degree or Higher") : '',
       hs ? dynRaceRows(hs, 'Less Than HS Diploma') : '',
@@ -2428,7 +2503,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   function runED2() {
     const grad = cv('education.nde_ne_graduation_rate_state_2024_2025') ?? cv('education.graduation_4yr_cohort_race');
-    if (!grad) { out('ed2', wrap(row('flag-gold', `${fLabel} Graduation Rate Progress`, `Graduation rate data not separately available for ${fLabel} — NE 4-yr cohort: All 87.9%, AIAN 74.1%, Asian 85.0%, Black 79.0%, Hispanic 76.8%, NHPI 76.9%, Multiracial 85.4%, White 93.6%`), row('', 'HP2030 Target (AH-R01)', '90% by 2030'), cite('Source: NDE 2024-25; ACS 5-Year 2024.'))); return; }
+    // 2026-12-18: same geography-only root cause as ED-1 (grad is NE-statewide-only) -- reworded
+    // to name geography instead of implying a race-specific gap while listing that very race as
+    // "available" in the same sentence.
+    if (!grad) { out('ed2', wrap(row('flag-gold', `${fLabel} Graduation Rate Progress`, `Graduation rate data is only available at the NE statewide level — not computed for the selected geography`), row('', 'NE Statewide 4-Yr Graduation Rate (NDE 2024-25)', 'All 87.9%, AIAN 74.1%, Asian 85.0%, Black 79.0%, Hispanic 76.8%, NHPI 76.9%, Multiracial 85.4%, White 93.6%'), row('', 'HP2030 Target (AH-R01)', '90% by 2030'), cite('Source: NDE 2024-25; ACS 5-Year 2024.'))); return; }
     const focVal = getGroupValue(grad, focusRace);
     const target = 90;
     const gap = target - (focVal ?? 0);
@@ -2459,7 +2537,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runED4() {
     const disc = cv('nea_school_discipline_20250206') ?? cv('education.students_disciplined_pct_race') ?? cv('education.acs_ne_less_than_hs_black_vs_white_nh_2023');
     const bach = cv('acs5_2024.bachelor_s_or_higher_25');
-    if (!disc && !bach) { out('ed4', wrap(row('flag-gold', `${fLabel} School Discipline & Attainment`, `School discipline and bachelor's degree data not separately available for ${fLabel}`), row('', 'Available NE Graduation Data', 'All 87.9%, AIAN 74.1%, Asian 85.0%, Black 79.0%, Hispanic 76.8%, NHPI 76.9%, Multiracial 85.4%, White 93.6%'), cite('Source: NDE School Discipline 2025; ACS 5-Year 2024.'))); return; }
+    // 2026-12-18: same geography-only root cause as ED-1 (disc and bach are both NE-statewide-
+    // only) -- reworded to name geography instead of race, and swapped the "Available" list from
+    // mismatched graduation-rate numbers to the actual bachelor's-degree-attainment data this
+    // row is about.
+    if (!disc && !bach) { out('ed4', wrap(row('flag-gold', `${fLabel} School Discipline & Attainment`, `School discipline and bachelor's degree data is only available at the NE statewide level — not computed for the selected geography`), row('', "NE Statewide Bachelor's Degree or Higher (ACS 2024)", 'All 34.6%, AIAN 14.8%, Black 20.8%, Hispanic 16.2%, Asian 44.9%, White 36.9%'), cite('Source: NDE School Discipline 2025; ACS 5-Year 2024.'))); return; }
     out('ed4', wrap(
       disc ? dynRaceRows(disc, 'School Discipline Rate') : '',
       bach ? dynRaceRows(bach, "Bachelor's Degree or Higher") : '',
