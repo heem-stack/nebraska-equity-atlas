@@ -490,8 +490,16 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_civic_r1_allrace.json', domain: 'civic_engagement' },
   // R1: ACS all-race ZCTA export — 6 ACS indicators (poverty, unemployment, income, homeownership, education, population) across all races at ZCTA level
   { url: '/data/geo_indicators_acs_allrace_zcta.json', domain: 'economics' },
-  // R1: education all-race county export
-  { url: '/data/geo_indicators_education_allrace_county.json', domain: 'education' },
+  // R1: education all-race county export -- REMOVED 2026-12-17 (pipeline-etl-audit's full-access
+  // sweep): confirmed every one of this file's 1,350 rows has value: "" -- 0/1350 populated, no
+  // exceptions across any race/geo/year. 806 of those rows carry real, already-catalogued
+  // indicator_ids (nea_educational_attainment_20230217, nea_school_discipline_20250206,
+  // nea_school_poverty_20230103) that DO have real data elsewhere, so this file wasn't just inert
+  // -- it was leaking blank/null county-level rows into those 3 indicators specifically wherever
+  // a user selected County geography, a real "missing data where it should exist" bug. Needs
+  // re-extraction (or the county-level rows dropping) at the pipeline level before it can be
+  // wired back in; removed rather than left contributing zero-value rows that actively pollute 3
+  // real indicators.
   // R-06: pipeline_staging/ data files wired — 2026-12-12
   { url: '/data/pipeline_staging/canonical_city_rows.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   { url: '/data/pipeline_staging/employment_ep_ratio_rows.json', domain: 'economics' },
