@@ -1,10 +1,10 @@
 {
-  "totalRows": 365492,
+  "totalRows": 397136,
   "totalIndicators": 619,
   "totalDomains": 18,
   "domainBreakdown": {
     "zcta": 59215,
-    "economics": 68420,
+    "economics": 100064,
     "education": 26358,
     "housing": 10732,
     "demographics": 162963,
@@ -81,10 +81,10 @@
       "id": "acs_mhi_allrace_zcta",
       "domain": "economics",
       "name": "MHI Allrace ((ZCTA))",
-      "description": "MHI Allrace ((ZCTA)) — ACS 5-Year 2019–2023",
-      "vintage": "ACS 5-Year 2019–2023",
+      "description": "MHI Allrace ((ZCTA)) — ACS 5-Year 2015-2024 (annual, ZCTA-level)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, ZCTA-level)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 3516
+      "rowCount": 35160
     },
     {
       "id": "acs_mhi_zcta",
