@@ -1282,7 +1282,69 @@ interface CountyCityNormalizedRow {
   year: number;
 }
 
+// A row's `year` field is a single calendar year ("2022") for most rows, but
+// some source files also carry 5-year ACS aggregate rows whose year is a
+// range string ("2019-2023"). Captured from the RAW field, before the
+// `parseInt` below collapses "2019-2023" to 2019 and destroys the distinction
+// -- that distinction is exactly the signal the scale-mismatch fix below
+// needs.
+function isMultiYearRangeString(y: number | string | undefined): boolean {
+  return typeof y === 'string' && /^\d{4}\s*-\s*\d{4}$/.test(y.trim());
+}
+
 let _countyCityCache: CountyCityNormalizedRow[] | null = null;
+
+// Root cause (confirmed via systematic-debugging, not guessed): a single
+// indicator_id can silently mix two row populations on DIFFERENT numeric
+// scales -- e.g. geo_indicators_health_insurance_allrace.json's
+// 'health.uninsured_rate' has yearly rows already on a 0-100 percent scale,
+// plus a 2019-2023 5-year-ACS-aggregate row on a 0-1 FRACTION scale that is
+// the only source for some race/county combinations (confirmed live:
+// Lancaster County Asian uninsured_rate came only from a 2019-2023 row).
+// geo_indicators_health_chronic_allrace.json's 'uninsured_rate' has the
+// SAME mixing but in the OPPOSITE direction: its single-year rows are
+// already percent-scale (reaching 51.5), while ITS range rows are the
+// fraction-scale ones -- so a single declared per-indicator unit tag
+// (today's `scaleFactor` in getCountyCityGaps, keyed only on
+// COUNTY_CITY_SAFE_INDICATORS' static `unit` field) cannot be correct for
+// both row populations of either file at once: it has to either under-scale
+// the fraction rows (leaving ~100x-too-small values, the confirmed
+// Lancaster/Arthur bug) or over-scale the already-percent rows (producing
+// impossible >1000% values).
+//
+// This computes, per indicator_id and per year-shape (single-year vs
+// year-range), the GROUP's own scale from its own data (median of raw
+// values: >2 implies the group is already percent-scale, <=2 implies it is
+// fraction-scale needing x100) -- not from the indicator's static unit tag,
+// and not from an assumed "always opposite" direction, since that does not
+// hold for every indicator (SS006 Disability Rate's range-shaped rows
+// appear to already be fraction-scale same as its single-year rows, not
+// opposite -- confirmed by this same per-group check rather than assumed).
+// A group needs at least 3 raw values to be classified; with fewer, or when
+// an indicator has only one year-shape at all (no real mixing), this falls
+// back to the indicator's declared unit (unchanged behavior, no regression
+// for the other 44 non-mixed indicators).
+function buildScaleOverrides(
+  raw: { id: string; isRange: boolean; value: number }[],
+): Map<string, { single: 'percent' | 'fraction' | null; range: 'percent' | 'fraction' | null }> {
+  const byIndicator = new Map<string, { single: number[]; range: number[] }>();
+  for (const r of raw) {
+    if (!byIndicator.has(r.id)) byIndicator.set(r.id, { single: [], range: [] });
+    const g = byIndicator.get(r.id)!;
+    (r.isRange ? g.range : g.single).push(r.value);
+  }
+  const classify = (values: number[]): 'percent' | 'fraction' | null => {
+    if (values.length < 3) return null;
+    const sorted = [...values].sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    return median > 2 ? 'percent' : 'fraction';
+  };
+  const overrides = new Map<string, { single: 'percent' | 'fraction' | null; range: 'percent' | 'fraction' | null }>();
+  for (const [id, g] of byIndicator) {
+    overrides.set(id, { single: classify(g.single), range: classify(g.range) });
+  }
+  return overrides;
+}
 
 async function fetchCountyCityData(): Promise<CountyCityNormalizedRow[]> {
   if (_countyCityCache) return _countyCityCache;
@@ -1298,7 +1360,15 @@ async function fetchCountyCityData(): Promise<CountyCityNormalizedRow[]> {
       }
     }),
   );
-  const out: CountyCityNormalizedRow[] = [];
+  const parsed: {
+    meta: (typeof COUNTY_CITY_SAFE_INDICATORS)[number];
+    geoLevel: 'county' | 'city';
+    geoKey: string;
+    raceKey: string;
+    value: number;
+    year: number;
+    isRange: boolean;
+  }[] = [];
   for (const rows of results) {
     for (const row of rows) {
       const meta = row.indicator_id ? byId.get(row.indicator_id) : undefined;
@@ -1311,14 +1381,38 @@ async function fetchCountyCityData(): Promise<CountyCityNormalizedRow[]> {
       if (!Number.isFinite(num)) continue;
       const raceKey = countyCityRaceSlug(row);
       if (!raceKey) continue;
+      const isRange = isMultiYearRangeString(row.year);
       const year = typeof row.year === 'number' ? row.year : parseInt(String(row.year), 10) || 0;
-      out.push({
-        id: meta.id, label: meta.label, domain: meta.domain, unit: meta.unit,
-        geoLevel: county ? 'county' : 'city', geoKey: county ?? (city as string),
-        raceKey, value: num, year,
+      parsed.push({
+        meta, geoLevel: county ? 'county' : 'city', geoKey: county ?? (city as string),
+        raceKey, value: num, year, isRange,
       });
     }
   }
+  const overrides = buildScaleOverrides(
+    parsed
+      .filter((p) => p.meta.unit !== 'usd')
+      .map((p) => ({ id: p.meta.id, isRange: p.isRange, value: p.value })),
+  );
+  const out: CountyCityNormalizedRow[] = parsed.map((p) => {
+    let scale: 'percent' | 'fraction' | 'asis';
+    if (p.meta.unit === 'usd') {
+      scale = 'asis';
+    } else {
+      const ov = overrides.get(p.meta.id);
+      const groupScale = p.isRange ? ov?.range : ov?.single;
+      // Fall back to the declared per-indicator unit only when this row's
+      // own year-shape group couldn't be confidently classified (too few
+      // points, or the indicator has no mixing at all) -- preserves
+      // existing behavior for the 44 non-mixed indicators.
+      scale = groupScale ?? (p.meta.unit === 'percent_0_100_fraction' ? 'fraction' : 'percent');
+    }
+    const value = scale === 'fraction' ? p.value * 100 : p.value;
+    return {
+      id: p.meta.id, label: p.meta.label, domain: p.meta.domain, unit: p.meta.unit,
+      geoLevel: p.geoLevel, geoKey: p.geoKey, raceKey: p.raceKey, value, year: p.year,
+    };
+  });
   _countyCityCache = out;
   return out;
 }
@@ -1375,13 +1469,16 @@ function getCountyCityGaps(
     // this data has no population-size or margin-of-error field to filter
     // on more precisely.
     if (rr <= 0 || rr >= 20) continue;
-    const scaleFactor = entry.unit === 'percent_0_100_fraction' ? 100 : 1;
+    // No scaleFactor here: fetchCountyCityData() already normalized `value`
+    // to a consistent scale per row (see buildScaleOverrides()'s comment) --
+    // applying a second, declared-unit-based multiplier here would
+    // re-introduce the exact mixed-scale bug that fix exists to prevent.
     results.push({
       indicator_id: id,
       label: entry.label,
       domain: entry.domain,
-      black: target * scaleFactor,
-      white: comparison * scaleFactor,
+      black: target,
+      white: comparison,
       rate_ratio: rr,
       unit: entry.unit === 'percent_0_100_fraction' ? 'percent_0_100' : entry.unit,
       vintage: geoLevel === 'county' ? 'NEA county data, various years' : 'NEA city data, various years',
@@ -2158,6 +2255,7 @@ export default function GrantBuilderClient({
       <style>{`@media (max-width: 640px) {
         .gb-two-col { flex-direction: column !important; }
         .gb-left-panel { width: 100% !important; }
+        .gb-ref-table th, .gb-ref-table td { padding: 6px 4px !important; }
       }`}</style>
 
       {/* Two-column layout */}
@@ -3076,7 +3174,10 @@ export default function GrantBuilderClient({
           Federal Grant Program Reference
         </h3>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+          <table
+            className="gb-ref-table"
+            style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}
+          >
             <thead>
               <tr style={{ background: '#F0F0F0' }}>
                 {['Program', 'Agency', 'Key Data Sections', 'Data Source'].map((h) => (
