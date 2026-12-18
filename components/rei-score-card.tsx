@@ -182,11 +182,20 @@ export default function ReiScoreCard({ geo }: Props) {
 
   return (
     <div style={panelSt}>
+      {/* 2026-12-18: confirmed on a real phone -- the 3-column grid below (gauge | domain bars |
+          group disparity) squeezed the "Group disparity" column so narrow on mobile that longer
+          race labels collided with their percentage ("Hispanic/Latino71%", no space) while
+          shorter ones ("White 72%") still had room. Same fixed-grid-no-breakpoint pattern found
+          repeatedly elsewhere this session (CNA, Budget) -- same fix: collapse to 1 column below
+          640px via a component-scoped <style> tag (inline styles need !important to be overridden). */}
+      <style>{`@media (max-width: 640px) {
+        .rei-score-grid { grid-template-columns: 1fr !important; }
+      }`}</style>
       <div style={headerSt}>
         <GlossaryTerm glossaryKey="rei">REI-NE — Race Equity Index for Nebraska</GlossaryTerm>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+      <div className="rei-score-grid" style={{ display: 'grid', gridTemplateColumns: 'auto 1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
 
         {/* ── Gauge ── */}
         <div style={{ textAlign: 'center', minWidth: 120 }}>
@@ -224,9 +233,9 @@ export default function ReiScoreCard({ geo }: Props) {
           </div>
           {domainEntries.map(({ domain, iod, equity }) => (
             <div key={domain} style={{ marginBottom: '0.4rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
                 <span style={{ color: '#1B1B1B' }}>{DOMAIN_LABELS[domain] ?? domain}</span>
-                <span style={{ color: domainColor(iod), fontWeight: 600 }}>{equity}</span>
+                <span style={{ color: domainColor(iod), fontWeight: 600, flexShrink: 0 }}>{equity}</span>
               </div>
               <div style={{ height: 6, backgroundColor: '#DFE1E2', borderRadius: 3, overflow: 'hidden' }}>
                 <div style={{ height: '100%', width: `${equity}%`, backgroundColor: domainColor(iod), borderRadius: 3 }} />
@@ -245,7 +254,7 @@ export default function ReiScoreCard({ geo }: Props) {
           </div>
           {raceEntries.map(([race, disp]) => (
             <div key={race} style={{ marginBottom: '0.4rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
                 <span style={{ color: RACE_COLORS[race] ?? '#1B1B1B', fontWeight: 600 }}>
                   {race === 'aian' || race === 'nhpi' ? (
                     <GlossaryTerm glossaryKey={race} style={{ color: 'inherit' }}>
@@ -255,7 +264,7 @@ export default function ReiScoreCard({ geo }: Props) {
                     RACE_LABELS[race] ?? race
                   )}
                 </span>
-                <span style={{ color: disp > 0 ? domainColor(disp) : '#00A91C' }}>{disp}%</span>
+                <span style={{ color: disp > 0 ? domainColor(disp) : '#00A91C', flexShrink: 0 }}>{disp}%</span>
               </div>
               <div style={{ height: 6, backgroundColor: '#DFE1E2', borderRadius: 3, overflow: 'hidden' }}>
                 <div

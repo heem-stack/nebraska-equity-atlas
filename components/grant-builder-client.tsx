@@ -1765,10 +1765,22 @@ export default function GrantBuilderClient({
         </div>
       )}
 
+      {/* 2026-12-18: Grant Builder had no responsive layout anywhere in this file -- confirmed
+          live on a real phone (not just emulation): the fixed 320px left panel and the
+          non-wrapping flex row forced the whole page into horizontal scroll, with the results
+          panel squeezed into an unusable sliver. Same fix pattern budget-client.tsx already uses
+          (a component-scoped <style> tag with !important, since these are inline styles) rather
+          than touching the shared app/globals.css. */}
+      <style>{`@media (max-width: 640px) {
+        .gb-two-col { flex-direction: column !important; }
+        .gb-left-panel { width: 100% !important; }
+      }`}</style>
+
       {/* Two-column layout */}
-      <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
-        {/* LEFT: Input panel (320px) */}
+      <div className="gb-two-col" style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
+        {/* LEFT: Input panel (320px on desktop, full width on mobile) */}
         <div
+          className="gb-left-panel"
           style={{
             width: '320px',
             flexShrink: 0,
