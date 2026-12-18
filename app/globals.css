@@ -836,9 +836,16 @@ footer a { color: rgba(255,255,255,0.8); }
      below) so they can sit beside the much-taller center column on desktop. Once the grid
      collapses to one column here, that offset makes both panels "stick" at the same spot
      simultaneously and the later one paints over the earlier one -- static removes the
-     collision since there's no longer a separate scrolling column for either to stick within. */
-  .legislation-panel--left { order: 2; position: static; }
-  .legislation-panel--right { order: 3; position: static; }
+     collision since there's no longer a separate scrolling column for either to stick within.
+     The selector must be the compound `.legislation-panel.legislation-panel--left` (not just
+     `.legislation-panel--left`): both it and the unconditional `.legislation-panel` rule below
+     set `position`, and `.legislation-panel` comes later in this file, so with equal
+     (single-class) specificity it would win the cascade and silently keep every panel sticky
+     here -- confirmed live: a single-class override compiled correctly but left
+     getComputedStyle(...).position as "sticky" in production. The compound selector's higher
+     specificity (two classes) wins regardless of source order. */
+  .legislation-panel.legislation-panel--left { order: 2; position: static; }
+  .legislation-panel.legislation-panel--right { order: 3; position: static; }
   .legislation-center { order: 1; }
 }
 .legislation-center { min-width: 0; }
