@@ -7,7 +7,6 @@ import { getDomainCatalog } from '@/lib/canonical/domains';
 const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
 const HomeStats = dynamic(() => import('@/components/home-stats'), { ssr: false });
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
-const RaceBarChart = dynamic(() => import('@/components/race-bar-chart'), { ssr: false });
 
 export const runtime = 'edge';
 
@@ -278,15 +277,11 @@ export default function Home() {
           <HomeStats />
         </Suspense>
 
-        <section style={{ marginTop: '2.5rem' }}>
-          <h2>Statewide Snapshot</h2>
-          <p style={{ color: '#3d4551', fontSize: '0.95rem', marginBottom: '1rem' }}>
-            Key indicators by race group — Nebraska statewide.
-          </p>
-          <Suspense fallback={null}>
-            <RaceBarChart />
-          </Suspense>
-        </section>
+        {/* 2026-12-17 (home-audit): removed the "Statewide Snapshot" section (race-bar-chart.tsx)
+            -- it duplicated HomeStats' own "Key Equity Gaps" section immediately above with less
+            information (2 of the same 5 indicators, fewer race groups visible at once, no rate
+            ratios), confirmed live. Keeping both showed every shared indicator twice on the page
+            for no benefit; removed the redundant, lower-fidelity copy rather than the richer one. */}
 
         <section style={{ marginTop: '3rem' }}>
           <h2>Explore by topic</h2>

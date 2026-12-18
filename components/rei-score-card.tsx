@@ -198,9 +198,22 @@ export default function ReiScoreCard({ geo }: Props) {
             100 = perfect equity · {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''}
           </div>
           <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.2rem' }}>
+            {/* 2026-12-17: was a hardcoded "(Economics, Education, Housing, Social Justice where
+                available)" regardless of which domains this entry actually has -- confirmed wrong
+                live (the statewide entry's real domains are civic/economics/education/health/
+                social_justice, not that list at all). Now names the actual domains from this
+                entry's own domain_scores keys. */}
             REI from {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''} with race data
-            (Economics, Education, Housing, Social Justice where available)
+            ({domainEntries.map(d => DOMAIN_LABELS[d.domain] ?? d.domain).join(', ')})
             <GlossaryIcon glossaryKey="rei" />
+          </div>
+          {/* This score is a periodically-regenerated snapshot (public/data/rei_scores.json),
+              computed from a narrower set of source files than the catalog now covers -- it can
+              legitimately cover fewer domains than the live "Disparity by Domain" section below,
+              which always reflects the current full catalog. Not a bug in either number; flagging
+              so the difference doesn't read as inconsistency. */}
+          <div style={{ fontSize: '0.5rem', color: '#A9AEB1', marginTop: '0.25rem', fontStyle: 'italic' }}>
+            Periodic snapshot — may cover fewer domains than the live breakdown below
           </div>
         </div>
 

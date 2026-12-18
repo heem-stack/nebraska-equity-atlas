@@ -37,6 +37,14 @@ const TOPIC_SLUGS: Array<{ domain: string; label: string }> = [
   // anything into it, so adding it here doesn't touch or duplicate any other
   // pill's count.
   { domain: 'other',                label: 'Other' },
+  // 2026-12-17 (home-audit finding): 'geographic' (1 indicator — USDA food-access/LILA share,
+  // labeled "Food Access" the same way results-client.tsx/downloads-client.tsx already label it)
+  // was the one domain of 17 with no pill at all -- confirmed by the math (the other 14 pills'
+  // counts summed to 717; +1 geographic = 718, the live catalog total). search-sidebar.tsx
+  // already has a matching "Geographic" checkbox (added alongside 'other's), so this just closes
+  // the last gap in Home -> Search navigation rather than folding a real, distinct domain into
+  // an unrelated pill's count.
+  { domain: 'geographic',           label: 'Food Access' },
 ];
 
 export default function TopicPills() {

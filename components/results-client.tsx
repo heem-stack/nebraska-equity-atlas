@@ -2676,10 +2676,32 @@ export default function ResultsClient({
   // Derive comparison race pair from active race selector (needed for gap score and pivotRows).
   // Reference (raceB): prefer NE State Average ('all') per user requirement; fall back to 'white'.
   // Focal (raceA): first non-reference, non-NE-State-Average race; default to 'black'.
+  //
+  // BUG (found 2026-12-17, pipeline-audit's "Working Poor stuck at 2000" report): with no
+  // `races` URL param -- the default, un-filtered state every /results visit from Search lands
+  // in -- activeRaces is [...CANONICAL_RACE_ORDER], whose second entry (right after 'all') is
+  // 'white'. The old `.find(r => r !== raceB && r !== 'all')` therefore resolved raceA to
+  // 'white' on every default page load, contradicting this comment's own documented intent
+  // ("default to 'black'") and silently making the whole table's Rate Ratio column, its default
+  // sort, its bolded focal-race column, the equity-gap-score calc, and the small-population
+  // warning all reflect White-vs-NE-Average instead of Black-vs-NE-Average. Confirmed live on
+  // Douglas County: the main table showed Unemployment/1990 at a mild "1.21x Low" (White's own
+  // ratio) while the separate, raceA-independent Disparity Metrics panel correctly showed
+  // Black's real 5.03x Critical for the same row -- and the page displayed a "small white
+  // population" suppression banner for Omaha/Douglas County, Nebraska's largest and most
+  // diverse county, which only makes sense if raceA had been misresolved to 'white'. This also
+  // explains the reported symptom: indicators like "Working Poor" have much smaller White-vs-
+  // average gaps than Black-vs-average gaps, so they never reached the top of the default
+  // (unfiltered) Rate-Ratio-sorted table -- not because 2022's data was missing (it reaches
+  // pivotRows and displays correctly once searched/filtered), but because the column being
+  // sorted on was the wrong race's ratio. Excluding 'white' from the candidate search below
+  // restores the documented 'black' default whenever Black is present in activeRaces (true for
+  // every default, no-races-param visit), while leaving an explicit race selection (e.g. the
+  // user deselects Black) free to fall through to the next active non-white race, or 'black'.
   const raceB = activeRaces.includes('all') ? 'all'
     : activeRaces.includes('white') ? 'white'
     : (activeRaces.find(r => r !== activeRaces[0]) ?? 'white');
-  const raceA = activeRaces.find(r => r !== raceB && r !== 'all') ?? 'black';
+  const raceA = activeRaces.find(r => r !== raceB && r !== 'all' && r !== 'white') ?? 'black';
 
   const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data, raceA, raceB), [allGeoRows, hp2030Data, raceA, raceB]);
 
@@ -2828,7 +2850,13 @@ export default function ResultsClient({
 
   const availableDomains = useMemo(() => {
     const seen = new Set<string>();
-    for (const r of pivotedAll) seen.add(r.domain);
+    // 2026-12-17: was deduping on raw r.domain, which let e.g. 'housing' and
+    // 'housing_infrastructure'/'infrastructure' rows produce two separate tabs for what the
+    // fetch-filter side (resolveUiFilterSlug(), used at line ~2660 above) already treats as one
+    // UI-filter concept — confirmed live (Housing and Housing & Infrastructure both appearing as
+    // tabs). Folding through the same function here makes the tab list agree with what domainFilter
+    // actually fetches.
+    for (const r of pivotedAll) seen.add(resolveUiFilterSlug(r.domain));
     // BUG-3: exclude 'all' so the hardcoded "All Domains" button is not duplicated
     return [...seen].filter(d => d !== 'all').sort();
   }, [pivotedAll]);
@@ -2837,7 +2865,9 @@ export default function ResultsClient({
   const reiDomainScores = useMemo(() => {
     const byDomain = new Map<string, { iodValues: number[]; criticalCount: number; worstGroups: string[] }>();
     for (const row of pivotedAll) {
-      const d = row.domain || 'other';
+      // Same fold as availableDomains above, so "Disparity by Domain" doesn't split one UI-filter
+      // domain into two cards either.
+      const d = resolveUiFilterSlug(row.domain) || 'other';
       if (!byDomain.has(d)) byDomain.set(d, { iodValues: [], criticalCount: 0, worstGroups: [] });
       const bucket = byDomain.get(d)!;
       if (row.indexOfDisparity != null && !isNaN(row.indexOfDisparity)) {
@@ -2854,12 +2884,15 @@ export default function ResultsClient({
     }).filter(d => d.nIndicators > 0).sort((a, b) => (b.avgIoD ?? 0) - (a.avgIoD ?? 0));
   }, [pivotedAll]);
 
-  // Domain tab filter applied to pivoted rows
+  // Domain tab filter applied to pivoted rows. activeDomain is always one of availableDomains'
+  // (already-folded) values -- compare against the same folded form, or clicking the merged
+  // "Housing & Infrastructure" tab would only match rows whose raw domain happened to equal that
+  // exact string, missing the 'housing'/'infrastructure'-tagged rows folded into it.
   const pivotFiltered = useMemo(
     () =>
       activeDomain === 'all'
         ? pivotedAll
-        : pivotedAll.filter(r => r.domain === activeDomain),
+        : pivotedAll.filter(r => resolveUiFilterSlug(r.domain) === activeDomain),
     [pivotedAll, activeDomain],
   );
 
