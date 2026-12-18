@@ -264,6 +264,30 @@ export const GLOSSARY: GlossaryEntry[] = [
     definition:
       "The Behavioral Risk Factor Surveillance System — an ongoing phone survey of a sample of adults, run by the CDC with state health departments (including Nebraska DHHS). It is the source for the Atlas's self-reported health measures (chronic conditions, insurance/access barriers, health behaviors, and more). Unlike a census count or an administrative record (like a birth certificate or Medicaid claim), BRFSS estimates come from a sample, so they carry margins of error and can shift year to year from sampling noise alone. Because any single state's sample of a smaller racial/ethnic group is often too small to report on its own, the Atlas sometimes pools several years of BRFSS responses together to get a reliable race-specific estimate — if an indicator's name or vintage mentions \"pooled\" or a multi-year range, that's why.",
   },
+  // 2026-12-17: the 3 entries below close a gap interpretability-audit flagged -- several
+  // domains had real, cited sources ("ACLU Nebraska / Vera Institute", "Eviction Lab") but no
+  // glossary explanation of what those sources' underlying data actually measures. Researched
+  // each organization's own published methodology rather than guessing; the third entry is
+  // instead an honest disclosure for the one indicator pair where no public methodology exists
+  // to cite, so the gap is explained rather than silently left blank.
+  {
+    key: 'ne-traffic-stop-data',
+    term: 'Nebraska Traffic Stop Data (ACLU Nebraska / Vera Institute)',
+    definition:
+      "Nebraska has required every law enforcement agency to record the race/ethnicity, stop reason, and outcome (warning, citation, search, arrest) of every traffic stop since 2002, compiled annually by the Nebraska Crime Commission and reported to the Governor and Legislature. \"Arrests,\" \"Arrest Share,\" and \"Arrest Rate Given Stop\" use this same stop-level data: Arrest Rate Given Stop is a conditional rate (arrests ÷ stops) for a race group, not a rate against that group's population — it answers \"of this group's stops, what share end in arrest,\" not \"what share of this group gets arrested.\" ACLU Nebraska has published its own analyses of this state data since at least 2014; the Vera Institute of Justice is a national criminal-justice research organization. The Atlas did not independently audit either organization's analysis; it reports the race-disaggregated stop/arrest figures as published.",
+  },
+  {
+    key: 'eviction-lab',
+    term: 'Eviction Lab',
+    definition:
+      "A Princeton University research project (evictionlab.org) that compiles eviction-case filing records from county and state courts nationwide. Its eviction-filing rate divides the number of eviction-court filings in an area by its renter-occupied households — it counts filings, not unique households evicted, so a renter filed against twice in a year is counted twice, and a filing is not the same as an actual eviction (many filings are withdrawn, settled, or not enforced). Where court records are incomplete for a county, Eviction Lab supplements with a statistical model built from other counties' socioeconomic and housing data rather than leaving the county blank — the Atlas's Douglas County and statewide filing-rate indicators both carry Eviction Lab's single published 2018 estimate for each geography.",
+  },
+  {
+    key: 'eviction-risk-tier',
+    term: 'Eviction Risk, Elevated/High',
+    definition:
+      "An internal Nebraska Equity Atlas classification, not a published external model. Unlike the Eviction Lab filing-rate indicators above, these two indicators' only source citation is an internal pipeline identifier, not a named methodology or organization — the Atlas could not confirm what inputs or threshold produced an \"Elevated\" vs. \"High\" classification for a given geography, and is disclosing that gap here rather than describing a methodology it can't verify. Treat these two indicators as a relative internal signal, not a cited, reproducible risk score.",
+  },
 ];
 
 export function getGlossaryEntry(key: string): GlossaryEntry | undefined {

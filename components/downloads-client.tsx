@@ -1122,11 +1122,25 @@ export default function DownloadsClient() {
                   </span>
                 </td>
                 <td style={{ fontSize: '0.82rem' }}>
-                  {ind.source && /brfss/i.test(ind.source) ? (
-                    <GlossaryTerm glossaryKey="brfss">{ind.source}</GlossaryTerm>
-                  ) : (
-                    ind.source ?? '—'
-                  )}
+                  {(() => {
+                    const src = ind.source;
+                    if (!src) return '—';
+                    // 2026-12-17: extended the BRFSS pattern below to 3 more sources
+                    // interpretability-audit researched real public methodology for
+                    // (ACLU Nebraska/Vera Institute traffic-stop data, Eviction Lab) or
+                    // honestly disclosed the lack of one for (the internal eviction-risk
+                    // tiers) -- same wiring pattern, just more entries.
+                    const key = /brfss/i.test(src)
+                      ? 'brfss'
+                      : /aclu|vera institute/i.test(src)
+                      ? 'ne-traffic-stop-data'
+                      : /evictionlab/i.test(src)
+                      ? 'eviction-lab'
+                      : /cx__dl_trackc_nea_housing_precarity/i.test(src)
+                      ? 'eviction-risk-tier'
+                      : null;
+                    return key ? <GlossaryTerm glossaryKey={key}>{src}</GlossaryTerm> : src;
+                  })()}
                 </td>
                 <td style={{ fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
                   {ind.data_year
