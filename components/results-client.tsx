@@ -325,6 +325,10 @@ type ExtIndicatorRow = IndicatorRow & {
   _source?: string;
   _altSources?: string[];
   _altRowsBySource?: Record<string, ExtIndicatorRow>;
+  // 2026-12-18 (missing NE State Avg baseline fix): marks a race_group:'all' row this file
+  // computed itself (unweighted mean of real per-race values), not one read from any source
+  // file -- see the ALL_DATA_FILES-adjacent synthesis pass below for why and its scope.
+  _syntheticStateAvg?: boolean;
 };
 
 /** One row in the pivoted comparison table */
@@ -347,6 +351,10 @@ export interface PivotRow {
   groupValues: Record<string, number | null>;
   /** Suppression status per race group */
   groupSuppressed: Record<string, boolean>;
+  /** 2026-12-18 (missing NE State Avg baseline fix): true for a race group (always 'all' in
+   *  practice) this file computed itself rather than read from a source file — see
+   *  _syntheticStateAvg on ExtIndicatorRow for why. */
+  groupSynthetic: Record<string, boolean>;
   /**
    * Index of Disparity (AHRQ IoD): mean |R_i − R_white| / R_white × 100
    * across all groups with valid data. 0 = perfect equity; higher = more disparity.
@@ -525,7 +533,35 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_city_data.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   // Canonical all-race data exports from race_data_* staging tables — 2026-12-12
   { url: '/data/geo_indicators_workforce_allrace.json', domain: 'workforce' },
-  { url: '/data/geo_indicators_demographics_canonical.json', domain: 'demographics' },
+  // 2026-12-18: DEM001/003/004/005 excluded here, in favor of geo_indicators_demographics_
+  // allrace_v2.json's copies -- see that file's own ALL_DATA_FILES comment below for the full
+  // story. This file's own rows are real and correctly labeled (not the bare-code bug), but
+  // confirmed byte-for-byte duplicates (within normal rounding) of allrace_v2.json's same
+  // indicator/county/race/year, which has equal-or-broader coverage (e.g. DEM003 "Median Age by
+  // Race": this file ships only a single 2023 snapshot per county, 474 rows, while allrace_v2
+  // has the full 2011-2024 range, 9,035 rows) -- without this exclusion, fixing the bare-code
+  // bug below surfaces a literal duplicate row side by side instead of one, since the two
+  // files' differing `measure` values (this file sets measure to the bare indicator_id;
+  // allrace_v2.json has none) keep them out of both the fetch-level dedup bucket and the
+  // post-pivot displayLabel dedup.
+  //
+  // DEM002 ("Population Growth 2010-2020") is the one exception, deliberately NOT excluded
+  // here, after re-checking the actual values at a real county (Adams, 31001) rather than just
+  // row counts: this file and canonical_extended_allrace.json agree closely (White -7.09%,
+  // Black +12.79%, Hispanic -87.30%, ... -- a real year-over-year PERCENT CHANGE), but
+  // allrace_v2.json's DEM002 values for the exact same county/race/year are a totally different
+  // scale (White 0.9291, Black 1.1279, Hispanic 0.127, ...) -- not a disagreement, but a UNIT
+  // MISMATCH: 1 + (percent_change / 100) == allrace_v2's value for every race checked (e.g.
+  // 1 + (-7.09/100) = 0.9291), i.e. allrace_v2 stores a population RATIO (new ÷ old), this file
+  // and canonical_extended_allrace.json store the equivalent PERCENT CHANGE. Letting
+  // allrace_v2.json win DEM002 (the blanket exclusion's original effect, since its 2010-2020
+  // row count exactly matches this file's 596) would show a bare "0.93"-style number for
+  // "Population Growth," with no sign or % to suggest why it looks nothing like a real percent
+  // change -- worse than the pre-fix state, where the source selector at least defaulted to the
+  // sensible percent value. Keeping this file's DEM002 (correctly scaled, correctly labeled,
+  // same coverage as allrace_v2's) and excluding allrace_v2.json's DEM002 instead (see its own
+  // entry below) fixes the bare-code bug without introducing a unit-mismatch regression.
+  { url: '/data/geo_indicators_demographics_canonical.json', domain: 'demographics', excludeIndicatorIds: new Set(['DEM001', 'DEM003', 'DEM004', 'DEM005']) },
   { url: '/data/geo_indicators_social_services_allrace.json', domain: 'social_services' },
   { url: '/data/geo_indicators_justice_canonical.json', domain: 'social_justice' },
   // DB-1 session exports — health mortality, occupational representation, CRDC education — 2026-12-12
@@ -533,7 +569,28 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_economics__occupational_representation.json', domain: 'economics' },
   { url: '/data/geo_indicators_education_crdc_allrace.json', domain: 'education' },
   // CAN-02: canonical all-race extended export — 24K rows; domainFn routes each row to its own domain
-  { url: '/data/canonical_extended_allrace.json', domain: 'all', domainFn: (r: RawRow) => r.domain || 'all' },
+  // 2026-12-18 (DEM001-005 bare-code bug, interpretability audit round 3): this file's
+  // DEM001-005 rows (county+state, 2,713 rows total) carry no indicator/indicator_label/
+  // indicator_name/label field and no geo_type/measure field at all -- confirmed byte-for-byte
+  // identical values to geo_indicators_demographics_allrace_v2.json's own DEM001/003/004/005
+  // rows (e.g. county 31001 DEM001 White=0.8341, both files, within normal rounding), which DOES
+  // carry indicator_label ("Population Share by Race" etc.) and geo_type. Both files lack a
+  // `measure` field, so they land in the same fetch-level dedup bucket -- but this file is
+  // earlier in ALL_DATA_FILES, so it wins as the bucket's default row, and two bugs follow: (1)
+  // cleanLabel() has nothing to fall back on but the bare id ("DEM001"..."DEM005") since this
+  // row has no label, and (2) this row's missing geo_type leaves its geography_level empty,
+  // so the merged row fails the Results table's geoType match whenever a URL specifies an
+  // explicit geoType (e.g. ?geoType=county) and the whole indicator silently disappears instead
+  // of showing the bare code. geo_indicators_demographics_allrace_v2.json separately covers
+  // DEM001/003/004/005 at the same counties/races/years with its own real labels too (and with
+  // equal-or-broader year coverage -- see that file's own ALL_DATA_FILES comment), so this
+  // file's copies of those 4 are pure duplicates, not an alternate value worth a source-selector
+  // choice -- excluded outright, same pattern as geo_indicators_economics__job_growth.json's
+  // 'testing' exclusion above. DEM002 is excluded here too for the same bare-code reason, but
+  // its "keeper" is geo_indicators_demographics_canonical.json instead -- allrace_v2.json's
+  // DEM002 turned out to use a different unit (a population ratio, not a percent change) for
+  // the same real-world fact; see that file's own comment for the full story.
+  { url: '/data/canonical_extended_allrace.json', domain: 'all', domainFn: (r: RawRow) => r.domain || 'all', excludeIndicatorIds: new Set(['DEM001', 'DEM002', 'DEM003', 'DEM004', 'DEM005']) },
   // canonical_extended.json's lone 'geographic'-domain row (USDA food-access/LILA share, state-level
   // only) never made it into canonical_extended_allrace.json's superset and was never wired here —
   // downloads-client.tsx already recognizes the 'geographic' domain for this exact row, so /search
@@ -604,7 +661,17 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/pipeline_staging/forkE_demographics.json', domain: 'demographics' },
   // R1: New allrace exports from race_data_* tables — 2026-12-12
   { url: '/data/geo_indicators_education_allrace_v2.json', domain: 'education' },
-  { url: '/data/geo_indicators_demographics_allrace_v2.json', domain: 'demographics' },
+  // 2026-12-18: DEM002 ("Population Growth 2010-2020") excluded from this file specifically --
+  // see geo_indicators_demographics_canonical.json's own ALL_DATA_FILES comment above for the
+  // full story: this file's DEM002 values are a population RATIO (new ÷ old population, e.g.
+  // White 0.9291) where every other wired source for the same indicator/county/race/year uses a
+  // PERCENT CHANGE (White -7.09%) -- the two are mathematically equivalent (1 + pct/100 ==
+  // ratio) but NOT directly comparable as raw numbers, and letting this file's value stand alone
+  // (unlabeled as a ratio anywhere in the UI) would show a confusing bare "0.93" for something
+  // named "Population Growth." DEM001/003/004/005 are unaffected (spot-checked Adams County,
+  // 31001: all three files agree to within normal rounding) and stay wired from this file as
+  // before.
+  { url: '/data/geo_indicators_demographics_allrace_v2.json', domain: 'demographics', excludeIndicatorIds: new Set(['DEM002']) },
   { url: '/data/geo_indicators_health_chronic_allrace.json', domain: 'health' },
   { url: '/data/geo_indicators_infrastructure_allrace.json', domain: 'housing_infrastructure' },
   { url: '/data/geo_indicators_health_insurance_allrace.json', domain: 'health_insurance' },
@@ -1388,11 +1455,13 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     // --- Multi-group: collect all race groups present in this bucket ---
     const groupValues: Record<string, number | null> = {};
     const groupSuppressed: Record<string, boolean> = {};
+    const groupSynthetic: Record<string, boolean> = {};
     for (const r of group) {
       const slug = r.race_group;
       if (!slug) continue;
       groupValues[slug]    = r.suppressed ? null : (r.value ?? null);
       groupSuppressed[slug] = r.suppressed ?? false;
+      groupSynthetic[slug] = r._syntheticStateAvg ?? false;
     }
 
     // Index of Disparity — prefer Nebraska state average ('all') as reference per
@@ -1433,6 +1502,7 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       gapTier,
       groupValues,
       groupSuppressed,
+      groupSynthetic,
       indexOfDisparity: iod,
       worstGroup: worst?.group ?? null,
       worstGroupRR: worst?.ratio ?? null,
@@ -1479,7 +1549,11 @@ export function exportToCSV(rows: PivotRow[], geo: string): void {
       esc(r.displayLabel),
       esc(DOMAIN_LABELS[r.domain] ?? r.domain),
       ...raceKeys.map(race =>
-        r.groupSuppressed[race] ? '"—"' : (r.groupValues[race] != null ? r.groupValues[race] : ''),
+        r.groupSuppressed[race]
+          ? '"—"'
+          : r.groupValues[race] != null
+          ? (r.groupSynthetic[race] ? `~${r.groupValues[race]}` : r.groupValues[race])
+          : '',
       ),
       r.rateRatio != null ? r.rateRatio.toFixed(3) : '',
       r.gapTier ?? '',
@@ -1983,7 +2057,22 @@ function ResultsTable({
               </td>
               {activeRaces.map(race => (
                 <td key={race} style={{ ...tdNum, color: RACE_COLORS[race] ?? '#1b1b1b', fontWeight: race === raceA ? 600 : 400 }}>
-                  {row.groupSuppressed[race] ? '—†' : row.groupValues[race] != null ? fmt(row.groupValues[race] as number) : '—'}
+                  {row.groupSuppressed[race]
+                    ? '—†'
+                    : row.groupValues[race] != null
+                    ? (
+                      <span
+                        title={
+                          row.groupSynthetic[race]
+                            ? 'Computed: unweighted mean of this row’s available race values — this source file has no statewide total row of its own.'
+                            : undefined
+                        }
+                      >
+                        {row.groupSynthetic[race] ? '~' : ''}
+                        {fmt(row.groupValues[race] as number)}
+                      </span>
+                    )
+                    : '—'}
                 </td>
               ))}
               <td style={tdNum}>
@@ -2919,6 +3008,67 @@ export default function ResultsClient({
         for (const [src, r] of bySource) altRowsBySource[src] = r;
         pooled.push({ ...bucket[0], _altSources: [...bySource.keys()], _altRowsBySource: altRowsBySource });
       }
+      // 2026-12-18 (missing NE State Avg baseline, Social Services & Criminal Justice domains):
+      // every file wired for these two domains (geo_indicators_social_services_allrace.json;
+      // geo_indicators_criminal_justice.json, geo_indicators_social_justice_jj2025.json,
+      // geo_indicators_social_justice_r1_allrace.json for Criminal Justice) never carries a
+      // race_group that maps to 'all' -- confirmed by reading every distinct raceth_label/
+      // race_label these files actually use (White NH/Black/Hispanic/Asian NH/AIAN NH/NHPI NH/
+      // Multiracial NH/Asian American/Pacific Islander for Social Services; same shape for
+      // Criminal Justice) -- no "Total"/"All races"/state-average row exists anywhere in them.
+      // pivotRows()'s raceB='all' default is the reference every Rate Ratio/PAR%/IoD/Equity Gap
+      // computation needs, so every single indicator from these files showed NE State Avg "--"
+      // and every disparity metric "N/A", even though the real per-race values and disparities
+      // are large and real (e.g. Housing Instability: White 0.29 vs Black 0.70).
+      //
+      // Considered population-weighting this (Rate_overall = sum(Rate_race * PopShare_race) is
+      // the textbook-correct identity when a measure's denominator is each race's own total
+      // population, true for most "X Rate by Race" indicators) and tried reusing
+      // computePopulationShareByRace() for it -- checked empirically, not just by caution: its
+      // only two data sources, 'population.race_share_2023' and 'acs_total_population', exist
+      // ONLY at the Nebraska-statewide geography_id ("NE") in every wired file (confirmed by
+      // reading canonical_extended_allrace.json and geo_indicators_acs_allrace_county.json
+      // directly), so for any COUNTY or CITY search -- the exact cases this fix exists for, e.g.
+      // Lancaster County's Criminal Justice indicators -- the existing geo-matching filter
+      // upstream already excludes those statewide-only rows before they ever reach this point,
+      // meaning population-weighting would silently produce NO baseline at all for county/city
+      // searches and leave this fix not actually working for its own motivating case. An
+      // unweighted mean has no such geography dependency (it only needs the per-race VALUES
+      // already in this same bucket), so it's not a cautious fallback -- it's the only one of
+      // the two that is actually usable where this bug was reported. Scoped narrowly to these
+      // two domains (not a blanket behavior change for every domain), excludes absolute-count/
+      // growth-rate measures (summing/averaging those into a "state average percentage" wouldn't
+      // be meaningful the same way), requires at least 2 real race values to call it an
+      // "average," and is tagged `_syntheticStateAvg: true` so this is never mistaken for a
+      // value that came from the source file.
+      const SYNTHETIC_STATE_AVG_DOMAINS = new Set(['social_services', 'criminal_justice']);
+      const PRIMARY_RACE_GROUPS = new Set(['white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial']);
+      const synthBucketKey = (row: ExtIndicatorRow) =>
+        `${metricKey(row.indicator_id)}|${row.geography_id}|${row.year}|${row.measure ?? ''}|${row.domain}`;
+      const hasRealAll = new Set<string>();
+      for (const row of pooled) {
+        if (row.race_group === 'all') hasRealAll.add(synthBucketKey(row));
+      }
+      const toAverage = new Map<string, ExtIndicatorRow[]>();
+      for (const row of pooled) {
+        if (!SYNTHETIC_STATE_AVG_DOMAINS.has(row.domain)) continue;
+        if (!PRIMARY_RACE_GROUPS.has(row.race_group ?? '')) continue;
+        if (row.value == null || row.suppressed) continue;
+        if (isAbsoluteCountMeasure(row.measure, row.indicator_id) || isGrowthRateMeasure(row.measure)) continue;
+        const k = synthBucketKey(row);
+        if (hasRealAll.has(k)) continue;
+        let bucket = toAverage.get(k);
+        if (!bucket) { bucket = []; toAverage.set(k, bucket); }
+        bucket.push(row);
+      }
+      for (const bucket of toAverage.values()) {
+        if (bucket.length < 2) continue; // need at least 2 real race values to call it an "average"
+        // mapRaw() guarantees `value` is null or a finite number (string values are parseFloat'd
+        // and NaN results nulled out there) by the time rows reach this pool, and the `value ==
+        // null` filter above already excluded nulls -- bucket[*].value is safely numeric here.
+        const mean = bucket.reduce((s, r) => s + (r.value as number), 0) / bucket.length;
+        pooled.push({ ...bucket[0], race_group: 'all', value: mean, suppressed: false, _syntheticStateAvg: true });
+      }
       setAllGeoRowsPool(pooled);
       setLoading(false);
     });
@@ -3208,6 +3358,27 @@ export default function ResultsClient({
   if (loading) return <ResultsSkeleton />;
 
   if (rows.length === 0) {
+    // 2026-12-18 (Omaha + Health domain root-cause): rows.length===0 has two very different
+    // real causes that this page used to show the identical "No data found for <geo>" message
+    // for -- (1) the geography genuinely has no data anywhere (allGeoRows itself is empty), and
+    // (2) the geography has real data in OTHER domains, just none in the one domain the URL
+    // filtered to (confirmed live: domains=health for City:Omaha -- Omaha has 44 real indicators
+    // across 7 other domains, but zero Health-domain rows in any of the 14 wired health files,
+    // a genuine data-coverage gap, not a geo-matching bug). Case (2) read as if the WHOLE city
+    // had no data, which is misleading and sends users to "try a different county or city" when
+    // the actual, more useful fix is just picking a different domain for this same location.
+    // Checked specifically against the requested domain (not just "some row exists somewhere"),
+    // so a geoType mismatch -- a different, real cause of rows.length===0 -- doesn't get
+    // mislabeled as a domain gap: e.g. a county geo_id searched with geoType=city would also
+    // leave rows empty, but allGeoRows could still contain that county's OWN domain-matching
+    // rows under a different geography_level, which should still get the generic message, not
+    // "no <domain> data," since the domain itself isn't actually the empty one here.
+    const resolvedRequestedDomains = domainFilter.map(resolveUiFilterSlug);
+    const hasDataInRequestedDomainElsewhere =
+      domainFilter.length > 0 &&
+      allGeoRows.some(r => resolvedRequestedDomains.includes(resolveUiFilterSlug(r.domain)));
+    const hasDataInOtherDomains = domainFilter.length > 0 && allGeoRows.length > 0 && !hasDataInRequestedDomainElsewhere;
+    const requestedDomainLabel = domainFilter.map(d => DOMAIN_LABELS[resolveUiFilterSlug(d)] ?? d).join(', ');
     return (
       <section style={{ padding: '2rem 1.5rem', maxWidth: '900px', margin: '0 auto' }}>
         <div
@@ -3220,11 +3391,14 @@ export default function ResultsClient({
           }}
         >
           <p style={{ fontSize: '1.125rem', marginBottom: '0.5rem', fontWeight: 600 }}>
-            No data found{geo ? ` for ${geo}` : ''}.
+            {hasDataInOtherDomains
+              ? `No ${requestedDomainLabel} data found${geo ? ` for ${geo}` : ''}.`
+              : `No data found${geo ? ` for ${geo}` : ''}.`}
           </p>
           <p style={{ color: '#565C65', marginBottom: '1rem' }}>
-            No data found for this location. Return to search and try a different
-            county or city.
+            {hasDataInOtherDomains
+              ? `This location has data in other domains, but none in ${requestedDomainLabel} yet. Try "All Domains" or a different domain for this same location.`
+              : 'No data found for this location. Return to search and try a different county or city.'}
           </p>
           <a
             href="/search"

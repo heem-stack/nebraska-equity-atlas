@@ -95,8 +95,42 @@ const COUNTY_NAMES: Record<string, string> = {
   '31185': 'York County, Nebraska',
 };
 
+/**
+ * 2026-12-18 (Census Tract / QCT page-title bug): an 11-digit tract FIPS (state+county+tract,
+ * e.g. "31055000200") splits into a real, human-readable location -- state+county FIPS
+ * ("31055" -> Douglas County) plus a tract number (the trailing 6 digits, conventionally an
+ * implied 2-decimal number: "000200" -> tract "2", "094200" -> tract "942"). Resolving this
+ * instead of just the county means a tract-specific search no longer looks like a countywide
+ * one.
+ */
+function resolveTractName(fips11: string): string {
+  const stateCounty = fips11.slice(0, 5);
+  const tractCode = fips11.slice(5);
+  const county = COUNTY_NAMES[stateCounty];
+  const tractNumRaw = Number(tractCode);
+  const tractLabel = Number.isFinite(tractNumRaw)
+    ? (tractNumRaw % 100 === 0 ? String(tractNumRaw / 100) : (tractNumRaw / 100).toFixed(2))
+    : tractCode;
+  return county ? `Census Tract ${tractLabel}, ${county}` : `Census Tract ${tractLabel} (FIPS ${fips11})`;
+}
+
 export function resolveGeoName(rawGeoId: string, geoType?: string): string {
   if (!rawGeoId) return '';
+  // 2026-12-18 (Census Tract / QCT page-title bug): checked before the generic ">5-digit FIPS"
+  // truncation below, which was built for a different purpose (search-sidebar.tsx's fixed
+  // National/CBSA geo ids) and silently ate every tract/QCT id's trailing 6 digits, truncating
+  // an 11-digit tract FIPS to its first 5 (the county) and showing just the county name --
+  // confirmed live: a Census Tract or QCT search for one specific tract rendered the page title
+  // "Douglas County, Nebraska", indistinguishable from an actual countywide search. Also strips
+  // a literal "QCT:" prefix (the format public/data/geo_qct_crosswalk.json's own geography_id
+  // field uses) so a QCT id copied from that file, rather than typed in the bare-FIPS format
+  // search-sidebar.tsx's own placeholder asks for, still resolves to a real name instead of
+  // rendering completely unresolved ("QCT:31043094200" verbatim, confirmed live) — the data
+  // mismatch itself is handled separately in search-sidebar.tsx and components/results-client.tsx.
+  if (geoType === 'census_tract' || geoType === 'tract' || geoType === 'qct') {
+    const bareFips = rawGeoId.replace(/^QCT:/i, '');
+    if (/^\d{11}$/.test(bareFips)) return resolveTractName(bareFips);
+  }
   // 2026-12-17: added while wiring search-sidebar.tsx's new 'National (US)' and 'Metro Area
   // (CBSA)' Search options -- this function previously guessed the geography TYPE purely from
   // the shape of rawGeoId (digit count, prefix, etc.), with no access to the geoType URL param
