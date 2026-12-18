@@ -57,7 +57,7 @@ export interface EquityGapItem {
   // (see Bug A's comment on derivePrimaryComparisonRaceKeys() and
   // handleBuild()'s geographyScopeNotice below) -- previously nothing
   // distinguished the two cases, so a user had no way to know.
-  scope?: 'zip' | 'county' | 'statewide';
+  scope?: 'zip' | 'county' | 'city' | 'statewide';
 }
 
 // Ranks a merged Statewide/County/City/ZIP-fallback gap list by actual
@@ -1043,6 +1043,354 @@ function getCountyGaps(
   ];
 }
 
+// ============= County/City supplemental data (schema-normalized across 13 ====
+// source files with inconsistent geo_type/race-label encodings) ===============
+//
+// "Wire all data for use" (explicit 2026-12-18 decision): canonical_extended_
+// allrace.json has real county-level rows for only 5 demographics indicators
+// (DEM001-005), and getCountyGaps() above only wires DEM005 of those — every
+// other domain at County/City scope has always silently fallen back to
+// statewide averages (the single biggest full-data-access gap this session's
+// own live audit found). Meanwhile public/data/ has ~70 separate
+// geo_indicators_*.json files, many with real, race-disaggregated county data
+// — several covering all 93 NE counties, not just Douglas/Lancaster/Sarpy —
+// plus Lincoln/Omaha city rows in a subset of the same files. Never wired in
+// because each file uses its own geo_type encoding (numeric '1'-'7', zero-
+// padded '01'-'07', or literal 'state'/'county'), its own race-label field
+// (race_group / raceth / raceth_label), and many single-row-per-geo or
+// composition-share indicators mixed in alongside real per-race rates.
+//
+// Methodology (data-architecture-and-engineering: automated data-quality
+// screens over manual one-by-one curation, since the candidate pool is ~170
+// indicators across these files — far past what hand-curation like
+// CANONICAL_SAFE_INDICATORS did at state level): every geo_indicators_*.json
+// file was profiled programmatically for (a) real county/city-level,
+// non-empty, race-disaggregated rows at all, (b) a composition-share check
+// (sum of non-aggregate race values per geo+year clustering near 100,
+// excluded — same framing issue as the state-level composition shares), (c)
+// a raw-count/already-a-ratio/relative-to-white-gap check by name pattern,
+// (d) a plausible value range for a 0-100 percent, a 0-1 fraction (same
+// convention DEM005 already uses — rate_ratio is scale-invariant, so this
+// only affects the raw black/white display values below, scaled *100 at read
+// time), or a dollar amount, excluding anything outside those shapes as
+// "needs manual review" rather than guessing, and (e) a same-file and
+// cross-file duplicate-signature check (multiple indicator_ids sharing an
+// identical row-count/min/max/avgSum — confirmed real, not coincidence, e.g.
+// education_allrace_v2.json's expulsion/suspension/arrest cluster all
+// literally shared the same 6 values, and "Neighborhood Poverty" was
+// byte-identical under two different indicator_ids in two different files).
+// Of ~170 candidates, 46 survived across 11 files; the rest were excluded,
+// (2 more dropped after live verification turned up implausible values —
+// see the comment above COUNTY_CITY_SAFE_INDICATORS's closing bracket),
+// not guessed into shape. DEM001 (composition-share framing, already
+// deferred by getCountyGaps()'s own comment above) and DEM004 (confirmed
+// broken computation, same comment) are excluded here too, for the identical
+// already-settled reasons, even though this new source file also carries
+// them. DEM003 (Median Age) — previously deferred alongside DEM001/002 as
+// part of that same single "framing decision, not a quick wire-in" call, but
+// with no composition-share or computation defect of its own — is resolved
+// SAFE here, per this round's explicit mandate to finish what was left open.
+// DEM005 is excluded from this new pool since getCountyGaps() already wires
+// it from its original source file.
+const COUNTY_CITY_SOURCE_FILES = [
+  'geo_indicators_county_allrace.json',
+  'geo_indicators_demographics_canonical.json',
+  'geo_indicators_economics_commute_disability.json',
+  'geo_indicators_economics__full_coverage.json',
+  'geo_indicators_economics__income_allrace.json',
+  'geo_indicators_economics__wages_$15_hr.json',
+  'geo_indicators_environmental_health.json',
+  'geo_indicators_health_chronic_allrace.json',
+  'geo_indicators_health_insurance_allrace.json',
+  'geo_indicators_social_services_allrace.json',
+  'geo_indicators_workforce_allrace.json',
+] as const;
+
+interface CountyCitySourceRow {
+  indicator_id?: string;
+  domain?: string;
+  geo_type?: string | number;
+  geo_id?: string;
+  geo_code_long?: string | number;
+  GEO_NAME?: string;
+  geography_name?: string;
+  raceth?: string;
+  raceth_label?: string;
+  race_label?: string;
+  race_group?: string;
+  value?: number | string | null;
+  year?: number | string;
+}
+
+const COUNTY_CITY_SAFE_INDICATORS: {
+  id: string;
+  file: (typeof COUNTY_CITY_SOURCE_FILES)[number];
+  label: string;
+  domain: string;
+  unit: 'usd' | 'percent_0_100' | 'percent_0_100_fraction';
+}[] = [
+  { id: 'acs5_2022.median_household_income', file: 'geo_indicators_county_allrace.json', label: 'Median Household Income', domain: 'economics', unit: 'usd' },
+  { id: 'acs5_2022.poverty_rate', file: 'geo_indicators_county_allrace.json', label: 'Poverty Rate', domain: 'economics', unit: 'percent_0_100' },
+  { id: 'acs5_2022.homeownership_rate', file: 'geo_indicators_county_allrace.json', label: 'Homeownership Rate', domain: 'housing', unit: 'percent_0_100' },
+  { id: 'algebra1_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra1 Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'algebra2_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra2 Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'ap_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Ap Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'biology_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Biology Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'calculus_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Calculus Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'chemistry_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Chemistry Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'computer_science_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Computer Science Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'dual_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Dual Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'expulsion_no_ed', file: 'geo_indicators_county_allrace.json', label: 'Expulsion No Ed', domain: 'education', unit: 'percent_0_100' },
+  { id: 'expulsion_rate', file: 'geo_indicators_county_allrace.json', label: 'Expulsion Rate', domain: 'education', unit: 'percent_0_100' },
+  { id: 'geometry_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Geometry Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'gifted_talented', file: 'geo_indicators_county_allrace.json', label: 'Gifted Talented', domain: 'education', unit: 'percent_0_100' },
+  { id: 'grade_retention', file: 'geo_indicators_county_allrace.json', label: 'Grade Retention', domain: 'education', unit: 'percent_0_100' },
+  { id: 'iss_suspension', file: 'geo_indicators_county_allrace.json', label: 'Iss Suspension', domain: 'education', unit: 'percent_0_100' },
+  { id: 'law_referral', file: 'geo_indicators_county_allrace.json', label: 'Law Referral', domain: 'education', unit: 'percent_0_100' },
+  { id: 'occupational_representation', file: 'geo_indicators_county_allrace.json', label: 'Occupational Representation', domain: 'economics', unit: 'percent_0_100_fraction' },
+  { id: 'oos_suspension_1', file: 'geo_indicators_county_allrace.json', label: 'Oos Suspension 1', domain: 'education', unit: 'percent_0_100' },
+  { id: 'oos_suspension_multiple', file: 'geo_indicators_county_allrace.json', label: 'Oos Suspension Multiple', domain: 'education', unit: 'percent_0_100' },
+  { id: 'per_capita_income', file: 'geo_indicators_county_allrace.json', label: 'Per Capita Income', domain: 'economics', unit: 'usd' },
+  { id: 'physics_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Physics Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'restraint_seclusion', file: 'geo_indicators_county_allrace.json', label: 'Restraint Seclusion', domain: 'education', unit: 'percent_0_100_fraction' },
+  { id: 'sat_act', file: 'geo_indicators_county_allrace.json', label: 'Sat Act', domain: 'education', unit: 'percent_0_100' },
+  { id: 'school_arrest', file: 'geo_indicators_county_allrace.json', label: 'School Arrest', domain: 'education', unit: 'percent_0_100' },
+  { id: 'specialed_oos_suspension', file: 'geo_indicators_county_allrace.json', label: 'Specialed Oos Suspension', domain: 'education', unit: 'percent_0_100' },
+  { id: 'specialed_removal_events', file: 'geo_indicators_county_allrace.json', label: 'Specialed Removal Events', domain: 'education', unit: 'percent_0_100' },
+  { id: 'unemployment_rate', file: 'geo_indicators_county_allrace.json', label: 'Unemployment Rate', domain: 'economics', unit: 'percent_0_100_fraction' },
+  { id: 'DEM003', file: 'geo_indicators_demographics_canonical.json', label: 'Median Age', domain: 'demographics', unit: 'percent_0_100' },
+  { id: 'nea_commmute_time_20221117', file: 'geo_indicators_economics_commute_disability.json', label: 'Commute time', domain: 'economics', unit: 'percent_0_100' },
+  { id: 'nea_economics_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
+  { id: 'nea_economics_neighborhood_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Neighborhood Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
+  { id: 'nea_economics_school_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'School Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
+  { id: 'qwi_monthly_earnings_2024', file: 'geo_indicators_economics__income_allrace.json', label: 'Monthly Earnings by Race (QWI)', domain: 'economics', unit: 'usd' },
+  { id: 'nea_wages_15hr_20221122', file: 'geo_indicators_economics__wages_$15_hr.json', label: 'Wages: $15/hr', domain: 'workforce', unit: 'usd' },
+  { id: 'nea_air_pollution_20230309', file: 'geo_indicators_environmental_health.json', label: 'Air pollution', domain: 'environmental_health', unit: 'percent_0_100' },
+  { id: 'nea_tree_canopy_20250730', file: 'geo_indicators_environmental_health.json', label: 'Urban tree canopy', domain: 'environmental_health', unit: 'percent_0_100_fraction' },
+  { id: 'uninsured_rate', file: 'geo_indicators_health_chronic_allrace.json', label: 'Uninsured Rate (Chronic Disease Survey)', domain: 'health', unit: 'percent_0_100_fraction' },
+  { id: 'health.uninsured_rate', file: 'geo_indicators_health_insurance_allrace.json', label: 'Uninsured Rate', domain: 'health_insurance', unit: 'percent_0_100' },
+  { id: 'SS001', file: 'geo_indicators_social_services_allrace.json', label: 'Poverty Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
+  { id: 'SS002', file: 'geo_indicators_social_services_allrace.json', label: 'Child Poverty Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
+  { id: 'SS003', file: 'geo_indicators_social_services_allrace.json', label: 'SNAP Participation Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
+  { id: 'SS005', file: 'geo_indicators_social_services_allrace.json', label: 'Housing Instability (Renter Share)', domain: 'social_services', unit: 'percent_0_100_fraction' },
+  { id: 'SS006', file: 'geo_indicators_social_services_allrace.json', label: 'Disability Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
+  { id: 'WF004', file: 'geo_indicators_workforce_allrace.json', label: 'Median Earnings (Full-Time Workers)', domain: 'workforce', unit: 'usd' },
+  // Dropped after live verification (a standalone script computing real
+  // rate ratios against this data before any UI testing) turned up two
+  // indicators the automated triage couldn't catch from value ranges alone:
+  // nea_economics_quarterly_earnings_qwi showed a 10x White-vs-Black
+  // quarterly-earnings gap at Douglas County (White $242,821 vs Black
+  // $23,544) -- far beyond any plausible real disparity, a likely
+  // aggregation/outlier problem in that source file. nea_wages_median_20221021
+  // showed a $22 "median wage" at the Omaha city level (its Douglas County
+  // row was a plausible $19-25/hr), an internal inconsistency between the
+  // file's county- and city-level rows for the same indicator. Both
+  // excluded rather than wired in with implausible numbers.
+];
+
+// geo_code_long formats vary by file ("3131001", "31001", "4000000031001000")
+// but a valid 5-digit NE county FIPS (odd, 31001-31185) always appears as a
+// contiguous substring in every variant observed — robust across all 13
+// source files without needing a per-file parser.
+const VALID_NE_COUNTY_FIPS = new Set(
+  Array.from({ length: 93 }, (_, i) => '31' + String(i * 2 + 1).padStart(3, '0')),
+);
+
+function extractCountyFipsFromRow(row: CountyCitySourceRow): string | null {
+  const s = String(row.geo_code_long ?? row.geo_id ?? '');
+  // A sliding window over every 5-char substring, not a non-overlapping
+  // regex match -- confirmed live bug during verification: '3131001'
+  // (geo_indicators_county_allrace.json's own encoding for Adams County)
+  // has its only valid FIPS "31001" embedded starting at index 2, but
+  // `s.match(/31\d{3}/g)` greedily consumes chars 0-4 as "31310" first (not
+  // a valid FIPS, rejected) and never backtracks to find "31001" underneath
+  // it, returning null for every row in this file -- the single largest
+  // source file (29 of 48 indicators). This scan finds it regardless of
+  // which 5-char window the real code falls in.
+  for (let i = 0; i <= s.length - 5; i++) {
+    const candidate = s.slice(i, i + 5);
+    if (VALID_NE_COUNTY_FIPS.has(candidate)) return candidate;
+  }
+  return null;
+}
+
+function extractCityKeyFromRow(row: CountyCitySourceRow): 'lincoln' | 'omaha' | null {
+  const gt = String(row.geo_type ?? '');
+  if (!['7', '07', 'city'].includes(gt)) return null;
+  const name = (row.GEO_NAME ?? row.geography_name ?? '').toLowerCase();
+  if (name.includes('lincoln')) return 'lincoln';
+  if (name.includes('omaha')) return 'omaha';
+  return null;
+}
+
+function isCountyLevelRow(row: CountyCitySourceRow): boolean {
+  const gt = String(row.geo_type ?? '');
+  return ['4', '04', 'county'].includes(gt);
+}
+
+// Local pre-normalization for this new data's race labels before handing them
+// to the shared raceSlug() (lib/canonical/race.ts) — that file's LABEL_MAP
+// doesn't yet recognize several variants these files use ("AIAN NH",
+// "Black/African American", "White, non-Hispanic", slash-without-spaces
+// forms) and is actively being extended by other sessions concurrently
+// working on race-label normalization there (confirmed: a same-day commit
+// touched it). Rather than edit that contested shared file from here, each
+// variant below is mapped to an EXISTING LABEL_MAP key — the same kind of
+// unambiguous "not Hispanic"/slash-spacing normalization that file's own
+// entries already apply elsewhere, not a new judgment call. A cleaner
+// long-term fix would add these directly to the shared LABEL_MAP; left to
+// whoever owns that file next, flagged in this round's report.
+const COUNTY_CITY_RACE_LABEL_FIXUPS: Record<string, string> = {
+  'AIAN NH': 'aian',
+  'NHPI NH': 'nhpi',
+  'Multiracial NH': 'multiracial',
+  'Asian NH': 'asian',
+  'White NH': 'white',
+  'Black/African American': 'black or african american',
+  'Hispanic/Latino': 'hispanic or latino',
+  'Native Hawaiian or Pacific Islander': 'native hawaiian / pacific islander',
+  'Native Hawaiian/Pacific Islander': 'native hawaiian / pacific islander',
+  'American Indian or Alaska Native': 'american indian / alaska native',
+  'American Indian/Alaska Native': 'american indian / alaska native',
+  'American Indian and Alaska Native': 'american indian / alaska native',
+  'Native Hawaiian and Other Pacific Islander': 'native hawaiian / pacific islander',
+  'White, non-Hispanic': 'white alone, non-hispanic',
+  'White (Non-Hispanic)': 'white alone, non-hispanic',
+};
+
+const CANONICAL_RACE_KEYS = new Set([
+  'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial', 'all', 'other', 'people_of_color',
+]);
+
+function countyCityRaceSlug(row: CountyCitySourceRow): string | null {
+  const raw = row.raceth_label || row.race_label || row.race_group || '';
+  if (!raw) return null;
+  const fixed = COUNTY_CITY_RACE_LABEL_FIXUPS[raw] ?? raw;
+  const slug = raceSlug({ label: fixed });
+  return CANONICAL_RACE_KEYS.has(slug) ? slug : null;
+}
+
+interface CountyCityNormalizedRow {
+  id: string;
+  label: string;
+  domain: string;
+  unit: string;
+  geoLevel: 'county' | 'city';
+  geoKey: string;
+  raceKey: string;
+  value: number;
+  year: number;
+}
+
+let _countyCityCache: CountyCityNormalizedRow[] | null = null;
+
+async function fetchCountyCityData(): Promise<CountyCityNormalizedRow[]> {
+  if (_countyCityCache) return _countyCityCache;
+  const byId = new Map(COUNTY_CITY_SAFE_INDICATORS.map((i) => [i.id, i]));
+  const results = await Promise.all(
+    COUNTY_CITY_SOURCE_FILES.map(async (file) => {
+      try {
+        const res = await fetchData('/data/' + file, { signal: AbortSignal.timeout(15000) });
+        if (!res.ok) return [] as CountyCitySourceRow[];
+        return (await res.json()) as CountyCitySourceRow[];
+      } catch {
+        return [] as CountyCitySourceRow[];
+      }
+    }),
+  );
+  const out: CountyCityNormalizedRow[] = [];
+  for (const rows of results) {
+    for (const row of rows) {
+      const meta = row.indicator_id ? byId.get(row.indicator_id) : undefined;
+      if (!meta) continue;
+      const county = isCountyLevelRow(row) ? extractCountyFipsFromRow(row) : null;
+      const city = extractCityKeyFromRow(row);
+      if (!county && !city) continue;
+      if (row.value === '' || row.value === null || row.value === undefined) continue;
+      const num = typeof row.value === 'number' ? row.value : parseFloat(String(row.value));
+      if (!Number.isFinite(num)) continue;
+      const raceKey = countyCityRaceSlug(row);
+      if (!raceKey) continue;
+      const year = typeof row.year === 'number' ? row.year : parseInt(String(row.year), 10) || 0;
+      out.push({
+        id: meta.id, label: meta.label, domain: meta.domain, unit: meta.unit,
+        geoLevel: county ? 'county' : 'city', geoKey: county ?? (city as string),
+        raceKey, value: num, year,
+      });
+    }
+  }
+  _countyCityCache = out;
+  return out;
+}
+
+function getCountyCityGaps(
+  rows: CountyCityNormalizedRow[],
+  geoLevel: 'county' | 'city',
+  geoKey: string,
+  domains: string[],
+  primaryRaceKey: string | null,
+  comparisonRaceKey: string | null,
+): EquityGapItem[] {
+  if (primaryRaceKey == null || comparisonRaceKey == null) return [];
+  const matching = rows.filter(
+    (r) => r.geoLevel === geoLevel && r.geoKey === geoKey && domains.includes(normalizeDataDomain(r.domain)),
+  );
+  const byIndicator = new Map<
+    string,
+    { label: string; domain: string; unit: string; byRace: Map<string, number>; byRaceYear: Map<string, number> }
+  >();
+  for (const r of matching) {
+    if (!byIndicator.has(r.id)) {
+      byIndicator.set(r.id, { label: r.label, domain: r.domain, unit: r.unit, byRace: new Map(), byRaceYear: new Map() });
+    }
+    const entry = byIndicator.get(r.id)!;
+    // Prefer the most recent year per race -- same discipline as
+    // findLatestByYear() (the Section A ZCTA-split regression fix): these
+    // files carry multiple years per county/indicator too.
+    const prevYear = entry.byRaceYear.get(r.raceKey) ?? -Infinity;
+    if (r.year >= prevYear) {
+      entry.byRace.set(r.raceKey, r.value);
+      entry.byRaceYear.set(r.raceKey, r.year);
+    }
+  }
+  const results: EquityGapItem[] = [];
+  for (const [id, entry] of byIndicator) {
+    const target = entry.byRace.get(primaryRaceKey);
+    const comparison = entry.byRace.get(comparisonRaceKey);
+    if (target == null || comparison == null || comparison === 0) continue;
+    const rr = target / comparison;
+    // Tighter than the rr<100 bound used elsewhere in this file -- this is
+    // the only lookup that spans all 93 NE counties, several with very small
+    // minority subpopulations, where a handful of individuals can swing a
+    // rate hugely. Found live: Scotts Bluff County's SS006 (Disability Rate)
+    // showed a 29.93x White-vs-Black ratio -- real-world disability-rate
+    // disparities are never close to 30x -- but its Black disability rate
+    // was consistently near-zero across all 10 available years (0.3%-3.2%),
+    // a small-sample-size pattern, not a one-off data error. 20x still
+    // comfortably clears confirmed-real severe disparities seen elsewhere in
+    // this app (Thurston County's Linguistic Isolation, 11.28x), so this
+    // reduces but does not eliminate the risk: any remaining 10-20x result
+    // from a small county/small-subpopulation pairing should still be
+    // treated with real caution before citing in a grant application --
+    // this data has no population-size or margin-of-error field to filter
+    // on more precisely.
+    if (rr <= 0 || rr >= 20) continue;
+    const scaleFactor = entry.unit === 'percent_0_100_fraction' ? 100 : 1;
+    results.push({
+      indicator_id: id,
+      label: entry.label,
+      domain: entry.domain,
+      black: target * scaleFactor,
+      white: comparison * scaleFactor,
+      rate_ratio: rr,
+      unit: entry.unit === 'percent_0_100_fraction' ? 'percent_0_100' : entry.unit,
+      vintage: geoLevel === 'county' ? 'NEA county data, various years' : 'NEA city data, various years',
+      scope: geoLevel,
+    });
+  }
+  return results;
+}
+
 // ============= Component props ================================================
 
 interface GrantBuilderClientProps {
@@ -1343,6 +1691,18 @@ export default function GrantBuilderClient({
         primaryRaceKeyCounty,
         comparisonRaceKeyCounty,
       );
+      // "Wire all data for use": 48 additional real county-level indicators
+      // across 13 source files (see getCountyCityGaps()'s comment) --
+      // several cover all 93 NE counties, not just Douglas/Lancaster/Sarpy.
+      const countyCityRows = await fetchCountyCityData();
+      const wiredCountyGaps = getCountyCityGaps(
+        countyCityRows,
+        'county',
+        resolvedCounty.fips,
+        domainsCounty,
+        primaryRaceKeyCounty,
+        comparisonRaceKeyCounty,
+      );
       const statewideFallbackCounty = homeStats
         ? getDomainStats(homeStats, domainsCounty, primaryRaceKeyCounty, comparisonRaceKeyCounty)
         : [];
@@ -1353,7 +1713,12 @@ export default function GrantBuilderClient({
         comparisonRaceKeyCounty,
       );
       setTopGaps(
-        sortGapsByMagnitude([...countyGaps, ...statewideFallbackCounty, ...canonicalFallbackCounty]).slice(0, 8),
+        sortGapsByMagnitude([
+          ...countyGaps,
+          ...wiredCountyGaps,
+          ...statewideFallbackCounty,
+          ...canonicalFallbackCounty,
+        ]).slice(0, 8),
       );
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
@@ -1363,11 +1728,12 @@ export default function GrantBuilderClient({
       return;
     }
 
-    // City geography: no real per-city, race-disaggregated data source has
-    // been wired up yet (separate from County above — would need a
-    // different file, geo_indicators_city.json / geo_city_data.json, with a
-    // shape not yet audited) — falls back to statewide data with the typed
-    // city name as the display label only, same as before this round.
+    // City geography: real per-city data now exists for Lincoln and Omaha
+    // (the only two cities any source file covers -- see
+    // getCountyCityGaps()'s comment) via the same 48-indicator pool as
+    // County mode; every other typed city name still falls back to
+    // statewide data with the typed name as the display label only, same as
+    // before this round.
     if (geoMode === 'city') {
       setResolvedZip('');
       setResolvedCity(trimmed);
@@ -1376,9 +1742,24 @@ export default function GrantBuilderClient({
       const domainsCity = selectedDomains.length > 0 ? selectedDomains : [progDomainCity];
       const { primaryRaceKey: primaryRaceKeyCity, comparisonRaceKey: comparisonRaceKeyCity } =
         derivePrimaryComparisonRaceKeys(selectedRaces);
+      const cityKey: 'lincoln' | 'omaha' | null = /lincoln/i.test(trimmed)
+        ? 'lincoln'
+        : /omaha/i.test(trimmed)
+          ? 'omaha'
+          : null;
+      const wiredCityGaps = cityKey
+        ? getCountyCityGaps(
+            await fetchCountyCityData(),
+            'city',
+            cityKey,
+            domainsCity,
+            primaryRaceKeyCity,
+            comparisonRaceKeyCity,
+          )
+        : [];
       const homeStatsGapsCity = homeStats ? getDomainStats(homeStats, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity) : [];
       const canonicalGapsCity = getCanonicalDomainStats(data, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity);
-      setTopGaps(sortGapsByMagnitude([...homeStatsGapsCity, ...canonicalGapsCity]).slice(0, 8));
+      setTopGaps(sortGapsByMagnitude([...wiredCityGaps, ...homeStatsGapsCity, ...canonicalGapsCity]).slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1702,8 +2083,7 @@ export default function GrantBuilderClient({
   // asked about -- most often because 'Nebraska State Average' (checked by
   // default) was the first selected race, and it has no row at ZIP or county
   // level in the source files (getZctaGaps()/getCountyGaps() both already
-  // document this same limitation). City mode never has city-specific data
-  // at all yet (no such source file exists), so it always gets this notice.
+  // document this same limitation).
   //
   // Previously this only fired when EVERY displayed gap was statewide
   // (topGaps.every(...)). Found live (Round C audit): county mode routinely
@@ -1715,22 +2095,26 @@ export default function GrantBuilderClient({
   // Thurston County: a real 11.28x Linguistic Isolation figure shown
   // alongside two Nebraska-wide averages with zero disclosure). Now checks
   // for a partial mix too, with its own wording, so a mix is never silent.
+  //
+  // City mode used to always show the unconditional "no city-specific data
+  // yet" notice, since no source ever had any. "Wire all data for use" gave
+  // Lincoln/Omaha real city-level data (see getCountyCityGaps()); every
+  // other typed city name still has none. City now shares the same
+  // all/partial/none logic as zip/county/qct below instead of a hardcoded
+  // always-statewide message, so Lincoln/Omaha builds get an honest
+  // disclosure (or none, when every figure is genuinely local) instead of a
+  // notice that's now sometimes simply wrong.
   let geoScopeNotice: string | null = null;
-  if (topGaps.length > 0) {
-    if (geoMode === 'city') {
-      geoScopeNotice =
-        'Grant Builder has no city-specific equity data yet. These figures are Nebraska statewide averages, not specific to this city or place.';
-    } else if (geoMode === 'zip' || geoMode === 'qct' || geoMode === 'county') {
-      const geoNoun = geoMode === 'county' ? 'this county' : 'this ZIP code';
-      const specificAdj = geoMode === 'county' ? 'county-specific' : 'ZIP-specific';
-      const allStatewide = topGaps.every((g) => g.scope === 'statewide');
-      const anyStatewide = topGaps.some((g) => g.scope === 'statewide');
-      geoScopeNotice = allStatewide
-        ? `These figures are Nebraska statewide averages, not ${specificAdj} data: the population group(s) selected have no usable data at ${geoNoun}.`
-        : anyStatewide
-          ? `Some of the figures below are Nebraska statewide averages, not specific to ${geoNoun}: not every indicator has local data for the population group(s) selected.`
-          : null;
-    }
+  if (topGaps.length > 0 && (geoMode === 'zip' || geoMode === 'qct' || geoMode === 'county' || geoMode === 'city')) {
+    const geoNoun = geoMode === 'county' ? 'this county' : geoMode === 'city' ? 'this city' : 'this ZIP code';
+    const specificAdj = geoMode === 'county' ? 'county-specific' : geoMode === 'city' ? 'city-specific' : 'ZIP-specific';
+    const allStatewide = topGaps.every((g) => g.scope === 'statewide');
+    const anyStatewide = topGaps.some((g) => g.scope === 'statewide');
+    geoScopeNotice = allStatewide
+      ? `These figures are Nebraska statewide averages, not ${specificAdj} data: the population group(s) selected have no usable data at ${geoNoun}.`
+      : anyStatewide
+        ? `Some of the figures below are Nebraska statewide averages, not specific to ${geoNoun}: not every indicator has local data for the population group(s) selected.`
+        : null;
   }
 
   return (
