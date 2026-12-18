@@ -1,9 +1,9 @@
 {
-  "totalRows": 397136,
+  "totalRows": 581726,
   "totalIndicators": 619,
   "totalDomains": 18,
   "domainBreakdown": {
-    "zcta": 59215,
+    "zcta": 243805,
     "economics": 100064,
     "education": 26358,
     "housing": 10732,
@@ -27,10 +27,10 @@
       "id": "acs_bachelors_or_higher",
       "domain": "zcta",
       "name": "Bachelor's Degree or Higher (ACS)",
-      "description": "Bachelor's Degree or Higher (ACS) — 2019-2023",
-      "vintage": "2019-2023",
+      "description": "Bachelor's Degree or Higher (ACS) — ACS 5-Year 2015-2024 (annual, ZCTA-level)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, ZCTA-level)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 4102
+      "rowCount": 41020
     },
     {
       "id": "acs_child_poverty_rate_2024",
@@ -54,10 +54,10 @@
       "id": "acs_homeownership_rate",
       "domain": "zcta",
       "name": "Homeownership Rate (ACS)",
-      "description": "Homeownership Rate (ACS) — 2019-2023",
-      "vintage": "2019-2023",
+      "description": "Homeownership Rate (ACS) — ACS 5-Year 2015-2024 (annual, ZCTA-level)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, ZCTA-level)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 4102
+      "rowCount": 41020
     },
     {
       "id": "acs_homeownership_zcta",
@@ -72,10 +72,10 @@
       "id": "acs_median_household_income",
       "domain": "zcta",
       "name": "Median Household Income (ACS)",
-      "description": "Median Household Income (ACS) — 2019-2023",
-      "vintage": "2019-2023",
+      "description": "Median Household Income (ACS) — ACS 5-Year 2015-2024 (annual, ZCTA-level)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, ZCTA-level)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 4102
+      "rowCount": 41020
     },
     {
       "id": "acs_mhi_allrace_zcta",
@@ -117,10 +117,10 @@
       "id": "acs_poverty_rate",
       "domain": "zcta",
       "name": "Poverty Rate (ACS)",
-      "description": "Poverty Rate (ACS) — 2019-2023",
-      "vintage": "2019-2023",
+      "description": "Poverty Rate (ACS) — ACS 5-Year 2015-2024 (annual, ZCTA-level)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, ZCTA-level)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 4102
+      "rowCount": 41020
     },
     {
       "id": "acs_poverty_rate_2023",
@@ -180,10 +180,10 @@
       "id": "acs_total_population",
       "domain": "zcta",
       "name": "Total Population (ACS)",
-      "description": "Total Population (ACS) — 2019-2023",
-      "vintage": "2019-2023",
+      "description": "Total Population (ACS) — ACS 5-Year 2015-2024 (annual, ZCTA-level)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, ZCTA-level)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 4102
+      "rowCount": 41020
     },
     {
       "id": "acs_unemployment_rate",
