@@ -60,6 +60,23 @@ export interface EquityGapItem {
   scope?: 'zip' | 'county' | 'statewide';
 }
 
+// Ranks a merged Statewide/County/City/ZIP-fallback gap list by actual
+// disparity magnitude, same convention getZctaGaps() already uses for its own
+// list. Previously handleBuild()'s merges always put home_stats.json's 3-5
+// generic indicators (Poverty/Unemployment/Homeownership/Uninsured/Income)
+// first in array order, ahead of any canonical domain-specific indicator --
+// combined with a display/.docx slice(0,3), this meant none of the 29
+// canonical indicators wired in over two rounds could ever appear on screen
+// or in the Word export for any domain/program (confirmed live, Round C:
+// Statewide + DOE Education showed only the 3 generic economics indicators,
+// zero education figures, even with education canonical indicators present
+// and correctly computed). Sorting by magnitude lets whichever indicator has
+// the largest real disparity surface first, regardless of which function
+// produced it, instead of favoring one source by construction order.
+function sortGapsByMagnitude(gaps: EquityGapItem[]): EquityGapItem[] {
+  return [...gaps].sort((a, b) => Math.abs(b.rate_ratio - 1) - Math.abs(a.rate_ratio - 1));
+}
+
 export interface DomainSummaryItem {
   domain: string;
   indicator_count: number;
@@ -909,6 +926,17 @@ function getZctaGaps(
   const result: EquityGapItem[] = [];
   for (const [id, entry] of byIndicator) {
     if (entry.target == null || entry.comparison == null || entry.comparison === 0) continue;
+    // Exclude raw counts (acs_total_population): a headcount ratio between
+    // two race groups answers "how many more of X than Y live here", not
+    // "what rate does X experience" -- it's not an equity gap and shouldn't
+    // be ranked alongside real rates. Found live (Round C audit): at ZIP
+    // 68102, White vs Black, "Total Population — 3.68x" was ranked the #1
+    // Top Equity Gap, above real disparities like Homeownership (2.62x) and
+    // Uninsured (0.55x). inferZctaUnit() already classifies this indicator
+    // as unit 'count' (used today only for display formatting) -- reusing
+    // that same classification to exclude it from the ranking here too,
+    // rather than inventing a second, separate indicator list.
+    if (inferZctaUnit(id) === 'count') continue;
     const rr = entry.target / entry.comparison;
     if (rr <= 0 || rr >= 100) continue;
     result.push({
@@ -1274,7 +1302,7 @@ export default function GrantBuilderClient({
       const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
       const homeStatsGaps = homeStats ? getDomainStats(homeStats, domainsToQuery, primaryRaceKey, comparisonRaceKey) : [];
       const canonicalGaps = getCanonicalDomainStats(data, domainsToQuery, primaryRaceKey, comparisonRaceKey);
-      setTopGaps([...homeStatsGaps, ...canonicalGaps].slice(0, 8));
+      setTopGaps(sortGapsByMagnitude([...homeStatsGaps, ...canonicalGaps]).slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1324,7 +1352,9 @@ export default function GrantBuilderClient({
         primaryRaceKeyCounty,
         comparisonRaceKeyCounty,
       );
-      setTopGaps([...countyGaps, ...statewideFallbackCounty, ...canonicalFallbackCounty].slice(0, 8));
+      setTopGaps(
+        sortGapsByMagnitude([...countyGaps, ...statewideFallbackCounty, ...canonicalFallbackCounty]).slice(0, 8),
+      );
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1348,7 +1378,7 @@ export default function GrantBuilderClient({
         derivePrimaryComparisonRaceKeys(selectedRaces);
       const homeStatsGapsCity = homeStats ? getDomainStats(homeStats, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity) : [];
       const canonicalGapsCity = getCanonicalDomainStats(data, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity);
-      setTopGaps([...homeStatsGapsCity, ...canonicalGapsCity].slice(0, 8));
+      setTopGaps(sortGapsByMagnitude([...homeStatsGapsCity, ...canonicalGapsCity]).slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1384,7 +1414,7 @@ export default function GrantBuilderClient({
       statewideFallbackPrimary,
       statewideFallbackComparison,
     );
-    setTopGaps([...gaps, ...canonicalFallbackZip].slice(0, 8));
+    setTopGaps(sortGapsByMagnitude([...gaps, ...canonicalFallbackZip]).slice(0, 8));
 
     // GB-01, GB-02, GW-01: load supplemental ZIP data
     const [allRace, equityGapMap, hp2030Data, healthInsData] = await Promise.all([
@@ -1550,7 +1580,13 @@ export default function GrantBuilderClient({
             : 'QCT determination: county not in Nebraska QCT data (verify at huduser.gov).',
         '',
         'SECTION C — TOP EQUITY GAPS',
-        ...topGaps.slice(0, 3).map(
+        // Was slice(0, 3) -- with home_stats' generic indicators always
+        // merged in first (see sortGapsByMagnitude()'s comment), this meant
+        // the Word document itself, the actual needs-statement text meant for
+        // a real grant application, could never cite any of the 29 canonical
+        // domain-specific indicators. Now matches the Excel/GeoJSON exports'
+        // existing behavior of using the full (up to 8) topGaps array.
+        ...topGaps.map(
           (g, i) =>
             `${i + 1}. ${g.label} — Rate ratio: ${g.rate_ratio.toFixed(2)}× (${g.vintage ?? 'ACS 2019–2023'})`,
         ),
@@ -1668,16 +1704,34 @@ export default function GrantBuilderClient({
   // level in the source files (getZctaGaps()/getCountyGaps() both already
   // document this same limitation). City mode never has city-specific data
   // at all yet (no such source file exists), so it always gets this notice.
-  const geoScopeNotice: string | null =
-    topGaps.length === 0
-      ? null
-      : geoMode === 'city'
-        ? 'Grant Builder has no city-specific equity data yet. These figures are Nebraska statewide averages, not specific to this city or place.'
-        : (geoMode === 'zip' || geoMode === 'qct') && topGaps.every((g) => g.scope === 'statewide')
-          ? 'These figures are Nebraska statewide averages, not ZIP-specific data: the population group(s) selected have no usable data at this ZIP code.'
-          : geoMode === 'county' && topGaps.every((g) => g.scope === 'statewide')
-            ? 'These figures are Nebraska statewide averages, not county-specific data: the population group(s) selected have no usable data at this county.'
-            : null;
+  //
+  // Previously this only fired when EVERY displayed gap was statewide
+  // (topGaps.every(...)). Found live (Round C audit): county mode routinely
+  // mixes one real local indicator (DEM005, Linguistic Isolation) with
+  // several statewide-fallback indicators in the same numbered list -- the
+  // moment even one item is genuinely local, .every() goes false and the
+  // notice disappears entirely, even though most of the list is still
+  // statewide data silently standing in for local data (confirmed on
+  // Thurston County: a real 11.28x Linguistic Isolation figure shown
+  // alongside two Nebraska-wide averages with zero disclosure). Now checks
+  // for a partial mix too, with its own wording, so a mix is never silent.
+  let geoScopeNotice: string | null = null;
+  if (topGaps.length > 0) {
+    if (geoMode === 'city') {
+      geoScopeNotice =
+        'Grant Builder has no city-specific equity data yet. These figures are Nebraska statewide averages, not specific to this city or place.';
+    } else if (geoMode === 'zip' || geoMode === 'qct' || geoMode === 'county') {
+      const geoNoun = geoMode === 'county' ? 'this county' : 'this ZIP code';
+      const specificAdj = geoMode === 'county' ? 'county-specific' : 'ZIP-specific';
+      const allStatewide = topGaps.every((g) => g.scope === 'statewide');
+      const anyStatewide = topGaps.some((g) => g.scope === 'statewide');
+      geoScopeNotice = allStatewide
+        ? `These figures are Nebraska statewide averages, not ${specificAdj} data: the population group(s) selected have no usable data at ${geoNoun}.`
+        : anyStatewide
+          ? `Some of the figures below are Nebraska statewide averages, not specific to ${geoNoun}: not every indicator has local data for the population group(s) selected.`
+          : null;
+    }
+  }
 
   return (
     <div
@@ -2404,6 +2458,7 @@ export default function GrantBuilderClient({
                     progLabel={prog?.label ?? ''}
                     compLabel={compLabel}
                     scopeNotice={geoScopeNotice}
+                    builtRaces={builtRaces}
                   />
                 </SectionBlock>
 
@@ -2977,22 +3032,45 @@ function SectionCContent({
   progLabel,
   compLabel,
   scopeNotice,
+  builtRaces,
 }: {
   gaps: EquityGapItem[];
   progLabel: string;
   compLabel: string;
   scopeNotice?: string | null;
+  builtRaces: string[];
 }) {
   if (gaps.length === 0) {
+    // Name the actual cause instead of a one-size-fits-all message -- the most
+    // common case (found live, Round C) is the page's own default Target
+    // Population state (only "Nebraska State Average" checked), which has no
+    // distinct comparison group by definition, so "try a different program
+    // type" can never fix it. derivePrimaryComparisonRaceKeys()'s null cases
+    // map directly onto builtRaces.length here: 0 selected -> primaryRaceKey
+    // null; exactly 1 selected and it's the reference group itself ->
+    // comparisonRaceKey null. Any other builtRaces shape that still yields no
+    // gaps is a genuine no-data-for-this-selection case, where the original
+    // message remains accurate.
+    const noTargetSelected = builtRaces.length === 0;
+    const onlyStateAverageSelected =
+      builtRaces.length === 1 && builtRaces[0] === 'Nebraska State Average';
+    const emptyMessage = noTargetSelected
+      ? 'No target population selected. Check at least one Target Population Group (e.g. White, Black/African American) above, then rebuild.'
+      : onlyStateAverageSelected
+        ? 'Nebraska State Average alone has no comparison group. Also check a specific population (e.g. White, Black/African American) above, then rebuild.'
+        : `No equity gaps found for ${progLabel} with this population and geography. Try a different program type, geography, or population.`;
     return (
-      <p style={{ fontSize: '13px', color: '#71767A', margin: 0 }}>
-        No equity gaps found for {progLabel}. Try a different program type.
-      </p>
+      <p style={{ fontSize: '13px', color: '#71767A', margin: 0 }}>{emptyMessage}</p>
     );
   }
   return (
     <div>
-      {gaps.slice(0, 3).map((gap, i) => {
+      {/* Was slice(0, 3) -- see sortGapsByMagnitude()'s comment at this
+          file's top: home_stats' generic indicators were always merged in
+          first, so a 3-item cap meant no canonical domain-specific indicator
+          could ever reach the screen. Now matches the Excel/GeoJSON exports'
+          existing behavior of showing the full (up to 8) topGaps array. */}
+      {gaps.map((gap, i) => {
         const rr = gap.rate_ratio;
         const isHighDisparity = rr > 2 || rr < 0.5;
         return (
