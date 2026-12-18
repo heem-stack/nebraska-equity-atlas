@@ -1469,7 +1469,7 @@
       "name": "Homeownership Rate",
       "description": "Homeownership Rate — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 466
     },
     {
@@ -1487,7 +1487,7 @@
       "name": "Median Household Income",
       "description": "Median Household Income — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 276
     },
     {
@@ -1532,7 +1532,7 @@
       "name": "Occupational Representation",
       "description": "Occupational Representation — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 490
     },
     {
@@ -1541,7 +1541,7 @@
       "name": "Per Capita Income",
       "description": "Per Capita Income — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 431
     },
     {
@@ -1550,7 +1550,7 @@
       "name": "Poverty Rate",
       "description": "Poverty Rate — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 542
     },
     {
@@ -1586,7 +1586,7 @@
       "name": "Severe Housing Cost Burden",
       "description": "Severe Housing Cost Burden — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 6
     },
     {
@@ -1595,7 +1595,7 @@
       "name": "Unemployment Rate",
       "description": "Unemployment Rate — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 542
     },
     {
@@ -4961,7 +4961,7 @@
       "name": "Occupational Representation",
       "description": "Occupational Representation — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 490
     },
     {
@@ -4997,7 +4997,7 @@
       "name": "Per Capita Income",
       "description": "Per Capita Income — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 431
     },
     {
@@ -5195,7 +5195,7 @@
       "name": "Severe Housing Cost Burden",
       "description": "Severe Housing Cost Burden — 2019-2023",
       "vintage": "2019-2023",
-      "source": "U.S. Census Bureau ACS / HMDA",
+      "source": "U.S. Census Bureau ACS",
       "rowCount": 6
     },
     {
