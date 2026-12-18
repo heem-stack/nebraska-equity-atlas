@@ -1206,12 +1206,17 @@ footer a { color: rgba(255,255,255,0.8); }
 .az-output { min-height: 40px; }
 .out-placeholder { font-size: 12px; color: #767676; font-style: italic; }
 .az-result { font-size: 12px; }
-.az-result-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid #f0f0f0; gap: 8px; }
+.az-result-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid #f0f0f0; gap: 8px; }
 .az-result-row.flag-red { background: #FFF3F0; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
 .az-result-row.flag-gold { background: #FFF8E6; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
 .az-result-row.flag-grn { background: #F0FFF4; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
 .rl { color: #3d4551; font-weight: 600; flex-shrink: 0; }
-.rv { font-weight: 800; color: #1b1b1b; text-align: right; }
+/* 2026-12-18: on narrow viewports a long .rl label left no room for .rv, and since flex items
+   default to min-width:auto, .rv overflowed the row (and, since nothing scrolled horizontally,
+   got silently clipped) instead of wrapping -- e.g. "13.7%" rendered as just "1". flex-wrap above
+   lets .rv drop to its own line when needed; min-width:0 + overflow-wrap let it shrink/break
+   instead of overflowing when it doesn't fit even there. */
+.rv { font-weight: 800; color: #1b1b1b; text-align: right; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 .az-cite { font-size: 10px; color: #767676; margin-top: 8px; border-top: 1px solid #f0f0f0; padding-top: 6px; }
 .az-needs { font-size: 12px; line-height: 1.6; background: #f8f9fa; padding: 12px; border-radius: 4px; border-left: 3px solid #005EA2; }
 .az-data-table { width: 100%; border-collapse: collapse; font-size: 11px; }

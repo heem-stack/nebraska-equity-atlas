@@ -1568,8 +1568,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     }
     if (type === 'Juvenile Justice' || type === 'All') {
       if (jj) {
-        const psD_cl2 = cv('population.race_share_2023'); const psPct_cl2 = getGroupValue(psD_cl2, focusRace) ?? 0; const psStr_cl2 = psD_cl2 ? (psPct_cl2 < 0.1 ? psPct_cl2.toFixed(3) : fmt(psPct_cl2, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`;
-        items.push(row('flag-red', `JJ ${fLabel} Placement Share`, `${fmt(getGroupValue(jj, focusRace) ?? 0)}% — disproportionate to ~${psStr_cl2}% state population share`));
+        // 2026-12-18: psStr_cl2 used to fall back to Black's hardcoded statewide population
+        // share for ANY focus race whenever population.race_share_2023 had no row for the
+        // current geography (e.g. a county/city selection, which this indicator never covers) --
+        // same bug class fixed in DM-1 previously. Gate the fallback on 'black' and omit the
+        // clause entirely for other races instead of mislabeling Black's % as theirs.
+        const psD_cl2 = cv('population.race_share_2023'); const psPct_cl2 = getGroupValue(psD_cl2, focusRace) ?? 0; const psStr_cl2 = psD_cl2 ? (psPct_cl2 < 0.1 ? psPct_cl2.toFixed(3) : fmt(psPct_cl2, 1)) : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}` : null);
+        items.push(row('flag-red', `JJ ${fLabel} Placement Share`, `${fmt(getGroupValue(jj, focusRace) ?? 0)}%${psStr_cl2 != null ? ` — disproportionate to ~${psStr_cl2}% state population share` : ` — population share not separately available for ${fLabel}`}`));
         items.push(row('flag-red', `Representation Ratio (${fLabel}/${cLabel})`, `${fmt(jj.rr, 2)}x`));
       } else {
         items.push(row('flag-red', 'Juvenile Justice Data', `NE JJ Available: Black 43.0%, White 28.0%, Hispanic 18.7%, AIAN 7.5%, Asian 1.9% (FY2025)`));
@@ -1621,7 +1626,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('flag-gold', 'Program Type', ptype),
       row('', 'Required Demographic Disclosure', 'Race/ethnicity breakdown of participants, applicants, and beneficiaries'),
       row('flag-red', 'Disparate Impact Threshold', `Service rate for ${fLabel} beneficiaries must be >= 80% of ${cLabel} beneficiary rate (4/5ths rule)`),
-      row('flag-gold', `${fLabel} Population Baseline (NE)`, (() => { const psD_cl4 = cv('population.race_share_2023'); const psPct_cl4 = getGroupValue(psD_cl4, focusRace) ?? 0; const psStr_cl4 = psD_cl4 ? (psPct_cl4 < 0.1 ? psPct_cl4.toFixed(3) : fmt(psPct_cl4, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`; return `~${psStr_cl4}% of state population; ${pov_b}`; })()),
+      row('flag-gold', `${fLabel} Population Baseline (NE)`, (() => { const psD_cl4 = cv('population.race_share_2023'); const psPct_cl4 = getGroupValue(psD_cl4, focusRace) ?? 0; const psStr_cl4 = psD_cl4 ? (psPct_cl4 < 0.1 ? psPct_cl4.toFixed(3) : fmt(psPct_cl4, 1)) : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}` : null); return psStr_cl4 != null ? `~${psStr_cl4}% of state population; ${pov_b}` : `Population share not separately available for ${fLabel}; ${pov_b}`; })()),
       unemp
         ? row('flag-red', 'Unemployment Rate', dynCmpStr(unemp) + (unemp.rr != null ? ` — ${fmt(unemp.rr, 2)}x disparity` : '') + ' (EPI 2026Q2)')
         : row('flag-gold', 'Unemployment Disparity', `${fLabel} unemployment approx 2x ${cLabel} rate (EPI 2026Q2)`),
@@ -1644,7 +1649,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       const jj = cv('social_justice.juvenile_placement_race_share');
       if (!jj) { out('cl5', wrap(row('flag-gold', `${fLabel} Juvenile Justice Pattern`, `JJ placement data not separately available for ${fLabel} — NE: Black 43.0%, White 28.0%, Hispanic 18.7%, AIAN 7.5%, Asian 1.9%`), cite('Source: Nebraska JJ Annual Report FY2025.'))); return; }
       out('cl5', wrap(
-        (() => { const psD_cl5 = cv('population.race_share_2023'); const psPct_cl5 = getGroupValue(psD_cl5, focusRace) ?? 0; const psStr_cl5 = psD_cl5 ? (psPct_cl5 < 0.1 ? psPct_cl5.toFixed(3) : fmt(psPct_cl5, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`; return row('flag-red', 'Juvenile Placement Share', dynCmpStr(jj) + ` — disproportionate to ~${psStr_cl5}% state population`); })(),
+        (() => { const psD_cl5 = cv('population.race_share_2023'); const psPct_cl5 = getGroupValue(psD_cl5, focusRace) ?? 0; const psStr_cl5 = psD_cl5 ? (psPct_cl5 < 0.1 ? psPct_cl5.toFixed(3) : fmt(psPct_cl5, 1)) : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}` : null); return row('flag-red', 'Juvenile Placement Share', dynCmpStr(jj) + (psStr_cl5 != null ? ` — disproportionate to ~${psStr_cl5}% state population` : ` — population share not separately available for ${fLabel}`)); })(),
         row('flag-red', 'Representation Ratio', `${fmt(jj.rr, 2)}x — Pattern of disproportionate contact`),
         cite('Source: Nebraska Equity Atlas canonical_extended; social_justice domain.'),
       ));
@@ -1667,7 +1672,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const jj = cv('social_justice.juvenile_placement_race_share');
     if (!jj) { out('cj1', wrap(row('flag-gold', `${fLabel} Juvenile Justice Disparity`, `JJ placement data not separately available for ${fLabel} in NE — Available: Black 43.0%, White 28.0%, Hispanic 18.7%, AIAN 7.5%, Asian 1.9%`), row('flag-red', 'Overall NE Pattern', 'Black youth 5.8x overrepresentation vs population share in NE juvenile placements'), cite('Source: Nebraska JJ Annual Report FY2025.'))); return; }
     const psD1 = cv('population.race_share_2023'); const psPct1 = getGroupValue(psD1, focusRace) ?? 0;
-    const popSharePct1 = psD1 ? `${psPct1 < 0.1 ? psPct1.toFixed(3) : fmt(psPct1, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct1 = psD1 ? `${psPct1 < 0.1 ? psPct1.toFixed(3) : fmt(psPct1, 1)}%` : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}%` : null);
     // social_justice.juvenile_placement_race_share is 'lower_better' (lib/indicator-directions.ts):
     // the ratio is focusRace share ÷ compareRace share of placements, so only a HIGH ratio
     // (focus group overrepresented) is the adverse direction — lowerWorse=false below.
@@ -1675,7 +1680,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const cj1Lw = cj1Dir === 'higher_better';
     const cj1Cls = rrClass(jj.rr ?? 1, cj1Lw);
     out('cj1', wrap(
-      row(cj1Cls, 'Juvenile Placement Share', dynCmpStr(jj) + ` — vs ~${popSharePct1} NE state population`),
+      row(cj1Cls, 'Juvenile Placement Share', dynCmpStr(jj) + (popSharePct1 != null ? ` — vs ~${popSharePct1} NE state population` : ` — population share not separately available for ${fLabel}`)),
       row(cj1Cls, `Representation Ratio (${fLabel}/${cLabel})`, `${fmt(jj.rr, 2)}x — ${dispFlag(jj.rr ?? 1, cj1Lw)}`),
       row('', 'Absolute Gap (Placement Share)', absGap(getGroupValue(jj, focusRace), getGroupValue(jj, compareRace), '%')),
       row(cj1Cls, 'DMC Classification', (jj.rr ?? 1) > 2 ? '<span style="color:#D54309;font-weight:800">Pattern of Disproportionate Minority Contact</span>' : (jj.rr ?? 1) > 1.05 ? '<span style="color:#FFBE2E;font-weight:800">Elevated minority contact</span>' : '<span style="color:#00A91C;font-weight:800">Near parity or underrepresented</span>'),
@@ -1690,7 +1695,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const jailV2 = cv('jail_rate_vera');
     const vera = veraRaw2 ?? (jailV2?.rr != null ? { black: jailV2.rr, white: 1 as number | null, rr: jailV2.rr, focal: jailV2.rr, ref: 1 as number | null } : null);
     const psD2 = cv('population.race_share_2023'); const psPct2 = getGroupValue(psD2, focusRace) ?? 0;
-    const popSharePct2b = psD2 ? `${psPct2 < 0.1 ? psPct2.toFixed(3) : fmt(psPct2, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct2b = psD2 ? `${psPct2 < 0.1 ? psPct2.toFixed(3) : fmt(psPct2, 1)}%` : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}%` : null);
     // social_justice.jail_booking_race_share is 'lower_better' — only a HIGH focus/compare
     // ratio (overrepresentation) is the adverse direction; a low ratio is not "disparity."
     const cj2Lw = getIndicatorDirection('social_justice.jail_booking_race_share') === 'higher_better';
@@ -1698,7 +1703,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const cj2VeraCls = vera ? rrClass(vera.rr ?? 1, cj2Lw) : 'flag-gold';
     out('cj2', wrap(
       jail
-        ? row(cj2JailCls, `${fLabel} Jail Booking Share`, `${fmt(getGroupValue(jail, focusRace) ?? 0)}% — vs ~${popSharePct2b} state population`)
+        ? row(cj2JailCls, `${fLabel} Jail Booking Share`, `${fmt(getGroupValue(jail, focusRace) ?? 0)}%${popSharePct2b != null ? ` — vs ~${popSharePct2b} state population` : ''}`)
         : row('flag-gold', 'Jail Booking Data', `NE jail booking: White 72.3%, Black 19.4%, Native American 4.2%, Asian 0.8% (NE DOC) — ${fLabel} not separately tracked`),
       jail ? row('', 'All Races — Jail Booking', [jail.white != null ? `${fmt(jail.white)}% White` : '', jail.black != null ? `${fmt(jail.black)}% Black` : '', jail.hispanic != null ? `${fmt(jail.hispanic)}% Hispanic` : '', jail.asian != null ? `${fmt(jail.asian)}% Asian` : '', jail.aian != null ? `${fmt(jail.aian)}% AIAN` : ''].filter(Boolean).join(' — ')) : '',
       vera
@@ -1715,7 +1720,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const offenders = cv('social_justice.nibrs_offenders_share_race');
     const arrestees = cv('social_justice.nibrs_arrestees_share_race');
     const psD3 = cv('population.race_share_2023'); const psPct3 = getGroupValue(psD3, focusRace) ?? 0;
-    const popSharePct3 = psD3 ? `${psPct3 < 0.1 ? psPct3.toFixed(3) : fmt(psPct3, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct3 = psD3 ? `${psPct3 < 0.1 ? psPct3.toFixed(3) : fmt(psPct3, 1)}%` : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}%` : null);
+    const popShareSuffix3 = popSharePct3 != null ? ` — vs ~${popSharePct3} NE state population` : '';
     // All three NIBRS share indicators are 'lower_better' — overrepresentation vs. population
     // share (ratio > 1) is the adverse direction, not any departure from 1 in either direction.
     const cj3Lw = getIndicatorDirection('social_justice.nibrs_victims_share_race') === 'higher_better';
@@ -1725,12 +1731,12 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const arresteesCls = arrestees ? rrClass(repRatio(arrestees) ?? 1, cj3Lw) : 'flag-gold';
     out('cj3', wrap(
       victims
-        ? row(victimsCls, `${fLabel} Crime Victimization Share (NIBRS)`, `${fmt(getGroupValue(victims, focusRace) ?? 0)}% — vs ~${popSharePct3} NE state population`)
-        : row('flag-gold', 'Crime Victim Data', `NIBRS victim share data not separately available for ${fLabel} — data available for: Black, White, Hispanic, Asian, AIAN`),
-      offenders ? row(offendersCls, `${fLabel} Known Offender Share (NIBRS)`, `${fmt(getGroupValue(offenders, focusRace) ?? 0)}% — vs ~${popSharePct3} NE state population`) : '',
+        ? row(victimsCls, `${fLabel} Crime Victimization Share (NIBRS)`, `${fmt(getGroupValue(victims, focusRace) ?? 0)}%${popShareSuffix3}`)
+        : row('flag-gold', 'Crime Victim Data', `NIBRS victim share data not separately available for ${fLabel} — data available for: Black, White, AIAN, Asian, NHPI, Multiracial`),
+      offenders ? row(offendersCls, `${fLabel} Known Offender Share (NIBRS)`, `${fmt(getGroupValue(offenders, focusRace) ?? 0)}%${popShareSuffix3}`) : '',
       arrestees
-        ? row(arresteesCls, `${fLabel} Arrestee Share (NIBRS)`, `${fmt(getGroupValue(arrestees, focusRace) ?? 0)}% — vs ~${popSharePct3} NE state population`)
-        : row('flag-gold', 'Arrest Data', `NIBRS arrestee share data not separately available for ${fLabel} — data available for: Black, White, Hispanic, Asian, AIAN`),
+        ? row(arresteesCls, `${fLabel} Arrestee Share (NIBRS)`, `${fmt(getGroupValue(arrestees, focusRace) ?? 0)}%${popShareSuffix3}`)
+        : row('flag-gold', 'Arrest Data', `NIBRS arrestee share data not separately available for ${fLabel} — data available for: Black, White, AIAN, Asian, NHPI, Multiracial`),
       row('', 'Structural Context', 'Victimization reflects harm done to a community, not behavior by it — a high victimization share and a high offender/arrestee share should not be read the same way even when both appear for the same group.'),
       cite('Source: Nebraska NIBRS 2022-2023; FBI UCR; Nebraska Equity Atlas social_justice domain.'),
     ));
@@ -1771,7 +1777,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const pov = cv('acs5_2024.poverty_rate');
     const unemp = cv('economics.unemployment_race_epi');
     const psD5 = cv('population.race_share_2023'); const psPct5 = getGroupValue(psD5, focusRace) ?? 0;
-    const popSharePctCJ5 = psD5 ? (psPct5 < 0.1 ? psPct5.toFixed(3) : fmt(psPct5, 1)) : `${supplementalData['CP-1'].ne_black_population_share_pct}`;
+    const popSharePctCJ5 = psD5 ? (psPct5 < 0.1 ? psPct5.toFixed(3) : fmt(psPct5, 1)) : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}` : null);
     const cj4s = supplementalData['CJ-4'];
     const cj4RaceDisp2: Record<string, { min: number; max: number }> = {
       black: { min: cj4s.black_disparity_min, max: cj4s.black_disparity_max },
@@ -1782,7 +1788,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const trafficStat = focalDisp2
       ? ` Traffic stop data show ${fLabel} motorists are stopped ${focalDisp2.min === focalDisp2.max ? focalDisp2.min : `${focalDisp2.min}–${focalDisp2.max}`}× more than their licensed-driver population share (NCC 2020).`
       : ` Traffic stop disparities are documented for Black (${cj4s.black_disparity_min}–${cj4s.black_disparity_max}×) and AIAN (${cj4s.aian_disparity_min}–${cj4s.aian_disparity_max}×) motorists; NE traffic stop data only disaggregated for Black and AIAN in NCC 2020 report.`;
-    const jjStat = jj ? `${fLabel} youth represent ${fmt(getGroupValue(jj, focusRace) ?? 0)}% of juvenile placements despite comprising ~${popSharePctCJ5}% of Nebraska's youth population (${fmt(jj.rr, 2)}x overrepresentation).` : `${fLabel} youth are significantly overrepresented in Nebraska's juvenile justice system.`;
+    const jjStat = jj ? `${fLabel} youth represent ${fmt(getGroupValue(jj, focusRace) ?? 0)}% of juvenile placements${popSharePctCJ5 != null ? ` despite comprising ~${popSharePctCJ5}% of Nebraska's youth population` : ''} (${fmt(jj.rr, 2)}x overrepresentation).` : `${fLabel} youth are significantly overrepresented in Nebraska's juvenile justice system.`;
     const jailStat = jail ? ` ${fLabel} adults represent ${fmt(getGroupValue(jail, focusRace) ?? 0)}% of jail bookings statewide.` : ` ${fLabel} adults are overrepresented in jail bookings statewide.`;
     const econStat = pov && unemp
       ? ` ${fLabel} Nebraskans face a ${fmt(getGroupValue(pov, focusRace) ?? 0)}% poverty rate (${dynCmpStr(pov)}) and ${fmt(getGroupValue(unemp, focusRace) ?? 0)}% unemployment (${dynCmpStr(unemp)}) — structural conditions linked to justice system contact.`
@@ -2130,7 +2136,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const hown = cv('economics.homeownership_2023') ?? cv('acs5_2024.homeownership') ?? cv('acs_homeownership_rate');
     const popShareD = cv('population.race_share_2023');
     const _psPctD = getGroupValue(popShareD, focusRace) ?? 0;
-    const popSharePct = popShareD ? `${_psPctD < 0.1 ? _psPctD.toFixed(3) : fmt(_psPctD, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct = popShareD ? `${_psPctD < 0.1 ? _psPctD.toFixed(3) : fmt(_psPctD, 1)}%` : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}%` : null);
     const gw1s = supplementalData['GW-1'];
     const povStat = pov ? `a ${dynCmpStr(pov)} poverty rate${pov.rr ? ' (' + fmt(pov.rr, 1) + 'x rate ratio)' : ''}` : `a poverty rate nearly 3x the state average`;
     const incStat = (inc && inc.focal != null) ? `a median household income of ${fmtDollar(inc.focal)}${inc.ref != null ? ` (vs ${fmtDollar(inc.ref)} ${cLabel})` : ''}` : `a median household income significantly below statewide average`;
@@ -2139,7 +2145,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const foreignStat = foreignBorn ? `${fmt((getGroupValue(foreignBorn, focusRace) ?? 0) * 100, 1)}% of the ${fLabel} community are foreign-born (${dynCmpStr(foreignBorn)})` : `approximately ${foreignBornPct} of the ${fLabel} community are foreign-born`;
     const lingIsoNote = focusRace === 'black' ? ' Somali, Arabic, and Amharic-speaking households face significant language barriers in accessing services.' : focusRace === 'hispanic' ? ' Spanish-speaking households represent the largest linguistic minority in Nebraska, affecting school, healthcare, and legal access.' : focusRace === 'asian' ? ` ${fLabel} households include speakers of Vietnamese, Hindi, Tagalog, and Mandarin — translation services are critical for equitable access.` : '';
     const lingStat = lingIso ? ` Linguistic isolation affects ${fmt((getGroupValue(lingIso, focusRace) ?? 0) * 100, 1)}% of ${fLabel} households.` : lingIsoNote;
-    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population (${popSharePct} of the state) faces compounding demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat} and ${incStat}. The population is notably young, with elevated rates of single-parent households — a structure that amplifies poverty risk and limits intergenerational wealth-building. ${foreignStat.charAt(0).toUpperCase() + foreignStat.slice(1)}, creating additional barriers around language access, credential recognition, and benefit eligibility.${lingStat} With ${hownStat}, ${fLabel} Nebraskans are systematically excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2019-2023 (B02001, B17001, S1901, B25003, B11001); DEM/SS domain indicators (geo_indicators).</div></div>`);
+    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population${popSharePct != null ? ` (${popSharePct} of the state)` : ''} faces compounding demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat} and ${incStat}. The population is notably young, with elevated rates of single-parent households — a structure that amplifies poverty risk and limits intergenerational wealth-building. ${foreignStat.charAt(0).toUpperCase() + foreignStat.slice(1)}, creating additional barriers around language access, credential recognition, and benefit eligibility.${lingStat} With ${hownStat}, ${fLabel} Nebraskans are systematically excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2019-2023 (B02001, B17001, S1901, B25003, B11001); DEM/SS domain indicators (geo_indicators).</div></div>`);
   }
 
   // -- CV-1: Voter Registration & Turnout Gap --------------------------------
@@ -2170,7 +2176,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const legRep = cv('legislative_representation_pct_seats');
     const legRatio = cv('legislative_representation_ratio');
     out('cv2', wrap(
-      legRep ? row(legRatio && (getGroupValue(legRatio, focusRace) ?? 1) < 1 ? 'flag-red' : 'flag-gold', 'Legislative Seat Share', dynCmpStr(legRep) + (legRatio ? ` — Representation Ratio: ${dynCmpStr(legRatio, '', 2)}` : '')) : row('flag-red', `${fLabel} NE State Senators`, isBlack ? `4 of 49 (8.2%) — vs ${popShare2} ${fLabel} state population` : `${fLabel} legislative seat share data not separately tracked — NE Legislature roster does not publish race disaggregation for all groups; ${fLabel} population share: ~${popShare2}`),
+      legRep ? row(legRatio && (getGroupValue(legRatio, focusRace) ?? 1) < 1 ? 'flag-red' : 'flag-gold', 'Legislative Seat Share', dynCmpStr(legRep) + (legRatio ? ` — Representation Ratio: ${dynCmpStr(legRatio, '', 2)}` : '')) : row('flag-red', `${fLabel} NE State Senators`, isBlack ? `4 of 49 (8.2%) — vs ${popShare2} ${fLabel} state population` : `${fLabel} legislative seat share data not separately tracked — NE Legislature roster does not publish race disaggregation for all groups`),
       row('flag-red', `${fLabel} Omaha City Council`, isBlack ? `2 of 7 (28.6%) — Omaha ${fLabel} population ~14%; representation exceeds population share` : `${fLabel} city council representation not separately tracked in NE municipal records — data available for Black and Hispanic populations`),
       row('flag-red', `${fLabel} Mayors / County Exec`, isBlack ? `0 of 93 Nebraska counties have a ${fLabel} county commissioner as of 2024` : `${fLabel} county executive representation data not separately tracked in NE county records`),
       row('flag-red', `${fLabel} U.S. Congress (NE)`, `0 of 3 House seats; 0 of 2 Senate seats — no ${fLabel} federal representation from Nebraska`),
@@ -2215,7 +2221,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const pov = cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
     const popShareD5 = cv('population.race_share_2023');
     const _psPctD5 = getGroupValue(popShareD5, focusRace) ?? 0;
-    const popSharePct5 = popShareD5 ? `${_psPctD5 < 0.1 ? _psPctD5.toFixed(3) : fmt(_psPctD5, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    const popSharePct5 = popShareD5 ? `${_psPctD5 < 0.1 ? _psPctD5.toFixed(3) : fmt(_psPctD5, 1)}%` : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}%` : null);
     const povStat = pov ? `a ${fmt(getGroupValue(pov, focusRace) ?? 0)}% poverty rate (${fmt(pov.rr, 1)}x the ${cLabel} rate)` : 'elevated poverty rates';
     const civicStats = isBlack
       ? `${fLabel} voter registration lags ${cLabel} registration by approximately 10 percentage points, and ${fLabel} Nebraskans represent less than 2% of public comment participants at legislative hearings.`
@@ -2223,7 +2229,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const infraStats = isBlack
       ? `${fLabel}-led nonprofits receive less than 0.5% of Nebraska foundation grantmaking despite serving a population of approximately 96,000 residents.`
       : `${fLabel}-serving organizations face significant resource gaps across Nebraska communities.`;
-    out('cv5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Civic Engagement Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} community (~${popSharePct5} of the state population) faces significant civic participation gaps that undermine equitable policy outcomes. ${civicStats} This under-representation in civic processes occurs alongside ${povStat} which research consistently identifies as the primary barrier to sustained civic engagement. The civic infrastructure supporting ${fLabel} Nebraskans is concentrated in Omaha and Lincoln, leaving rural ${fLabel} communities without organizational support, voter assistance, or civic capacity-building resources. ${infraStats} Without dedicated investment in ${fLabel} civic infrastructure—voter registration, nonprofit capacity, leadership pipelines, and digital access—the policies and budgets that most affect ${fLabel} Nebraskans will continue to be shaped without meaningful ${fLabel} voice and power.</span></div><div class="az-cite">Sources: ACS CPS Voting Supplement 2022; NE Secretary of State 2024; Nebraska Legislature public records; Candid Foundation Funding Database 2023.</div></div>`);
+    out('cv5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Civic Engagement Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} community${popSharePct5 != null ? ` (~${popSharePct5} of the state population)` : ''} faces significant civic participation gaps that undermine equitable policy outcomes. ${civicStats} This under-representation in civic processes occurs alongside ${povStat} which research consistently identifies as the primary barrier to sustained civic engagement. The civic infrastructure supporting ${fLabel} Nebraskans is concentrated in Omaha and Lincoln, leaving rural ${fLabel} communities without organizational support, voter assistance, or civic capacity-building resources. ${infraStats} Without dedicated investment in ${fLabel} civic infrastructure—voter registration, nonprofit capacity, leadership pipelines, and digital access—the policies and budgets that most affect ${fLabel} Nebraskans will continue to be shaped without meaningful ${fLabel} voice and power.</span></div><div class="az-cite">Sources: ACS CPS Voting Supplement 2022; NE Secretary of State 2024; Nebraska Legislature public records; Candid Foundation Funding Database 2023.</div></div>`);
   }
 
   // -- REI-1: Racial Equity Index Scorecard ---------------------------------
