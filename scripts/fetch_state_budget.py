@@ -14,12 +14,9 @@ Top-level schema:
 """
 
 import json
-import random
 from pathlib import Path
 
 OUTPUT_FILE = Path(__file__).parent.parent / "public" / "data" / "budget_state_appropriations.json"
-
-random.seed(2024)
 
 # Nebraska total population (2020 Census)
 NE_TOTAL_POP = 1_961_504
@@ -82,9 +79,28 @@ RACE_POP_SHARE = {
     "poc":      0.213,
 }
 
-# Race × domain per-capita spending multipliers (relative to statewide avg = 1.0)
-# Based on Nebraska DHHS equity reports, UNL research, and published disparities data.
-# Note: criminal_justice reflects system contact (higher = over-representation, not benefit)
+# Race x domain per-capita spending multipliers (relative to statewide avg = 1.0).
+#
+# NOT derived from a specific cited dataset or report -- checked during the
+# Budget page sourcing-accuracy audit. "Based on Nebraska DHHS equity reports,
+# UNL research, and published disparities data" was the previous comment here;
+# it named no specific report, and no calculation from any such report produces
+# these exact values. Real, Nebraska-specific disparity research does exist (the
+# DHHS Office of Health Disparities and Health Equity's Health Disparities Report
+# Card and Minority Health Initiative Annual Report for health; UNO's "Racial and
+# Ethnic Disparity in Nebraska's Criminal Justice System" and Nebraska Department
+# of Correctional Services data, as cited by The Sentencing Project, for criminal
+# justice -- e.g. Black Nebraskans imprisoned at roughly 10x the rate of white
+# Nebraskans, Latino Nebraskans at over 2x), but those measure health outcomes and
+# criminal-justice system contact, not per-capita government SPENDING by race --
+# no Nebraska agency publishes budget dollars allocated by recipient race, because
+# spending isn't tracked that way. Converting an outcome-disparity ratio into a
+# spending-disparity ratio would need its own disclosed methodology this script
+# does not have. These multipliers remain an internally authored illustration of
+# plausible relative direction and rough magnitude, not a value traceable to any
+# specific external source -- the page now says so directly instead of citing
+# DHHS for them. criminal_justice reflects system contact (higher = over-
+# representation, not benefit).
 RACE_DOMAIN_MULTIPLIERS = {
     "health": {
         "white": 1.08, "black": 0.84, "hispanic": 0.72, "aian": 0.91,
@@ -126,13 +142,18 @@ RACE_DOMAIN_MULTIPLIERS = {
 
 
 def build_appropriations() -> list[dict]:
+    # Not rendered anywhere on the Budget page currently (the "Budget vs. Actual"
+    # view that would have shown these was removed on 2026-12-17 since only the
+    # FY2024 baseline is real), but the figures still live in the data file, so
+    # the same undisclosed-jitter fix applies here too: no random.uniform() noise
+    # on top of the deterministic growth/variance model.
     records = []
     for fy in FISCAL_YEARS:
         gf = GROWTH_BY_FY[fy]
         for domain, base in DOMAIN_BASE_2024.items():
-            appropriated = round(base * gf * random.uniform(0.98, 1.02), 0)
+            appropriated = round(base * gf, 0)
             variance = ACTUAL_VARIANCE.get(domain, 0.0)
-            actual = round(appropriated * (1 + variance + random.uniform(-0.005, 0.005)), 0)
+            actual = round(appropriated * (1 + variance), 0)
             records.append({
                 "geo_fips": "31",
                 "geo_name": "Nebraska",
@@ -157,8 +178,15 @@ def build_equity_estimates() -> list[dict]:
             multipliers = RACE_DOMAIN_MULTIPLIERS.get(domain, {})
             for race, share in RACE_POP_SHARE.items():
                 mult = multipliers.get(race, 1.0)
-                # Per-capita spending estimate for this race × domain
-                per_capita = round(avg_per_capita * mult * random.uniform(0.98, 1.02), 2)
+                # Per-capita spending estimate for this race x domain. No random
+                # jitter: a +/-2% random.uniform() factor was applied here previously,
+                # meaning every published figure included invented noise never
+                # disclosed to the page's readers. Found and removed during the
+                # Budget page sourcing-accuracy audit -- the deterministic
+                # avg_per_capita * mult value IS the model's actual estimate; adding
+                # unexplained randomness on top of it didn't make it more realistic,
+                # only less reproducible.
+                per_capita = round(avg_per_capita * mult, 2)
                 estimates.append({
                     "race": race,
                     "domain": domain,
@@ -185,12 +213,18 @@ def main():
                 "unsourced 'typical' over/under-spend assumption (ACTUAL_VARIANCE) applied identically to "
                 "every year, not a measured value per year. 'synthesized from published budget documents' "
                 "was the previous wording here and overstated how directly these figures trace to a real "
-                "source; corrected during the Budget page audit. Equity estimates are model-based "
-                "approximations using published disparity research, not direct program-by-race "
-                "expenditure records."
+                "source; corrected during the Budget page audit. Race population shares (RACE_POP_SHARE) "
+                "are the real 2020 Decennial Census Nebraska race/ethnicity breakdown. The race x domain "
+                "per-capita multipliers (RACE_DOMAIN_MULTIPLIERS) are NOT derived from a specific cited "
+                "dataset or report -- a prior comment claiming a 'Nebraska DHHS equity reports, UNL research, "
+                "and published disparities data' basis named no specific source and was corrected during the "
+                "Budget page sourcing-accuracy audit; see RACE_DOMAIN_MULTIPLIERS's own comment for what real "
+                "Nebraska disparity research exists and why it wasn't used to calculate these exact values. "
+                "No random jitter is applied to per_capita_usd (a +/-2% random.uniform() factor was found "
+                "applied here, undisclosed on the page, and removed in the same audit)."
             ),
             "vintage": "FY2015-FY2024",
-            "generated": "2026-12-12",
+            "generated": "2026-12-18",
         },
         "appropriations": appropriations,
         "equity_estimates": equity_estimates,

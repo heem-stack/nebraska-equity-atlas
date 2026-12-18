@@ -1069,7 +1069,7 @@ export default function BudgetClient() {
             <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
               Equity gap = highest ÷ lowest per-capita spending across all 9 racial groups. Rank is by equity gap only; total investment is shown for context, not factored into rank.
               Criminal Justice RR &gt; 1 indicates over-representation in system costs, not higher benefit.
-              Estimates from Nebraska DHHS and published disparity research.
+              Population shares are the 2020 Decennial Census; the relative per-race multiplier behind each estimate is an internally modeled approximation, not drawn from a specific published source — see Glossary &amp; methodology above.
             </p>
           </section>
 
@@ -1175,7 +1175,7 @@ export default function BudgetClient() {
               </div>
               <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 8 }}>
                 Darker = higher per-capita allocation. Gap = max ÷ min per-capita across all 9 groups per domain.
-                Source: Nebraska DHHS and ACS 5-year population estimates. Criminal Justice reflects system costs, not benefit.
+                Population denominator: 2020 Decennial Census. Per-race relative estimates are internally modeled, not from a specific published source — see Glossary &amp; methodology. Criminal Justice reflects system costs, not benefit.
               </p>
             </section>
           )}
@@ -1272,8 +1272,16 @@ export default function BudgetClient() {
             <div>
               <strong style={{ color: '#92400e', fontSize: '0.875rem' }}>About equity estimates:</strong>
               <span style={{ fontSize: '0.85rem', color: '#78350f', marginLeft: '0.4rem' }}>
-                These are model-based approximations derived from published disparity research and Nebraska DHHS data,
-                not direct program-by-race expenditure records. Population denominators use ACS 5-year estimates.
+                These are a model, not direct program-by-race expenditure records — no Nebraska agency publishes
+                budget dollars allocated by recipient race. What IS real: each domain&rsquo;s total FY2024 budget
+                (Nebraska Legislature Biennial Budget / NASBO State Expenditure Report) and the population shares
+                used to split it by race (2020 Decennial Census). What is modeled, not sourced to a specific report:
+                the relative per-race, per-domain multiplier that turns one statewide average into 9 different
+                figures, and (for years before FY2024) the year-over-year growth rate used to back-extrapolate the
+                budget total. For real, Nebraska-specific measured disparity data — a different quantity (outcomes
+                and system contact, not spending), but the closest genuine research to what this model is
+                approximating — see the <a href="https://dhhs.ne.gov/Pages/HDHE-Reports.aspx" target="_blank" rel="noopener noreferrer">DHHS Office of Health Disparities and Health Equity&rsquo;s reports</a> for
+                health and <a href="https://www.unomaha.edu/news/2020/11/img/full-report---racial-and-ethnic-disparity-in-nebraskas-criminal-justice-system.pdf" target="_blank" rel="noopener noreferrer">UNO&rsquo;s racial and ethnic disparity report on Nebraska&rsquo;s criminal justice system</a> for criminal justice.
                 Criminal justice Rate Ratios &gt; 1.0 indicate <em>over-representation in system costs</em>, not higher benefit received.
                 Figures should be interpreted as estimates with uncertainty; consult source agencies for official expenditure data.
               </span>
@@ -1363,7 +1371,7 @@ export default function BudgetClient() {
                 </LineChart>
               </ResponsiveContainer>
               <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 8 }}>
-                Source: Nebraska DHHS equity estimates + ACS 5-year population data.
+                Population: 2020 Decennial Census. Per-race estimates are internally modeled, not from a specific published source — see Glossary &amp; methodology.
                 Estimates for smaller racial groups carry higher uncertainty. Criminal Justice RR reflects system cost distribution, not benefit.
               </p>
             </section>
