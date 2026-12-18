@@ -2874,7 +2874,29 @@ export default function ResultsClient({
           const src = r._source ?? '';
           if (!bySource.has(src)) bySource.set(src, r); // first row seen per source wins (same-source dup behavior, unchanged)
         }
-        if (bySource.size === 1) { pooled.push(bucket[0]); continue; } // same-file duplicate: unchanged
+        if (bySource.size === 1) {
+          // 2026-12-18 (pipeline-audit's grade-level restore, commit 1f081fa): geo_indicators_
+          // demographics_part2/3.json's nea_demographics_enrollment_2025 rows that collide here
+          // are no longer a data-quality duplicate -- grade_code (PK/K/01-12) is now a real field
+          // that was previously dropped at export time (see Round 8's root-cause writeup), so a
+          // same-building/year/race/measure bucket of 2+ rows here means "N real grades' worth of
+          // enrollment at this one building," not "the same fact repeated." Each value is a raw,
+          // summable headcount (confirmed against the restored data: CEDAR CATHOLIC HIGH SCHOOL's
+          // White Female grades 07-12 are 10,10,6,13,6,12, summing to the building's real total),
+          // so summing them reconstructs the building-level total the old district-level number
+          // was approximating -- first-seen-wins would otherwise silently show just one arbitrary
+          // grade's count instead. Every OTHER same-file duplicate (the separate, still-open
+          // within-file-duplicate problem for every other indicator) keeps the exact prior
+          // behavior: first-seen silently wins, unchanged.
+          if (bucket[0].indicator_id === 'nea_demographics_enrollment_2025') {
+            const vals = bucket.map(r => r.value).filter((v): v is number => v != null);
+            const summed = vals.length > 0 ? vals.reduce((a, b) => a + b, 0) : null;
+            pooled.push({ ...bucket[0], value: summed });
+          } else {
+            pooled.push(bucket[0]);
+          }
+          continue;
+        }
         // Genuine cross-file collision: keep the default (first-encountered) row as the displayed
         // value, but also retain every alternate source's full row (not just its name) so the
         // selector below can actually swap in a different source's value, not just relabel the
