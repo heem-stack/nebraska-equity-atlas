@@ -620,7 +620,10 @@ export default function LegislationClient({
         {(search || domainFilter.length > 0 || chamberFilter.length > 0) && (
           <button
             type="button"
-            onClick={() => { setSearch(''); setDomainFilter([]); setChamberFilter([]); setStatusTab(''); }}
+            // "Clear filters" reset search/domain/chamber/status but never the equity-only
+            // toggle -- confirmed live: toggle it on, apply any filter, click Clear filters,
+            // and `aria-pressed` on the toggle stays "true" while everything else resets.
+            onClick={() => { setSearch(''); setDomainFilter([]); setChamberFilter([]); setStatusTab(''); setEquityOnly(false); }}
             className="legislation-clear-btn"
           >
             Clear filters
