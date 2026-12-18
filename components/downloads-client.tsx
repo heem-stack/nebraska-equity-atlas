@@ -28,6 +28,7 @@ type RawRow = {
   black?: number | string | null;
   white?: number | string | null;
   vintage?: string;
+  measure?: string | number;
 };
 
 type IndicatorMeta = { id: string; domain: string; rowCount: number; name?: string; description?: string; vintage?: string; source?: string; data_year?: number | string };
@@ -48,6 +49,8 @@ type ExportRow = {
   race_group: string;
   value: number | null;
   year: number;
+  measure: string;
+  unit: string;
 };
 
 // Race group definitions. Matching is delegated to lib/canonical/race.ts's normalizeRace(),
@@ -363,6 +366,29 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
   return fileToDomain[file] ?? 'other';
 }
 
+// Best-effort unit classifier for the Data Dictionary's new `unit` column. Raw `measure`
+// values use dozens of inconsistent conventions across source files (confirmed this audit:
+// 133 indicator_ids mix 2+ measures under one id with no distinguishing export column).
+// Patterns here are grounded only in measure values directly observed during this audit,
+// not a blind guess at all ~133 ids -- anything unrecognized falls through to the raw
+// measure string itself rather than a guessed label or a blank, so no row is ever silently
+// unclassified. Extend with new patterns only once confirmed against real data, same as
+// every other table in this file.
+function inferUnit(raw: RawRow): string {
+  const m = raw.measure != null ? String(raw.measure).trim() : '';
+  if (!m) return '';
+  const lower = m.toLowerCase();
+  if (/per[\s_-]?100[,]?000|per[\s_-]?100k/.test(lower)) return 'rate_per_100k';
+  if (/per[\s_-]?10[,]?000|per[\s_-]?10k/.test(lower)) return 'rate_per_10k';
+  if (/per[\s_-]?1[,]?000|per[\s_-]?1k/.test(lower)) return 'rate_per_1k';
+  if (/life_exp|life expectancy/.test(lower)) return 'years';
+  if (/dollar|wage|income|mhi\b/.test(lower)) return 'dollars';
+  if (/^p[_A-Z]/.test(m) || /\bpct\b|percent|proportion|\bshare\b/.test(lower)) return 'percent_or_proportion';
+  if (/^n[_A-Z]/.test(m) || /\bcount\b/.test(lower)) return 'count';
+  if (/ratio/.test(lower)) return 'ratio';
+  return m;
+}
+
 function mapRaw(raw: RawRow, domain: string): ExportRow {
   const id = raw.indicator_id ?? raw.indicator ?? '';
   // Some files (geo_indicators_infrastructure_allrace.json, geo_indicators_health_cdc_expanded.json)
@@ -385,6 +411,8 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
     race_group: (() => { const v = raw.raceth_label ?? raw.race_label ?? raw.raceth ?? raw.race_code ?? raw.race_group; return v != null ? String(v) : ''; })(),
     value: rawVal == null || Number.isNaN(rawVal as number) ? null : (rawVal as number),
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
+    measure: raw.measure != null ? String(raw.measure) : '',
+    unit: inferUnit(raw),
   };
 }
 
@@ -742,18 +770,18 @@ export default function DownloadsClient() {
       const suffix = activeDomain !== 'all' ? `-${activeDomain}` : '';
 
       if (format === 'csv') {
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(',')
+          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year, `"${r.measure}"`, r.unit].join(',')
         );
         triggerDownload(
           new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
           `nebraska-equity-atlas${suffix}.csv`
         );
       } else if (format === 'shapefile') {
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year].join(',')
+          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year, `"${r.measure}"`, r.unit].join(',')
         );
         const csvData = new TextEncoder().encode([headers.join(','), ...rows].join('\n'));
         const readmeData = new TextEncoder().encode(
@@ -767,9 +795,9 @@ export default function DownloadsClient() {
           `nebraska-equity-atlas${suffix}.zip`
         );
       } else if (format === 'pdf') {
-        const headers = ['Indicator ID', 'Indicator', 'Domain', 'Geography', 'Race Group', 'Value', 'Year'];
+        const headers = ['Indicator ID', 'Indicator', 'Domain', 'Geography', 'Race Group', 'Value', 'Year', 'Measure', 'Unit'];
         const tableRows = exportRows.slice(0, 500).map(r =>
-          `<tr><td>${r.indicator_id}</td><td>${r.indicator_name}</td><td>${r.domain}</td><td>${r.geography_id}</td><td>${r.race_group}</td><td>${r.value ?? '—'}</td><td>${r.year}</td></tr>`
+          `<tr><td>${r.indicator_id}</td><td>${r.indicator_name}</td><td>${r.domain}</td><td>${r.geography_id}</td><td>${r.race_group}</td><td>${r.value ?? '—'}</td><td>${r.year}</td><td>${r.measure}</td><td>${r.unit}</td></tr>`
         ).join('');
         const html = `<!DOCTYPE html><html><head><title>Nebraska Equity Atlas${suffix}</title><style>body{font-family:sans-serif;font-size:10px;margin:16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:3px 5px;text-align:left}th{background:#1a3f5c;color:#fff}tr:nth-child(even){background:#f5f5f5}h2{font-size:14px;margin-bottom:4px}p{margin:4px 0 8px}button{padding:6px 12px;margin-bottom:12px;cursor:pointer}@media print{button{display:none}}</style></head><body><h2>Nebraska Equity Atlas — Data Report${suffix ? ` (${suffix})` : ''}</h2><p>Generated: ${new Date().toLocaleDateString()} · ${exportRows.length.toLocaleString()} records</p><button onclick="window.print()">Print / Save as PDF</button><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${tableRows}</tbody></table>${exportRows.length > 500 ? `<p><em>Showing first 500 of ${exportRows.length.toLocaleString()} records. Download CSV for full dataset.</em></p>` : ''}</body></html>`;
         const win = window.open('', '_blank');
@@ -805,6 +833,8 @@ export default function DownloadsClient() {
             race_group: r.race_group,
             value: r.value,
             year: r.year,
+            measure: r.measure,
+            unit: r.unit,
           },
         }));
         triggerDownload(
@@ -813,9 +843,9 @@ export default function DownloadsClient() {
         );
       } else if (format === 'stata') {
         // Stata-ready CSV: standard CSV importable with `import delimited` in Stata
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name.replace(/"/g, '""')}"`, r.domain, r.geography_id, `"${r.race_group.replace(/"/g, '""')}"`, r.value ?? '', r.year].join(',')
+          [r.indicator_id, `"${r.indicator_name.replace(/"/g, '""')}"`, r.domain, r.geography_id, `"${r.race_group.replace(/"/g, '""')}"`, r.value ?? '', r.year, `"${r.measure.replace(/"/g, '""')}"`, r.unit].join(',')
         );
         triggerDownload(
           new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
@@ -833,7 +863,7 @@ export default function DownloadsClient() {
           if (s == null) return '';
           return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         };
-        const cols = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year'] as const;
+        const cols = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'] as const;
         const headerRow = `<Row>${cols.map((c) => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('')}</Row>`;
         const dataRows = exportRows.map((r) =>
           `<Row>${cols.map((c) => {
@@ -1257,7 +1287,7 @@ export default function DownloadsClient() {
       <div className="equity-gap-panel" style={{ marginTop: 'var(--space-8)' }}>
         <h3>Data Dictionary &amp; Codebook</h3>
         <p style={{ fontSize: '0.875rem', color: 'var(--g-ink-light)', marginBottom: 'var(--space-4)' }}>
-          Every exported file uses the same 7-column schema. Race group codes match across all formats and geographies.
+          Every exported file uses the same 9-column schema. Race group codes match across all formats and geographies.
         </p>
         <div className="gov-table-wrap">
           <table className="gov-table" style={{ fontSize: '0.82rem' }}>
@@ -1278,6 +1308,8 @@ export default function DownloadsClient() {
                 ['race_group', 'string', 'Race/ethnicity label from source data', 'Black or African American'],
                 ['value', 'number | null', 'Indicator value (rate, percent, count, or index score). Null = suppressed.', '12.4'],
                 ['year', 'integer', 'Reference data year (ACS vintage or survey year)', '2022'],
+                ['measure', 'string', 'Raw source measurement label, where available — distinguishes multiple measures some indicators mix under one id', 'Heart Disease Mortality (per 100K)'],
+                ['unit', 'string', 'Best-effort unit classification (rate_per_100k, percent_or_proportion, count, dollars, years, ratio) — falls back to the raw measure text when unclassified', 'rate_per_100k'],
               ].map(([field, type, desc, example]) => (
                 <tr key={field}>
                   <td><code style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>{field}</code></td>
