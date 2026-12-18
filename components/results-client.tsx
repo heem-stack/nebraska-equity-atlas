@@ -2612,11 +2612,17 @@ function DisparityMetricsPanel({
   // Collapse the year dimension: group by the same normalization used for fetch-level dedup
   // (metricKey + measure) plus race -- NOT by displayLabel text, to avoid the alias/mislabeling
   // bug class already found and fixed twice this session (DEM001-005, workforce/economics).
+  // `domain` is part of the key for the same reason the LOC-6 fetch-level dedup key includes it
+  // (see the BUG comment above, found 2026-12-17): geo_city_data.json carries both
+  // indicator_id "poverty_rate"/social_justice and "acs5_2022.poverty_rate"/economics as two
+  // genuinely distinct ACS poverty estimates with no `measure` field to tell them apart --
+  // metricKey() strips the "acs5_2022." prefix, so without `domain` in the key this grouping
+  // step would silently re-merge the two indicators that fetch already keeps apart.
   type MetricGroup = { key: string; race: string; latest: Candidate; history: Candidate[] };
   const collapsedMetrics: MetricGroup[] = useMemo(() => {
     const groups = new Map<string, Candidate[]>();
     for (const c of allMetrics) {
-      const k = `${metricKey(c.row.indicator_id)}|||${c.row.measure}|||${c.race}`;
+      const k = `${metricKey(c.row.indicator_id)}|||${c.row.measure}|||${c.row.domain}|||${c.race}`;
       const arr = groups.get(k);
       if (arr) arr.push(c); else groups.set(k, [c]);
     }
