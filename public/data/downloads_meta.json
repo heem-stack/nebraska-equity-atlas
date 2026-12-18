@@ -1205,8 +1205,8 @@
     {
       "id": "DEM001",
       "domain": "demographics",
-      "name": "Total Population by Race",
-      "description": "Total Population by Race — 2019-2023",
+      "name": "Population Share by Race",
+      "description": "Population Share by Race — 2019-2023",
       "vintage": "2019-2023",
       "source": "U.S. Census Bureau ACS",
       "rowCount": 658
@@ -1214,8 +1214,8 @@
     {
       "id": "DEM002",
       "domain": "demographics",
-      "name": "Population by Age Group",
-      "description": "Population by Age Group — 2019-2023",
+      "name": "Population Growth, 2010-2020",
+      "description": "Population Growth, 2010-2020 — 2019-2023",
       "vintage": "2019-2023",
       "source": "U.S. Census Bureau ACS",
       "rowCount": 596
@@ -1223,8 +1223,8 @@
     {
       "id": "DEM003",
       "domain": "demographics",
-      "name": "Foreign-Born Population",
-      "description": "Foreign-Born Population — ACS 5-Year 2011-2024 (annual, state+county)",
+      "name": "Median Age by Race",
+      "description": "Median Age by Race — ACS 5-Year 2011-2024 (annual, state+county)",
       "vintage": "ACS 5-Year 2011-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
       "rowCount": 9028
@@ -1232,8 +1232,8 @@
     {
       "id": "DEM004",
       "domain": "demographics",
-      "name": "Limited English Proficiency",
-      "description": "Limited English Proficiency — 2019-2023",
+      "name": "Foreign-Born Rate by Race",
+      "description": "Foreign-Born Rate by Race — 2019-2023",
       "vintage": "2019-2023",
       "source": "U.S. Census Bureau ACS",
       "rowCount": 545
@@ -1241,8 +1241,8 @@
     {
       "id": "DEM005",
       "domain": "demographics",
-      "name": "Households with Children",
-      "description": "Households with Children — 2019-2023",
+      "name": "Linguistic Isolation by Race",
+      "description": "Linguistic Isolation by Race — 2019-2023",
       "vintage": "2019-2023",
       "source": "U.S. Census Bureau ACS",
       "rowCount": 544

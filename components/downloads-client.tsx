@@ -716,6 +716,20 @@ export default function DownloadsClient() {
       const catalogIds = new Set(filtered.map(i => `${i.domain}|${i.id}`));
       exportRows = exportRows.filter(r => catalogIds.has(`${r.domain}|${r.indicator_id}`));
 
+      // BUG (found 2026-12-18): indicator_name above was always formatLabel(id) from mapRaw(),
+      // which only reformats a dotted or underscored id -- a bare short code like "DEM003",
+      // "WF008", or "SS001" has neither, so formatLabel() returns it unchanged. The on-screen
+      // table shows the correct name (reads ind.name straight from the catalog), but every one
+      // of this round's newly-backfilled short-code indicators exported with the literal raw
+      // code in the indicator_name column instead. Every row here has already survived the
+      // catalogIds filter above, so a matching catalog entry (and its real name) is guaranteed
+      // to exist; overwrite with it instead of re-deriving a label from the id.
+      const catalogNames = new Map(filtered.map(i => [`${i.domain}|${i.id}`, i.name]));
+      exportRows = exportRows.map(r => {
+        const realName = catalogNames.get(`${r.domain}|${r.indicator_id}`);
+        return realName ? { ...r, indicator_name: realName } : r;
+      });
+
       // D1: filter by selected race groups
       const allRacesSelected = selectedRaces.length === RACE_GROUPS.length;
       if (!allRacesSelected && selectedRaces.length > 0) {

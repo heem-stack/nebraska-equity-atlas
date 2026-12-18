@@ -37,12 +37,16 @@ function barColor(score: number): string {
   return '#1a4480';                 // near parity → navy
 }
 
+// Verified against each indicator's own `indicator`/`indicator_label` field in
+// geo_indicators_demographics_canonical.json (not a per-race guess -- every DEM-code row
+// already breaks out by all 7 races, so a race-specific label like "Black Population Share"
+// can't be correct for a single DEM-code regardless of which code it's attached to).
 const DEM_LABELS: Record<string, string> = {
-  DEM001: 'White Population Share',
-  DEM002: 'Black Population Share',
-  DEM003: 'Hispanic Population Share',
-  DEM004: 'Asian Population Share',
-  DEM005: 'AIAN Population Share',
+  DEM001: 'Population Share by Race',
+  DEM002: 'Population Growth, 2010-2020',
+  DEM003: 'Median Age by Race',
+  DEM004: 'Foreign-Born Rate by Race',
+  DEM005: 'Linguistic Isolation by Race',
 };
 
 function cleanIndicatorId(id: string): string {

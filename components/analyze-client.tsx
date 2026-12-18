@@ -437,27 +437,31 @@ const INDICATOR_LABELS: Record<string, string> = {
   'gifted_talented': 'Gifted & Talented Program Enrollment Rate (%)',
   'dual_enrollment': 'Dual Enrollment Rate (%)',
   'sat_act': 'SAT/ACT Participation Rate (%)',
-  // Demographics NDE shortcodes (opaque codes ? labeled by domain + sequence)
-  'DEM001': 'Demographics Rate 1 — NDE',
-  'DEM002': 'Demographics Rate 2 — NDE (% Change)',
-  'DEM003': 'Demographics Rate 3 — NDE',
-  'DEM004': 'Demographics Rate 4 — NDE',
-  'DEM005': 'Demographics Rate 5 — NDE',
-  // Social Services NDE shortcodes
-  'SS001': 'Social Services Rate 1 — NDE',
-  'SS002': 'Social Services Rate 2 — NDE',
-  'SS003': 'Social Services Rate 3 — NDE',
-  'SS005': 'Social Services Rate 5 — NDE',
-  'SS006': 'Social Services Rate 6 — NDE',
-  // Workforce NDE shortcodes
-  'WF001': 'Workforce Rate 1 — NDE',
-  'WF002': 'Workforce Rate 2 — NDE',
-  'WF003': 'Workforce Rate 3 — NDE',
-  'WF004': 'Workforce Rate 4 — NDE',
-  'WF005': 'Workforce Rate 5 — NDE',
-  'WF006': 'Workforce Rate 6 — NDE',
-  'WF007': 'Workforce Rate 7 — NDE',
-  'WF008': 'Workforce Rate 8 — NDE',
+  // Demographics shortcodes -- real names confirmed against each code's own `indicator`
+  // field in geo_indicators_demographics_canonical.json (not a guess; cv('DEM002') etc.
+  // below are already used as popGrowth/foreignBorn/lingIso, confirming these meanings).
+  'DEM001': 'Population Share by Race',
+  'DEM002': 'Population Growth, 2010-2020',
+  'DEM003': 'Median Age by Race',
+  'DEM004': 'Foreign-Born Rate by Race',
+  'DEM005': 'Linguistic Isolation by Race',
+  // Social Services shortcodes -- real names from downloads_meta.json's catalog, confirmed
+  // against each code's own `indicator` field in geo_indicators_social_services_allrace.json.
+  'SS001': 'Poverty Rate by Race',
+  'SS002': 'Child Poverty Rate by Race',
+  'SS003': 'SNAP Participation Rate by Race',
+  'SS005': 'Housing Instability (Renter Share) by Race',
+  'SS006': 'Disability Rate by Race',
+  // Workforce shortcodes -- real names from downloads_meta.json's catalog, confirmed against
+  // each code's own `indicator` field in geo_indicators_workforce_allrace.json.
+  'WF001': 'Unemployment Rate',
+  'WF002': 'Employment-Population Ratio',
+  'WF003': 'Labor Force Participation Rate',
+  'WF004': 'Median Earnings (Full-Time Workers)',
+  'WF005': 'Poverty Rate',
+  'WF006': 'Occupation Segregation Index',
+  'WF007': 'Blue-Collar Occupation Concentration',
+  'WF008': 'Wage Gap (Relative to White Median)',
 };
 
 export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, defaultDomain = 'all' }: Props) {
