@@ -1,5 +1,5 @@
 {
-  "totalRows": 581726,
+  "totalRows": 590280,
   "totalIndicators": 619,
   "totalDomains": 18,
   "domainBreakdown": {
@@ -7,7 +7,7 @@
     "economics": 100064,
     "education": 26358,
     "housing": 10732,
-    "demographics": 162963,
+    "demographics": 171517,
     "social_justice": 449,
     "health": 14274,
     "civic": 633,
@@ -1224,10 +1224,10 @@
       "id": "DEM003",
       "domain": "demographics",
       "name": "Foreign-Born Population",
-      "description": "Foreign-Born Population — 2019-2023",
-      "vintage": "2019-2023",
+      "description": "Foreign-Born Population — ACS 5-Year 2011-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2011-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 474
+      "rowCount": 9028
     },
     {
       "id": "DEM004",
