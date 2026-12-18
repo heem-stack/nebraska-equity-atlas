@@ -5,6 +5,7 @@ import {
   useMemo,
   useCallback,
   useEffect,
+  Fragment,
   type CSSProperties,
 } from 'react';
 import { AlertTriangle } from 'lucide-react';
@@ -2459,6 +2460,69 @@ function normalCDF(z: number): number {
   return z >= 0 ? p : 1 - p;
 }
 
+/** 2026-12-18: inline trendline for a single (indicator, race) group's history across years,
+ *  shown when DisparityMetricsPanel's new "N yrs" badge is expanded. Plots Rate Ratio (the same
+ *  headline number already shown in every collapsed row) across years -- not the raw indicator
+ *  value, since RR is what's directly comparable to the rest of the table's own columns.
+ *  `recharts` is already a project dependency (used identically in budget-client.tsx/
+ *  analyze-client.tsx/forecasting-client.tsx's own trend panels) -- dynamically imported here,
+ *  same lazy-load discipline this file already applies to MapLibre, so pages that never expand a
+ *  trendline pay zero extra JS cost. */
+function MetricTrend({ history }: { history: Array<{ row: { year: number }; rr: number }> }) {
+  type RechartsModule = typeof import('recharts');
+  const [Recharts, setRecharts] = useState<RechartsModule | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    import('recharts').then(mod => { if (!cancelled) setRecharts(mod); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const data = history.map(c => ({ year: c.row.year, rateRatio: Number(c.rr.toFixed(3)) }));
+
+  return (
+    <div style={{ paddingTop: '0.75rem' }}>
+      <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+        <div style={{ flex: '1 1 260px', minWidth: '220px' }}>
+          {!Recharts || data.length < 2 ? (
+            <div style={{ fontSize: '0.75rem', color: '#565C65', padding: '1.5rem 0' }}>
+              {data.length < 2 ? 'Not enough years for a trendline.' : 'Loading trend…'}
+            </div>
+          ) : (
+            <Recharts.ResponsiveContainer width="100%" height={140}>
+              <Recharts.LineChart data={data} margin={{ left: 4, right: 16, top: 8, bottom: 4 }}>
+                <Recharts.CartesianGrid strokeDasharray="3 3" stroke="#DFE1E2" />
+                <Recharts.XAxis dataKey="year" tick={{ fontSize: 11 }} />
+                <Recharts.YAxis tick={{ fontSize: 11 }} width={36} />
+                <Recharts.Tooltip formatter={(v: number) => [`${v.toFixed(2)}×`, 'Rate Ratio']} labelFormatter={(y) => `Year ${y}`} />
+                <Recharts.Line type="monotone" dataKey="rateRatio" stroke="#162E51" strokeWidth={2} dot={{ r: 3 }} />
+              </Recharts.LineChart>
+            </Recharts.ResponsiveContainer>
+          )}
+        </div>
+        {/* Accessible, always-present fallback: a plain mini-table of the same data the chart
+            shows, for screen readers and the single-extra-point case where a line chart isn't
+            meaningful. */}
+        <table style={{ fontSize: '0.75rem', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr>
+              <th style={{ textAlign: 'left', padding: '0.125rem 0.75rem 0.125rem 0', color: '#565C65', fontWeight: 600 }}>Year</th>
+              <th style={{ textAlign: 'right', padding: '0.125rem 0', color: '#565C65', fontWeight: 600 }}>Rate Ratio</th>
+            </tr>
+          </thead>
+          <tbody>
+            {history.map(c => (
+              <tr key={c.row.year}>
+                <td style={{ padding: '0.125rem 0.75rem 0.125rem 0', fontVariantNumeric: 'tabular-nums' }}>{c.row.year}</td>
+                <td style={{ padding: '0.125rem 0', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{c.rr.toFixed(2)}×</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 /** R6: DisparityMetricsPanel — Full all-race disparity metrics table.
  *  Shows RR, RD, PAR% for all 7 non-reference races vs NE State Average ('all').
  *  Also applies BH-FDR correction at q=0.05 and highlights significant disparities.
@@ -2475,6 +2539,16 @@ function DisparityMetricsPanel({
 }) {
   type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number; bhSig: boolean };
   const [showAll, setShowAll] = useState(false);
+  // 2026-12-18 (user-requested redesign): this panel used to show one row per
+  // (indicator, race, YEAR) -- the same real indicator (e.g. "Poverty Rate") repeated once per
+  // ACS/decennial vintage it has data for, scattered across the list by raw RR magnitude with no
+  // visual grouping. Collapsing year into the group key below so each (indicator, race) pair is
+  // one row showing its most recent year's figures (the only statistically defensible single
+  // "current" value across non-comparable vintages -- never an average), with every year's data
+  // preserved in `history` for the expandable trendline. BH-FDR significance below is still
+  // computed across the full un-collapsed year-level set, since the correction benefits from
+  // every real data point, not just the latest one per group.
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const { allMetrics, sigSet } = useMemo(() => {
     const SE_DEFAULT = 0.3;
@@ -2535,6 +2609,32 @@ function DisparityMetricsPanel({
     return { allMetrics: deduped, sigSet: sigKeys };
   }, [pRows]);
 
+  // Collapse the year dimension: group by the same normalization used for fetch-level dedup
+  // (metricKey + measure) plus race -- NOT by displayLabel text, to avoid the alias/mislabeling
+  // bug class already found and fixed twice this session (DEM001-005, workforce/economics).
+  type MetricGroup = { key: string; race: string; latest: Candidate; history: Candidate[] };
+  const collapsedMetrics: MetricGroup[] = useMemo(() => {
+    const groups = new Map<string, Candidate[]>();
+    for (const c of allMetrics) {
+      const k = `${metricKey(c.row.indicator_id)}|||${c.row.measure}|||${c.race}`;
+      const arr = groups.get(k);
+      if (arr) arr.push(c); else groups.set(k, [c]);
+    }
+    const out: MetricGroup[] = [];
+    for (const [key, candidates] of groups) {
+      const history = candidates.slice().sort((a, b) => a.row.year - b.row.year);
+      out.push({ key, race: history[history.length - 1].race, latest: history[history.length - 1], history });
+    }
+    // Same ordering principle as before: significant first, then worst RR magnitude -- now
+    // evaluated on each group's latest (displayed) value, so the sort order always matches what's
+    // actually shown.
+    out.sort((a, b) => {
+      if (a.latest.bhSig !== b.latest.bhSig) return a.latest.bhSig ? -1 : 1;
+      return Math.abs(Math.log(b.latest.rr)) - Math.abs(Math.log(a.latest.rr));
+    });
+    return out;
+  }, [allMetrics]);
+
   if (allMetrics.length === 0) return null;
 
   const RACE_LABELS: Record<string, string> = {
@@ -2544,7 +2644,7 @@ function DisparityMetricsPanel({
   };
 
   const sigCount = sigSet.size;
-  const displayMetrics = showAll ? allMetrics : allMetrics.slice(0, 20);
+  const displayMetrics = showAll ? collapsedMetrics : collapsedMetrics.slice(0, 20);
 
   return (
     <div
@@ -2568,7 +2668,8 @@ function DisparityMetricsPanel({
         <span>Disparity Metrics — All Race Groups vs NE State Average</span>
         <span style={{ fontSize: '0.75rem', fontWeight: 400, opacity: 0.9 }}>
           {sigCount > 0 ? `${sigCount} BH-FDR significant (q=0.05) · ` : ''}
-          {allMetrics.length} race × indicator pair{allMetrics.length !== 1 ? 's' : ''}
+          {collapsedMetrics.length} race × indicator pair{collapsedMetrics.length !== 1 ? 's' : ''}
+          {allMetrics.length > collapsedMetrics.length ? ` (${allMetrics.length} data points across years)` : ''}
         </span>
       </div>
       <div style={{ overflowX: 'auto' }}>
@@ -2589,7 +2690,9 @@ function DisparityMetricsPanel({
             </tr>
           </thead>
           <tbody>
-            {displayMetrics.map(({ row, race, rr, rateDiff, bhSig }, i) => {
+            {displayMetrics.map((group, i) => {
+              const { race, latest, history } = group;
+              const { row, rr, rateDiff, bhSig } = latest;
               // 2026-12-16: genuine Levin's PAR%, direction-adjusted — `rr` here is always
               // race/ref regardless of indicator direction (correct for the symmetric p-value
               // math above, via |ln(rr)|), but PAR% is NOT symmetric under rr -> 1/rr, so a
@@ -2617,14 +2720,15 @@ function DisparityMetricsPanel({
               const ciStr = `${ciLo.toFixed(2)}–${ciHi.toFixed(2)}`;
               const gapTier: PivotRow['gapTier'] =
                 rr > 2.0 ? 'critical' : rr >= 1.5 ? 'moderate' : rr >= 0.9 ? 'low' : 'inverse';
+              const isExpanded = expandedKey === group.key;
               return (
+                <Fragment key={group.key}>
                 <tr
-                  key={`${row.key}|||${race}`}
                   style={{
                     backgroundColor: bhSig
                       ? (i % 2 === 0 ? '#FFF0F0' : '#FFE8E8')
                       : (i % 2 === 0 ? '#FFFFFF' : '#F9F9F9'),
-                    borderBottom: '1px solid #DFE1E2',
+                    borderBottom: isExpanded ? 'none' : '1px solid #DFE1E2',
                   }}
                 >
                   <td style={{ padding: '0.5rem 1rem' }}>
@@ -2634,11 +2738,39 @@ function DisparityMetricsPanel({
                         no way to tell them apart here, unlike the main pivot table below, which
                         already shows year under the indicator name. User-reported confusion
                         between "Median Household Income" (2022) and "Median Household Income by
-                        Race" (2023) on the same ZIP page — both real, not a duplicate-id bug. */}
+                        Race" (2023) on the same ZIP page — both real, not a duplicate-id bug.
+                        2026-12-18: this cell is now the "latest" year of a collapsed group --
+                        history.length > 1 means real data exists for more years than just this
+                        one, shown via a clickable trend badge rather than a separate row per
+                        year (the redesign this whole block implements). */}
                     <span style={{ display: 'block', fontSize: '0.6875rem', color: '#565C65' }}>
                       {DOMAIN_LABELS[row.domain] ?? row.domain}
                       {row.year > 0 ? ` · ${row.year}` : ''}
                     </span>
+                    {history.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setExpandedKey(isExpanded ? null : group.key)}
+                        aria-expanded={isExpanded}
+                        style={{
+                          marginTop: '0.25rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem',
+                          padding: '0.0625rem 0.375rem',
+                          border: '1px solid #005EA2',
+                          borderRadius: '99px',
+                          backgroundColor: isExpanded ? '#005EA2' : '#E1F3F8',
+                          color: isExpanded ? '#FFFFFF' : '#005EA2',
+                          fontSize: '0.6875rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="1,12 6,6 9,9 15,2" /></svg>
+                        {history.length} yrs
+                      </button>
+                    )}
                   </td>
                   <td style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap' }}>
                     {race === 'aian' || race === 'nhpi' ? (
@@ -2688,12 +2820,20 @@ function DisparityMetricsPanel({
                     )}
                   </td>
                 </tr>
+                {isExpanded && (
+                  <tr style={{ borderBottom: '1px solid #DFE1E2' }}>
+                    <td colSpan={8} style={{ padding: '0 1rem 0.75rem', backgroundColor: '#F9F9F9' }}>
+                      <MetricTrend history={history} />
+                    </td>
+                  </tr>
+                )}
+                </Fragment>
               );
             })}
           </tbody>
         </table>
       </div>
-      {allMetrics.length > 20 && (
+      {collapsedMetrics.length > 20 && (
         <div style={{ padding: '0.5rem 1rem', borderTop: '1px solid #DFE1E2', textAlign: 'center' }}>
           <button
             type="button"
@@ -2708,7 +2848,7 @@ function DisparityMetricsPanel({
               fontSize: '0.8125rem',
             }}
           >
-            {showAll ? 'Show fewer' : `Show all ${allMetrics.length} pairs`}
+            {showAll ? 'Show fewer' : `Show all ${collapsedMetrics.length} pairs`}
           </button>
         </div>
       )}
