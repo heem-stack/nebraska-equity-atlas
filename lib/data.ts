@@ -101,11 +101,12 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   // own NE-State-Average-equivalent baseline, completely invisible to any race comparison
   // without this entry). Every entry below is an unambiguous respelling/reordering of a group
   // already decided above (confirmed count > 0 for all, several in the thousands) -- not added:
-  // the ~99,000 rows across 20 real sex-combined labels ("White Female", "Black - Male", etc.,
-  // demographics/mortality files), which is a separate, already-flagged design question (do
-  // these belong in a race-only comparison at all, and if so as which race?), and a handful of
-  // single-digit-row genuinely ambiguous or new categories (e.g. "Asian/P.I.", "Middle Eastern
-  // or North African", "Minority") that need a real decision, not a guess.
+  // a handful of single-digit-row genuinely ambiguous or new categories (e.g. "Asian/P.I.",
+  // "Middle Eastern or North African", "Minority") that still need a real decision, not a guess.
+  // The ~98,500 rows across 18 real sex-combined labels ("White Female", "Black - Male", etc.)
+  // mentioned here previously are now handled below -- the user decided (2026-12-17, after
+  // downloads-audit flagged a 97,818-row indicator unreachable under any specific race filter)
+  // to map each to its race only, dropping the sex dimension.
   'all students': 'all',
   'overall': 'all',
   'white nh': 'white',
@@ -162,6 +163,38 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   'non-hispanic and multiple race': 'multiracial',
   'hispanic, any race': 'hispanic',
   'not recorded': 'other',
+
+  // 2026-12-17: the sex-combined labels this file's own comment above used to defer -- confirmed
+  // by scanning every raceth_label/race_label/race_group value in every wired public/data/*.json
+  // file for a "female"/"male" word: 14 "<Race> <Sex>" rows in geo_indicators_demographics_part1/
+  // 2/3.json (nea_demographics_enrollment_2025, 97,818 rows -- the single largest indicator in
+  // the catalog) and 4 "<Race> - <Sex>" rows in geo_indicators_health_nchs_mortality.json (744
+  // rows), 98,562 total. Per the user's decision, mapped to race only; a "White Female" row and a
+  // "White Male" row both become plain "White" with no deduplication between them, so a caller
+  // summing "White" rows for one geography/year on these two indicators will double-count
+  // (once per sex), not undercount -- same caveat as lib/canonical/race.ts's copy of this fix.
+  'white female': 'white',
+  'white male': 'white',
+  'black female': 'black',
+  'black male': 'black',
+  'hispanic female': 'hispanic',
+  'hispanic male': 'hispanic',
+  'asian female': 'asian',
+  'asian male': 'asian',
+  'aian female': 'aian',
+  'aian male': 'aian',
+  'nhpi female': 'nhpi',
+  'nhpi male': 'nhpi',
+  'multiracial female': 'multiracial',
+  'multiracial male': 'multiracial',
+  'black - female': 'black',
+  'white - female': 'white',
+  'black - male': 'black',
+  'white - male': 'white',
+  // Same mortality file's sex-split "all races" baseline (372 rows) -- not a race at all, same
+  // treatment as 'all students'/'overall' above.
+  'all races - female': 'all',
+  'all races - male': 'all',
 };
 
 export function mapRaceCode(raceCode: string, raceLabel?: string): string {

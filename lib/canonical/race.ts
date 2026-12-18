@@ -127,7 +127,6 @@ const LABEL_MAP: Record<string, CanonicalRace> = {
    * to mean one of the existing CanonicalRace values (not a new judgment call).
    *
    * Deliberately NOT added here (need a human/provenance decision, not a table entry):
-   * sex-combined labels ('Black - Female', 'White Male', etc. — conflate race with sex),
    * 'All Students' (not a race label), 'Minority' (Housing, 27 rows — ambiguous whether it means
    * people_of_color or something narrower), and the bare code '07' (Social Justice, 32 rows —
    * CODE_MAP above only defines 01-06; no codebook reference to confirm what 07 represents).
@@ -218,6 +217,50 @@ const LABEL_MAP: Record<string, CanonicalRace> = {
   'asian/native hawaiian/other pacific islander non-hispanic': 'asian',
   'black/african american non-hispanic': 'black',
   'multiple races, non-hispanic': 'multiracial',
+
+  /**
+   * 2026-12-17: downloads-audit found nea_demographics_enrollment_2025 (97,818 rows — the single
+   * largest indicator in the whole catalog) uses 14 labels that conflate race AND sex ("White
+   * Female", "Black Male", etc.), confirmed to be the ONLY labels in the file (no plain race
+   * label or Total/All row exists anywhere in it). Every one of these rows previously resolved
+   * to race: undefined, which matches no race filter at all — not even "All Races" showed them
+   * under a specific selection, only the allRacesSelected fast-path (which skips the race-match
+   * check entirely) made them visible.
+   *
+   * The user was asked directly (this was the deferred decision the comment above and
+   * downloads-audit's own report both flagged) and chose: map each label to its race only,
+   * dropping the sex dimension, rather than wait on a schema change. This means a "White Female"
+   * row and a "White Male" row both become plain "White" rows with no deduplication between them
+   * — if this indicator is ever shown as a per-geography count rather than a rate, a consumer
+   * that sums "White" rows for one geography/year will double-count (once per sex) rather than
+   * undercount. No other indicator in the catalog uses this label scheme (confirmed: these 14
+   * strings appear nowhere else in any wired file), so this is a self-contained, low-risk change.
+   */
+  'white female': 'white',
+  'white male': 'white',
+  'black female': 'black',
+  'black male': 'black',
+  'hispanic female': 'hispanic',
+  'hispanic male': 'hispanic',
+  'asian female': 'asian',
+  'asian male': 'asian',
+  'aian female': 'aian',
+  'aian male': 'aian',
+  'nhpi female': 'nhpi',
+  'nhpi male': 'nhpi',
+  'multiracial female': 'multiracial',
+  'multiracial male': 'multiracial',
+  // geo_indicators_health_nchs_mortality.json uses a "<Race> - <Sex>" spelling instead of
+  // "<Race> <Sex>" (744 rows total) -- same bug, same decision, found by scanning every wired
+  // file for the pattern rather than trusting this was limited to the one indicator reported.
+  'black - female': 'black',
+  'white - female': 'white',
+  'black - male': 'black',
+  'white - male': 'white',
+  // Same file's sex-split "all races" baseline (372 rows) -- not a race at all, same treatment
+  // as 'all students'/'overall' above.
+  'all races - female': 'all',
+  'all races - male': 'all',
 };
 
 /**
