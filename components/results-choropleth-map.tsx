@@ -3,16 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Geometry } from 'geojson';
 import { fetchData } from '@/lib/fetch-data';
-// Static import, not a nested `await import(...)`: this component is already loaded behind
-// next/dynamic(..., { ssr: false }) in results-client.tsx, so maplibre-gl never enters the
-// server/edge bundle either way -- the nested dynamic import was redundant and, on Cloudflare's
-// next-on-pages single-worker bundling, produced a webpack async-chunk reference
-// ("ReferenceError: async__chunk_7272 is not defined") that fired during SSR on /results and
-// /analyze even though this component itself never renders server-side. Root-caused via
-// `wrangler pages deployment tail` against the live Worker (not just the minified React #419
-// wrapper, which only says "a Suspense boundary failed to render").
-import * as maplibre from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
+// 2026-12-18: reverted back to a nested dynamic import() here (see results-client.tsx's import
+// comment for the real story). This component is now a plain static import in results-client.tsx
+// (no more next/dynamic(..., { ssr: false }) -- that wrapper itself was the actual bug), so its
+// module now DOES get evaluated inside the SSR/edge bundle. maplibre-gl is a browser-only
+// WebGL/Canvas library; keeping its import nested inside the useEffect below (which never runs
+// during SSR) is what actually keeps it out of the server-side execution path now -- a top-level
+// static import here would risk a NEW crash (e.g. a browser-global reference) during SSR instead.
 
 type CountyFeature = {
   type: 'Feature';
@@ -170,10 +167,13 @@ export default function ResultsChoroplethMap({
   // Initialize MapLibre once
   useEffect(() => {
     if (typeof window === 'undefined' || !containerRef.current) return;
-    let map: maplibre.Map | null = null;
+    let map: import('maplibre-gl').Map | null = null;
 
     async function init() {
       try {
+        const maplibre = await import('maplibre-gl');
+        // @ts-ignore — CSS side-effect import; already in globals.css; swallow errors from edge env
+        await import('maplibre-gl/dist/maplibre-gl.css').catch(() => {});
         if (typeof maplibre.setWorkerUrl === 'function') {
           maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
         } else {

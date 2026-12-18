@@ -7,13 +7,18 @@ import {
   useEffect,
   type CSSProperties,
 } from 'react';
-import dynamic from 'next/dynamic';
 import { AlertTriangle } from 'lucide-react';
-
-const ResultsChoroplethMap = dynamic(
-  () => import('@/components/results-choropleth-map'),
-  { ssr: false },
-);
+// Static import, not next/dynamic(..., { ssr: false }): the dynamic() wrapper itself (not
+// anything inside results-choropleth-map.tsx -- confirmed by testing the maplibre-gl import
+// alone, which didn't fix it) is what produced an unresolvable webpack async-chunk reference
+// ("ReferenceError: async__chunk_7272 is not defined") on Cloudflare's next-on-pages single-worker
+// edge bundle, breaking SSR for this whole route. Root-caused via `wrangler pages deployment tail`
+// against the live Worker. results-choropleth-map.tsx already guards all of its actual
+// DOM/maplibre work behind useEffect and `typeof window === 'undefined'` checks, so it's already
+// safe to import and render directly during SSR -- it just renders its container markup without
+// a map until the client-side effect initializes one after hydration, which is what ssr:false was
+// trying to achieve anyway, without needing a separate async chunk to do it.
+import ResultsChoroplethMap from '@/components/results-choropleth-map';
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import { GlossaryTerm } from '@/components/glossary-term';
