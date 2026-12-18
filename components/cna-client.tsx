@@ -756,6 +756,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                 ))}
               </optgroup>
             </select>
+            <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
+              Sets the geography named in your exported report, but doesn&apos;t change any BPRS
+              indicator value below — all 20 are Nebraska statewide figures. Their sources (HMDA,
+              Vera Institute, CPS, Eviction Lab, HUD, USDA, NDE, and state-level ACS tables) never
+              published a county- or place-level race breakdown for these specific measures.
+            </p>
           </div>
           <div>
             <label style={labelStyle}>Assessment Year</label>
