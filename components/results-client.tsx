@@ -430,7 +430,15 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_education_kidscount.json', domain: 'child_family_welfare' },
   { url: '/data/geo_indicators_criminal_justice.json', domain: 'criminal_justice' },
   // RES-5: school_poverty belongs in education, not economics
+  // 2026-12-18: nea_economics_neighborhood_poverty here (and in geo_indicators_economics__
+  // poverty_allrace.json below) is the SAME raw data as nea_neighborhood_poverty_20230105
+  // (identical measure "phipov_acsglyt" and values, confirmed row-for-row) that's already kept
+  // canonical under Social Justice (geo_indicators_social_justice.json) -- a different
+  // indicator_id for the same metric, so it wasn't caught by that earlier exclusion and still
+  // rendered a 3rd "Neighborhood Poverty" copy, now under Economics. Excluding it here too so the
+  // indicator lives under exactly one domain, same reasoning as the Other-domain exclusion above.
   { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
+    excludeIndicatorIds: new Set(['nea_economics_neighborhood_poverty']),
     domainFn: (r: RawRow) => (r.indicator_id ?? '').includes('school_poverty') ? 'education' : 'economics' },
   { url: '/data/geo_indicators_housing_expanded.json', domain: 'housing' },
   { url: '/data/geo_indicators_education_expanded.json', domain: 'education' },
@@ -576,7 +584,10 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_allrace_county.json', domain: 'health' },
   // Bug 2: unwired allrace files — 2026-12-12
   { url: '/data/geo_indicators_acs_allrace_county.json', domain: 'economics' },
-  { url: '/data/geo_indicators_economics__poverty_allrace.json', domain: 'economics' },
+  // 2026-12-18: same nea_economics_neighborhood_poverty duplicate as the full_coverage.json
+  // entry above -- see that comment for the full story.
+  { url: '/data/geo_indicators_economics__poverty_allrace.json', domain: 'economics',
+    excludeIndicatorIds: new Set(['nea_economics_neighborhood_poverty']) },
   { url: '/data/geo_indicators_economics__income_allrace.json', domain: 'economics' },
   { url: '/data/geo_indicators_criminal_justice_allrace.json', domain: 'criminal_justice' },
   { url: '/data/geo_indicators_environmental_health.json', domain: 'environmental_health' },

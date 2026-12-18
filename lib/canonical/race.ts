@@ -53,7 +53,14 @@ const CODE_MAP: Record<string, CanonicalRace> = {
 };
 
 // Free-text labels seen in race_label and (on this branch) race_group fields.
-const LABEL_MAP: Record<string, CanonicalRace> = {
+// 2026-12-18: exported (was a private const) so lib/data.ts's mapRaceCode()/mapRacethlabel() --
+// the table results-client.tsx's real mapRaw() path actually calls for any row with a text
+// race_label/raceth_label -- can consult it as a fallback. Found via the full-data-access audit:
+// this file's own normalizeRace()/LABEL_MAP is never imported by results-client.tsx at all (it
+// imports only getRaceLabel/isKnownRace from here), so a label fix landed only in this table
+// (e.g. 'american indian, alaska native, or indigenous' below) silently did nothing live -- the
+// Results page kept using lib/data.ts's separate RACE_LABEL_TO_GROUP, which didn't have it.
+export const LABEL_MAP: Record<string, CanonicalRace> = {
   'black alone': 'black',
   black: 'black',
   'black or african american': 'black',

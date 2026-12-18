@@ -8,6 +8,10 @@ import stagingForkD from '@/public/data/pipeline_staging/forkD_edu_crim.json';
 import stagingForkE from '@/public/data/pipeline_staging/forkE_demographics.json';
 import reiScoresData from '@/public/data/rei_scores.json';
 import type { HomeStats, IndicatorRow } from '@/lib/types';
+// 2026-12-18: fallback for RACE_LABEL_TO_GROUP below -- see the comment on LABEL_MAP's export in
+// lib/canonical/race.ts for why this is needed (two separate race-label tables, only this file's
+// own RACE_LABEL_TO_GROUP was actually wired into the Results page's real mapping path).
+import { LABEL_MAP as CANONICAL_RACE_LABEL_MAP } from '@/lib/canonical/race';
 
 export type GeoCrosswalkEntry = {
   geography_id: string;
@@ -198,16 +202,21 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
 };
 
 export function mapRaceCode(raceCode: string, raceLabel?: string): string {
+  const label = (raceLabel ?? '').toLowerCase();
   return (
     RACE_CODE_TO_GROUP[raceCode] ??
-    RACE_LABEL_TO_GROUP[(raceLabel ?? '').toLowerCase()] ??
+    RACE_LABEL_TO_GROUP[label] ??
+    // 2026-12-18: fall back to lib/canonical/race.ts's LABEL_MAP so a label fix landed only
+    // there (this table is the one actually exercised by every real row) isn't silently lost.
+    CANONICAL_RACE_LABEL_MAP[label] ??
     (raceCode ?? '').toLowerCase()
   );
 }
 
 /** Maps raceth_label (from geo_indicators_*.json) to a canonical UI slug. */
 export function mapRacethlabel(racethLabel: string): string {
-  return RACE_LABEL_TO_GROUP[racethLabel.toLowerCase()] ?? racethLabel.toLowerCase();
+  const label = racethLabel.toLowerCase();
+  return RACE_LABEL_TO_GROUP[label] ?? CANONICAL_RACE_LABEL_MAP[label] ?? label;
 }
 
 /** Maps raw geo_type numeric/string codes to canonical UI slugs. */
