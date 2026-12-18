@@ -29,7 +29,7 @@ import { GlossaryTerm } from '@/components/glossary-term';
 type CanSummary = {
   indicatorId: string; domain: string; black: number | null; white?: number | null; rr?: number | null; year?: number;
   hispanic?: number | null; asian?: number | null; aian?: number | null; nhpi?: number | null;
-  multiracial?: number | null; other?: number | null; ne_state_avg?: number | null;
+  multiracial?: number | null; other?: number | null; ne_state_avg?: number | null; poc?: number | null;
 };
 
 function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
@@ -51,8 +51,20 @@ function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
     const m = grp.find(r => { const c = getCode(r); return c === 'MUL' || c === 'TOM' || c === 'Two or more races' || c === 'Two or More Races' || c === 'multiracial' || c === 'Multiracial' || c === 'Two or more races alone' || c === 'Other/Two+ races'; });
     const oth = grp.find(r => { const c = getCode(r); return c === 'O' || c === 'OTH' || c === 'OTHER' || c === 'other' || c === 'Other' || c === 'Some other race alone' || c === 'Other race'; });
     const tot = grp.find(r => { const c = getCode(r); return c === 'TOT' || c === 'total' || c === 'Total' || c === 'Nebraska State Average' || c === 'NE State Average' || c === 'All' || c === 'All races'; });
+    // 2026-12-17: 'People of color'/poc is a real, distinct race_group in the newer
+    // "_r1_allrace" source files (confirmed via geo_indicators_social_justice_r1_allrace.json
+    // and geo_indicators_education_r1_allrace.json, which both carry a 9-code schema where
+    // raceth=06 is 'Mixed/other' (multiracial) and raceth=07 is a SEPARATE 'People of color'
+    // aggregate with its own real values). Deliberately NOT matching on raw strings that could
+    // also appear in the older/legacy "_allrace"/"_allrace_v2" files, where raceth=07 carries
+    // CONFLICTING labels on the same row (race_label says 'Multiracial', raceth_label says
+    // 'People of color') -- those legacy files are not currently imported by any Analyze page
+    // (confirmed via grep across app/analyze/*/page.tsx), so this matcher only ever sees the
+    // clean, unambiguous r1-style rows in practice; if a legacy file is ever wired in later,
+    // re-check for the same race_label/raceth_label conflict before trusting this match.
+    const poc = grp.find(r => { const c = getCode(r); return c === 'POC' || c === 'poc' || c === 'People of color' || c === 'People of Color'; });
     const yr = (grp[0] as unknown as { vintage_year?: number }).vintage_year ?? grp[0].vintage_year ?? undefined;
-    const anyRacePresent = [b, w, h, a, n, p, m, oth, tot].some(x => x?.value != null);
+    const anyRacePresent = [b, w, h, a, n, p, m, oth, tot, poc].some(x => x?.value != null);
     if (anyRacePresent) {
       map.set(id, {
         indicatorId: id, domain: grp[0].domain,
@@ -60,6 +72,7 @@ function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
         year: yr as number | undefined,
         hispanic: h?.value ?? null, asian: a?.value ?? null, aian: n?.value ?? null,
         nhpi: p?.value ?? null, multiracial: m?.value ?? null, other: oth?.value ?? null, ne_state_avg: tot?.value ?? null,
+        poc: poc?.value ?? null,
       });
     }
   }
@@ -553,7 +566,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     return years.sort((a, b) => b - a);
   }, [toolData]);
 
-  type CvResult = { black: number | null; white: number | null; rr: number | null; focal: number | null; ref: number | null; hispanic?: number | null; asian?: number | null; aian?: number | null; nhpi?: number | null; multiracial?: number | null; other?: number | null; ne_state_avg?: number | null };
+  type CvResult = { black: number | null; white: number | null; rr: number | null; focal: number | null; ref: number | null; hispanic?: number | null; asian?: number | null; aian?: number | null; nhpi?: number | null; multiracial?: number | null; other?: number | null; ne_state_avg?: number | null; poc?: number | null };
 
   // Extract a named race group value from any CvResult / CanSummary
   function getGroupValue(c: CvResult | CanSummary | null, race: string): number | null {
@@ -568,6 +581,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       case 'multiracial': return (c as CvResult).multiracial ?? null;
       case 'other': return (c as CvResult).other ?? null;
       case 'ne_state_avg': return (c as CvResult).ne_state_avg ?? null;
+      case 'poc': return (c as CvResult).poc ?? null;
       default: return (c as unknown as Record<string, number | null>)[race] ?? null;
     }
   }
@@ -611,19 +625,21 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const c = canMap.get(id);
     if (c && getGroupValue(c, focusRace) != null) {
       if (POOLED_RACE_INDICATOR_IDS.has(id)) cvUsedPooledEstimateRef.current = true;
-      const base = { black: c.black, white: c.white ?? null, hispanic: c.hispanic, asian: c.asian, aian: c.aian, nhpi: c.nhpi, multiracial: c.multiracial ?? null, other: c.other ?? null, ne_state_avg: c.ne_state_avg };
+      const base = { black: c.black, white: c.white ?? null, hispanic: c.hispanic, asian: c.asian, aian: c.aian, nhpi: c.nhpi, multiracial: c.multiracial ?? null, other: c.other ?? null, ne_state_avg: c.ne_state_avg, poc: c.poc ?? null };
       return { ...base, rr: getDynRR(base as unknown as CvResult), focal: getGroupValue(base as unknown as CvResult, focusRace), ref: getGroupValue(base as unknown as CvResult, compareRace) };
     }
     const r = realMap.get(id);
     if (r && getGroupValue(r as unknown as CvResult, focusRace) != null) {
       if (POOLED_RACE_INDICATOR_IDS.has(id)) cvUsedPooledEstimateRef.current = true;
-      const base = { black: r.black, white: r.white ?? null, hispanic: r.hispanic, asian: r.asian, aian: r.aian, nhpi: r.nhpi, multiracial: r.multiracial ?? null, other: r.other ?? null, ne_state_avg: r.ne_state_avg };
+      // realMap (built from analyze_tools_data.json) has no People of Color rows today
+      // (confirmed via grep) -- poc is always null here, same as before this fix.
+      const base = { black: r.black, white: r.white ?? null, hispanic: r.hispanic, asian: r.asian, aian: r.aian, nhpi: r.nhpi, multiracial: r.multiracial ?? null, other: r.other ?? null, ne_state_avg: r.ne_state_avg, poc: null };
       return { ...base, rr: getDynRR(base as unknown as CvResult), focal: getGroupValue(base as unknown as CvResult, focusRace), ref: getGroupValue(base as unknown as CvResult, compareRace) };
     }
     const ct = canonicalToolMap.get(id);
     if (ct && getGroupValue(ct as unknown as CvResult, focusRace) != null) {
       if (POOLED_RACE_INDICATOR_IDS.has(id)) cvUsedPooledEstimateRef.current = true;
-      const base = { black: ct.black, white: ct.white ?? null, hispanic: null, asian: null, aian: null, nhpi: null, multiracial: null, ne_state_avg: null };
+      const base = { black: ct.black, white: ct.white ?? null, hispanic: null, asian: null, aian: null, nhpi: null, multiracial: null, ne_state_avg: null, poc: null };
       return { ...base, rr: getDynRR(base as unknown as CvResult), focal: getGroupValue(base as unknown as CvResult, focusRace), ref: getGroupValue(base as unknown as CvResult, compareRace) };
     }
     return null;
@@ -634,17 +650,23 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (!c) return 'Data not available for selected indicator.';
     const focusVal = getGroupValue(c, focusRace);
     if (focusVal == null) return 'Race-specific data not separately tabulated; NE statewide data available.';
+    // 2026-12-17: dollar-amount callers used to pass unit='' (to avoid a bogus '%' suffix on a
+    // dollar figure) and lost the '$' and thousands separator entirely -- e.g. EC-5's Income
+    // Parity Score showed "67528 Hispanic" instead of "$67,528 Hispanic". Pass unit='$' instead
+    // and format each value with fmtDollar() here, same helper the rest of the file already uses
+    // for dollar amounts.
+    const fmtVal = (v: number) => unit === '$' ? fmtDollar(v) : `${fmt(v, dp)}${unit}`;
     const others: string[] = [];
     const allRaces: Array<[string, string]> = [
       ['white', 'White'], ['black', 'Black'], ['hispanic', 'Hispanic'], ['asian', 'Asian'],
-      ['aian', 'AIAN'], ['nhpi', 'NHPI'], ['multiracial', 'Multiracial'], ['other', 'Other'], ['ne_state_avg', 'NE Avg'],
+      ['aian', 'AIAN'], ['nhpi', 'NHPI'], ['multiracial', 'Multiracial'], ['other', 'Other'], ['poc', 'People of Color'], ['ne_state_avg', 'NE Avg'],
     ];
     for (const [key, label] of allRaces) {
       if (key === focusRace) continue;
       const v = getGroupValue(c, key);
-      if (v != null) others.push(`${fmt(v, dp)}${unit} ${label}`);
+      if (v != null) others.push(`${fmtVal(v)} ${label}`);
     }
-    return `${fmt(focusVal, dp)}${unit} ${fLabel}${others.length ? ` (vs ${others.join(', ')})` : ''}`;
+    return `${fmtVal(focusVal)} ${fLabel}${others.length ? ` (vs ${others.join(', ')})` : ''}`;
   }
 
   // Build per-race rows: focus race with dynamic RR, then all other available races
@@ -1257,7 +1279,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       lfpr ? row('', 'Labor Force Participation Rate', dynCmpStr(lfpr)) : '',
       empRatio ? row('', 'Employment-Population Ratio', dynCmpStr(empRatio)) : '',
       earn
-        ? row('flag-red', 'Median Earnings (Full-Time)', dynCmpStr(earn, '', 0) + (earn.rr != null ? ` — ${fmt(earn.rr, 2)}x ratio` : ''))
+        ? row('flag-red', 'Median Earnings (Full-Time)', dynCmpStr(earn, '$', 0) + (earn.rr != null ? ` — ${fmt(earn.rr, 2)}x ratio` : ''))
         : row('flag-red', 'Median Earnings', `NE State Avg median earnings not disaggregated for ${fLabel} in ACS 5-year NE estimates`),
       wageGap ? row('flag-red', 'Wage Gap (Focal vs. Reference Race)', dynCmpStr(wageGap)) : '',
       occSeg ? row('flag-gold', 'Occupation Segregation Index', dynCmpStr(occSeg)) : '',
@@ -1333,7 +1355,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const composite = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(0);
     out('ec5', wrap(
       row('flag-red', `Economic Mobility Score — ${geo}`, `<span style="font-size:20px;font-weight:900;color:#D54309">${composite}/100</span>`),
-      inc?.rr != null ? row('flag-red', 'Income Parity Score', `${(inc.rr * 100).toFixed(0)}/100 — ${dynCmpStr(inc, '', 0)}`) : '',
+      inc?.rr != null ? row('flag-red', 'Income Parity Score', `${(inc.rr * 100).toFixed(0)}/100 — ${dynCmpStr(inc, '$', 0)}`) : '',
       own?.rr != null ? row('flag-red', 'Homeownership Parity Score', `${(own.rr * 100).toFixed(0)}/100 — ${dynCmpStr(own)}`) : '',
       edu ? row('flag-red', 'Education Parity Score', edu?.rr != null ? `${(edu.rr * 100).toFixed(0)}/100 — ${dynCmpStr(edu)}` : `${dynCmpStr(edu)}`) : row('flag-red', 'Education Parity Score', `Education parity data not separately tabulated for ${fLabel} in ACS 5-year NE`),
       unemp?.rr != null ? row('flag-red', 'Employment Parity Score', `${Math.max(0, 100 - (unemp.rr - 1) * 20).toFixed(0)}/100 (Unemp ratio: ${fmt(unemp.rr, 2)}x)`) : '',
@@ -1600,7 +1622,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         ? row('flag-red', 'Unemployment Rate', dynCmpStr(unemp) + (unemp.rr != null ? ` — ${fmt(unemp.rr, 2)}x disparity` : '') + ' (EPI 2026Q2)')
         : row('flag-gold', 'Unemployment Disparity', `${fLabel} unemployment approx 2x ${cLabel} rate (EPI 2026Q2)`),
       inc
-        ? row('flag-red', 'Median Household Income', dynCmpStr(inc, '', 0) + ' — ACS 2019-2023')
+        ? row('flag-red', 'Median Household Income', dynCmpStr(inc, '$', 0) + ' — ACS 2019-2023')
         : row('flag-red', 'Income Gap', 'Significant racial median household income gap in Nebraska (ACS 2019-2023)'),
       row('', 'Required Documentation', 'LEP Plan + Annual Demographic Service Data + Complaint Log + Outreach Documentation'),
       cite('Source: Title VI Civil Rights Act 1964; Executive Order 13166 (LEP); USDOT Title VI Guidelines. Data: ACS 2019-2023; EPI 2026Q2.'),
@@ -1989,21 +2011,35 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const popShare = cv('population.race_share_2023');
     const popGrowth = cv('DEM002');
     const _psPct = getGroupValue(popShare, focusRace) ?? 0;
-    const popSharePct = popShare ? `${_psPct < 0.1 ? _psPct.toFixed(3) : fmt(_psPct, 1)}%` : `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    // 2026-12-17: this used to fall back to supplementalData['CP-1'].ne_black_population_share_pct
+    // (Black's hardcoded share) for ANY race with no real popShare row -- e.g. "People of Color"
+    // showed Black's real 5% as if it were POC's own population share, with no indication the
+    // number belonged to a different group. Only 'black' has a legitimate reason to use that
+    // constant (it's the one case a dedicated supplemental value exists for); everyone else gets
+    // an honest "not separately available" message when popShare has no real row for them.
+    const popSharePct = popShare ? `${_psPct < 0.1 ? _psPct.toFixed(3) : fmt(_psPct, 1)}%` : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}%` : null);
     out('dm1', wrap(
-      row('', `Nebraska ${fLabel} Population`, focusRace === 'black' ? `~${supplementalData['GW-1'].ne_black_total_pop.toLocaleString()} residents (${popSharePct} of state)` : `${popSharePct} of state population`),
+      row('', `Nebraska ${fLabel} Population`, focusRace === 'black' ? `~${supplementalData['GW-1'].ne_black_total_pop.toLocaleString()} residents (${popSharePct} of state)` : popSharePct != null ? `${popSharePct} of state population` : `Population share data not separately available for ${fLabel}`),
       popShare ? row('', 'Population Share by Race', dynCmpStr(popShare)) : '',
       row('', `${fLabel} Population — Metro Omaha`, focusRace === 'black' ? `~${supplementalData['GW-1'].ne_black_urban_pop.toLocaleString()} (largest concentration; Douglas + Sarpy counties)` : `Highest concentration in Douglas/Lancaster counties`),
       pov ? row('flag-red', `${fLabel} Poverty Rate`, `${dynCmpStr(pov)}${pov.rr ? ` — ${fmt(pov.rr, 1)}x rate ratio` : ''}`) : row('flag-red', 'Poverty Rate', 'NE State Avg 10.6% — race-specific: Black 26.6%, Hispanic 16.4%, AIAN 21.9%, White 8.6%, Asian 11.1%'),
       (inc && getGroupValue(inc, focusRace) != null) ? row('flag-red', `${fLabel} Median Household Income`, `${fmtDollar(getGroupValue(inc, focusRace)!)}${getGroupValue(inc, compareRace) != null ? ` — vs ${fmtDollar(getGroupValue(inc, compareRace)!)} ${cLabel} (${((inc.rr ?? 1) * 100).toFixed(0)}\xA2 per ${cLabel} dollar)` : ''}`) : '',
       popGrowth ? row('', 'Population Growth Rate by Race', dynCmpStr(popGrowth)) : row('', `${fLabel} Population Growth (2010–2020)`,
+        // 2026-12-17: this chain only ever covered 6 named races (plus an unconditional
+        // default written for White) -- any OTHER focusRace (other/poc/ne_state_avg, and
+        // any future addition) fell into that default and showed White's narrative under
+        // its own heading, e.g. "People of Color Population Growth ... non-Hispanic White
+        // population". Gate the default on 'white' explicitly so unlisted races get an
+        // honest "not separately available" message instead, matching the pattern CJ-3/
+        // CFW-1/CFW-5 already use elsewhere in this file.
         focusRace === 'black' ? 'Approx. +12% — driven by refugee resettlement and domestic migration'
         : focusRace === 'hispanic' ? 'Approx. +28% — Nebraska\'s fastest-growing racial/ethnic group, driven by labor migration and natural increase'
         : focusRace === 'asian' ? 'Approx. +64% — driven by immigration, education, and professional/technology sectors'
         : focusRace === 'aian' ? 'Approx. +2% — relatively stable; tribal enrollment and self-identification shifts affect counts'
         : focusRace === 'nhpi' ? 'Approx. +36% — growing Pacific Islander community concentrated in metro Omaha'
         : focusRace === 'multiracial' ? 'Approx. +156% — reflects increased multiracial self-identification and 2020 Census methodology changes'
-        : 'Approx. -1% — slight decline among non-Hispanic White population (2010–2020)'),
+        : focusRace === 'white' ? 'Approx. -1% — slight decline among non-Hispanic White population (2010–2020)'
+        : `Population growth (2010–2020) data not separately available for ${fLabel} — available for Black, White, Hispanic, Asian, AIAN, Multiracial`),
       row('', 'Primary Counties', 'Douglas (Omaha), Lancaster (Lincoln), Sarpy, Hall, Dakota'),
       cite('Source: ACS 5-year 2019-2023 (B02001, B17001, S1901); DEM/SS domain indicators (geo_indicators).'),
     ));
@@ -2264,7 +2300,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       cVal != null ? row('', `${cLabel} Median Annual Earnings`, fmtDollar(cVal)) : '',
       earn.rr != null ? row('flag-red', `Earnings Ratio (${fLabel}/${cLabel})`, `${fmt(earn.rr, 3)} — ${fLabel} earn ${(earn.rr * 100).toFixed(0)} cents per ${cLabel} dollar`) : '',
       fVal != null && cVal != null ? row('flag-red', 'Annual Wage Gap', absGap(fVal, cVal, '$')) : '',
-      row('', 'All-Race Comparison', dynCmpStr(earn, '', 0)),
+      row('', 'All-Race Comparison', dynCmpStr(earn, '$', 0)),
       cite('Source: ACS 2020–2024 5-year estimates (Table B20017). Full/part-time workers 16+.'),
     ));
   }
@@ -2749,9 +2785,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
                               {nonRef.map(r => {
                                 const rd = r.rate - refRate;
                                 const rr = r.rate / refRate;
+                                // 2026-12-17: for dollar-unit tools (UP-4, EC-5, EC-1, ...) this used to
+                                // concatenate the raw number with '$' as a literal suffix and no thousands
+                                // separator (e.g. "-36900.0$" instead of "$-36,900") -- same bug family as
+                                // the already-known EC-5 Income Parity Score formatting gap, same fix: route
+                                // through fmtDollar() exactly like the chart tooltip just above already does.
+                                const rdStr = cfg.unit === '$' ? `${rd >= 0 ? '+' : ''}${fmtDollar(rd)}` : `${rd >= 0 ? '+' : ''}${rd.toFixed(1)}${cfg.unit}`;
                                 return (
                                   <span key={r.race_group} style={{ color: rd > 0 ? '#D54309' : rd < 0 ? '#00A91C' : 'var(--g-ink-light)' }}>
-                                    <strong>{r.race_group}:</strong> <GlossaryTerm glossaryKey="rate-diff">RD</GlossaryTerm> {rd >= 0 ? '+' : ''}{rd.toFixed(1)}{cfg.unit} &#x2014; <GlossaryTerm glossaryKey="rr">RR</GlossaryTerm> {rr.toFixed(2)}x
+                                    <strong>{r.race_group}:</strong> <GlossaryTerm glossaryKey="rate-diff">RD</GlossaryTerm> {rdStr} &#x2014; <GlossaryTerm glossaryKey="rr">RR</GlossaryTerm> {rr.toFixed(2)}x
                                   </span>
                                 );
                               })}
