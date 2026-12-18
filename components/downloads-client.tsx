@@ -999,7 +999,7 @@ export default function DownloadsClient() {
 
       {/* Export bar */}
       <div className="downloads-export-bar" style={{ marginTop: 'var(--space-5)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
           <label htmlFor="dl-format" style={{ fontWeight: 600, fontSize: '0.9rem' }}>
             Format:
           </label>
@@ -1174,7 +1174,7 @@ export default function DownloadsClient() {
           Pre-built exports of the full Nebraska Equity Atlas dataset, regenerated quarterly.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem' }}>🦆</span>
             <div style={{ flex: 1 }}>
               <strong>iter.duckdb</strong> — Full analytical database snapshot
@@ -1196,7 +1196,7 @@ export default function DownloadsClient() {
               <span style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>Unavailable</span>
             )}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem' }}>📊</span>
             <div style={{ flex: 1 }}>
               <strong>canonical_extended_allrace.json</strong> — All-race statewide canonical indicators
@@ -1204,7 +1204,7 @@ export default function DownloadsClient() {
             </div>
             <a href="/data/canonical_extended_allrace.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem' }}>🗺️</span>
             <div style={{ flex: 1 }}>
               <strong>geo_indicators_zcta_comprehensive.json</strong> — ZCTA ZIP-level equity indicators
@@ -1212,7 +1212,7 @@ export default function DownloadsClient() {
             </div>
             <a href="/data/geo_indicators_zcta_comprehensive.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem' }}>⚖️</span>
             <div style={{ flex: 1 }}>
               <strong>legislation_bills_v2.json</strong> — Nebraska equity-related legislation bills
@@ -1220,7 +1220,7 @@ export default function DownloadsClient() {
             </div>
             <a href="/data/legislation_bills_v2.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem' }}>🎯</span>
             <div style={{ flex: 1 }}>
               <strong>hp2030_benchmarks.json</strong> — Healthy People 2030 benchmark targets
@@ -1228,7 +1228,7 @@ export default function DownloadsClient() {
             </div>
             <a href="/data/hp2030_benchmarks.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem' }}>📍</span>
             <div style={{ flex: 1 }}>
               <strong>equity_gap_by_zcta.json</strong> — Composite equity gap scores by ZIP code
