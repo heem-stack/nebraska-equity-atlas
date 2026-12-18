@@ -3,6 +3,7 @@ import homeStatsJson from '@/public/data/home_stats.json';
 import hp2030Json from '@/public/data/hp2030_benchmarks.json';
 import geoDataJson from '@/public/data/geo_crosswalk.json';
 import domainsMetaJson from '@/public/data/domains_meta.json';
+import statewideSupplementJson from '@/public/data/cna_hp2030_statewide_supplement.json';
 import Breadcrumb from '@/components/breadcrumb';
 import CNAClient from '@/components/cna-client';
 import type {
@@ -10,6 +11,7 @@ import type {
   HP2030Benchmarks,
   GeoEntry,
   DomainMeta,
+  StatewideSupplements,
   CNAPageProps,
 } from '@/components/cna-client';
 
@@ -57,6 +59,7 @@ const HOME_STATS = homeStatsJson as unknown as HomeStats;
 const HP2030 = hp2030Json as unknown as HP2030Benchmarks;
 const GEO_DATA = geoDataJson as unknown as GeoEntry[];
 const DOMAINS_META = domainsMetaJson as unknown as DomainMeta[];
+const STATEWIDE_SUPPLEMENT = statewideSupplementJson as unknown as StatewideSupplements;
 
 function buildGeoOptions(): GeoEntry[] {
   return GEO_DATA.filter(
@@ -76,6 +79,7 @@ export default function CNAPage() {
     hp2030: HP2030,
     geoOptions,
     domainsMeta: DOMAINS_META,
+    statewideSupplement: STATEWIDE_SUPPLEMENT,
   };
 
   return (

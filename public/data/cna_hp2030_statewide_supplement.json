@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "purpose": "Structured values for the 16 of 20 CNA BPRS indicators whose current Nebraska figures were previously embedded only as free text in hp2030_benchmarks.json's description field, and never parsed into the structured fields buildIndicatorList() reads (home_stats.json only curates 5 indicators). Extracted by hand from each entry's own description/baseline_national/target fields on 2026-12-18, not re-derived from any source file -- every one of these 16 indicators is a single statewide value in the pipeline (downloads_meta.json shows rowCount:1 for all of them), so there is nothing more granular to extract. displayMode says which honest comparison the underlying data actually supports; it is not uniform across all 16, because the data itself isn't uniform -- 5 have a real Nebraska Black vs Nebraska White pair, 4 have a Nebraska Black figure with only a national/foundation benchmark (no Nebraska White figure was ever computed for these), 5 are Nebraska-overall rates with no race breakdown at all (one of them, broadband, says so explicitly: 'Race-stratified gap requires C28002 tables'), 1 is a jail-population-share-vs-population-share disparity ratio (not a rate pair), and 1 (life expectancy) is geographic tract variation, not a race comparison, despite the benchmark's generic applies_to:black tag.",
+    "schema": "displayMode: 'black_white' (black, white, unit, vintage) | 'black_vs_national' (black, nationalBenchmark, unit, vintage) | 'overall' (overall, unit, vintage, note) | 'ratio_only' (blackJailShare, blackPopulationShare, overRepresentationRatio, vintage) | 'geographic' (value, unit, vintage, note)"
+  },
+  "education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023": {
+    "displayMode": "black_white",
+    "black": 21.1,
+    "white": 36.7,
+    "unit": "percent_0_100",
+    "vintage": "ACS 2019-2023"
+  },
+  "education.acs_ne_less_than_hs_black_vs_white_nh_2023": {
+    "displayMode": "black_white",
+    "black": 14.2,
+    "white": 4.2,
+    "unit": "percent_0_100",
+    "vintage": "ACS 2019-2023"
+  },
+  "economics.hmda_ne_2023_denial_rate_black_vs_white": {
+    "displayMode": "black_white",
+    "black": 22.7,
+    "white": 12.2,
+    "unit": "percent_0_100",
+    "vintage": "HMDA 2023"
+  },
+  "health.hud_pit_ne_black_homelessness_rate": {
+    "displayMode": "black_white",
+    "black": 670,
+    "white": 106,
+    "unit": "per_100k",
+    "vintage": "HUD PIT 2024",
+    "note": "White figure is approximate (~106 per 100k) per the benchmark's own description."
+  },
+  "economics.acs_ne_median_home_value_black_vs_white_2023": {
+    "displayMode": "black_white",
+    "black": 181100,
+    "white": 229300,
+    "unit": "dollars",
+    "vintage": "ACS 2019-2023"
+  },
+  "education.nde_ne_graduation_rate_state_2024_2025": {
+    "displayMode": "black_vs_national",
+    "black": 87.9,
+    "nationalBenchmark": 85.3,
+    "unit": "percent_0_100",
+    "vintage": "NDE 2024-25",
+    "note": "No Nebraska White figure was computed for this indicator; comparison shown is to the national baseline."
+  },
+  "health.usda_lila_black_share": {
+    "displayMode": "black_vs_national",
+    "black": 14.4,
+    "nationalBenchmark": 44.4,
+    "unit": "percent_0_100",
+    "vintage": "USDA FARA 2019",
+    "note": "No Nebraska White figure was computed for this indicator; comparison shown is to the national baseline."
+  },
+  "civic.voter_registration": {
+    "displayMode": "black_vs_national",
+    "black": 53.7,
+    "nationalBenchmark": 73.2,
+    "unit": "percent_0_100",
+    "vintage": "CPS 2020",
+    "note": "No Nebraska White figure was computed for this indicator; comparison shown is to the national baseline."
+  },
+  "civic.voter_turnout": {
+    "displayMode": "black_vs_national",
+    "black": 47.8,
+    "nationalBenchmark": 66.8,
+    "unit": "percent_0_100",
+    "vintage": "CPS 2020",
+    "note": "No Nebraska White figure was computed for this indicator; comparison shown is to the national baseline."
+  },
+  "infrastructure.acs_ne_broadband_subscription_2023": {
+    "displayMode": "overall",
+    "overall": 89.6,
+    "unit": "percent_0_100",
+    "vintage": "ACS 2019-2023",
+    "note": "Nebraska overall rate, not race-specific. The underlying benchmark notes a race-stratified breakdown would require ACS table C28002, which this pipeline has not pulled."
+  },
+  "workforce.acs_ne_unemp_by_education_2023": {
+    "displayMode": "overall",
+    "overall": 3.0,
+    "unit": "percent_0_100",
+    "vintage": "ACS 2019-2023",
+    "note": "Nebraska overall unemployment rate, not race-specific (adults without a high school credential face 8.9%, an education-level split, not a race split)."
+  },
+  "economics.acs_ne_rent_cost_burden_30plus_2023": {
+    "displayMode": "overall",
+    "overall": 40.8,
+    "unit": "percent_0_100",
+    "vintage": "ACS 2019-2023",
+    "note": "Nebraska overall rate, not race-specific."
+  },
+  "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023": {
+    "displayMode": "overall",
+    "overall": 22.4,
+    "unit": "percent_0_100",
+    "vintage": "ACS 2019-2023",
+    "note": "Nebraska overall rate, not race-specific."
+  },
+  "economics.evictionlab_ne_filing_rate": {
+    "displayMode": "overall",
+    "overall": 3.6,
+    "unit": "percent_0_100",
+    "vintage": "Eviction Lab (NE statewide rate)",
+    "note": "Nebraska overall rate, not race-specific."
+  },
+  "social_justice.vera_ne_jail_population_black_vs_white": {
+    "displayMode": "ratio_only",
+    "blackJailShare": 32.9,
+    "blackPopulationShare": 5,
+    "overRepresentationRatio": 6.6,
+    "vintage": "Vera Institute 2023",
+    "note": "Not a Black-vs-White rate pair: this is Black share of jail population compared with Black share of the state population."
+  },
+  "health.life_expectancy_tract_min": {
+    "displayMode": "geographic",
+    "value": 67.3,
+    "unit": "years",
+    "vintage": "USALEEP 2010-2015",
+    "note": "This is the minimum census-tract life expectancy statewide -- geographic variation, not a Black/White race comparison, despite this benchmark's generic race tag."
+  }
+}
