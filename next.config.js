@@ -26,12 +26,19 @@ const SECURITY_HEADERS = [
   {
     key: 'Content-Security-Policy',
     value: [
+      // 2026-12-18: static.cloudflareinsights.com is Cloudflare's own Web Analytics beacon --
+      // it's injected into the HTML at Cloudflare's edge (Automatic Setup, zone-level), not by
+      // anything in this app's own source (confirmed: no reference to it anywhere in the repo).
+      // It was blocked by this CSP on every page load because this policy didn't allow it, even
+      // though Cloudflare, not this app, puts the script tag there. Allowed in both script-src
+      // (to load beacon.min.js) and connect-src (the beacon itself reports analytics back to the
+      // same host via fetch/sendBeacon, which would otherwise trip connect-src next).
       "default-src 'self'",
-      "script-src 'self' 'unsafe-eval' 'unsafe-inline' blob:",
+      "script-src 'self' 'unsafe-eval' 'unsafe-inline' blob: https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
       "img-src 'self' data: blob:",
-      "connect-src 'self' https://pub-0127d4ad48f24685b22ebb63aa869484.r2.dev blob:",
+      "connect-src 'self' https://pub-0127d4ad48f24685b22ebb63aa869484.r2.dev https://static.cloudflareinsights.com blob:",
       "worker-src 'self' blob:",
       "frame-ancestors 'none'",
     ].join('; '),
