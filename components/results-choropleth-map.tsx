@@ -3,6 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Geometry } from 'geojson';
 import { fetchData } from '@/lib/fetch-data';
+// Static import, not a nested `await import(...)`: this component is already loaded behind
+// next/dynamic(..., { ssr: false }) in results-client.tsx, so maplibre-gl never enters the
+// server/edge bundle either way -- the nested dynamic import was redundant and, on Cloudflare's
+// next-on-pages single-worker bundling, produced a webpack async-chunk reference
+// ("ReferenceError: async__chunk_7272 is not defined") that fired during SSR on /results and
+// /analyze even though this component itself never renders server-side. Root-caused via
+// `wrangler pages deployment tail` against the live Worker (not just the minified React #419
+// wrapper, which only says "a Suspense boundary failed to render").
+import * as maplibre from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 type CountyFeature = {
   type: 'Feature';
@@ -160,13 +170,10 @@ export default function ResultsChoroplethMap({
   // Initialize MapLibre once
   useEffect(() => {
     if (typeof window === 'undefined' || !containerRef.current) return;
-    let map: import('maplibre-gl').Map | null = null;
+    let map: maplibre.Map | null = null;
 
     async function init() {
       try {
-        const maplibre = await import('maplibre-gl');
-        // @ts-ignore — CSS side-effect import; already in globals.css; swallow errors from edge env
-        await import('maplibre-gl/dist/maplibre-gl.css').catch(() => {});
         if (typeof maplibre.setWorkerUrl === 'function') {
           maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
         } else {

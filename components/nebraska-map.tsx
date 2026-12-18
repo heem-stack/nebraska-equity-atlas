@@ -4,6 +4,16 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Geometry } from 'geojson';
 import { fetchData } from '@/lib/fetch-data';
+// Static import, not a nested `await import(...)`: this component is already loaded behind
+// next/dynamic(..., { ssr: false }) in app/page.tsx and app/search/page.tsx, so maplibre-gl never
+// enters the server/edge bundle either way -- the nested dynamic import was redundant and, on
+// Cloudflare's next-on-pages single-worker bundling, produced a webpack async-chunk reference
+// ("ReferenceError: async__chunk_7272 is not defined") that fired during SSR on other routes
+// bundled into the same Worker (/results, /analyze) even though this component itself never
+// renders server-side. Same fix as results-choropleth-map.tsx; see its comment for how this was
+// root-caused via `wrangler pages deployment tail` against the live Worker.
+import * as maplibre from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 type CountyFeature = {
   type: 'Feature';
@@ -63,16 +73,10 @@ export default function NebraskaMap() {
     if (typeof window === 'undefined') return;
     if (!containerRef.current) return;
 
-    let map: import('maplibre-gl').Map | null = null;
+    let map: maplibre.Map | null = null;
 
     async function init() {
       try {
-        const maplibre = await import('maplibre-gl');
-        // CSS already loaded globally; this is a no-op in most environments
-        // but can throw in Cloudflare Pages edge — wrap to avoid blocking map init.
-        // @ts-ignore
-        await import('maplibre-gl/dist/maplibre-gl.css').catch(() => {});
-
         // Required for Cloudflare Pages / static hosting: workers cannot resolve
         // their own bundle via importScripts without an explicit URL.
         if (typeof maplibre.setWorkerUrl === 'function') {
