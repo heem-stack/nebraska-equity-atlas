@@ -71,6 +71,28 @@ const SCOPE_TO_LEVEL: Record<string, GeoLevel> = {
   place: 'place',
   school: 'school',
   district: 'district',
+
+  // 2026-12-17: pipeline-etl-audit's full-catalog completeness sweep found 3 more real
+  // geo_type/geography_level spellings this table was missing, confirmed safe to add because
+  // normalizeGeoId() either has no special branch for the target level ('us', 'cbsa' -- the id
+  // passes through unchanged either way, and still satisfies search-sidebar.tsx's
+  // gcl.endsWith(FIXED_GEO_IDS[...]) match) or the raw id these rows actually carry is already
+  // short enough that the branch is a no-op ('county' -- see 'local' below). Unlike those three,
+  // 'city'/'City' (geo_city_data.json, geo_indicators_city.json, ~22,300 rows combined) is
+  // deliberately NOT added here: their ids are a third, previously undocumented place-id scheme
+  // ("City:Ainsworth", colon-separated) distinct from both schemes this module's file header
+  // already documents (geo_crosswalk.json's "city_<slug>" and the 17-char composite form) --
+  // normalizeGeoId's place branch would blind-slice "City:Ainsworth" to its last 7 characters
+  // and corrupt it (e.g. "City:Ainsworth".slice(-7) = "nsworth"). Flagged to
+  // search-results-audit/downloads-audit as a real finding, not fixed here.
+  national: 'us', // pipeline_staging/employment_*_rows.json (21 rows): id "01000000000000000"
+  // ends with FIXED_GEO_IDS.us's "1000000000000000", confirmed live.
+  metro: 'cbsa', // pipeline_staging/employment_*_rows.json, fork3/4/5_*_rows.json (85 rows): id
+  // "0[13]000000000036540" ends with FIXED_GEO_IDS.cbsa's "36540", confirmed live.
+  local: 'county', // geo_indicators_social_justice_r1_allrace.json (14 rows): geography_id is
+  // already a bare 5-digit county FIPS (e.g. "31109" = Lancaster County), not a level needing
+  // decoding -- same mistagged-as-county-data pattern search-sidebar.tsx already documented for
+  // 'county_subdivision', just a different raw spelling.
 };
 
 /** Classifies a raw geo_type/geography_level value into a canonical level. */
