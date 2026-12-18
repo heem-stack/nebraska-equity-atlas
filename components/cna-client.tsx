@@ -627,7 +627,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
         <h2 style={{ margin: '0 0 20px', fontSize: '20px', color: '#1B1B1B' }}>
           Community &amp; Organization Setup
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+        <div className="cna-2col-grid" style={{ display: 'grid', gap: '16px' }}>
           <div>
             <label style={labelStyle}>Organization Name *</label>
             <input
@@ -687,7 +687,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
 
         {/* Race Comparison — fixed to Black/White, the only pair the underlying
             data actually supports (see note at fLabel/cLabel above). */}
-        <div style={{ marginTop: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+        <div className="cna-2col-grid" style={{ marginTop: '16px', display: 'grid', gap: '12px' }}>
           <div>
             <label style={labelStyle}>Focal Population</label>
             <select style={inputStyle} value="black" disabled>
@@ -905,9 +905,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
                   )}
                 </div>
                 <div
+                  className="cna-2col-grid"
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
                     gap: '12px',
                     marginTop: '12px',
                   }}
@@ -1230,9 +1230,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta }
         </div>
 
         <div
+          className="cna-2col-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
             gap: '16px',
             marginBottom: '20px',
           }}

@@ -832,8 +832,13 @@ footer a { color: rgba(255,255,255,0.8); }
 }
 @media (max-width: 1024px) {
   .legislation-three-panel { grid-template-columns: 1fr; }
-  .legislation-panel--left { order: 2; }
-  .legislation-panel--right { order: 3; }
+  /* Both panels stay `position: sticky` at the same `top` offset (see .legislation-panel
+     below) so they can sit beside the much-taller center column on desktop. Once the grid
+     collapses to one column here, that offset makes both panels "stick" at the same spot
+     simultaneously and the later one paints over the earlier one -- static removes the
+     collision since there's no longer a separate scrolling column for either to stick within. */
+  .legislation-panel--left { order: 2; position: static; }
+  .legislation-panel--right { order: 3; position: static; }
   .legislation-center { order: 1; }
 }
 .legislation-center { min-width: 0; }
@@ -1314,3 +1319,40 @@ footer a { color: rgba(255,255,255,0.8); }
 .legislation-page-btn:hover:not(:disabled) { background: var(--g-bg-secondary); }
 .legislation-page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .legislation-page-btn--active { background: var(--g-primary); color: #fff; border-color: var(--g-primary); }
+
+/* ===== CNA BUILDER ===== */
+/* Shared by the 4 side-by-side form/card grids in components/cna-client.tsx (Setup fields,
+   Setup race-comparison row, BPRS magnitude/concern sliders, Export summary boxes) -- each
+   keeps its own gap/margin as an inline style, only grid-template-columns moves here so a
+   single breakpoint can collapse all 4 to one column instead of squeezing both columns to
+   ~140px on a phone-width screen. */
+.cna-2col-grid {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 640px) {
+  .cna-2col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== HOME / SEARCH EQUITY MAP LEGEND ===== */
+/* components/nebraska-map.tsx's choropleth legend (county poverty rate / ZIP equity gap score)
+   is an absolute bottom-right corner overlay on desktop. At narrow widths the map itself shrinks
+   to ~343px, and the legend's 5-6 swatch rows plus wrapped caption text covered close to half of
+   it, hiding whatever county/ZIP sat underneath (the overlay has pointerEvents:none, so a tap
+   still reaches the map -- the user just can't see what they're tapping). Below this breakpoint
+   the legend becomes a normal block that flows after the map in the DOM, so it renders below the
+   map instead of over it. */
+.map-legend {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+}
+@media (max-width: 480px) {
+  .map-legend {
+    position: static;
+    margin-top: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
