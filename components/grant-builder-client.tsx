@@ -236,6 +236,153 @@ function getDomainStats(
   return merged.slice(0, 8);
 }
 
+// ============= getCanonicalDomainStats (triaged canonical-catalog indicators) ===
+//
+// canonical_extended_allrace.json carries 62 indicators total; getDomainStats()
+// above only ever reads home_stats.json's 5 headline indicators (economics x3,
+// workforce, health), which is the root cause of "only 3 of 13 domains work in
+// Statewide/City mode" flagged by a prior audit round. This function closes most
+// of that gap for the indicators a full per-indicator unit/shape triage (done
+// this round) confirmed safe to run through the same target/comparison
+// rate-ratio math as the existing 5 -- i.e. a clean 0-100 percentage or a
+// per-100,000 rate, one row per canonical race group, no overlapping/ambiguous
+// race categories.
+//
+// Of the 62 total indicators, 5 are DEM001-005 (handled separately -- see
+// getCountyGaps()'s comment for why only DEM005 is wired anywhere), and of the
+// remaining 57:
+//   - 5 are exact duplicates of data already surfaced via home_stats.json
+//     (health.sahie_uninsured_allrace, health.sahie_uninsured_allrace_r7,
+//     acs_poverty_rate, acs_homeownership_rate, acs_median_household_income --
+//     confirmed byte-for-byte identical per-race values) -- excluded here since
+//     wiring them in again would be pure duplication, not new coverage.
+//   - acs_unemployment_rate is NOT a duplicate -- confirmed its per-race values
+//     here (white 28.88%, nhpi 32.06%) are wildly different from, and far less
+//     plausible than, home_stats.json's own values for the identical
+//     indicator_id (white 2.44%, same vintage label). A statewide white
+//     unemployment rate of 28.88% is implausible on its face (true NE
+//     unemployment is ~3%) -- this is a real, serious upstream data bug, not a
+//     UI issue. Deliberately NOT wired in and NOT "fixed" by picking one source
+//     over the other -- that would be guessing at data semantics. Flagged to
+//     pipeline-audit as its own critical finding.
+//   - 19 indicators (18 acs5_2024.* indicators plus economics.acs_ne_owner_
+//     cost_burden_30plus_with_mortgage_2023, same underlying source) carry BOTH
+//     a "White alone" row and a "White alone, not Hispanic" row for the same
+//     indicator/geo/year -- both resolve to the same canonical race key
+//     ('white') in lib/canonical/race.ts's LABEL_MAP, so a per-race lookup
+//     would silently pick whichever row happens to load first/last, not a real
+//     choice. Excluded here pending a one-line provenance decision (prefer the
+//     mutually-exclusive "not Hispanic" row, matching the convention everywhere
+//     else in this app) rather than guessed at silently.
+//   - 11 are composition shares that sum to ~100% across races within a
+//     geography/year (confirmed by summing each: economics.abs_employer_firms_
+//     share_race, economics.eeo1_share_all_employees/executives, education.
+//     ipeds_bachelors_share, health.medicaid_enrollee_race_share, population.
+//     race_share_2023, and 5 social_justice.*_share_race indicators) -- these
+//     answer "what share of all X are race R", not "what rate of outcome X does
+//     race R experience", so running them through this file's rate-ratio math
+//     would reproduce the exact DEM002/DEM004 framing mistake a prior round
+//     already caught and reverted (see getCountyGaps()'s comment). Needs its
+//     own share-of-total display mode, not a formatter tweak -- deferred.
+//   - 4 NAEP indicators (grade4/8 x math/reading) are raw ~180-290 test scores,
+//     not a 0-100 rate -- needs a reference-range display, not ratio math.
+//     Deferred, same reason as the shares above.
+//   - housing.pit_overall_homeless_representation_ratio is itself ALREADY a
+//     pre-computed ratio (0.34-7.14) -- running it through this file's own
+//     target/comparison math would compute a ratio-of-ratios, a different and
+//     more confusing number than the metric's own value. Needs its own display
+//     treatment, not a quick wire-in. Deferred.
+//   - acs5_2024.median_age, acs5_2024.population and acs_total_population are
+//     raw ages/counts, not rates -- a "rate ratio" between two race groups'
+//     population counts or median ages isn't a meaningful disparity metric (it
+//     mostly just reflects demographic composition). Deferred.
+//   - economics.acs_ne_housing_pre1940_share_2023 and population.nebraska_
+//     total_2023 carry only a single row each with no race breakdown at all
+//     (the former's only row is oddly labeled race_group "Black alone" for what
+//     reads like a statewide housing-stock-age stat -- flagged as a likely
+//     source-data labeling bug) -- neither can support a two-race comparison.
+//     Excluded, not wired.
+//
+// That leaves the 16 below: all clean 0-100 percentages or per-100,000 rates,
+// one row per canonical race, confirmed not a duplicate of anything already
+// shown. economics.unemployment_race_epi's own plausible 2.7-5% figures (a
+// different source, EPI not ACS) independently corroborate that it's
+// acs_unemployment_rate's numbers above that are wrong, not home_stats.json's.
+const CANONICAL_SAFE_INDICATORS: Record<
+  string,
+  { label: string; domain: string; vintage: string; unit: 'percent_0_100' | 'rate_per_100k' }
+> = {
+  acs_bachelors_or_higher: { label: "Bachelor's Degree or Higher", domain: 'education', vintage: 'ACS 2019–2023', unit: 'percent_0_100' },
+  'economics.hmda_home_purchase_denial_race_2024': { label: 'Home Purchase Loan Denial Rate', domain: 'economics', vintage: 'HMDA 2024', unit: 'percent_0_100' },
+  'economics.hmda_home_purchase_denial_race_2025': { label: 'Home Purchase Loan Denial Rate', domain: 'economics', vintage: 'HMDA 2025', unit: 'percent_0_100' },
+  'economics.unemployment_race_epi': { label: 'Unemployment Rate (EPI)', domain: 'economics', vintage: 'EPI 2026', unit: 'percent_0_100' },
+  'education.absent_over_20_days_pct_race': { label: 'Chronic Absenteeism Rate (20+ Days)', domain: 'education', vintage: 'NDE 2024', unit: 'percent_0_100' },
+  'education.children_poverty_race': { label: 'Child Poverty Rate', domain: 'education', vintage: '2024', unit: 'percent_0_100' },
+  'education.graduation_4yr_cohort_race': { label: '4-Year Graduation Rate', domain: 'education', vintage: 'NDE 2025', unit: 'percent_0_100' },
+  'education.nscas_ela_proficient_race': { label: 'NSCAS ELA Proficiency Rate', domain: 'education', vintage: 'NSCAS 2024', unit: 'percent_0_100' },
+  'education.nscas_math_proficient_race': { label: 'NSCAS Math Proficiency Rate', domain: 'education', vintage: 'NSCAS 2024', unit: 'percent_0_100' },
+  'education.nscas_science_proficient_race': { label: 'NSCAS Science Proficiency Rate', domain: 'education', vintage: 'NSCAS 2024', unit: 'percent_0_100' },
+  'education.students_disciplined_pct_race': { label: 'Students Disciplined Rate', domain: 'education', vintage: 'NDE 2024', unit: 'percent_0_100' },
+  'education.teens_not_in_school_not_grad_race': { label: 'Teens Not in School, Not Graduated', domain: 'education', vintage: '2023', unit: 'percent_0_100' },
+  'health.aecf_low_birthweight_race': { label: 'Low Birthweight Rate', domain: 'health', vintage: 'AECF 2015', unit: 'percent_0_100' },
+  'health.low_birth_weight_allrace': { label: 'Low Birthweight Rate', domain: 'health', vintage: '2024', unit: 'percent_0_100' },
+  'health.sahie_uninsured_allrace_2024': { label: 'Uninsured Rate', domain: 'health', vintage: 'SAHIE 2024', unit: 'percent_0_100' },
+  'health.allcause_mortality_age_adjusted': {
+    label: 'All-Cause Mortality Rate (Age-Adjusted, per 100,000)',
+    domain: 'health',
+    vintage: 'NDHHS 2024',
+    unit: 'rate_per_100k',
+  },
+};
+
+function getCanonicalDomainStats(
+  rows: IndicatorRow[],
+  domains: string[],
+  primaryRaceKey: string | null,
+  comparisonRaceKey: string | null,
+): EquityGapItem[] {
+  if (!rows.length || primaryRaceKey == null || comparisonRaceKey == null) return [];
+
+  const results: EquityGapItem[] = [];
+  for (const [id, meta] of Object.entries(CANONICAL_SAFE_INDICATORS)) {
+    if (!domains.includes(normalizeDataDomain(meta.domain))) continue;
+    const indicatorRows = rows.filter((r) => r.indicator_id === id && r.geography_id === 'NE');
+    if (indicatorRows.length === 0) continue;
+
+    // 'ne_state_avg' is the UI's alias for the "All races" row -- raceSlug()
+    // itself only ever returns 'all' for that row (see Bug A's comment on
+    // derivePrimaryComparisonRaceKeys() below), so it's matched explicitly
+    // here rather than via raceSlug() directly, the same convention
+    // home_stats.json's own rates_by_race keys already use.
+    const rateFor = (key: string): number | null => {
+      const row = indicatorRows.find((r) => {
+        const slug = raceSlug({ group: r.race_group });
+        return key === 'ne_state_avg' ? slug === 'all' : slug === key;
+      });
+      return row?.value ?? null;
+    };
+
+    const target = rateFor(primaryRaceKey);
+    const comparison = rateFor(comparisonRaceKey);
+    if (target == null || comparison == null || comparison <= 0) continue;
+    const rr = target / comparison;
+    if (rr <= 0 || rr >= 100) continue;
+
+    results.push({
+      indicator_id: id,
+      label: meta.label,
+      domain: meta.domain,
+      black: target,
+      white: comparison,
+      rate_ratio: rr,
+      unit: meta.unit,
+      vintage: meta.vintage,
+      scope: 'statewide',
+    });
+  }
+  return results;
+}
+
 // Shared primary/comparison race-key derivation — previously duplicated at
 // every getDomainStats()/getZctaGaps() call site; factored out so fixing the
 // race-mislabeling bug above didn't mean copying this logic three more times.
@@ -1015,8 +1162,9 @@ export default function GrantBuilderClient({
       const progDomain = prog?.domain ?? 'economics';
       const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [progDomain];
       const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
-      const gaps = homeStats ? getDomainStats(homeStats, domainsToQuery, primaryRaceKey, comparisonRaceKey) : [];
-      setTopGaps(gaps);
+      const homeStatsGaps = homeStats ? getDomainStats(homeStats, domainsToQuery, primaryRaceKey, comparisonRaceKey) : [];
+      const canonicalGaps = getCanonicalDomainStats(data, domainsToQuery, primaryRaceKey, comparisonRaceKey);
+      setTopGaps([...homeStatsGaps, ...canonicalGaps].slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1060,7 +1208,13 @@ export default function GrantBuilderClient({
       const statewideFallbackCounty = homeStats
         ? getDomainStats(homeStats, domainsCounty, primaryRaceKeyCounty, comparisonRaceKeyCounty)
         : [];
-      setTopGaps([...countyGaps, ...statewideFallbackCounty].slice(0, 8));
+      const canonicalFallbackCounty = getCanonicalDomainStats(
+        data,
+        domainsCounty,
+        primaryRaceKeyCounty,
+        comparisonRaceKeyCounty,
+      );
+      setTopGaps([...countyGaps, ...statewideFallbackCounty, ...canonicalFallbackCounty].slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1082,7 +1236,9 @@ export default function GrantBuilderClient({
       const domainsCity = selectedDomains.length > 0 ? selectedDomains : [progDomainCity];
       const { primaryRaceKey: primaryRaceKeyCity, comparisonRaceKey: comparisonRaceKeyCity } =
         derivePrimaryComparisonRaceKeys(selectedRaces);
-      setTopGaps(homeStats ? getDomainStats(homeStats, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity) : []);
+      const homeStatsGapsCity = homeStats ? getDomainStats(homeStats, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity) : [];
+      const canonicalGapsCity = getCanonicalDomainStats(data, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity);
+      setTopGaps([...homeStatsGapsCity, ...canonicalGapsCity].slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1112,7 +1268,13 @@ export default function GrantBuilderClient({
     const gaps = homeStats
       ? getDomainStats(homeStats, domainsToQuery, statewideFallbackPrimary, statewideFallbackComparison)
       : [];
-    setTopGaps(gaps);
+    const canonicalFallbackZip = getCanonicalDomainStats(
+      data,
+      domainsToQuery,
+      statewideFallbackPrimary,
+      statewideFallbackComparison,
+    );
+    setTopGaps([...gaps, ...canonicalFallbackZip].slice(0, 8));
 
     // GB-01, GB-02, GW-01: load supplemental ZIP data
     const [allRace, equityGapMap, hp2030Data, healthInsData] = await Promise.all([
