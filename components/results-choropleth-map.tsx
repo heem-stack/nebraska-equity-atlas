@@ -89,6 +89,22 @@ export default function ResultsChoroplethMap({
   const [error, setError] = useState<string | null>(null);
   const [activeRaceth, setActiveRaceth] = useState(() => toCanonicalRaceth(initialRaceth));
   const [availableRaceths, setAvailableRaceths] = useState<string[]>([]);
+  const [mapReady, setMapReady] = useState(false);
+  // Same satellite-view feature as nebraska-map.tsx (Search page map) -- Esri World Imagery,
+  // free, no API key, off by default since the choropleth is this widget's whole purpose.
+  const [satelliteOn, setSatelliteOn] = useState(false);
+
+  function toggleSatellite() {
+    const map = mapRef.current;
+    if (!map) return;
+    const next = !satelliteOn;
+    setSatelliteOn(next);
+    map.setLayoutProperty('rcm-satellite', 'visibility', next ? 'visible' : 'none');
+    map.setPaintProperty('rcm-fill', 'fill-opacity', [
+      'case', ['boolean', ['feature-state', 'hovered'], false], next ? 1.0 : 0.95, next ? 0.9 : 0.78,
+    ]);
+    map.setPaintProperty('rcm-outline', 'line-width', next ? 1.0 : 0.6);
+  }
 
   // Load county data and index by {raceth → {fips → value}}
   useEffect(() => {
@@ -193,13 +209,26 @@ export default function ResultsChoroplethMap({
           },
           bounds: [-104.05, 39.99, -95.3, 43.0],
           fitBoundsOptions: { padding: 16 },
-          attributionControl: false,
+          // Esri's terms require visible attribution whenever the satellite layer can be shown.
+          attributionControl: { compact: true },
           scrollZoom: false,
         });
         mapRef.current = map;
 
         map.on('load', () => {
           if (!map) return;
+          setMapReady(true);
+          // Satellite imagery, added first so it's the bottom-most layer.
+          map.addSource('rcm-satellite', {
+            type: 'raster',
+            tiles: [
+              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Esri, Maxar, Earthstar Geographics',
+          });
+          map.addLayer({ id: 'rcm-satellite', type: 'raster', source: 'rcm-satellite', layout: { visibility: 'none' } });
+
           map.addSource('rcm-counties', {
             type: 'geojson',
             data: { ...geojson, features: geojson.features.map(f => ({ ...f, properties: { ...f.properties, rate: null } })) },
@@ -296,6 +325,37 @@ export default function ResultsChoroplethMap({
           ref={containerRef}
           style={{ width: '100%', height: '260px', borderRadius: '4px', border: '1px solid #DFE1E2', overflow: 'hidden' }}
         />
+
+        {mapReady && (
+          <button
+            type="button"
+            onClick={toggleSatellite}
+            aria-pressed={satelliteOn}
+            aria-label={satelliteOn ? 'Switch to map view' : 'Switch to satellite view'}
+            style={{
+              position: 'absolute',
+              top: '0.5rem',
+              left: '0.5rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.3rem',
+              padding: '0.2rem 0.5rem',
+              borderRadius: '3px',
+              border: '1px solid #c9d2dc',
+              backgroundColor: satelliteOn ? '#162E51' : 'rgba(255,255,255,0.93)',
+              color: satelliteOn ? '#FFFFFF' : '#1B1B1B',
+              fontSize: '0.7rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1.5 5.5L8 1.5l6.5 4-6.5 4-6.5-4z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+              <path d="M1.5 10.5L8 14.5l6.5-4" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+            </svg>
+            {satelliteOn ? 'Map' : 'Satellite'}
+          </button>
+        )}
 
         {/* Hover tooltip */}
         {hoveredInfo && (

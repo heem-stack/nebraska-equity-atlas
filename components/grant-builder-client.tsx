@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import React from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
@@ -2844,6 +2844,15 @@ export default function GrantBuilderClient({
                 </label>
               ))}
             </div>
+
+            {/* 2026-12-18 (contract-law-informed features): two reference tools for first-time
+                grantees, scoped as general education -- not compliance or legal advice. Most of
+                what a procurement-contract-law reference covers (FAR, bid protests, CAS) governs
+                federal PROCUREMENT contracts, a different legal framework from GRANTS, which are
+                mostly governed by 2 CFR 200 (Uniform Guidance). Both components below carry an
+                explicit "read your actual award terms" disclaimer for that reason. */}
+            <GrantClauseGlossary />
+            <GrantReadinessChecklist />
           </div>
         </div>
 
@@ -2973,17 +2982,47 @@ export default function GrantBuilderClient({
                 {/* Section E — Equity Narrative (GB-14 fix) */}
                 <SectionBlock title="E — Equity Narrative" icon="✍️">
                   {orgName || orgMission || targetPopulation || currentPrograms ? (
-                    <p
-                      style={{
-                        fontSize: '13px',
-                        color: '#3D4551',
-                        margin: 0,
-                        lineHeight: 1.7,
-                        whiteSpace: 'pre-line',
-                      }}
-                    >
-                      {generateNarrative()}
-                    </p>
+                    <>
+                      {/* 2026-12-18 (urban-planning-informed feature): a needs narrative is
+                          persuasive framing of the problem and the organization's fit to solve
+                          it -- in Hopkins's planning-mechanism terms, a "vision" document, not a
+                          "strategy" (it doesn't lay out a phased, contingent plan). Labeled so
+                          the user knows what kind of document this pairs best with. */}
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '0.5rem',
+                          padding: '8px 10px',
+                          marginBottom: '10px',
+                          backgroundColor: '#F0F6FB',
+                          border: '1px solid #B6D4EC',
+                          borderRadius: '4px',
+                          fontSize: '11px',
+                          color: '#162E51',
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        <span aria-hidden="true" style={{ fontWeight: 700 }}>🧭</span>
+                        <span>
+                          <strong>This reads as a vision document</strong> — persuasive framing of
+                          the need and your fit to address it. Pairs best with a funder weighing
+                          impact and story over phased milestones; add your own project-scope
+                          section for a funder that wants a detailed implementation plan.
+                        </span>
+                      </div>
+                      <p
+                        style={{
+                          fontSize: '13px',
+                          color: '#3D4551',
+                          margin: 0,
+                          lineHeight: 1.7,
+                          whiteSpace: 'pre-line',
+                        }}
+                      >
+                        {generateNarrative()}
+                      </p>
+                    </>
                   ) : (
                     <p style={{ fontSize: '13px', color: '#71767A', margin: 0 }}>
                       Fill in the Organization Profile fields on the left to generate a customized
@@ -3292,6 +3331,223 @@ function SectionBlock({
       </div>
       <div style={{ padding: '12px' }}>{children}</div>
     </div>
+  );
+}
+
+// ============= Contract-law-informed reference tools ===========================
+// Scoped as general education for a first-time grantee, not compliance/legal advice. Most
+// procurement-contract-law material (FAR, bid protests, CAS) governs federal PROCUREMENT
+// contracts -- a different legal framework from GRANTS, mostly governed by 2 CFR 200 (Uniform
+// Guidance). Both components below state that distinction and carry a "read your actual award
+// terms" disclaimer rather than asserting what a specific award document says.
+
+const GRANT_CLAUSES: { term: string; plain: string }[] = [
+  {
+    term: 'Reporting covenant',
+    plain:
+      'A promise in the award agreement that you will submit progress or financial reports on a set schedule (often quarterly). Missing a reporting deadline is one of the most common reasons an award gets flagged — put the dates on your calendar the day you sign.',
+  },
+  {
+    term: 'Period of performance',
+    plain:
+      'The window of time during which you can actually spend the money and the work has to happen. Costs outside this window are usually not reimbursable, even if the work was related to the grant.',
+  },
+  {
+    term: 'Match / cost-share requirement',
+    plain:
+      'A requirement that your organization contribute some of its own money, staff time, or in-kind resources alongside the grant funds (e.g., "25% match"). Track match contributions as carefully as the grant spending itself — funders audit this.',
+  },
+  {
+    term: 'Allowable costs',
+    plain:
+      'Expenses the funder will actually reimburse or let you count toward the budget. What counts varies by funder and by cost category — check the award\'s specific budget rules (and 2 CFR 200 Subpart E for federal funds) before assuming an expense qualifies.',
+  },
+  {
+    term: 'Drawdown / reimbursement basis',
+    plain:
+      'How you actually get the money: some awards pay you in advance (a "drawdown" against an approved budget), others only reimburse you after you\'ve already spent and documented the cost. This changes your organization\'s cash-flow planning significantly.',
+  },
+  {
+    term: 'Termination for convenience',
+    plain:
+      'A clause letting the funder end the award early even if you haven\'t done anything wrong — usually because their own funding or priorities changed. It typically entitles you to be paid for allowable costs already incurred, not for the full remaining award.',
+  },
+  {
+    term: 'Indemnification',
+    plain:
+      'A clause where one party agrees to cover the other\'s losses from certain claims (e.g., you agree to cover the funder\'s legal costs if your program causes harm to a third party). These clauses can carry real financial exposure — have someone who understands your insurance coverage review this specifically.',
+  },
+  {
+    term: 'Single Audit requirement',
+    plain:
+      'If your organization spends $750,000+ in federal awards in a fiscal year (combined across all federal funding), federal rules require an independent "Single Audit" of your whole organization\'s federal spending, not just this one grant.',
+  },
+];
+
+function GrantClauseGlossary() {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      open={open}
+      onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
+      style={{ marginBottom: '14px', border: '1px solid #DFE1E2', borderRadius: '4px', overflow: 'hidden' }}
+    >
+      <summary
+        style={{
+          background: '#F0F0F0',
+          padding: '7px 12px',
+          fontSize: '12px',
+          fontWeight: 700,
+          color: '#3D4551',
+          cursor: 'pointer',
+          userSelect: 'none',
+        }}
+      >
+        📖 What does that clause mean?
+      </summary>
+      <div style={{ padding: '12px' }}>
+        <p style={{ margin: '0 0 10px', fontSize: '11px', color: '#71767A', lineHeight: 1.5 }}>
+          Plain-language explanations of terms you may see in a grant award agreement. This is
+          general education, not legal or compliance advice — always read your actual award
+          terms and your state's law, and ask your funder or an attorney about anything
+          consequential.
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {GRANT_CLAUSES.map(({ term, plain }) => (
+            <div key={term}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#005EA2', marginBottom: '2px' }}>
+                {term}
+              </div>
+              <div style={{ fontSize: '12px', color: '#3D4551', lineHeight: 1.5 }}>{plain}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </details>
+  );
+}
+
+const READINESS_ITEMS: { id: string; label: string; help: string }[] = [
+  {
+    id: 'owner',
+    label: 'Someone is named as responsible for grant compliance',
+    help: 'One person (even in a small org) should own tracking deadlines, reporting, and documentation — not "whoever has time."',
+  },
+  {
+    id: 'documentation',
+    label: 'You have a plan for documenting every expense against this grant',
+    help: 'Receipts, timesheets for staff charged to the grant, and a simple ledger tied to the award\'s budget categories — set this up before the first dollar is spent, not after.',
+  },
+  {
+    id: 'match',
+    label: 'If match/cost-share is required, you know exactly how you\'ll track and prove it',
+    help: 'In-kind match (volunteer hours, donated space) needs the same level of documentation as cash match — funders ask for it during audits.',
+  },
+  {
+    id: 'reporting',
+    label: 'You know who signs and submits required reports, and when they\'re due',
+    help: 'Put every reporting deadline from the award agreement on a shared calendar the day you sign.',
+  },
+  {
+    id: 'reviewer',
+    label: 'Someone other than the grant writer will review the signed agreement before it\'s accepted',
+    help: 'A second set of eyes — a board member, ED, or outside advisor — catches terms (match, indemnification, reporting burden) the proposal stage didn\'t surface.',
+  },
+];
+
+function GrantReadinessChecklist() {
+  const [open, setOpen] = useState(false);
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const saved = window.localStorage.getItem('nea-grant-readiness-checklist');
+      if (saved) setChecked(JSON.parse(saved));
+    } catch {
+      // Ignore malformed/unavailable storage — checklist just starts empty.
+    }
+  }, []);
+
+  function toggle(id: string) {
+    setChecked((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      if (typeof window !== 'undefined') {
+        try {
+          window.localStorage.setItem('nea-grant-readiness-checklist', JSON.stringify(next));
+        } catch {
+          // Storage may be unavailable (private browsing, quota) — checklist still works
+          // in-session, it just won't persist across visits.
+        }
+      }
+      return next;
+    });
+  }
+
+  const doneCount = READINESS_ITEMS.filter((i) => checked[i.id]).length;
+
+  return (
+    <details
+      open={open}
+      onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
+      style={{ marginBottom: '14px', border: '1px solid #DFE1E2', borderRadius: '4px', overflow: 'hidden' }}
+    >
+      <summary
+        style={{
+          background: '#F0F0F0',
+          padding: '7px 12px',
+          fontSize: '12px',
+          fontWeight: 700,
+          color: '#3D4551',
+          cursor: 'pointer',
+          userSelect: 'none',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <span>✅ Grant-readiness checklist</span>
+        <span style={{ fontWeight: 400, color: '#71767A' }}>
+          {doneCount}/{READINESS_ITEMS.length}
+        </span>
+      </summary>
+      <div style={{ padding: '12px' }}>
+        <p style={{ margin: '0 0 10px', fontSize: '11px', color: '#71767A', lineHeight: 1.5 }}>
+          A short pre-award check, not a compliance program. Covers what a small organization
+          realistically needs before accepting federal or state pass-through funds. Saved on
+          this device only.
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {READINESS_ITEMS.map((item) => (
+            <label
+              key={item.id}
+              style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', cursor: 'pointer' }}
+            >
+              <input
+                type="checkbox"
+                checked={!!checked[item.id]}
+                onChange={() => toggle(item.id)}
+                style={{ marginTop: '2px', flexShrink: 0 }}
+              />
+              <span>
+                <span
+                  style={{
+                    display: 'block',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    color: checked[item.id] ? '#71767A' : '#3D4551',
+                    textDecoration: checked[item.id] ? 'line-through' : 'none',
+                  }}
+                >
+                  {item.label}
+                </span>
+                <span style={{ fontSize: '11px', color: '#71767A', lineHeight: 1.4 }}>{item.help}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </details>
   );
 }
 

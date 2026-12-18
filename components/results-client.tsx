@@ -75,6 +75,60 @@ const DOMAIN_LABELS: Record<string, string> = {
   geographic: 'Food Access',
 };
 
+/** 2026-12-18 (urban-planning-informed feature): indicators from different domains are often
+ *  genuinely interdependent in the Hopkins "Four I's" sense -- a housing decision depends on
+ *  infrastructure capacity and vice versa, employment outcomes and educational attainment are
+ *  mutually reinforcing -- so viewing one domain in isolation can miss the real picture. This is
+ *  a hand-curated relationship table (deliberately NOT inferred from the data/statistics, since
+ *  these are planning-domain relationships, not correlations) driving the "Related to X" panel
+ *  below the domain score cards. Only surfaced when the related domain actually has data for the
+ *  current geography (filtered against `availableDomains` at render time).
+ */
+const DOMAIN_RELATIONS: Record<string, { domain: string; why: string }[]> = {
+  housing: [
+    { domain: 'infrastructure', why: 'Housing development and infrastructure capacity are interdependent — new housing depends on transit, utilities and road capacity, and vice versa.' },
+    { domain: 'economics', why: 'Housing cost burden is driven by the same employment and income conditions Economics tracks.' },
+  ],
+  housing_infrastructure: [
+    { domain: 'economics', why: 'Housing and infrastructure costs are driven by the same employment and income conditions Economics tracks.' },
+  ],
+  infrastructure: [
+    { domain: 'housing', why: 'Infrastructure capacity and housing development are interdependent — one constrains where the other can go.' },
+  ],
+  economics: [
+    { domain: 'education', why: 'Employment outcomes and educational attainment are mutually reinforcing over time.' },
+    { domain: 'health', why: 'Employment status is one of the strongest predictors of health insurance coverage.' },
+  ],
+  education: [
+    { domain: 'economics', why: 'Educational attainment and employment outcomes are mutually reinforcing over time.' },
+    { domain: 'child_family_welfare', why: 'School outcomes like attendance and discipline are closely tied to household stability.' },
+  ],
+  health: [
+    { domain: 'economics', why: 'Health insurance coverage tracks closely with employment status.' },
+    { domain: 'health_insurance', why: 'Related measures of coverage and access.' },
+  ],
+  health_insurance: [
+    { domain: 'economics', why: 'Coverage tracks closely with employment status.' },
+  ],
+  criminal_justice: [
+    { domain: 'economics', why: 'Justice-system involvement and economic opportunity — employment, disconnected youth — are closely linked.' },
+    { domain: 'education', why: 'School discipline and chronic absenteeism are early indicators in the same population this domain tracks.' },
+  ],
+  social_justice: [
+    { domain: 'economics', why: 'Many Social Justice indicators (poverty, hardship) share root causes with Economics indicators.' },
+  ],
+  environmental_health: [
+    { domain: 'housing', why: 'Environmental hazards like flood risk, heat and toxic exposure are tied to where housing is located and its age and condition.' },
+  ],
+  social_services: [
+    { domain: 'child_family_welfare', why: 'Social-services usage and child and family welfare outcomes are closely linked.' },
+  ],
+  child_family_welfare: [
+    { domain: 'social_services', why: 'Child and family welfare outcomes and social-services usage are closely linked.' },
+    { domain: 'education', why: 'Household stability is closely tied to school outcomes like attendance and discipline.' },
+  ],
+};
+
 // CJ-02's old local DOMAIN_SLUG_ALIASES table (and the local resolveDomainAliasLocal() built
 // from it, used here 2026-12-16 through commit 434f3d9) is now replaced by
 // lib/canonical/domains.ts's resolveUiFilterSlug() — pipeline-audit added it specifically for
@@ -2532,6 +2586,105 @@ function MetricTrend({ history }: { history: Array<{ row: { year: number }; rr: 
   );
 }
 
+/** 2026-12-18 (urban-planning-informed feature): a one-page, print-ready "Equity Brief" —
+ *  distinct from the Grant Builder narrative (a funding-application document). This is a
+ *  quick-reference/advocacy brief: intent, a short list of plain-language principles, and the
+ *  evidence behind each, modeled on Cowan's design-guidance structure (intent + principles +
+ *  evidence, not a wall of raw numbers). Reuses DisparityMetricsPanel's already-computed,
+ *  already-ranked collapsedMetrics rather than recomputing anything -- the minimal structural
+ *  type below avoids importing DisparityMetricsPanel's locally-scoped MetricGroup/Candidate
+ *  types, same pattern as MetricTrend's props above. */
+type EquityBriefGroup = {
+  key: string;
+  race: string;
+  latest: { row: { displayLabel: string; domain: string; year: number }; rr: number; bhSig: boolean };
+};
+
+function EquityBrief({ collapsedMetrics }: { collapsedMetrics: EquityBriefGroup[] }) {
+  // collapsedMetrics is already sorted significant-first, then by |ln(rr)| magnitude (see its
+  // own comment in DisparityMetricsPanel) -- picking the first 4 significant ones preserves that
+  // ranking. If fewer than 2 are significant, backfill from the top of the full (already-sorted)
+  // list so the brief isn't nearly empty for a geography with little statistical significance,
+  // clearly labeling those entries as not yet significant rather than implying they are.
+  const significant = collapsedMetrics.filter(g => g.latest.bhSig);
+  const picks: EquityBriefGroup[] =
+    significant.length >= 2 ? significant.slice(0, 4) : collapsedMetrics.slice(0, 4);
+
+  const [geoName, setGeoName] = useState('this geography');
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const titlePart = document.title.split('—')[0]?.trim();
+    if (titlePart) setGeoName(titlePart);
+  }, []);
+
+  const generatedDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  return (
+    <>
+      <style>{`
+        @media print {
+          body * { visibility: hidden; }
+          .nea-equity-brief, .nea-equity-brief * { visibility: visible; }
+          .nea-equity-brief { position: absolute; top: 0; left: 0; width: 100%; padding: 1rem; }
+          .nea-equity-brief-no-print { display: none !important; }
+        }
+      `}</style>
+      <div className="nea-equity-brief" style={{ padding: '1.25rem 1.5rem', backgroundColor: '#FFFFFF', border: '1px solid #DFE1E2', borderTop: 'none' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <div>
+            <div style={{ fontSize: '1.125rem', fontWeight: 700, color: '#162E51' }}>Equity Brief — {geoName}</div>
+            <div style={{ fontSize: '0.75rem', color: '#71767A' }}>Generated {generatedDate} from Nebraska Equity Atlas data</div>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="nea-equity-brief-no-print"
+            style={{ padding: '0.375rem 0.875rem', borderRadius: '4px', border: '1px solid #005EA2', backgroundColor: '#005EA2', color: '#FFFFFF', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer' }}
+          >
+            🖨️ Print / Save as PDF
+          </button>
+        </div>
+
+        {picks.length === 0 ? (
+          <p style={{ fontSize: '0.875rem', color: '#565C65' }}>No disparity data available to summarize for {geoName}.</p>
+        ) : (
+          <>
+            <p style={{ fontSize: '0.875rem', color: '#1B1B1B', lineHeight: 1.6, marginBottom: '1rem' }}>
+              Of the {collapsedMetrics.length} race-by-indicator comparisons measured for {geoName},{' '}
+              {significant.length} showed a statistically significant disparity (BH-FDR, q=0.05). The
+              {significant.length >= 2 ? ' most pronounced significant gaps are' : ' largest measured gaps are'} summarized below.
+            </p>
+            <ol style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {picks.map(g => {
+                const { row, rr, bhSig } = g.latest;
+                const worse = rr >= 1;
+                return (
+                  <li key={g.key} style={{ fontSize: '0.875rem', color: '#1B1B1B', lineHeight: 1.6 }}>
+                    <strong>{row.displayLabel}</strong>
+                    <span style={{ color: '#71767A' }}> ({DOMAIN_LABELS[row.domain] ?? row.domain}, {row.year})</span>
+                    {': '}
+                    {getRaceLabel(g.race)} residents are at <strong>{rr.toFixed(2)}×</strong> the NE State Average
+                    {worse ? '' : ', a lower rate'}
+                    {' — '}
+                    <span style={{ fontWeight: 600, color: bhSig ? '#D54309' : '#71767A' }}>
+                      {bhSig ? 'statistically significant' : 'not yet statistically significant'}
+                    </span>.
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        )}
+
+        <p style={{ fontSize: '0.6875rem', color: '#71767A', marginTop: '1rem', borderTop: '1px solid #DFE1E2', paddingTop: '0.5rem' }}>
+          Source: Nebraska Equity Atlas, neequityatlas.com. Verify all figures against the full
+          Disparity Metrics table below before using this brief in a public document.
+        </p>
+      </div>
+    </>
+  );
+}
+
 /** R6: DisparityMetricsPanel — Full all-race disparity metrics table.
  *  Shows RR, RD, PAR% for all 7 non-reference races vs NE State Average ('all').
  *  Also applies BH-FDR correction at q=0.05 and highlights significant disparities.
@@ -2548,6 +2701,11 @@ function DisparityMetricsPanel({
 }) {
   type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number; bhSig: boolean };
   const [showAll, setShowAll] = useState(false);
+  // 2026-12-18 (urban-planning-informed feature, "Equity Brief"): a quick-reference, printable
+  // one-pager distinct from the Grant Builder narrative -- advocacy/briefing use rather than a
+  // funding application. Reuses this panel's already-computed, already-ranked significance data
+  // (collapsedMetrics/sigCount below) instead of recomputing anything.
+  const [showEquityBrief, setShowEquityBrief] = useState(false);
   // 2026-12-18 (user-requested redesign): this panel used to show one row per
   // (indicator, race, YEAR) -- the same real indicator (e.g. "Poverty Rate") repeated once per
   // ACS/decennial vintage it has data for, scattered across the list by raw RR magnitude with no
@@ -2681,12 +2839,34 @@ function DisparityMetricsPanel({
         }}
       >
         <span>Disparity Metrics — All Race Groups vs NE State Average</span>
-        <span style={{ fontSize: '0.75rem', fontWeight: 400, opacity: 0.9 }}>
-          {sigCount > 0 ? `${sigCount} BH-FDR significant (q=0.05) · ` : ''}
-          {collapsedMetrics.length} race × indicator pair{collapsedMetrics.length !== 1 ? 's' : ''}
-          {allMetrics.length > collapsedMetrics.length ? ` (${allMetrics.length} data points across years)` : ''}
+        <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: 400, opacity: 0.9 }}>
+            {sigCount > 0 ? `${sigCount} BH-FDR significant (q=0.05) · ` : ''}
+            {collapsedMetrics.length} race × indicator pair{collapsedMetrics.length !== 1 ? 's' : ''}
+            {allMetrics.length > collapsedMetrics.length ? ` (${allMetrics.length} data points across years)` : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowEquityBrief(v => !v)}
+            style={{
+              padding: '0.25rem 0.625rem',
+              borderRadius: '99px',
+              border: '1px solid rgba(255,255,255,0.5)',
+              backgroundColor: showEquityBrief ? '#FFFFFF' : 'transparent',
+              color: showEquityBrief ? '#162E51' : '#FFFFFF',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            📄 Equity Brief
+          </button>
         </span>
       </div>
+      {showEquityBrief && (
+        <EquityBrief collapsedMetrics={collapsedMetrics} />
+      )}
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8125rem' }}>
           <thead>
@@ -3844,6 +4024,49 @@ export default function ResultsClient({
           </div>
         </div>
       )}
+
+      {/* ── Related Indicators (urban-planning interdependence lens) ──
+          Only shown for a specific selected domain, and only suggests a related domain that
+          actually has data for this geography -- see DOMAIN_RELATIONS' comment above. */}
+      {activeDomain !== 'all' && (() => {
+        const related = (DOMAIN_RELATIONS[activeDomain] ?? []).filter(r => availableDomains.includes(r.domain));
+        if (related.length === 0) return null;
+        return (
+          <div style={{ marginBottom: '1.5rem', padding: '0.75rem 1rem', backgroundColor: '#F0F6FB', border: '1px solid #B6D4EC', borderRadius: '4px' }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#162E51', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Related to {DOMAIN_LABELS[activeDomain] ?? activeDomain}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {related.map(r => (
+                <button
+                  key={r.domain}
+                  type="button"
+                  onClick={() => setActiveDomain(r.domain)}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    textAlign: 'left',
+                    padding: '0.5rem 0.75rem',
+                    border: '1px solid #005EA2',
+                    borderRadius: '4px',
+                    backgroundColor: '#FFFFFF',
+                    cursor: 'pointer',
+                    maxWidth: '260px',
+                  }}
+                >
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#005EA2' }}>
+                    {DOMAIN_LABELS[r.domain] ?? r.domain} →
+                  </span>
+                  <span style={{ fontSize: '0.6875rem', color: '#565C65', marginTop: '0.125rem', lineHeight: 1.3 }}>
+                    {r.why}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ── Issue 3: Small population quality warning ── */}
       {smallPopWarning && (

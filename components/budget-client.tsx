@@ -261,6 +261,20 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: C
   const mapRef = useRef<import('maplibre-gl').Map | null>(null);
   const geojsonRef = useRef<CountyGeoJSON | null>(null);
   const [legendStops, setLegendStops] = useState<MapLegendStop[]>([]);
+  const [mapReady, setMapReady] = useState(false);
+  // Same satellite-view feature as the other two Atlas maps (nebraska-map.tsx, results-choropleth-
+  // map.tsx) -- Esri World Imagery, free, no API key, off by default.
+  const [satelliteOn, setSatelliteOn] = useState(false);
+
+  function toggleSatellite() {
+    const map = mapRef.current;
+    if (!map) return;
+    const next = !satelliteOn;
+    setSatelliteOn(next);
+    map.setLayoutProperty('bcm-satellite', 'visibility', next ? 'visible' : 'none');
+    map.setPaintProperty('bcm-fill', 'fill-opacity', next ? 0.92 : 0.78);
+    map.setPaintProperty('bcm-outline', 'line-width', next ? 0.9 : 0.5);
+  }
 
   const applySpending = useCallback((spending: Map<string, number>) => {
     const map = mapRef.current;
@@ -346,13 +360,26 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: C
           },
           bounds: [-104.05, 39.99, -95.3, 43.0],
           fitBoundsOptions: { padding: 16 },
-          attributionControl: false,
+          // Esri's terms require visible attribution whenever the satellite layer can be shown.
+          attributionControl: { compact: true },
           scrollZoom: false,
         });
         mapRef.current = map;
 
         map.on('load', () => {
           if (!map) return;
+          setMapReady(true);
+          // Satellite imagery, added first so it's the bottom-most layer.
+          map.addSource('bcm-satellite', {
+            type: 'raster',
+            tiles: [
+              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Esri, Maxar, Earthstar Geographics',
+          });
+          map.addLayer({ id: 'bcm-satellite', type: 'raster', source: 'bcm-satellite', layout: { visibility: 'none' } });
+
           map.addSource('bcm-counties', {
             type: 'geojson',
             // geometry: unknown in CountyFeature → cast to satisfy maplibre's GeoJSON type
@@ -382,6 +409,36 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: C
   return (
     <div style={{ position: 'relative' }}>
       <div ref={containerRef} style={{ width: '100%', height: 340, borderRadius: 8 }} />
+      {mapReady && (
+        <button
+          type="button"
+          onClick={toggleSatellite}
+          aria-pressed={satelliteOn}
+          aria-label={satelliteOn ? 'Switch to map view' : 'Switch to satellite view'}
+          style={{
+            position: 'absolute',
+            top: '0.625rem',
+            left: '0.625rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.3rem',
+            padding: '0.25rem 0.55rem',
+            borderRadius: '3px',
+            border: '1px solid #c9d2dc',
+            backgroundColor: satelliteOn ? '#162E51' : 'rgba(255,255,255,0.93)',
+            color: satelliteOn ? '#FFFFFF' : '#1B1B1B',
+            fontSize: '0.7rem',
+            fontWeight: 600,
+            cursor: 'pointer',
+          }}
+        >
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M1.5 5.5L8 1.5l6.5 4-6.5 4-6.5-4z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+            <path d="M1.5 10.5L8 14.5l6.5-4" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+          </svg>
+          {satelliteOn ? 'Map' : 'Satellite'}
+        </button>
+      )}
       {legendStops.length > 0 && (
         <MapLegend title={legendTitle ?? 'Spending'} unit="usd" stops={legendStops} />
       )}

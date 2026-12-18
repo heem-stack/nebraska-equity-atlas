@@ -1247,6 +1247,34 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           submitting this assessment.
         </p>
 
+        {/* 2026-12-18 (urban-planning-informed feature): a logic model is a fully worked-out
+            causal chain from inputs to long-term outcomes -- in Hopkins's planning-mechanism
+            terms, that's a "strategy" document (a phased, contingent path), not a "vision"
+            (persuasive framing). Labeled here so the user knows what kind of document this
+            pairs best with when choosing which funder/report to submit it to. */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '0.5rem',
+            padding: '0.625rem 0.875rem',
+            marginBottom: '16px',
+            backgroundColor: '#F0F6FB',
+            border: '1px solid #B6D4EC',
+            borderRadius: '4px',
+            fontSize: '12px',
+            color: '#162E51',
+            lineHeight: 1.5,
+          }}
+        >
+          <span aria-hidden="true" style={{ fontWeight: 700 }}>🧭</span>
+          <span>
+            <strong>This reads as a strategy document</strong> — a phased, causal plan from
+            inputs to long-term outcomes. Pairs best with a multi-year, milestone-based grant or
+            report, not a short persuasive pitch.
+          </span>
+        </div>
+
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '16px' }}>
           {[
             { label: 'Problem Statement', help: 'Define the equity gap using data', value: logicProblem, set: setLogicProblem },

@@ -62,12 +62,37 @@ const ZOOM_THRESHOLD = 8;
 
 export default function NebraskaMap() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<maplibre.Map | null>(null);
   const router = useRouter();
   const [hoveredCounty, setHoveredCounty] = useState<{ name: string; rate: number | null } | null>(null);
   const [hoveredZip, setHoveredZip] = useState<{ zcta: string; gap: number | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [viewMode, setViewMode] = useState<'county' | 'zip'>('county');
+  // 2026-12-18 (user-requested feature): real aerial imagery toggle, off by default -- the
+  // choropleth is the primary content, imagery is a supplementary basemap most users won't need.
+  // Esri World Imagery: free, no API key (no .env.local entry needed), standard XYZ raster tiles.
+  const [satelliteOn, setSatelliteOn] = useState(false);
+
+  // The choropleth's fill-opacity/line-width were tuned against the flat #f0f4f8 background, not
+  // real imagery -- bumped up here when satellite is on so the data stays legible over variable
+  // photo colors, restored exactly when it's off.
+  function toggleSatellite() {
+    const map = mapRef.current;
+    if (!map) return;
+    const next = !satelliteOn;
+    setSatelliteOn(next);
+    map.setLayoutProperty('satellite-imagery', 'visibility', next ? 'visible' : 'none');
+    map.setPaintProperty('zip-fill', 'fill-opacity', next ? 0.75 : 0.55);
+    map.setPaintProperty('county-fill', 'fill-opacity', [
+      'case',
+      ['boolean', ['feature-state', 'hovered'], false],
+      next ? 1.0 : 0.9,
+      next ? 0.85 : 0.7,
+    ]);
+    map.setPaintProperty('county-outline', 'line-width', next ? 1.2 : 0.8);
+    map.setPaintProperty('zip-outline', 'line-width', next ? 0.7 : 0.4);
+  }
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -128,9 +153,13 @@ export default function NebraskaMap() {
           },
           bounds: [-104.05, 39.99, -95.3, 43.0],
           fitBoundsOptions: { padding: 20 },
-          attributionControl: false,
+          // Esri's terms require visible attribution whenever the satellite layer can be shown,
+          // so this is on (compact, bottom-right) unconditionally rather than toggled with the
+          // layer -- a "sometimes-attributed" map is the wrong failure mode to risk.
+          attributionControl: { compact: true },
           scrollZoom: false,
         });
+        mapRef.current = map;
 
         // scrollZoom is off (so scrolling the page doesn't accidentally zoom the map), and
         // double-click-to-zoom is easy to miss, so without a visible control there was no
@@ -141,6 +170,24 @@ export default function NebraskaMap() {
         map.on('load', () => {
           if (!map) return;
           setMapLoaded(true);
+
+          // Satellite imagery -- added first so it's the bottom-most layer (choropleth fills
+          // draw on top without any beforeId juggling). Off by default; layout.visibility is
+          // flipped by the toggle button below via mapRef, not by re-adding the layer.
+          map.addSource('satellite-imagery', {
+            type: 'raster',
+            tiles: [
+              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Esri, Maxar, Earthstar Geographics',
+          });
+          map.addLayer({
+            id: 'satellite-imagery',
+            type: 'raster',
+            source: 'satellite-imagery',
+            layout: { visibility: 'none' },
+          });
 
           // Add all sources
           map.addSource('nebraska-zips', {
@@ -344,6 +391,38 @@ export default function NebraskaMap() {
   return (
     <div className="nebraska-map-wrapper" style={{ position: 'relative' }}>
       <div ref={containerRef} style={{ width: '100%', height: '420px', borderRadius: '4px' }} />
+      {mapLoaded && (
+        <button
+          type="button"
+          onClick={toggleSatellite}
+          aria-pressed={satelliteOn}
+          aria-label={satelliteOn ? 'Switch to map view' : 'Switch to satellite view'}
+          style={{
+            position: 'absolute',
+            top: '92px',
+            left: '10px',
+            zIndex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.375rem',
+            padding: '0.375rem 0.625rem',
+            borderRadius: '4px',
+            border: '2px solid rgba(0,0,0,0.1)',
+            backgroundColor: satelliteOn ? '#162E51' : '#FFFFFF',
+            color: satelliteOn ? '#FFFFFF' : '#1B1B1B',
+            fontSize: '0.75rem',
+            fontWeight: 600,
+            cursor: 'pointer',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.25)',
+          }}
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M1.5 5.5L8 1.5l6.5 4-6.5 4-6.5-4z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+            <path d="M1.5 10.5L8 14.5l6.5-4" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+          </svg>
+          {satelliteOn ? 'Map' : 'Satellite'}
+        </button>
+      )}
       {(hoveredZip || hoveredCounty) && (
         <div
           style={{
