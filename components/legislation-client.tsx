@@ -3,6 +3,189 @@
 import { useState, useMemo, useEffect } from 'react';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm, GlossaryIcon } from '@/components/glossary-term';
+import { fetchData } from '@/lib/fetch-data';
+
+// 2026-12-18: moved here from app/legislation/page.tsx. The three raw JSON files below
+// (legislation_bills_v2.json 7.9 MB, legislation_federal_bills.json 4.5 MB,
+// legislation_state_bills_current.json 8.0 MB -- ~20.4 MB total) used to be statically imported
+// and mapped at module scope in the server-rendered page, making them part of that route's
+// edge-function bundle. Confirmed (via the Cloudflare Pages API's build logs) to be the
+// dominant contributor to an 18.5 MB Worker bundle that intermittently exceeded Cloudflare's
+// per-request resource limit under concurrent load (HTTP 503 / "Worker exceeded resource
+// limits", reproduced directly: 1 of 8 simultaneous requests to /legislation 503'd). Fetching
+// them here instead, client-side after mount, keeps them out of the edge function entirely --
+// the same pattern results-client.tsx/grant-builder-client.tsx/downloads-client.tsx already use
+// for their own large data files.
+type RawBill = {
+  bill_id: string;
+  bill_number: string;
+  bill_type: string;
+  body: string;
+  title: string;
+  description: string;
+  status: string;
+  status_date: string;
+  last_action: string;
+  last_action_date: string;
+  equity_keyword: string;
+  keywords: string;
+  url: string;
+  equity_domain: string;
+  equity_domains: string[];
+  domain_confidence: number;
+};
+
+// L6/L9: 13-domain map
+const DOMAIN_MAP: Record<string, string> = {
+  'Criminal Justice': 'criminal_justice',
+  'Economics': 'economics',
+  'Education': 'education',
+  'Health': 'health',
+  'Housing': 'housing',
+  'Social Justice': 'social_justice',
+  'Workforce': 'workforce',
+  'Civil Rights': 'civil_rights',
+  'Civic': 'civic',
+  'Demographics': 'demographics',
+  'Infrastructure': 'infrastructure',
+  'Social Services': 'social_services',
+  'Policy & Legislation': 'policy_legislation',
+  'Other': 'other',
+  // Federal bills' equity_domains/domain_tags already use lowercase canonical slugs directly
+  // (not display names like the state-bill map above) — 'other' covers ~17.5% of federal bills
+  // that would otherwise be dropped to domains: [] by the VALID_DOMAINS filter below.
+  'other': 'other',
+};
+
+const VALID_DOMAINS = new Set(Object.values(DOMAIN_MAP));
+
+type NewBillJson = {
+  bill_id: string; bill_number: string; title: string; description: string;
+  state: string; session: string; status: string; url: string;
+  last_action: string; last_action_date: string; status_date: string;
+  equity_domain: string; equity_domains: string[] | string; domain_tags: string[] | string;
+  equity_keyword: boolean; domain_confidence: number;
+  chamber: string; sponsor: string;
+};
+
+function toArr(val: string[] | string | null | undefined): string[] {
+  if (Array.isArray(val)) return val;
+  if (typeof val === 'string' && val) return [val];
+  return [];
+}
+
+// Matches both bare sentinels ("Not Available", "N/A", "None", "Unknown") and the
+// "Sponsor "-prefixed form LegiScan's federal feed actually uses ("Sponsor Not Available",
+// 403 of 1225 federal bills) -- a prior narrowing of this check (commit 9d9b772) dropped the
+// prefix and let that literal placeholder string leak into the UI as a real sponsor name.
+// Single shared helper so the two call sites below can't drift apart again the same way.
+function isPlaceholderSponsor(sponsor: string): boolean {
+  return /^(sponsor\s+)?(not available|n\/a|none|unknown)$/i.test(sponsor.trim());
+}
+
+function mapNewBill(b: NewBillJson): Bill {
+  const rawDomains = toArr(b.equity_domains);
+  const domains = (rawDomains.length ? rawDomains : toArr(b.domain_tags))
+    .filter((d) => VALID_DOMAINS.has(d));
+  return {
+    id: b.bill_id,
+    number: b.bill_number,
+    title: b.title,
+    description: b.description || b.title,
+    session: b.session,
+    status: b.status,
+    domains,
+    summary: b.description || b.title,
+    introduced: b.status_date || b.last_action_date || '',
+    sponsor: (b.sponsor && !isPlaceholderSponsor(b.sponsor)) ? b.sponsor : '',
+    chamber: b.chamber || '',
+    lastAction: b.last_action || '',
+    equity_flagged: b.domain_confidence >= 0.8,
+    equity_keyword: b.equity_keyword === true,
+    url: b.url || '',
+  };
+}
+
+const ORDINAL_SUFFIX = (n: number): string => {
+  if (n % 100 >= 11 && n % 100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1: return `${n}st`;
+    case 2: return `${n}nd`;
+    case 3: return `${n}rd`;
+    default: return `${n}th`;
+  }
+};
+
+// legislation_bills_v2.json carries no session field of its own -- the only clue to which
+// Nebraska Legislature a bill belongs to is the session-start year in its LegiScan URL
+// (.../LB1/2025 vs .../LB1/2023). Needed once the 108th Legislature's bills were added
+// alongside the 109th's: bill numbering restarts every biennium, so without this, 1,728 of
+// 3,866 state bills shared a bill number with an unrelated bill from the other legislature
+// (e.g. two different bills both "LB1") with no way to tell them apart in the UI.
+// The 109th Legislature (2025-2026) is the anchor; each legislature spans exactly 2 years,
+// so this scales to further sessions pipeline-audit may add without a lookup table to update.
+function sessionLabelFromUrl(url: string): string {
+  const startYear = Number(url.match(/\/(\d{4})$/)?.[1]);
+  if (!startYear) return 'Nebraska Legislature';
+  const ordinal = 109 - (2025 - startYear) / 2;
+  return `${ORDINAL_SUFFIX(ordinal)} Legislature (${startYear}-${startYear + 1})`;
+}
+
+// Status labels must match this file's STATUS_COLORS/STATUS_DISPLAY_LABELS/STATUS_TABS keys
+// exactly (word order included) or a bill's status badge/filter tab silently falls back to the
+// generic default. ('6'/'Dead/Failed' previously read 'Failed/Dead' here — the reversed word
+// order affected 1,004 of 1,847 state bills, the largest single status bucket.)
+const RAW_STATUS_MAP: Record<string, string> = {
+  '1': 'Introduced', '2': 'Engrossed', '3': 'Enrolled',
+  '4': 'Passed', '5': 'Vetoed', '6': 'Dead/Failed',
+  '7': 'Override', '8': 'Chaptered', '9': 'Refer',
+  '10': 'Report Pass', '11': 'Report DNP', '12': 'Draft',
+};
+function mapRawStatus(code: string): string {
+  return RAW_STATUS_MAP[code] ?? 'Introduced';
+}
+
+function mapRawDomains(equityDomains: string[] | null | undefined, equityDomain: string): string[] {
+  const sources = (equityDomains?.length ?? 0) > 0 ? equityDomains! : [equityDomain];
+  const mapped = sources
+    .map((d) => DOMAIN_MAP[d])
+    .filter((d): d is string => !!d && VALID_DOMAINS.has(d));
+  return [...new Set(mapped)];
+}
+
+async function fetchFederalBillsClient(): Promise<Bill[]> {
+  const res = await fetchData('/data/legislation_federal_bills.json');
+  const json = (await res.json()) as NewBillJson[];
+  return json.map(mapNewBill);
+}
+
+async function fetchStateBillsClient(): Promise<Bill[]> {
+  const [rawRes, currentRes] = await Promise.all([
+    fetchData('/data/legislation_bills_v2.json'),
+    fetchData('/data/legislation_state_bills_current.json'),
+  ]);
+  const rawBills = (await rawRes.json()) as RawBill[];
+  const stateBillsCurrentJson = (await currentRes.json()) as NewBillJson[];
+
+  // Build sponsor lookup from enriched current file (adds sponsor to matched bills)
+  const sponsorMap = new Map<string, string>();
+  for (const b of stateBillsCurrentJson) {
+    if (b.sponsor && !isPlaceholderSponsor(b.sponsor)) {
+      sponsorMap.set(b.bill_id, b.sponsor);
+    }
+  }
+  // Always use rawBills (all bills across every Nebraska Legislature in the data) as the base
+  return rawBills.map((b) => ({
+    id: b.bill_id, number: b.bill_number, title: b.title,
+    description: b.description || b.title, session: sessionLabelFromUrl(b.url || ''),
+    status: mapRawStatus(b.status), domains: mapRawDomains(b.equity_domains, b.equity_domain),
+    summary: b.description || b.title, introduced: b.status_date,
+    sponsor: sponsorMap.get(b.bill_id) ?? '',
+    chamber: 'Nebraska Unicameral', lastAction: b.last_action,
+    equity_flagged: (b.domain_confidence ?? 0) >= 0.8,
+    equity_keyword: b.equity_keyword === 'True', url: b.url || '',
+  }));
+}
 
 export interface Bill {
   id: string;
@@ -167,14 +350,10 @@ function truncate(text: string, maxLen: number): string {
 }
 
 export default function LegislationClient({
-  federalBills,
-  stateBills,
   countySvgData = [],
   domainEquityData = [],
   countyEquityData = {},
 }: {
-  federalBills: Bill[];
-  stateBills: Bill[];
   countySvgData?: CountySvgFeature[];
   domainEquityData?: EquityGapEntry[];
   countyEquityData?: Record<string, { score: number | null; median_rr: number | null }>;
@@ -188,6 +367,32 @@ export default function LegislationClient({
   const [equityOnly, setEquityOnly] = useState(false);
   const [billSource, setBillSource] = useState<'federal' | 'state'>('state');
   const [hoveredCounty, setHoveredCounty] = useState<{ fips: string; name: string; score: number | null; medianRR?: number | null } | null>(null);
+  const [federalBills, setFederalBills] = useState<Bill[]>([]);
+  const [stateBills, setStateBills] = useState<Bill[]>([]);
+  const [billsLoading, setBillsLoading] = useState(true);
+  const [billsLoadError, setBillsLoadError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setBillsLoading(true);
+    setBillsLoadError(false);
+    Promise.all([fetchFederalBillsClient(), fetchStateBillsClient()])
+      .then(([fed, state]) => {
+        if (cancelled) return;
+        setFederalBills(fed);
+        setStateBills(state);
+      })
+      .catch(() => {
+        if (!cancelled) setBillsLoadError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setBillsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const bills = useMemo(
     () => (billSource === 'federal' ? federalBills : stateBills),
     [billSource, federalBills, stateBills]
@@ -524,7 +729,11 @@ export default function LegislationClient({
           </span>
         </div>
 
-        {filteredBills.length === 0 ? (
+        {billsLoading ? (
+          <div className="legislation-empty">Loading legislation data…</div>
+        ) : billsLoadError ? (
+          <div className="legislation-empty">Couldn&apos;t load legislation data. Try reloading the page.</div>
+        ) : filteredBills.length === 0 ? (
           <div className="legislation-empty">No bills match your filters.</div>
         ) : (
           <ul className="legislation-list">
