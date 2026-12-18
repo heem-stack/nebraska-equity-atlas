@@ -308,9 +308,31 @@ function getDomainStats(
 // shown. economics.unemployment_race_epi's own plausible 2.7-5% figures (a
 // different source, EPI not ACS) independently corroborate that it's
 // acs_unemployment_rate's numbers above that are wrong, not home_stats.json's.
+//
+// Round 2 (user-authorized, after resolving the row-ambiguity question above
+// as "prefer the mutually-exclusive 'not Hispanic' row", the same convention
+// lib/canonical/race.ts's LABEL_MAP already uses everywhere else): of the
+// batch's 16 indicators (15 acs5_2024.* + economics.acs_ne_owner_cost_burden_
+// 30plus_with_mortgage_2023 -- corrected count; a prior pass here miscounted
+// it as 19), 13 are now wired below (9 percentages, 4 dollar amounts) using
+// buildRaceValueMap()'s dedup rule. 3 stay excluded:
+//   - acs5_2024.median_age and acs5_2024.population are raw ages/counts, the
+//     same "not a meaningful rate ratio" reasoning as acs_total_population
+//     above -- the row-ambiguity fix doesn't change their shape problem.
+//   - acs5_2024.moved_in_past_year is a NEW finding: its own "All races" row
+//     (86.8) is wildly inconsistent with every one of its own race-specific
+//     rows (12.0-18.9) -- not a plausible population-weighted average of
+//     them, unlike every other indicator in this batch (all double-checked:
+//     their "All races" rows fall inside their own race-value range). Since
+//     'ne_state_avg' is the Target Population checkbox's own default
+//     selection, wiring this in as-is would produce an absurd ratio for the
+//     single most common use case. Excluded, flagged as its own data-
+//     integrity finding (smaller than acs_unemployment_rate's, but same
+//     family: an "All races" aggregate row that doesn't match its own detail
+//     rows), not fixed by discarding or recomputing the aggregate ourselves.
 const CANONICAL_SAFE_INDICATORS: Record<
   string,
-  { label: string; domain: string; vintage: string; unit: 'percent_0_100' | 'rate_per_100k' }
+  { label: string; domain: string; vintage: string; unit: 'percent_0_100' | 'rate_per_100k' | 'usd' }
 > = {
   acs_bachelors_or_higher: { label: "Bachelor's Degree or Higher", domain: 'education', vintage: 'ACS 2019–2023', unit: 'percent_0_100' },
   'economics.hmda_home_purchase_denial_race_2024': { label: 'Home Purchase Loan Denial Rate', domain: 'economics', vintage: 'HMDA 2024', unit: 'percent_0_100' },
@@ -333,7 +355,54 @@ const CANONICAL_SAFE_INDICATORS: Record<
     vintage: 'NDHHS 2024',
     unit: 'rate_per_100k',
   },
+  'acs5_2024.poverty_rate': { label: 'Poverty Rate', domain: 'economics', vintage: 'ACS 2020–2024', unit: 'percent_0_100' },
+  'acs5_2024.snap_households': { label: 'SNAP Household Rate', domain: 'economics', vintage: 'ACS 2020–2024', unit: 'percent_0_100' },
+  'acs5_2024.homeownership': { label: 'Homeownership Rate', domain: 'housing', vintage: 'ACS 2020–2024', unit: 'percent_0_100' },
+  'acs5_2024.bachelor_s_or_higher_25': { label: "Bachelor's Degree or Higher (25+)", domain: 'education', vintage: 'ACS 2020–2024', unit: 'percent_0_100' },
+  'acs5_2024.uninsured': { label: 'Uninsured Rate', domain: 'health', vintage: 'ACS 2020–2024', unit: 'percent_0_100' },
+  'acs5_2024.broadband_subscription': { label: 'Broadband Subscription Rate', domain: 'civic', vintage: 'ACS 2020–2024', unit: 'percent_0_100' },
+  'acs5_2024.female_householder_no_spouse_households': {
+    label: 'Female-Householder (No Spouse) Household Rate',
+    domain: 'civic',
+    vintage: 'ACS 2020–2024',
+    unit: 'percent_0_100',
+  },
+  'acs5_2024.public_transit_commute': { label: 'Public Transit Commute Rate', domain: 'civic', vintage: 'ACS 2020–2024', unit: 'percent_0_100' },
+  'economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023': {
+    label: 'Owner Cost-Burdened Rate (30%+, With Mortgage)',
+    domain: 'economics',
+    vintage: 'ACS 2023',
+    unit: 'percent_0_100',
+  },
+  'acs5_2024.median_household_income': { label: 'Median Household Income', domain: 'economics', vintage: 'ACS 2020–2024', unit: 'usd' },
+  'acs5_2024.per_capita_income': { label: 'Per Capita Income', domain: 'economics', vintage: 'ACS 2020–2024', unit: 'usd' },
+  'acs5_2024.median_earnings_workers_16': { label: 'Median Earnings (Workers 16+)', domain: 'economics', vintage: 'ACS 2020–2024', unit: 'usd' },
+  'acs5_2024.median_home_value': { label: 'Median Home Value', domain: 'housing', vintage: 'ACS 2020–2024', unit: 'usd' },
 };
+
+// Resolves one indicator's rows to a single value per canonical race,
+// preferring the mutually-exclusive "not Hispanic" row over a same-named
+// "alone" row when an indicator carries both for the same race (confirmed
+// batch-wide across acs5_2024.* and economics.acs_ne_owner_cost_burden_
+// 30plus_with_mortgage_2023 -- see CANONICAL_SAFE_INDICATORS' comment).
+// Picking the exclusive variant matches the convention lib/canonical/
+// race.ts's LABEL_MAP already uses for every other "white"/"black"/etc.
+// pairing in this app, rather than leaving the choice to array order.
+function buildRaceValueMap(indicatorRows: IndicatorRow[]): Map<string, number> {
+  const bySlug = new Map<string, { value: number; exclusive: boolean }>();
+  for (const r of indicatorRows) {
+    if (r.value == null) continue;
+    const slug = raceSlug({ group: r.race_group });
+    const exclusive = /not hispanic/i.test(r.race_group);
+    const existing = bySlug.get(slug);
+    if (!existing || (exclusive && !existing.exclusive)) {
+      bySlug.set(slug, { value: r.value, exclusive });
+    }
+  }
+  const out = new Map<string, number>();
+  for (const [slug, v] of bySlug) out.set(slug, v.value);
+  return out;
+}
 
 function getCanonicalDomainStats(
   rows: IndicatorRow[],
@@ -354,12 +423,10 @@ function getCanonicalDomainStats(
     // derivePrimaryComparisonRaceKeys() below), so it's matched explicitly
     // here rather than via raceSlug() directly, the same convention
     // home_stats.json's own rates_by_race keys already use.
+    const raceValues = buildRaceValueMap(indicatorRows);
     const rateFor = (key: string): number | null => {
-      const row = indicatorRows.find((r) => {
-        const slug = raceSlug({ group: r.race_group });
-        return key === 'ne_state_avg' ? slug === 'all' : slug === key;
-      });
-      return row?.value ?? null;
+      const slug = key === 'ne_state_avg' ? 'all' : key;
+      return raceValues.get(slug) ?? null;
     };
 
     const target = rateFor(primaryRaceKey);
