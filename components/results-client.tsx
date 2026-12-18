@@ -298,6 +298,10 @@ type RawRow = {
   unit?: string;            // CR-L2: raw data unit field
   value_unit?: string;      // CR-L2: alternate raw unit field name
   indicator_name?: string;  // LOC-7: canonical_extended_allrace.json uses this field name
+  // 2026-12-17: demographics_allrace_v2/education_allrace_v2/health_chronic_allrace/
+  // zcta_health_insurance_allrace.json name their human-readable-label field this instead of
+  // `indicator` -- see mapRaw()'s indicator_label fallback chain for the full story.
+  indicator_label?: string;
 };
 
 /** IndicatorRow extended with fields we capture from RawRow */
@@ -1061,7 +1065,22 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     isExactZeroRate || isExactBoundaryRate || isImplausibleLowIncome;
   return {
     indicator_id: indId,
-    indicator_label: raw.indicator || raw.indicator_name || undefined, // LOC-7: fall back to indicator_name field
+    // BUG (found 2026-12-17, DEM003 "Median Age by Race" not reaching Results UI): this fallback
+    // chain never checked `raw.indicator_label` itself -- geo_indicators_demographics_allrace_v2.json
+    // (and 3 other wired files: education_allrace_v2, health_chronic_allrace,
+    // zcta_health_insurance_allrace) name their human-readable-label field `indicator_label`, not
+    // `indicator`/`indicator_name`, so every row from those files got indicator_label: undefined
+    // here. cleanLabel() then fell back to slugifying the raw indicator_id, which for an opaque
+    // code like "DEM003" produces the literal string "DEM003" (no underscores to split, nothing
+    // to title-case) instead of "Median Age by Race" -- a real label, just displayed as the
+    // internal code and invisible to any "Median Age" search. Confirmed live: 13 of the 14 real
+    // backfilled years (2011-2022, 2024) rendered under displayLabel "DEM003" for Douglas County;
+    // only 2023 showed "Median Age by Race" correctly, because a second file
+    // (geo_indicators_demographics_canonical.json) that DOES use the `indicator` field name also
+    // contributes a 2023 row with a different `measure`, so it survives as its own pivot row.
+    // Checked every wired file with an `indicator_label` key: none also has an `indicator` key,
+    // so adding it to the chain can't shadow or conflict with the existing fallback.
+    indicator_label: raw.indicator || raw.indicator_label || raw.indicator_name || undefined, // LOC-7: fall back to indicator_name field
     measure: raw.measure || undefined,
     domain,
     // 2026-12-16: repointed from lib/data.ts's libNormalizeGeoCode to the canonical
@@ -2617,7 +2636,22 @@ export default function ResultsClient({
                   // CITY-FIX: 'city_lincoln' in URL ↔ 'City:Lincoln' in geo_city_data.json geo_id
                   (gid && gid.replace(/[\s:]+/g, '_').toLowerCase() === geo.toLowerCase()) ||
                   // BUG-2: county name URL → FIPS match (e.g. "Douglas County" → "31055")
-                  !!(countyFipsFromName && (normalizedGcl === countyFipsFromName || gcl.endsWith(countyFipsFromName)));
+                  !!(countyFipsFromName && (normalizedGcl === countyFipsFromName || gcl.endsWith(countyFipsFromName))) ||
+                  // 2026-12-17 (pipeline-audit's DEM003 "doesn't render statewide" report):
+                  // search-sidebar.tsx hardcodes geo="NE" for every Statewide search, but a direct
+                  // sweep of every wired file found 34 of them (~3,539 state-level rows total --
+                  // demographics, economics, health, education, criminal/social justice, civic,
+                  // workforce) identify Nebraska's one state row only by its bare FIPS code ("31"),
+                  // with no "NE"/"Nebraska" string anywhere on the row (no geography_id,
+                  // geography_name, or geo_code_long spelling it out) -- so none of this filter's
+                  // other geo==="NE"/gname==="nebraska"-style comparisons above ever matched them.
+                  // Confirmed live: DEM003's state row (geo_type:"state", geo_id:"31",
+                  // geo_code_long:"31") never surfaced for Statewide, and this pattern repeats
+                  // across the other 33 files -- not just DEM003. NE's state FIPS is 31, a fixed,
+                  // unambiguous fact (not a guess), so this only adds the one match
+                  // search-sidebar.tsx's hardcoded "NE" is meant to reach; it can't misfire onto
+                  // another state's data, and every other geography type's matching is untouched.
+                  (geo.toUpperCase() === 'NE' && gclLevel === 'state' && (normalizedGcl === '31' || gid === '31'));
               })
               // Drop raw count/universe/sample-size-denominator rows before they ever reach
               // mapRaw()/inferUnit()/pivotRows() — see isNonComparableCountMeasure() above.
