@@ -1150,10 +1150,24 @@ export default function DownloadsClient() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
             <span style={{ fontSize: '1.25rem' }}>🦆</span>
             <div style={{ flex: 1 }}>
-              <strong>sobn.duckdb</strong> — Full analytical database snapshot
-              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>DuckDB format · All 380+ indicators · All geographies · All race groups</div>
+              <strong>iter.duckdb</strong> — Full analytical database snapshot
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>
+                DuckDB format · All 380+ indicators · All geographies · All race groups · ~21&nbsp;GB — needs a DuckDB client (not a spreadsheet app); the same file this site&apos;s own in-browser queries use.
+              </div>
             </div>
-            <a href="/data/sobn.duckdb" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download</a>
+            {process.env.NEXT_PUBLIC_R2_URL ? (
+              <a
+                href={`${process.env.NEXT_PUBLIC_R2_URL}/iter.duckdb`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--secondary"
+                style={{ fontSize: '0.85rem' }}
+              >
+                Download (~21 GB)
+              </a>
+            ) : (
+              <span style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>Unavailable</span>
+            )}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
             <span style={{ fontSize: '1.25rem' }}>📊</span>
