@@ -2480,7 +2480,16 @@ function MetricTrend({ history }: { history: Array<{ row: { year: number }; rr: 
   const data = history.map(c => ({ year: c.row.year, rateRatio: Number(c.rr.toFixed(3)) }));
 
   return (
-    <div style={{ paddingTop: '0.75rem' }}>
+    // 2026-12-18 (20-selection mobile test pass): this <td> has colSpan={8}, so on the table's
+    // own overflowX:auto wrapper (see DisparityMetricsPanel's table container) its rendered
+    // width is the full ~700-900px table width, not the visible mobile viewport -- confirmed via
+    // getBoundingClientRect() showing the chart drawn at 577px wide, 243px past a 375px viewport
+    // edge, not just a screenshot artifact (see the established "verify overflow via
+    // scrollWidth/getBoundingClientRect, not screenshots" rule from this session's other mobile
+    // findings). `position: sticky; left` pins this content to the visible edge of that
+    // scrolling ancestor regardless of horizontal scroll offset, and the 100vw-based width caps
+    // it to what's actually on screen instead of the table's full scrollable width.
+    <div style={{ paddingTop: '0.75rem', position: 'sticky', left: '1rem', width: 'calc(100vw - 4rem)', maxWidth: '640px' }}>
       <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
         <div style={{ flex: '1 1 260px', minWidth: '220px' }}>
           {!Recharts || data.length < 2 ? (
