@@ -1,9 +1,10 @@
 ﻿'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { resolveCityToGeographies, getCityCountyFips } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
+import { getDomainCatalog, resolveDomainAlias, resolveUiFilterSlug } from '@/lib/canonical/domains';
 
 // S6: 9 race groups including NE State Average (raceth='00') and People of Color aggregate
 // 2026-12-17: added 'Other' (slug 'other') -- results-client.tsx's CANONICAL_RACE_ORDER has 10
@@ -221,8 +222,27 @@ export default function SearchSidebar() {
   const [geo, setGeo] = useState(params.get('q') ?? '');
   const [zipError, setZipError] = useState<string | null>(null);
   const [fundingProgram, setFundingProgram] = useState('');
-  // S9: domain count badges
-  const [domainCounts, setDomainCounts] = useState<Record<string, number>>({});
+  // S9: domain count badges. 2026-12-18: this used to fetch
+  // 'https://data.pprpinnovations.com/api/domains/counts' -- a URL lib/api.ts's own comment
+  // already documents as "not a real backend for this static-JSON site". That domain isn't in
+  // the CSP connect-src allowlist either, so every page load threw a blocked-by-CSP console
+  // error for a request that could never succeed -- the badges have silently never rendered
+  // (domainCounts stayed {} forever, so the `domainCounts[slug] != null` check below was always
+  // false). Fixed by computing counts the same way topic-pills.tsx already does for Home's
+  // pills: getDomainCatalog() is a local, synchronous, already-loaded catalog -- no fetch, no
+  // network, no CSP issue, and the badges actually show real numbers now. Lazy useState
+  // initializer so this only runs once, not on every render.
+  const [domainCounts] = useState<Record<string, number>>(() => {
+    const domainCatalog = getDomainCatalog();
+    const computed: Record<string, number> = {};
+    for (const { slug } of CATEGORIES) {
+      const uiSlug = resolveUiFilterSlug(resolveDomainAlias(slug));
+      computed[slug] = domainCatalog
+        .filter((d) => resolveUiFilterSlug(resolveDomainAlias(d.slug)) === uiSlug)
+        .reduce((sum, d) => sum + d.indicatorCount, 0);
+    }
+    return computed;
+  });
 
   // S6: default all 8 races checked when no URL param present
   const urlRaces = params.get('races')?.split(',').filter(Boolean) ?? [];
@@ -230,18 +250,6 @@ export default function SearchSidebar() {
 
   const domains = params.get('domains')?.split(',').filter(Boolean) ?? [];
   const geoType = params.get('geoType') ?? 'county';
-
-  // S9: fetch domain counts for badges (enhancement — silent failure OK)
-  useEffect(() => {
-    fetch('https://data.pprpinnovations.com/api/domains/counts')
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (data && typeof data === 'object') {
-          setDomainCounts(data as Record<string, number>);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const searchNow = () => {
     // S-01: statewide searches use 'NE' as the geo code, no text input needed

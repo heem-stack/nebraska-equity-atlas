@@ -84,16 +84,16 @@ export function fetchDisparity(geo = 'county', domain = 'all') {
   return apiFetch<DisparityRow[]>(`/index/disparity?geo=${encodeURIComponent(geo)}&domain=${encodeURIComponent(domain)}`);
 }
 
+// 2026-12-18: this used to attempt `fetch(`${BASE}/years`)` first and fall back to the hardcoded
+// array below on failure. BASE (data.pprpinnovations.com/api) is not a real backend for this
+// static-JSON site (confirmed: it's also not in the CSP connect-src allowlist, so every call
+// threw a blocked-by-CSP console error, on every page load of /analyze) -- the fallback was
+// already effectively the only value ever returned, so the fetch attempt served no purpose
+// except guaranteeing that console error. Returns the fallback directly now; still async so
+// analyze-client.tsx's existing `.then(setAvailableYears)` call site needs no change. 2025
+// doesn't belong here: no ACS5 2025 release exists yet (confirmed 404) and no analyze-client
+// indicator has 2025 data, so including it just offers a selectable year that always resolves
+// to "not available".
 export async function fetchAvailableYears(): Promise<number[]> {
-  try {
-    const res = await fetch(`${BASE}/years`, { next: { revalidate: 3600 } });
-    if (!res.ok) throw new Error('failed');
-    return res.json();
-  } catch {
-    // BASE (data.pprpinnovations.com/api) is not a real backend for this static-JSON site --
-    // this fallback is effectively the only value ever returned. 2025 doesn't belong here: no
-    // ACS5 2025 release exists yet (confirmed 404) and no analyze-client indicator has 2025 data,
-    // so including it just offers a selectable year that always resolves to "not available".
-    return [2018, 2019, 2020, 2021, 2022, 2023, 2024];
-  }
+  return [2018, 2019, 2020, 2021, 2022, 2023, 2024];
 }
