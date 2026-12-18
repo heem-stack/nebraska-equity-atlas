@@ -86,6 +86,29 @@ export interface AllRaceZctaRow {
   source: string;
 }
 
+/**
+ * 2026-12-18: every allRaceRows/zipAllRows `.find(predicate)` call site below used to rely on
+ * geo_indicators_acs_allrace_zcta.json listing each indicator's most-recent year first per ZIP --
+ * an unintentional artifact of how the file was originally appended, not a real guarantee. That
+ * file was split into 10 per-year files (2015-2024) to fix a Cloudflare Pages 25 MiB build limit,
+ * and fetchAllRace() concatenates them in ascending year order -- so plain `.find()` now
+ * deterministically returns the OLDEST year (2015) instead of the newest, confirmed live by
+ * grant-builder-audit (ZIP 68102's Service Area Demographics silently switched from 2023 to 2015
+ * figures). Use this everywhere a "most recent value for this indicator+race" lookup is needed,
+ * instead of `.find()`, so the behavior no longer depends on array order at all.
+ */
+function findLatestByYear<T extends { year: number }>(
+  rows: T[],
+  predicate: (r: T) => boolean,
+): T | undefined {
+  let best: T | undefined;
+  for (const r of rows) {
+    if (!predicate(r)) continue;
+    if (!best || r.year > best.year) best = r;
+  }
+  return best;
+}
+
 interface Hp2030BenchmarkEntry {
   target: number;
   year: number;
@@ -1118,10 +1141,12 @@ export default function GrantBuilderClient({
     // Real computed homeownership gap for {homeownershipGapPts} — replaces a
     // previously-hardcoded, never-computed "30+ percentage points" constant
     // that the HUD CDBG template asserted for every ZIP regardless of data.
-    const homeownershipPrimary = allRaceRows.find(
+    const homeownershipPrimary = findLatestByYear(
+      allRaceRows,
       (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === primaryRaceKey,
     )?.value;
-    const homeownershipWhite = allRaceRows.find(
+    const homeownershipWhite = findLatestByYear(
+      allRaceRows,
       (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === 'white',
     )?.value;
     const homeownershipGapPts =
@@ -1405,7 +1430,8 @@ export default function GrantBuilderClient({
       if (entry.applies_to !== hp2030PrimaryKey && entry.applies_to !== 'all') continue;
       const keyNormalized = key.replace(/_ne_/g, '_');
       const aliasId = HP2030_INDICATOR_ALIASES[key];
-      const matchRow = zipAllRows.find(
+      const matchRow = findLatestByYear(
+        zipAllRows,
         (r) =>
           (keyNormalized.includes(r.indicator_id) ||
             key.includes(r.indicator_id) ||
@@ -2803,16 +2829,16 @@ function SectionAContent({
           RACE_GROUP_KEY_MAP[primaryRace as RaceGroup] ?? 'ne_state_avg';
         const primaryLabel = primaryRace === 'Nebraska State Average' ? 'NE State Avg' : primaryRace;
         const mhiVal = stats?.mhi?.[primaryKey] ??
-          allRaceRows.find((r) => r.indicator_id === 'acs_median_household_income' && r.race_group === primaryKey)?.value ??
+          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_median_household_income' && r.race_group === primaryKey)?.value ??
           null;
         const povVal = stats?.poverty?.[primaryKey] ??
-          allRaceRows.find((r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === primaryKey)?.value ??
+          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === primaryKey)?.value ??
           null;
         const ownVal = stats?.homeownership?.[primaryKey] ??
-          allRaceRows.find((r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === primaryKey)?.value ??
+          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === primaryKey)?.value ??
           null;
         const bachVal = stats?.bachelors?.[primaryKey] ??
-          allRaceRows.find((r) => r.indicator_id === 'acs_bachelors_or_higher' && r.race_group === primaryKey)?.value ??
+          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_bachelors_or_higher' && r.race_group === primaryKey)?.value ??
           null;
         return (
           <>
@@ -2860,7 +2886,8 @@ function SectionAContent({
         .map((race) => {
           const raceKey = RACE_GROUP_KEY_MAP[race as RaceGroup];
           if (!raceKey) return null;
-          const pov = allRaceRows.find(
+          const pov = findLatestByYear(
+            allRaceRows,
             (r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === raceKey,
           );
           if (!pov || pov.value == null) return null;
