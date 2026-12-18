@@ -1,5 +1,5 @@
 {
-  "totalRows": 630987,
+  "totalRows": 666519,
   "totalIndicators": 619,
   "totalDomains": 18,
   "domainBreakdown": {
@@ -20,7 +20,7 @@
     "other": 7455,
     "population": 24,
     "social_services": 32167,
-    "workforce": 4096
+    "workforce": 39628
   },
   "indicators": [
     {
@@ -5400,46 +5400,46 @@
       "id": "WF001",
       "domain": "workforce",
       "name": "Unemployment Rate",
-      "description": "Unemployment Rate — Nebraska Workforce Data",
-      "vintage": "2022",
-      "source": "Bureau of Labor Statistics",
-      "rowCount": 491
+      "description": "Unemployment Rate — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
+      "source": "U.S. Census Bureau ACS",
+      "rowCount": 6413
     },
     {
       "id": "WF002",
       "domain": "workforce",
       "name": "Employment-Population Ratio",
-      "description": "Employment-Population Ratio — Nebraska Workforce Data",
-      "vintage": "2022",
-      "source": "Bureau of Labor Statistics",
-      "rowCount": 543
+      "description": "Employment-Population Ratio — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
+      "source": "U.S. Census Bureau ACS",
+      "rowCount": 6465
     },
     {
       "id": "WF003",
       "domain": "workforce",
       "name": "Labor Force Participation Rate",
-      "description": "Labor Force Participation Rate — Nebraska Workforce Data",
-      "vintage": "2022",
-      "source": "Bureau of Labor Statistics",
-      "rowCount": 548
+      "description": "Labor Force Participation Rate — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
+      "source": "U.S. Census Bureau ACS",
+      "rowCount": 6470
     },
     {
       "id": "WF004",
       "domain": "workforce",
       "name": "Median Earnings (Full-Time Workers)",
-      "description": "Median Earnings (Full-Time Workers) — Nebraska Workforce Data",
-      "vintage": "2022",
+      "description": "Median Earnings (Full-Time Workers) — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 324
+      "rowCount": 6246
     },
     {
       "id": "WF005",
       "domain": "workforce",
       "name": "Poverty Rate",
-      "description": "Poverty Rate — Nebraska Workforce Data",
-      "vintage": "2022",
+      "description": "Poverty Rate — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 541
+      "rowCount": 6463
     },
     {
       "id": "WF006",
@@ -5463,10 +5463,10 @@
       "id": "WF008",
       "domain": "workforce",
       "name": "Wage Gap (Relative to White Median)",
-      "description": "Wage Gap (Relative to White Median) — Nebraska Workforce Data",
-      "vintage": "2022",
+      "description": "Wage Gap (Relative to White Median) — ACS 5-Year 2015-2024 (annual, state+county)",
+      "vintage": "ACS 5-Year 2015-2024 (annual, state+county)",
       "source": "U.S. Census Bureau ACS",
-      "rowCount": 661
+      "rowCount": 6583
     },
     {
       "id": "workforce.acs_ne_carpool_black_vs_white_2023",
