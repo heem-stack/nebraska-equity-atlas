@@ -319,6 +319,12 @@ type RawRow = {
 type ExtIndicatorRow = IndicatorRow & {
   indicator_label?: string; // raw.indicator — human-readable label (UI-BUG-4)
   measure?: string;         // raw.measure — sub-type key for correct pivot pairing (BUG-R19)
+  // 2026-12-18 (data-source selector): which ALL_DATA_FILES url this row came from, and, only on
+  // the row actually kept for a genuine cross-file collision, every alternate source's full row
+  // (keyed by that source's url) so the UI can offer -- and actually apply -- a different source.
+  _source?: string;
+  _altSources?: string[];
+  _altRowsBySource?: Record<string, ExtIndicatorRow>;
 };
 
 /** One row in the pivoted comparison table */
@@ -354,6 +360,12 @@ export interface PivotRow {
   bgv: number | null;
   /** R11: 95% CI for ln(Rate Ratio) [lower, upper]; null when sample sizes unavailable */
   lnRRci95: [number, number] | null;
+  /** 2026-12-18 (data-source selector): present only when this indicator's data genuinely comes
+   *  from 2+ disagreeing source files for the current geo/year/race/measure/domain. The file this
+   *  row's values are currently drawn from is `activeSource`; the user can switch among
+   *  `altSources` via results-client.tsx's sourcePreferences state. */
+  altSources?: string[];
+  activeSource?: string;
 }
 
 type SortKey = 'displayLabel' | 'domain' | 'blackValue' | 'whiteValue' | 'rateRatio' | 'rateDiff';
@@ -390,7 +402,12 @@ const ALL_DATA_FILES: FileEntry[] = [
   // 2012) was showing as the single worst "Critical Gap" on this page from pure load-order
   // noise. Full fix needs the NAICS dimension recovered at the source; the file still exports
   // via Downloads for anyone who wants the raw (duplicated) rows, just not ranked here.
-  { url: '/data/geo_indicators_economics__job_growth.json', domain: 'economics' },
+  // 2026-12-18: 'testing' (3,102 rows between this file and geo_indicators_workforce.json,
+  // measures ten_year_growth_rate_lc/employment_growth_lc) is leftover debug data, not a real
+  // indicator -- confirmed by name alone and that it carries no real indicator_label/measure
+  // meaning. Excluded outright per user decision (no legitimate second "source" to choose between
+  // two copies of the same garbage).
+  { url: '/data/geo_indicators_economics__job_growth.json', domain: 'economics', excludeIndicatorIds: new Set(['testing']) },
   { url: '/data/geo_indicators_economics__occupational_segregation.json', domain: 'economics' },
   { url: '/data/geo_indicators_economics__wages_15_hr_min.json', domain: 'economics' },
   { url: '/data/geo_indicators_zcta.json', domain: 'zcta' },
@@ -453,7 +470,8 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_brfss.json', domain: 'health' },
   { url: '/data/geo_indicators_health_nchs_mortality.json', domain: 'health' },
   { url: '/data/geo_indicators_economics_commute_disability.json', domain: 'economics' },
-  { url: '/data/geo_indicators_workforce.json', domain: 'economics' },
+  // 'testing' excluded -- see geo_indicators_economics__job_growth.json's entry above for why.
+  { url: '/data/geo_indicators_workforce.json', domain: 'economics', excludeIndicatorIds: new Set(['testing']) },
   // Demographics large; fetched only when explicitly requested via domain filter
   { url: '/data/geo_indicators_demographics_part1.json', domain: 'demographics' },
   { url: '/data/geo_indicators_demographics_part2.json', domain: 'demographics' },
@@ -1043,6 +1061,24 @@ export function cleanLabel(id: string, rawLabel?: string): string {
   return s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
+/**
+ * 2026-12-18 (data-source selector): turns an ALL_DATA_FILES url ("/data/geo_indicators_
+ * workforce.json") into a short, human-readable label ("Workforce") for the source-choice
+ * control. Not a hand-curated table (103 wired files) -- strips the common prefix/suffix and
+ * title-cases what's left, which reads fine for every file this feature actually surfaces
+ * (confirmed against the 74 real cross-file collision pairs the audit found).
+ */
+export function sourceLabel(url: string): string {
+  const base = url.replace(/^\/data\//, '').replace(/\.json$/, '');
+  return base
+    .replace(/^geo_indicators_/, '')
+    .replace(/^pipeline_staging\//, '')
+    .split(/[_/]+/)
+    .filter(Boolean)
+    .map(w => w.replace(/^\w/, c => c.toUpperCase()))
+    .join(' ');
+}
+
 function fmt(n: number | null | undefined): string {
   if (n == null) return 'N/A';
   if (Math.abs(n) >= 10_000)
@@ -1389,6 +1425,8 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       worstGroupRR: worst?.ratio ?? null,
       bgv,
       lnRRci95,
+      altSources: ref._altSources,
+      activeSource: ref._source,
     });
   }
   // Post-pivot dedup: collapse rows sharing the same displayLabel+year+measure+unit.
@@ -1706,6 +1744,7 @@ function ResultsTable({
   onRowClick,
   selectedIndicatorId,
   populationShareByRace,
+  onSourceChange,
 }: {
   rows: PivotRow[];
   sortKey: SortKey;
@@ -1720,6 +1759,9 @@ function ResultsTable({
   /** Real population-share-by-race for this geography, for Levin's PAR% formula; null when
    *  no such data exists at this geography level — PAR% is then omitted, not guessed. */
   populationShareByRace: Record<string, number> | null;
+  /** 2026-12-18 (data-source selector): only rows with `altSources` (genuine cross-file
+   *  collisions, resolved onto PivotRow by pivotRows()) render a control for this. */
+  onSourceChange: (metricKeyValue: string, source: string) => void;
 }) {
   const thBase: CSSProperties = {
     padding: '0.625rem 1rem',
@@ -1876,6 +1918,39 @@ function ResultsTable({
                     style={{ display: 'block', fontSize: '0.75rem', color: '#71767A' }}
                   >
                     {row.year}
+                  </span>
+                )}
+                {/* 2026-12-18 (data-source selector): only renders when this indicator's data
+                    genuinely comes from 2+ disagreeing source files (see altSources on PivotRow).
+                    Switching it updates sourcePreferences, which the allGeoRows useMemo resolves
+                    into the actual displayed values on the next render -- not cosmetic. */}
+                {row.altSources && row.altSources.length >= 2 && (
+                  <span
+                    onClick={e => e.stopPropagation()}
+                    style={{ display: 'block', marginTop: '0.25rem' }}
+                    title="Two data sources report different values for this indicator; choose which one to display."
+                  >
+                    <span style={{ fontSize: '0.7rem', color: '#B50909', marginRight: '0.25rem' }}>
+                      ⇄ Source:
+                    </span>
+                    <select
+                      value={row.activeSource ?? row.altSources[0]}
+                      onChange={e => onSourceChange(metricKey(row.indicator_id), e.target.value)}
+                      style={{
+                        fontSize: '0.7rem',
+                        border: '1px solid #A9AEB1',
+                        borderRadius: '2px',
+                        padding: '0.0625rem 0.25rem',
+                        backgroundColor: '#FFF',
+                        color: '#1b1b1b',
+                      }}
+                    >
+                      {row.altSources.map(src => (
+                        <option key={src} value={src}>
+                          {sourceLabel(src)}
+                        </option>
+                      ))}
+                    </select>
                   </span>
                 )}
               </td>
@@ -2572,7 +2647,15 @@ export default function ResultsClient({
 }: Props) {
   const domainKey = domainFilter.join(',');
 
-  const [allGeoRows, setAllGeoRows] = useState<ExtIndicatorRow[]>([]);
+  // 2026-12-18: renamed from allGeoRows -- this now holds the pre-source-choice pool (genuine
+  // cross-file collisions kept as separate alternate rows, tagged via _source/_altSources; see
+  // the dedup rewrite below). The `allGeoRows` name is now a useMemo derived from this pool plus
+  // sourcePreferences, so every existing downstream consumer keeps working unchanged.
+  const [allGeoRowsPool, setAllGeoRowsPool] = useState<ExtIndicatorRow[]>([]);
+  // 2026-12-18 (data-source selector): user's chosen source file per colliding metricKey, e.g.
+  // { nea_employment_20220725: '/data/geo_indicators_workforce.json' }. Empty/missing means "use
+  // the default (first-encountered) source", preserving pre-selector behavior exactly.
+  const [sourcePreferences, setSourcePreferences] = useState<Record<string, string>>({});
   const [hp2030Data, setHp2030Data] = useState<Record<string, HP2030Row>>({}); // STAT-BUG-3
   const [loading, setLoading] = useState(!!geo);
   const [activeDomain, setActiveDomain] = useState<string>(
@@ -2595,7 +2678,7 @@ export default function ResultsClient({
 
   useEffect(() => {
     if (!geo) {
-      setAllGeoRows([]);
+      setAllGeoRowsPool([]);
       setLoading(false);
       return;
     }
@@ -2730,8 +2813,13 @@ export default function ResultsClient({
               // 2026-12-18: per-entry duplicate-indicator exclusion — see excludeIndicatorIds on
               // geo_indicators_other.json's ALL_DATA_FILES entry above for why.
               .filter(r => !entry.excludeIndicatorIds?.has(r.indicator_id ?? ''))
+              // 2026-12-18 (data-source selector): tag every row with the file it came from, so
+              // the dedup step below can tell a genuine cross-file collision (two different
+              // files disagreeing on a value) apart from a same-file duplicate-key row -- only
+              // the former gets a source choice; the latter keeps its pre-existing behavior
+              // unchanged (first-seen wins, silently).
               .map(r =>
-                mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain),
+                ({ ...mapRaw(r, entry.domainFn ? entry.domainFn(r) : entry.domain), _source: entry.url }),
               ),
           )
           .catch(() => [] as ExtIndicatorRow[]),
@@ -2764,18 +2852,64 @@ export default function ResultsClient({
       // intended cross-file dedup for a single indicator consistently tagged the same domain in
       // every file, while no longer merging two indicators that only an incidental ID suffix
       // made look alike.
-      const _dedupSeen = new Set<string>();
-      const deduped = enriched.filter(row => {
+      // 2026-12-18 (data-source selector, per the full-access audit's 74-group cross-file
+      // collision list): bucket by the same key as before, but instead of a Set that silently
+      // keeps only the first row per key, collect every row in a Map so a genuine cross-file
+      // collision (2+ DISTINCT source files contributing to the same key) can be told apart from
+      // a same-file duplicate-key row. Same-file duplicates keep the exact prior behavior --
+      // first-seen silently wins, no tagging, no selector -- that's the separate, still-open
+      // within-file-duplicate problem (112,272 rows, reported separately), not this fix's scope.
+      const buckets = new Map<string, ExtIndicatorRow[]>();
+      for (const row of enriched) {
         const k = `${metricKey(row.indicator_id)}|${row.geography_id}|${row.year}|${row.race_group}|${row.measure ?? ''}|${row.domain}`;
-        if (_dedupSeen.has(k)) return false;
-        _dedupSeen.add(k);
-        return true;
-      });
-      setAllGeoRows(deduped);
+        let bucket = buckets.get(k);
+        if (!bucket) { bucket = []; buckets.set(k, bucket); }
+        bucket.push(row);
+      }
+      const pooled: ExtIndicatorRow[] = [];
+      for (const bucket of buckets.values()) {
+        if (bucket.length === 1) { pooled.push(bucket[0]); continue; }
+        const bySource = new Map<string, ExtIndicatorRow>();
+        for (const r of bucket) {
+          const src = r._source ?? '';
+          if (!bySource.has(src)) bySource.set(src, r); // first row seen per source wins (same-source dup behavior, unchanged)
+        }
+        if (bySource.size === 1) { pooled.push(bucket[0]); continue; } // same-file duplicate: unchanged
+        // Genuine cross-file collision: keep the default (first-encountered) row as the displayed
+        // value, but also retain every alternate source's full row (not just its name) so the
+        // selector below can actually swap in a different source's value, not just relabel the
+        // default one -- default output is byte-identical to the old Set-based dedup's result
+        // when the user hasn't picked a source yet.
+        const altRowsBySource: Record<string, ExtIndicatorRow> = {};
+        for (const [src, r] of bySource) altRowsBySource[src] = r;
+        pooled.push({ ...bucket[0], _altSources: [...bySource.keys()], _altRowsBySource: altRowsBySource });
+      }
+      setAllGeoRowsPool(pooled);
       setLoading(false);
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [geo, geos?.join(','), domainKey]);
+
+  // 2026-12-18 (data-source selector): resolve each cross-file collision in the pool to the
+  // user's preferred source (falling back to the default/first-seen row when no preference is
+  // set, so this is a no-op until the user actually picks something). Cheap -- no network
+  // refetch -- so switching a source in the UI re-renders instantly. `allGeoRows` keeps its old
+  // name/shape so every downstream consumer (rows, gapScore, populationShareByRace, etc.) below
+  // is unaffected.
+  const allGeoRows = useMemo(() => {
+    if (Object.keys(sourcePreferences).length === 0) return allGeoRowsPool;
+    return allGeoRowsPool.map(row => {
+      if (!row._altSources || row._altSources.length < 2 || !row._altRowsBySource) return row;
+      const mk = metricKey(row.indicator_id);
+      const preferred = sourcePreferences[mk];
+      if (!preferred) return row; // no preference recorded for this metric -- keep the default row
+      const altRow = row._altRowsBySource[preferred];
+      if (!altRow) return row; // preference doesn't match any source actually available for this row
+      // Swap in the chosen source's full row (its real value/suppressed/measure/etc.), while
+      // keeping the alt-source bookkeeping so the selector control stays visible and correct.
+      return { ...altRow, _altSources: row._altSources, _altRowsBySource: row._altRowsBySource };
+    });
+  }, [allGeoRowsPool, sourcePreferences]);
 
   // BUG-R2: translate URL geoType slugs to data geography_level values
   const normalizedGeoType = geoType ? (GEO_TYPE_MAP[geoType] ?? geoType) : '';
@@ -3669,6 +3803,9 @@ export default function ResultsClient({
                 onRowClick={id => setMapIndicatorId(id)}
                 selectedIndicatorId={mapIndicatorId}
                 populationShareByRace={populationShareByRace}
+                onSourceChange={(mk, src) =>
+                  setSourcePreferences(prev => ({ ...prev, [mk]: src }))
+                }
               />
               {/* R6: Per-row disparity drill-down — appears when a table row is clicked */}
               {mapIndicatorId && (() => {
