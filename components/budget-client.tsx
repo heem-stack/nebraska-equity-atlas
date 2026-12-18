@@ -858,6 +858,14 @@ export default function BudgetClient() {
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
     <div className="budget-page" style={{ maxWidth: 1100, margin: '0 auto', padding: '1.5rem 1rem' }}>
+      {/* Two side-by-side `1fr 1fr` panels below (Top 10/Bottom 10 county tables,
+          and the contracting race-list + trend-chart pair) don't fit two full-width
+          panels in a 375px mobile viewport -- the second panel either gets pushed
+          off-screen (no overflow container catches it, so the whole PAGE grows
+          wider than the viewport) or gets compressed to a near-zero-width column,
+          breaking its chart. Stacking to one column below 640px fixes both without
+          touching the desktop layout. */}
+      <style>{`@media (max-width: 640px) { .budget-stack-mobile { grid-template-columns: 1fr !important; } }`}</style>
 
       {/* ── Controls ── */}
       <section className="budget-controls" style={{ background: '#f8fafc', borderRadius: 10, padding: '1rem 1.25rem', marginBottom: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
@@ -1006,7 +1014,17 @@ export default function BudgetClient() {
             {domainImpactScores.length === 0 ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
             ) : (
-              <div>
+              // Fixed-px columns (150+90+60+150=450px) don't fit a 375px mobile
+              // viewport, and unlike this file's other two tables this grid wasn't
+              // wrapped in its own scrollable box -- so at mobile widths it forced
+              // the ENTIRE PAGE wider than the screen, leaving RANK and MOST
+              // UNDERSERVED invisible with no scroll affordance at all. Wrapping in
+              // overflow-x: auto with an explicit minWidth (matching the header row
+              // to the data rows so columns stay aligned) scopes the scroll to this
+              // section only, the same pattern the All-Race Matrix and Spending
+              // Equity tables already use correctly below.
+              <div style={{ overflowX: 'auto' }}>
+                <div style={{ minWidth: 560 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr 90px 60px 150px', gap: '0 10px', borderBottom: '2px solid #e5e7eb', paddingBottom: 6, marginBottom: 6 }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>DOMAIN</span>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>TOTAL INVESTMENT</span>
@@ -1045,6 +1063,7 @@ export default function BudgetClient() {
                     </div>
                   );
                 })}
+                </div>
               </div>
             )}
             <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
@@ -1192,7 +1211,7 @@ export default function BudgetClient() {
                   ? 'Source: modeled estimate (USASpending.gov unavailable at generation time) + 2020 Census.'
                   : 'Source: USASpending.gov + 2020 Census.'}
               </p>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="budget-stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <h3 style={{ fontSize: 13, fontWeight: 700, color: '#065f46', marginBottom: 8 }}>Top 10 — Highest Per-Capita Federal Spending</h3>
                   <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
@@ -1412,7 +1431,7 @@ export default function BudgetClient() {
             {contractingByRace.length === 0 ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+              <div className="budget-stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
                 <div>
                   {contractingByRace.map((r) => (
                     <div key={r.race} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
