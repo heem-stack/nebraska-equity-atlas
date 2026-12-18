@@ -956,8 +956,8 @@
       "name": "Voter Registration Rate",
       "description": "Voter Registration Rate — 2020-2024",
       "vintage": "2020-2024",
-      "source": "U.S. Census Bureau / NE Legislature",
-      "rowCount": 1
+      "source": "procedure data/trackC/Civic/cps_voting_table04b_2024.xlsx",
+      "rowCount": 2
     },
     {
       "id": "civic.voter_turnout",
@@ -974,8 +974,8 @@
       "name": "Voter Turnout Rate",
       "description": "Voter Turnout Rate — 2020-2024",
       "vintage": "2020-2024",
-      "source": "U.S. Census Bureau / NE Legislature",
-      "rowCount": 1
+      "source": "procedure data/trackC/Civic/cps_voting_table04b_2024.xlsx",
+      "rowCount": 2
     },
     {
       "id": "coi30_he_env_quality",
@@ -6713,7 +6713,8 @@
       "/data/pipeline_staging/nea_poverty_new_rows.json",
       "/data/pipeline_staging/qwi_analysis.json",
       "/data/geo_city_data.json",
-      "/data/pipeline_staging/nea_wages_missing_rows.json"
+      "/data/pipeline_staging/nea_wages_missing_rows.json",
+      "/data/geo_indicators_workforce.json"
     ],
     "housing": [
       "/data/geo_indicators_housing.json",
@@ -6757,7 +6758,6 @@
       "/data/geo_indicators_social_services_allrace.json"
     ],
     "workforce": [
-      "/data/geo_indicators_workforce.json",
       "/data/geo_indicators_workforce_allrace.json",
       "/data/canonical_extended.json"
     ],
