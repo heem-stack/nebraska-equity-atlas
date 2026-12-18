@@ -2375,6 +2375,42 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     ));
   }
 
+  // -- SS-5: Social Services Needs Statement ----------------------------------
+  // 2026-12-18: SS-5's tool-registry entry used to call runWF5() (Workforce
+  // Development's needs-statement generator) -- there was never a dedicated
+  // SS-5 function, so every selection generated unemployment/job-training/
+  // apprenticeship text under the "Social Services Needs Statement" heading,
+  // with no mention of poverty, food security, Medicaid, or housing -- the
+  // SS domain's own stated scope. Modeled on HI-5's pattern (same 'ph' color
+  // family as the other SS tools), using the same poverty/uninsured/SNAP/
+  // rent-cost-burden indicators SS-1 through SS-4 already draw on.
+  function runSS5(outId = 'ss5') {
+    const geo = inp('ss5-geo', 'Nebraska statewide');
+    const pov = cv('SS001') ?? cv('acs5_2024.poverty_rate') ?? cv('acs_poverty_rate');
+    const unins = cv('acs5_2024.uninsured');
+    const snap = cv('acs5_2024.snap_households') ?? cv('SS003');
+    const rentBurden = cv('economics.acs_ne_rent_cost_burden_30plus_2023');
+    const povVal = pov ? getGroupValue(pov, focusRace) : null;
+    const povRef = pov ? getGroupValue(pov, compareRace) : null;
+    const uninsVal = unins ? getGroupValue(unins, focusRace) : null;
+    const snapVal = snap ? getGroupValue(snap, focusRace) : null;
+    const rentVal = rentBurden ? getGroupValue(rentBurden, focusRace) : null;
+    const povRatio = pov?.rr != null ? `${fmt(pov.rr, 2)}x` : null;
+    const HP2030_POVERTY_TARGET = 7.5;
+    const statement = `In ${geo}, ${fLabel} residents face compounding social services needs. ` +
+      (povVal != null ? `The ${fLabel} poverty rate stands at ${fmt(povVal)}%` +
+        (povRef != null ? `, compared to ${fmt(povRef)}% for ${cLabel} residents` : '') +
+        (povRatio ? ` — a ${povRatio} disparity ratio` : '') + '. ' : '') +
+      (uninsVal != null ? `${fmt(uninsVal)}% of ${fLabel} Nebraskans lack health insurance coverage, limiting access to preventive and emergency care. ` : '') +
+      (snapVal != null ? `${fmt(snapVal)}% of ${fLabel} households rely on SNAP benefits to meet basic food needs. ` : '') +
+      (rentVal != null ? `${fmt(rentVal)}% of ${fLabel} renter households are cost-burdened (spending 30%+ of income on rent), threatening housing stability. ` : '') +
+      `These disparities indicate a need for targeted social services investments — food assistance, health coverage outreach, housing stability programs, and culturally responsive case management — to close structural equity gaps and meet the HP2030 poverty rate target of ${HP2030_POVERTY_TARGET}% by 2030.`;
+    out(outId, wrap(
+      `<div class="az-needs-stmt" style="padding:12px;background:var(--g-bg-secondary,#f8f8f8);border-radius:6px;border-left:4px solid var(--color-ph,#7c3aed);line-height:1.6;font-size:0.88rem">${statement}</div>`,
+      cite('Source: ACS 2020–2024 5-year estimates (B17001, B27020, B22005, B25070); HP2030 SDOH-01.'),
+    ));
+  }
+
   // -- Education domain run functions -----------------------------------------
 
   function runED1() {
@@ -2634,7 +2670,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'ss2', domain:'social_services', badge:'SS-2', color:'ph', title:'Food Security & Environmental Burden', desc:'Food desert exposure, poverty concentration, and nutrition access by race.', onRun:() => runPH5('ss2'), inputs:null },
     { id:'ss3', domain:'social_services', badge:'SS-3', color:'ph', title:'Economic Participation Barriers', desc:'SNAP enrollment, poverty rate, and wage parity — barriers to economic stability by race.', onRun:() => runWF4('ss3'), inputs:null },
     { id:'ss4', domain:'social_services', badge:'SS-4', color:'ph', title:'Public Assistance & Health Access', desc:'Medicaid enrollment, uninsurance rates, and benefit access barriers by race.', onRun:() => runPH3('ss4'), inputs:null },
-    { id:'ss5', domain:'social_services', badge:'SS-5', color:'ph', title:'Social Services Needs Statement', desc:'Auto-generate a data-driven social services needs statement for grant applications or program design.', onRun:() => runWF5('ss5'), inputs:null },
+    { id:'ss5', domain:'social_services', badge:'SS-5', color:'ph', title:'Social Services Needs Statement', desc:'Auto-generate a data-driven social services needs statement for grant applications or program design.', onRun:() => runSS5('ss5'), inputs:null },
   ];
 
   const domainCount = (d: string) => TOOLS.filter(t => t.domain === d).length;
