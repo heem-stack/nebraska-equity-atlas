@@ -25,11 +25,20 @@ export const ROW_LEVEL_EXCLUDES = new Map([
       excludeRow: (r) => {
         const id = r.indicator_id ?? '';
         if (id === 'nea_economics_neighborhood_poverty') return r.raceth_label !== 'People of color';
-        if (id === 'nea_economics_poverty' || id === 'nea_economics_school_poverty') {
+        if (id === 'nea_economics_poverty') {
+          return r.raceth_label !== 'Native American' && r.raceth_label !== 'People of color' && r.raceth_label !== 'Asian American';
+        }
+        if (id === 'nea_economics_school_poverty') {
           return r.raceth_label !== 'Native American' && r.raceth_label !== 'People of color';
         }
         return false;
       },
+    },
+  ],
+  [
+    '/data/geo_indicators_economics__poverty_allrace.json',
+    {
+      excludeRow: (r) => r.indicator_id === 'nea_economics_poverty' && r.raceth_label === 'Asian American',
     },
   ],
 ]);

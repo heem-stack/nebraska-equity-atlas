@@ -561,12 +561,40 @@ const ALL_DATA_FILES: FileEntry[] = [
   // the key only unifies ids that share a naming pattern, not two arbitrary strings for the same
   // real metric. Kept on workforce.json (the more topically-relevant file for a labor indicator)
   // and excluded here.
+  // 2026-12-19 (duplicate-data audit): nea_economics_business_ownership here is a byte-for-byte
+  // duplicate of geo_indicators_other.json's nea_business_ownership_20230111 (confirmed: every
+  // one of 313 distinct (year, race, geo) cells has the exact same 3-value set in both files, 0
+  // disagreements, 0 coverage gaps either direction). The "3 conflicting values per cell"
+  // data-quality-audit flagged is NOT a conflict -- geo_indicators_other.json's copy carries a
+  // `firm_type01` field (0/1/2) this file's copy lacks, and it fully explains the 3 values: e.g.
+  // 2012/US/Black has firm_type01 0=13.7189 (all firms), 1=0.5793 (employer firms), 2=13.1395
+  // (nonemployer firms) -- confirmed 0 == 1 + 2 to 4 decimal places for every cell checked, so
+  // "0" is a real total, not a 3rd independent estimate. Kept on geo_indicators_other.json
+  // (the file with the real dimension); excluded here.
   { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
-    excludeIndicatorIds: new Set(['nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income', 'nea_economics_working_poor']),
+    excludeIndicatorIds: new Set(['nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income', 'nea_economics_working_poor', 'nea_economics_business_ownership']),
     excludeRow: (r: RawRow) => {
       const id = r.indicator_id ?? '';
       if (id === 'nea_economics_neighborhood_poverty') return r.raceth_label !== 'People of color';
-      if (id === 'nea_economics_poverty' || id === 'nea_economics_school_poverty') {
+      // 2026-12-19 (duplicate-data audit, Census-verified): nea_economics_poverty keeps Asian
+      // American from THIS file too, not just Native American/People of color -- poverty_
+      // allrace.json's own Asian American rows for this id are confirmed wrong against the real
+      // ACS 5-Year source, not just "disagreeing": queried api.census.gov directly (table
+      // B17001D, Asian alone, Nebraska) for 3 separate years and got 10.29% (2022), 11.89%
+      // (2010) -- both matching THIS file's 10.19%/11.74% to within normal estimate rounding,
+      // while poverty_allrace.json shows 21.21%/36.54% for the same cells, roughly 2-3x too
+      // high. (2000 has no ACS equivalent to check against -- API didn't exist pre-2005 -- but
+      // this file's 8.35% vs poverty_allrace's 28.78% is the same ~3.4x pattern.) White/Black
+      // agree exactly between the two files at every year checked; this error is specific to
+      // Asian American. poverty_allrace.json's own copy of Asian American is excluded below on
+      // its own entry instead. nea_economics_school_poverty is NOT included in this Asian
+      // American exception -- no comparable Census table exists for its school-poverty-tier
+      // measures, so no verification was possible; left as before (poverty_allrace.json wins
+      // every race, including Asian American, for that one id) rather than guessing.
+      if (id === 'nea_economics_poverty') {
+        return r.raceth_label !== 'Native American' && r.raceth_label !== 'People of color' && r.raceth_label !== 'Asian American';
+      }
+      if (id === 'nea_economics_school_poverty') {
         return r.raceth_label !== 'Native American' && r.raceth_label !== 'People of color';
       }
       return false;
@@ -869,8 +897,14 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_acs_allrace_county.json', domain: 'economics' },
   // 2026-12-18: same nea_economics_neighborhood_poverty duplicate as the full_coverage.json
   // entry above -- see that comment for the full story.
+  // 2026-12-19 (duplicate-data audit, Census-verified): this file's own nea_economics_poverty
+  // rows for Asian American are excluded here -- see geo_indicators_economics__full_coverage.
+  // json's entry above for the full story (confirmed wrong by ~2-3x against api.census.gov's
+  // real ACS 5-Year B17001D table for Nebraska, 3 separate years); that file's Asian American
+  // copy is kept instead. Every other race from this file is unaffected and stays canonical.
   { url: '/data/geo_indicators_economics__poverty_allrace.json', domain: 'economics',
-    excludeIndicatorIds: new Set(['nea_economics_neighborhood_poverty']) },
+    excludeIndicatorIds: new Set(['nea_economics_neighborhood_poverty']),
+    excludeRow: (r: RawRow) => r.indicator_id === 'nea_economics_poverty' && r.raceth_label === 'Asian American' },
   { url: '/data/geo_indicators_economics__income_allrace.json', domain: 'economics' },
   { url: '/data/geo_indicators_criminal_justice_allrace.json', domain: 'criminal_justice' },
   { url: '/data/geo_indicators_environmental_health.json', domain: 'environmental_health' },
@@ -1400,10 +1434,16 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
   // homeownership_rate=100 across 19 — the app's own existing data-quality caption already
   // tells users "estimates may... display extreme values (e.g., 0% or 100%)," this just
   // actually enforces that instead of only warning about it.
+  // 2026-12-19: 'uninsured' added -- confirmed health.uninsured_rate (geo_indicators_health_
+  // insurance_allrace.json, county-level) has the identical repeating-exact-boundary signature
+  // as the indicators above: e.g. county 31041 jumps 1.28% (2020) -> 100% (2021) with no
+  // suppressed flag set, the same small-cell artifact this check already catches for
+  // unemployment/homeownership/poverty/bachelor's -- it just never had 'uninsured' in the list.
   const isExactBoundaryRate =
     (val === 0 || val === 100) &&
     (indId.includes('unemployment') || indId.includes('homeownership') || indId.includes('homeown') ||
-     indId.includes('poverty') || indId.includes('bachelors') || indId.includes('bachelor'));
+     indId.includes('poverty') || indId.includes('bachelors') || indId.includes('bachelor') ||
+     indId.includes('uninsured'));
   // 2026-12-16: median-household-income-style indicators specifically produced the identical
   // value $2,499 across 6+ different ZIP codes (acs_mhi_allrace_zcta/median_household_income),
   // which is not a plausible coincidence for a continuous dollar figure — this is a known ACS

@@ -461,3 +461,91 @@ examples relayed to the requesting session):
 - `npx jest` — 7 suites / 19 tests, all pass.
 - `CF_PAGES=1 npx next build` — succeeds.
 - `npm run check-duplicates` — passes (591 clusters, within baselines).
+
+## Round 4 — Census-verified fix + one more false "conflict" (2026-12-19)
+
+The source-review session relayed a `nea_economics_business_ownership` /
+`nea_business_ownership_20230111` "3 conflicting values per cell" finding
+from a data-quality-audit session, and asked that any remaining
+uncertainty (here and elsewhere) be checked against the real Census/
+data.gov source via the `CENSUS_API_KEY`/`DATA_GOV_API_KEY` in
+`.env.local`, rather than guessed from the JSON alone.
+
+### Business ownership: another false "conflict" — same root cause as Round 2's wages/business_revenue files
+
+No external lookup needed for this one — internal evidence fully
+resolved it. `geo_indicators_other.json`'s `nea_business_ownership_
+20230111` carries a `firm_type01` field (values `0`/`1`/`2`) that
+`geo_indicators_economics__full_coverage.json`'s `nea_economics_
+business_ownership` copy lacks. Confirmed `firm_type01: '0'` (13.7189)
+== `'1'` (0.5793, employer firms) + `'2'` (13.1395, nonemployer firms)
+to 4 decimal places for the 2012/US/Black cell, and that pattern holds:
+a full multiset comparison across all 313 distinct (year, race, geo)
+cells found every one has the identical 3-value set in both files — 0
+disagreements, 0 coverage gaps. Same "real dimension the app/scanner
+never reads" pattern as Round 2's wages_median/wages_15_hr_min/
+employment/business_revenue findings, not a data-accuracy conflict.
+Excluded the full_coverage.json copy (now `nea_economics_business_
+ownership` added to its `excludeIndicatorIds`); `geo_indicators_other.
+json`'s copy, with the real dimension, stays canonical. The "is this
+indicator even Nebraska-scoped" concern in the routed note is also
+resolved by inspection: it has real rows at US, Nebraska, Omaha metro,
+3 counties, and 2 cities — the `GEO_NAME:"United States"` row is a
+national benchmark alongside the Nebraska-specific ones, the same
+pattern most indicators in this app use, not a mistagging.
+
+### Poverty by race: Census-verified — poverty_allrace.json is wrong for Asian American, full_coverage.json is right
+
+This one DID need the external check, and changed a Round 2 decision.
+Round 2 kept `geo_indicators_economics__poverty_allrace.json` as the
+sole source for `nea_economics_poverty`'s 7 shared races (over
+`full_coverage.json`), noting the two disagreed on 622 cells for small
+Asian American/Pacific Islander/Mixed-Other samples without a way to
+tell which was right. Queried `api.census.gov`'s ACS 5-Year detailed
+table `B17001D` (poverty status, Asian alone) for Nebraska directly:
+
+| Year | Census (B17001D, computed) | full_coverage.json | poverty_allrace.json |
+|---|---|---|---|
+| 2022 | 4,914 / 47,750 = **10.29%** | 10.19% | 21.21% (~2.1x too high) |
+| 2010 | 3,426 / 28,806 = **11.89%** | 11.74% | 36.54% (~3.1x too high) |
+| 2000 | *(no ACS table pre-2005; not checked)* | 8.35% | 28.78% (~3.4x, same ratio pattern) |
+
+`full_coverage.json`'s Asian American values match the real ACS source
+closely at both years checked; `poverty_allrace.json`'s are consistently
+~2-3x too high. Checked White and Black at the same cells as a control —
+both files agree with each other exactly (and, by the 2022/2010 Census
+numbers' general plausibility, with reality) — so this is specific to
+Asian American, not a general problem with either file. Pacific Islander
+and Mixed-Other were NOT reclassified: Mixed-Other's two files are close
+(14.53% vs 14.91%, a plausible small-sample gap, not a 2-3x error), and
+Pacific Islander's population is tiny enough (n=1,265 statewide per
+`B17001E`) that normal margin of error could explain the ~7-point gap
+seen there without a Census check being conclusive either way.
+
+**Fix**: `full_coverage.json`'s `excludeRow` for `nea_economics_poverty`
+now also keeps Asian American (previously only Native American/People of
+color); `poverty_allrace.json` gets a new `excludeRow` dropping its own
+Asian American rows for this one id. Every other race, and `nea_
+economics_school_poverty` (no comparable Census table exists for its
+school-poverty-tier measures, so not touched — no verification was
+possible, and this audit does not guess), are unaffected.
+
+This is also a direct answer to "when unsure, check the real source": the
+622-cell disagreement from Round 2 was NOT resolvable from the JSON
+alone, and guessing (or averaging the two, or picking the file that "felt"
+more dedicated) would have been wrong in a specific, checkable way — the
+actual answer required exactly the external lookup the source-review
+session suggested.
+
+### Verification (round 4)
+
+- `npx tsc --noEmit` — clean.
+- `npx jest` — 7 suites / 19 tests, all pass.
+- `CF_PAGES=1 npx next build` — succeeds.
+- `npm run check-duplicates` — passes (591 clusters, within baselines).
+- Directly verified the live (post-exclusion) row set shows `full_
+  coverage.json`'s Asian American value (0.1019) for 2022/Nebraska and
+  nothing from `poverty_allrace.json` for that cell; and that `full_
+  coverage.json` now contributes 0 live rows for `nea_economics_
+  business_ownership` while `geo_indicators_other.json` still has all
+  939.
