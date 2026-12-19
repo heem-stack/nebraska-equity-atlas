@@ -1781,6 +1781,33 @@ function normalizeMeasureForKey(measure: string | undefined): string {
   return measure;
 }
 
+/** 2026-12-19 (measure-variant labeling): ~194 of 787 indicator_ids carry 2+ distinct `measure`
+ *  values under one generic display label (e.g. School Poverty's pct_highpov_primschls vs
+ *  pct_highpov_allschls -- 4 poverty tiers x 4 school levels, 16 real sub-metrics). Hand-curating
+ *  all 194 isn't feasible, so this is a generic humanizer: expand the handful of known
+ *  abbreviation families seen in this codebase's measure codes, then fall back to plain
+ *  underscore-to-space + title-case for anything else -- always MORE distinguishing than the bare
+ *  code, even when not perfectly worded, and never silently merges or averages the values
+ *  themselves (that stays a data-pipeline decision, not a display one). */
+function humanizeMeasure(measure: string | undefined): string {
+  if (!measure) return 'Overall';
+  const POVERTY_TIERS: Record<string, string> = {
+    lowpov: 'Low-Poverty', midlowpov: 'Mid-Low-Poverty', midhighpov: 'Mid-High-Poverty', highpov: 'High-Poverty',
+  };
+  const SCHOOL_LEVELS: Record<string, string> = {
+    allschls: 'All Schools', primschls: 'Primary Schools', midschls: 'Middle Schools', highschls: 'High Schools',
+  };
+  let s = measure.replace(/^pct_/, '');
+  for (const [k, v] of Object.entries(POVERTY_TIERS)) s = s.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
+  for (const [k, v] of Object.entries(SCHOOL_LEVELS)) s = s.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
+  if (/[A-Z-]/.test(s)) return s.replace(/_/g, ' ').trim();
+  return s
+    .split(/[_\s]+/)
+    .filter(Boolean)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
 /** STAT-BUG-2: Compute Cohen's h (proportions) or d (rates) for matched Black/White
  *  pairs and store on Black rows so computeEquityGapScore Component 2 is active. */
 function enrichCohensD(rows: ExtIndicatorRow[]): ExtIndicatorRow[] {
@@ -2345,8 +2372,35 @@ function ResultsTable({
   const prevVisibleLen = visible.length;
   useEffect(() => { setCurrentPage(1); }, [prevVisibleLen]);
 
+  // 2026-12-19 (user-requested redesign, same pattern as DisparityMetricsPanel's own
+  // indicator-grouping below): this table used to show one row per (indicator, measure, YEAR) --
+  // the same real indicator (e.g. "Poverty") repeated once per vintage it has data for. Collapsing
+  // year into the group key here too, so each (indicator, measure) pair is one row showing its
+  // most recent year's figures, with every year's rateRatio preserved in `history` for an
+  // expandable trend (reusing MetricTrend, the exact same component/visual language the Disparity
+  // Metrics panel already uses for this). Measure stays IN the key -- a single indicator_id can
+  // carry genuinely distinct measures (e.g. School Poverty's low/mid/high-poverty x primary/
+  // middle/high-school breakdown, 16 real sub-metrics) that must never be averaged together or
+  // silently merged into one number.
+  type MainGroup = { key: string; latest: PivotRow; history: PivotRow[] };
+  const groupedRows: MainGroup[] = useMemo(() => {
+    const groups = new Map<string, PivotRow[]>();
+    for (const r of visible) {
+      const k = `${metricKey(r.indicator_id)}|||${normalizeMeasureForKey(r.measure)}|||${r.domain}`;
+      const arr = groups.get(k);
+      if (arr) arr.push(r); else groups.set(k, [r]);
+    }
+    const out: MainGroup[] = [];
+    for (const [key, candidates] of groups) {
+      const history = candidates.slice().sort((a, b) => a.year - b.year);
+      out.push({ key, latest: history[history.length - 1], history });
+    }
+    return out;
+  }, [visible]);
+
   const sorted = useMemo(() => {
-    return [...visible].sort((a, b) => {
+    return [...groupedRows].sort((ga, gb) => {
+      const a = ga.latest, b = gb.latest;
       let va: string | number | null, vb: string | number | null;
       switch (sortKey) {
         case 'displayLabel':
@@ -2373,7 +2427,9 @@ function ResultsTable({
       const cmp = va < vb ? -1 : va > vb ? 1 : 0;
       return sortDir === 'asc' ? cmp : -cmp;
     });
-  }, [visible, sortKey, sortDir]);
+  }, [groupedRows, sortKey, sortDir]);
+
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const Th = ({
     k,
@@ -2444,15 +2500,19 @@ function ResultsTable({
           </tr>
         </thead>
         <tbody>
-          {paged.map((row, i) => (
+          {paged.map((group, i) => {
+            const { history } = group;
+            const row = group.latest;
+            const isExpanded = expandedKey === group.key;
+            return (
+            <Fragment key={group.key}>
             <tr
-              key={row.key}
               onClick={() => onRowClick?.(row.indicator_id)}
               style={{
                 backgroundColor: selectedIndicatorId === row.indicator_id
                   ? '#E1F3F8'
                   : i % 2 === 0 ? '#FFFFFF' : '#F9F9F9',
-                borderBottom: '1px solid #DFE1E2',
+                borderBottom: isExpanded ? 'none' : '1px solid #DFE1E2',
                 cursor: onRowClick ? 'pointer' : undefined,
               }}
             >
@@ -2464,6 +2524,30 @@ function ResultsTable({
                   >
                     {row.year}
                   </span>
+                )}
+                {history.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={e => { e.stopPropagation(); setExpandedKey(isExpanded ? null : group.key); }}
+                    aria-expanded={isExpanded}
+                    style={{
+                      marginTop: '0.25rem',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.25rem',
+                      padding: '0.0625rem 0.375rem',
+                      border: '1px solid #005EA2',
+                      borderRadius: '99px',
+                      backgroundColor: isExpanded ? '#005EA2' : '#E1F3F8',
+                      color: isExpanded ? '#FFFFFF' : '#005EA2',
+                      fontSize: '0.6875rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="1,12 6,6 9,9 15,2" /></svg>
+                    {history.length} yrs
+                  </button>
                 )}
                 {/* 2026-12-18 (data-source selector): only renders when this indicator's data
                     genuinely comes from 2+ disagreeing source files (see altSources on PivotRow).
@@ -2574,7 +2658,20 @@ function ResultsTable({
                 />
               </td>
             </tr>
-          ))}
+            {isExpanded && (
+              <tr style={{ borderBottom: '1px solid #DFE1E2' }}>
+                <td colSpan={7 + activeRaces.length} style={{ padding: '0 1rem 0.75rem', backgroundColor: '#F9F9F9' }}>
+                  <MetricTrend
+                    history={history
+                      .filter(h => h.rateRatio != null)
+                      .map(h => ({ row: { year: h.year }, rr: h.rateRatio as number }))}
+                  />
+                </td>
+              </tr>
+            )}
+            </Fragment>
+            );
+          })}
         </tbody>
       </table>
       <div
@@ -2591,7 +2688,14 @@ function ResultsTable({
           flexWrap: 'wrap',
         }}
       >
-        <span>{sorted.length} of {rows.length} indicator{rows.length !== 1 ? 's' : ''}</span>
+        {/* 2026-12-19: sorted.length now counts distinct (indicator, measure) groups, after
+            collapsing year -- rows.length is the raw pre-grouping row count (one per year), kept
+            as a "data points" footnote the same way DisparityMetricsPanel's own header does, so
+            a user who filters down to one grouped indicator still sees that it covers N years. */}
+        <span>
+          {sorted.length} indicator{sorted.length !== 1 ? 's' : ''}
+          {rows.length > sorted.length ? ` (${rows.length} data points across years)` : ''}
+        </span>
         {/* LOC-4: footnote for suppressed values */}
         {rows.some(r => Object.values(r.groupSuppressed).some(Boolean)) && (
           <span style={{ fontSize: '0.7rem', color: '#71767a' }}>† Suppressed (small sample or unreliable estimate)</span>
@@ -2600,7 +2704,7 @@ function ResultsTable({
             a row on the CURRENT page is actually affected (paged, not the full filtered/sorted
             set), so it doesn't appear on every page just because Population Growth exists
             somewhere in the 454 indicators. */}
-        {paged.some(r => isGrowthRateMeasure(r.measure)) && (
+        {paged.some(g => isGrowthRateMeasure(g.latest.measure)) && (
           <span style={{ fontSize: '0.7rem', color: '#71767a' }}>
             Growth-rate indicators (e.g. Population Growth) show N/A for Rate Ratio — a ratio of two growth rates is unstable near zero; see Rate Diff for the real gap.
           </span>
@@ -3119,6 +3223,10 @@ function DisparityMetricsPanel({
   // computed across the full un-collapsed year-level set, since the correction benefits from
   // every real data point, not just the latest one per group.
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  // 2026-12-19: separate expand state for "show this indicator's N measure-variants" (e.g.
+  // School Poverty's 16 poverty-tier x school-level breakdowns) -- independent of expandedKey,
+  // which still controls the per-variant YEAR trend once a variant is visible.
+  const [expandedVariantsKey, setExpandedVariantsKey] = useState<string | null>(null);
 
   const { allMetrics, sigSet } = useMemo(() => {
     const SE_DEFAULT = 0.3;
@@ -3188,18 +3296,44 @@ function DisparityMetricsPanel({
   // genuinely distinct ACS poverty estimates with no `measure` field to tell them apart --
   // metricKey() strips the "acs5_2022." prefix, so without `domain` in the key this grouping
   // step would silently re-merge the two indicators that fetch already keeps apart.
-  type MetricGroup = { key: string; race: string; latest: Candidate; history: Candidate[] };
+  //
+  // 2026-12-19 (user-reported, root-caused): year-collapsing alone still left a "long list" for
+  // ~194 of 787 indicator_ids (e.g. School Poverty: 16 real sub-measures -- 4 poverty tiers x 4
+  // school levels, pct_highpov_primschls vs pct_highpov_allschls etc. -- under ONE generic
+  // display label). Each measure IS a genuinely different number (never average them -- that's
+  // the same mistake flagged elsewhere this session for pov_escat01/agecat01-style sub-dimension
+  // collapses), but nothing told the user why "School Poverty" repeated 16 times. Fix: group
+  // further by measure INTO one indicator-level entry with a `variants` list (one per measure),
+  // instead of merging the numbers or leaving them as unexplained duplicate top-level rows.
+  type VariantGroup = { key: string; measureLabel: string; latest: Candidate; history: Candidate[] };
+  type MetricGroup = { key: string; race: string; variants: VariantGroup[]; latest: Candidate; history: Candidate[] };
   const collapsedMetrics: MetricGroup[] = useMemo(() => {
-    const groups = new Map<string, Candidate[]>();
+    const measureGroups = new Map<string, Candidate[]>();
     for (const c of allMetrics) {
       const k = `${metricKey(c.row.indicator_id)}|||${c.row.measure}|||${c.row.domain}|||${c.race}`;
-      const arr = groups.get(k);
-      if (arr) arr.push(c); else groups.set(k, [c]);
+      const arr = measureGroups.get(k);
+      if (arr) arr.push(c); else measureGroups.set(k, [c]);
+    }
+    const byIndicator = new Map<string, VariantGroup[]>();
+    for (const [key, candidates] of measureGroups) {
+      const history = candidates.slice().sort((a, b) => a.row.year - b.row.year);
+      const latest = history[history.length - 1];
+      const indicatorKey = `${metricKey(latest.row.indicator_id)}|||${latest.row.domain}|||${latest.race}`;
+      const variant: VariantGroup = { key, measureLabel: humanizeMeasure(latest.row.measure), latest, history };
+      const arr = byIndicator.get(indicatorKey);
+      if (arr) arr.push(variant); else byIndicator.set(indicatorKey, [variant]);
     }
     const out: MetricGroup[] = [];
-    for (const [key, candidates] of groups) {
-      const history = candidates.slice().sort((a, b) => a.row.year - b.row.year);
-      out.push({ key, race: history[history.length - 1].race, latest: history[history.length - 1], history });
+    for (const [key, variants] of byIndicator) {
+      // Worst (most extreme |ln RR|, significant first) variant leads -- it's what the collapsed
+      // row's own RR/RD/PAR/IoD/CI/Sig cells show when there's more than one variant, same
+      // "most important number first" principle as the group-level sort below.
+      variants.sort((a, b) => {
+        if (a.latest.bhSig !== b.latest.bhSig) return a.latest.bhSig ? -1 : 1;
+        return Math.abs(Math.log(b.latest.rr)) - Math.abs(Math.log(a.latest.rr));
+      });
+      const lead = variants[0];
+      out.push({ key, race: lead.latest.race, variants, latest: lead.latest, history: lead.history });
     }
     // Same ordering principle as before: significant first, then worst RR magnitude -- now
     // evaluated on each group's latest (displayed) value, so the sort order always matches what's
@@ -3369,6 +3503,34 @@ function DisparityMetricsPanel({
                         {history.length} yrs
                       </button>
                     )}
+                    {/* 2026-12-19: this indicator is really N distinct, never-averaged sub-measures
+                        (see MetricGroup's comment above) -- the row's own RR/RD/PAR/IoD/CI/Sig
+                        cells show only the worst (lead) variant; expanding reveals every other
+                        measure with its own real numbers, not a hidden duplicate. */}
+                    {group.variants.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setExpandedVariantsKey(expandedVariantsKey === group.key ? null : group.key)}
+                        aria-expanded={expandedVariantsKey === group.key}
+                        style={{
+                          marginTop: '0.25rem',
+                          marginLeft: '0.25rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem',
+                          padding: '0.0625rem 0.375rem',
+                          border: '1px solid #8B4789',
+                          borderRadius: '99px',
+                          backgroundColor: expandedVariantsKey === group.key ? '#8B4789' : '#F5E6F3',
+                          color: expandedVariantsKey === group.key ? '#FFFFFF' : '#8B4789',
+                          fontSize: '0.6875rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {group.variants.length} measures
+                      </button>
+                    )}
                   </td>
                   <td style={{ padding: '0.5rem 1rem', whiteSpace: 'nowrap' }}>
                     {race === 'aian' || race === 'nhpi' ? (
@@ -3422,6 +3584,47 @@ function DisparityMetricsPanel({
                   <tr style={{ borderBottom: '1px solid #DFE1E2' }}>
                     <td colSpan={8} style={{ padding: '0 1rem 0.75rem', backgroundColor: '#F9F9F9' }}>
                       <MetricTrend history={history} />
+                    </td>
+                  </tr>
+                )}
+                {expandedVariantsKey === group.key && (
+                  <tr style={{ borderBottom: '1px solid #DFE1E2' }}>
+                    <td colSpan={8} style={{ padding: '0.5rem 1rem 0.75rem', backgroundColor: '#FBF7FA' }}>
+                      <div style={{ fontSize: '0.75rem', color: '#565C65', marginBottom: '0.375rem' }}>
+                        {row.displayLabel} is {group.variants.length} distinct measures for {RACE_LABELS[race] ?? race} — shown separately because each is a genuinely different number (e.g. a different poverty tier or school level), never averaged into one.
+                      </div>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
+                        <tbody>
+                          {group.variants.map(v => {
+                            const vDirection = getIndicatorDirection(v.latest.row.indicator_id);
+                            const vParRR = vDirection === 'higher_better' ? 1 / v.latest.rr : v.latest.rr;
+                            const vParVal = vParRR > 1 ? computePAR(vParRR, populationShareByRace?.[race] ?? null) : null;
+                            const vRdUnit = inferUnit(v.latest.row.measure, v.latest.row.indicator_id);
+                            return (
+                              <tr key={v.key} style={{ borderBottom: '1px solid #EAEAEA' }}>
+                                <td style={{ padding: '0.25rem 0.5rem 0.25rem 0', fontWeight: 500 }}>
+                                  {v.measureLabel}
+                                  {v.history.length > 1 && (
+                                    <span style={{ color: '#71767A', fontWeight: 400 }}> ({v.history.length} yrs, latest {v.latest.row.year})</span>
+                                  )}
+                                </td>
+                                <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right' }}>
+                                  <EquityBadge ratio={v.latest.rr} gapTier={v.latest.rr > 2.0 ? 'critical' : v.latest.rr >= 1.5 ? 'moderate' : v.latest.rr >= 0.9 ? 'low' : 'inverse'} />
+                                </td>
+                                <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: v.latest.rateDiff < 0 ? '#00A91C' : '#D54309' }}>
+                                  {formatRateDiffWithUnit(v.latest.rateDiff, vRdUnit)}
+                                </td>
+                                <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right' }}>
+                                  {vParVal != null ? `${vParVal.toFixed(1)}%` : '—'}
+                                </td>
+                                <td style={{ padding: '0.25rem 0.5rem', textAlign: 'center' }}>
+                                  {v.latest.bhSig ? <span style={{ color: '#B50909', fontWeight: 700 }}>Sig</span> : <span style={{ color: '#71767a' }}>—</span>}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
                     </td>
                   </tr>
                 )}
