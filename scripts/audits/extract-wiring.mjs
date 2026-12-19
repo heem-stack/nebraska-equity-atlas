@@ -75,11 +75,13 @@ export function extractWiring() {
         .filter(Boolean);
     }
     const hasDomainFn = /domainFn:/.test(obj);
+    const hasExcludeRow = /excludeRow:/.test(obj);
     results.push({
       url,
       domain: domainMatch ? domainMatch[1] : null,
       excludeIndicatorIds,
       hasDomainFn,
+      hasExcludeRow,
     });
   }
   return results;

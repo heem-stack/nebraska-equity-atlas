@@ -37,6 +37,7 @@
  */
 import { extractWiring } from './extract-wiring.mjs';
 import { identityKey, classifyCluster, sampleRow } from './dup-lib.mjs';
+import { ROW_LEVEL_EXCLUDES } from './row-level-excludes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,8 +60,8 @@ const KNOWN_CONFLICTS = [
     label:
       'health.json / health_r1_allrace.json / health_chronic_allrace.json / health_insurance_allrace.json -- several already-investigated overlaps between these 4 files ' +
       '(health_chronic_allrace vs health_r1_allrace: 457-row partial overlap across many id-spelling variants, both carry thousands of unique non-overlapping rows under the same ids; ' +
-      'health.json vs health_r1_allrace: 2024-vintage health.diabetes/health.obesity rows in health_r1_allrace disagree sharply with health.json, likely a pipeline error in the r1 export, flagged for pipeline-audit; several BRFSS indicators also drift 2-50% between the two export rounds; ' +
-      'health_chronic_allrace vs health_insurance_allrace: uninsured_rate 99-row partial overlap, health_insurance_allrace has 6,299 total rows -- excluding either side would discard real unique rows)',
+      'health.json vs health_r1_allrace: NOT just "a disagreement" -- health_r1_allrace.json\'s own single-year time series for health.diabetes and health.poor_mental_health (same state/race cell, year to year) shows a clean BIMODAL pattern, e.g. White diabetes: 2023=10.6%, 2022=10.6%, 2021=9.2% (plausible) vs 2024=87.52%, 2020=88%, 2017=87.8%, 2025=85.54% (implausible as a diabetes rate, but suspiciously consistent with EACH OTHER) -- too systematic to be random sampling noise; strongly suggests the pipeline mapped the wrong BRFSS source variable/question code onto this indicator_id for certain survey years specifically, not a one-off error. Needs the actual BRFSS variable-code mapping checked per year, which this audit cannot do from the JSON alone; flagged for pipeline-audit with this specific hypothesis, not a vague "pipeline error"; ' +
+      'health_chronic_allrace vs health_insurance_allrace: uninsured_rate 99-row partial overlap, health_insurance_allrace has 6,299 total rows, and health_chronic_allrace has unique 2011-2014 years health_insurance_allrace lacks entirely -- excluding either side would discard real unique rows)',
     files: [
       '/data/geo_indicators_health.json',
       '/data/geo_indicators_health_r1_allrace.json',
@@ -87,6 +88,7 @@ function matchesKnown(cluster) {
 function main() {
   const wiring = extractWiring();
   const groups = new Map();
+  let driftFailure = false;
 
   for (const entry of wiring) {
     const full = path.join(PUBLIC_DIR, entry.url.replace(/^\//, ''));
@@ -99,9 +101,15 @@ function main() {
     }
     if (!Array.isArray(data)) continue;
     const excludeSet = new Set(entry.excludeIndicatorIds);
+    const rowLevel = ROW_LEVEL_EXCLUDES.get(entry.url);
+    if (entry.hasExcludeRow && !rowLevel) {
+      console.error(`FAIL: ${entry.url} has excludeRow in results-client.tsx with no matching entry in scripts/audits/row-level-excludes.mjs -- add one (copy the predicate verbatim) before this gate can trust its results for that file.`);
+      driftFailure = true;
+    }
     for (const row of data) {
       if (row == null || typeof row !== 'object') continue;
       if (excludeSet.has(row.indicator_id ?? '')) continue;
+      if (rowLevel?.excludeRow(row)) continue;
       if (row.indicator_id == null && row.indicator == null) continue;
       const key = identityKey(row);
       if (!groups.has(key)) groups.set(key, []);
@@ -128,7 +136,7 @@ function main() {
     }
   }
 
-  let failed = false;
+  let failed = driftFailure;
   for (const known of KNOWN_CONFLICTS) {
     const count = byKnown.get(known.label) ?? 0;
     if (count > known.maxClusters) {

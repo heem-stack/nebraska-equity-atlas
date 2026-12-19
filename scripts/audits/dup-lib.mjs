@@ -58,13 +58,25 @@ export function raceKey(row) {
   return String(label).trim().toLowerCase();
 }
 
+// Extra real dimensions found on some nea_* IPUMS-derived files that are NOT
+// captured by (metric, geo, year, race, measure) alone. Without these, rows
+// that are genuinely different cells (a different age bracket, poverty-
+// status band, industry sector, or firm type) collapse onto the same key and
+// look like a same-file "duplicate" or a cross-file "conflict" with wildly
+// disagreeing values -- confirmed on geo_indicators_economics__wages_median.json
+// (pov_escat01/agecat01 fully explain what a prior pass misdiagnosed as a
+// "dropped NAICS dimension" bug) and geo_indicators_economics__business_
+// revenue.json (the `industry` field IS the NAICS 2-digit sector code that
+// pass claimed was dropped -- it has 19 real values: '00','11','21','22',...
+// '81', the standard NAICS-2017 2-digit sectors -- it was never dropped from
+// the data, just never read by the identity key or the render path).
+const EXTRA_DIMENSION_FIELDS = ['grade_code', 'pov_escat01', 'agecat01', 'industry', 'firm_type01', 'sex', 'immig', 'ed_acs03', 'racethd', 'emp_meas01'];
+
 export function identityKey(row) {
   const mk = metricKey(String(row.indicator_id ?? row.indicator ?? ''));
-  // grade_code is a real extra dimension on school-level demographics rows
-  // (geo_indicators_demographics_part1/2/3.json) -- without it, every grade
-  // at the same school/race/measure collapses onto one key and looks like a
-  // same-file "duplicate" that's really just a different grade.
-  const extra = row.grade_code != null ? `|grade:${row.grade_code}` : '';
+  const extra = EXTRA_DIMENSION_FIELDS.filter((f) => row[f] != null)
+    .map((f) => `|${f}:${row[f]}`)
+    .join('');
   return [mk, geoTypeKey(row), geoKey(row), String(row.year ?? 'noyear'), raceKey(row), row.measure ?? 'nomeasure'].join('||') + extra;
 }
 

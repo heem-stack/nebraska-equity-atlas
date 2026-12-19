@@ -229,3 +229,147 @@ database constraint or a streaming dedup job:**
   original pre-fix wiring (smoke-tested against the git-HEAD version of
   `results-client.tsx` before committing), so it's a real regression
   test, not a no-op.
+
+## Round 2 — statistical re-investigation of the flagged conflicts (same day)
+
+Asked to apply expert statistical methods to resolve the Part 2C conflicts
+rather than leave all seven as permanently flagged. Re-investigated each
+with the same root-cause rigor as Part 1/2, rather than accepting the
+first plausible explanation. Two real corrections came out of this pass —
+one a regression this audit itself had just introduced, one a
+misdiagnosis inherited from before this audit started.
+
+### Regression found and fixed: full_coverage.json's poverty/neighborhood-poverty exclusion
+
+The Part 2A fix that excluded `nea_economics_poverty`, `nea_economics_
+school_poverty`, and (from an earlier session) `nea_economics_
+neighborhood_poverty` from `geo_indicators_economics__full_coverage.json`
+in favor of the dedicated files was **too blunt**. Row *counts* matched
+exactly (4,608 = 4,608 for `nea_economics_poverty`), which read as "equal
+coverage" — but a full key-set comparison (not just counts) found only
+3,384 of those 4,608 keys actually overlap between the two files.
+`geo_indicators_economics__full_coverage.json` carries two entire race
+categories — **"Native American"** and **"People of color"** — that
+`geo_indicators_economics__poverty_allrace.json` has at *no* geography,
+for *any* year, for either poverty indicator (confirmed via its full race
+vocabulary: All/White/Black/Latino/Asian American/Pacific Islander/
+Mixed-other/Other — no Native American, no People of color, anywhere).
+The earlier blanket exclusion had silently deleted that data from the
+live site. Same gap, same two races, on the pre-existing (not this
+audit's) `nea_economics_neighborhood_poverty` → `geo_indicators_social_
+justice.json` exclusion, where `social_justice.json` covers Native
+American (as "American Indian or Alaska Native", confirmed byte-for-byte
+equal to this file's own Native American rows) but not People of color.
+
+**Fix**: added a row-level `excludeRow` predicate (a new sibling to
+`excludeIndicatorIds` on `FileEntry`, mirroring the existing `domainFn`
+pattern) that excludes `full_coverage.json`'s rows for these 2 indicators
+only for the 7 race categories `poverty_allrace.json`/`social_justice.
+json` already serve, keeping Native American and People of color wired
+from here — restoring 918 + 768 + 32 = 1,718 rows that the earlier
+exclusion had removed. `scripts/audits/row-level-excludes.mjs` is a
+hand-maintained JS mirror of this predicate (extract-wiring.mjs reads
+`results-client.tsx`'s source text, not executed TypeScript, so an
+arbitrary row-level function can't be auto-extracted the way a `Set` can)
+— both `duplicate-scan-live.mjs` and `check-duplicate-data.mjs` now also
+detect and hard-fail if a file gets a real `excludeRow` with no matching
+mirror entry, so this class of silent drift can't recur unnoticed.
+
+The *value* disagreement this file's copy had with `poverty_allrace.
+json`'s own copy (the 622 Asian American/Pacific Islander/Mixed-Other
+cells, 10-100% apart) is now moot for rendering — only `poverty_allrace.
+json`'s number ever shows for those 7 shared races — but that doesn't
+make `poverty_allrace.json`'s own number verified correct; it's now a
+single-source accuracy question outside what duplicate-file comparison
+can resolve, same as any one indicator's accuracy would be.
+
+### Misdiagnosis corrected: the "dropped NAICS/dimension" theory was wrong for 4 of 5 files
+
+Re-investigated the Part 2C claim that `geo_indicators_economics__
+wages_median.json`, `wages_15_hr_min.json`, `employment.json`, and
+`occupational_segregation.json` all shared `business_revenue.json`'s
+documented "dropped NAICS-sector dimension" bug (many rows per
+geo/year/race/measure cell, no distinguishing field). Checking every
+field actually present in each file (not just the ones this audit's
+scanner had been reading) found real, fully-populated extra-dimension
+fields on 4 of the 5:
+
+| File | Extra field(s) found | Result |
+|---|---|---|
+| `wages_median.json` | `pov_escat01` (3 values), `agecat01` (3 values) | 2,628/2,628 rows now land on a unique key — **0** collisions |
+| `wages_15_hr_min.json` | same 2 fields | 2,628/2,628 unique — **0** collisions |
+| `employment.json` | `pov_escat01`, `agecat01`, **and** `emp_meas01` (4 values) | 4,365/4,365 unique — **0** collisions |
+| `business_revenue.json` | `industry` (19 values — the real NAICS-2017 2-digit sector codes: `00,11,21,22,23,31,42,44,48,51,52,53,54,56,61,62,71,72,81`), `firm_type01` (3 values), `racethd` (a finer race code than `raceth_label`) | 16,686/16,686 unique — **0** collisions |
+| `occupational_segregation.json` | **none found** — only the 10 base fields, no extra dimension anywhere in the file | still 108 keys with up to 23 colliding rows each — **confirmed genuine data loss**, this one claim was right |
+
+`business_revenue.json`'s own code comment ("NAICS2017 ... the pipeline
+left it out") is simply factually wrong — the field is there, fully
+populated, confirmed to be the standard NAICS-2017 sectors. Corrected
+every comment in `components/results-client.tsx` that repeated this
+claim, and taught `scripts/audits/dup-lib.mjs`'s identity key about all 6
+extra fields (`EXTRA_DIMENSION_FIELDS`) so this audit's own scanner stops
+mis-flagging them too.
+
+**This does not mean these 4 files are now "fixed" indicators**, though:
+none of them has an aggregate "all ages / all poverty statuses / all
+industries" row to use as a single headline number (`agecat01` only has
+codes 3/4/5, never a 0/all code; `industry`'s `00` is itself still split
+by `firm_type01`/`racethd`), and there's no population/firm-count field
+to compute a real weighted total from. `results-client.tsx`'s render
+path still reads none of these fields, so a user viewing e.g. "Median
+Wages" today sees one arbitrary `pov_escat01`×`agecat01` combination out
+of 9 real, equally-valid ones — not a duplicate-data problem (this
+audit's scope), but a real under-surfaced-dimension problem for whoever
+owns Economics-domain rendering: needs either a pipeline-supplied
+aggregate row or a UI that facets by age/poverty-status/industry.
+Flagging prominently rather than guessing at a default slice to show.
+
+### Diagnosis sharpened: the health.diabetes/health_r1_allrace anomaly is systematic, not a one-off
+
+Re-examined `geo_indicators_health_r1_allrace.json`'s full year-by-year
+time series for `health.diabetes` (White, Nebraska): 2023=10.6%,
+2022=10.6%, 2021=9.2%, 2019=0.8%, 2018=1.1%, 2016=0.8%, 2015=0.8%,
+2014=8.9% (plausible-looking) interleaved with 2024=87.52%, 2020=88%,
+2017=87.8%, 2025=85.54% (implausible as a diabetes rate, but suspiciously
+consistent *with each other* across 4 different years). `health.poor_
+mental_health` shows the same bimodal shape (2019=62.6, 2021=60.8,
+2022=57.9, 2023=59 vs 2020=26.5, 2024=29.42, 2025=28.86). This is too
+clean and too repeatable across multiple years to be random sampling
+noise or a single typo — it looks like the pipeline mapped the wrong
+BRFSS source variable/question code onto these indicator_ids for
+specific survey years, consistently. Upgraded the finding (and `check-
+duplicate-data.mjs`'s `KNOWN_CONFLICTS` documentation) from a vague
+"likely a pipeline error" to this specific, testable hypothesis — still
+flagged for pipeline-audit, not fixed here, since confirming or refuting
+it needs the actual BRFSS variable-code mapping per survey year, which
+isn't recoverable from the JSON alone.
+
+### Re-verified as safe: every other Part 2A fix
+
+Before trusting any more "row counts matched" conclusions after finding
+the regression above, re-checked every other Part 2A exclusion by full
+key-set (not count) comparison, normalizing geography the same way
+`lib/canonical/geography.ts`'s `resolveGeo()`/`normalizeGeoId()` actually
+does at render time (`.slice(-5)` for county-level codes, etc. — a raw
+string comparison without this falsely flagged `geo_indicators_
+education_r1_allrace.json`'s county rows as "almost entirely non-
+overlapping" with `education_allrace_v2.json`'s, when properly decoded
+they agree to within a handful of rows, all favoring the file this audit
+already kept as canonical). Confirmed clean for: `income_growth`/
+`income_inequality`/`racial_equity_in_income` (0 gap), `education_r1_
+allrace`'s 23 ids (2-8 row residual gap, favoring the kept file), `justice_
+canonical`'s 4 ids (exact race-set match), `staging_edu_crim`'s 8
+`criminal_justice.*` ids (exact match), and all 9 whole-file removals
+(exact row-count and content matches already verified in Part 2A). No
+further regressions found.
+
+### Verification (round 2)
+
+- `npx tsc --noEmit` — clean.
+- `npx jest` — 7 suites / 19 tests, all pass.
+- `CF_PAGES=1 npx next build` — succeeds, 31/31 static pages.
+- `npm run check-duplicates` — passes (591 clusters, all within the
+  updated `KNOWN_CONFLICTS` baselines); confirmed the gate's new
+  `excludeRow`-drift check fires correctly (tested by temporarily
+  removing the `row-level-excludes.mjs` entry and confirming a hard
+  failure, then restoring it).
