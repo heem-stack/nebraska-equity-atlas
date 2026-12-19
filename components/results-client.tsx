@@ -1611,6 +1611,25 @@ export function cleanLabel(id: string, rawLabel?: string): string {
     return label.replace(/^\w/, c => c.toUpperCase());
   }
   let s = id;
+  // 2026-12-19 (Results-page verification round, found while checking label readability):
+  // several wired files use a lowercase dot-namespace prefix on their indicator_id instead of
+  // (or in addition to lacking) any label field -- "nea.working_poor_rate", "education.
+  // preschool_enrollment_race", "qwi.avg_employment", etc. -- and none of those rows has
+  // indicator/indicator_label/indicator_name/label set, so they fall all the way through to
+  // this ID-slugification fallback, where the dot was never stripped: "Nea.Working Poor Rate",
+  // "Education.Preschool Enrollment Race" (confirmed live on neequityatlas.com/results).
+  // Surveyed every wired file for this pattern: the namespaces actually present are nea, qwi,
+  // brfss, health, education, economics, population, housing, civic, justice, demographics --
+  // a fixed enumeration would need updating every time a new one shows up, so this strips any
+  // lowercase-word-then-dot prefix generically instead. Safe because (a) it only runs here, in
+  // the no-real-label fallback, never touching an actual rawLabel, and (b) every real concept
+  // name in this codebase's ids is snake_case with underscores, never dot-separated -- a dot
+  // right after a lowercase word, at the very start of an id, is this namespace-prefix pattern
+  // and nothing else (confirmed: no id matches this shape except genuine `ns.concept_name`
+  // cases). `acs5_2022.poverty_rate`-style ids are unaffected -- the underscore inside "acs5_
+  // 2022" breaks the match before the dot, exactly as intended, since those already carry a
+  // real label elsewhere.
+  s = s.replace(/^[a-z][a-z0-9]*\./, '');
   s = s.replace(/^nea_/, '');
   s = s.replace(/_\d{8}$/, '');
   return s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
@@ -2549,7 +2568,21 @@ function ResultsTable({
   const groupedRows: MainGroup[] = useMemo(() => {
     const measureGroups = new Map<string, PivotRow[]>();
     for (const r of visible) {
-      const k = `${metricKey(r.indicator_id)}|||${normalizeMeasureForKey(r.measure)}|||${r.domain}`;
+      // 2026-12-19 (SS006 bare-code bug, root-caused via live instrumentation): some files
+      // (confirmed: geo_indicators_social_services_allrace.json's 99 SS006 rows, a real ACS
+      // 2019-2023 schema variant left deliberately wired -- see that file's own ALL_DATA_FILES
+      // comment, "not contamination") have rows for an indicator that otherwise always sets
+      // `measure` to its own indicator_id, but that specific schema variant omits `measure`
+      // entirely. Without this fallback, those rows key on an EMPTY measure instead of "SS006",
+      // landing in their own one-row group with no real label (humanizeMeasure(undefined) =>
+      // "Overall") that can out-rank the real 10-year group in the lead-variant sort below and
+      // get shown as the bare id with a stale year instead of the correct label and "yrs" badge.
+      // Falling back to the row's own indicator_id when `measure` is missing matches this
+      // codebase's own established convention (confirmed: every non-schema-variant row in this
+      // same file sets measure === its own indicator_id) and correctly folds these rows into the
+      // SAME measure-group as the rest of the indicator's real history, instead of treating "no
+      // measure recorded" as if it were its own distinct measure.
+      const k = `${metricKey(r.indicator_id)}|||${normalizeMeasureForKey(r.measure || r.indicator_id)}|||${r.domain}`;
       const arr = measureGroups.get(k);
       if (arr) arr.push(r); else measureGroups.set(k, [r]);
     }
@@ -3558,7 +3591,12 @@ function DisparityMetricsPanel({
   const collapsedMetrics: MetricGroup[] = useMemo(() => {
     const measureGroups = new Map<string, Candidate[]>();
     for (const c of allMetrics) {
-      const k = `${metricKey(c.row.indicator_id)}|||${c.row.measure}|||${c.row.domain}|||${c.race}`;
+      // 2026-12-19 (SS006 bare-code bug): same fallback as the main pivot table's own
+      // measure-variant grouping above -- see that block's comment for the full root cause.
+      // A row with no `measure` recorded falls back to its own indicator_id, so it folds into
+      // the indicator's real measure-group instead of forming its own unlabeled, single-row
+      // group that can out-rank the real history in the lead-variant sort below.
+      const k = `${metricKey(c.row.indicator_id)}|||${c.row.measure || c.row.indicator_id}|||${c.row.domain}|||${c.race}`;
       const arr = measureGroups.get(k);
       if (arr) arr.push(c); else measureGroups.set(k, [c]);
     }
