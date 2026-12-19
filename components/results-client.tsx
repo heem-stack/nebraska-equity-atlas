@@ -382,7 +382,7 @@ type ViewMode = 'table' | 'forest';
 
 // ─── Data files ───────────────────────────────────────────────────────────────
 
-type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r: RawRow) => string; excludeIndicatorIds?: Set<string> };
+type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r: RawRow) => string; excludeIndicatorIds?: Set<string>; excludeRow?: (r: RawRow) => boolean };
 
 const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health.json', domain: 'health' },
@@ -417,22 +417,47 @@ const ALL_DATA_FILES: FileEntry[] = [
   // duplicated (all 2,628 rows, confirmed via a full cross-file identity-key sweep of every
   // public/data/*.json file) inside geo_indicators_workforce.json below -- excluded from
   // workforce.json instead, not here, same "dedicated file wins over catch-all" precedent as
-  // every other exclusion in this array. Not fixing: both copies share the same pre-existing
-  // data-quality bug this audit also found -- many (geo/year/race/measure) cells have 8-50
-  // conflicting values with no distinguishing field, the same dropped-NAICS-dimension pattern
-  // already documented on geo_indicators_economics__business_revenue.json below. That's a
-  // pipeline/source problem, not a duplicate-files problem; flagged in this audit's report for
-  // pipeline-audit, not silently "fixed" by picking one of the conflicting values.
+  // every other exclusion in this array.
+  //
+  // CORRECTED 2026-12-18 (duplicate-data audit, statistical re-investigation): this file's
+  // many same-(geo/year/race/measure) rows are NOT a dropped-dimension pipeline bug -- it
+  // carries `pov_escat01` (3 values: poverty-status band) and `agecat01` (3 values: age
+  // bracket) fields that fully and exactly explain every one of them (confirmed: adding both to
+  // the identity key makes every one of this file's 2,628 rows land on its own unique key, 0
+  // collisions). Same false alarm on geo_indicators_economics__wages_15_hr_min.json
+  // (pov_escat01+agecat01) and geo_indicators_economics__employment.json (+`emp_meas01`, a 4th
+  // dimension) below -- all 3 are now FULLY explained, not data-quality bugs. The real,
+  // unresolved issue is that NOTHING in this app's render path (or the `excludeIndicatorIds`
+  // dedup it rides on) reads these 3 fields: a user viewing "Median Wages" for one race/geo/year
+  // today sees one arbitrary pov_escat01×agecat01 combination (whichever row the fetch/dedup
+  // logic keeps), not a real total -- and none of the 9 combinations is an "all ages, all
+  // poverty statuses" aggregate (agecat01 only has codes 3/4/5, never a 0/all code), so there is
+  // no single row to prefer over the others without inventing a population-weighted average this
+  // file supplies no population-count field to compute. Flagged for whoever owns this page's
+  // Economics rendering -- a real fix needs either the pipeline to add a proper aggregate row,
+  // or the UI to facet by age/poverty-status; this audit's scope is duplicate files, not
+  // re-aggregating a single file's own under-surfaced dimensions.
   { url: '/data/geo_indicators_economics__wages_median.json', domain: 'economics' },
   // geo_indicators_economics__business_revenue.json (measure "recperfirm") intentionally
-  // excluded: every (geo, race, year) cell has ~40-50 duplicate rows with wildly different
-  // values and no distinguishing field -- almost certainly a dropped NAICS-sector dimension
-  // from the source Census ABS/SBO extract (confirmed NAICS2017 is a real dimension on that
-  // Census survey; the pipeline that built this file left it out). Rate ratios built from
-  // "whichever duplicate loads first" are not real numbers -- one combination (Douglas/AIAN,
-  // 2012) was showing as the single worst "Critical Gap" on this page from pure load-order
-  // noise. Full fix needs the NAICS dimension recovered at the source; the file still exports
-  // via Downloads for anyone who wants the raw (duplicated) rows, just not ranked here.
+  // excluded: every (geo, race, year) cell has ~40-50 rows with wildly different values.
+  //
+  // CORRECTED 2026-12-18 (duplicate-data audit, statistical re-investigation): the original
+  // theory here -- "NAICS2017 ... the pipeline left it out" -- is WRONG. This file HAS an
+  // `industry` field, fully populated with 19 real values ('00','11','21','22','23','31','42',
+  // '44','48','51','52','53','54','56','61','62','71','72','81') that are exactly the standard
+  // NAICS-2017 2-digit sectors -- NAICS was never dropped from the data. Confirmed: adding
+  // `industry` + `firm_type01` (0/1/2) + `racethd` (a finer race code than `raceth_label`) to the
+  // identity key makes every one of this file's 16,686 rows land on its own unique key, 0
+  // collisions -- the file is fully, correctly disaggregated. The real reason it still doesn't
+  // belong in this array unchanged: there is no single-industry/firm-type "total" row to pick as
+  // a headline "Business Revenue" number (every cell is split by industry AND firm type AND a
+  // detailed race code with no aggregate code for any of the three), and there's no firm-count
+  // field to weight a cross-industry average by -- "whichever duplicate loads first" was never a
+  // real number (one combination, Douglas/AIAN/2012, was showing as the single worst "Critical
+  // Gap" on this page from pure load-order noise), but neither is an unweighted average across
+  // 19 industries of wildly different firm counts. A real fix needs the pipeline to either ship
+  // a population/firm-count-weighted aggregate, or this page to render it faceted by industry;
+  // the file still exports via Downloads for anyone who wants the raw rows, just not ranked here.
   // 2026-12-18: 'testing' (3,102 rows between this file and geo_indicators_workforce.json,
   // measures ten_year_growth_rate_lc/employment_growth_lc) is leftover debug data, not a real
   // indicator -- confirmed by name alone and that it carries no real indicator_label/measure
@@ -440,11 +465,20 @@ const ALL_DATA_FILES: FileEntry[] = [
   // two copies of the same garbage).
   { url: '/data/geo_indicators_economics__job_growth.json', domain: 'economics', excludeIndicatorIds: new Set(['testing']) },
   // 2026-12-18 (duplicate-data audit): nea_occupation_segregation_20220718 (all 1,984 rows)
-  // duplicated into geo_indicators_workforce.json -- see wages_median.json's entry above for
-  // the full reasoning; excluded on workforce.json's entry below instead of here.
+  // duplicated into geo_indicators_workforce.json -- excluded on workforce.json's entry below
+  // instead of here. UNLIKE wages_median.json's entry above: this file's many same-(geo/year/
+  // race/measure) rows (up to 23 per cell, e.g. "Nemp_civ_16pls_ipums" for White/US/2022 has 23
+  // wildly different employment-count values) are a GENUINE dropped dimension, not a
+  // misdiagnosed one -- re-verified directly: this file carries none of the extra fields
+  // (pov_escat01/agecat01/industry/firm_type01/racethd/emp_meas01) that explained every other
+  // file in this audit's "dropped dimension" list, just the 10 base fields. "Occupational
+  // segregation" inherently needs an occupation/SOC-code breakdown to mean anything, and no such
+  // field exists anywhere in this file -- confirmed true data loss at the source, needs
+  // re-extraction with the occupation dimension restored. Flagged for pipeline-audit.
   { url: '/data/geo_indicators_economics__occupational_segregation.json', domain: 'economics' },
   // 2026-12-18: nea_wages_15hr_20221122 (all 2,628 rows) duplicated into
-  // geo_indicators_workforce.json too -- same reasoning, excluded there.
+  // geo_indicators_workforce.json too -- same reasoning as wages_median.json's entry above
+  // (pov_escat01+agecat01 fully explain it; not a dropped dimension), excluded there.
   { url: '/data/geo_indicators_economics__wages_15_hr_min.json', domain: 'economics' },
   { url: '/data/geo_indicators_zcta.json', domain: 'zcta' },
   // BUG-H7: route ZCTA indicators to their real domains so Economics/Housing/Education tabs appear at ZIP level
@@ -496,16 +530,39 @@ const ALL_DATA_FILES: FileEntry[] = [
   // rendered a 3rd "Neighborhood Poverty" copy, now under Economics. Excluding it here too so the
   // indicator lives under exactly one domain, same reasoning as the Other-domain exclusion above.
   // 2026-12-18 (duplicate-data audit): nea_economics_poverty and nea_economics_school_poverty
-  // added to this exclusion -- both are byte-for-byte duplicated in full (4,608 and 3,456 rows,
-  // every value matching) in geo_indicators_economics__poverty_allrace.json below, same
-  // dedicated-file-wins-over-catch-all precedent. NOTE: poverty_allrace.json's OWN copy of
-  // nea_economics_poverty has an unresolved internal disagreement with this file's copy for the
-  // "Asian American"/"Pacific Islander"/"Mixed/Other" rows specifically (622 cells differ by
-  // 10-100%, e.g. 1990 Asian American pPOV_150_18TO24_ipums: 0.3145 here vs 0.4597 there) --
-  // flagged for pipeline-audit, not resolved by this exclusion (removing this file's copy just
-  // stops the double-render; it does not pick a "right" value for those cells).
+  // added -- both are duplicated in geo_indicators_economics__poverty_allrace.json below for the
+  // 7 race categories the two files SHARE (confirmed byte-for-byte matching values for every
+  // shared race/geo/year/measure cell, except as noted below). NOT a blanket excludeIndicatorIds
+  // this time, though: a first pass at excluding the whole id here deleted this file's "Native
+  // American" and "People of color" rows site-wide for both indicators, since poverty_allrace.json
+  // has NEITHER of those two race categories anywhere (confirmed: its full race list is All/White/
+  // Black/Latino/Asian American/Pacific Islander/Mixed-other/Other -- no Native American, no
+  // People of color, at any geography) -- a real regression, caught by re-verifying row-level
+  // coverage (not just row *counts*, which coincidentally matched: 4,608 rows in each file,
+  // masking that ~1,224 of full_coverage's cells have no poverty_allrace counterpart at all and
+  // vice versa) before trusting the fix. excludeRow below keeps exactly those 2 unique race
+  // categories wired from this file while still dropping its copy of every race poverty_allrace.json
+  // already serves. Same gap existed on nea_economics_neighborhood_poverty's older exclusion above
+  // (re-verified now): social_justice.json's canonical copy has every race this file does INCLUDING
+  // "American Indian or Alaska Native" (confirmed byte-for-byte equal to this file's "Native
+  // American" rows) EXCEPT "People of color", which excludeRow restores from here too.
+  // NOTE on the races that DO overlap: poverty_allrace.json's own copy of nea_economics_poverty
+  // disagrees with this file's copy on 622 cells, confined entirely to the Asian American/Pacific
+  // Islander/Mixed-Other small-sample race categories (e.g. 1990 Asian American
+  // pPOV_150_18TO24_ipums: 0.3145 here vs 0.4597 there, by 10-100%) -- flagged for pipeline-audit,
+  // not resolved by excludeRow (dropping this file's copy just stops the double-render for those
+  // races; it does not pick a "right" value for the 622 disagreeing cells, which remain
+  // poverty_allrace.json's own internal problem to root-cause against the real IPUMS/ACS source).
   { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
-    excludeIndicatorIds: new Set(['nea_economics_neighborhood_poverty', 'nea_economics_poverty', 'nea_economics_school_poverty', 'nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income']),
+    excludeIndicatorIds: new Set(['nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income']),
+    excludeRow: (r: RawRow) => {
+      const id = r.indicator_id ?? '';
+      if (id === 'nea_economics_neighborhood_poverty') return r.raceth_label !== 'People of color';
+      if (id === 'nea_economics_poverty' || id === 'nea_economics_school_poverty') {
+        return r.raceth_label !== 'Native American' && r.raceth_label !== 'People of color';
+      }
+      return false;
+    },
     domainFn: (r: RawRow) => (r.indicator_id ?? '').includes('school_poverty') ? 'education' : 'economics' },
   { url: '/data/geo_indicators_housing_expanded.json', domain: 'housing' },
   { url: '/data/geo_indicators_education_expanded.json', domain: 'education' },
@@ -548,6 +605,22 @@ const ALL_DATA_FILES: FileEntry[] = [
   // this file's 5 races rendered twice.
   { url: '/data/geo_indicators_staging_economic.json', domain: 'economics' },
   { url: '/data/geo_indicators_staging_housing.json', domain: 'housing' },
+  // 2026-12-18 (housing-domain completeness audit): 4 new indicators pulled live from the Census
+  // ACS 5-Year 2019-2023 API to fill confirmed gaps against the B25xxx housing-tables checklist --
+  // none of these concepts existed anywhere else in the catalog (grepped every public/data/*.json
+  // for "overcrowd"/"occupants_per_room"/"vacan"/"units_in_structure"/"mobile_home" first; only
+  // median home value had any prior trace, as a scalar Analyze-page summary stat in
+  // canonical_extended.json, not a per-county/per-race table -- not a duplicate, different shape
+  // and purpose). B25014 (occupants per room) and B25077 (median home value) DO publish Census
+  // race-iteration tables (B25014A-I/B25077A-I); B25002 (vacancy) and B25024 (units in structure)
+  // do NOT (confirmed via /acs/acs5/groups.json -- no A-I variants exist for either), so those two
+  // are state+county, all-races-only by design, not an oversight. Race labels use the same 8-group
+  // Census iteration scheme (White/Black/AIAN/Asian/NHPI/Other/Multiracial/Hispanic) already wired
+  // for acs_homeownership_zcta/acs_renter_rate_zcta above. State-level median home value by race
+  // already exists under acs5_2024.median_home_value in canonical_extended_allrace.json (a
+  // different, inconsistent vintage -- flagged separately) -- deliberately not re-imported here;
+  // this file's B25077 rows are county-level only, a genuinely new geography.
+  { url: '/data/geo_indicators_housing_census_gaps.json', domain: 'housing' },
   {
     url: '/data/geo_indicators_staging_edu_crim.json',
     domain: 'education',
@@ -2993,6 +3066,12 @@ export default function ResultsClient({
               // 2026-12-18: per-entry duplicate-indicator exclusion — see excludeIndicatorIds on
               // geo_indicators_other.json's ALL_DATA_FILES entry above for why.
               .filter(r => !entry.excludeIndicatorIds?.has(r.indicator_id ?? ''))
+              // 2026-12-18 (duplicate-data audit, row-level): a row-level sibling of
+              // excludeIndicatorIds for the case an id's duplication is PARTIAL, not total --
+              // see geo_indicators_economics__full_coverage.json's entry above for the case that
+              // needed it (excludeIndicatorIds there would have discarded its Native American /
+              // People of Color rows, which have no counterpart in the canonical file).
+              .filter(r => !entry.excludeRow?.(r))
               // 2026-12-18 (data-source selector): tag every row with the file it came from, so
               // the dedup step below can tell a genuine cross-file collision (two different
               // files disagreeing on a value) apart from a same-file duplicate-key row -- only

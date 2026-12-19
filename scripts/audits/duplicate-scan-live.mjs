@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractWiring } from './extract-wiring.mjs';
 import { identityKey, classifyCluster, sampleRow } from './dup-lib.mjs';
+import { ROW_LEVEL_EXCLUDES } from './row-level-excludes.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -26,6 +27,7 @@ function main() {
   const wiring = extractWiring();
   const groups = new Map();
   const fileStats = [];
+  const wiringWarnings = [];
 
   for (const entry of wiring) {
     const full = path.join(PUBLIC_DIR, entry.url.replace(/^\//, ''));
@@ -45,10 +47,18 @@ function main() {
       continue;
     }
     const excludeSet = new Set(entry.excludeIndicatorIds);
+    const rowLevel = ROW_LEVEL_EXCLUDES.get(entry.url);
+    if (entry.hasExcludeRow && !rowLevel) {
+      // results-client.tsx has an excludeRow this scanner doesn't know about yet -- without this
+      // warning the scan would silently treat those rows as NOT excluded and over-report
+      // duplicates for that file, the mirror having drifted out of sync unnoticed.
+      wiringWarnings.push(`${entry.url} has excludeRow in results-client.tsx but no matching entry in row-level-excludes.mjs -- add one (this scan is now UNDER-excluding this file's rows).`);
+    }
     let kept = 0;
     for (const row of data) {
       if (row == null || typeof row !== 'object') continue;
       if (excludeSet.has(row.indicator_id ?? '')) continue; // mirrors results-client.tsx's .filter(r => !entry.excludeIndicatorIds?.has(...))
+      if (rowLevel?.excludeRow(row)) continue; // mirrors results-client.tsx's .filter(r => !entry.excludeRow?.(r))
       if (row.indicator_id == null && row.indicator == null) continue;
       kept++;
       const key = identityKey(row);
@@ -56,6 +66,10 @@ function main() {
       groups.get(key).push({ file: entry.url, row });
     }
     fileStats.push({ file: entry.url, rowsKept: kept, excluded: entry.excludeIndicatorIds.length });
+  }
+
+  if (wiringWarnings.length) {
+    for (const w of wiringWarnings) console.error(`WARNING: ${w}`);
   }
 
   const clusters = [];
