@@ -111,16 +111,54 @@ Builder/CNA audits, and nothing in `lib/`, `app/`, or the pipeline scripts
 touches Anthropic/OpenAI/any model API) — LangSmith is an LLM
 observability/tracing tool and has no application here. Not used.
 
-**Reality check on the actual pipeline**: there is no live database and
-no CI (`.github/workflows` doesn't exist). `public/data/*.json` is
-produced by `python ../pipeline/export_portal_data_v2.py` (run manually,
-per `package.json`'s `export-data` script), and Cloudflare Pages builds
-the committed JSON directly (`CF_PAGES=1` skips re-running the Python
-export). This audit asked pipeline-audit [session `83854f`] for the
-export step's internals (single-pass vs per-domain, any existing
-cross-file check) via `SendMessage`; no reply had landed by the time this
-report was written — relay its answer separately if it changes the
-recommendation below.
+**Reality check on the actual pipeline**, per pipeline-audit's reply
+(session `83854f`, asked via `SendMessage` while this audit was running):
+- `export_portal_data_v2.py` — the script `package.json`'s `export-data`
+  points to — **does not exist in this checkout at all**; `../pipeline/`
+  here contains only a docs markdown file, no code. The real pipeline
+  tree lives elsewhere, outside this checkout.
+- No existing cross-file uniqueness check of any kind (`dm2_preflight.py`,
+  `dm2_profile.py`, a Makefile, `.github/workflows`) exists anywhere in
+  this checkout. `public/data/*.json` really is the first and only point
+  where every domain's export sits side by side with nothing checking
+  between generation and serving.
+- Confirmed directly (pipeline-audit ran the build twice): Cloudflare's
+  real deploy sets `CF_PAGES`, so **production builds never re-run the
+  data pipeline at all** — they build from whatever JSON is already
+  committed. The pipeline runs offline/locally, wherever that other
+  `pipeline/` tree actually lives, and its output gets committed
+  directly with zero gate in between.
+- Per-file conventions are NOT consistent even for literal duplicates of
+  the same indicator (pipeline-audit hit this directly fixing dropped-
+  dimension bugs this session): different geo-code digit-padding (16 vs
+  17 vs 5 digits for the same geography across files), different race-
+  code schemes, different value types (string-with-decimal vs raw
+  number) for nominally-identical data. This independently confirms why
+  `dup-lib.mjs`'s identity key normalizes geo/race/type across schemas
+  instead of assuming one schema — a naive key assuming shared
+  conventions, even across two files with the IDENTICAL indicator_id,
+  would still miss or wrongly split real duplicates.
+- `scripts/fix_pipeline_bugs.py` is real, existing partial tooling (a
+  `KEYWORD_TO_DOMAIN` dict and several one-off `export_X()` fixers for
+  legislation bills / `canonical_extended`) — not a uniqueness checker,
+  but worth knowing about if extending this protocol.
+
+Given `npm run check-duplicates` is wired in unconditionally (it runs
+inside the `build` script's chain regardless of whether the `CF_PAGES`
+branch skips `export-data`), it still runs on every real Cloudflare
+deploy build even though the pipeline itself doesn't — this is the one
+automatic enforcement point this repo actually has. Since there is no
+other hook to attach to and no CI, pipeline-audit's suggested fallback
+for catching a duplicate *earlier* (before it's even committed) is a
+pre-commit git hook, or simply running `npm run check-duplicates` by hand
+right after editing `public/data/*.json` or `ALL_DATA_FILES` — which is
+effectively what pipeline-audit has been doing manually all session by
+re-reconciling value-multisets before writing each fix. Not implemented
+as an actual git hook here (plain git hooks aren't version-controlled by
+default, so it wouldn't reach other contributors without a tool like
+husky — a bigger dependency change than this task asked for); documented
+here as the natural next step if duplicates keep slipping in before the
+build-time gate catches them.
 
 **Given that reality, the protocol is a static-JSON-level gate, not a
 database constraint or a streaming dedup job:**
