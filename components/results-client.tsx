@@ -828,7 +828,46 @@ const ALL_DATA_FILES: FileEntry[] = [
   // geo_city_data.json — 1,953 rows, 115 cities, uses geo_id field — 2026-12-12
   { url: '/data/geo_city_data.json', geoType: 'city', domain: 'all', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
   // Canonical all-race data exports from race_data_* staging tables — 2026-12-12
-  { url: '/data/geo_indicators_workforce_allrace.json', domain: 'workforce' },
+  // 2026-12-19 (source-review, generalizing dedup-audit's Social Services contamination fix,
+  // commit c39fa33): every one of WF001-WF008 has a small number of rows -- confined to Asian
+  // American/Pacific Islander, the same small-sample-race signature -- carrying a foreign,
+  // unrelated-indicator's raw measure code instead of this file's own self-named one (e.g.
+  // "WF001"), with values that are byte-for-byte identical to a completely different indicator
+  // elsewhere. Confirmed, not guessed, for each: WF001 (Unemployment Rate, 0-100 scale) carries
+  // 3 nUNEMP_ipums rows (raw unemployment COUNTS like 264, matching nea_economics_unemployment)
+  // instead of a rate; WF002 (Employment-Population Ratio) carries 3 nEMP_ipums rows (raw
+  // employment counts like 4146, matching nea_employment_20220725); WF003 (Labor Force
+  // Participation Rate) carries 4 nAge_ipums (raw age-bracket counts) + 4 pAge_ipums (values
+  // like 0.0003) rows, matching nea_economics_workforce/nea_workforce_20220729, neither a real
+  // LFPR; WF004 and WF008 (Median Earnings / Wage Gap, both normally $30K-45K) carry 3
+  // MEDWAGE_CURRdlrs_ipums rows each with values of $22-26 -- three orders of magnitude off,
+  // matching nea_wages_median_20221021; WF005 (Poverty Rate, normally expressed 0-100, e.g.
+  // Asian 9.52/5.71/0) carries 4 pPOV_100_ipums rows as raw 0-1 fractions (0.1743 etc.,
+  // matching nea_economics_poverty) -- the exact mixed-percent-vs-fraction-scale bug class
+  // already fixed elsewhere in this audit, here producing a ~100x understatement (17.4% would
+  // render as "0.17"); WF006 (Occupation Segregation Index) and WF007 (Blue-Collar Occupation
+  // Concentration) each carry the SAME 7 Nemp_civ_16pls_ipums rows (raw civilian-employment
+  // counts like 25767) -- pipeline-audit's Follow-up 7 already traced this exact value to WF006
+  // as the "donor" that contaminated geo_indicators_economics_r1_allrace.json's
+  // occupational_representation and fixed it there, but treated WF006 itself as the clean
+  // source; it is not -- WF006 and WF007 carry the identical wrong value for the identical
+  // cells, confirming all three (WF006, WF007, and r1_allrace's copy) are independent victims of
+  // the same upstream bug, not a clean-source/copy relationship. Excluded via excludeRow, same
+  // mechanism and precedent as c39fa33 -- dropping the 38 contaminated rows entirely rather than
+  // guessing a replacement, since (per that same precedent) there is no way to recover the real
+  // small-sample value for these exact cells from this file alone.
+  { url: '/data/geo_indicators_workforce_allrace.json', domain: 'workforce',
+    excludeRow: (r: RawRow) => {
+      const id = r.indicator_id ?? '';
+      const m = r.measure ?? '';
+      if (id === 'WF001') return m === 'nUNEMP_ipums';
+      if (id === 'WF002') return m === 'nEMP_ipums';
+      if (id === 'WF003') return m === 'nAge_ipums' || m === 'pAge_ipums';
+      if (id === 'WF004' || id === 'WF008') return m === 'MEDWAGE_CURRdlrs_ipums';
+      if (id === 'WF005') return m === 'pPOV_100_ipums';
+      if (id === 'WF006' || id === 'WF007') return m === 'Nemp_civ_16pls_ipums';
+      return false;
+    } },
   // 2026-12-18: DEM001/003/004/005 excluded here, in favor of geo_indicators_demographics_
   // allrace_v2.json's copies -- see that file's own ALL_DATA_FILES comment below for the full
   // story. This file's own rows are real and correctly labeled (not the bare-code bug), but
