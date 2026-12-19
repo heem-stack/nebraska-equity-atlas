@@ -482,6 +482,16 @@ const ALL_DATA_FILES: FileEntry[] = [
   // duplicate anywhere else -- confirmed and added to downloads_meta.json's catalog instead.
   { url: '/data/geo_indicators_other.json', domain: 'other', excludeIndicatorIds: new Set(['nea_neighborhood_poverty_20230105', 'nea_air_pollution_20230309', 'nea_eliminate_rent_burden_20221027', 'nea_homeownership_20230207', 'nea_lead_exposure_20251209', 'nea_life_expectancy_20221216', 'nea_toxic_flood_risk', 'nea_urban_heating_20250925', 'nea_tree_canopy_20250730']) },
   { url: '/data/geo_indicators_economics__employment.json', domain: 'economics' },
+  // 2026-12-18 (duplicate-data audit): nea_wages_median_20221021 here is byte-for-byte
+  // duplicated (all 2,628 rows, confirmed via a full cross-file identity-key sweep of every
+  // public/data/*.json file) inside geo_indicators_workforce.json below -- excluded from
+  // workforce.json instead, not here, same "dedicated file wins over catch-all" precedent as
+  // every other exclusion in this array. Not fixing: both copies share the same pre-existing
+  // data-quality bug this audit also found -- many (geo/year/race/measure) cells have 8-50
+  // conflicting values with no distinguishing field, the same dropped-NAICS-dimension pattern
+  // already documented on geo_indicators_economics__business_revenue.json below. That's a
+  // pipeline/source problem, not a duplicate-files problem; flagged in this audit's report for
+  // pipeline-audit, not silently "fixed" by picking one of the conflicting values.
   { url: '/data/geo_indicators_economics__wages_median.json', domain: 'economics' },
   // geo_indicators_economics__business_revenue.json (measure "recperfirm") intentionally
   // excluded: every (geo, race, year) cell has ~40-50 duplicate rows with wildly different
@@ -498,7 +508,12 @@ const ALL_DATA_FILES: FileEntry[] = [
   // meaning. Excluded outright per user decision (no legitimate second "source" to choose between
   // two copies of the same garbage).
   { url: '/data/geo_indicators_economics__job_growth.json', domain: 'economics', excludeIndicatorIds: new Set(['testing']) },
+  // 2026-12-18 (duplicate-data audit): nea_occupation_segregation_20220718 (all 1,984 rows)
+  // duplicated into geo_indicators_workforce.json -- see wages_median.json's entry above for
+  // the full reasoning; excluded on workforce.json's entry below instead of here.
   { url: '/data/geo_indicators_economics__occupational_segregation.json', domain: 'economics' },
+  // 2026-12-18: nea_wages_15hr_20221122 (all 2,628 rows) duplicated into
+  // geo_indicators_workforce.json too -- same reasoning, excluded there.
   { url: '/data/geo_indicators_economics__wages_15_hr_min.json', domain: 'economics' },
   { url: '/data/geo_indicators_zcta.json', domain: 'zcta' },
   // BUG-H7: route ZCTA indicators to their real domains so Economics/Housing/Education tabs appear at ZIP level
@@ -535,7 +550,12 @@ const ALL_DATA_FILES: FileEntry[] = [
   },
   { url: '/data/geo_indicators_health_expanded.json', domain: 'health' },
   { url: '/data/geo_indicators_education_kidscount.json', domain: 'child_family_welfare' },
-  { url: '/data/geo_indicators_criminal_justice.json', domain: 'criminal_justice' },
+  // 2026-12-18 (duplicate-data audit): geo_indicators_criminal_justice.json REMOVED here --
+  // confirmed byte-for-byte identical to geo_indicators_criminal_justice_allrace.json below
+  // (same 82 rows, same 12 indicator_ids, every value matches), which is also the file
+  // app/analyze/justice/page.tsx already imports directly as canonical. Without this, every
+  // criminal-justice row on this page rendered twice. The file stays on disk (downloads_meta.json
+  // still catalogs it) -- only this wiring entry is removed.
   // RES-5: school_poverty belongs in education, not economics
   // 2026-12-18: nea_economics_neighborhood_poverty here (and in geo_indicators_economics__
   // poverty_allrace.json below) is the SAME raw data as nea_neighborhood_poverty_20230105
@@ -544,8 +564,17 @@ const ALL_DATA_FILES: FileEntry[] = [
   // indicator_id for the same metric, so it wasn't caught by that earlier exclusion and still
   // rendered a 3rd "Neighborhood Poverty" copy, now under Economics. Excluding it here too so the
   // indicator lives under exactly one domain, same reasoning as the Other-domain exclusion above.
+  // 2026-12-18 (duplicate-data audit): nea_economics_poverty and nea_economics_school_poverty
+  // added to this exclusion -- both are byte-for-byte duplicated in full (4,608 and 3,456 rows,
+  // every value matching) in geo_indicators_economics__poverty_allrace.json below, same
+  // dedicated-file-wins-over-catch-all precedent. NOTE: poverty_allrace.json's OWN copy of
+  // nea_economics_poverty has an unresolved internal disagreement with this file's copy for the
+  // "Asian American"/"Pacific Islander"/"Mixed/Other" rows specifically (622 cells differ by
+  // 10-100%, e.g. 1990 Asian American pPOV_150_18TO24_ipums: 0.3145 here vs 0.4597 there) --
+  // flagged for pipeline-audit, not resolved by this exclusion (removing this file's copy just
+  // stops the double-render; it does not pick a "right" value for those cells).
   { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
-    excludeIndicatorIds: new Set(['nea_economics_neighborhood_poverty']),
+    excludeIndicatorIds: new Set(['nea_economics_neighborhood_poverty', 'nea_economics_poverty', 'nea_economics_school_poverty', 'nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income']),
     domainFn: (r: RawRow) => (r.indicator_id ?? '').includes('school_poverty') ? 'education' : 'economics' },
   { url: '/data/geo_indicators_housing_expanded.json', domain: 'housing' },
   { url: '/data/geo_indicators_education_expanded.json', domain: 'education' },
@@ -561,7 +590,12 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_nchs_mortality.json', domain: 'health' },
   { url: '/data/geo_indicators_economics_commute_disability.json', domain: 'economics' },
   // 'testing' excluded -- see geo_indicators_economics__job_growth.json's entry above for why.
-  // 2026-12-19 (downloads-audit's catalog-rowCount audit, root-caused and exact-key-verified):
+  // 2026-12-19 (downloads-audit's catalog-rowCount audit, root-caused and exact-key-verified;
+  // independently re-found by the dedup-audit session's own systematic sweep, c9b97cf -- same
+  // bug, two different sessions, converging evidence). That session's independent fix excluded
+  // nea_employment_20220725 entirely, which is simpler but loses its 990 genuinely-unique
+  // county-level rows (the dedicated file has none at that geo level); kept this version, which
+  // preserves them via dropRowIf.
   // this file carries 4 other real ids that are ALREADY separately, correctly wired via their
   // own dedicated economics files (its nea_working_poor_20221207, the id this file's economics
   // wiring exists for, has no other source and is untouched by any of this):
@@ -597,12 +631,23 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_cdc_expanded.json', geoType: 'county', domain: 'health' },
   { url: '/data/geo_indicators_civic.json', geoType: 'county', domain: 'civic' },
   // Pipeline staging files wired 2026-12-10
-  { url: '/data/geo_indicators_staging_health.json', domain: 'health' },
+  // 2026-12-18 (duplicate-data audit): geo_indicators_staging_health.json REMOVED here --
+  // confirmed all 376 rows are byte-for-byte duplicates of geo_indicators_health.json above
+  // (same indicator_id/year/geo/race/value for every row). Without this, every health row from
+  // this file's 5 races rendered twice.
   { url: '/data/geo_indicators_staging_economic.json', domain: 'economics' },
   { url: '/data/geo_indicators_staging_housing.json', domain: 'housing' },
   {
     url: '/data/geo_indicators_staging_edu_crim.json',
     domain: 'education',
+    // 2026-12-18 (duplicate-data audit): this file's 8 criminal_justice.* ids (64 of its 76
+    // rows) are byte-for-byte duplicates of geo_indicators_criminal_justice_allrace.json's
+    // same ids (confirmed every value matches) -- and were rendering under the WRONG domain
+    // here besides (this entry's domainFn routed them to 'social_justice', while
+    // criminal_justice_allrace.json's plain 'criminal_justice' tag is the one other code in
+    // this app treats as canonical for these ids). Excluded so only its 2 real unique ids
+    // (education.preschool_enrollment_race, education.school_discipline_rate_race) remain.
+    excludeIndicatorIds: new Set(['criminal_justice.jail_rate_per100k_race', 'criminal_justice.jail_disparity_ratio_black_white', 'criminal_justice.arrest_share_race', 'criminal_justice.arrest_representation_ratio_black', 'criminal_justice.juvenile_probation_share_race', 'criminal_justice.juvenile_probation_revocation_rate_race', 'criminal_justice.prison_rate_per100k_race', 'criminal_justice.prison_disparity_ratio_black_white']),
     domainFn: (r: RawRow) =>
       r.indicator_id?.startsWith('criminal_justice.') ? 'social_justice' : 'education',
   },
@@ -656,7 +701,15 @@ const ALL_DATA_FILES: FileEntry[] = [
   // entry below) fixes the bare-code bug without introducing a unit-mismatch regression.
   { url: '/data/geo_indicators_demographics_canonical.json', domain: 'demographics', excludeIndicatorIds: new Set(['DEM001', 'DEM003', 'DEM004', 'DEM005']) },
   { url: '/data/geo_indicators_social_services_allrace.json', domain: 'social_services' },
-  { url: '/data/geo_indicators_justice_canonical.json', domain: 'social_justice' },
+  // 2026-12-18 (duplicate-data audit): justice.arrest_given_stop/arrests/jail/search_rate (18
+  // of this file's 23 rows) are byte-for-byte duplicates of geo_indicators_criminal_justice_
+  // allrace.json's same 4 ids (same state-level-only coverage, same values for every year/race)
+  // -- and were rendering under the wrong domain here besides ('social_justice' instead of
+  // 'criminal_justice', the domain app/analyze/justice/page.tsx's own canonical import uses for
+  // these same 4 ids). Excluded so only justice.juvenile_placement_rate (this file's one real
+  // unique indicator) remains wired from here.
+  { url: '/data/geo_indicators_justice_canonical.json', domain: 'social_justice',
+    excludeIndicatorIds: new Set(['justice.arrest_given_stop', 'justice.arrests', 'justice.jail', 'justice.search_rate']) },
   // DB-1 session exports — health mortality, occupational representation, CRDC education — 2026-12-12
   { url: '/data/geo_indicators_health_mortality_allrace.json', domain: 'health' },
   { url: '/data/geo_indicators_economics__occupational_representation.json', domain: 'economics' },
@@ -696,7 +749,15 @@ const ALL_DATA_FILES: FileEntry[] = [
   // RES-6: homeownership indicators belong in housing, not economics
   { url: '/data/geo_indicators_economics_r1_allrace.json', domain: 'economics',
     domainFn: (r: RawRow) => (r.indicator_id ?? '').toLowerCase().includes('homeowner') ? 'housing' : 'economics' },
-  { url: '/data/geo_indicators_education_r1_allrace.json', domain: 'education' },
+  // 2026-12-18 (duplicate-data audit): this file's 23 bare-id indicators (everything except
+  // its own education.oss_suspension/education.expulsion/education.specialed_oss_suspension)
+  // are byte-for-byte duplicates of geo_indicators_education_allrace_v2.json's same ids --
+  // confirmed every overlapping row's value matches, and v2 has equal-or-slightly-broader
+  // coverage (e.g. iss_suspension: 332 rows in v2 vs 326 here), so v2 stays canonical and this
+  // file's copies are excluded, same dedicated-file-wins precedent as every other exclusion in
+  // this array. This file's own 3 education.*-prefixed ids are real, unique content and stay.
+  { url: '/data/geo_indicators_education_r1_allrace.json', domain: 'education',
+    excludeIndicatorIds: new Set(['iss_suspension', 'oos_suspension_1', 'oos_suspension_multiple', 'expulsion_rate', 'expulsion_no_ed', 'law_referral', 'school_arrest', 'restraint_seclusion', 'grade_retention', 'specialed_oos_suspension', 'specialed_removal_events', 'ap_enrollment', 'algebra1_enrollment', 'algebra2_enrollment', 'biology_enrollment', 'chemistry_enrollment', 'physics_enrollment', 'calculus_enrollment', 'computer_science_enrollment', 'geometry_enrollment', 'gifted_talented', 'dual_enrollment', 'sat_act']) },
   { url: '/data/geo_indicators_health_r1_allrace.json', domain: 'health' },
   // All 11 indicator_ids here (arrests/jail/search/stop-rate variants, juvenile placement) are
   // criminal-justice-topical -- same reasoning as the jj2025.json fix above.
@@ -729,7 +790,14 @@ const ALL_DATA_FILES: FileEntry[] = [
   // wired back in; removed rather than left contributing zero-value rows that actively pollute 3
   // real indicators.
   // R-06: pipeline_staging/ data files wired — 2026-12-12
-  { url: '/data/pipeline_staging/canonical_city_rows.json', geoType: 'city', domain: 'other', domainFn: (r: RawRow) => normalizeDomainSlug(r.domain) },
+  // 2026-12-18 (duplicate-data audit): pipeline_staging/canonical_city_rows.json REMOVED --
+  // its only 3 indicator_ids (nea.labor_force_participation_rate, nea.employment_population_
+  // ratio, nea.joblessness_rate; 15 rows each) are a narrower-coverage (15 rows vs 41) copy of
+  // employment_lfpr_rows.json/employment_ep_ratio_rows.json/employment_joblessness_rows.json
+  // below, mislabeled besides: this file's `unit: "percent"` rows actually store a 0-1 fraction
+  // (e.g. 0.8478), while the dedicated files correctly store 0-100 (84.78) -- confirmed the
+  // ratio between every overlapping pair is exactly 100, i.e. same real fact, not a genuine
+  // disagreement, just this file's stale/buggier copy.
   { url: '/data/pipeline_staging/employment_ep_ratio_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/employment_joblessness_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/employment_lfpr_rows.json', domain: 'economics' },
@@ -739,19 +807,25 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/pipeline_staging/fork5_poverty_city_rows.json', geoType: 'city', domain: 'economics' },
   { url: '/data/pipeline_staging/nea_business_jobs_rows.json', domain: 'economics' },
   { url: '/data/pipeline_staging/nea_poverty_new_rows.json', domain: 'economics' },
-  { url: '/data/pipeline_staging/nea_wages_missing_rows.json', domain: 'economics' },
+  // 2026-12-18 (duplicate-data audit): pipeline_staging/nea_wages_missing_rows.json REMOVED --
+  // all 3,516 rows (its entire content, one id: acs_mhi_allrace_zcta) are byte-for-byte
+  // duplicates of geo_indicators_zcta_income_allrace.json below (confirmed every value matches
+  // exactly, zero exceptions). Without this, every ZCTA median-household-income-by-race row
+  // rendered twice.
   { url: '/data/pipeline_staging/qwi_analysis.json', domain: 'economics' },
-  // Fix-15: forkA-E staging pipeline files (getStagingRows() data) — 2026-12-12
-  { url: '/data/pipeline_staging/forkA_health.json', domain: 'health' },
-  { url: '/data/pipeline_staging/forkB_economic.json', domain: 'economics' },
-  { url: '/data/pipeline_staging/forkC_housing.json', domain: 'housing' },
-  {
-    url: '/data/pipeline_staging/forkD_edu_crim.json',
-    domain: 'education',
-    domainFn: (r: RawRow) =>
-      r.indicator_id?.startsWith('criminal_justice.') ? 'social_justice' : 'education',
-  },
-  { url: '/data/pipeline_staging/forkE_demographics.json', domain: 'demographics' },
+  // 2026-12-18 (duplicate-data audit): forkA-E REMOVED here -- each is a byte-for-byte full-file
+  // duplicate of the top-level geo_indicators_staging_*.json file wired just above this block
+  // (forkA_health == staging_health.json's 376 rows exactly, once race-label spelling is
+  // normalized -- "white"/"asian"/"aian"/"hispanic" here vs "White"/"Asian American"/"Native
+  // American"/"Latino" there, same 5 real-world race groups; forkB_economic == staging_
+  // economic.json's 282 rows; forkC_housing == staging_housing.json's 95; forkD_edu_crim ==
+  // staging_edu_crim.json's 76; forkE_demographics == staging_demographics.json's 128 --
+  // confirmed identical row counts AND identical indicator_id sets for all 5 pairs). The
+  // comment crediting these to getStagingRows() is stale too: lib/data.ts's getStagingRows()
+  // that also imports forkA-E is dead code, called from nowhere else in app/lib/components --
+  // this array's own direct fetch of these 5 URLs was the only thing actually rendering them,
+  // twice over. staging_health.json was itself removed above for the same reason (full
+  // duplicate of geo_indicators_health.json), so these rows were rendering 3x before this fix.
   // R1: New allrace exports from race_data_* tables — 2026-12-12
   { url: '/data/geo_indicators_education_allrace_v2.json', domain: 'education' },
   // 2026-12-18: DEM002 ("Population Growth 2010-2020") excluded from this file specifically --
