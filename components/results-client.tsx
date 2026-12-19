@@ -553,8 +553,16 @@ const ALL_DATA_FILES: FileEntry[] = [
   // not resolved by excludeRow (dropping this file's copy just stops the double-render for those
   // races; it does not pick a "right" value for the 622 disagreeing cells, which remain
   // poverty_allrace.json's own internal problem to root-cause against the real IPUMS/ACS source).
+  // 2026-12-19 (duplicate-data audit, found while answering a source-review session's
+  // grouping-key question): nea_economics_working_poor here is a byte-for-byte duplicate (all
+  // 1,629 rows, every value matches) of geo_indicators_workforce.json's nea_working_poor_20221207
+  // -- same "Working Poor" label, completely unrelated-looking ids (no shared dotted prefix or
+  // suffix), which is exactly why this audit's original metricKey()-based scan never caught it:
+  // the key only unifies ids that share a naming pattern, not two arbitrary strings for the same
+  // real metric. Kept on workforce.json (the more topically-relevant file for a labor indicator)
+  // and excluded here.
   { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
-    excludeIndicatorIds: new Set(['nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income']),
+    excludeIndicatorIds: new Set(['nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income', 'nea_economics_working_poor']),
     excludeRow: (r: RawRow) => {
       const id = r.indicator_id ?? '';
       if (id === 'nea_economics_neighborhood_poverty') return r.raceth_label !== 'People of color';
@@ -697,7 +705,33 @@ const ALL_DATA_FILES: FileEntry[] = [
   // DB-1 session exports — health mortality, occupational representation, CRDC education — 2026-12-12
   { url: '/data/geo_indicators_health_mortality_allrace.json', domain: 'health' },
   { url: '/data/geo_indicators_economics__occupational_representation.json', domain: 'economics' },
-  { url: '/data/geo_indicators_education_crdc_allrace.json', domain: 'education' },
+  // 2026-12-19 (duplicate-data audit): geo_indicators_education_crdc_allrace.json REMOVED here
+  // -- found while answering a source-review session's question about indicator_id grouping
+  // safety. This audit's original metricKey()-based scan never caught it: its ids are dotted
+  // ("education.algebra1_enrollment" etc. -- metricKey strips the prefix fine) but its `measure`
+  // field is a verbatim copy of the label ("Algebra1 Enrollment") while geo_indicators_education_
+  // allrace_v2.json's matching rows carry no measure field at all, and its raceth_label spelling
+  // ("Hispanic") differs from v2's ("Latino") -- both differences this audit's scanner now
+  // resolves (RACE_ALIASES) or works around, but neither stopped manual verification: all 25 of
+  // this file's indicator_ids (175 rows, always exactly 7 rows = 7 CRDC race categories, always
+  // geo_type 'state') have an exact value match in education_allrace_v2.json's own state-level
+  // subset of the same bare ids, for every race, in 24 of 25 cases (the 25th, school_arrest,
+  // matches 6 of 7 -- crdc's own 7th value, race NHPI, is a raw "[object Object]", a crdc-side
+  // serialization bug, not a real 7th data point to preserve). 100% redundant; this file's rows
+  // rendered a 2nd time alongside v2.json's identical state-level rows for every one of these 25
+  // education indicators. Flagged separately (not fixed by this removal): education_allrace_v2.
+  // json's OWN raceth-code labels for several of these same ids are WRONG against the real CRDC
+  // codebook -- confirmed v2.json labels raceth 04 "Other" and raceth 07 "People of color" for
+  // school_arrest, where CRDC's actual codes are 04=Asian and 07=Multiracial (crdc_allrace.json,
+  // before removal here, had the correct labels for the same numbers: 0.0312 for 04, 0.095 for
+  // 07) -- v2.json's generic 9-category Nebraska race-code table was applied to data that
+  // actually uses CRDC's distinct 7-category scheme. This mislabeling stays live in v2.json after
+  // this removal (removing crdc_allrace.json's correctly-labeled copy doesn't fix v2.json's own
+  // wrong labels) -- flagged for whoever owns education-domain rendering; relevant to anyone
+  // building a race-pivoted view off these specific ids (iss_suspension, oos_suspension_1/
+  // multiple, expulsion_rate/no_ed, grade_retention, restraint_seclusion, school_arrest,
+  // specialed_oos_suspension/removal_events, law_referral, and the 11 enrollment ids), where it
+  // would show the wrong race name attached to a correct number for raceth 04/07 specifically.
   // CAN-02: canonical all-race extended export — 24K rows; domainFn routes each row to its own domain
   // 2026-12-18 (DEM001-005 bare-code bug, interpretability audit round 3): this file's
   // DEM001-005 rows (county+state, 2,713 rows total) carry no indicator/indicator_label/
