@@ -911,7 +911,10 @@ function getZctaGaps(
   // -- without this, homeownership could never appear in Top Equity Gaps
   // for any domain selection at all, confirmed during the completeness audit.
   const zipRows = rows.filter((r) => r.geography_id === zip && domains.includes(normalizeDataDomain(r.domain)));
-  const byIndicator = new Map<string, { target?: number; comparison?: number; domain: string }>();
+  const byIndicator = new Map<
+    string,
+    { target?: number; comparison?: number; targetYear?: number; comparisonYear?: number; domain: string }
+  >();
   for (const row of zipRows) {
     if (!byIndicator.has(row.indicator_id)) {
       // Store the normalized domain so EquityGapItem.domain (shown in the
@@ -920,8 +923,24 @@ function getZctaGaps(
       byIndicator.set(row.indicator_id, { domain: normalizeDataDomain(row.domain) });
     }
     const entry = byIndicator.get(row.indicator_id)!;
-    if (row.race_group === primaryRaceKey && row.value != null) entry.target = row.value;
-    if (row.race_group === comparisonRaceKey && row.value != null) entry.comparison = row.value;
+    // ALL_RACE_ZCTA_YEAR_FILES is read in ascending-year order and `rows`
+    // preserves that order (fetchAllRace() just concatenates the per-year
+    // results), so this unconditional overwrite already behaves as "most
+    // recent available year wins" for the VALUE -- but nothing previously
+    // recorded which year actually won, so the vintage label below was a
+    // hardcoded 'ACS 2023' regardless. Confirmed live (ZIP 68508, White vs
+    // Hispanic/Latino Poverty Rate): the displayed 44.7%/51.4% values are
+    // 2024 data (geo_indicators_acs_allrace_zcta_2024.json), not 2023 --
+    // tracking the year each side's value came from fixes the citation to
+    // match what was actually used.
+    if (row.race_group === primaryRaceKey && row.value != null) {
+      entry.target = row.value;
+      entry.targetYear = row.year;
+    }
+    if (row.race_group === comparisonRaceKey && row.value != null) {
+      entry.comparison = row.value;
+      entry.comparisonYear = row.year;
+    }
   }
   const result: EquityGapItem[] = [];
   for (const [id, entry] of byIndicator) {
@@ -939,6 +958,14 @@ function getZctaGaps(
     if (inferZctaUnit(id) === 'count') continue;
     const rr = entry.target / entry.comparison;
     if (rr <= 0 || rr >= 100) continue;
+    // Was a hardcoded 'ACS 2023' regardless of which year's row actually won
+    // above -- see that assignment's comment. These are ACS5 rolling 5-year
+    // estimates (the same convention CANONICAL_SAFE_INDICATORS' own vintage
+    // strings already use, e.g. 'ACS 2020-2024' for a row whose `year` is
+    // 2024), so the window is derived from whichever side's year is more
+    // recent, matching "most recent year wins" for the value itself.
+    const vintageYear = Math.max(entry.targetYear ?? 0, entry.comparisonYear ?? 0);
+    const vintage = vintageYear > 0 ? `ACS ${vintageYear - 4}–${vintageYear}` : 'ACS 2019–2023';
     result.push({
       indicator_id: id,
       // This cleanup chain only ever saw acs_*/bls_*-style ids before the
@@ -960,7 +987,7 @@ function getZctaGaps(
       white: entry.comparison,
       rate_ratio: rr,
       unit: inferZctaUnit(id),
-      vintage: 'ACS 2023',
+      vintage,
       scope: 'zip',
     });
   }
@@ -1132,9 +1159,9 @@ const COUNTY_CITY_SAFE_INDICATORS: {
   { id: 'acs5_2022.median_household_income', file: 'geo_indicators_county_allrace.json', label: 'Median Household Income', domain: 'economics', unit: 'usd' },
   { id: 'acs5_2022.poverty_rate', file: 'geo_indicators_county_allrace.json', label: 'Poverty Rate', domain: 'economics', unit: 'percent_0_100' },
   { id: 'acs5_2022.homeownership_rate', file: 'geo_indicators_county_allrace.json', label: 'Homeownership Rate', domain: 'housing', unit: 'percent_0_100' },
-  { id: 'algebra1_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra1 Enrollment', domain: 'education', unit: 'percent_0_100' },
-  { id: 'algebra2_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra2 Enrollment', domain: 'education', unit: 'percent_0_100' },
-  { id: 'ap_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Ap Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'algebra1_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra I Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'algebra2_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra II Enrollment', domain: 'education', unit: 'percent_0_100' },
+  { id: 'ap_enrollment', file: 'geo_indicators_county_allrace.json', label: 'AP Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'biology_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Biology Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'calculus_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Calculus Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'chemistry_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Chemistry Enrollment', domain: 'education', unit: 'percent_0_100' },
@@ -1145,28 +1172,28 @@ const COUNTY_CITY_SAFE_INDICATORS: {
   { id: 'geometry_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Geometry Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'gifted_talented', file: 'geo_indicators_county_allrace.json', label: 'Gifted Talented', domain: 'education', unit: 'percent_0_100' },
   { id: 'grade_retention', file: 'geo_indicators_county_allrace.json', label: 'Grade Retention', domain: 'education', unit: 'percent_0_100' },
-  { id: 'iss_suspension', file: 'geo_indicators_county_allrace.json', label: 'Iss Suspension', domain: 'education', unit: 'percent_0_100' },
+  { id: 'iss_suspension', file: 'geo_indicators_county_allrace.json', label: 'In-School Suspension', domain: 'education', unit: 'percent_0_100' },
   { id: 'law_referral', file: 'geo_indicators_county_allrace.json', label: 'Law Referral', domain: 'education', unit: 'percent_0_100' },
   { id: 'occupational_representation', file: 'geo_indicators_county_allrace.json', label: 'Occupational Representation', domain: 'economics', unit: 'percent_0_100_fraction' },
-  { id: 'oos_suspension_1', file: 'geo_indicators_county_allrace.json', label: 'Oos Suspension 1', domain: 'education', unit: 'percent_0_100' },
-  { id: 'oos_suspension_multiple', file: 'geo_indicators_county_allrace.json', label: 'Oos Suspension Multiple', domain: 'education', unit: 'percent_0_100' },
+  { id: 'oos_suspension_1', file: 'geo_indicators_county_allrace.json', label: 'Out-of-School Suspension (Single)', domain: 'education', unit: 'percent_0_100' },
+  { id: 'oos_suspension_multiple', file: 'geo_indicators_county_allrace.json', label: 'Out-of-School Suspension (Multiple)', domain: 'education', unit: 'percent_0_100' },
   { id: 'per_capita_income', file: 'geo_indicators_county_allrace.json', label: 'Per Capita Income', domain: 'economics', unit: 'usd' },
   { id: 'physics_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Physics Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'restraint_seclusion', file: 'geo_indicators_county_allrace.json', label: 'Restraint Seclusion', domain: 'education', unit: 'percent_0_100_fraction' },
-  { id: 'sat_act', file: 'geo_indicators_county_allrace.json', label: 'Sat Act', domain: 'education', unit: 'percent_0_100' },
+  { id: 'sat_act', file: 'geo_indicators_county_allrace.json', label: 'SAT/ACT', domain: 'education', unit: 'percent_0_100' },
   { id: 'school_arrest', file: 'geo_indicators_county_allrace.json', label: 'School Arrest', domain: 'education', unit: 'percent_0_100' },
-  { id: 'specialed_oos_suspension', file: 'geo_indicators_county_allrace.json', label: 'Specialed Oos Suspension', domain: 'education', unit: 'percent_0_100' },
-  { id: 'specialed_removal_events', file: 'geo_indicators_county_allrace.json', label: 'Specialed Removal Events', domain: 'education', unit: 'percent_0_100' },
+  { id: 'specialed_oos_suspension', file: 'geo_indicators_county_allrace.json', label: 'Special Ed Out-of-School Suspension', domain: 'education', unit: 'percent_0_100' },
+  { id: 'specialed_removal_events', file: 'geo_indicators_county_allrace.json', label: 'Special Ed Removal Events', domain: 'education', unit: 'percent_0_100' },
   { id: 'unemployment_rate', file: 'geo_indicators_county_allrace.json', label: 'Unemployment Rate', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'DEM003', file: 'geo_indicators_demographics_canonical.json', label: 'Median Age', domain: 'demographics', unit: 'percent_0_100' },
-  { id: 'nea_commmute_time_20221117', file: 'geo_indicators_economics_commute_disability.json', label: 'Commute time', domain: 'economics', unit: 'percent_0_100' },
+  { id: 'nea_commmute_time_20221117', file: 'geo_indicators_economics_commute_disability.json', label: 'Commute Time', domain: 'economics', unit: 'percent_0_100' },
   { id: 'nea_economics_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'nea_economics_neighborhood_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Neighborhood Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'nea_economics_school_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'School Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'qwi_monthly_earnings_2024', file: 'geo_indicators_economics__income_allrace.json', label: 'Monthly Earnings by Race (QWI)', domain: 'economics', unit: 'usd' },
   { id: 'nea_wages_15hr_20221122', file: 'geo_indicators_economics__wages_$15_hr.json', label: 'Wages: $15/hr', domain: 'workforce', unit: 'usd' },
-  { id: 'nea_air_pollution_20230309', file: 'geo_indicators_environmental_health.json', label: 'Air pollution', domain: 'environmental_health', unit: 'percent_0_100' },
-  { id: 'nea_tree_canopy_20250730', file: 'geo_indicators_environmental_health.json', label: 'Urban tree canopy', domain: 'environmental_health', unit: 'percent_0_100_fraction' },
+  { id: 'nea_air_pollution_20230309', file: 'geo_indicators_environmental_health.json', label: 'Air Pollution', domain: 'environmental_health', unit: 'percent_0_100' },
+  { id: 'nea_tree_canopy_20250730', file: 'geo_indicators_environmental_health.json', label: 'Urban Tree Canopy', domain: 'environmental_health', unit: 'percent_0_100_fraction' },
   { id: 'uninsured_rate', file: 'geo_indicators_health_chronic_allrace.json', label: 'Uninsured Rate (Chronic Disease Survey)', domain: 'health', unit: 'percent_0_100_fraction' },
   { id: 'health.uninsured_rate', file: 'geo_indicators_health_insurance_allrace.json', label: 'Uninsured Rate', domain: 'health_insurance', unit: 'percent_0_100' },
   { id: 'SS001', file: 'geo_indicators_social_services_allrace.json', label: 'Poverty Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
@@ -1473,6 +1500,29 @@ function getCountyCityGaps(
     // to a consistent scale per row (see buildScaleOverrides()'s comment) --
     // applying a second, declared-unit-based multiplier here would
     // re-introduce the exact mixed-scale bug that fix exists to prevent.
+    //
+    // Vintage was a blanket 'various years' regardless of which year this
+    // specific indicator/race pair actually came from -- confirmed live
+    // (Omaha city, White vs Black, School Poverty): the real underlying
+    // rows for this indicator at the city level are all from 2010 (NDE's
+    // 2010 school-poverty snapshot, the only year this source file has for
+    // city-level geography), 15+ years stale, with nothing in the label
+    // disclosing that to someone about to cite it in a current grant
+    // application alongside otherwise-recent 2020-2024 ACS figures in the
+    // same list. entry.byRaceYear already tracks the actual winning year
+    // per race (used for "most recent year wins" selection above) -- this
+    // surfaces it instead of hiding it behind a generic phrase.
+    const targetYear = entry.byRaceYear.get(primaryRaceKey);
+    const comparisonYear = entry.byRaceYear.get(comparisonRaceKey);
+    const years = [targetYear, comparisonYear].filter(
+      (y): y is number => y != null && Number.isFinite(y) && y > 0,
+    );
+    const yearLabel =
+      years.length === 0
+        ? 'various years'
+        : years.every((y) => y === years[0])
+          ? String(years[0])
+          : `${Math.min(...years)}–${Math.max(...years)}`;
     results.push({
       indicator_id: id,
       label: entry.label,
@@ -1481,7 +1531,7 @@ function getCountyCityGaps(
       white: comparison,
       rate_ratio: rr,
       unit: entry.unit === 'percent_0_100_fraction' ? 'percent_0_100' : entry.unit,
-      vintage: geoLevel === 'county' ? 'NEA county data, various years' : 'NEA city data, various years',
+      vintage: `NEA ${geoLevel} data, ${yearLabel}`,
       scope: geoLevel,
     });
   }
