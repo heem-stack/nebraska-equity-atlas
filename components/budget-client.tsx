@@ -250,18 +250,37 @@ function domainLabel(d: string): string {
 
 // ─── Choropleth Sub-Component ─────────────────────────────────────────────────
 
+/** 2026-12-19 (user-requested feature): per-county breakdown so a map click can show real
+ *  figures, not just drive the choropleth color. Built once in BudgetClient from the same
+ *  filtered `federal` rows spendingByFips already uses, so a click's total always agrees with
+ *  the color the user clicked on. */
+interface CountyBreakdown {
+  total: number;
+  byDomain: { domain: string; amount: number }[];
+}
+
 interface ChoroplethProps {
   spendingByFips: Map<string, number>;
+  breakdownByFips?: Map<string, CountyBreakdown>;
   colors?: string[];
   legendTitle?: string;
 }
 
-function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: ChoroplethProps) {
+function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp, legendTitle }: ChoroplethProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('maplibre-gl').Map | null>(null);
   const geojsonRef = useRef<CountyGeoJSON | null>(null);
   const [legendStops, setLegendStops] = useState<MapLegendStop[]>([]);
   const [mapReady, setMapReady] = useState(false);
+  // 2026-12-19 (user-requested feature, root-caused via systematic-debugging): this map had no
+  // mousemove/click handlers at all, unlike the Atlas's other two choropleth maps
+  // (nebraska-map.tsx, results-choropleth-map.tsx), which both ship a hover tooltip -- not a
+  // regression, the interaction was simply never built for this one. hoveredCounty is the quick
+  // glance (name + current displayed metric, dismissed on mouseleave); selectedCounty is the
+  // persistent click-to-inspect panel (name + total + domain breakdown, stays open until closed
+  // or a different county is clicked) -- hover alone can't hold enough detail to read comfortably.
+  const [hoveredCounty, setHoveredCounty] = useState<{ name: string; value: number | null } | null>(null);
+  const [selectedCounty, setSelectedCounty] = useState<{ fips: string; name: string } | null>(null);
   // Same satellite-view feature as the other two Atlas maps (nebraska-map.tsx, results-choropleth-
   // map.tsx) -- Esri World Imagery, free, no API key, off by default.
   const [satelliteOn, setSatelliteOn] = useState(false);
@@ -387,9 +406,54 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: C
             promoteId: 'FIPS',
           });
           map.addLayer({ id: 'bcm-fill', type: 'fill', source: 'bcm-counties',
-            paint: { 'fill-color': '#d4d4d4', 'fill-opacity': 0.78 } });
+            paint: {
+              'fill-color': '#d4d4d4',
+              'fill-opacity': ['case', ['boolean', ['feature-state', 'hovered'], false], 0.95, 0.78],
+            } });
           map.addLayer({ id: 'bcm-outline', type: 'line', source: 'bcm-counties',
-            paint: { 'line-color': '#94a3b8', 'line-width': 0.5 } });
+            paint: {
+              'line-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#162E51', '#94a3b8'],
+              'line-width': ['case', ['boolean', ['feature-state', 'selected'], false], 2, 0.5],
+            } });
+
+          // 2026-12-19 (user-requested feature): hover tooltip + click-to-inspect panel --
+          // this map previously had no interaction at all. Mirrors results-choropleth-map.tsx's
+          // hover pattern (feature-state via promoteId: 'FIPS', already set above).
+          let hoveredFips: string | null = null;
+          map.on('mousemove', 'bcm-fill', e => {
+            if (!map || !e.features?.length) return;
+            const feat = e.features[0];
+            const fips = feat.properties?.FIPS;
+            if (hoveredFips && hoveredFips !== fips)
+              map.setFeatureState({ source: 'bcm-counties', id: hoveredFips }, { hovered: false });
+            hoveredFips = fips ?? null;
+            if (hoveredFips) map.setFeatureState({ source: 'bcm-counties', id: hoveredFips }, { hovered: true });
+            setHoveredCounty({
+              name: feat.properties?.NAMELSAD ?? feat.properties?.NAME ?? '',
+              value: feat.properties?.spend != null ? Number(feat.properties.spend) : null,
+            });
+            map.getCanvas().style.cursor = 'pointer';
+          });
+          map.on('mouseleave', 'bcm-fill', () => {
+            if (!map) return;
+            if (hoveredFips) map.setFeatureState({ source: 'bcm-counties', id: hoveredFips }, { hovered: false });
+            hoveredFips = null;
+            setHoveredCounty(null);
+            map.getCanvas().style.cursor = '';
+          });
+          let selectedFips: string | null = null;
+          map.on('click', 'bcm-fill', e => {
+            if (!map || !e.features?.length) return;
+            const feat = e.features[0];
+            const fips = feat.properties?.FIPS;
+            if (!fips) return;
+            if (selectedFips && selectedFips !== fips)
+              map.setFeatureState({ source: 'bcm-counties', id: selectedFips }, { selected: false });
+            selectedFips = fips;
+            map.setFeatureState({ source: 'bcm-counties', id: fips }, { selected: true });
+            setSelectedCounty({ fips, name: feat.properties?.NAMELSAD ?? feat.properties?.NAME ?? '' });
+          });
+
           applySpending(spendingByFips);
         });
       } catch (err) {
@@ -443,6 +507,136 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: C
       )}
       {legendStops.length > 0 && (
         <MapLegend title={legendTitle ?? 'Spending'} unit="usd" stops={legendStops} />
+      )}
+      {/* Hover tooltip -- quick glance, dismissed on mouseleave. Hidden while the click panel
+          for the SAME county is open, so the two don't visually collide. */}
+      {hoveredCounty && selectedCounty?.name !== hoveredCounty.name && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '0.75rem',
+            left: '0.75rem',
+            background: 'rgba(255,255,255,0.95)',
+            padding: '0.3rem 0.6rem',
+            borderRadius: '3px',
+            fontSize: '0.8125rem',
+            fontWeight: 600,
+            border: '1px solid #c9d2dc',
+            pointerEvents: 'none',
+          }}
+        >
+          {hoveredCounty.name}
+          {hoveredCounty.value != null && (
+            <span style={{ fontWeight: 400, marginLeft: '0.4rem', color: '#565C65' }}>
+              {fmt(hoveredCounty.value)}
+            </span>
+          )}
+          <span style={{ fontWeight: 400, marginLeft: '0.4rem', color: '#005EA2' }}>· click for details</span>
+        </div>
+      )}
+      {/* Click-to-inspect panel -- persistent until closed or a different county is clicked,
+          since a hover tooltip alone can't hold a domain breakdown comfortably. */}
+      {selectedCounty && (
+        <div
+          role="dialog"
+          aria-label={`${selectedCounty.name} spending detail`}
+          style={{
+            position: 'absolute',
+            top: '0.625rem',
+            right: '0.625rem',
+            width: '230px',
+            maxHeight: 'calc(100% - 1.25rem)',
+            overflowY: 'auto',
+            background: '#FFFFFF',
+            border: '1px solid #DFE1E2',
+            borderRadius: '6px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+            zIndex: 2,
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              padding: '0.625rem 0.75rem',
+              borderBottom: '1px solid #DFE1E2',
+              backgroundColor: '#162E51',
+              borderTopLeftRadius: '6px',
+              borderTopRightRadius: '6px',
+            }}
+          >
+            <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFFFFF' }}>
+              {selectedCounty.name}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                const map = mapRef.current;
+                if (map) map.setFeatureState({ source: 'bcm-counties', id: selectedCounty.fips }, { selected: false });
+                setSelectedCounty(null);
+              }}
+              aria-label="Close county detail"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: '#FFFFFF',
+                fontSize: '0.9375rem',
+                lineHeight: 1,
+                cursor: 'pointer',
+                padding: '0 0 0 0.5rem',
+              }}
+            >
+              ×
+            </button>
+          </div>
+          <div style={{ padding: '0.625rem 0.75rem' }}>
+            {(() => {
+              const breakdown = breakdownByFips?.get(selectedCounty.fips);
+              if (!breakdownByFips) {
+                return (
+                  <p style={{ margin: 0, fontSize: '0.75rem', color: '#71767A' }}>
+                    Domain breakdown isn&apos;t available for this view — see the Federal Spending map above for this county&apos;s domain detail.
+                  </p>
+                );
+              }
+              if (!breakdown || breakdown.total === 0) {
+                return (
+                  <p style={{ margin: 0, fontSize: '0.75rem', color: '#71767A' }}>
+                    No spending data for the current filters.
+                  </p>
+                );
+              }
+              const sortedDomains = breakdown.byDomain.slice().sort((a, b) => b.amount - a.amount);
+              return (
+                <>
+                  <div style={{ marginBottom: '0.5rem' }}>
+                    <div style={{ fontSize: '0.6875rem', color: '#71767A', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                      Total (current filters)
+                    </div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: 700, color: '#162E51' }}>
+                      {fmt(breakdown.total)}
+                    </div>
+                  </div>
+                  <div style={{ fontSize: '0.6875rem', color: '#71767A', textTransform: 'uppercase', letterSpacing: '0.03em', marginBottom: '0.25rem' }}>
+                    By domain
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                    {sortedDomains.map(({ domain, amount }) => (
+                      <div key={domain} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem', color: '#1B1B1B', minWidth: 0 }}>
+                          <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: DOMAIN_COLORS[domain] ?? '#7f8c8d', flexShrink: 0 }} />
+                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{domainLabel(domain)}</span>
+                        </span>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#1B1B1B', flexShrink: 0 }}>{fmt(amount)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        </div>
       )}
     </div>
   );
@@ -579,6 +773,28 @@ export default function BudgetClient() {
       if (!selectedDomains.includes(r.domain)) continue;
       if (r.fiscal_year < yearMin || r.fiscal_year > yearMax) continue;
       m.set(r.geo_fips, (m.get(r.geo_fips) ?? 0) + r.amount_usd);
+    }
+    return m;
+  }, [federal, selectedDomains, yearMin, yearMax, source]);
+
+  /** 2026-12-19 (user-requested feature): per-county, per-domain breakdown for the map's new
+   *  click-to-inspect panel. Built with the EXACT same filters as spendingByFips (county/domain/
+   *  year-range), one pass over `federal`, so the panel's total always agrees with the color the
+   *  user clicked on -- a second, differently-filtered pass here would silently drift from what
+   *  the choropleth shows. */
+  const countyBreakdownByFips = useMemo<Map<string, CountyBreakdown>>(() => {
+    const m = new Map<string, CountyBreakdown>();
+    if (source === 'state') return m;
+    for (const r of federal ?? []) {
+      if (r.geo_type !== 'county') continue;
+      if (!selectedDomains.includes(r.domain)) continue;
+      if (r.fiscal_year < yearMin || r.fiscal_year > yearMax) continue;
+      let entry = m.get(r.geo_fips);
+      if (!entry) { entry = { total: 0, byDomain: [] }; m.set(r.geo_fips, entry); }
+      entry.total += r.amount_usd;
+      const domainEntry = entry.byDomain.find(d => d.domain === r.domain);
+      if (domainEntry) domainEntry.amount += r.amount_usd;
+      else entry.byDomain.push({ domain: r.domain, amount: r.amount_usd });
     }
     return m;
   }, [federal, selectedDomains, yearMin, yearMax, source]);
@@ -1246,7 +1462,7 @@ export default function BudgetClient() {
               <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
                 Total federal awards in selected domains, FY{yearMin}–FY{yearMax}. Darker = higher spending.
               </p>
-              <BudgetChoropleth spendingByFips={spendingByFips} legendTitle="Federal Spending" />
+              <BudgetChoropleth spendingByFips={spendingByFips} breakdownByFips={countyBreakdownByFips} legendTitle="Federal Spending" />
               <p style={{ fontSize: 11, color: federalIsSynthetic ? '#92400e' : '#9ca3af', marginTop: 6, fontWeight: federalIsSynthetic ? 600 : 400 }}>
                 {federalIsSynthetic
                   ? 'Source: modeled estimate — the USASpending.gov API was unavailable when this data was last generated, so figures are illustrative, not actual award data.'

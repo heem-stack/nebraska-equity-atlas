@@ -1107,10 +1107,59 @@ function inferUnit(measure: string, indicatorId: string): string {
   const m = measure ?? '';
   const id = (indicatorId ?? '').toLowerCase();
 
-  // Dollar amounts: 'dlrs' in measure name, or income/wage/earning in id
-  if (/dlrs/i.test(m) || /wage/i.test(m) ||
+  /**
+   * 2026-12-19 (number-formatting bug, user-reported with screenshots: "Median Household
+   * Income by Race" showing Rate Diff as a raw "-2664.0" instead of a dollar figure, and other
+   * rows showing a stray "$" in the wrong position). Root-caused by scanning every
+   * indicator_id/measure pair containing "income" across all of public/data/*.json (74 distinct
+   * combinations): several Child Opportunity Index indicator_ids contain the literal substring
+   * "income" (coi30_income_level_zcta, coi30_income_quintile_zcta, coi30_se_income) even though
+   * their actual values are a standardized z-score, a 1-5 quintile, and a 0-100 percentile rank
+   * respectively -- NOT dollar amounts. These must be intercepted before the dollar-id heuristic
+   * below, using `measure` (the authoritative signal here), or the id substring wrongly
+   * dollar-formats a standardized score. Z-score/quintile/percentile values were being rendered
+   * with a "$" prefix sitewide before this fix (e.g. "-0.47" became "$-0.47" wherever this
+   * formatter is wired to the pivot table's value cells).
+   */
+  if (/^z_?score$/i.test(m)) return 'zscore';
+  if (/^quintile$/i.test(m)) return 'quintile';
+  if (/pctile_rank$/i.test(m) || /percentile_rank$/i.test(m)) return 'percentile';
+
+  /**
+   * 2026-12-19: IPUMS income-growth-RATE measures (ernincgro10th/20th/50th/80th/90th_ipums) and
+   * the staging file's income_growth_p20/p50/p80 are fractions (e.g. 0.0138 = 1.38%/yr), not
+   * dollar amounts, despite "income" appearing in their indicator_id
+   * (nea_economics_income_growth, nea.income_growth_p20, etc.) -- excluded explicitly rather
+   * than widening the dollar match, since treating a real dollar figure as a rate would be just
+   * as real a bug as the reverse.
+   */
+  if (/ernincgro\d+th_ipums/i.test(m) || /^income_growth_p\d+/i.test(id.replace(/^nea\./, ''))) {
+    return 'fraction';
+  }
+
+  /**
+   * 2026-12-19: nea_health_brfss_income's `measure` field holds a dollar-bracket LABEL (e.g.
+   * "$100,000 - 199,999", "Less than $15,000") describing which income bracket a row is about,
+   * but the row's `value` is a population-share PERCENTAGE (8.8, 35.5, etc.), not a dollar
+   * figure -- excluded explicitly so this measure-as-label pattern doesn't get mis-read as a
+   * dollar signal by any future broadening of the dollar check below.
+   */
+  if (id === 'nea_health_brfss_income' || id === 'brfss.household_income_under_25000' ||
+      id === 'brfss.household_income_100000_or_more') {
+    return 'percent_0_100';
+  }
+
+  // Dollar amounts: 'dlrs' in measure, a recognized dollar-denominated measure name, or
+  // income/wage/earning/salary/revenue in the indicator_id. `measure` is checked for the exact
+  // measure names actually observed in the data (median_household_income, per_capita_income,
+  // median_dollars, hh_income_*) rather than a blanket /income/i substring match on measure
+  // text -- several real non-dollar measures use "income" in descriptive/label text, not as a
+  // unit signal (the BRFSS and food-access cases excluded above).
+  if (/dlrs/i.test(m) || /wage/i.test(m) || /^median_household_income$/i.test(m) ||
+      /^per_capita_income$/i.test(m) || /^median_dollars$/i.test(m) || /^hh_income/i.test(m) ||
       id.includes('income') || id.includes('wage') || id.includes('earning') ||
-      id.includes('salary') || id.includes('revenue') || id.includes('median_earn')) {
+      id.includes('salary') || id.includes('revenue') || id.includes('median_earn') ||
+      id.includes('mhi')) {
     return 'usd';
   }
 
@@ -1236,16 +1285,62 @@ function formatRateDiffWithUnit(value: number, unit: string): string {
   const sign = value >= 0 ? '+' : '';
   switch (unit) {
     case 'usd':
-      return `${sign}$${Math.round(value).toLocaleString('en-US')}`;
+      // 2026-12-19 (number-formatting bug, user-reported with a screenshot): a negative dollar
+      // value previously rendered as "$-2,505" (the sign landing after the "$", since
+      // toLocaleString() on a negative number already prepends its own "-"). The minus belongs
+      // before the currency symbol, same as any dollar figure ("-$2,505", not "$-2,505") --
+      // built from the absolute value instead of letting toLocaleString supply its own sign.
+      return `${value < 0 ? '-' : sign}$${Math.round(Math.abs(value)).toLocaleString('en-US')}`;
     case 'percent_0_100':
       return `${sign}${value.toFixed(2)} pts`;
     case 'rate_per_100k':
       return `${sign}${fmt(value)} per 100k`;
     case 'index':
       return `${sign}${fmt(value)} idx`;
+    case 'zscore':
+      return `${sign}${value.toFixed(2)} σ`;
+    case 'quintile':
+      return `${sign}${fmt(value)} quintile`;
+    case 'percentile':
+      return `${sign}${fmt(value)} pctile`;
+    case 'fraction':
+      return `${sign}${(value * 100).toFixed(2)} pts`;
     case 'count':
     default:
       return `${sign}${fmt(value)}`;
+  }
+}
+
+/**
+ * 2026-12-19 (number-formatting bug, user-reported with screenshots of both tables on the
+ * Results page): the main pivot table's NE State Avg/White/Black/etc. value cells were rendered
+ * with a bare `fmt(value)` -- no unit at all, not even on a $58,266 income figure, let alone a
+ * percentage ("15.47" with no "%") or a Z-score. Unlike formatRateDiffWithUnit() (a signed
+ * difference), this formats an absolute value, so no leading +/- and no "pts" suffix (a
+ * percentage is shown as itself, not as a point-difference from something). Reuses inferUnit()
+ * so a given indicator always agrees on its unit between this table and the Disparity panel.
+ */
+function formatValueWithUnit(value: number, unit: string): string {
+  switch (unit) {
+    case 'usd':
+      return `$${Math.round(value).toLocaleString('en-US')}`;
+    case 'percent_0_100':
+      return `${value.toFixed(1)}%`;
+    case 'rate_per_100k':
+      return `${fmt(value)} /100k`;
+    case 'index':
+      return `${fmt(value)} idx`;
+    case 'zscore':
+      return `${value.toFixed(2)} σ`;
+    case 'quintile':
+      return `Q${fmt(value)}`;
+    case 'percentile':
+      return `${fmt(value)} pctile`;
+    case 'fraction':
+      return `${(value * 100).toFixed(1)}%`;
+    case 'count':
+    default:
+      return fmt(value);
   }
 }
 
@@ -2124,7 +2219,7 @@ function ResultsTable({
                         }
                       >
                         {row.groupSynthetic[race] ? '~' : ''}
-                        {fmt(row.groupValues[race] as number)}
+                        {formatValueWithUnit(row.groupValues[race] as number, inferUnit(row.measure, row.indicator_id))}
                       </span>
                     )
                     : '—'}
