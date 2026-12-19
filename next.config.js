@@ -37,8 +37,13 @@ const SECURITY_HEADERS = [
       "script-src 'self' 'unsafe-eval' 'unsafe-inline' blob: https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
-      "img-src 'self' data: blob:",
-      "connect-src 'self' https://pub-0127d4ad48f24685b22ebb63aa869484.r2.dev https://static.cloudflareinsights.com blob:",
+      // 2026-12-18 (satellite-view feature, found live via Chrome console): MapLibre GL fetches
+      // raster tiles with fetch(), governed by connect-src, not img-src's <img>/background-image
+      // rules -- the satellite toggle flipped its UI state but every tile request was silently
+      // CSP-blocked, so no imagery ever rendered. Allowing both directives since the exact fetch
+      // mechanism MapLibre uses can vary by code path/version.
+      "img-src 'self' data: blob: https://server.arcgisonline.com",
+      "connect-src 'self' https://pub-0127d4ad48f24685b22ebb63aa869484.r2.dev https://static.cloudflareinsights.com https://server.arcgisonline.com blob:",
       "worker-src 'self' blob:",
       "frame-ancestors 'none'",
     ].join('; '),
