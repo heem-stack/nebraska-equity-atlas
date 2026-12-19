@@ -1277,7 +1277,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 94131,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_age",
@@ -1285,7 +1285,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 30.8,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_household_income",
@@ -1293,7 +1293,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 48119,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.per_capita_income",
@@ -1301,7 +1301,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 26284,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_earnings_workers_16",
@@ -1309,7 +1309,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 32975,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.poverty_rate",
@@ -1317,7 +1317,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 26.625871796010838,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.snap_households",
@@ -1325,7 +1325,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 24.455380010935567,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.homeownership",
@@ -1333,7 +1333,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 31.30162019050908,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_home_value",
@@ -1341,7 +1341,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 201700,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.bachelor_s_or_higher_25",
@@ -1349,7 +1349,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 20.827653009973453,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.uninsured",
@@ -1357,7 +1357,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 12.473335825654784,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.broadband_subscription",
@@ -1365,7 +1365,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 91.32765301678411,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.female_householder_no_spouse_households",
@@ -1373,7 +1373,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 22.973322973322972,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.moved_in_past_year",
@@ -1381,7 +1381,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 18.877264883520272,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.public_transit_commute",
@@ -1389,7 +1389,7 @@
   "geography_id": "NE",
   "race_group": "Black alone",
   "value": 2.3793818318884283,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.population",
@@ -1397,7 +1397,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 1540812,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_age",
@@ -1405,7 +1405,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 40.4,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_household_income",
@@ -1413,7 +1413,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 79447,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.per_capita_income",
@@ -1421,7 +1421,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 45996,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_earnings_workers_16",
@@ -1429,7 +1429,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 46985,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.poverty_rate",
@@ -1437,7 +1437,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 8.633535749838186,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.snap_households",
@@ -1445,7 +1445,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 6.508539899282633,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.homeownership",
@@ -1453,7 +1453,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 70.3082493394657,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_home_value",
@@ -1461,7 +1461,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 243300,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.bachelor_s_or_higher_25",
@@ -1469,7 +1469,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 36.87440702921991,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.uninsured",
@@ -1477,7 +1477,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 5.117900817741109,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.broadband_subscription",
@@ -1485,7 +1485,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 93.35459992528553,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.female_householder_no_spouse_households",
@@ -1493,7 +1493,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 7.819973352804354,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.moved_in_past_year",
@@ -1501,7 +1501,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 12.234910170376024,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.public_transit_commute",
@@ -1509,7 +1509,7 @@
   "geography_id": "NE",
   "race_group": "White alone",
   "value": 0.3077067219618276,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.population",
@@ -1517,7 +1517,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 1489928,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_age",
@@ -1525,7 +1525,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 41.1,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_household_income",
@@ -1533,7 +1533,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 79885,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.per_capita_income",
@@ -1541,7 +1541,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 46652,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_earnings_workers_16",
@@ -1549,7 +1549,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 47454,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.poverty_rate",
@@ -1557,7 +1557,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 8.354610816223717,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.snap_households",
@@ -1565,7 +1565,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 6.339128344816536,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.homeownership",
@@ -1573,7 +1573,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 70.73632184191389,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_home_value",
@@ -1581,7 +1581,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 244200,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.bachelor_s_or_higher_25",
@@ -1589,7 +1589,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 37.21611110791659,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.uninsured",
@@ -1597,7 +1597,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 4.813014610220693,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.broadband_subscription",
@@ -1605,7 +1605,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 93.2910045924896,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.female_householder_no_spouse_households",
@@ -1613,7 +1613,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 7.616352162498614,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.moved_in_past_year",
@@ -1621,7 +1621,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 12.020215095446996,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.public_transit_commute",
@@ -1629,7 +1629,7 @@
   "geography_id": "NE",
   "race_group": "White alone, not Hispanic",
   "value": 0.28549930020949305,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.population",
@@ -1637,7 +1637,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 252023,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_age",
@@ -1645,7 +1645,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 24.5,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_household_income",
@@ -1653,7 +1653,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 67528,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.per_capita_income",
@@ -1661,7 +1661,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 24235,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_earnings_workers_16",
@@ -1669,7 +1669,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 36470,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.poverty_rate",
@@ -1677,7 +1677,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 16.427695232215246,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.snap_households",
@@ -1685,7 +1685,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 13.820673083799361,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.homeownership",
@@ -1693,7 +1693,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 53.76946951385214,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_home_value",
@@ -1701,7 +1701,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 175700,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.bachelor_s_or_higher_25",
@@ -1709,7 +1709,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 16.206199189448327,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.uninsured",
@@ -1717,7 +1717,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 19.357119045037013,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.broadband_subscription",
@@ -1725,7 +1725,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 92.94493151791846,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.female_householder_no_spouse_households",
@@ -1733,7 +1733,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 17.751047670809676,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.moved_in_past_year",
@@ -1741,7 +1741,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 15.792888921333637,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.public_transit_commute",
@@ -1749,7 +1749,7 @@
   "geography_id": "NE",
   "race_group": "Hispanic or Latino",
   "value": 0.7220341325226284,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.population",
@@ -1757,7 +1757,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 50997,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_age",
@@ -1765,7 +1765,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 32.7,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_household_income",
@@ -1773,7 +1773,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 87669,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.per_capita_income",
@@ -1781,7 +1781,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 38558,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_earnings_workers_16",
@@ -1789,7 +1789,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 41885,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.poverty_rate",
@@ -1797,7 +1797,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 11.124243759766017,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.snap_households",
@@ -1805,7 +1805,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 9.814049586776859,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.homeownership",
@@ -1813,7 +1813,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 55.18824609733701,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_home_value",
@@ -1821,7 +1821,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 287800,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.bachelor_s_or_higher_25",
@@ -1829,7 +1829,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 44.895735601222725,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.uninsured",
@@ -1837,7 +1837,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 6.185791054212107,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.broadband_subscription",
@@ -1845,7 +1845,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 96.0501868019899,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.female_householder_no_spouse_households",
@@ -1853,7 +1853,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 6.577134986225896,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.moved_in_past_year",
@@ -1861,7 +1861,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 17.792411913335847,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.public_transit_commute",
@@ -1869,7 +1869,7 @@
   "geography_id": "NE",
   "race_group": "Asian alone",
   "value": 1.0529281262105152,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.population",
@@ -1877,7 +1877,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 20618,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_age",
@@ -1885,7 +1885,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 28.2,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_household_income",
@@ -1893,7 +1893,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 52761,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.per_capita_income",
@@ -1901,7 +1901,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 23049,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_earnings_workers_16",
@@ -1909,7 +1909,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 33582,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.poverty_rate",
@@ -1917,7 +1917,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 21.947538253356928,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.snap_households",
@@ -1925,7 +1925,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 20.807403861496727,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.homeownership",
@@ -1933,7 +1933,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 48.555927876176796,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.median_home_value",
@@ -1941,7 +1941,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 115300,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.bachelor_s_or_higher_25",
@@ -1949,7 +1949,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 14.824940470941,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.uninsured",
@@ -1957,7 +1957,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 18.396491049115113,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.broadband_subscription",
@@ -1965,7 +1965,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 90.67692307692307,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.female_householder_no_spouse_households",
@@ -1973,7 +1973,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 23.982766874102442,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.moved_in_past_year",
@@ -1981,7 +1981,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 13.807121516383402,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "acs5_2024.public_transit_commute",
@@ -1989,7 +1989,7 @@
   "geography_id": "NE",
   "race_group": "American Indian/Alaska Native alone",
   "value": 0.6536671836915577,
-  "year": 2020
+  "year": 2024
  },
  {
   "indicator_id": "economics.eeo1_share_all_employees",
@@ -24930,8 +24930,8 @@
   "domain": "health",
   "geography_id": "NE",
   "race_group": "All races",
-  "value": 7.8,
-  "year": "2022"
+  "value": 7.2,
+  "year": 2024
  },
  {
   "indicator_id": "economics.abs_employer_firms_share_race",
