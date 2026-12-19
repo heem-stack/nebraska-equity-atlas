@@ -167,7 +167,15 @@ interface Hp2030Match {
 const GRANT_PROGRAMS = [
   { key: 'hud', label: 'HUD CDBG / HOME (Housing)', agency: 'HUD', domain: 'housing_infrastructure', keyStat: 'housing cost burden', dbSource: 'CHAS LMI tables' },
   { key: 'cdc', label: 'CDC / HRSA (Health Equity)', agency: 'HHS', domain: 'health', keyStat: 'uninsured rate', dbSource: 'County Health Rankings' },
-  { key: 'doj', label: 'DOJ / BJA (Justice)', agency: 'DOJ', domain: 'social_justice', keyStat: 'incarceration rate', dbSource: 'BJS / FBI CDE' },
+  // Was 'social_justice' -- confirmed in the full-data-access audit that
+  // domain had (and still has) zero wired data anywhere in this file, while
+  // 'criminal_justice' now carries real incarceration/parole/probation/
+  // search-rate data from BJS, Vera Institute and Nebraska JJ (see
+  // JUSTICE_SAFE_INDICATORS below) -- the DOJ/BJA program's own actual
+  // subject matter. This default only matters when every Equity Domain
+  // checkbox is unchecked (selectedDomains defaults to all 13 checked), but
+  // it was still pointing at the one domain guaranteed to return nothing.
+  { key: 'doj', label: 'DOJ / BJA (Justice)', agency: 'DOJ', domain: 'criminal_justice', keyStat: 'incarceration rate', dbSource: 'BJS / FBI CDE' },
   { key: 'doe', label: 'DOE Title I/II (Education)', agency: 'ED', domain: 'education', keyStat: 'graduation rate gap', dbSource: 'NDE / IPEDS' },
   { key: 'dol', label: 'DOL / WIOA (Workforce)', agency: 'DOL', domain: 'workforce_development', keyStat: 'unemployment gap', dbSource: 'BLS / ACS' },
 ] as const;
@@ -187,6 +195,22 @@ const RACE_GROUPS = [
   // drifted from (interpretability-audit-main-reconciliation.md flagged
   // the same race-key/label drift pattern elsewhere in the app).
   'Multiracial',
+  // Added after the full-data-access audit: 'people_of_color' and 'other'
+  // are first-class CanonicalRace values (lib/canonical/race.ts) with real,
+  // well-populated rows in the County/City-wired source files (confirmed:
+  // a full 10-year "People of color" time series exists alongside White/
+  // Black/etc. in geo_indicators_health_insurance_allrace.json, and
+  // CANONICAL_RACE_KEYS below already accepted both keys -- only the
+  // Target Population checkbox to select them was missing). Honest about
+  // the gap this doesn't close: neither key appears in the ZCTA files
+  // (geo_indicators_acs_allrace_zcta_*.json) or the Statewide/City/County
+  // fallback sources (home_stats.json, canonical_extended_allrace.json),
+  // so selecting either only produces real results in County/City mode --
+  // the existing "no usable data for this population/geography" messaging
+  // already discloses that honestly for ZIP/QCT/Statewide, same as it does
+  // today for any other race pairing with a coverage gap.
+  'People of Color',
+  'Other',
 ] as const;
 
 type RaceGroup = (typeof RACE_GROUPS)[number];
@@ -698,6 +722,8 @@ const RACE_GROUP_KEY_MAP: Partial<Record<RaceGroup, string>> = {
   'American Indian/Alaska Native': 'aian',
   'Native Hawaiian/Pacific Islander': 'nhpi',
   Multiracial: 'multiracial',
+  'People of Color': 'people_of_color',
+  Other: 'other',
 };
 
 // ============= Module-level data caches =======================================
@@ -1546,6 +1572,214 @@ function getCountyCityGaps(
   return results;
 }
 
+// ============= Justice data (resolves Social Justice/Criminal Justice domains =
+// ============= returning zero data for every geography mode and DOJ/BJA) ======
+//
+// Full-data-access audit finding: 'criminal_justice' and 'social_justice' were
+// valid Equity Domain checkboxes -- and 'social_justice' was the DOJ/BJA
+// program's own default domain -- but neither had ANY wired data source:
+// canonical_extended_allrace.json has no 'criminal_justice' domain value at
+// all, CANONICAL_SAFE_INDICATORS has no entries for either domain, and
+// COUNTY_CITY_SAFE_INDICATORS' 46 indicators are all county/city-level with
+// none from either domain. Confirmed live: isolating just these two domains
+// at Statewide level produced "No equity gaps found" for every program and
+// race pairing tried.
+//
+// Real data exists in two dedicated files, both state-level only (no
+// county/city rows for the indicators used here) and in two different row
+// shapes -- old-style (raceth_label/GEO_NAME/geo_code_long/measure, value as
+// a string) and new-style (race_group/geography_id/unit, value as a number).
+// Both normalize the same way countyCityRaceSlug() does: raceSlug() directly
+// handles every race label actually present here ("White (Non-Hispanic)",
+// "American Indian or Alaska Native", "Am. Indian", "Two or More Races",
+// "Other / Multiracial", etc. all already exist in lib/canonical/race.ts's
+// LABEL_MAP) -- confirmed by inspecting the map directly, no local fixup
+// table needed this time, unlike County/City mode's wiring.
+//
+// Selected ONLY genuine per-race RATES, after triaging ~100 total indicators
+// across both files the same way COUNTY_CITY_SAFE_INDICATORS was triaged:
+// - Excluded raw arrest/jail COUNTS (justice.arrests; nea_sj_nibrs_arrests_*):
+//   a ratio of two races' raw counts is dominated by population size, not a
+//   rate -- the same "acs_total_population ranked as a rate" mistake
+//   getZctaGaps() already excludes by design, just for a new file.
+// - Excluded composition-share indicators (criminal_justice.arrest_share_race,
+//   criminal_justice.juvenile_probation_share_race): "% of all arrests/
+//   probationers who are this race" is not a rate relative to that race's own
+//   population, the same reasoning DEM001 (Population Share) was excluded
+//   from getCountyGaps() for.
+// - Excluded single-race precomputed ratios (criminal_justice.
+//   arrest_representation_ratio_black, jail_disparity_ratio_black_white,
+//   prison_disparity_ratio_black_white): only one race's row exists, so they
+//   cannot be used as this tool's target/comparison pairing -- but DID use
+//   them as an independent consistency check (see below).
+// - Excluded nea_sj_traffic_stop_disparity_index: already a disparity index
+//   normalized to each race's own population share (values cluster near
+//   1.0), so taking a ratio BETWEEN two races' already-normalized indices
+//   would be a ratio of ratios -- not confident this is statistically sound,
+//   left out rather than risk compounding a distortion.
+// - Excluded justice.arrest_given_stop: its GEO_NAME says "Nebraska" and
+//   geo_code_long is the state FIPS, but its own `source` field says
+//   "Lincoln Police Department" -- city-specific policing data mislabeled as
+//   statewide. Flagged, not silently wired in as if representative of NE.
+// - Deduplicated justice.jail against criminal_justice.prison_rate_per100k_
+//   race: identical values (White 190.7, Black 1811 per 100k) under two
+//   different ids in the same file -- kept only the newer-schema one.
+//   Deduplicated nea_sj_jj_probation_revoked_per100 against criminal_justice.
+//   juvenile_probation_revocation_rate_race the same way (identical values),
+//   keeping the social_justice.json version for its wider race coverage
+//   (adds American Indian and Other/Multiracial the criminal_justice.json
+//   version doesn't have).
+//
+// Consistency check (in place of a live API -- none of these sources publish
+// a queryable API the way Census does): computing White-vs-Black from
+// criminal_justice.prison_rate_per100k_race's own two race rows gives
+// 1810.99/190.73 = 9.495x, which matches criminal_justice.prison_disparity_
+// ratio_black_white's own independently precomputed value (9.495096964793783)
+// to 6 significant figures -- strong evidence both the data and this
+// function's ratio computation are correct, cross-checked against the
+// pipeline's own math rather than assumed.
+interface JusticeSourceRow {
+  indicator_id?: string;
+  year?: number | string;
+  raceth_label?: string;
+  race_group?: string;
+  value?: number | string | null;
+}
+
+const JUSTICE_SOURCE_FILES = [
+  'geo_indicators_criminal_justice_allrace.json',
+  'geo_indicators_social_justice.json',
+] as const;
+
+const JUSTICE_SAFE_INDICATORS: {
+  id: string;
+  file: (typeof JUSTICE_SOURCE_FILES)[number];
+  label: string;
+  unit: 'per_100k' | 'per_100' | 'percent_0_100';
+  source: string;
+}[] = [
+  { id: 'criminal_justice.prison_rate_per100k_race', file: 'geo_indicators_criminal_justice_allrace.json', label: 'Prison Incarceration Rate', unit: 'per_100k', source: 'BJS' },
+  { id: 'criminal_justice.jail_rate_per100k_race', file: 'geo_indicators_criminal_justice_allrace.json', label: 'Jail Incarceration Rate', unit: 'per_100k', source: 'Vera Institute' },
+  { id: 'justice.search_rate', file: 'geo_indicators_criminal_justice_allrace.json', label: 'Traffic Stop Search Rate', unit: 'percent_0_100', source: 'Stanford Open Policing Project' },
+  { id: 'nea_sj_parole_revocation_rate', file: 'geo_indicators_social_justice.json', label: 'Adult Parole Revocation Rate (per 100 Clients)', unit: 'per_100', source: 'NE DCS' },
+  { id: 'nea_sj_jj_recidivism_rate', file: 'geo_indicators_social_justice.json', label: 'Juvenile Recidivism Rate', unit: 'percent_0_100', source: 'NE JJ' },
+  { id: 'nea_sj_jj_probation_revoked_per100', file: 'geo_indicators_social_justice.json', label: 'Juvenile Probation Revocation Rate (per 100 Placed)', unit: 'per_100', source: 'NE JJ' },
+];
+
+interface JusticeNormalizedRow {
+  id: string;
+  label: string;
+  unit: string;
+  source: string;
+  raceKey: string;
+  value: number;
+  year: number;
+  isRange: boolean;
+}
+
+let _justiceCache: JusticeNormalizedRow[] | null = null;
+
+async function fetchJusticeData(): Promise<JusticeNormalizedRow[]> {
+  if (_justiceCache) return _justiceCache;
+  const byId = new Map(JUSTICE_SAFE_INDICATORS.map((i) => [i.id, i]));
+  const results = await Promise.all(
+    JUSTICE_SOURCE_FILES.map(async (file) => {
+      try {
+        const res = await fetchData('/data/' + file, { signal: AbortSignal.timeout(15000) });
+        if (!res.ok) return [] as JusticeSourceRow[];
+        return (await res.json()) as JusticeSourceRow[];
+      } catch {
+        return [] as JusticeSourceRow[];
+      }
+    }),
+  );
+  const out: JusticeNormalizedRow[] = [];
+  for (const rows of results) {
+    for (const row of rows) {
+      const meta = row.indicator_id ? byId.get(row.indicator_id) : undefined;
+      if (!meta) continue;
+      if (row.value === '' || row.value === null || row.value === undefined) continue;
+      const num = typeof row.value === 'number' ? row.value : parseFloat(String(row.value));
+      if (!Number.isFinite(num)) continue;
+      const rawLabel = row.raceth_label || row.race_group || '';
+      if (!rawLabel) continue;
+      const slug = raceSlug({ label: rawLabel });
+      if (!CANONICAL_RACE_KEYS.has(slug)) continue;
+      const isRange = typeof row.year === 'string' && /^\d{4}\s*-\s*\d{4}$/.test(row.year.trim());
+      const year = typeof row.year === 'number' ? row.year : parseInt(String(row.year), 10) || 0;
+      out.push({
+        id: meta.id, label: meta.label, unit: meta.unit, source: meta.source,
+        raceKey: slug, value: num, year, isRange,
+      });
+    }
+  }
+  _justiceCache = out;
+  return out;
+}
+
+function getJusticeGaps(
+  rows: JusticeNormalizedRow[],
+  domains: string[],
+  primaryRaceKey: string | null,
+  comparisonRaceKey: string | null,
+): EquityGapItem[] {
+  // All JUSTICE_SAFE_INDICATORS are domain 'criminal_justice' -- a single
+  // guard here instead of a per-indicator domain field, since every entry
+  // shares it.
+  if (!domains.includes('criminal_justice')) return [];
+  if (primaryRaceKey == null || comparisonRaceKey == null) return [];
+  const byIndicator = new Map<
+    string,
+    { label: string; unit: string; source: string; byRace: Map<string, number>; byRaceYear: Map<string, number> }
+  >();
+  for (const r of rows) {
+    if (!byIndicator.has(r.id)) {
+      byIndicator.set(r.id, { label: r.label, unit: r.unit, source: r.source, byRace: new Map(), byRaceYear: new Map() });
+    }
+    const entry = byIndicator.get(r.id)!;
+    const prevYear = entry.byRaceYear.get(r.raceKey) ?? -Infinity;
+    if (r.year >= prevYear) {
+      entry.byRace.set(r.raceKey, r.value);
+      entry.byRaceYear.set(r.raceKey, r.year);
+    }
+  }
+  const results: EquityGapItem[] = [];
+  for (const [id, entry] of byIndicator) {
+    const target = entry.byRace.get(primaryRaceKey);
+    const comparison = entry.byRace.get(comparisonRaceKey);
+    if (target == null || comparison == null || comparison === 0) continue;
+    const rr = target / comparison;
+    // Same tightened bound as getCountyCityGaps(), for the same reason: a
+    // handful of these indicators (jail/prison rate, parole revocation) can
+    // show very large swings for small subpopulations, and this file has no
+    // population-size field to filter on more precisely either.
+    if (rr <= 0 || rr >= 20) continue;
+    const targetYear = entry.byRaceYear.get(primaryRaceKey);
+    const comparisonYear = entry.byRaceYear.get(comparisonRaceKey);
+    const years = [targetYear, comparisonYear].filter(
+      (y): y is number => y != null && Number.isFinite(y) && y > 0,
+    );
+    const yearLabel =
+      years.length === 0
+        ? 'various years'
+        : years.every((y) => y === years[0])
+          ? String(years[0])
+          : `${Math.min(...years)}–${Math.max(...years)}`;
+    results.push({
+      indicator_id: id,
+      label: entry.label,
+      domain: 'criminal_justice',
+      black: target,
+      white: comparison,
+      rate_ratio: rr,
+      unit: entry.unit === 'per_100k' || entry.unit === 'per_100' ? entry.unit : 'percent_0_100',
+      vintage: `${entry.source} ${yearLabel}`,
+      scope: 'statewide',
+    });
+  }
+  return results;
+}
+
 // ============= Component props ================================================
 
 interface GrantBuilderClientProps {
@@ -1805,7 +2039,8 @@ export default function GrantBuilderClient({
       const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
       const homeStatsGaps = homeStats ? getDomainStats(homeStats, domainsToQuery, primaryRaceKey, comparisonRaceKey) : [];
       const canonicalGaps = getCanonicalDomainStats(data, domainsToQuery, primaryRaceKey, comparisonRaceKey);
-      setTopGaps(sortGapsByMagnitude([...homeStatsGaps, ...canonicalGaps]).slice(0, 8));
+      const justiceGaps = getJusticeGaps(await fetchJusticeData(), domainsToQuery, primaryRaceKey, comparisonRaceKey);
+      setTopGaps(sortGapsByMagnitude([...homeStatsGaps, ...canonicalGaps, ...justiceGaps]).slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1867,12 +2102,19 @@ export default function GrantBuilderClient({
         primaryRaceKeyCounty,
         comparisonRaceKeyCounty,
       );
+      const justiceFallbackCounty = getJusticeGaps(
+        await fetchJusticeData(),
+        domainsCounty,
+        primaryRaceKeyCounty,
+        comparisonRaceKeyCounty,
+      );
       setTopGaps(
         sortGapsByMagnitude([
           ...countyGaps,
           ...wiredCountyGaps,
           ...statewideFallbackCounty,
           ...canonicalFallbackCounty,
+          ...justiceFallbackCounty,
         ]).slice(0, 8),
       );
       setQctEligible(null);
@@ -1914,7 +2156,8 @@ export default function GrantBuilderClient({
         : [];
       const homeStatsGapsCity = homeStats ? getDomainStats(homeStats, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity) : [];
       const canonicalGapsCity = getCanonicalDomainStats(data, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity);
-      setTopGaps(sortGapsByMagnitude([...wiredCityGaps, ...homeStatsGapsCity, ...canonicalGapsCity]).slice(0, 8));
+      const justiceGapsCity = getJusticeGaps(await fetchJusticeData(), domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity);
+      setTopGaps(sortGapsByMagnitude([...wiredCityGaps, ...homeStatsGapsCity, ...canonicalGapsCity, ...justiceGapsCity]).slice(0, 8));
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
@@ -1950,7 +2193,13 @@ export default function GrantBuilderClient({
       statewideFallbackPrimary,
       statewideFallbackComparison,
     );
-    setTopGaps(sortGapsByMagnitude([...gaps, ...canonicalFallbackZip]).slice(0, 8));
+    const justiceFallbackZip = getJusticeGaps(
+      await fetchJusticeData(),
+      domainsToQuery,
+      statewideFallbackPrimary,
+      statewideFallbackComparison,
+    );
+    setTopGaps(sortGapsByMagnitude([...gaps, ...canonicalFallbackZip, ...justiceFallbackZip]).slice(0, 8));
 
     // GB-01, GB-02, GW-01: load supplemental ZIP data
     const [allRace, equityGapMap, hp2030Data, healthInsData] = await Promise.all([
