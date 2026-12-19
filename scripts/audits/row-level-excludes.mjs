@@ -77,4 +77,24 @@ export const ROW_LEVEL_EXCLUDES = new Map([
       },
     },
   ],
+  [
+    // 2026-12-19: same cross-indicator contamination pattern as the Social Services entry above,
+    // found systemically across all 8 Workforce indicators (38 rows total) -- see this file's own
+    // ALL_DATA_FILES comment for the full per-indicator detail (which foreign indicator each
+    // measure code traces back to).
+    '/data/geo_indicators_workforce_allrace.json',
+    {
+      excludeRow: (r) => {
+        const id = r.indicator_id ?? '';
+        const m = r.measure ?? '';
+        if (id === 'WF001') return m === 'nUNEMP_ipums';
+        if (id === 'WF002') return m === 'nEMP_ipums';
+        if (id === 'WF003') return m === 'nAge_ipums' || m === 'pAge_ipums';
+        if (id === 'WF004' || id === 'WF008') return m === 'MEDWAGE_CURRdlrs_ipums';
+        if (id === 'WF005') return m === 'pPOV_100_ipums';
+        if (id === 'WF006' || id === 'WF007') return m === 'Nemp_civ_16pls_ipums';
+        return false;
+      },
+    },
+  ],
 ]);
