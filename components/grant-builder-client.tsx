@@ -73,8 +73,16 @@ export interface EquityGapItem {
 // and correctly computed). Sorting by magnitude lets whichever indicator has
 // the largest real disparity surface first, regardless of which function
 // produced it, instead of favoring one source by construction order.
+// Symmetric-around-1.0 magnitude (max(r,1/r)): abs(r-1) is NOT symmetric under r -> 1/r
+// (e.g. abs(0.4-1)=0.6 vs abs(1.8-1)=0.8 would rank a 1.8x gap above an equally-real 2.5x
+// gap in the opposite direction, since 0.4 = 1/2.5), which would silently favor whichever
+// direction the comparison happens to be computed in.
+function gapMagnitude(rateRatio: number): number {
+  return rateRatio >= 1 ? rateRatio : 1 / rateRatio;
+}
+
 function sortGapsByMagnitude(gaps: EquityGapItem[]): EquityGapItem[] {
-  return [...gaps].sort((a, b) => Math.abs(b.rate_ratio - 1) - Math.abs(a.rate_ratio - 1));
+  return [...gaps].sort((a, b) => gapMagnitude(b.rate_ratio) - gapMagnitude(a.rate_ratio));
 }
 
 export interface DomainSummaryItem {
@@ -965,7 +973,7 @@ function getZctaGaps(
     });
   }
   return result
-    .sort((a, b) => Math.abs(b.rate_ratio - 1) - Math.abs(a.rate_ratio - 1))
+    .sort((a, b) => gapMagnitude(b.rate_ratio) - gapMagnitude(a.rate_ratio))
     .slice(0, 8);
 }
 
