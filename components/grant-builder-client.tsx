@@ -3409,7 +3409,7 @@ function GrantClauseGlossary() {
         <p style={{ margin: '0 0 10px', fontSize: '11px', color: '#71767A', lineHeight: 1.5 }}>
           Plain-language explanations of terms you may see in a grant award agreement. This is
           general education, not legal or compliance advice — always read your actual award
-          terms and your state's law, and ask your funder or an attorney about anything
+          terms and your state&apos;s law, and ask your funder or an attorney about anything
           consequential.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
