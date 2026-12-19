@@ -355,6 +355,10 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
   useEffect(() => {
     if (typeof window === 'undefined' || !containerRef.current) return;
     let map: import('maplibre-gl').Map | null = null;
+    // Whether this map instance has a real domain breakdown to show on click (Federal Spending
+    // does; Per-Capita doesn't, since per-capita isn't additive across domains) -- a fixed
+    // capability of which map this is, not something that changes after mount.
+    const hasBreakdown = !!breakdownByFips;
 
     async function init() {
       try {
@@ -432,7 +436,7 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
               name: feat.properties?.NAMELSAD ?? feat.properties?.NAME ?? '',
               value: feat.properties?.spend != null ? Number(feat.properties.spend) : null,
             });
-            map.getCanvas().style.cursor = 'pointer';
+            map.getCanvas().style.cursor = hasBreakdown ? 'pointer' : '';
           });
           map.on('mouseleave', 'bcm-fill', () => {
             if (!map) return;
@@ -441,18 +445,24 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
             setHoveredCounty(null);
             map.getCanvas().style.cursor = '';
           });
-          let selectedFips: string | null = null;
-          map.on('click', 'bcm-fill', e => {
-            if (!map || !e.features?.length) return;
-            const feat = e.features[0];
-            const fips = feat.properties?.FIPS;
-            if (!fips) return;
-            if (selectedFips && selectedFips !== fips)
-              map.setFeatureState({ source: 'bcm-counties', id: selectedFips }, { selected: false });
-            selectedFips = fips;
-            map.setFeatureState({ source: 'bcm-counties', id: fips }, { selected: true });
-            setSelectedCounty({ fips, name: feat.properties?.NAMELSAD ?? feat.properties?.NAME ?? '' });
-          });
+          // Click-to-inspect only makes sense where there's a real domain breakdown to show --
+          // without breakdownByFips (the Per-Capita map), a click would only ever open a panel
+          // saying "not available", which is worse than not offering the interaction at all. See
+          // the matching guards on the hover hint and cursor style below.
+          if (hasBreakdown) {
+            let selectedFips: string | null = null;
+            map.on('click', 'bcm-fill', e => {
+              if (!map || !e.features?.length) return;
+              const feat = e.features[0];
+              const fips = feat.properties?.FIPS;
+              if (!fips) return;
+              if (selectedFips && selectedFips !== fips)
+                map.setFeatureState({ source: 'bcm-counties', id: selectedFips }, { selected: false });
+              selectedFips = fips;
+              map.setFeatureState({ source: 'bcm-counties', id: fips }, { selected: true });
+              setSelectedCounty({ fips, name: feat.properties?.NAMELSAD ?? feat.properties?.NAME ?? '' });
+            });
+          }
 
           applySpending(spendingByFips);
         });
@@ -531,7 +541,9 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
               {fmt(hoveredCounty.value)}
             </span>
           )}
-          <span style={{ fontWeight: 400, marginLeft: '0.4rem', color: '#005EA2' }}>· click for details</span>
+          {breakdownByFips && (
+            <span style={{ fontWeight: 400, marginLeft: '0.4rem', color: '#005EA2' }}>· click for details</span>
+          )}
         </div>
       )}
       {/* Click-to-inspect panel -- persistent until closed or a different county is clicked,
@@ -592,14 +604,10 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
           </div>
           <div style={{ padding: '0.625rem 0.75rem' }}>
             {(() => {
+              // The click handler that sets selectedCounty is only wired up when breakdownByFips
+              // is provided (see hasBreakdown in the map-init effect above), so this panel never
+              // opens on a map without one.
               const breakdown = breakdownByFips?.get(selectedCounty.fips);
-              if (!breakdownByFips) {
-                return (
-                  <p style={{ margin: 0, fontSize: '0.75rem', color: '#71767A' }}>
-                    Domain breakdown isn&apos;t available for this view — see the Federal Spending map above for this county&apos;s domain detail.
-                  </p>
-                );
-              }
               if (!breakdown || breakdown.total === 0) {
                 return (
                   <p style={{ margin: 0, fontSize: '0.75rem', color: '#71767A' }}>
@@ -1053,9 +1061,17 @@ export default function BudgetClient() {
   }, [contracting, yearMin, yearMax, selectedDomains]);
 
   // ── Derived: equity rate ratio trend over all years ─────────────────────────
+  // 2026-12-18: equity_estimates only covers the years the underlying state data actually has
+  // (currently 2015-2024) -- iterating ALL_YEARS (2008-2025) instead padded the chart with 7
+  // years of empty x-axis on either side. Only offer/plot years the data covers.
+  const equityDataYears = useMemo(() => {
+    if (!stateData) return [];
+    return [...new Set(stateData.equity_estimates.map(e => e.fiscal_year))].sort((a, b) => a - b);
+  }, [stateData]);
+
   const equityTrendByYear = useMemo<Record<string, number | string>[]>(() => {
     if (!stateData || focalRace === referenceRace) return [];
-    return ALL_YEARS.filter(y => y >= yearMin && y <= yearMax).map(year => {
+    return equityDataYears.filter(y => y >= yearMin && y <= yearMax).map(year => {
       const row: Record<string, number | string> = { year };
       for (const domainDef of DOMAINS.filter(d => selectedDomains.includes(d.value))) {
         const focalEst = stateData.equity_estimates.find(
@@ -1070,7 +1086,7 @@ export default function BudgetClient() {
       }
       return row;
     });
-  }, [stateData, focalRace, referenceRace, selectedDomains, yearMin, yearMax]);
+  }, [stateData, equityDataYears, focalRace, referenceRace, selectedDomains, yearMin, yearMax]);
 
   // ── Derived: summary stat tiles ──────────────────────────────────────────────
   const stats = useMemo(() => {

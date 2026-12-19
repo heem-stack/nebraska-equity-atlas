@@ -32,4 +32,14 @@ export const ROW_LEVEL_EXCLUDES = new Map([
       },
     },
   ],
+  [
+    // nea_employment_20220725: 3,064 of 4,064 rows here exact-key duplicate
+    // geo_indicators_economics__employment.json's content at every non-county geo level; the
+    // remaining 990 county-level (geo_type '04') rows are genuinely unique (that file has no
+    // county-level rows for this id at all), so only the non-county rows are dropped.
+    '/data/geo_indicators_workforce.json',
+    {
+      excludeRow: (r) => (r.indicator_id ?? '') === 'nea_employment_20220725' && String(r.geo_type) !== '04',
+    },
+  ],
 ]);

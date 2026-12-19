@@ -443,18 +443,15 @@ type FileEntry = {
   geoType?: string;
   domainFn?: (r: RawRow) => string;
   excludeIndicatorIds?: Set<string>;
-  /** 2026-12-19: two sessions independently built the same row-level-exclusion capability under
-   *  different names (dropRowIf here, excludeRow in dedup-audit's cd35286) for the same reason --
-   *  excludeIndicatorIds drops an id ENTIRELY from a file, not enough when only SOME of that id's
-   *  rows duplicate another file (e.g. geo_indicators_workforce.json's nea_employment_20220725
-   *  carries 990 genuinely-unique county-level rows alongside rows that duplicate
-   *  geo_indicators_economics__employment.json's content at every other geo level). Both kept as
-   *  synonyms rather than picking one and reworking the other entry's usage -- return true to
-   *  drop a row, false to keep it; only checked for rows whose id isn't already fully excluded
-   *  above. */
-  dropRowIf?: (r: RawRow) => boolean;
-  /** Synonym for dropRowIf -- see its comment. Kept separate (not merged into one field) so
-   *  neither session's entry needs touching. */
+  /** Row-level sibling of excludeIndicatorIds for the case an id's duplication is PARTIAL, not
+   *  total -- e.g. geo_indicators_workforce.json's nea_employment_20220725 carries 990
+   *  genuinely-unique county-level rows alongside rows that duplicate
+   *  geo_indicators_economics__employment.json's content at every other geo level.
+   *  excludeIndicatorIds can't do a partial exclusion; this can. Return true to drop a row, false
+   *  to keep it; only checked for rows whose id isn't already fully excluded above.
+   *  check-duplicate-data.mjs's extract-wiring.mjs detects this by name (hasExcludeRow) to expect
+   *  a matching entry in scripts/audits/row-level-excludes.mjs -- keep that mirror in sync with
+   *  any predicate here. */
   excludeRow?: (r: RawRow) => boolean;
 };
 
@@ -657,7 +654,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   // bug, two different sessions, converging evidence). That session's independent fix excluded
   // nea_employment_20220725 entirely, which is simpler but loses its 990 genuinely-unique
   // county-level rows (the dedicated file has none at that geo level); kept this version, which
-  // preserves them via dropRowIf.
+  // preserves them via excludeRow.
   // this file carries 4 other real ids that are ALREADY separately, correctly wired via their
   // own dedicated economics files (its nea_working_poor_20221207, the id this file's economics
   // wiring exists for, has no other source and is untouched by any of this):
@@ -674,13 +671,13 @@ const ALL_DATA_FILES: FileEntry[] = [
   //     checked) of geo_indicators_economics__employment.json's content at every non-county geo
   //     level, but the remaining 990 county-level (geo_type '04') rows are genuinely unique --
   //     the dedicated file has no county-level rows for this id at all. excludeIndicatorIds
-  //     can't do a partial exclusion, hence dropRowIf: keep only this id's county-level rows
+  //     can't do a partial exclusion, hence excludeRow: keep only this id's county-level rows
   //     from this file, drop every other level as a confirmed duplicate.
   {
     url: '/data/geo_indicators_workforce.json',
     domain: 'economics',
     excludeIndicatorIds: new Set(['testing', 'nea_wages_15hr_20221122', 'nea_wages_median_20221021', 'nea_occupation_segregation_20220718']),
-    dropRowIf: (r: RawRow) => r.indicator_id === 'nea_employment_20220725' && String(r.geo_type) !== '04',
+    excludeRow: (r: RawRow) => r.indicator_id === 'nea_employment_20220725' && String(r.geo_type) !== '04',
   },
   // Demographics large; fetched only when explicitly requested via domain filter
   { url: '/data/geo_indicators_demographics_part1.json', domain: 'demographics' },
@@ -3535,12 +3532,11 @@ export default function ResultsClient({
               // 2026-12-18: per-entry duplicate-indicator exclusion — see excludeIndicatorIds on
               // geo_indicators_other.json's ALL_DATA_FILES entry above for why.
               .filter(r => !entry.excludeIndicatorIds?.has(r.indicator_id ?? ''))
-              // 2026-12-19: per-row exclusion — two synonymous fields, see FileEntry's comment
-              // above for why both exist. geo_indicators_economics__full_coverage.json's entry
-              // uses excludeRow (its Native American/People of Color rows have no counterpart in
-              // the canonical file, so excludeIndicatorIds alone would have discarded real data);
-              // geo_indicators_workforce.json's entry uses dropRowIf.
-              .filter(r => !entry.dropRowIf?.(r))
+              // 2026-12-19: per-row exclusion — see excludeRow's comment on FileEntry above.
+              // geo_indicators_economics__full_coverage.json's entry uses it because its Native
+              // American/People of Color rows have no counterpart in the canonical file (so
+              // excludeIndicatorIds alone would have discarded real data); geo_indicators_
+              // workforce.json's entry uses it for nea_employment_20220725's unique county rows.
               .filter(r => !entry.excludeRow?.(r))
               // 2026-12-18 (data-source selector): tag every row with the file it came from, so
               // the dedup step below can tell a genuine cross-file collision (two different
