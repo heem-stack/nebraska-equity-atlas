@@ -25,7 +25,10 @@ export const ROW_LEVEL_EXCLUDES = new Map([
       excludeRow: (r) => {
         const id = r.indicator_id ?? '';
         if (id === 'nea_economics_neighborhood_poverty') return r.raceth_label !== 'People of color';
-        if (id === 'nea_economics_poverty' || id === 'nea_economics_school_poverty') {
+        if (id === 'nea_economics_poverty') {
+          return r.raceth_label !== 'Native American' && r.raceth_label !== 'People of color' && r.raceth_label !== 'Asian American';
+        }
+        if (id === 'nea_economics_school_poverty') {
           return r.raceth_label !== 'Native American' && r.raceth_label !== 'People of color';
         }
         return false;
@@ -40,6 +43,17 @@ export const ROW_LEVEL_EXCLUDES = new Map([
     '/data/geo_indicators_workforce.json',
     {
       excludeRow: (r) => (r.indicator_id ?? '') === 'nea_employment_20220725' && String(r.geo_type) !== '04',
+    },
+  ],
+  [
+    // 2026-12-19 (Census-verified): poverty_allrace.json's Asian American poverty rate is
+    // overstated 2-3x vs. ACS 5-Year table B17001D for Nebraska (2022: 21.21% here vs Census's
+    // 10.29%; 2010: 36.54% vs 11.89%) -- White/Black agree exactly between the two files at the
+    // same cells, so this is specific to Asian American, not a general file-accuracy problem.
+    // full_coverage.json's copy (already excluded above for other races) is correct for this one.
+    '/data/geo_indicators_economics__poverty_allrace.json',
+    {
+      excludeRow: (r) => r.indicator_id === 'nea_economics_poverty' && r.raceth_label === 'Asian American',
     },
   ],
 ]);
