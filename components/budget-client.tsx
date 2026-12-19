@@ -419,20 +419,22 @@ function BudgetChoropleth({ spendingByFips, colors: colorsProp, legendTitle }: C
             position: 'absolute',
             top: '0.625rem',
             left: '0.625rem',
+            zIndex: 1,
             display: 'flex',
             alignItems: 'center',
-            gap: '0.3rem',
-            padding: '0.25rem 0.55rem',
-            borderRadius: '3px',
-            border: '1px solid #c9d2dc',
-            backgroundColor: satelliteOn ? '#162E51' : 'rgba(255,255,255,0.93)',
+            gap: '0.375rem',
+            padding: '0.375rem 0.625rem',
+            borderRadius: '4px',
+            border: '2px solid rgba(0,0,0,0.1)',
+            backgroundColor: satelliteOn ? '#162E51' : '#FFFFFF',
             color: satelliteOn ? '#FFFFFF' : '#1B1B1B',
-            fontSize: '0.7rem',
+            fontSize: '0.75rem',
             fontWeight: 600,
             cursor: 'pointer',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.25)',
           }}
         >
-          <svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M1.5 5.5L8 1.5l6.5 4-6.5 4-6.5-4z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
             <path d="M1.5 10.5L8 14.5l6.5-4" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
           </svg>
