@@ -1495,7 +1495,12 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       return { id, label, byKey, rr };
     })
     .filter((r): r is NonNullable<typeof r> => r !== null)
-    .sort((a, b) => Math.abs(b.rr - 1) - Math.abs(a.rr - 1))
+    // Symmetric-around-1.0 magnitude (max(r,1/r)), not abs(r-1): the latter isn't symmetric
+    // under r -> 1/r (e.g. abs(0.4-1)=0.6 vs abs(1.8-1)=0.8 would rank a 1.8x gap above an
+    // equally-real 2.5x gap in the opposite direction, since 0.4 = 1/2.5) and would
+    // systematically under-rank indicators where the focal group's rate is far BELOW the
+    // comparison rate vs. equally-extreme indicators where it's far above.
+    .sort((a, b) => (b.rr >= 1 ? b.rr : 1 / b.rr) - (a.rr >= 1 ? a.rr : 1 / a.rr))
     .slice(0, 8);
 
     if (!rows.length) {

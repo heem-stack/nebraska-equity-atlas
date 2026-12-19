@@ -15,6 +15,7 @@
  */
 
 import type { IndicatorDirection } from './equity-gap';
+import { computePAR } from './equity-gap';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -86,15 +87,6 @@ export function computeRD(rate: number, refRate: number): number {
 }
 
 /**
- * Population Attributable Risk % (Excess Fraction).
- * PAR% = |RR − 1| / RR × 100
- * Represents the proportion of outcomes in the group attributable to the disparity.
- */
-export function computePARpct(rr: number): number {
-  return (Math.abs(rr - 1) / rr) * 100;
-}
-
-/**
  * 95% CI for ln(RR) using standard error of ln(RR).
  * When SE is provided directly (from canonical_estimates), uses it.
  * When n (sample count) is provided, approximates SE via Poisson: SE ≈ sqrt(1/count).
@@ -153,6 +145,10 @@ function pFromZ(z: number): number {
  * @param raceOrder    Canonical race order (default: all 8 canonical groups)
  * @param seByRace     Optional: SE per race from canonical_estimates
  * @param nByRace      Optional: sample count per race
+ * @param populationShareByRace  Optional: each race's share of the total population (0-1),
+ *                     required for genuine Levin's PAR% (see computePAR() in ./equity-gap).
+ *                     When a race has no share on file, its PAR% is omitted (null), never
+ *                     guessed via a different formula under the same label.
  * @param bhQ          BH-FDR q threshold (default 0.05)
  */
 export function computeGroupDisparities(
@@ -161,6 +157,7 @@ export function computeGroupDisparities(
   raceOrder: readonly string[] = ['all', 'white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'],
   seByRace?: Record<string, number>,
   nByRace?: Record<string, number>,
+  populationShareByRace?: Record<string, number | null>,
   bhQ = 0.05,
 ): GroupDisparityResult {
   const refRace = 'all';
@@ -177,7 +174,11 @@ export function computeGroupDisparities(
 
     const rr = computeRR(rate, refRate, direction);
     const rd = computeRD(rate, refRate);
-    const parPct = rr != null ? computePARpct(rr) : null;
+    // computeRR() already direction-adjusts so rr > 1 always means "disadvantaged" — genuine
+    // Levin's PAR% (computePAR) only when a real population share exists for this race; null
+    // otherwise, never a different formula silently standing in under the same "PAR%" label.
+    const share = populationShareByRace?.[race] ?? null;
+    const parPct = rr != null && rr > 1 ? computePAR(rr, share) : null;
 
     const ci = rr != null
       ? computeLnRRCI(

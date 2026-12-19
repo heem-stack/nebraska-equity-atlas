@@ -47,10 +47,17 @@ export const STRENGTH_ADJECTIVE: Record<Exclude<StrengthTier, 'insufficient_data
 /** Given a list of items each carrying a `rate_ratio`, returns the one with
  *  the largest magnitude (distance from parity) — not just the first one —
  *  so strength classification reflects the strongest evidence available
- *  regardless of how the caller's list happened to be ordered. */
+ *  regardless of how the caller's list happened to be ordered.
+ *
+ *  Uses the same symmetric-around-1.0 magnitude as classifyStrength() above
+ *  (`max(r, 1/r)`), not `abs(r - 1)`: the latter is NOT symmetric under
+ *  r -> 1/r (e.g. abs(0.4-1)=0.6 vs abs(1.8-1)=0.8 would wrongly rank a 1.8x
+ *  gap above a 2.5x gap in the opposite direction, 0.4 = 1/2.5), which could
+ *  pick a less-severe gap as "strongest" and understate the narrative. */
 export function strongestRateRatio<T extends { rate_ratio: number }>(items: readonly T[]): T | null {
   if (items.length === 0) return null;
+  const magnitude = (r: number) => (r >= 1 ? r : 1 / r);
   return items.reduce((max, item) =>
-    Math.abs(item.rate_ratio - 1) > Math.abs(max.rate_ratio - 1) ? item : max,
+    magnitude(item.rate_ratio) > magnitude(max.rate_ratio) ? item : max,
   );
 }

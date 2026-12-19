@@ -291,8 +291,13 @@ export default function HomeStats() {
               .map(([, v]) => v)
               .filter(e => e.rr != null && e.rate != null);
             if (!entries.length) return null;
+            // Symmetric-around-1.0 magnitude (max(r,1/r)), matching this panel's own caption
+            // below ("how far its Ratio is from 1.0 in either direction") — abs(r-1) alone
+            // is NOT symmetric under r -> 1/r and would rank a 1.8x gap above an equally-real
+            // 2.5x gap in the opposite direction (0.4 = 1/2.5).
+            const magnitude = (r: number) => (r >= 1 ? r : 1 / r);
             const worst = entries.sort((a, b) =>
-              Math.abs((b.rr ?? 1) - 1) - Math.abs((a.rr ?? 1) - 1)
+              magnitude(b.rr ?? 1) - magnitude(a.rr ?? 1)
             )[0];
             return {
               label: h.label,
@@ -305,7 +310,8 @@ export default function HomeStats() {
             };
           })
           .filter((x): x is NonNullable<typeof x> => x !== null)
-          .sort((a, b) => Math.abs(b.rr - 1) - Math.abs(a.rr - 1));
+          // Same symmetric-magnitude fix as the per-indicator worst-race sort above.
+          .sort((a, b) => (b.rr >= 1 ? b.rr : 1 / b.rr) - (a.rr >= 1 ? a.rr : 1 / a.rr));
 
         if (!worstGaps.length) return null;
 

@@ -4619,6 +4619,7 @@ export default function ResultsClient({
                     <DisparityMetricsTable
                       row={selectedRow}
                       onClose={() => setMapIndicatorId(null)}
+                      populationShareByRace={populationShareByRace}
                     />
                   </div>
                 ) : null;

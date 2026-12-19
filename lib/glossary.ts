@@ -39,7 +39,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'par',
     term: 'PAR% (Population Attributable Risk)',
     definition:
-      "An estimate of how much of a negative outcome's burden could theoretically be reduced if a disadvantaged group's rate matched the reference population's rate. Calculated with Levin's formula: ((RR − 1) / RR) × 100. PAR% is only meaningful when the Rate Ratio is greater than 1 (the focal group's rate exceeds the reference rate); it is mathematically bounded at 100%.",
+      "An estimate of how much of a negative outcome's STATEWIDE burden could theoretically be reduced if a disadvantaged group's rate matched the reference population's rate. Calculated with Levin's formula: p(RR − 1) / [1 + p(RR − 1)] × 100, where p is the group's share of the total population and RR is the (direction-adjusted) Rate Ratio — unlike RR, it depends on how large the group actually is, not just how disparate its rate is. PAR% is only meaningful when the Rate Ratio is greater than 1 (the focal group's rate exceeds the reference rate); it is mathematically bounded at 100%; it is shown only where a real population-share figure exists for that race at that geography level (state, and county/ZCTA via total population by race) — omitted elsewhere rather than estimated.",
     related: ['rr', 'rate-diff', 'par-chart'],
   },
   {

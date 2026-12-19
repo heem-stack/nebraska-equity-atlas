@@ -80,9 +80,12 @@ interface DisparityMetricsTableProps {
   nByRace?: Record<string, number | null>;
   /** The currently selected focal race (raceA) — bolded in the table */
   focalRace?: string;
+  /** Each race's share of the total population (0-1), for genuine Levin's PAR%; omitted
+   *  (not guessed via a different formula) for any race with no share on file. */
+  populationShareByRace?: Record<string, number | null> | null;
 }
 
-export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace = 'black' }: DisparityMetricsTableProps) {
+export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace = 'black', populationShareByRace }: DisparityMetricsTableProps) {
   const direction = getIndicatorDirection(row.indicator_id);
 
   const nByRaceFiltered = useMemo(() => {
@@ -95,8 +98,8 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
   }, [nByRace]);
 
   const { rows: disparityRows, referenceRate } = useMemo(
-    () => computeGroupDisparities(row.groupValues, direction, CANONICAL_RACE_ORDER, undefined, nByRaceFiltered),
-    [row.groupValues, direction, nByRaceFiltered],
+    () => computeGroupDisparities(row.groupValues, direction, CANONICAL_RACE_ORDER, undefined, nByRaceFiltered, populationShareByRace ?? undefined),
+    [row.groupValues, direction, nByRaceFiltered, populationShareByRace],
   );
 
   const hasAnyData = referenceRate != null || disparityRows.some(r => r.rate != null);
