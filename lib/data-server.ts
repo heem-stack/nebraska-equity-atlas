@@ -1,6 +1,6 @@
 // WARNING: This file calls getAllRaceRows() which bundles ~70 MiB of JSON data via static
-// ES module imports in lib/data.ts. Never import from edge-runtime pages
-// (export const runtime = 'edge'). Use lib/data-server-edge.ts for edge routes.
+// ES module imports in lib/data.ts. Never import from a page/component that must stay
+// lightweight. Use lib/data-server-edge.ts there instead.
 import type { IndicatorRow, HomeStats, GeoRow } from './types';
 import { getAllRaceRows, getHomeStats, getGeoCrosswalk } from './data';
 

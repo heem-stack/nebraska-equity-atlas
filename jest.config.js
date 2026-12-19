@@ -2,6 +2,9 @@
 const config = {
   preset: 'ts-jest',
   testEnvironment: 'jest-environment-jsdom',
+  // `output: 'standalone'` (required by @opennextjs/cloudflare) copies package.json into
+  // .next/standalone, which otherwise collides with the root package.json in Jest's haste map.
+  modulePathIgnorePatterns: ['<rootDir>/.next/', '<rootDir>/.open-next/'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },

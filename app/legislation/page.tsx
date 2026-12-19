@@ -24,8 +24,6 @@ import type { Metadata } from 'next';
 // demographics, the county GeoJSON, the county equity index) are all under 55 KB combined and
 // stay server-side; they were never the problem.
 
-export const runtime = 'edge';
-
 export const metadata: Metadata = {
   title: 'Nebraska Racial Equity Legislation Tracker — Nebraska Equity Atlas',
   description:

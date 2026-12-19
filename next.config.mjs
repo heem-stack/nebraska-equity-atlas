@@ -1,10 +1,10 @@
 // @ts-check
-const { setupDevPlatform } = process.env.NODE_ENV === 'development'
-  ? require('@cloudflare/next-on-pages/next-dev')
-  : { setupDevPlatform: async () => {} };
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 
-const fs = require('fs');
-const path = require('path');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Copy MapLibre worker to public/ so it can be served at /maplibre-gl-csp-worker.js
 // MapLibre v2/v3 ships maplibre-gl-csp-worker.js; v4+ ships maplibre-gl-worker.mjs.
@@ -47,6 +47,7 @@ const SECURITY_HEADERS = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   reactStrictMode: true,
   compress: true,
   transpilePackages: ['maplibre-gl'],
@@ -60,5 +61,6 @@ const nextConfig = {
   },
 };
 
-(async () => { await setupDevPlatform(); })();
-module.exports = nextConfig;
+export default nextConfig;
+
+initOpenNextCloudflareForDev();

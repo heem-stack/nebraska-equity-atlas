@@ -1,14 +1,10 @@
 ﻿import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import dynamic from 'next/dynamic';
 import TopicPills from '@/components/topic-pills';
 import { getDomainCatalog } from '@/lib/canonical/domains';
-
-const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
-const HomeStats = dynamic(() => import('@/components/home-stats'), { ssr: false });
-const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
-
-export const runtime = 'edge';
+import ZipSearch from '@/components/zip-search-dynamic';
+import HomeStats from '@/components/home-stats-dynamic';
+import NebraskaMap from '@/components/nebraska-map-dynamic';
 
 // Was a hand-typed "100+" in every description/OG/Twitter/JSON-LD string below -- confirmed
 // stale by a direct breadth audit: the live catalog (home-stats.tsx's own on-page tile, derived

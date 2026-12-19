@@ -1,6 +1,6 @@
-// Edge-safe data access — uses fetch() against /public/data/ assets instead of
+// Lightweight data access — uses fetch() against /public/data/ assets instead of
 // bundling 70 MiB of JSON via static ES module imports (lib/data.ts).
-// Safe to import from pages/components with `export const runtime = 'edge'`.
+// Safe to import from any page/component that must avoid that bundle cost.
 
 type DownloadsMeta = {
   totalRows: number;

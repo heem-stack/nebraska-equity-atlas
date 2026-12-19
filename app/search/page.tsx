@@ -1,15 +1,11 @@
 ﻿import { Suspense } from 'react';
-import dynamic from 'next/dynamic';
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 import { getDomainCatalog } from '@/lib/canonical/domains';
-
-const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
+import NebraskaMap from '@/components/nebraska-map-dynamic';
 
 import type { Metadata } from 'next';
-
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
   title: 'Search Nebraska Equity Data — County, City, ZIP Code & State Level',

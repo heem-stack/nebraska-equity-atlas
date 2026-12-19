@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: '404 — Page Not Found | Nebraska Equity Atlas',
@@ -49,7 +50,7 @@ export default function NotFound() {
       >
         The page you requested could not be found. It may have been moved or removed.
       </p>
-      <a
+      <Link
         href="/"
         style={{
           display: 'inline-block',
@@ -63,7 +64,7 @@ export default function NotFound() {
         }}
       >
         Return to Home
-      </a>
+      </Link>
     </main>
   );
 }

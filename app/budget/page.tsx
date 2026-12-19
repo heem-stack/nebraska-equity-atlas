@@ -4,8 +4,6 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 import type { Metadata } from 'next';
 
-export const runtime = 'edge';
-
 export const metadata: Metadata = {
   title: 'Nebraska Budget & Spending — Federal & State Equity Analysis',
   description:

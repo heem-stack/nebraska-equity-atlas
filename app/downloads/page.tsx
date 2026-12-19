@@ -16,8 +16,6 @@ const indicatorCount = downloadsMeta.indicators.filter(
   (i) => !/^(nea_test|testing)/i.test(i.id)
 ).length;
 
-export const runtime = 'edge';
-
 export const metadata: Metadata = {
   title: 'Download Nebraska Race & Equity Data — Datasets & Data Downloads',
   description:

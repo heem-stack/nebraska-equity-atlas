@@ -1,5 +1,3 @@
-﻿export const runtime = 'edge';
-
 import type { Metadata } from 'next';
 import ResultsClient from '@/components/results-client';
 import Breadcrumb from '@/components/breadcrumb';
@@ -9,10 +7,11 @@ import ReiScoreBadge from '@/components/rei-score-badge';
 
 
 interface Props {
-  searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string; fundingProgram?: string };
+  searchParams: Promise<{ geo?: string; geos?: string; races?: string; domains?: string; geoType?: string; fundingProgram?: string }>;
 }
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const geo = searchParams.geo ?? '';
   const geoName = resolveGeoName(geo, searchParams.geoType);
   const title = geoName
@@ -79,7 +78,8 @@ const resultsBreadcrumbLd = breadcrumbJsonLd([
   { name: 'Results', url: 'https://neequityatlas.com/results' },
 ]);
 
-export default function ResultsPage({ searchParams }: Props) {
+export default async function ResultsPage(props: Props) {
+  const searchParams = await props.searchParams;
   const { geo = '', geos = '', races = '', domains = '', geoType = '', fundingProgram = '' } = searchParams;
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
   const geoName = resolveGeoName(geo, geoType);
