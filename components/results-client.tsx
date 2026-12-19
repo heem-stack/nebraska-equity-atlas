@@ -437,7 +437,21 @@ type ViewMode = 'table' | 'forest';
 
 // ─── Data files ───────────────────────────────────────────────────────────────
 
-type FileEntry = { url: string; domain: string; geoType?: string; domainFn?: (r: RawRow) => string; excludeIndicatorIds?: Set<string> };
+type FileEntry = {
+  url: string;
+  domain: string;
+  geoType?: string;
+  domainFn?: (r: RawRow) => string;
+  excludeIndicatorIds?: Set<string>;
+  /** 2026-12-19 (Downloads-audit triplication regression fix): excludeIndicatorIds drops an id
+   *  ENTIRELY from a file -- not enough when only SOME of that id's rows in this file duplicate
+   *  another file (e.g. geo_indicators_workforce.json's nea_employment_20220725 carries 990
+   *  genuinely-unique county-level rows alongside 3,064 rows that exactly duplicate
+   *  geo_indicators_economics__employment.json's content at every other geo level). Return true
+   *  to drop a row, false to keep it; only checked for rows whose id isn't already fully
+   *  excluded above. */
+  dropRowIf?: (r: RawRow) => boolean;
+};
 
 const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health.json', domain: 'health' },
@@ -547,7 +561,31 @@ const ALL_DATA_FILES: FileEntry[] = [
   { url: '/data/geo_indicators_health_nchs_mortality.json', domain: 'health' },
   { url: '/data/geo_indicators_economics_commute_disability.json', domain: 'economics' },
   // 'testing' excluded -- see geo_indicators_economics__job_growth.json's entry above for why.
-  { url: '/data/geo_indicators_workforce.json', domain: 'economics', excludeIndicatorIds: new Set(['testing']) },
+  // 2026-12-19 (downloads-audit's catalog-rowCount audit, root-caused and exact-key-verified):
+  // this file carries 4 other real ids that are ALREADY separately, correctly wired via their
+  // own dedicated economics files (its nea_working_poor_20221207, the id this file's economics
+  // wiring exists for, has no other source and is untouched by any of this):
+  //   - nea_wages_15hr_20221122, nea_wages_median_20221021, nea_occupation_segregation_20220718:
+  //     exact-duplicate full row sets of geo_indicators_economics__wages_15_hr_min.json,
+  //     ..._wages_median.json, and ..._occupational_segregation.json respectively (confirmed:
+  //     2,628/2,628/1,984 identical rows each) -- live-reproduced triplication for wages_15hr
+  //     specifically (a THIRD near-duplicate file, geo_indicators_economics__wages_$15_hr.json,
+  //     already separately wired under economics, predates this fix and isn't addressed here).
+  //     Dropped entirely from this file via excludeIndicatorIds; the dedicated files remain sole
+  //     source.
+  //   - nea_employment_20220725: NOT a clean duplicate -- 3,064 of its 4,064 rows here are
+  //     exact-key duplicates (geo_type + geo_code_long + year + raceth + measure + value, all
+  //     checked) of geo_indicators_economics__employment.json's content at every non-county geo
+  //     level, but the remaining 990 county-level (geo_type '04') rows are genuinely unique --
+  //     the dedicated file has no county-level rows for this id at all. excludeIndicatorIds
+  //     can't do a partial exclusion, hence dropRowIf: keep only this id's county-level rows
+  //     from this file, drop every other level as a confirmed duplicate.
+  {
+    url: '/data/geo_indicators_workforce.json',
+    domain: 'economics',
+    excludeIndicatorIds: new Set(['testing', 'nea_wages_15hr_20221122', 'nea_wages_median_20221021', 'nea_occupation_segregation_20220718']),
+    dropRowIf: (r: RawRow) => r.indicator_id === 'nea_employment_20220725' && String(r.geo_type) !== '04',
+  },
   // Demographics large; fetched only when explicitly requested via domain filter
   { url: '/data/geo_indicators_demographics_part1.json', domain: 'demographics' },
   { url: '/data/geo_indicators_demographics_part2.json', domain: 'demographics' },
@@ -3345,6 +3383,8 @@ export default function ResultsClient({
               // 2026-12-18: per-entry duplicate-indicator exclusion — see excludeIndicatorIds on
               // geo_indicators_other.json's ALL_DATA_FILES entry above for why.
               .filter(r => !entry.excludeIndicatorIds?.has(r.indicator_id ?? ''))
+              // 2026-12-19: per-row exclusion — see dropRowIf's own comment on FileEntry above.
+              .filter(r => !entry.dropRowIf?.(r))
               // 2026-12-18 (data-source selector): tag every row with the file it came from, so
               // the dedup step below can tell a genuine cross-file collision (two different
               // files disagreeing on a value) apart from a same-file duplicate-key row -- only

@@ -363,6 +363,34 @@ function getRowDomain(file: string, indicatorId: string, row: RawRow | undefined
   if (file === '/data/geo_city_data.json' && row?.domain) {
     return row.domain;
   }
+  // 2026-12-19 (downloads-audit, systematic rowCount audit + exact-key verification): this file
+  // is wired under domainFiles.economics for nea_working_poor_20221207, which has no other
+  // source -- that part is correct and intentional. But it also carries 4 other ids already
+  // separately, correctly wired via their own dedicated economics files, so the generic
+  // fileToDomain[file] fallback below tags every row 'economics' regardless of id, duplicating
+  // (tripling, for wages_15hr) exports of the same real-world data under one indicator_id.
+  if (file === '/data/geo_indicators_workforce.json') {
+    if (indicatorId === 'nea_employment_20220725') {
+      // geo_indicators_economics__employment.json already has every row this file carries for
+      // this id EXCEPT county-level (geo_type '04') -- confirmed by exact key match across all
+      // 4,064 rows (geo_type, geo_code_long, year, raceth, measure, value): all 3,064 non-county
+      // rows here are byte-identical duplicates of the dedicated file's content, while the 990
+      // county-level rows have no counterpart there at all. Only the unique county rows should
+      // come from this file; every other geo level duplicates the dedicated file.
+      return String(row?.geo_type) === '04' ? 'economics' : 'other';
+    }
+    if (['nea_wages_15hr_20221122', 'nea_wages_median_20221021', 'nea_occupation_segregation_20220718'].includes(indicatorId)) {
+      // Confirmed exact duplicates of geo_indicators_economics__wages_15_hr_min.json,
+      // ..._wages_median.json, and ..._occupational_segregation.json respectively (identical row
+      // counts: 2,628/2,628/1,984 each). Live-reproduced triplication for wages_15hr specifically
+      // (a 3rd near-duplicate file, geo_indicators_economics__wages_$15_hr.json, was already
+      // wired under economics before this fix landed -- separate pre-existing issue, not
+      // addressed here, worth a follow-up to delete one of the two near-identical filenames).
+      // Tag to a domain the catalog doesn't list these 3 ids under so the catalog-membership
+      // filter drops this file's copies entirely, leaving the dedicated files as sole source.
+      return 'other';
+    }
+  }
   return fileToDomain[file] ?? 'other';
 }
 
