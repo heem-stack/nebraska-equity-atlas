@@ -373,3 +373,91 @@ further regressions found.
   `excludeRow`-drift check fires correctly (tested by temporarily
   removing the `row-level-excludes.mjs` entry and confirming a hard
   failure, then restoring it).
+
+## Round 3 — answering a source-review session's grouping-key question (2026-12-19)
+
+Asked whether `indicator_id` is a safe grouping key for a Results-page
+redesign (collapsing year into a per-indicator trend chart). Two new
+tools, both committed:
+
+- `scripts/audits/label-collision-scan.mjs` — finds indicator_ids that
+  are completely different strings (no shared `metricKey()` prefix) but
+  carry the same human-readable label. `duplicate-scan-live.mjs`'s
+  identity key structurally can't catch this class, since it only
+  compares ids that already look related.
+- `scripts/audits/scale-jump-scan.mjs` — for each (id, geo, race,
+  measure) time series, flags a >20x (or <1/20x) year-over-year jump, a
+  signature of two units/scales or two uncaptured dimensions sharing one
+  series.
+
+**Found and fixed 2 more true duplicates** this turned up (same pattern
+as Part 2, same fix):
+- `nea_working_poor_20221207` (`geo_indicators_workforce.json`) ==
+  `nea_economics_working_poor` (`geo_indicators_economics__full_
+  coverage.json`) — 1,629/1,629 rows byte-for-byte identical, both
+  labeled "Working Poor," ids sharing no substring. Excluded from
+  `full_coverage.json`.
+- `geo_indicators_education_crdc_allrace.json` (175 rows, 25 dotted
+  `education.*` ids, always exactly 7 state-level rows per id) is a
+  100% duplicate of `geo_indicators_education_allrace_v2.json`'s own
+  state-level subset of the same 25 bare ids (24/25 ids match exactly;
+  the 25th, `school_arrest`, matches 6 of 7 rows — the 7th, NHPI, is a
+  raw `"[object Object]"` in the CRDC file, a serialization bug on that
+  side, not real data to preserve). Removed the file's wiring entry
+  entirely. **Also taught `dup-lib.mjs`'s `raceKey()` the app's real
+  `RACE_ALIASES` table** (not just lowercasing) while investigating this
+  — the scanner missed the match at first because the two files spell
+  the same race "Hispanic" vs "Latino," which the real render path
+  already treats as identical.
+
+**Found, not fixed — flagged for the redesign and for whoever owns
+education-domain rendering**: `geo_indicators_education_allrace_v2.json`
+mislabels its own race codes for every one of these 25 CRDC-sourced
+indicators — confirmed its `raceth` code `04` is labeled "Other" and
+`07` is labeled "People of color," where the actual CRDC codebook (and
+`education_crdc_allrace.json`'s own correct labels, before removal) has
+`04`=Asian and `07`=Multiracial. Removing the CRDC file's correct copy
+does not fix this; v2.json's own labels stay wrong. Directly relevant to
+a race-pivoted Disparity table: pivoting these ids by race would attach
+the wrong race name to a correct number.
+
+**Answering the three questions directly** (full reasoning and more
+examples relayed to the requesting session):
+1. `indicator_id` is NOT fully safe alone — confirmed one more label-
+   drift case beyond the ones already fixed (the 2 above), via a
+   systematic scan, not just the one example given. 43 labels across
+   the wired dataset map to 2+ distinct ids; most are legitimate (a
+   `nea_*` id duplicated across a catch-all and a dedicated file, a
+   `WF00N`/`SS00N` code alongside a semantic id for the same ACS
+   concept at a different geography) rather than new bugs, but the two
+   above were real and are now fixed.
+2. Yes — grouping by `indicator_id` alone, ignoring year, exposes the
+   SAME "extra uncaptured dimension" problem already found and
+   documented for `wages_median.json`/`wages_15_hr_min.json`/
+   `employment.json` (Round 2 above), and at least one new instance:
+   `geo_indicators_housing.json`'s `nea_housing_burden_20230113` carries
+   `rentown01` (renter/owner) and `houseburd01` (burden-severity tier)
+   fields that aren't in any key this audit builds either — multiple
+   real, differently-scaled values share one (id, geo, year, race) cell
+   today, picked arbitrarily by row order. A trend chart built by
+   grouping on `indicator_id` alone would silently zigzag between these
+   sub-population slices per year, not show a real trend. Also:
+   `geo_indicators_education_kidscount.json`'s `kidscount_103` has a
+   literal constant placeholder row (`value: 100`, every year) sharing
+   every field with its real population-count row, no distinguishing
+   field at all — a same-file, no-extra-dimension conflict distinct
+   from the "real but uncaptured dimension" pattern.
+3. Beyond the 2 fixed above and the v2.json race-mislabeling: this
+   audit's scope was cross-file duplicates, not single-file dimension
+   loss, so the `kidscount_*`/`rentown01`/`houseburd01`-style issues were
+   never in scope to fix, only to flag. `scale-jump-scan.mjs --json
+   out.json` lists every affected `indicator_id` (64 found, led by the
+   already-known economics cases) for anyone who wants the full list
+   before deciding a grouping key.
+
+### Verification (round 3)
+
+- `npx tsc --noEmit` — clean.
+- `npx jest` — 7 suites / 19 tests, all pass.
+- `CF_PAGES=1 npx next build` — succeeds.
+- `npm run check-duplicates` — passes (591 clusters, within baselines).

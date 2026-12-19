@@ -48,14 +48,73 @@ export function geoTypeKey(row) {
   return row.geo_type ?? row.geography_level ?? 'notype';
 }
 
+// --- mirrors components/results-client.tsx's RACE_ALIASES -- keep in sync.
+// Without this, two files using synonymous-but-differently-spelled labels
+// for the same race ("Hispanic" vs "Latino", confirmed live between
+// geo_indicators_education_crdc_allrace.json and geo_indicators_education_
+// allrace_v2.json) never collide in the identity key even though the real
+// render path treats them as identical -- a false negative, not a false
+// positive, and the harder kind to notice since nothing LOOKS wrong.
+const RACE_ALIASES = {
+  'black, non-hispanic': 'black', 'black alone': 'black', 'black or african american': 'black',
+  'african american': 'black', 'black/african american': 'black', 'black alone, not hispanic': 'black',
+  'white, non-hispanic': 'white', 'white alone': 'white', 'white alone, not hispanic': 'white',
+  'white, not hispanic': 'white', 'non-hispanic white': 'white', 'white alone, non-hispanic': 'white',
+  'hispanic or latino': 'hispanic', 'hispanic, all races': 'hispanic', 'hispanic': 'hispanic',
+  'latinx': 'hispanic', 'latino': 'hispanic', 'latina': 'hispanic', 'latin american': 'hispanic',
+  'american indian and alaska native': 'aian', 'aian alone': 'aian', 'american indian': 'aian',
+  'american indian/alaska native': 'aian', 'american indian / alaska native': 'aian',
+  'native american': 'aian', 'alaska native': 'aian',
+  'american indian/alaska native alone': 'aian', 'american indian / alaska native alone': 'aian',
+  'aian alone, not hispanic': 'aian',
+  'hispanic (any race)': 'hispanic', 'hispanic or latino (any race)': 'hispanic', 'hispanic/latino': 'hispanic',
+  'asian alone': 'asian', 'asian or pacific islander': 'asian', 'asian american': 'asian',
+  'asian alone, not hispanic': 'asian', 'asian and pacific islander': 'asian', 'asian nh': 'asian',
+  'asian non-hispanic': 'asian',
+  'native hawaiian and other pacific islander': 'nhpi', 'nhpi alone': 'nhpi', 'pacific islander': 'nhpi',
+  'native hawaiian': 'nhpi', 'native hawaiian or pacific islander': 'nhpi', 'native hawaiian/pacific islander': 'nhpi',
+  'native hawaiian / pacific islander': 'nhpi', 'native hawaiian / pacific islander alone': 'nhpi',
+  'nhpi alone, not hispanic': 'nhpi', 'nhpi nh': 'nhpi', 'nhpi non-hispanic': 'nhpi',
+  'two or more races': 'multiracial', 'multiracial': 'multiracial', 'multi': 'multiracial',
+  'mixed/other': 'multiracial', 'two or more': 'multiracial', 'multiple races': 'multiracial',
+  'two or more races, not hispanic': 'multiracial', 'other/two+ races': 'multiracial',
+  'multiracial nh': 'multiracial', 'multiracial, non-hispanic': 'multiracial', 'multiracial non-hispanic': 'multiracial',
+  'aian nh': 'aian', 'aian non-hispanic': 'aian', 'american indian non-hispanic': 'aian',
+  'american indian or alaskan native, non-hispanic': 'aian', 'american indian or alaska native, non-hispanic': 'aian',
+  'asian, non-hispanic': 'asian',
+  'total / all races': 'all', 'total/all races': 'all',
+  'native': 'aian', 'native_american': 'aian', 'pacific_islander': 'nhpi',
+  'ne_state_avg': 'all', 'total': 'all', 'tot': 'all', 'grand total': 'all', 'all races': 'all',
+  'all groups': 'all', 'overall total': 'all', 'overall': 'all', 'all students': 'all',
+  'as': 'asian', 'bl': 'black', 'wh': 'white', 'hi': 'hispanic', 'am': 'aian',
+  'two_or_more': 'multiracial', 'black_nh': 'black',
+  'people of color': 'people_of_color',
+  'nebraska average': 'all', 'ne average': 'all', 'ne state average': 'all', 'state average': 'all',
+  'nebraska': 'all',
+  'white/non-hispanic': 'white', 'white non-hispanic': 'white', 'white (non-hispanic)': 'white',
+  'white alone, not hispanic or latino': 'white',
+  'nhpi': 'nhpi', 'aian': 'aian',
+  'poc': 'people_of_color',
+  'black or african american alone, not hispanic or latino': 'black',
+  'american indian and alaska native alone, not hispanic or latino': 'aian',
+  'asian alone, not hispanic or latino': 'asian',
+  'native hawaiian and other pacific islander alone, not hispanic or latino': 'nhpi',
+  'two or more races, not hispanic or latino': 'multiracial',
+  'other/multiracial': 'multiracial', 'white_nh': 'white',
+  'unknown/not reported': 'other', 'some other race alone': 'other',
+  'asian + pacific islander': 'asian', 'asian + nhpi': 'asian',
+};
+
 // Race identity: raceth_label/race_group are both human-readable strings
 // across every file inspected (even files that ALSO carry a numeric
-// raceth code alongside raceth_label) -- normalizing case/whitespace on
-// the label is far more reliable than trying to cross-walk numeric race
-// codes between files that may use different code systems.
+// raceth code alongside raceth_label) -- normalizing through the same
+// alias table the real render path uses is far more reliable than either
+// a bare lowercase compare or trying to cross-walk numeric race codes
+// between files that may use different code systems.
 export function raceKey(row) {
   const label = row.raceth_label ?? row.race_group ?? row.raceth ?? 'norace';
-  return String(label).trim().toLowerCase();
+  const lower = String(label).trim().toLowerCase();
+  return RACE_ALIASES[lower] ?? lower;
 }
 
 // Extra real dimensions found on some nea_* IPUMS-derived files that are NOT
