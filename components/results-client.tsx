@@ -1783,14 +1783,96 @@ function normalizeMeasureForKey(measure: string | undefined): string {
 
 /** 2026-12-19 (measure-variant labeling): ~194 of 787 indicator_ids carry 2+ distinct `measure`
  *  values under one generic display label (e.g. School Poverty's pct_highpov_primschls vs
- *  pct_highpov_allschls -- 4 poverty tiers x 4 school levels, 16 real sub-metrics). Hand-curating
- *  all 194 isn't feasible, so this is a generic humanizer: expand the handful of known
- *  abbreviation families seen in this codebase's measure codes, then fall back to plain
- *  underscore-to-space + title-case for anything else -- always MORE distinguishing than the bare
- *  code, even when not perfectly worded, and never silently merges or averages the values
- *  themselves (that stays a data-pipeline decision, not a display one). */
+ *  pct_highpov_allschls -- 4 poverty tiers x 4 school levels, 16 real sub-metrics; or the IPUMS
+ *  trackC family's pPOV_150_25TO64_ipums -- poverty threshold x age bracket). Hand-curating all
+ *  194 isn't feasible, so this expands two identified, confidently-decodable code families
+ *  (verified against the live data and the pipeline's own Census/IPUMS variable naming
+ *  convention, not guessed), then falls back to plain underscore-to-space + title-case for
+ *  anything else -- always MORE distinguishing than the bare code, even when not perfectly
+ *  worded, and never silently merges or averages the values themselves (that stays a
+ *  data-pipeline decision, not a display one).
+ *
+ *  2026-12-19 (user-reported, corrected): the first version of both families silently failed to
+ *  expand ANY underscore-adjacent token (e.g. "highpov_primschls" stayed "Highpov Primschls", not
+ *  "High-Poverty Primary Schools") -- `_` is itself a `\w` character in JS regex, so `\b` never
+ *  matches right next to one. Every boundary check below uses `(?:^|_)...(?:_|$)` instead, tested
+ *  against all 60 live IPUMS measure codes and the School Poverty family before shipping. */
 function humanizeMeasure(measure: string | undefined): string {
   if (!measure) return 'Overall';
+
+  // Family 1: IPUMS trackC codes (confirmed via the live data, e.g. pPOV_100_ipums = 0.1234 for
+  // "All" races -- a genuine 0-1 proportion, not a guess). Standard Census/IPUMS naming: a p/n
+  // prefix (percent/number), a core concept token, an optional 100/150/200 poverty-line
+  // threshold (federal poverty level, a standard convention), an optional age bracket, and an
+  // _ipums source suffix.
+  if (/_ipums$/i.test(measure)) {
+    let s = measure.replace(/_ipums$/i, '');
+    // NMALL's leading N is part of the concept name, not a generic "number of" prefix -- check
+    // the un-stripped string first or the strip below would eat it.
+    if (/^p?NMALL$/i.test(s)) return 'Total Population';
+    const isCount = /^n/.test(s);
+    const hasAvgPrefix = /^avg/i.test(s);
+    s = s.replace(/^avg/i, '').replace(/^[pn]_?/i, '');
+    const isCurrDollars = /CURRdlrs/i.test(measure);
+    s = s.replace(/_CURRdlrs$/i, '');
+    const CONCEPTS: [RegExp, string][] = [
+      [/OF_FT_WRKS_BLWPOV/i, 'Full-Time Workers Below Poverty'],
+      [/WRKPOV/i, 'Working Poor'],
+      [/^POV/i, 'Poverty'],
+      [/EMP_CIV_16PLS/i, 'Employment (Civilian, 16+)'],
+      [/^EMP$/i, 'Employment'],
+      [/UNEMP/i, 'Unemployment'],
+      [/HHOWN/i, 'Homeownership'],
+      [/^BURD/i, 'Housing Cost Burden'],
+      [/DSCNYUTS/i, 'Disconnected Youth'],
+      [/VEHICHH_ZERO/i, 'Households With No Vehicle'],
+      [/WAGE15DLRSPLS/i, 'Wages 15 Dollars Plus Per Hour'],
+      [/EduAttain/i, 'Educational Attainment'],
+      [/MEDWAGE/i, 'Median Wage'],
+      [/HHINC/i, 'Household Income'],
+      [/MED_?AGE/i, 'Median Age'],
+      [/^AGE$/i, 'Age'],
+      [/TRANTIME/i, 'Commute Time'],
+    ];
+    const ernincgroMatch = s.match(/ernincgro(\d+)th/i);
+    if (ernincgroMatch) return `Earnings Growth (${ernincgroMatch[1]}th percentile)`;
+    let matched = false;
+    for (const [re, label] of CONCEPTS) {
+      if (re.test(s)) { s = s.replace(re, label); matched = true; break; }
+    }
+    if (!matched) return (isCount ? '# ' : '') + s.replace(/_/g, ' ').trim();
+    // Percentile marker (HHINC_20 = 20th-percentile household income, HHINC_95 = 95th) -- scoped
+    // to Household Income specifically, since a bare 2-digit number elsewhere is ambiguous.
+    const pctileMatch = /Household Income/.test(s) ? s.match(/(?:^|_)(\d{1,2})(?:_|$)/) : null;
+    let pctile = '';
+    if (pctileMatch) {
+      pctile = ` (${pctileMatch[1]}th percentile)`;
+      s = s.slice(0, pctileMatch.index) + (pctileMatch[0].startsWith('_') && pctileMatch[0].endsWith('_') ? '_' : '') + s.slice((pctileMatch.index ?? 0) + pctileMatch[0].length);
+    }
+    // Poverty-line threshold: 100/150/200 right after the concept token, a standard FPL
+    // (Federal Poverty Level) multiple convention, not a guess -- confirmed these three exact
+    // values are the only ones present across all 60 IPUMS measures in this dataset.
+    const thresholdMatch = s.match(/(?:^|_)(100|150|200)(?:_|$)/);
+    let threshold = '';
+    if (thresholdMatch) {
+      threshold = ` (${thresholdMatch[1]}% FPL)`;
+      s = s.slice(0, thresholdMatch.index) + (thresholdMatch[0].startsWith('_') && thresholdMatch[0].endsWith('_') ? '_' : '') + s.slice((thresholdMatch.index ?? 0) + thresholdMatch[0].length);
+    }
+    // Age bracket: LT5 (under 5), NtoM (a range), NPLS (N or older) -- unambiguous structural
+    // patterns, not a lookup guess.
+    let ageBracket = '';
+    const ltMatch = s.match(/(?:^|_)LT(\d+)(?:_|$)/i);
+    const rangeMatch = s.match(/(?:^|_)(\d+)[Tt][Oo](\d+)(?:_|$)/);
+    const plsMatch = s.match(/(?:^|_)(\d+)PLS(?:_|$)/i);
+    if (ltMatch) { ageBracket = `, Under ${ltMatch[1]}`; s = s.replace(ltMatch[0], ''); }
+    else if (rangeMatch) { ageBracket = `, Ages ${rangeMatch[1]}-${rangeMatch[2]}`; s = s.replace(rangeMatch[0], ''); }
+    else if (plsMatch) { ageBracket = `, ${plsMatch[1]}+`; s = s.replace(plsMatch[0], ''); }
+    const prefix = hasAvgPrefix ? 'Average ' : '';
+    const dollarsTag = isCurrDollars ? ' (Current Dollars)' : '';
+    return `${prefix}${s.replace(/_/g, ' ').trim()}${pctile}${threshold}${ageBracket}${dollarsTag}`;
+  }
+
+  // Family 2: School Poverty-style pct_<tier>_<schoollevel> codes.
   const POVERTY_TIERS: Record<string, string> = {
     lowpov: 'Low-Poverty', midlowpov: 'Mid-Low-Poverty', midhighpov: 'Mid-High-Poverty', highpov: 'High-Poverty',
   };
@@ -1798,9 +1880,16 @@ function humanizeMeasure(measure: string | undefined): string {
     allschls: 'All Schools', primschls: 'Primary Schools', midschls: 'Middle Schools', highschls: 'High Schools',
   };
   let s = measure.replace(/^pct_/, '');
-  for (const [k, v] of Object.entries(POVERTY_TIERS)) s = s.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
-  for (const [k, v] of Object.entries(SCHOOL_LEVELS)) s = s.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
+  for (const [k, v] of Object.entries(POVERTY_TIERS)) {
+    s = s.replace(new RegExp(`(?:^|_)${k}(?:_|$)`, 'gi'), m => (m.startsWith('_') ? '_' : '') + v + (m.endsWith('_') ? '_' : ''));
+  }
+  for (const [k, v] of Object.entries(SCHOOL_LEVELS)) {
+    s = s.replace(new RegExp(`(?:^|_)${k}(?:_|$)`, 'gi'), m => (m.startsWith('_') ? '_' : '') + v + (m.endsWith('_') ? '_' : ''));
+  }
   if (/[A-Z-]/.test(s)) return s.replace(/_/g, ' ').trim();
+
+  // Family 3 (fallback): generic underscore-to-space + title-case for anything not in a known
+  // family -- already human-readable codes (e.g. "Algebra1 Enrollment") pass through unaffected.
   return s
     .split(/[_\s]+/)
     .filter(Boolean)
