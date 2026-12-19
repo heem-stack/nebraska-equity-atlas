@@ -549,3 +549,154 @@ session suggested.
   coverage.json` now contributes 0 live rows for `nea_economics_
   business_ownership` while `geo_indicators_other.json` still has all
   939.
+
+## Round 5 — full scale-jump triage: 6 more dedups, 4 canonical-slice picks (2026-12-19)
+
+Asked to triage all 61 `scale-jump-scan.mjs` hits and, per request, fix
+every one that's the already-known real-but-unread-dimension pattern
+(not just diagnose it). Built `scripts/audits/triage-scale-jumps.mjs`
+(committed): for each flagged id, finds every field beyond the 10 base
+ones and checks whether including them in the key eliminates every
+same-cell collision in the live data. Full output and reasoning per id
+below; `housing_burden`/`housing_precarity`/all 10 `kidscount_*` ids were
+already routed to pipeline-audit by the source-review session and are
+not re-litigated here.
+
+### 6 more cross-file duplicates found and fixed (same pattern as Working Poor/Business Ownership)
+
+The triage surfaced a systemic version of the Working Poor bug: several
+`geo_indicators_economics__full_coverage.json` ids are flattened
+duplicates of a `geo_indicators_other.json` id with a *similar but not
+identical* label (not caught by the earlier literal label-collision scan)
+and, where the other.json copy has one, a real extra dimension this
+file's copy lacks entirely. Each confirmed by a full multiset comparison
+(every distinct (year, race, geo, measure) cell, 0 disagreements, 0
+coverage gaps either direction) before fixing:
+
+| full_coverage.json id (label) | geo_indicators_other.json id (label) | cells checked |
+|---|---|---|
+| `nea_economics_unemployment` ("Unemployment") | `nea_unemployment_20230110` ("Unemployment Rate") | 362 |
+| `nea_economics_workforce` ("Workforce") | `nea_workforce_20220729` ("Workforce Age Distribution") | 112 |
+| `nea_economics_disconnected_youth` ("Disconnected Youth") | `nea_disconnected_youth_20230120` ("Disconnected Youth Rate") | 308 |
+| `nea_economics_job_and_gdp_growth` | `nea_job_and_gdp_growth_20230104` | 48 |
+| `nea_economics_job_and_wage_growth` | `nea_job_and_wage_growth_20230316` | 36 |
+| `nea_economics_future_ready_jobs` | `nea_future_ready_jobs_20230814` | 54 |
+
+With these 6 (plus the already-fixed `working_poor`/`business_ownership`
+and the `poverty`/`school_poverty`/`neighborhood_poverty` partial
+exceptions), `full_coverage.json`'s original 14 ids are now **fully**
+accounted for — every one is either a confirmed duplicate of a canonical
+file, or (poverty's 3 ids) partially kept for races the canonical file
+lacks. All 6 excluded via `full_coverage.json`'s `excludeIndicatorIds`.
+
+### 4 canonical-slice picks (the "pick one slice" half of the request)
+
+For 4 ids on `geo_indicators_other.json` that carry a real `pov_escat01`
+(poverty-status band: 0/1/2) or `firm_type01` (firm type: 0/1/2)
+dimension, confirmed code `0` means "all" (not one band) two ways before
+picking it as the live value — not just because it looked first in the
+file:
+1. Its rate sits between the `1` and `2` rates as a plausible
+   population-weighted blend every time, and for `nea_unemployment_
+   20230110` the overall value (7.55% for Black/2022) also matches real
+   BLS unemployment for that group/year.
+2. Where a paired count measure exists, `0`'s count equals `1`'s + `2`'s
+   exactly: `nea_car_access_20230113` 2022/Black: 2,554,206 ==
+   1,830,986 + 723,220; `nea_business_ownership_20230111` 2012/US/Black:
+   13.7189 == 0.5793 + 13.1395 (4 decimal places).
+
+| id | dimension(s) pinned to "all" |
+|---|---|
+| `nea_business_ownership_20230111` | `firm_type01` = `0` |
+| `nea_unemployment_20230110` | `pov_escat01` = `0` AND `ed_acs03` = `0` |
+| `nea_disconnected_youth_20230120` | `pov_escat01` = `0` |
+| `nea_car_access_20230113` | `pov_escat01` = `0` |
+
+`nea_disconnected_youth_20230120`'s counts don't sum quite as exactly
+(within ~13%, not exact) — noted in the code comment as the one id here
+with residual uncertainty, picked because its rate is still plausible
+and strictly better than the pre-fix arbitrary pick, not claimed as
+fully proven like the other three.
+
+Implemented as a new `excludeRow` on `geo_indicators_other.json`'s
+`ALL_DATA_FILES` entry (its first). `RawRow`'s type gained `pov_escat01`/
+`ed_acs03`/`firm_type01` as optional fields so the predicate type-checks.
+Mirrored in `row-level-excludes.mjs` as usual.
+
+### NOT fixed — no "all" slice exists in the data at all
+
+Re-confirmed, not re-decided: `nea_wages_median_20221021`/`nea_wages_
+15hr_20221122` (`agecat01` only has codes 3/4/5, never 0/all) and
+`nea_employment_20220725` (`emp_meas01` only has 1-4, no 0, and unlike
+`firm_type01` its categories don't cleanly sum to any one of themselves)
+stay as Round 2 left them: deduped, not forced into a guessed slice.
+`nea_workforce_20220729`/`nea_economics_workforce` has the same
+`agecat01`-has-no-0 problem — deduped (above) but not slice-picked.
+
+### Confirmed genuine pipeline/ETL defects (not a dedup/wiring issue) — new findings, flagged only
+
+- **`nea_occupation_segregation_20220718`** (`geo_indicators_economics__
+  occupational_segregation.json`) — already known from Round 2: up to 23
+  values per cell, zero extra fields anywhere in the file. True data
+  loss (an occupation/SOC-code breakdown never captured).
+- **`nea_urban_heating_20250925` / `nea_toxic_flood_risk`**
+  (`geo_indicators_environmental_health.json`, already excluded from
+  `geo_indicators_other.json`'s wiring, so not live-duplicated — this is
+  about the file that DOES render) — real multi-category fields
+  (`UHI_Band`: 4 heat-island intensity bands; `ur20`: urban/rural/area
+  code; `at_flood_risk`: 0/1/2) but none has an "all" code — `at_flood_
+  risk`'s `0` specifically means "not at risk," so picking it would show
+  the wrong population's value, not a total. No safe slice to pick.
+- **`nea_economics_quarterly_earnings_qwi`** (`geo_city_data.json`) —
+  exactly 2 rows per cell, identical on every field including source,
+  differing only in value by a non-round ~10.2x (55,369.8 vs 5,411.75 for
+  Bellevue/White/2024) — a genuine unexplained conflict, not a dimension
+  issue (no extra field exists to split them).
+- **`nea_demographics_disability_sped_2425`** (`geo_indicators_
+  demographics_part1.json`) — a geocoding bug, not a dimension-collapse
+  one: every school-district row shares the literal placeholder
+  `geo_code_long: "0001"` regardless of which real district it is (e.g.
+  "04 County, NE" and "06 County, NE" both show `"0001"`), so ~2,900
+  cells collide purely because the district identity field was never
+  populated. Needs the real district FIPS/NCES codes restored at the
+  source.
+- **`nea_test`** (`geo_indicators_other.json`) — contradicts the file's
+  own prior-session comment ("104 genuine NE statewide rows ... no
+  duplicate anywhere else"); it now has 738 rows and a genuine internal
+  conflict (two values, e.g. 0.733 vs 0.0248, under the identical key,
+  no distinguishing field). The "no duplicate" claim was checked against
+  other files, not against itself — still true cross-file, false
+  internally.
+- **`nea_school_discipline_20250206`** ("Policing in Schools"),
+  **`nea_chronic_absenteeism_20250806`**, **`nea_educational_attainment_
+  20230217`** (all `geo_indicators_education.json`) — 14-37 values per
+  cell, zero extra fields in the file. Clearly a dropped detailed-
+  category breakdown each (discipline-incident type; absence-day
+  bucket; education-attainment level), but with no field anywhere to
+  recover which value is which.
+- **`nea_broadband_access`** (`geo_indicators_civic.json`) — only 12
+  rows total, but 2 values per cell (99.56 vs 0.04) with the same
+  `measure: "internet_any"` and no distinguishing field — too small a
+  file to be confident this is the same class of bug as the others above
+  rather than a one-off data-entry error, but either way not fixable
+  from the JSON alone.
+
+All of the above are genuine ETL-level defects (not duplicate-files
+problems) and are being left for pipeline-audit, consistent with how
+`housing_burden`/`housing_precarity`/the `kidscount_*` family were
+already routed.
+
+### Verification (round 5)
+
+- `npx tsc --noEmit` — clean (after adding `pov_escat01`/`ed_acs03`/
+  `firm_type01` to `RawRow`'s type).
+- `npx jest` — 7 suites / 19 tests, all pass.
+- `npx next lint` — same pre-existing warnings only (2 unrelated files),
+  nothing new.
+- `CF_PAGES=1 npx next build` — succeeds.
+- `npm run check-duplicates` — passes (591 clusters, within baselines).
+- Directly verified the live (post-exclusion) row set: all 4 canonical-
+  slice ids now show exactly 1 row per (year, race, geo, measure) cell
+  (confirmed by rebuilding each one's cell-count map from the live rows
+  and checking the max is 1, not >1); all 6 newly-excluded ids now
+  contribute 0 live rows from `full_coverage.json`.

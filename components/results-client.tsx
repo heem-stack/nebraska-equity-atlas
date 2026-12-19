@@ -368,6 +368,13 @@ type RawRow = {
   // indicator/indicator_label/indicator_name, so adding it to mapRaw()'s fallback chain can't
   // shadow or conflict with them, same as the indicator_label fix before it.
   label?: string;
+  // 2026-12-19 (duplicate-data audit, scale-jump triage): real sub-population dimensions on
+  // several nea_*_ipums-derived files (geo_indicators_other.json, wages/employment/business-
+  // revenue files) that this app otherwise never reads -- declared here only so the canonical-
+  // slice excludeRow predicates below can type-check against them.
+  pov_escat01?: string;
+  ed_acs03?: string;
+  firm_type01?: string;
 };
 
 /** IndicatorRow extended with fields we capture from RawRow */
@@ -482,7 +489,34 @@ const ALL_DATA_FILES: FileEntry[] = [
   // nea_neighborhood_poverty_20230105 above. nea_test is NOT excluded: it's a real, standalone,
   // uncatalogued indicator (Nativity and Ancestry, 104 genuine NE statewide rows) with no
   // duplicate anywhere else -- confirmed and added to downloads_meta.json's catalog instead.
-  { url: '/data/geo_indicators_other.json', domain: 'other', excludeIndicatorIds: new Set(['nea_neighborhood_poverty_20230105', 'nea_air_pollution_20230309', 'nea_eliminate_rent_burden_20221027', 'nea_homeownership_20230207', 'nea_lead_exposure_20251209', 'nea_life_expectancy_20221216', 'nea_toxic_flood_risk', 'nea_urban_heating_20250925', 'nea_tree_canopy_20250730']) },
+  // 2026-12-19 (duplicate-data audit, scale-jump triage): excludeRow below picks ONE canonical
+  // slice for 4 ids whose rows carry a real `pov_escat01`/`firm_type01` dimension this app never
+  // reads -- without it, every cell silently rendered whichever of 2-3 legitimate-but-different
+  // sub-population values happened to load first, not a real total. Confirmed `pov_escat01`/
+  // `firm_type01` code '0' means "all" (not one poverty/firm-type band) by two independent
+  // checks per id, not just a guess: (1) its rate sits between the '1' and '2' rates as a
+  // plausible population-weighted blend every time (e.g. nea_unemployment_20230110 2022 Black:
+  // 7.55% overall vs 16.3% below-poverty / 4.34% above-poverty -- 7.55% also matches real BLS
+  // Black unemployment for 2022), and (2) where a count measure exists alongside the rate, '0'
+  // == '1' + '2' exactly (nea_car_access_20230113 2022 Black: 2,554,206 == 1,830,986 + 723,220;
+  // nea_business_ownership_20230111 2012 US Black: 13.7189 == 0.5793 + 13.1395 to 4 decimals).
+  // nea_disconnected_youth_20230120's counts don't sum quite as exactly (within ~13% of the
+  // identity, not exact) but its rate still sits plausibly between the other two, so '0' is still
+  // the best available single value -- noted as the one id here with residual uncertainty, not
+  // claimed as fully proven. NOT applied to nea_wages_median_20221021/nea_wages_15hr_20221122/
+  // nea_employment_20220725/nea_workforce_20220729/nea_occupation_segregation_20220718: their
+  // own age/labor-force-measure dimensions have no "all" code at all (agecat01 only has 3/4/5,
+  // emp_meas01 only 1-4, no 0), so there is no single defensible slice to pick for those --
+  // left flagged, not guessed.
+  { url: '/data/geo_indicators_other.json', domain: 'other',
+    excludeIndicatorIds: new Set(['nea_neighborhood_poverty_20230105', 'nea_air_pollution_20230309', 'nea_eliminate_rent_burden_20221027', 'nea_homeownership_20230207', 'nea_lead_exposure_20251209', 'nea_life_expectancy_20221216', 'nea_toxic_flood_risk', 'nea_urban_heating_20250925', 'nea_tree_canopy_20250730']),
+    excludeRow: (r: RawRow) => {
+      const id = r.indicator_id ?? '';
+      if (id === 'nea_business_ownership_20230111') return r.firm_type01 !== '0';
+      if (id === 'nea_unemployment_20230110') return r.pov_escat01 !== '0' || r.ed_acs03 !== '0';
+      if (id === 'nea_disconnected_youth_20230120' || id === 'nea_car_access_20230113') return r.pov_escat01 !== '0';
+      return false;
+    } },
   { url: '/data/geo_indicators_economics__employment.json', domain: 'economics' },
   // 2026-12-18 (duplicate-data audit): nea_wages_median_20221021 here is byte-for-byte
   // duplicated (all 2,628 rows, confirmed via a full cross-file identity-key sweep of every
@@ -642,8 +676,21 @@ const ALL_DATA_FILES: FileEntry[] = [
   // (nonemployer firms) -- confirmed 0 == 1 + 2 to 4 decimal places for every cell checked, so
   // "0" is a real total, not a 3rd independent estimate. Kept on geo_indicators_other.json
   // (the file with the real dimension); excluded here.
+  // 2026-12-19 (duplicate-data audit, scale-jump triage): 6 more full-coverage.json ids found the
+  // same way (same label family, a geo_indicators_other.json copy with real pov_escat01/ed_acs03/
+  // edtrainreq dimensions vs this file's flattened copy under a nea_economics_* id) -- each
+  // confirmed a 100% value match against its geo_indicators_other.json counterpart (0
+  // disagreements, 0 coverage gaps, full multiset comparison): nea_economics_unemployment ==
+  // nea_unemployment_20230110 (362 cells), nea_economics_workforce == nea_workforce_20220729
+  // (112 cells), nea_economics_disconnected_youth == nea_disconnected_youth_20230120 (308
+  // cells), nea_economics_job_and_gdp_growth == nea_job_and_gdp_growth_20230104 (48 cells, no
+  // extra dimension on either side -- a plain duplicate), nea_economics_job_and_wage_growth ==
+  // nea_job_and_wage_growth_20230316 (36 cells, plain duplicate), nea_economics_future_ready_jobs
+  // == nea_future_ready_jobs_20230814 (54 cells, `edtrainreq` dimension on both sides). All 6
+  // kept on geo_indicators_other.json; excluded here. This empties nea_economics_poverty's and
+  // nea_economics_school_poverty's exceptions above as this file's only remaining live content.
   { url: '/data/geo_indicators_economics__full_coverage.json', domain: 'economics',
-    excludeIndicatorIds: new Set(['nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income', 'nea_economics_working_poor', 'nea_economics_business_ownership']),
+    excludeIndicatorIds: new Set(['nea_economics_income_growth', 'nea_economics_income_inequality', 'nea_economics_racial_equity_in_income', 'nea_economics_working_poor', 'nea_economics_business_ownership', 'nea_economics_unemployment', 'nea_economics_workforce', 'nea_economics_disconnected_youth', 'nea_economics_job_and_gdp_growth', 'nea_economics_job_and_wage_growth', 'nea_economics_future_ready_jobs']),
     excludeRow: (r: RawRow) => {
       const id = r.indicator_id ?? '';
       if (id === 'nea_economics_neighborhood_poverty') return r.raceth_label !== 'People of color';

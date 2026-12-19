@@ -56,4 +56,16 @@ export const ROW_LEVEL_EXCLUDES = new Map([
       excludeRow: (r) => r.indicator_id === 'nea_economics_poverty' && r.raceth_label === 'Asian American',
     },
   ],
+  [
+    '/data/geo_indicators_other.json',
+    {
+      excludeRow: (r) => {
+        const id = r.indicator_id ?? '';
+        if (id === 'nea_business_ownership_20230111') return r.firm_type01 !== '0';
+        if (id === 'nea_unemployment_20230110') return r.pov_escat01 !== '0' || r.ed_acs03 !== '0';
+        if (id === 'nea_disconnected_youth_20230120' || id === 'nea_car_access_20230113') return r.pov_escat01 !== '0';
+        return false;
+      },
+    },
+  ],
 ]);
