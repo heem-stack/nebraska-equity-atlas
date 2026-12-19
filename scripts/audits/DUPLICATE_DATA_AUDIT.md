@@ -700,3 +700,61 @@ already routed.
   (confirmed by rebuilding each one's cell-count map from the live rows
   and checking the max is 1, not >1); all 6 newly-excluded ids now
   contribute 0 live rows from `full_coverage.json`.
+
+## Round 6 — cross-indicator data contamination in Social Services (2026-12-19)
+
+Routed from source-review live-testing their new measure-variant
+grouping: `geo_indicators_social_services_allrace.json`'s `SS002`
+("Child Poverty Rate by Race") had rows under two measures, `"SS002"`
+(the normal self-named placeholder every other row in this file uses)
+and an unexplained `"phipov_acsglyt"`. Asked to root-cause whether the
+two measures are the same value stored twice, or genuinely different
+measures needing a real label.
+
+**Neither — it's cross-indicator data contamination**, confirmed by
+exact value match against the real source, not guessed. Checking the
+whole file (not just SS002) for the same multi-measure shape found 4 of
+its 5 wired ids affected, 25 rows total, all confined to Asian American/
+Pacific Islander (small-sample races) at a handful of geos, each row
+keeping the ORIGINAL measure code from whatever indicator it actually
+leaked from -- the tell that exposed it:
+
+| Contaminated id (its real label) | Leaked rows | Leaked measure | Confirmed source (exact value match) |
+|---|---|---|---|
+| `SS001` "Poverty Rate by Race" | 4 | `pPOV_100_ipums` | `geo_indicators_economics__full_coverage.json`'s `nea_economics_poverty`, Asian American |
+| `SS002` "Child Poverty Rate by Race" | 8 | `phipov_acsglyt` | `geo_indicators_other.json`'s `nea_neighborhood_poverty_20230105` ("Neighborhood Poverty" -- a genuinely different concept: % of children in a high-poverty *neighborhood*, not the child poverty rate itself) |
+| `SS003` "SNAP Participation Rate by Race" | 4 | `pPOV_100_ipums` | Same 4 rows as `SS001`, byte-for-byte |
+| `SS005` "Housing Instability (Renter Share) by Race" | 5 | `race_p_hrnt` | `geo_indicators_housing.json`'s `nea_housing_precarity_20250606` ("Housing precarity" -- already flagged to pipeline-audit as its own unexplained issue) |
+| `SS006` "Disability Rate by Race" | 4 | `pPOV_100_ipums` | Same 4 rows as `SS001`/`SS003` again |
+
+The same 4 poverty-rate rows (1980 Nebraska 0.1743, 1980 Douglas 0.129,
+2000 Lancaster 0.0828, 2022 Sarpy 0.0356) leaked into THREE unrelated
+indicators (`SS001`, `SS003`, `SS006`) verbatim -- a SNAP-participation
+or disability indicator showing a poverty-rate number under its own
+label and domain tag is not a mislabeling question needing a real name
+for an unfamiliar code, it's simply wrong data for that indicator.
+
+**Not touched**: `SS006` also has 99 rows with no `measure` field at all
+(a different schema entirely -- `geography_level`/`geography_id`/
+`denominator` instead of `geo_type`/`GEO_NAME`/`geo_code_long`) --
+confirmed these are real ACS 2019-2023 disability-rate-by-county data
+(plausible 0-4% values, real denominators, zero overlap with `SS006`'s
+own `"SS006"`-measure rows), just a schema variant, not contamination.
+Left wired.
+
+**Fix**: new `excludeRow` on `geo_indicators_social_services_allrace.
+json`'s wiring entry, keyed by indicator_id -> its one contaminated
+measure code, dropping exactly those 25 rows. Mirrored in `row-level-
+excludes.mjs`.
+
+### Verification (round 6)
+
+- `npx tsc --noEmit` — clean.
+- `npx jest` — 7 suites / 19 tests, all pass.
+- `npx next lint` — same pre-existing warnings only, nothing new.
+- `CF_PAGES=1 npx next build` — succeeds.
+- `npm run check-duplicates` — passes (591 clusters, within baselines).
+- Directly verified the live (post-exclusion) row set: all 5 ids now
+  show only their own real measure (`SS006` also keeps its legitimate
+  undefined-measure schema variant); 32,142 live rows where there were
+  32,167 (exactly the 25 contaminated rows gone).

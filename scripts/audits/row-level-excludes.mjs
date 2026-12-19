@@ -68,4 +68,13 @@ export const ROW_LEVEL_EXCLUDES = new Map([
       },
     },
   ],
+  [
+    '/data/geo_indicators_social_services_allrace.json',
+    {
+      excludeRow: (r) => {
+        const contaminated = { SS001: 'pPOV_100_ipums', SS002: 'phipov_acsglyt', SS003: 'pPOV_100_ipums', SS005: 'race_p_hrnt', SS006: 'pPOV_100_ipums' };
+        return r.measure === contaminated[r.indicator_id ?? ''];
+      },
+    },
+  ],
 ]);

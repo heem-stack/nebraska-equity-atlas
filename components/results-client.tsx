@@ -858,7 +858,37 @@ const ALL_DATA_FILES: FileEntry[] = [
   // same coverage as allrace_v2's) and excluding allrace_v2.json's DEM002 instead (see its own
   // entry below) fixes the bare-code bug without introducing a unit-mismatch regression.
   { url: '/data/geo_indicators_demographics_canonical.json', domain: 'demographics', excludeIndicatorIds: new Set(['DEM001', 'DEM003', 'DEM004', 'DEM005']) },
-  { url: '/data/geo_indicators_social_services_allrace.json', domain: 'social_services' },
+  // 2026-12-19 (duplicate-data audit, routed from source-review's live-testing of the new
+  // measure-variant grouping): this file has 20 rows of genuine CROSS-INDICATOR CONTAMINATION,
+  // not a dedup/label issue -- confirmed by exact value match against each row's real source,
+  // not guessed. All confined to Asian American/Pacific Islander (small-sample races) at a
+  // handful of geos, each row keeping its ORIGINAL measure code from the source it leaked from
+  // (the tell that exposed it -- every other row in this file uses the bare id, e.g. "SS001", as
+  // its own measure):
+  //  - SS001 "Poverty Rate by Race" / SS003 "SNAP Participation Rate by Race" / SS006
+  //    "Disability Rate by Race": the SAME 4 rows (measure "pPOV_100_ipums"; 1980 Nebraska
+  //    0.1743, 1980 Douglas 0.129, 2000 Lancaster 0.0828, 2022 Sarpy 0.0356) leaked into all 3
+  //    ids verbatim -- confirmed exact matches to geo_indicators_economics__full_coverage.json's
+  //    nea_economics_poverty (Asian American, same measure). A SNAP-participation or disability
+  //    indicator showing a poverty-rate number under its own label is not a relabeling question,
+  //    it's wrong data.
+  //  - SS002 "Child Poverty Rate by Race": 8 rows (measure "phipov_acsglyt") confirmed exact
+  //    matches to geo_indicators_other.json's nea_neighborhood_poverty_20230105 (Neighborhood
+  //    Poverty, a genuinely different concept -- % of children in a high-poverty neighborhood,
+  //    not the child poverty rate itself).
+  //  - SS005 "Housing Instability (Renter Share) by Race": 5 rows (measure "race_p_hrnt")
+  //    confirmed exact matches to geo_indicators_housing.json's nea_housing_precarity_20250606
+  //    ("Housing precarity" -- a different, already-flagged-to-pipeline-audit indicator).
+  // Not excluded: SS006 also has 99 rows with NO measure field at all (a different schema --
+  // geography_level/geography_id/denominator instead of geo_type/GEO_NAME/geo_code_long) --
+  // these are real ACS 2019-2023 disability-rate-by-county data (plausible 0-4% values, real
+  // denominators, no overlap with SS006's own "SS006"-measure rows), just a schema variant, not
+  // contamination -- left wired.
+  { url: '/data/geo_indicators_social_services_allrace.json', domain: 'social_services',
+    excludeRow: (r: RawRow) => {
+      const contaminated: Record<string, string> = { SS001: 'pPOV_100_ipums', SS002: 'phipov_acsglyt', SS003: 'pPOV_100_ipums', SS005: 'race_p_hrnt', SS006: 'pPOV_100_ipums' };
+      return r.measure === contaminated[r.indicator_id ?? ''];
+    } },
   // 2026-12-18 (duplicate-data audit): justice.arrest_given_stop/arrests/jail/search_rate (18
   // of this file's 23 rows) are byte-for-byte duplicates of geo_indicators_criminal_justice_
   // allrace.json's same 4 ids (same state-level-only coverage, same values for every year/race)
