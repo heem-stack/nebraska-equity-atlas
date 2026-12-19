@@ -2378,22 +2378,43 @@ function ResultsTable({
   // year into the group key here too, so each (indicator, measure) pair is one row showing its
   // most recent year's figures, with every year's rateRatio preserved in `history` for an
   // expandable trend (reusing MetricTrend, the exact same component/visual language the Disparity
-  // Metrics panel already uses for this). Measure stays IN the key -- a single indicator_id can
-  // carry genuinely distinct measures (e.g. School Poverty's low/mid/high-poverty x primary/
-  // middle/high-school breakdown, 16 real sub-metrics) that must never be averaged together or
-  // silently merged into one number.
-  type MainGroup = { key: string; latest: PivotRow; history: PivotRow[] };
+  // Metrics panel already uses for this).
+  //
+  // Measure gets a SECOND grouping pass, same reasoning and pattern as DisparityMetricsPanel's own
+  // variants: an indicator_id can carry genuinely distinct measures (School Poverty's low/mid/
+  // high-poverty x primary/middle/high-school breakdown, 16 real sub-metrics) that must never be
+  // averaged together or silently merged into one number -- but they also must never sit as
+  // unexplained duplicate top-level rows just because they share a display label. The worst
+  // (most extreme |ln RR|) measure leads the collapsed row; the rest are one expand away.
+  type MeasureVariant = { key: string; measureLabel: string; latest: PivotRow; history: PivotRow[] };
+  type MainGroup = { key: string; variants: MeasureVariant[]; latest: PivotRow; history: PivotRow[] };
   const groupedRows: MainGroup[] = useMemo(() => {
-    const groups = new Map<string, PivotRow[]>();
+    const measureGroups = new Map<string, PivotRow[]>();
     for (const r of visible) {
       const k = `${metricKey(r.indicator_id)}|||${normalizeMeasureForKey(r.measure)}|||${r.domain}`;
-      const arr = groups.get(k);
-      if (arr) arr.push(r); else groups.set(k, [r]);
+      const arr = measureGroups.get(k);
+      if (arr) arr.push(r); else measureGroups.set(k, [r]);
+    }
+    const byIndicator = new Map<string, MeasureVariant[]>();
+    for (const [key, candidates] of measureGroups) {
+      const history = candidates.slice().sort((a, b) => a.year - b.year);
+      const latest = history[history.length - 1];
+      const indicatorKey = `${metricKey(latest.indicator_id)}|||${latest.domain}`;
+      const variant: MeasureVariant = { key, measureLabel: humanizeMeasure(latest.measure), latest, history };
+      const arr = byIndicator.get(indicatorKey);
+      if (arr) arr.push(variant); else byIndicator.set(indicatorKey, [variant]);
     }
     const out: MainGroup[] = [];
-    for (const [key, candidates] of groups) {
-      const history = candidates.slice().sort((a, b) => a.year - b.year);
-      out.push({ key, latest: history[history.length - 1], history });
+    for (const [key, variants] of byIndicator) {
+      variants.sort((a, b) => {
+        const ar = a.latest.rateRatio, br = b.latest.rateRatio;
+        if (ar == null && br == null) return 0;
+        if (ar == null) return 1;
+        if (br == null) return -1;
+        return Math.abs(Math.log(br)) - Math.abs(Math.log(ar));
+      });
+      const lead = variants[0];
+      out.push({ key, variants, latest: lead.latest, history: lead.history });
     }
     return out;
   }, [visible]);
@@ -2430,6 +2451,10 @@ function ResultsTable({
   }, [groupedRows, sortKey, sortDir]);
 
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  // 2026-12-19: separate expand state for "show this indicator's N measure-variants" -- see
+  // MainGroup's comment above. Independent of expandedKey, which still controls the lead
+  // variant's own year trend once it's visible.
+  const [expandedVariantsKey, setExpandedVariantsKey] = useState<string | null>(null);
 
   const Th = ({
     k,
@@ -2549,6 +2574,34 @@ function ResultsTable({
                     {history.length} yrs
                   </button>
                 )}
+                {/* 2026-12-19: this indicator is really N distinct, never-averaged sub-measures
+                    (see MainGroup's comment above) -- the row's own columns show only the worst
+                    (lead) variant; expanding reveals every other measure with its own real
+                    numbers, not a hidden duplicate. */}
+                {group.variants.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={e => { e.stopPropagation(); setExpandedVariantsKey(expandedVariantsKey === group.key ? null : group.key); }}
+                    aria-expanded={expandedVariantsKey === group.key}
+                    style={{
+                      marginTop: '0.25rem',
+                      marginLeft: '0.25rem',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.25rem',
+                      padding: '0.0625rem 0.375rem',
+                      border: '1px solid #8B4789',
+                      borderRadius: '99px',
+                      backgroundColor: expandedVariantsKey === group.key ? '#8B4789' : '#F5E6F3',
+                      color: expandedVariantsKey === group.key ? '#FFFFFF' : '#8B4789',
+                      fontSize: '0.6875rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {group.variants.length} measures
+                  </button>
+                )}
                 {/* 2026-12-18 (data-source selector): only renders when this indicator's data
                     genuinely comes from 2+ disagreeing source files (see altSources on PivotRow).
                     Switching it updates sourcePreferences, which the allGeoRows useMemo resolves
@@ -2666,6 +2719,43 @@ function ResultsTable({
                       .filter(h => h.rateRatio != null)
                       .map(h => ({ row: { year: h.year }, rr: h.rateRatio as number }))}
                   />
+                </td>
+              </tr>
+            )}
+            {expandedVariantsKey === group.key && (
+              <tr style={{ borderBottom: '1px solid #DFE1E2' }}>
+                <td colSpan={7 + activeRaces.length} style={{ padding: '0.5rem 1rem 0.75rem', backgroundColor: '#FBF7FA' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#565C65', marginBottom: '0.375rem' }}>
+                    {row.displayLabel} is {group.variants.length} distinct measures — shown separately because each is a genuinely different number (e.g. a different poverty tier or school level), never averaged into one.
+                  </div>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
+                    <tbody>
+                      {group.variants.map(v => (
+                        <tr key={v.key} style={{ borderBottom: '1px solid #EAEAEA' }}>
+                          <td style={{ padding: '0.25rem 0.5rem 0.25rem 0', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                            {v.measureLabel}
+                            {v.history.length > 1 && (
+                              <span style={{ color: '#71767A', fontWeight: 400 }}> ({v.history.length} yrs, latest {v.latest.year})</span>
+                            )}
+                          </td>
+                          {activeRaces.map(race => (
+                            <td key={race} style={{ padding: '0.25rem 0.5rem', textAlign: 'right', color: RACE_COLORS[race] ?? '#1b1b1b' }}>
+                              {v.latest.groupSuppressed[race]
+                                ? '—†'
+                                : v.latest.groupValues[race] != null
+                                ? formatValueWithUnit(v.latest.groupValues[race] as number, inferUnit(v.latest.measure, v.latest.indicator_id))
+                                : '—'}
+                            </td>
+                          ))}
+                          <td style={{ padding: '0.25rem 0.5rem', textAlign: 'right' }}>
+                            {v.latest.rateRatio != null ? (
+                              <EquityBadge ratio={v.latest.rateRatio} gapTier={v.latest.gapTier} />
+                            ) : '—'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </td>
               </tr>
             )}
