@@ -1,12 +1,12 @@
 {
-  "totalRows": 666519,
-  "totalIndicators": 619,
+  "totalRows": 668578,
+  "totalIndicators": 623,
   "totalDomains": 18,
   "domainBreakdown": {
     "zcta": 243805,
     "economics": 100064,
     "education": 26358,
-    "housing": 10732,
+    "housing": 12791,
     "demographics": 171517,
     "social_justice": 449,
     "health": 14274,
@@ -6655,6 +6655,42 @@
       "vintage": "2022",
       "source": "census_acs5_2022",
       "rowCount": 115
+    },
+    {
+      "id": "acs5_2023_b25014_overcrowded_pct",
+      "domain": "housing",
+      "name": "Overcrowded Housing (>1 Occupant per Room)",
+      "description": "Share of occupied housing units with more than 1.00 occupants per room (state + county, by race)",
+      "vintage": "ACS 5-Year 2019–2023",
+      "source": "U.S. Census Bureau ACS (Table B25014)",
+      "rowCount": 846
+    },
+    {
+      "id": "acs5_2023_b25077_median_home_value_county",
+      "domain": "housing",
+      "name": "Median Home Value (County)",
+      "description": "Median value of owner-occupied housing units, by race, for all 93 Nebraska counties",
+      "vintage": "ACS 5-Year 2019–2023",
+      "source": "U.S. Census Bureau ACS (Table B25077)",
+      "rowCount": 837
+    },
+    {
+      "id": "acs5_2023_b25002_vacancy_rate",
+      "domain": "housing",
+      "name": "Housing Vacancy Rate",
+      "description": "Share of total housing units that are vacant (state + county; Census publishes no race breakdown for this table)",
+      "vintage": "ACS 5-Year 2019–2023",
+      "source": "U.S. Census Bureau ACS (Table B25002)",
+      "rowCount": 94
+    },
+    {
+      "id": "acs5_2023_b25024_units_in_structure",
+      "domain": "housing",
+      "name": "Housing Units by Structure Type",
+      "description": "Share of housing units that are single-family, multifamily (5+ units), or mobile home/other (state + county; Census publishes no race breakdown for this table)",
+      "vintage": "ACS 5-Year 2019–2023",
+      "source": "U.S. Census Bureau ACS (Table B25024)",
+      "rowCount": 282
     }
   ],
   "domainFiles": {
@@ -6749,7 +6785,8 @@
       "/data/geo_indicators_staging_housing.json",
       "/data/pipeline_staging/fork3_neighborhood_city_rows.json",
       "/data/geo_city_data.json",
-      "/data/geo_indicators_staging_economic.json"
+      "/data/geo_indicators_staging_economic.json",
+      "/data/geo_indicators_housing_census_gaps.json"
     ],
     "zcta": [
       "/data/geo_indicators_zcta.json",
