@@ -42,3 +42,32 @@ describe('loadCountyShardRows (Douglas County)', () => {
     await expect(loadCountyShardRows('31999')).resolves.toBeDefined();
   });
 });
+
+describe('loadCountyShardRows: no stale or unreliable estimate (live-test D-07, Howard County AIAN income $4,318)', () => {
+  const HOWARD = path.join(process.cwd(), 'public/data/geo_shards/county/31093.json');
+  beforeAll(() => {
+    const body = JSON.parse(fs.readFileSync(HOWARD, 'utf8'));
+    (global as unknown as { fetch: unknown }).fetch = jest.fn(async () => ({ ok: true, status: 200, json: async () => body }));
+  });
+
+  it('does not fall back to an older year when the newest year of that group is suppressed', async () => {
+    const rows = await loadCountyShardRows('31093');
+    const aianIncome = rows.find((r) => r.indicator_id === 'acs_median_household_income' && r.race_group === 'aian');
+    expect(aianIncome).toBeUndefined(); // 2013-2024 suppressed; the only published rows are 2011-2012 (value 4,318, margin 59,223)
+    expect(JSON.stringify(rows)).not.toContain('4318');
+  });
+
+  it('every race group of an indicator comes from the same (newest published) year', async () => {
+    const rows = await loadCountyShardRows('31093');
+    const byInd = new Map<string, Set<number>>();
+    for (const r of rows) byInd.set(r.indicator_id, (byInd.get(r.indicator_id) ?? new Set()).add(Number(r.year)));
+    for (const [, years] of byInd) expect(years.size).toBe(1);
+  });
+
+  it('carries the margin of error so buildCanMap can apply the CV > 0.40 rule', async () => {
+    const rows = await loadCountyShardRows('31093');
+    const white = rows.find((r) => r.indicator_id === 'acs_median_household_income' && r.race_group === 'white');
+    expect(white).toBeDefined();
+    expect((white as unknown as { moe?: number }).moe).toBeGreaterThan(0);
+  });
+});

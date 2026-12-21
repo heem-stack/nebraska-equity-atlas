@@ -1,0 +1,174 @@
+/**
+ * Live re-test fixes for /cna (Release 1, commit 94c0359):
+ *  - geography: a statewide option, and the page says plainly what is and is not geography-specific
+ *  - logic-model auto-fill scopes the statewide ratio to Nebraska and is not cut off
+ *  - every control has an accessible name; the step buttons are tabs
+ *  - HP2030 targets are formatted by unit
+ */
+import React from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { act } from 'react-dom/test-utils';
+import CNAClient, { type CNAPageProps, type HomeStats } from '../components/cna-client';
+import homeStatsJson from '../public/data/home_stats.json';
+import hp2030Json from '../public/data/hp2030_benchmarks.json';
+import geoJson from '../public/data/geo_crosswalk.json';
+import domainsMetaJson from '../public/data/domains_meta.json';
+import supplementJson from '../public/data/cna_hp2030_statewide_supplement.json';
+import fs from 'fs';
+import path from 'path';
+
+(global as unknown as { React: typeof React }).React = React;
+(global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const REGISTRY_DOC = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'indicator_registry.json'), 'utf8'));
+beforeAll(() => {
+  (global as unknown as { fetch: unknown }).fetch = async (url: string) => {
+    if (String(url).includes('indicator_registry')) return { ok: true, status: 200, json: async () => REGISTRY_DOC };
+    return { ok: false, status: 404, json: async () => { throw new Error('404'); } };
+  };
+});
+
+const GEO = (geoJson as unknown as CNAPageProps['geoOptions']).filter((g) => g.geography_type === 'county' || g.geography_type === 'place');
+const PROPS: CNAPageProps = {
+  homeStats: homeStatsJson as unknown as HomeStats,
+  hp2030: hp2030Json as unknown as CNAPageProps['hp2030'],
+  geoOptions: GEO,
+  domainsMeta: domainsMetaJson as unknown as CNAPageProps['domainsMeta'],
+  statewideSupplement: supplementJson as unknown as CNAPageProps['statewideSupplement'],
+};
+
+let container: HTMLElement;
+let root: Root;
+async function mount() {
+  container = document.createElement('div');
+  document.body.appendChild(container);
+  root = createRoot(container);
+  await act(async () => { root.render(<CNAClient {...PROPS} />); });
+  await act(async () => { await Promise.resolve(); });
+}
+afterEach(() => { act(() => root.unmount()); container.remove(); });
+
+function setValue(el: Element, value: string, proto: object) {
+  const setter = Object.getOwnPropertyDescriptor(proto, 'value')!.set!;
+  setter.call(el, value);
+  el.dispatchEvent(new Event(proto === HTMLSelectElement.prototype ? 'change' : 'input', { bubbles: true }));
+}
+const buttonLike = (re: RegExp) => Array.from(container.querySelectorAll('button')).find((b) => re.test(b.textContent ?? '')) as HTMLButtonElement;
+
+function accessibleName(el: Element): string {
+  const aria = el.getAttribute('aria-label');
+  if (aria) return aria.trim();
+  const by = el.getAttribute('aria-labelledby');
+  if (by) return by.split(/\s+/).map((id) => container.querySelector(`[id="${id}"]`)?.textContent ?? '').join(' ').trim();
+  const id = el.getAttribute('id');
+  if (id) {
+    const l = container.querySelector(`label[for="${id}"]`);
+    if (l) return (l.textContent ?? '').trim();
+  }
+  return (el.closest('label')?.textContent ?? '').trim();
+}
+
+async function fillSetup(geoId?: string) {
+  const geo = geoId ?? GEO.find((g) => g.geography_type === 'county')!.geography_id;
+  await act(async () => {
+    setValue(container.querySelector('input[placeholder^="e.g., Douglas"]')!, 'Test Org', HTMLInputElement.prototype);
+    setValue(container.querySelector('select:not([disabled])')!, geo, HTMLSelectElement.prototype);
+  });
+}
+async function toStep(re: RegExp) {
+  await act(async () => { buttonLike(re).click(); });
+  await act(async () => { await Promise.resolve(); });
+}
+async function scorePoverty() {
+  const sliders = Array.from(container.querySelectorAll('input[type="range"]')) as HTMLInputElement[];
+  await act(async () => {
+    setValue(sliders[0], '9', HTMLInputElement.prototype);
+  });
+  const sliders2 = Array.from(container.querySelectorAll('input[type="range"]')) as HTMLInputElement[];
+  await act(async () => { setValue(sliders2[1], '10', HTMLInputElement.prototype); });
+}
+
+describe('/cna live re-test fixes', () => {
+  it('(7) offers a statewide geography and says what is statewide-only', async () => {
+    await mount();
+    const select = container.querySelector('select:not([disabled])') as HTMLSelectElement;
+    const opts = Array.from(select.options).map((o) => o.textContent ?? '');
+    expect(opts).toContain('Nebraska (statewide)');
+    const text = container.textContent ?? '';
+    expect(text).toMatch(/statewide/i);
+    expect(text).toMatch(/ZIP/);
+    // choosing the statewide option is enough to continue
+    await fillSetup('nebraska_statewide');
+    expect(buttonLike(/Next: Prioritize/).disabled).toBe(false);
+  });
+
+  it('(8) auto-fill scopes the statewide ratio to Nebraska and is not cut off', async () => {
+    await mount();
+    await fillSetup();
+    await toStep(/Next: Prioritize/);
+    await scorePoverty();
+    await toStep(/Next: PEARL|Continue to PEARL|PEARL/);
+    await toStep(/Next: Logic Model/);
+    const problem = (Array.from(container.querySelectorAll('textarea')) as HTMLTextAreaElement[])[0].value;
+    expect(problem).toMatch(/Nebraska statewide/);
+    expect(problem).toMatch(/not a .* measurement/);
+    expect(problem).not.toMatch(/…\s*$/);
+    expect(problem.length).toBeGreaterThan(200);
+    expect(problem).toMatch(/[.)\]]$/);
+    // the box is tall enough to show the whole statement, not just its first lines
+    const box = (Array.from(container.querySelectorAll('textarea')) as HTMLTextAreaElement[])[0];
+    expect(box.rows).toBeGreaterThanOrEqual(Math.min(18, Math.ceil(problem.length / 32)));
+  });
+
+  it('(9) every Setup control has an accessible name, and the steps are tabs', async () => {
+    await mount();
+    const controls = Array.from(container.querySelectorAll('input, select, textarea')) as HTMLElement[];
+    expect(controls.length).toBeGreaterThanOrEqual(7);
+    for (const c of controls) expect(accessibleName(c)).not.toBe('');
+    const tablist = container.querySelector('[role="tablist"]');
+    expect(tablist).not.toBeNull();
+    const tabs = Array.from(tablist!.querySelectorAll('[role="tab"]'));
+    expect(tabs.length).toBe(5);
+    expect(tabs.filter((t) => t.getAttribute('aria-selected') === 'true').length).toBe(1);
+  });
+
+  it('(9) every BPRS slider is named after its indicator, and every PEARL radio after its question', async () => {
+    await mount();
+    await fillSetup();
+    await toStep(/Next: Prioritize/);
+    const sliders = Array.from(container.querySelectorAll('input[type="range"]')) as HTMLInputElement[];
+    expect(sliders.length).toBe(40);
+    for (const s of sliders) {
+      const n = accessibleName(s);
+      expect(n).toMatch(/Magnitude|Community concern/i);
+      expect(n.length).toBeGreaterThan(20);
+    }
+    // a slider also announces its value in words
+    expect(sliders[0].getAttribute('aria-valuetext')).toMatch(/not rated|of 10/);
+    await scorePoverty();
+    await toStep(/PEARL/);
+    const radios = Array.from(container.querySelectorAll('input[type="radio"]')) as HTMLInputElement[];
+    expect(radios.length).toBeGreaterThan(0);
+    for (const r of radios) expect(accessibleName(r)).toMatch(/Propriety|Economics|Acceptability|Resources|Legality/);
+  });
+
+  it('(10) HP2030 targets are formatted by unit', async () => {
+    await mount();
+    await fillSetup();
+    await toStep(/Next: Prioritize/);
+    const text = container.textContent ?? '';
+    expect(text).toContain('HP2030 target: 7.5% by 2030');
+    expect(text).toMatch(/HP2030 target: \$77,418 by/);
+    expect(text).toMatch(/HP2030 target: \$229,300 by/);
+    expect(text).not.toMatch(/HP2030 target: \d+(\.\d+)? by/);
+  });
+
+  it('the BPRS card never prints a Nebraska rate the guards withheld (descriptions keep the objective only)', async () => {
+    await mount();
+    await fillSetup();
+    await toStep(/Next: Prioritize/);
+    const text = container.textContent ?? '';
+    // the poverty description in hp2030_benchmarks.json ends with "Nebraska Black rate 24.1%; gap ..." — that is not shown as a description
+    expect(text).not.toMatch(/gap from target = \+/);
+  });
+});
