@@ -11,6 +11,8 @@
 
 # next.js
 /.next/
+/.next-*/
+tsconfig.iso-*.json
 /out/
 
 # production
@@ -37,3 +39,26 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# data-gap pull raw response cache
+scripts/data-pull/.cache/
+
+# Pages build: sources moved out of public/ by scripts/data-pull/wiring/prune-pages-sources.mjs
+.pages-excluded/
+
+# wiring wave runner state
+scripts/data-pull/.wave.lock
+
+# shard build staging (atomic swap; never commit)
+public/data/geo_shards.build/
+public/data/geo_shards.old/
+
+# data-pull staging, caches and fix backups (kept on disk, never committed)
+scripts/data-pull/.stage/
+scripts/data-quality/.coverage-exp-cache.json
+dq-originals/
+*.tmp
+
+# local tool/session state
+.claude/launch.json
+reports/sample-suppressed.json

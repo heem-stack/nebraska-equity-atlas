@@ -21,6 +21,8 @@ if (workerSrc) {
 const SECURITY_HEADERS = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
+  // No includeSubDomains/preload: those are zone-wide, sticky commitments for the owner to make.
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
   {
@@ -52,11 +54,27 @@ const SECURITY_HEADERS = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Per-session build folder: unset = Next's default '.next' (byte-identical to before, so Cloudflare Pages / next-on-pages
+  // are unaffected). Dev servers that run side by side must not share one folder: NEXT_DIST_DIR=.next-<port> next dev -p <port>.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
+  // `next dev` writes `<distDir>/types/**/*.ts` into the tsconfig it uses; an isolated dev server (scripts/dev-iso.mjs) points at its own
+  // generated tsconfig.iso-<port>.json so the shared tsconfig.json is never rewritten. Unset = tsconfig.json, as before.
+  ...(process.env.NEXT_TSCONFIG ? { typescript: { tsconfigPath: process.env.NEXT_TSCONFIG } } : {}),
   reactStrictMode: true,
   compress: true,
   transpilePackages: ['maplibre-gl'],
   async headers() {
     return [{ source: '/(.*)', headers: SECURITY_HEADERS }];
+  },
+  // Real 301s (an in-page redirect() returns HTTP 200 plus a meta refresh, which search engines
+  // treat as a duplicate page). Next's own trailing-slash 308s already ship through the same
+  // routes mechanism on next-on-pages, so these are served the same way.
+  async redirects() {
+    return [
+      { source: '/index', destination: '/', statusCode: 301 },
+      { source: '/analyze/urban', destination: '/analyze/housing', statusCode: 301 },
+      { source: '/analyze/justice-public-safety', destination: '/analyze/justice', statusCode: 301 },
+    ];
   },
   webpack: (config) => {
     config.resolve.fallback = { ...config.resolve.fallback, fs: false };
