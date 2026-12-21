@@ -1,0 +1,222 @@
+{
+ "rows": 1617705,
+ "fails": [],
+ "notes": [
+  "14 SAHIE county rows have a model universe <100 (SAHIE is a modeled product; suppression rule not applied, MOE published)",
+  "43493 unsuppressed rows are exactly 0 or 100 with 100<=n<300 (kept; MOE retained)",
+  "107 all-race indicator-years have <93 counties with data (e.g. [(('acs5_b18101_disability_under18_pct', 2019, 'all'), 91), (('acs5_c27001_uninsured_under19_pct', 2019, 'all'), 91)])",
+  "C2 acs5_snap_receipt_pct all state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_drove_alone_pct all state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_carpool_pct all state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_public_transit_pct all state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_worked_from_home_pct all state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct black state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct white state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct hispanic state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct asian state 31: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct all county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_drove_alone_pct all county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_carpool_pct all county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_public_transit_pct all county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_worked_from_home_pct all county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct black county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct white county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct hispanic county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct asian county 31055: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct all county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_drove_alone_pct all county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_carpool_pct all county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_public_transit_pct all county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_worked_from_home_pct all county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct black county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct white county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct hispanic county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct asian county 31109: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct all county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_drove_alone_pct all county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_carpool_pct all county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_public_transit_pct all county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_commute_worked_from_home_pct all county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct black county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct white county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct hispanic county 31153: no unsuppressed row in file (skipped)",
+  "C2 acs5_snap_receipt_pct asian county 31153: no unsuppressed row in file (skipped)",
+  "B08201 vs B25044 no-vehicle agree on 0 geo-years"
+ ],
+ "c1": {
+  "acs5_b08141_workers_no_vehicle_pct": "8/8",
+  "acs5_b08201_one_person_no_vehicle_pct": "8/8",
+  "acs5_b08303_commute_45plus_min_pct": "8/8",
+  "acs5_b08303_commute_60plus_min_pct": "8/8",
+  "acs5_b09005_children_single_parent_households_pct": "8/8",
+  "acs5_b09010_children_in_benefit_households_pct": "8/8",
+  "acs5_b10051_grandparents_responsible_pct": "9/9",
+  "acs5_b11001_female_householder_family_pct": "9/9",
+  "acs5_b11001_living_alone_pct": "9/9",
+  "acs5_b11001_married_couple_family_pct": "9/9",
+  "acs5_b17010_family_child_poverty_pct": "9/9",
+  "acs5_b17010_family_poverty_pct": "9/9",
+  "acs5_b17010_single_mother_family_poverty_pct": "9/9",
+  "acs5_b18101_disability_18_64_pct": "9/9",
+  "acs5_b18101_disability_65plus_pct": "9/9",
+  "acs5_b18101_disability_pct": "9/9",
+  "acs5_b18101_disability_under18_pct": "9/9",
+  "acs5_b19057_public_assistance_income_pct": "8/8",
+  "acs5_b22003_poor_households_receiving_snap_pct": "8/8",
+  "acs5_b22003_snap_households_below_poverty_pct": "8/8",
+  "acs5_b25040_heat_electricity_pct": "8/8",
+  "acs5_b25040_heat_fuel_oil_pct": "8/8",
+  "acs5_b25040_heat_no_fuel_pct": "8/8",
+  "acs5_b25040_heat_propane_pct": "8/8",
+  "acs5_b25040_heat_utility_gas_pct": "8/8",
+  "acs5_b25040_heat_wood_pct": "8/8",
+  "acs5_b25044_no_vehicle_pct": "8/8",
+  "acs5_b25044_owner_no_vehicle_pct": "8/8",
+  "acs5_b25044_renter_no_vehicle_pct": "8/8",
+  "acs5_b25047_lacking_plumbing_pct": "8/8",
+  "acs5_b25051_lacking_kitchen_pct": "8/8",
+  "acs5_b27002_private_coverage_pct": "8/8",
+  "acs5_b27003_public_coverage_pct": "8/8",
+  "acs5_b28002_broadband_any_pct": "8/8",
+  "acs5_b28002_cellular_only_pct": "8/8",
+  "acs5_b28002_no_internet_subscription_pct": "8/8",
+  "acs5_b28003_households_computer_broadband_pct": "8/8",
+  "acs5_b28003_households_computer_no_internet_pct": "8/8",
+  "acs5_b28003_households_no_computer_pct": "8/8",
+  "acs5_b28009_persons_computer_broadband_pct": "9/9",
+  "acs5_b28009_persons_computer_no_internet_pct": "9/9",
+  "acs5_b28009_persons_no_computer_pct": "9/9",
+  "acs5_c27001_uninsured_19_64_pct": "9/9",
+  "acs5_c27001_uninsured_pct": "9/9",
+  "acs5_c27001_uninsured_under19_pct": "9/9",
+  "acs5_c27007_medicaid_pct": "8/8",
+  "acs5_commute_carpool_pct": "9/9",
+  "acs5_commute_drove_alone_pct": "9/9",
+  "acs5_commute_public_transit_pct": "9/9",
+  "acs5_commute_walked_pct": "9/9",
+  "acs5_commute_worked_from_home_pct": "9/9",
+  "acs5_snap_receipt_pct": "5/5"
+ },
+ "c2": {
+  "acs5_b19057_public_assistance_income_pct": [
+   4,
+   4
+  ],
+  "acs5_b28002_broadband_any_pct": [
+   4,
+   4
+  ],
+  "acs5_b25044_no_vehicle_pct": [
+   4,
+   4
+  ],
+  "acs5_b25040_heat_utility_gas_pct": [
+   4,
+   4
+  ],
+  "acs5_b25040_heat_propane_pct": [
+   4,
+   4
+  ],
+  "acs5_b25040_heat_electricity_pct": [
+   4,
+   4
+  ],
+  "acs5_b25040_heat_fuel_oil_pct": [
+   4,
+   4
+  ],
+  "acs5_b25040_heat_wood_pct": [
+   4,
+   4
+  ],
+  "acs5_b25040_heat_no_fuel_pct": [
+   4,
+   4
+  ],
+  "acs5_commute_walked_pct": [
+   4,
+   4
+  ],
+  "acs5_b10051_grandparents_responsible_pct": [
+   4,
+   4
+  ],
+  "acs5_b17010_family_poverty_pct": [
+   4,
+   4
+  ],
+  "acs5_b17010_family_child_poverty_pct": [
+   4,
+   4
+  ],
+  "acs5_b17010_single_mother_family_poverty_pct": [
+   4,
+   4
+  ],
+  "acs5_c27001_uninsured_pct": [
+   12,
+   12
+  ],
+  "acs5_b18101_disability_pct": [
+   12,
+   12
+  ]
+ },
+ "by_indicator": {
+  "acs5_b18101_disability_18_64_pct": 65257,
+  "acs5_b18101_disability_65plus_pct": 63291,
+  "acs5_b18101_disability_pct": 66094,
+  "acs5_b18101_disability_under18_pct": 64191,
+  "acs5_b27002_private_coverage_pct": 8255,
+  "acs5_b27003_public_coverage_pct": 8255,
+  "acs5_c27001_uninsured_19_64_pct": 52959,
+  "acs5_c27001_uninsured_pct": 66094,
+  "acs5_c27001_uninsured_under19_pct": 52008,
+  "acs5_c27007_medicaid_pct": 8255,
+  "sahie_uninsured_under19_pct": 940,
+  "sahie_uninsured_under65_pct": 986,
+  "acs5_b08141_workers_no_vehicle_pct": 8070,
+  "acs5_b08201_one_person_no_vehicle_pct": 7653,
+  "acs5_b08303_commute_45plus_min_pct": 8048,
+  "acs5_b08303_commute_60plus_min_pct": 8048,
+  "acs5_b25040_heat_electricity_pct": 8015,
+  "acs5_b25040_heat_fuel_oil_pct": 8015,
+  "acs5_b25040_heat_no_fuel_pct": 8015,
+  "acs5_b25040_heat_propane_pct": 8015,
+  "acs5_b25040_heat_utility_gas_pct": 8015,
+  "acs5_b25040_heat_wood_pct": 8015,
+  "acs5_b25044_no_vehicle_pct": 8015,
+  "acs5_b25044_owner_no_vehicle_pct": 7932,
+  "acs5_b25044_renter_no_vehicle_pct": 7571,
+  "acs5_b25047_lacking_plumbing_pct": 8080,
+  "acs5_b25051_lacking_kitchen_pct": 8080,
+  "acs5_b28002_broadband_any_pct": 6653,
+  "acs5_b28002_cellular_only_pct": 6653,
+  "acs5_b28002_no_internet_subscription_pct": 6653,
+  "acs5_b28003_households_computer_broadband_pct": 6653,
+  "acs5_b28003_households_computer_no_internet_pct": 6653,
+  "acs5_b28003_households_no_computer_pct": 6653,
+  "acs5_b28009_persons_computer_broadband_pct": 53811,
+  "acs5_b28009_persons_computer_no_internet_pct": 53811,
+  "acs5_b28009_persons_no_computer_pct": 53811,
+  "acs5_commute_carpool_pct": 59970,
+  "acs5_commute_drove_alone_pct": 59970,
+  "acs5_commute_public_transit_pct": 59970,
+  "acs5_commute_walked_pct": 65046,
+  "acs5_commute_worked_from_home_pct": 59970,
+  "acs5_b09005_children_single_parent_households_pct": 5094,
+  "acs5_b09010_children_in_benefit_households_pct": 7818,
+  "acs5_b10051_grandparents_responsible_pct": 61481,
+  "acs5_b11001_female_householder_family_pct": 64509,
+  "acs5_b11001_living_alone_pct": 64509,
+  "acs5_b11001_married_couple_family_pct": 64509,
+  "acs5_b17010_family_child_poverty_pct": 63197,
+  "acs5_b17010_family_poverty_pct": 63865,
+  "acs5_b17010_single_mother_family_poverty_pct": 61792,
+  "acs5_b19057_public_assistance_income_pct": 8015,
+  "acs5_b22003_poor_households_receiving_snap_pct": 7272,
+  "acs5_b22003_snap_households_below_poverty_pct": 7146,
+  "acs5_snap_receipt_pct": 56049
+ }
+}

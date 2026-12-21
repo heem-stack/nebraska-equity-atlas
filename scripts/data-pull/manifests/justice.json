@@ -1,0 +1,2755 @@
+{
+ "domain": "justice_civic",
+ "sources": {
+  "college_scorecard": {
+   "source": "US Dept of Education College Scorecard API (api.data.gov key)",
+   "endpoint": "https://api.data.gov/ed/collegescorecard/v1/schools.json",
+   "script": "08_college_scorecard.py",
+   "files": [
+    "geo_indicators_education_college_scorecard_2012_2023.json (state + county cohort-weighted completion by race; REGISTER)",
+    "geo_indicators_education_college_scorecard_institutions_2012_2023.json (institution level; DO NOT register)"
+   ],
+   "pulled_at": "2026-12-20T06:35:05Z",
+   "known_limits": [
+    "Race breakdown exists only for completion rate (+cohort) and enrollment share; earnings, debt, net price are all-students only.",
+    "Completion race groups follow IPEDS: White/Black/Asian/AIAN/NHPI non-Hispanic single race, Hispanic any race, Two or more -> multiracial; cohort < 30 suppressed.",
+    "County/state completion = cohort-weighted mean of institutions LOCATED there (not residents).",
+    "Less-than-4-year completion-by-race fields returned no data for NE."
+   ]
+  },
+  "indicator_registry": {
+   "nea_cj_fbi_arrests_count": {
+    "label": "Arrests reported to FBI (all offenses) - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "all": "all_races_reported_incl_unknown",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_hate_crime_incidents_count": {
+    "label": "Hate crime incidents motivated by anti-race/ethnicity bias - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "hate_crime_incident_count",
+    "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE (incident_section.bias)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "white": "targeted_group_bias_category",
+     "black": "targeted_group_bias_category",
+     "aian": "targeted_group_bias_category",
+     "asian": "targeted_group_bias_category",
+     "nhpi": "targeted_group_bias_category",
+     "hispanic": "targeted_group_bias_category",
+     "multiracial": "targeted_group_bias_category"
+    }
+   },
+   "nea_cj_fbi_arrest_rate_per100k": {
+    "label": "Arrests per 100,000 residents of the same race (all offenses)",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all; denominator Census PEP race-alone pop (Hispanics included)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "all": "all_races_reported_incl_unknown",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_hate_crime_incident_rate_per100k": {
+    "label": "Hate crime incidents per 100,000 residents of the targeted group",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "hate_crime_incident_rate_per_100k_group_pop",
+    "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE; denominator Census PEP race alone",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "white": "targeted_group_bias_category",
+     "black": "targeted_group_bias_category",
+     "aian": "targeted_group_bias_category",
+     "asian": "targeted_group_bias_category",
+     "nhpi": "targeted_group_bias_category"
+    }
+   },
+   "nea_cj_fbi_arrests_count_pooled5yr": {
+    "label": "Arrests reported by agencies in the county (all offenses), 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count_pooled_5yr",
+    "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic",
+     "other": "unknown_race_not_reported"
+    }
+   },
+   "nea_cj_fbi_arrest_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests per 100,000 residents of the same race (all offenses), 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop_pooled_5yr",
+    "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county; denominator Census PEP total person-years",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_gq_adult_correctional_count": {
+    "label": "Residents of adult correctional facilities - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "gq_adult_correctional",
+    "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "black": "black_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "white": "white_alone_not_hispanic",
+     "all": "all_persons"
+    }
+   },
+   "nea_cj_gq_adult_correctional_per100k": {
+    "label": "Residents of adult correctional facilities per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "gq_adult_correctional_per_100k_race_pop",
+    "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "black": "black_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "white": "white_alone_not_hispanic",
+     "all": "all_persons"
+    }
+   },
+   "nea_cj_gq_juvenile_facility_count": {
+    "label": "Residents of juvenile facilities - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "gq_juvenile",
+    "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "black": "black_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "white": "white_alone_not_hispanic",
+     "all": "all_persons"
+    }
+   },
+   "nea_cj_gq_juvenile_facility_per100k": {
+    "label": "Residents of juvenile facilities per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "gq_juvenile_per_100k_race_pop",
+    "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "black": "black_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "white": "white_alone_not_hispanic",
+     "all": "all_persons"
+    }
+   },
+   "nea_cj_gq_institutionalized_count": {
+    "label": "Residents of institutional group quarters (all types) - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "gq_institutionalized",
+    "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "black": "black_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "white": "white_alone_not_hispanic",
+     "all": "all_persons"
+    }
+   },
+   "nea_cj_gq_institutionalized_per100k": {
+    "label": "Residents of institutional group quarters (all types) per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "gq_institutionalized_per_100k_race_pop",
+    "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "black": "black_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "white": "white_alone_not_hispanic",
+     "all": "all_persons"
+    }
+   },
+   "nea_civ_cps_voter_turnout_pct": {
+    "label": "Voter turnout, citizens 18+",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_turnout",
+    "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_citizens_18plus",
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "multiracial": "multiracial_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity"
+    }
+   },
+   "nea_civ_cps_voter_registered_pct": {
+    "label": "Registered to vote, citizens 18+",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_registered",
+    "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_citizens_18plus",
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "multiracial": "multiracial_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity"
+    }
+   },
+   "nea_civ_cps_voter_turnout_pooled_presidential_pct": {
+    "label": "Voter turnout, citizens 18+",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_turnout",
+    "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_citizens_18plus",
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "multiracial": "multiracial_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity"
+    }
+   },
+   "nea_civ_cps_voter_registered_pooled_presidential_pct": {
+    "label": "Registered to vote, citizens 18+",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_registered",
+    "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_citizens_18plus",
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "multiracial": "multiracial_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity"
+    }
+   },
+   "nea_civ_cps_voter_turnout_pooled_midterm_pct": {
+    "label": "Voter turnout, citizens 18+",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_turnout",
+    "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_citizens_18plus",
+     "white": "white_alone_not_hispanic",
+     "hispanic": "hispanic_any_race",
+     "aian": "aian_alone_any_ethnicity",
+     "black": "black_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "multiracial": "multiracial_alone_any_ethnicity"
+    }
+   },
+   "nea_civ_cps_voter_registered_pooled_midterm_pct": {
+    "label": "Registered to vote, citizens 18+",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_registered",
+    "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+    "pulled_at": "2026-12-20T15:21:19Z",
+    "race_definitions": {
+     "all": "all_citizens_18plus",
+     "white": "white_alone_not_hispanic",
+     "hispanic": "hispanic_any_race",
+     "aian": "aian_alone_any_ethnicity",
+     "black": "black_alone_any_ethnicity",
+     "asian": "asian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "multiracial": "multiracial_alone_any_ethnicity"
+    }
+   },
+   "nea_cj_fbi_arrests_homicide_count": {
+    "label": "Arrests for Homicide (murder + negligent manslaughter) - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_homicide_rate_per100k": {
+    "label": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_rape_legacy_definition_count": {
+    "label": "Arrests for Rape (legacy definition) - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_rape_legacy_definition_rate_per100k": {
+    "label": "Arrests for Rape (legacy definition) per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_robbery_count": {
+    "label": "Arrests for Robbery - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_robbery_rate_per100k": {
+    "label": "Arrests for Robbery per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_aggravated_assault_count": {
+    "label": "Arrests for Aggravated assault - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_aggravated_assault_rate_per100k": {
+    "label": "Arrests for Aggravated assault per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_simple_assault_count": {
+    "label": "Arrests for Simple assault - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_simple_assault_rate_per100k": {
+    "label": "Arrests for Simple assault per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_burglary_count": {
+    "label": "Arrests for Burglary - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_burglary_rate_per100k": {
+    "label": "Arrests for Burglary per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_larceny_theft_count": {
+    "label": "Arrests for Larceny-theft - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_larceny_theft_rate_per100k": {
+    "label": "Arrests for Larceny-theft per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_motor_vehicle_theft_count": {
+    "label": "Arrests for Motor vehicle theft - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k": {
+    "label": "Arrests for Motor vehicle theft per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_arson_count": {
+    "label": "Arrests for Arson - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_arson_rate_per100k": {
+    "label": "Arrests for Arson per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_stolen_property_count": {
+    "label": "Arrests for Stolen property - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_stolen_property_rate_per100k": {
+    "label": "Arrests for Stolen property per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_vandalism_count": {
+    "label": "Arrests for Vandalism - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_vandalism_rate_per100k": {
+    "label": "Arrests for Vandalism per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_weapons_count": {
+    "label": "Arrests for Weapon law violations - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_weapons_rate_per100k": {
+    "label": "Arrests for Weapon law violations per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_possession_marijuana_count": {
+    "label": "Arrests for Drug possession - marijuana - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k": {
+    "label": "Arrests for Drug possession - marijuana per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_possession_other_count": {
+    "label": "Arrests for Drug possession - other - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_possession_other_rate_per100k": {
+    "label": "Arrests for Drug possession - other per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_sale_manufacturing_count": {
+    "label": "Arrests for Drug sale/manufacturing - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k": {
+    "label": "Arrests for Drug sale/manufacturing per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_all_count": {
+    "label": "Arrests for All drug arrests - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_drug_all_rate_per100k": {
+    "label": "Arrests for All drug arrests per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_dui_count": {
+    "label": "Arrests for Driving under the influence - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_dui_rate_per100k": {
+    "label": "Arrests for Driving under the influence per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_liquor_law_count": {
+    "label": "Arrests for Liquor law violations - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_liquor_law_rate_per100k": {
+    "label": "Arrests for Liquor law violations per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_disorderly_conduct_count": {
+    "label": "Arrests for Disorderly conduct - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k": {
+    "label": "Arrests for Disorderly conduct per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_vagrancy_count": {
+    "label": "Arrests for Vagrancy - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_vagrancy_rate_per100k": {
+    "label": "Arrests for Vagrancy per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_family_offenses_count": {
+    "label": "Arrests for Offenses against family and children - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_family_offenses_rate_per100k": {
+    "label": "Arrests for Offenses against family and children per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_fraud_count": {
+    "label": "Arrests for Fraud - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_fraud_rate_per100k": {
+    "label": "Arrests for Fraud per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_all_other_count": {
+    "label": "Arrests for All other offenses - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_all_other_rate_per100k": {
+    "label": "Arrests for All other offenses per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_forgery_counterfeiting_count": {
+    "label": "Arrests for Forgery and counterfeiting - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_forgery_counterfeiting_rate_per100k": {
+    "label": "Arrests for Forgery and counterfeiting per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_embezzlement_count": {
+    "label": "Arrests for Embezzlement - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_embezzlement_rate_per100k": {
+    "label": "Arrests for Embezzlement per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_sex_offenses_nonforcible_count": {
+    "label": "Arrests for Sex offenses (non-forcible) - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_sex_offenses_nonforcible_rate_per100k": {
+    "label": "Arrests for Sex offenses (non-forcible) per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_human_trafficking_count": {
+    "label": "Arrests for Human trafficking - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "arrest_count",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race_not_reported",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_arrests_human_trafficking_rate_per100k": {
+    "label": "Arrests for Human trafficking per 100,000 residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "arrest_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+    "pulled_at": "2026-12-20T15:21:31Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_shr_homicide_victims_count": {
+    "label": "Homicide victims (FBI SHR/NIBRS), Nebraska - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "homicide_victims_count",
+    "source": "FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals)",
+    "pulled_at": "2026-12-20T15:21:36Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "hispanic": "hispanic_ethnicity_any_race",
+     "asian": "asian_alone_incl_hispanic",
+     "other": "unknown_race"
+    }
+   },
+   "nea_cj_fbi_shr_homicide_offenders_count": {
+    "label": "Known homicide offenders (FBI SHR/NIBRS), Nebraska - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "measure": "homicide_offenders_count",
+    "source": "FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals)",
+    "pulled_at": "2026-12-20T15:21:36Z",
+    "race_definitions": {
+     "all": "all_races_reported_incl_unknown",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "other": "unknown_race",
+     "hispanic": "hispanic_ethnicity_any_race",
+     "asian": "asian_alone_incl_hispanic",
+     "nhpi": "nhpi_alone_incl_hispanic"
+    }
+   },
+   "nea_cj_fbi_shr_homicide_victim_rate_per100k": {
+    "label": "Homicide victims per 100,000 residents of the same race (FBI SHR/NIBRS)",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "measure": "homicide_victim_rate_per_100k_race_pop",
+    "source": "FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals)",
+    "pulled_at": "2026-12-20T15:21:36Z",
+    "race_definitions": {
+     "all": "all_persons",
+     "white": "white_alone_incl_hispanic",
+     "black": "black_alone_incl_hispanic",
+     "aian": "aian_alone_incl_hispanic",
+     "asian": "asian_alone_incl_hispanic"
+    }
+   },
+   "nea_civ_eac_registered_voters_count": {
+    "label": "Registered voters (EAC EAVS, all races)",
+    "domain": "civic",
+    "unit": "count",
+    "source": "EAC EAVS public release (bulk CSV)",
+    "pulled_at": "2026-12-20T15:36:47Z",
+    "race_definitions": {
+     "all": "all_voters_no_race_dimension"
+    }
+   },
+   "nea_civ_eac_voters_count": {
+    "label": "Voters who participated in the November general election (EAC EAVS, all races)",
+    "domain": "civic",
+    "unit": "count",
+    "source": "EAC EAVS public release (bulk CSV)",
+    "pulled_at": "2026-12-20T15:36:47Z",
+    "race_definitions": {
+     "all": "all_voters_no_race_dimension"
+    }
+   },
+   "nea_civ_eac_turnout_of_registered_pct": {
+    "label": "Turnout: participating voters as a share of registered voters (EAC EAVS, all races)",
+    "domain": "civic",
+    "unit": "percent",
+    "source": "EAC EAVS public release (bulk CSV)",
+    "pulled_at": "2026-12-20T15:36:47Z",
+    "race_definitions": {
+     "all": "all_voters_no_race_dimension"
+    }
+   },
+   "nea_civ_eac_mail_ballots_returned_pct": {
+    "label": "Mail ballots returned as a share of mail ballots sent (EAC EAVS, all races)",
+    "domain": "civic",
+    "unit": "percent",
+    "source": "EAC EAVS public release (bulk CSV)",
+    "pulled_at": "2026-12-20T15:36:47Z",
+    "race_definitions": {
+     "all": "all_voters_no_race_dimension"
+    }
+   },
+   "nea_civ_eac_provisional_ballots_count": {
+    "label": "Provisional ballots cast (EAC EAVS, all races)",
+    "domain": "civic",
+    "unit": "count",
+    "source": "EAC EAVS public release (bulk CSV)",
+    "pulled_at": "2026-12-20T15:36:47Z",
+    "race_definitions": {
+     "all": "all_voters_no_race_dimension"
+    }
+   },
+   "nea_cj_bjs_parole_count": {
+    "label": "Adults on parole (BJS APS), Dec 31 - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+    "pulled_at": "2026-12-20T15:21:52Z",
+    "race_definitions": {}
+   },
+   "nea_cj_bjs_parole_rate_per100k": {
+    "label": "Adults on parole per 100,000 residents of the same race (BJS APS), Dec 31",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+    "pulled_at": "2026-12-20T15:21:52Z",
+    "race_definitions": {}
+   },
+   "nea_cj_bjs_prisoners_count": {
+    "label": "Prisoners under state jurisdiction (BJS NPS), Dec 31 - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+    "pulled_at": "2026-12-20T15:21:52Z",
+    "race_definitions": {}
+   },
+   "nea_cj_bjs_prisoners_rate_per100k": {
+    "label": "Prisoners under state jurisdiction per 100,000 residents of the same race (BJS NPS), Dec 31",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+    "pulled_at": "2026-12-20T15:21:52Z",
+    "race_definitions": {}
+   },
+   "nea_cj_bjs_probation_count": {
+    "label": "Adults on probation (BJS APS), Dec 31 - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+    "pulled_at": "2026-12-20T15:21:52Z",
+    "race_definitions": {}
+   },
+   "nea_cj_bjs_probation_rate_per100k": {
+    "label": "Adults on probation per 100,000 residents of the same race (BJS APS), Dec 31",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+    "pulled_at": "2026-12-20T15:21:52Z",
+    "race_definitions": {}
+   },
+   "nea_civ_noncitizen_share_pct": {
+    "label": "Non-citizen share of population",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_not_us_citizen",
+    "source": "ACS 5-year B05003",
+    "pulled_at": "2026-12-20T20:38:02Z",
+    "race_definitions": {
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "all": "all_persons"
+    }
+   },
+   "nea_civ_foreign_born_share_pct": {
+    "label": "Foreign-born share of population",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_foreign_born",
+    "source": "ACS 5-year B05003",
+    "pulled_at": "2026-12-20T20:38:02Z",
+    "race_definitions": {
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "all": "all_persons"
+    }
+   },
+   "nea_civ_citizen_voting_age_share_pct": {
+    "label": "U.S. citizens as share of population 18+ (citizen voting-age share)",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_citizen_18plus",
+    "source": "ACS 5-year B05003",
+    "pulled_at": "2026-12-20T20:38:02Z",
+    "race_definitions": {
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "all": "all_persons"
+    }
+   },
+   "nea_civ_veteran_share_pct": {
+    "label": "Veterans as share of civilian population 18+",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_veteran",
+    "source": "ACS 5-year C21001 (all persons: B21001)",
+    "pulled_at": "2026-12-20T20:38:02Z",
+    "race_definitions": {
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "all": "all_persons"
+    }
+   },
+   "nea_civ_lep_share_pct": {
+    "label": "Limited English proficiency share (speaks English less than \"very well\", pop 5+)",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_lep",
+    "source": "ACS 5-year B16005",
+    "pulled_at": "2026-12-20T20:38:02Z",
+    "race_definitions": {
+     "white": "white_alone_not_hispanic",
+     "black": "black_alone_any_ethnicity",
+     "hispanic": "hispanic_any_race",
+     "asian": "asian_alone_any_ethnicity",
+     "aian": "aian_alone_any_ethnicity",
+     "nhpi": "nhpi_alone_any_ethnicity",
+     "multiracial": "two_or_more_races_any_ethnicity",
+     "other": "some_other_race_alone_any_ethnicity",
+     "all": "all_persons"
+    }
+   },
+   "nea_civ_limited_english_household_share_pct": {
+    "label": "Limited-English-speaking households as share of all households (all races only)",
+    "domain": "civic",
+    "unit": "percent",
+    "measure": "pct_limited_english_hh",
+    "source": "ACS 5-year C16002 (2015: B16002)",
+    "pulled_at": "2026-12-20T20:38:02Z",
+    "race_definitions": {
+     "all": "all_persons"
+    }
+   },
+   "nea_edu_crdc_iss_count": {
+    "label": "Students receiving in-school suspension - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_iss_pct": {
+    "label": "Students receiving in-school suspension as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_oos_single_count": {
+    "label": "Students with one out-of-school suspension - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_oos_single_pct": {
+    "label": "Students with one out-of-school suspension as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_oos_multiple_count": {
+    "label": "Students with multiple out-of-school suspensions - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_oos_multiple_pct": {
+    "label": "Students with multiple out-of-school suspensions as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_expulsion_with_services_count": {
+    "label": "Students expelled with educational services - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_expulsion_with_services_pct": {
+    "label": "Students expelled with educational services as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_expulsion_without_services_count": {
+    "label": "Students expelled without educational services - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_expulsion_without_services_pct": {
+    "label": "Students expelled without educational services as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_law_enforcement_referral_count": {
+    "label": "Students referred to law enforcement - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_law_enforcement_referral_pct": {
+    "label": "Students referred to law enforcement as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_school_arrest_count": {
+    "label": "Students arrested for a school-related incident - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_school_arrest_pct": {
+    "label": "Students arrested for a school-related incident as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_corporal_punishment_count": {
+    "label": "Students receiving corporal punishment - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_corporal_punishment_pct": {
+    "label": "Students receiving corporal punishment as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_retention_count": {
+    "label": "Students retained in grade - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_retention_pct": {
+    "label": "Students retained in grade as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_harassment_race_reported_count": {
+    "label": "Students reported harassed or bullied on the basis of race, color or national origin - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_harassment_race_reported_pct": {
+    "label": "Students reported harassed or bullied on the basis of race, color or national origin as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_gifted_talented_count": {
+    "label": "Students enrolled in gifted and talented programs - count",
+    "domain": "education",
+    "unit": "count",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_edu_crdc_gifted_talented_pct": {
+    "label": "Students enrolled in gifted and talented programs as a share of enrolled students of the same race",
+    "domain": "education",
+    "unit": "percent",
+    "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+    "pulled_at": "2026-12-20T15:16:59Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_homicide_count_pooled5yr": {
+    "label": "Arrests for Homicide (murder + negligent manslaughter) reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_homicide_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_robbery_count_pooled5yr": {
+    "label": "Arrests for Robbery reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_robbery_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Robbery per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_aggravated_assault_count_pooled5yr": {
+    "label": "Arrests for Aggravated assault reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_aggravated_assault_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Aggravated assault per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_simple_assault_count_pooled5yr": {
+    "label": "Arrests for Simple assault reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_simple_assault_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Simple assault per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_burglary_count_pooled5yr": {
+    "label": "Arrests for Burglary reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_burglary_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Burglary per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_larceny_theft_count_pooled5yr": {
+    "label": "Arrests for Larceny-theft reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_larceny_theft_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Larceny-theft per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_motor_vehicle_theft_count_pooled5yr": {
+    "label": "Arrests for Motor vehicle theft reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Motor vehicle theft per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_vandalism_count_pooled5yr": {
+    "label": "Arrests for Vandalism reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_vandalism_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Vandalism per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_weapons_count_pooled5yr": {
+    "label": "Arrests for Weapon law violations reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_weapons_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Weapon law violations per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_possession_marijuana_count_pooled5yr": {
+    "label": "Arrests for Drug possession - marijuana reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Drug possession - marijuana per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_possession_other_count_pooled5yr": {
+    "label": "Arrests for Drug possession - other reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_possession_other_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Drug possession - other per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_sale_manufacturing_count_pooled5yr": {
+    "label": "Arrests for Drug sale/manufacturing reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Drug sale/manufacturing per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_all_count_pooled5yr": {
+    "label": "Arrests for All drug arrests reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_drug_all_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for All drug arrests per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_dui_count_pooled5yr": {
+    "label": "Arrests for Driving under the influence reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_dui_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Driving under the influence per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_disorderly_conduct_count_pooled5yr": {
+    "label": "Arrests for Disorderly conduct reported by agencies in the county, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k_pooled5yr": {
+    "label": "Average annual arrests for Disorderly conduct per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+    "pulled_at": "2026-12-20T19:57:11Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_shr_homicide_victims_count_pooled5yr": {
+    "label": "Homicide victims, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
+    "pulled_at": "2026-12-20T20:14:31Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_shr_homicide_victims_rate_per100k_pooled5yr": {
+    "label": "Average annual homicide victims per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
+    "pulled_at": "2026-12-20T20:14:31Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_shr_homicide_offenders_count_pooled5yr": {
+    "label": "Known homicide offenders, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
+    "pulled_at": "2026-12-20T20:14:31Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_hate_crime_incidents_count_pooled5yr": {
+    "label": "Hate crime incidents motivated by anti-race/ethnicity bias, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
+    "pulled_at": "2026-12-20T20:14:31Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_hate_crime_incidents_rate_per100k_pooled5yr": {
+    "label": "Average annual hate crime incidents motivated by anti-race/ethnicity bias per 100,000 residents of the same race, 5-year pooled",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
+    "pulled_at": "2026-12-20T20:14:31Z",
+    "race_definitions": {}
+   },
+   "nea_cj_fbi_hate_crime_offenders_count_pooled5yr": {
+    "label": "Known offenders in hate crime incidents, 5-year pooled - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
+    "pulled_at": "2026-12-20T20:14:31Z",
+    "race_definitions": {}
+   },
+   "nea_cj_jail_population_count": {
+    "label": "Persons confined in county jail(s) on the survey reference day - count",
+    "domain": "criminal_justice",
+    "unit": "count",
+    "source": "BJS Census of Jails 2019 / Annual Survey of Jails 2021-2023 via ICPSR/NACJD (public-use)",
+    "pulled_at": "2026-12-20T21:08:54Z",
+    "race_definitions": {}
+   },
+   "nea_cj_jail_rate_per100k": {
+    "label": "Persons confined in county jail(s) per 100,000 county residents of the same race",
+    "domain": "criminal_justice",
+    "unit": "per_100k",
+    "source": "BJS Census of Jails 2019 / Annual Survey of Jails 2021-2023 via ICPSR/NACJD (public-use)",
+    "pulled_at": "2026-12-20T21:08:54Z",
+    "race_definitions": {}
+   }
+  },
+  "fbi_cde_state": {
+   "source": "FBI Crime Data Explorer API",
+   "endpoint": "https://api.usa.gov/crime/fbi/cde (api.data.gov key)",
+   "tables": [
+    "/arrest/state/NE/all?type=totals|counts",
+    "/hate-crime/state/NE"
+   ],
+   "vintage": "years 1991-2025 (CDE last_refresh 12/15/2026)",
+   "pulled_at": "2026-12-20T06:35:05Z",
+   "script": "02_fbi_cde_state.py + 07_build_justice_files.py",
+   "files": [
+    "geo_indicators_criminal_justice_fbi_cde_state_2025.json",
+    "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json",
+    "geo_indicators_criminal_justice_fbi_cde_shr_state_2025.json",
+    "geo_indicators_criminal_justice_fbi_cde_hate_offender_state_2025.json"
+   ],
+   "race_mapping": {
+    "White": "white (White alone INCLUDING Hispanic: FBI arrest/hate-crime-offender data carries no ethnicity field)",
+    "Black or African American": "black",
+    "American Indian or Alaska Native": "aian",
+    "Asian": "asian",
+    "Native Hawaiian or Other Pacific Islander": "nhpi",
+    "Unknown": "other (race not reported)",
+    "Multiple": "multiracial (always 0 in NE, not emitted)",
+    "Asian, Native Hawaiian, or Other Pacific Islander (combined)": "NOT emitted: 1991-2012 only reports the combined category, which cannot be split into canonical asian / nhpi",
+    "Anti-<group> hate-crime bias": "race_group = TARGETED group (victim bias), Anti-Hispanic or Latino -> hispanic, Anti-Multiple Races -> multiracial"
+   },
+   "denominators": "Census PEP race-ALONE population, Hispanics included, July 1 (2010-2019 vintage 2019 charagegroups; 2020-2025 vintage 2025 charv). Matches the FBI numerator definition. PEP vintage break at 2019/2020 shifts multiracial/other series (not used for rates).",
+   "known_limits": [
+    "OMAHA PD GAP (verified with /arrest/agency/NB0280200/all): Omaha PD (ORI NB0280200, CDE nibrs_start_date 2023-08-01) reports 0 arrests in 2021 and 2022 and only Aug-Dec in 2023. It accounts for ~40% of Nebraska Black arrests (2016-2020: 33,476 of 83,000+), so 2021-2023 state totals and Black/White ratios are biased (Black understated most). 2021-2023 rows carry omaha_pd_not_reporting_2021_to_jul2023_state_totals_incomplete and ALL rate rows for those years are suppressed (counts kept, flagged). CDE Percent of Population Coverage does NOT reveal this (96% in 2022).",
+    "Hispanic/Latino arrest counts and rates CANNOT be produced from FBI data (no ethnicity).",
+    "Agency participation changed (NIBRS transition): CDE Percent of Population Coverage = 73% (2021), 85% (2023) vs 93-99% other years; rows carry quality_flag and agency_population_coverage_pct; rates suppressed when coverage < 80% (2021).",
+    "Legacy summary-era race counts cover only ~71-90% of total arrests (agencies that do not report race): race_report_completeness_pct on every arrest row; rates are lower bounds in those years; RATIOS between races are less affected.",
+    "Counts are ARRESTS (events), not persons; a person arrested twice counts twice.",
+    "V2: for Omaha-gap years (2021, 2022, 2023) BOTH counts and rates are SUPPRESSED (suppression_reason agency_not_reporting); the published raw number is kept in raw_value_suppressed. race_group=all = every race category reported (incl. Unknown) / PEP total population. Offense file: per-offense calls capture MORE race-attributed arrests than the all-offense call in legacy years (offense sum <= monthly total; ratio > 1 vs the all-offense race sum is expected)."
+   ],
+   "race_total_mismatch_years": {
+    "1991": {
+     "race_sum": 80585,
+     "monthly_total": 89423
+    },
+    "1992": {
+     "race_sum": 74170,
+     "monthly_total": 82498
+    },
+    "1993": {
+     "race_sum": 74422,
+     "monthly_total": 83698
+    },
+    "1994": {
+     "race_sum": 81947,
+     "monthly_total": 93123
+    },
+    "1995": {
+     "race_sum": 88091,
+     "monthly_total": 102166
+    },
+    "1996": {
+     "race_sum": 69576,
+     "monthly_total": 79745
+    },
+    "1997": {
+     "race_sum": 96805,
+     "monthly_total": 115683
+    },
+    "1998": {
+     "race_sum": 99044,
+     "monthly_total": 116487
+    },
+    "1999": {
+     "race_sum": 97092,
+     "monthly_total": 115484
+    },
+    "2000": {
+     "race_sum": 96027,
+     "monthly_total": 116576
+    },
+    "2001": {
+     "race_sum": 92395,
+     "monthly_total": 115004
+    },
+    "2002": {
+     "race_sum": 93463,
+     "monthly_total": 117675
+    },
+    "2003": {
+     "race_sum": 92055,
+     "monthly_total": 113051
+    },
+    "2004": {
+     "race_sum": 93447,
+     "monthly_total": 115785
+    },
+    "2005": {
+     "race_sum": 95723,
+     "monthly_total": 118649
+    },
+    "2006": {
+     "race_sum": 91518,
+     "monthly_total": 113102
+    },
+    "2007": {
+     "race_sum": 89470,
+     "monthly_total": 110407
+    },
+    "2008": {
+     "race_sum": 89721,
+     "monthly_total": 111398
+    },
+    "2009": {
+     "race_sum": 86909,
+     "monthly_total": 107515
+    },
+    "2010": {
+     "race_sum": 83719,
+     "monthly_total": 104399
+    },
+    "2011": {
+     "race_sum": 82771,
+     "monthly_total": 104094
+    },
+    "2012": {
+     "race_sum": 78098,
+     "monthly_total": 99438
+    },
+    "2013": {
+     "race_sum": 72029,
+     "monthly_total": 93522
+    },
+    "2014": {
+     "race_sum": 74738,
+     "monthly_total": 99497
+    },
+    "2015": {
+     "race_sum": 47997,
+     "monthly_total": 67440
+    },
+    "2016": {
+     "race_sum": 71237,
+     "monthly_total": 96113
+    },
+    "2017": {
+     "race_sum": 56796,
+     "monthly_total": 67225
+    },
+    "2018": {
+     "race_sum": 71191,
+     "monthly_total": 89145
+    },
+    "2019": {
+     "race_sum": 66761,
+     "monthly_total": 82762
+    },
+    "2020": {
+     "race_sum": 54587,
+     "monthly_total": 64227
+    }
+   },
+   "asian_nhpi_combined_years_excluded": {
+    "1991": 190,
+    "1992": 242,
+    "1993": 305,
+    "1994": 392,
+    "1995": 367,
+    "1996": 289,
+    "1997": 382,
+    "1998": 381,
+    "1999": 354,
+    "2000": 344,
+    "2001": 309,
+    "2002": 257,
+    "2003": 339,
+    "2004": 298,
+    "2005": 313,
+    "2006": 287,
+    "2007": 294,
+    "2008": 321,
+    "2009": 359,
+    "2010": 364,
+    "2011": 404,
+    "2012": 415
+   },
+   "hate_crime_note": "Hate-crime race_group = TARGETED group; offender race is in the separate hate_offender file (keyless cde.ucr.cjis.gov/LATEST route)."
+  },
+  "fbi_cde_county": {
+   "source": "FBI CDE agency-level arrests aggregated to county",
+   "endpoint": "/agency/byStateAbbr/NE (286 ORIs) + /arrest/agency/{ORI}/all?type=totals",
+   "windows": [
+    "2016-2020",
+    "2021-2025"
+   ],
+   "pulled_at": "2026-12-20T06:35:05Z",
+   "script": "03_fbi_cde_agency.py + 07_build_justice_files.py",
+   "files": [
+    "geo_indicators_criminal_justice_fbi_cde_county_2025.json"
+   ],
+   "method": "Single-county agencies summed to county (incl. State Patrol troops, sheriffs, city PDs). Rate = pooled arrests / sum of annual PEP race-alone populations over the window x 100,000 = average annual arrests per 100k. 3 multi-county city agencies (Randolph, Tilden, Emerson) + 1 agency with county \"NOT SPECIFIED\" are excluded from county rows (they are in state totals).",
+   "excluded_agencies": {
+    "2016-2020": {
+     "agencies": 7,
+     "arrests": 4046
+    },
+    "2021-2025": {
+     "agencies": 7,
+     "arrests": 1557
+    }
+   },
+   "known_limits": [
+    "Douglas County 2021-2025 window: Omaha PD missing 2021-Jul 2023 (see state note) -> rates suppressed and flagged; counts kept. Other late-NIBRS agencies (Henderson, Pierce SO, Yutan, Battle Creek, Atkinson, Hooper, Dodge Snyder, ...) flagged agency_nibrs_start_after_2021_possible_gap on their county rows.",
+    "Arrests are attributed to the county of the ARRESTING AGENCY, not the arrestee residence (county of arrest ≠ county of residence).",
+    "Agencies that did not report in a window show as zero arrests; county rows carry county_sheriff_reported_zero_arrests_possible_nonreporting when the sheriff reports 0.",
+    "Rates with an average race population < 100 are suppressed; < 1,000 flagged small_denominator_lt1000_unstable.",
+    "White includes Hispanic residents (FBI limitation) - compare with Census-based groups (White NH) only with care.",
+    "V2: Douglas County 2021-2025 window counts AND rates suppressed (agency_not_reporting), raw count kept in raw_value_suppressed; race_group=all rows added (sum of all race categories / PEP total person-years)."
+   ]
+  },
+  "census_gq": {
+   "source": "US Census decennial: 2010 SF1 PCT20A-I (+P3,P5) and 2020 DHC PCT18A-I (+P8,P9) ; all-persons benchmark: 2010 PCT20 / 2020 PCT19 (race_group=all). ZCTA geography added (587 NE ZCTAs, complete grid).",
+   "endpoint": "https://api.census.gov/data/2010/dec/sf1 , /2020/dec/dhc",
+   "pulled_at": "2026-12-20T06:35:05Z",
+   "script": "04_census_decennial_gq.py + 07_build_justice_files.py",
+   "files": [
+    "geo_indicators_criminal_justice_census_gq_2010_2020.json",
+    "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+   ],
+   "race_mapping": "Letter->race resolved from each table's own group description; canonical White = White alone NOT Hispanic (iteration I in decennial, H in ACS); Black/AIAN/Asian/NHPI/Other/Multiracial = race alone any ethnicity; Hispanic = any race.",
+   "known_limits": [
+    "People in prisons/jails are counted at the facility location (prison-gerrymandering): county rates with a prison are NOT residents' incarceration rates; rates > 10% flagged prison_location_artifact.",
+    "2020 counts carry differential-privacy noise (small county x race cells).",
+    "\"Adult correctional facilities\" GQ includes jails, state/federal prisons, military confinement."
+   ]
+  },
+  "acs5_civic": {
+   "source": "ACS 5-year race-iterated tables B05003A-I, C21001A-I, B16005A-I (+ C16002 all households)",
+   "endpoint": "https://api.census.gov/data/{vintage}/acs/acs5",
+   "vintages": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "pulled_at": "2026-12-20T06:35:05Z",
+   "script": "05_census_acs_civic.py + 07_build_justice_files.py",
+   "files": [
+    "geo_indicators_civic_acs5_race_2015.json",
+    "geo_indicators_civic_acs5_race_2016.json",
+    "geo_indicators_civic_acs5_race_2017.json",
+    "geo_indicators_civic_acs5_race_2018.json",
+    "geo_indicators_civic_acs5_race_2019.json",
+    "geo_indicators_civic_acs5_race_2020.json",
+    "geo_indicators_civic_acs5_race_2021.json",
+    "geo_indicators_civic_acs5_race_2022.json",
+    "geo_indicators_civic_acs5_race_2023.json",
+    "geo_indicators_civic_acs5_race_2024.json",
+    "geo_indicators_civic_acs5_place_race_2019.json",
+    "geo_indicators_civic_acs5_place_race_2024.json",
+    "geo_indicators_civic_acs5_zcta_race_2015.json",
+    "geo_indicators_civic_acs5_zcta_race_2016.json",
+    "geo_indicators_civic_acs5_zcta_race_2017.json",
+    "geo_indicators_civic_acs5_zcta_race_2018.json",
+    "geo_indicators_civic_acs5_zcta_race_2019.json",
+    "geo_indicators_civic_acs5_zcta_race_2020.json",
+    "geo_indicators_civic_acs5_zcta_race_2021.json",
+    "geo_indicators_civic_acs5_zcta_race_2022.json",
+    "geo_indicators_civic_acs5_zcta_race_2023.json",
+    "geo_indicators_civic_acs5_zcta_race_2024.json"
+   ],
+   "method": "V2: complete grid (every geography x indicator x race x vintage present; missing cells are SUPPRESSED rows with suppression_reason, never dropped or zero-filled). Shares with ACS MOE (proportion formula, 90% CI). Races: 8 race-iteration tables + the all-persons table (B05003, B21001 for veterans, B16005). ZCTA: explicit NE ZCTA list (<=2019 vintages need in=state:31; 2020+ must not). Places 2019+2024 keyed City:<Name> (geo_place_bridge.json) with place_fips. Suppression: universe < 100 (data standard MIN_DENOMINATOR; raw estimate kept in raw_value_suppressed), share > 100 from independently estimated small-area cells -> high_moe. Veteran all-persons share uses LEAF age x sex rows only (B21001 has subtotals).",
+   "known_limits": [
+    "C16002 limited-English households is all-households only (no race cut); the 2015 vintage publishes it as B16002.",
+    "low_reliability_cv_gt40pct flags rows whose MOE-based CV exceeds 40%.",
+    "ZCTA delineations change between 2010- and 2020-based vintages: ZCTAs absent from a vintage appear as api_no_estimate (geography_not_in_vintage_delineation) rows.",
+    "Independent spot-checks: 60/60 ZCTA checks (B05001, B05002, B29001, S2101, S1601, S1602, B05003B fresh calls) pass; state/county 15 checks pass."
+   ]
+  },
+  "cps_voting": {
+   "source": "CPS Voting & Registration Supplement (Nov), Nebraska, Census API microdata",
+   "endpoint": "https://api.census.gov/data/{year}/cps/voting/nov",
+   "years": [
+    2008,
+    2010,
+    2012,
+    2014,
+    2016,
+    2018,
+    2020,
+    2022,
+    2024
+   ],
+   "pulled_at": "2026-12-20T06:35:05Z",
+   "script": "06_census_cps_voting.py + 07_build_justice_files.py",
+   "files": [
+    "geo_indicators_civic_cps_voting_2008_2024.json"
+   ],
+   "method": "Weighted (PWSSWGT) share of citizens 18+ who voted (PES1) and who are registered = voted OR registered-nonvoter (PES1==1 or PES2==1; PES2 is asked only of non-voters - V1 mistakenly used PES2 alone). Non-response counts as not voted/registered. Pooled estimates give each election equal weight. sample_n shipped (no population denominator).",
+   "known_limits": [
+    "State level only. No replicate weights via API: moe_95_approx = SRS formula x assumed design effect 2.0 (indicative).",
+    "Cells with n < 30 respondents suppressed (Nebraska Black n = 26-56 per election; NHPI n <= 3). The pre-existing geo_indicators_civic.json publishes Black 2022 (n=26) and 2024 (n=27) values that fail this threshold."
+   ]
+  },
+  "fbi_cde_offense_state": {
+   "source": "FBI CDE arrests by numeric offense id",
+   "script": "10_fbi_offense_ids.py, 12_fbi_offense_state.py, 07b_build_fbi_offense_file.py",
+   "pulled_at": "2026-12-20T15:21:31Z",
+   "files": [
+    "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+   ],
+   "offense_groups": {
+    "homicide": [
+     11,
+     12
+    ],
+    "rape_legacy_definition": [
+     20
+    ],
+    "robbery": [
+     30
+    ],
+    "aggravated_assault": [
+     50
+    ],
+    "simple_assault": [
+     55
+    ],
+    "burglary": [
+     60
+    ],
+    "larceny_theft": [
+     70
+    ],
+    "motor_vehicle_theft": [
+     90
+    ],
+    "arson": [
+     110
+    ],
+    "stolen_property": [
+     210
+    ],
+    "vandalism": [
+     220
+    ],
+    "weapons": [
+     230
+    ],
+    "drug_possession_marijuana": [
+     158
+    ],
+    "drug_possession_other": [
+     157,
+     159,
+     160
+    ],
+    "drug_sale_manufacturing": [
+     152,
+     153,
+     154,
+     155
+    ],
+    "drug_all": [
+     150,
+     152,
+     153,
+     154,
+     155,
+     157,
+     158,
+     159,
+     160
+    ],
+    "dui": [
+     260
+    ],
+    "liquor_law": [
+     270
+    ],
+    "disorderly_conduct": [
+     290
+    ],
+    "vagrancy": [
+     300
+    ],
+    "family_offenses": [
+     250
+    ],
+    "fraud": [
+     190
+    ],
+    "all_other": [
+     310
+    ],
+    "forgery_counterfeiting": [
+     180
+    ],
+    "embezzlement": [
+     200
+    ],
+    "sex_offenses_nonforcible": [
+     240
+    ],
+    "human_trafficking": [
+     101,
+     141,
+     142,
+     143
+    ]
+   },
+   "known_limits": [
+    "Same limits as fbi_cde_state (no Hispanic, coverage, race completeness); offenses not mapped: prostitution, gambling, non-forcible sex offenses, runaway/curfew/suspicion/drunkenness (0 or immaterial in NE)."
+   ]
+  },
+  "opportunity_atlas": {
+   "source": "Opportunity Insights county_outcomes_simple.csv (Opportunity Atlas), jail_*_pooled_p25",
+   "url": "https://opportunityinsights.org/wp-content/uploads/2018/10/county_outcomes_simple.csv",
+   "pulled_at": "2026-12-20T06:43:12Z",
+   "files": [
+    "geo_indicators_criminal_justice_opportunity_atlas_county_2010.json"
+   ],
+   "known_limits": [
+    "Children born 1978-83 raised at parental 25th income percentile; outcome = incarcerated on 2010-04-01 (Census 2010 GQ based).",
+    "Race: non-Hispanic Black/White, Hispanic any race; AIAN/Asian not published at county level.",
+    "County = childhood county, not current residence.",
+    "Tract-level outcomes exist (tract_outcomes) but ZCTA is not published."
+   ]
+  },
+  "fbi_cde_shr_state": {
+   "source": "FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals)",
+   "pulled_at": "2026-12-20T15:21:36Z",
+   "files": [
+    "geo_indicators_criminal_justice_fbi_cde_shr_state_2025.json"
+   ],
+   "script": "17_fbi_shr_state.py, 17b_build_fbi_shr_file.py",
+   "known_limits": [
+    "api.usa.gov gateway returns 503 for /shr; keyless cde.ucr.cjis.gov/LATEST works.",
+    "SHR participation was incomplete before ~2010 (flagged); rates start 2010.",
+    "Omaha PD gap 2021-Jul 2023 -> those years suppressed.",
+    "Offender race known only for cleared cases; offender rates are NOT published.",
+    "Race includes Hispanics; Hispanic ethnicity emitted as counts only."
+   ]
+  },
+  "eac_eavs": {
+   "source": "EAC EAVS public-release CSV (A1a, F1a, C1a, C1b, E1a)",
+   "url": "https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys",
+   "years": [
+    2016,
+    2018,
+    2020,
+    2022,
+    2024
+   ],
+   "pulled_at": "2026-12-20T07:23:16Z",
+   "files": [
+    "geo_indicators_civic_eac_eavs_county_2016_2024.json"
+   ],
+   "script": "09b_eac_eavs.py",
+   "known_limits": [
+    "No race dimension in EAVS: race_group all only.",
+    "Turnout denominator = registered voters (not citizen voting-age pop); Nebraska has no inactive-voter category.",
+    "EAVS 2016 and 2022 variable meaning not codebook-verified (codebook PDF / not published); magnitudes consistent with 2018/2020/2024.",
+    "Jurisdictions = 93 counties; no sub-county geography is published.",
+    "Odd-year/other elections not covered."
+   ]
+  },
+  "bjs_state": {
+   "source": "BJS Prisoners in 2018/2019/2020/2022/2023 appendix race tables; Probation and Parole in the US 2021-2024 selected characteristics",
+   "urls": [
+    "https://bjs.ojp.gov/library/publications/prisoners-2023-statistical-tables",
+    "https://bjs.ojp.gov/library/publications/probation-and-parole-united-states-2023",
+    "https://bjs.ojp.gov/library/publications/probation-and-parole-united-states-2024"
+   ],
+   "pulled_at": "2026-12-20T15:21:52Z",
+   "files": [
+    "geo_indicators_criminal_justice_bjs_state_2018_2024.json"
+   ],
+   "script": "18_bjs_state.py",
+   "known_limits": [
+    "State level only (no county/ZIP geography in BJS public tables).",
+    "Prisoners 2021 table is not in the published downloadable bundle; Prisoners in 2024 not yet published.",
+    "Probation/parole race groups are White/Black/Hispanic/Other(+Unknown) only.",
+    "Rates use all-age Census PEP populations; BJS official rates use adult populations.",
+    "Jail populations by race: BJS publishes only national tables; county ASJ/COJ microdata require a free NACJD/ICPSR login (see gap ledger)."
+   ]
+  },
+  "phase2_tract_place": {
+   "script": "05c_census_acs_civic_tract.py, 04_census_decennial_gq.py tract|place, 07d_build_tract_place_files.py",
+   "pulled_at": "2026-12-20T20:38:09Z",
+   "summary": {
+    "acs_tract_2020": 25438,
+    "acs_tract_2021": 25438,
+    "acs_tract_2022": 25438,
+    "acs_tract_2023": 25438,
+    "acs_tract_2024": 25438,
+    "acs_tract_2010": 24472,
+    "acs_tract_2011": 24472,
+    "acs_tract_2012": 24472,
+    "acs_tract_2013": 24472,
+    "acs_tract_2014": 24472,
+    "acs_tract_2015": 24472,
+    "acs_tract_2016": 24472,
+    "acs_tract_2017": 24472,
+    "acs_tract_2018": 24472,
+    "acs_tract_2019": 24472,
+    "gq_tract_2020": 29862,
+    "gq_tract_2010": 28728,
+    "gq_place": 64044,
+    "gq_place_ids_not_in_bridge": {
+     "2010": 1,
+     "2020": 0
+    }
+   },
+   "known_limits": [
+    "ACS tract: vintages 2020-2024 only (2020 tract boundaries). 2015-2019 vintages use 2010 tracts: 19 of 532 ids are not in the site crosswalk and boundaries differ -> not emitted.",
+    "Decennial GQ tract: 2020 only (2010 SF1 tracts are 2010 boundaries).",
+    "Decennial GQ place: places absent from a decade (incorporation changes) appear as api_no_estimate rows; Census places not in geo_place_bridge.json are not emitted (counts in summary).",
+    "Tract-level race cells are mostly small: universe < 100 is suppressed (low_n) with the raw estimate kept in raw_value_suppressed."
+   ]
+  },
+  "crdc_discipline": {
+   "source": "ED Civil Rights Data Collection public-use files 2017-18, 2020-21, 2021-22 (school level, Nebraska rows)",
+   "url": "https://civilrightsdata.ed.gov/data",
+   "county_map": "NCES EDGE public school geocodes (CNTY)",
+   "pulled_at": "2026-12-20T15:16:59Z",
+   "files": [
+    "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+   ],
+   "script": "21_crdc_discipline.py",
+   "log": {
+    "2018": {
+     "schools_in_enrollment": 1055,
+     "schools_with_county": 1047,
+     "measures": {
+      "iss": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "oos_single": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "oos_multiple": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "expulsion_with_services": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "expulsion_without_services": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "law_enforcement_referral": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "school_arrest": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "corporal_punishment": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "retention": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "harassment_race_reported": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      },
+      "gifted_talented": {
+       "schools": 1055,
+       "with_enrollment": 1055
+      }
+     }
+    },
+    "2021": {
+     "schools_in_enrollment": 1049,
+     "schools_with_county": 1042,
+     "measures": {
+      "iss": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "oos_single": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "oos_multiple": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "expulsion_with_services": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "expulsion_without_services": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "law_enforcement_referral": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "school_arrest": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "corporal_punishment": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "retention": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "harassment_race_reported": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      },
+      "gifted_talented": {
+       "schools": 1049,
+       "with_enrollment": 1049
+      }
+     }
+    },
+    "2022": {
+     "schools_in_enrollment": 1053,
+     "schools_with_county": 1047,
+     "measures": {
+      "iss": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "oos_single": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "oos_multiple": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "expulsion_with_services": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "expulsion_without_services": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "law_enforcement_referral": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "school_arrest": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "corporal_punishment": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "retention": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "harassment_race_reported": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      },
+      "gifted_talented": {
+       "schools": 1053,
+       "with_enrollment": 1053
+      }
+     }
+    }
+   },
+   "known_limits": [
+    "County = county of the SCHOOL (not student residence). Rollups of school-reported counts; reserved negative codes exclude that school from the cell.",
+    "CRDC counts are students (a student suspended twice counts once in single/multiple split).",
+    "2015-16 and earlier: not included (layout differs); 2019-20 not collected (COVID).",
+    "Race: Hispanic any race, other groups non-Hispanic; no Unknown/Other category exists in CRDC.",
+    "pct > 100 (events counted instead of students) is suppressed high_moe."
+   ]
+  },
+  "eac_eavs_2014": {
+   "source": "EAC EAVS public-release CSV (A1a, F1a, C1a, C1b, E1a)",
+   "url": "https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys",
+   "years": [
+    2014
+   ],
+   "pulled_at": "2026-12-20T15:33:21Z",
+   "files": [
+    "geo_indicators_civic_eac_eavs_county_2014.json"
+   ],
+   "script": "09c_eac_eavs_2014.py",
+   "known_limits": [
+    "No race dimension in EAVS: race_group all only.",
+    "Turnout denominator = registered voters (not citizen voting-age pop); Nebraska has no inactive-voter category.",
+    "EAVS 2016 and 2022 variable meaning not codebook-verified (codebook PDF / not published); magnitudes consistent with 2018/2020/2024.",
+    "Jurisdictions = 93 counties; no sub-county geography is published.",
+    "Odd-year/other elections not covered."
+   ]
+  },
+  "eac_eavs_2012": {
+   "source": "EAC EAVS public-release CSV (A1a, F1a, C1a, C1b, E1a)",
+   "url": "https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys",
+   "years": [
+    2012
+   ],
+   "pulled_at": "2026-12-20T15:36:47Z",
+   "files": [
+    "geo_indicators_civic_eac_eavs_county_2012.json"
+   ],
+   "script": "09d_eac_eavs_2012.py",
+   "known_limits": [
+    "No race dimension in EAVS: race_group all only.",
+    "Turnout denominator = registered voters (not citizen voting-age pop); Nebraska has no inactive-voter category.",
+    "EAVS 2016 and 2022 variable meaning not codebook-verified (codebook PDF / not published); magnitudes consistent with 2018/2020/2024.",
+    "Jurisdictions = 93 counties; no sub-county geography is published.",
+    "Odd-year/other elections not covered."
+   ]
+  },
+  "acs_places_not_in_bridge": {},
+  "fbi_cde_offense_county": {
+   "source": "FBI CDE /arrest/agency/{ORI}/{offenseId} (keyless cde.ucr.cjis.gov/LATEST)",
+   "pulled_at": "2026-12-20T19:57:11Z",
+   "files": [
+    "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+   ],
+   "script": "22_fbi_agency_offense.py, 07e_build_fbi_offense_county.py",
+   "known_limits": [
+    "Same limits as fbi_cde_county (county of the arresting agency; Omaha gap; late-NIBRS flags; White includes Hispanic).",
+    "15 offense groups (the offense ids pulled); other offense ids not pulled at agency level.",
+    "Agencies with zero total arrests in a window were not queried (contribute 0)."
+   ]
+  },
+  "fbi_cde_shr_hate_county": {
+   "source": "FBI CDE per-agency SHR and hate-crime reports (keyless cde.ucr.cjis.gov/LATEST)",
+   "pulled_at": "2026-12-20T20:14:31Z",
+   "files": [
+    "geo_indicators_criminal_justice_fbi_cde_shr_county_2025.json",
+    "geo_indicators_criminal_justice_fbi_cde_hate_crime_county_2025.json"
+   ],
+   "script": "23_fbi_agency_shr_hate.py, 07f_build_fbi_shr_hate_county.py",
+   "known_limits": [
+    "County of the reporting agency; Omaha PD gap -> Douglas 2021-2025 suppressed; SHR participation varies; offender race known only for cleared cases (counts only).",
+    "Hate crime race_group = TARGETED group (Anti-<group> bias); All = total race/ethnicity/ancestry-bias incidents incl. Anti-Arab and Anti-Other; Hispanic rate not published (no county Hispanic PEP denominator in this pipeline).",
+    "NIBRS per-agency victim/offender demographics return null for Nebraska."
+   ]
+  },
+  "icpsr_jails": {
+   "source": "BJS Census of Jails 2019 and Annual Survey of Jails 2021-2023 via ICPSR/NACJD (user-accepted Terms of Use; raw files kept in git-ignored cache, not redistributed)",
+   "citations": [
+    "United States Department of Justice. Office of Justice Programs. Bureau of Justice Statistics. Census of Jails, 2019. ICPSR38323-v1. Ann Arbor, MI: ICPSR, 2021.",
+    "United States Department of Justice. Office of Justice Programs. Bureau of Justice Statistics. Annual Survey of Jails, 2021. ICPSR38573-v2. Ann Arbor, MI: ICPSR, 2023.",
+    "United States Department of Justice. Office of Justice Programs. Bureau of Justice Statistics. Annual Survey of Jails, 2022. ICPSR38900-v1. Ann Arbor, MI: ICPSR, 2023.",
+    "United States Department of Justice. Office of Justice Programs. Bureau of Justice Statistics. Annual Survey of Jails, 2023. ICPSR39202-v1. Ann Arbor, MI: ICPSR, 2025."
+   ],
+   "terms": "https://www.icpsr.umich.edu/web/NACJD/ (ICPSR Terms of Use: use for research/statistical purposes only; no identification of research subjects; cite the data; no redistribution of the raw files)",
+   "pulled_at": "2026-12-20T21:08:54Z",
+   "files": [
+    "geo_indicators_criminal_justice_icpsr_jails_2019_2023.json"
+   ],
+   "script": "24_icpsr_jails.py",
+   "years_built": [
+    2019,
+    2021,
+    2022,
+    2023
+   ],
+   "known_limits": [
+    "Census of Jails 2019 covers all jails; ASJ 2021-2023 is a national SAMPLE: county rows exist only for counties whose jail was sampled (others are suppressed api_no_estimate).",
+    "County value = unweighted reported/imputed count in the sampled jail(s) in that county; state value = survey-weighted estimate with no published variance.",
+    "Counts are persons confined on a single reference day (midyear), not annual admissions; residents may be held in another county, so the per-100k rate is a location-based indicator.",
+    "Where a county jail held fewer than 10 people in total, race-specific cells are suppressed (disclosure rule).",
+    "Public-use files only; restricted-use files (38323 DS3, 38573 DS2) were never requested."
+   ]
+  }
+ },
+ "updated_at": "2026-12-20T20:23:14Z"
+}

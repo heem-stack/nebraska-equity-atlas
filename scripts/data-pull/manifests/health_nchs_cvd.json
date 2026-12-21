@@ -1,0 +1,57 @@
+{
+ "domain": "health_nchs_cvd",
+ "pulled_at": "2026-12-20T14:56:21Z",
+ "datasets": [
+  {
+   "kind": "heart",
+   "id": "48mw-5apu",
+   "period": "2014-2016"
+  },
+  {
+   "kind": "heart",
+   "id": "jiwm-ppbh",
+   "period": "2018-2020"
+  },
+  {
+   "kind": "heart",
+   "id": "55yu-xksw",
+   "period": "2019-2021"
+  },
+  {
+   "kind": "heart",
+   "id": "mri7-5jtw",
+   "period": "2022-2024"
+  },
+  {
+   "kind": "stroke",
+   "id": "kgsi-35re",
+   "period": "2014-2016"
+  },
+  {
+   "kind": "stroke",
+   "id": "y5ii-knwc",
+   "period": "2022-2024"
+  }
+ ],
+ "file": {
+  "geo_indicators_health_nchs_cvd_county_state_2014_2024.json": {
+   "rows": 10440,
+   "suppressed_rows": 7039,
+   "ids": [
+    "health.heart_disease_mortality",
+    "health.heart_disease_mortality_female",
+    "health.heart_disease_mortality_male",
+    "health.stroke_mortality",
+    "health.stroke_mortality_female",
+    "health.stroke_mortality_male"
+   ]
+  }
+ },
+ "rows_already_in_legacy_file_skipped": 558,
+ "not_published_noncanonical_race": {
+  "48mw-5apu|Asian and Pacific Islander": 282,
+  "jiwm-ppbh|Asian and Pacific Islander": 282,
+  "kgsi-35re|Asian and Pacific Islander": 282
+ },
+ "root_cause_F28": "ROOT CAUSE of data-quality fix F28 (1,116 NCHS rows dropped): the legacy extract folded the SEX stratification into the race label ('Black - Female'), which the app maps\nto the race only, so sex-split rows collided with the race total. The source carries Sex (stratification1) and Race/Ethnicity (stratification2) as separate dimensions.\nCorrected join here: Overall-sex rows keep the registered ids (health.heart_disease_mortality / health.stroke_mortality); Male and Female are SEPARATE ids\n(<id>_male / <id>_female), so the key never collides and no app change is needed.  Also adds the five race groups the legacy extract never carried\n(Hispanic, AIAN, Asian, NHPI, multiracial) and the earlier 3-year periods.  Rows already in geo_indicators_health_nchs_mortality.json are not repeated.\nCombined 'Asian and Pacific Islander' (2014-16, 2018-20 vintages) is not a canonical group -> not published (recorded in the manifest).\nWrites geo_indicators_health_nchs_cvd_county_state_2014_2024.json + manifests health_nchs_cvd.json / health_nchs_cvd_indicator_metadata.json."
+}

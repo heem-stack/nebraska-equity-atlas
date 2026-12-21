@@ -1,0 +1,158 @@
+{
+ "asian_nhpi_combined_years_excluded": {
+  "1991": 190,
+  "1992": 242,
+  "1993": 305,
+  "1994": 392,
+  "1995": 367,
+  "1996": 289,
+  "1997": 382,
+  "1998": 381,
+  "1999": 354,
+  "2000": 344,
+  "2001": 309,
+  "2002": 257,
+  "2003": 339,
+  "2004": 298,
+  "2005": 313,
+  "2006": 287,
+  "2007": 294,
+  "2008": 321,
+  "2009": 359,
+  "2010": 364,
+  "2011": 404,
+  "2012": 415
+ },
+ "race_total_vs_monthly_total_mismatch_gt5pct": {
+  "1991": {
+   "race_sum": 80585,
+   "monthly_total": 89423
+  },
+  "1992": {
+   "race_sum": 74170,
+   "monthly_total": 82498
+  },
+  "1993": {
+   "race_sum": 74422,
+   "monthly_total": 83698
+  },
+  "1994": {
+   "race_sum": 81947,
+   "monthly_total": 93123
+  },
+  "1995": {
+   "race_sum": 88091,
+   "monthly_total": 102166
+  },
+  "1996": {
+   "race_sum": 69576,
+   "monthly_total": 79745
+  },
+  "1997": {
+   "race_sum": 96805,
+   "monthly_total": 115683
+  },
+  "1998": {
+   "race_sum": 99044,
+   "monthly_total": 116487
+  },
+  "1999": {
+   "race_sum": 97092,
+   "monthly_total": 115484
+  },
+  "2000": {
+   "race_sum": 96027,
+   "monthly_total": 116576
+  },
+  "2001": {
+   "race_sum": 92395,
+   "monthly_total": 115004
+  },
+  "2002": {
+   "race_sum": 93463,
+   "monthly_total": 117675
+  },
+  "2003": {
+   "race_sum": 92055,
+   "monthly_total": 113051
+  },
+  "2004": {
+   "race_sum": 93447,
+   "monthly_total": 115785
+  },
+  "2005": {
+   "race_sum": 95723,
+   "monthly_total": 118649
+  },
+  "2006": {
+   "race_sum": 91518,
+   "monthly_total": 113102
+  },
+  "2007": {
+   "race_sum": 89470,
+   "monthly_total": 110407
+  },
+  "2008": {
+   "race_sum": 89721,
+   "monthly_total": 111398
+  },
+  "2009": {
+   "race_sum": 86909,
+   "monthly_total": 107515
+  },
+  "2010": {
+   "race_sum": 83719,
+   "monthly_total": 104399
+  },
+  "2011": {
+   "race_sum": 82771,
+   "monthly_total": 104094
+  },
+  "2012": {
+   "race_sum": 78098,
+   "monthly_total": 99438
+  },
+  "2013": {
+   "race_sum": 72029,
+   "monthly_total": 93522
+  },
+  "2014": {
+   "race_sum": 74738,
+   "monthly_total": 99497
+  },
+  "2015": {
+   "race_sum": 47997,
+   "monthly_total": 67440
+  },
+  "2016": {
+   "race_sum": 71237,
+   "monthly_total": 96113
+  },
+  "2017": {
+   "race_sum": 56796,
+   "monthly_total": 67225
+  },
+  "2018": {
+   "race_sum": 71191,
+   "monthly_total": 89145
+  },
+  "2019": {
+   "race_sum": 66761,
+   "monthly_total": 82762
+  },
+  "2020": {
+   "race_sum": 54587,
+   "monthly_total": 64227
+  }
+ },
+ "county_multi_county_or_unmapped_agencies_excluded": {
+  "2016-2020": {
+   "agencies": 7,
+   "arrests": 4046
+  },
+  "2021-2025": {
+   "agencies": 7,
+   "arrests": 1557
+  }
+ }
+}

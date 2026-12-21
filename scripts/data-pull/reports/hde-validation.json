@@ -1,0 +1,1261 @@
+{
+ "generated_at": "2026-12-20T23:26:17.123Z",
+ "total_rows": 5675059,
+ "gates": {
+  "1_duplicate_identity_keys": {
+   "pass": true,
+   "duplicates": 0,
+   "samples": []
+  },
+  "2_value_plausibility_and_single_unit_per_indicator": {
+   "pass": true,
+   "problems": 0,
+   "samples": [],
+   "mixed_unit_indicators": []
+  },
+  "2b_labels_place_ids_suppression_shape": {
+   "pass": true,
+   "rows_without_indicator_label": 0,
+   "bad_place_ids": 0,
+   "bad_suppression_shape": 0
+  },
+  "3a_zcta_every_zip_every_race_every_indicator": {
+   "pass": true,
+   "cells_checked": 3027,
+   "missing_cells": 0,
+   "examples": [],
+   "current_zctas": 586
+  },
+  "3_row_counts_per_geography_level": {
+   "pass": true,
+   "distinct_geographies_with_all_race_rows": {
+    "county|2014|OTHER": 93,
+    "county|2015|OTHER": 93,
+    "county|2016|OTHER": 93,
+    "county|2017|OTHER": 93,
+    "county|2018|OTHER": 93,
+    "county|2019|OTHER": 93,
+    "county|2021|OTHER": 93,
+    "county|2022|OTHER": 93,
+    "county|2023|OTHER": 93,
+    "county|2024|OTHER": 93,
+    "county|2025|OTHER": 93,
+    "state|2014|OTHER": 1,
+    "state|2015|OTHER": 1,
+    "state|2016|OTHER": 1,
+    "state|2017|OTHER": 1,
+    "state|2018|OTHER": 1,
+    "state|2019|OTHER": 1,
+    "state|2021|OTHER": 1,
+    "state|2022|OTHER": 1,
+    "state|2023|OTHER": 1,
+    "state|2024|OTHER": 1,
+    "state|2025|OTHER": 1,
+    "place|2014|OTHER": 282,
+    "place|2015|OTHER": 285,
+    "place|2016|OTHER": 283,
+    "place|2017|OTHER": 279,
+    "place|2018|OTHER": 280,
+    "place|2019|OTHER": 278,
+    "place|2021|OTHER": 274,
+    "place|2022|OTHER": 271,
+    "place|2023|OTHER": 271,
+    "place|2024|OTHER": 2,
+    "place|2025|OTHER": 2,
+    "county|2009|ACS5": 93,
+    "county|2010|ACS5": 93,
+    "county|2011|ACS5": 93,
+    "county|2012|ACS5": 93,
+    "county|2013|ACS5": 93,
+    "state|2009|ACS5": 1,
+    "state|2010|ACS5": 1,
+    "state|2011|ACS5": 1,
+    "state|2012|ACS5": 1,
+    "state|2013|ACS5": 1,
+    "county|2014|ACS5": 93,
+    "county|2015|ACS5": 93,
+    "county|2016|ACS5": 93,
+    "county|2017|ACS5": 93,
+    "county|2018|ACS5": 93,
+    "state|2014|ACS5": 1,
+    "state|2015|ACS5": 1,
+    "state|2016|ACS5": 1,
+    "state|2017|ACS5": 1,
+    "state|2018|ACS5": 1,
+    "county|2019|ACS5": 93,
+    "county|2020|ACS5": 93,
+    "county|2021|ACS5": 93,
+    "county|2022|ACS5": 93,
+    "county|2023|ACS5": 93,
+    "county|2024|ACS5": 93,
+    "state|2019|ACS5": 1,
+    "state|2020|ACS5": 1,
+    "state|2021|ACS5": 1,
+    "state|2022|ACS5": 1,
+    "state|2023|ACS5": 1,
+    "state|2024|ACS5": 1,
+    "place|2009|ACS5": 536,
+    "place|2010|ACS5": 580,
+    "place|2011|ACS5": 580,
+    "place|2012|ACS5": 580,
+    "place|2013|ACS5": 580,
+    "place|2014|ACS5": 580,
+    "place|2015|ACS5": 580,
+    "place|2016|ACS5": 580,
+    "place|2017|ACS5": 580,
+    "place|2018|ACS5": 580,
+    "place|2019|ACS5": 580,
+    "place|2020|ACS5": 590,
+    "place|2021|ACS5": 590,
+    "place|2022|ACS5": 590,
+    "place|2023|ACS5": 593,
+    "place|2024|ACS5": 593,
+    "tract|2009|ACS5": 503,
+    "tract|2010|ACS5": 532,
+    "tract|2011|ACS5": 532,
+    "tract|2012|ACS5": 532,
+    "tract|2013|ACS5": 532,
+    "tract|2014|ACS5": 532,
+    "tract|2015|ACS5": 532,
+    "tract|2016|ACS5": 532,
+    "tract|2017|ACS5": 532,
+    "tract|2018|ACS5": 532,
+    "tract|2019|ACS5": 532,
+    "tract|2020|ACS5": 553,
+    "tract|2021|ACS5": 553,
+    "tract|2022|ACS5": 553,
+    "tract|2023|ACS5": 553,
+    "tract|2024|ACS5": 553,
+    "zcta|2015|ACS5": 587,
+    "zcta|2016|ACS5": 587,
+    "zcta|2017|ACS5": 587,
+    "zcta|2018|ACS5": 587,
+    "zcta|2019|ACS5": 587,
+    "zcta|2020|ACS5": 587,
+    "zcta|2021|ACS5": 586,
+    "zcta|2022|ACS5": 586,
+    "zcta|2023|ACS5": 586,
+    "zcta|2024|ACS5": 586,
+    "county|2010|OTHER": 93,
+    "county|2011|OTHER": 93,
+    "county|2012|OTHER": 93,
+    "county|2013|OTHER": 93,
+    "county|2020|OTHER": 93,
+    "state|2010|OTHER": 1,
+    "state|2011|OTHER": 1,
+    "state|2012|OTHER": 1,
+    "state|2013|OTHER": 1,
+    "state|2020|OTHER": 1,
+    "place|2010|OTHER": 580,
+    "place|2011|OTHER": 296,
+    "place|2012|OTHER": 293,
+    "place|2013|OTHER": 291,
+    "place|2020|OTHER": 590,
+    "zcta|2010|OTHER": 352,
+    "zcta|2011|OTHER": 350,
+    "zcta|2012|OTHER": 348,
+    "zcta|2013|OTHER": 346,
+    "zcta|2014|OTHER": 337,
+    "zcta|2015|OTHER": 339,
+    "zcta|2016|OTHER": 337,
+    "zcta|2017|OTHER": 333,
+    "zcta|2018|OTHER": 338,
+    "zcta|2019|OTHER": 336,
+    "zcta|2020|OTHER": 586,
+    "zcta|2021|OTHER": 331,
+    "zcta|2022|OTHER": 330,
+    "zcta|2023|OTHER": 330,
+    "tract|2010|OTHER": 532,
+    "tract|2020|OTHER": 553,
+    "tract|2025|OTHER": 74,
+    "tract|2026|OTHER": 68,
+    "county|2026|OTHER": 11
+   },
+   "problems": []
+  },
+  "4_all_race_totals_reconcile_to_base_tables": {
+   "pass": true,
+   "results": [
+    {
+     "ind": "acs5_b25003_households",
+     "geo": "state",
+     "year": 2024,
+     "compared": 1,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b25003_households",
+     "geo": "county",
+     "year": 2024,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b25003_households",
+     "geo": "county",
+     "year": 2019,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b25003_households",
+     "geo": "county",
+     "year": 2014,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b25003_households",
+     "geo": "place",
+     "year": 2024,
+     "compared": 593,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b25003_households",
+     "geo": "zcta",
+     "year": 2024,
+     "compared": 586,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b25003_households",
+     "geo": "tract",
+     "year": 2024,
+     "compared": 553,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b01001_population",
+     "geo": "state",
+     "year": 2024,
+     "compared": 1,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b01001_population",
+     "geo": "county",
+     "year": 2024,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b01001_population",
+     "geo": "county",
+     "year": 2019,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b01001_population",
+     "geo": "county",
+     "year": 2014,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b01001_population",
+     "geo": "place",
+     "year": 2024,
+     "compared": 593,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b01001_population",
+     "geo": "zcta",
+     "year": 2024,
+     "compared": 586,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b01001_population",
+     "geo": "tract",
+     "year": 2024,
+     "compared": 553,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_c15002_population_25plus",
+     "geo": "state",
+     "year": 2024,
+     "compared": 1,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_c15002_population_25plus",
+     "geo": "county",
+     "year": 2024,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_c15002_population_25plus",
+     "geo": "county",
+     "year": 2019,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_c15002_population_25plus",
+     "geo": "county",
+     "year": 2014,
+     "compared": 93,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_c15002_population_25plus",
+     "geo": "place",
+     "year": 2024,
+     "compared": 593,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_c15002_population_25plus",
+     "geo": "zcta",
+     "year": 2024,
+     "compared": 586,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_c15002_population_25plus",
+     "geo": "tract",
+     "year": 2024,
+     "compared": 553,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "ind": "acs5_b25014_overcrowded_rate.denominator vs B25003 households",
+     "geo": "county",
+     "year": 2024,
+     "compared": 93,
+     "mismatches": 0
+    },
+    {
+     "ind": "acs5_b25014_overcrowded_rate.denominator vs B25003 households",
+     "geo": "place",
+     "year": 2024,
+     "compared": 0,
+     "mismatches": 0
+    },
+    {
+     "ind": "acs5_b25014_overcrowded_rate.denominator vs B25003 households",
+     "geo": "state",
+     "year": 2024,
+     "compared": 1,
+     "mismatches": 0
+    }
+   ]
+  },
+  "5_cross_source_checks": {
+   "pass": true,
+   "s2502_homeownership": [
+    {
+     "geo": "state",
+     "compared": 8,
+     "max_abs_diff_pp": 0
+    },
+    {
+     "geo": "county",
+     "compared": 226,
+     "max_abs_diff_pp": 0
+    }
+   ],
+   "s1501_attainment": [
+    {
+     "geo": "state",
+     "hs_compared": 8,
+     "hs_max_abs_diff_pp": 0.04,
+     "ba_compared": 8,
+     "ba_max_abs_diff_pp": 0.04
+    },
+    {
+     "geo": "county",
+     "hs_compared": 299,
+     "hs_max_abs_diff_pp": 0.05,
+     "ba_compared": 299,
+     "ba_max_abs_diff_pp": 0.05
+    }
+   ],
+   "b02001_b03002_population": [
+    {
+     "geo": "state",
+     "year": 2024,
+     "compared": 8,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "geo": "county",
+     "year": 2024,
+     "compared": 744,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "geo": "county",
+     "year": 2019,
+     "compared": 744,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "geo": "county",
+     "year": 2014,
+     "compared": 744,
+     "mismatches": 0,
+     "ex": []
+    },
+    {
+     "geo": "place",
+     "year": 2024,
+     "compared": 4744,
+     "mismatches": 0,
+     "ex": []
+    }
+   ],
+   "rent_burden_b25070_vs_b25140": [
+    {
+     "geo": "state",
+     "compared": 1,
+     "median_diff_pp": -2.34,
+     "max_exceedance_pp": -2.34,
+     "min_diff_pp": -2.34
+    },
+    {
+     "geo": "county",
+     "compared": 78,
+     "median_diff_pp": -1.3,
+     "max_exceedance_pp": 0,
+     "min_diff_pp": -13.28
+    }
+   ]
+  },
+  "6_spot_checks_second_api_call": {
+   "pass": true,
+   "indicators_checked": 56,
+   "checks": 376,
+   "problems": [],
+   "sample": [
+    {
+     "id": "acs5_b01001_pct_65plus",
+     "geo": "31047",
+     "level": "county",
+     "race": "black",
+     "year": 2014,
+     "out": 0,
+     "api": 0
+    },
+    {
+     "id": "acs5_b01001_pct_65plus",
+     "geo": "31031",
+     "level": "county",
+     "race": "hispanic",
+     "year": 2016,
+     "out": 0,
+     "api": 0
+    },
+    {
+     "id": "acs5_b01001_pct_65plus",
+     "geo": "31",
+     "level": "state",
+     "race": "aian",
+     "year": 2016,
+     "out": 6.83,
+     "api": 6.83
+    },
+    {
+     "id": "acs5_b01001_pct_65plus",
+     "geo": "City:Inland",
+     "level": "place",
+     "race": "all",
+     "year": 2014,
+     "out": 0,
+     "api": 0
+    },
+    {
+     "id": "acs5_b01001_pct_65plus",
+     "geo": "31109001800",
+     "level": "tract",
+     "race": "hispanic",
+     "year": 2017,
+     "out": 0,
+     "api": 0
+    },
+    {
+     "id": "acs5_b01001_pct_65plus",
+     "geo": "31013",
+     "level": "county",
+     "race": "all",
+     "year": 2015,
+     "out": 15.79,
+     "api": 15.79
+    },
+    {
+     "id": "acs5_b01001_pct_65plus",
+     "geo": "31015",
+     "level": "county",
+     "race": "white",
+     "year": 2016,
+     "out": 26.39,
+     "api": 26.39
+    },
+    {
+     "id": "acs5_b01001_pct_under18",
+     "geo": "31047",
+     "level": "county",
+     "race": "black",
+     "year": 2014,
+     "out": 31.88,
+     "api": 31.88
+    },
+    {
+     "id": "acs5_b01001_pct_under18",
+     "geo": "31031",
+     "level": "county",
+     "race": "hispanic",
+     "year": 2016,
+     "out": 5.7,
+     "api": 5.7
+    },
+    {
+     "id": "acs5_b01001_pct_under18",
+     "geo": "31",
+     "level": "state",
+     "race": "aian",
+     "year": 2016,
+     "out": 35.99,
+     "api": 35.99
+    },
+    {
+     "id": "acs5_b01001_pct_under18",
+     "geo": "City:Inland",
+     "level": "place",
+     "race": "all",
+     "year": 2014,
+     "out": 35.71,
+     "api": 35.71
+    },
+    {
+     "id": "acs5_b01001_pct_under18",
+     "geo": "31109001800",
+     "level": "tract",
+     "race": "hispanic",
+     "year": 2017,
+     "out": 29.91,
+     "api": 29.91
+    }
+   ]
+  },
+  "6b_spot_checks_acs1_spp_dhc": {
+   "pass": true,
+   "checks": 497,
+   "problems": [],
+   "sample": [
+    {
+     "id": "acs1_b01001_pct_65plus",
+     "geo": "31",
+     "level": "state",
+     "race": "black",
+     "year": 2017,
+     "out": 7.67,
+     "api": 7.67
+    },
+    {
+     "id": "acs1_b01001_pct_65plus",
+     "geo": "31",
+     "level": "state",
+     "race": "hispanic",
+     "year": 2017,
+     "out": 4,
+     "api": 4
+    },
+    {
+     "id": "acs1_b01001_pct_65plus",
+     "geo": "31109",
+     "level": "county",
+     "race": "all",
+     "year": 2014,
+     "out": 12.04,
+     "api": 12.04
+    },
+    {
+     "id": "acs1_b01001_pct_65plus",
+     "geo": "31055",
+     "level": "county",
+     "race": "black",
+     "year": 2024,
+     "out": 10.3,
+     "api": 10.3
+    },
+    {
+     "id": "acs1_b01001_pct_65plus",
+     "geo": "City:Lincoln",
+     "level": "place",
+     "race": "all",
+     "year": 2022,
+     "out": 15.26,
+     "api": 15.26
+    },
+    {
+     "id": "acs1_b01001_pct_65plus",
+     "geo": "31109",
+     "level": "county",
+     "race": "white",
+     "year": 2014,
+     "out": 13.79,
+     "api": 13.79
+    },
+    {
+     "id": "acs1_b01001_pct_65plus",
+     "geo": "31055",
+     "level": "county",
+     "race": "all",
+     "year": 2014,
+     "out": 11.53,
+     "api": 11.53
+    },
+    {
+     "id": "acs1_b01001_pct_under18",
+     "geo": "31",
+     "level": "state",
+     "race": "black",
+     "year": 2017,
+     "out": 28.19,
+     "api": 28.19
+    }
+   ]
+  }
+ },
+ "definition_audit": [
+  {
+   "id": "acs5_b25008_population_owner_occupied_rate",
+   "numerator": [
+    "Total!!Owner occupied"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25008_population_renter_occupied_rate",
+   "numerator": [
+    "Total!!Renter occupied"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25008_population_in_households",
+   "vars": [
+    "Total"
+   ]
+  },
+  {
+   "id": "acs5_c15010_stem_major_rate",
+   "numerator": [
+    "Total!!Science and Engineering"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c15010_business_major_rate",
+   "numerator": [
+    "Total!!Business"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c15010_education_major_rate",
+   "numerator": [
+    "Total!!Education"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c15010_bachelors_holders",
+   "vars": [
+    "Total"
+   ]
+  },
+  {
+   "id": "acs5_b25003_homeownership_rate",
+   "numerator": [
+    "Total!!Owner occupied"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25003_renter_rate",
+   "numerator": [
+    "Total!!Renter occupied"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25003_households",
+   "vars": [
+    "Total"
+   ]
+  },
+  {
+   "id": "acs5_b25014_overcrowded_rate",
+   "numerator": [
+    "Total!!1.01 or more occupants per room"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25140_cost_burdened_rate",
+   "numerator": [
+    "Total!!Owned Units with a Mortgage!!Over 30 Percent",
+    "Total!!Owned Units without a Mortgage!!Over 30 Percent",
+    "Total!!Rented!!Over 30 Percent"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": [
+    "Total!!Owned Units with a Mortgage!!Not Calculated",
+    "Total!!Owned Units without a Mortgage!!Not Calculated",
+    "Total!!Rented!!Not Calculated"
+   ]
+  },
+  {
+   "id": "acs5_b25140_severe_cost_burdened_rate",
+   "numerator": [
+    "Total!!Owned Units with a Mortgage!!Over 50 Percent",
+    "Total!!Owned Units without a Mortgage!!Over 50 Percent",
+    "Total!!Rented!!Over 50 Percent"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": [
+    "Total!!Owned Units with a Mortgage!!Not Calculated",
+    "Total!!Owned Units without a Mortgage!!Not Calculated",
+    "Total!!Rented!!Not Calculated"
+   ]
+  },
+  {
+   "id": "acs5_b25140_renter_cost_burdened_rate",
+   "numerator": [
+    "Total!!Rented!!Over 30 Percent"
+   ],
+   "denominator_plus": [
+    "Total!!Rented"
+   ],
+   "denominator_minus": [
+    "Total!!Rented!!Not Calculated"
+   ]
+  },
+  {
+   "id": "acs5_b25140_renter_severe_cost_burdened_rate",
+   "numerator": [
+    "Total!!Rented!!Over 50 Percent"
+   ],
+   "denominator_plus": [
+    "Total!!Rented"
+   ],
+   "denominator_minus": [
+    "Total!!Rented!!Not Calculated"
+   ]
+  },
+  {
+   "id": "acs5_b25140_owner_cost_burdened_rate",
+   "numerator": [
+    "Total!!Owned Units with a Mortgage!!Over 30 Percent",
+    "Total!!Owned Units without a Mortgage!!Over 30 Percent"
+   ],
+   "denominator_plus": [
+    "Total!!Owned Units with a Mortgage",
+    "Total!!Owned Units without a Mortgage"
+   ],
+   "denominator_minus": [
+    "Total!!Owned Units with a Mortgage!!Not Calculated",
+    "Total!!Owned Units without a Mortgage!!Not Calculated"
+   ]
+  },
+  {
+   "id": "acs5_b25140_owner_severe_cost_burdened_rate",
+   "numerator": [
+    "Total!!Owned Units with a Mortgage!!Over 50 Percent",
+    "Total!!Owned Units without a Mortgage!!Over 50 Percent"
+   ],
+   "denominator_plus": [
+    "Total!!Owned Units with a Mortgage",
+    "Total!!Owned Units without a Mortgage"
+   ],
+   "denominator_minus": [
+    "Total!!Owned Units with a Mortgage!!Not Calculated",
+    "Total!!Owned Units without a Mortgage!!Not Calculated"
+   ]
+  },
+  {
+   "id": "acs5_b25032_single_family_rate",
+   "numerator": [
+    "Total!!1, detached",
+    "Total!!1, attached"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25032_multifamily_5plus_rate",
+   "numerator": [
+    "Total!!5 to 9",
+    "Total!!10 to 19",
+    "Total!!20 to 49",
+    "Total!!50 or more"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25032_mobile_home_rate",
+   "numerator": [
+    "Total!!Mobile home"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25010_avg_household_size",
+   "vars": [
+    "Average household size --!!Total"
+   ]
+  },
+  {
+   "id": "acs5_b25077_median_home_value",
+   "vars": [
+    "Median value (dollars)"
+   ]
+  },
+  {
+   "id": "acs5_b25064_median_gross_rent",
+   "vars": [
+    "Median gross rent"
+   ]
+  },
+  {
+   "id": "acs5_b25002_vacancy_rate",
+   "numerator": [
+    "Total!!Vacant"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25034_built_before_1980_rate",
+   "numerator": [
+    "Total!!Built 1970 to 1979",
+    "Total!!Built 1960 to 1969",
+    "Total!!Built 1950 to 1959",
+    "Total!!Built 1940 to 1949",
+    "Total!!Built 1939 or earlier"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25034_built_before_1960_rate",
+   "numerator": [
+    "Total!!Built 1950 to 1959",
+    "Total!!Built 1940 to 1949",
+    "Total!!Built 1939 or earlier"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25070_rent_burdened_rate",
+   "numerator": [
+    "Total!!30.0 to 34.9 percent",
+    "Total!!35.0 to 39.9 percent",
+    "Total!!40.0 to 49.9 percent",
+    "Total!!50.0 percent or more"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": [
+    "Total!!Not computed"
+   ]
+  },
+  {
+   "id": "acs5_b25070_severe_rent_burdened_rate",
+   "numerator": [
+    "Total!!50.0 percent or more"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": [
+    "Total!!Not computed"
+   ]
+  },
+  {
+   "id": "acs5_b25024_single_family_rate",
+   "numerator": [
+    "Total!!1, detached",
+    "Total!!1, attached"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25024_multifamily_5plus_rate",
+   "numerator": [
+    "Total!!5 to 9",
+    "Total!!10 to 19",
+    "Total!!20 to 49",
+    "Total!!50 or more"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25024_mobile_home_rate",
+   "numerator": [
+    "Total!!Mobile home"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b25071_median_rent_burden",
+   "vars": [
+    "Median gross rent as a percentage of household income"
+   ]
+  },
+  {
+   "id": "acs5_b01001_population",
+   "vars": [
+    "Total"
+   ]
+  },
+  {
+   "id": "acs5_b01001_pct_under18",
+   "numerator": [
+    "Total!!Male!!Under 5 years",
+    "Total!!Male!!5 to 9 years",
+    "Total!!Male!!10 to 14 years",
+    "Total!!Male!!15 to 17 years",
+    "Total!!Female!!Under 5 years",
+    "Total!!Female!!5 to 9 years",
+    "Total!!Female!!10 to 14 years",
+    "Total!!Female!!15 to 17 years"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b01001_pct_65plus",
+   "numerator": [
+    "Total!!Male!!65 to 74 years",
+    "Total!!Male!!75 to 84 years",
+    "Total!!Male!!85 years and over",
+    "Total!!Female!!65 to 74 years",
+    "Total!!Female!!75 to 84 years",
+    "Total!!Female!!85 years and over"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b01002_median_age",
+   "vars": [
+    "Median age --!!Total"
+   ]
+  },
+  {
+   "id": "acs5_b05003_foreign_born_rate",
+   "numerator": [
+    "Total!!Male!!Under 18 years!!Foreign-born",
+    "Total!!Male!!18 years and over!!Foreign-born",
+    "Total!!Female!!Under 18 years!!Foreign-born",
+    "Total!!Female!!18 years and over!!Foreign-born"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b05003_noncitizen_rate",
+   "numerator": [
+    "Total!!Male!!Under 18 years!!Foreign-born!!Not a U.S. citizen",
+    "Total!!Male!!18 years and over!!Foreign-born!!Not a U.S. citizen",
+    "Total!!Female!!Under 18 years!!Foreign-born!!Not a U.S. citizen",
+    "Total!!Female!!18 years and over!!Foreign-born!!Not a U.S. citizen"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b16005_other_language_rate",
+   "numerator": [
+    "Total!!Native!!Speak another language",
+    "Total!!Foreign born!!Speak another language"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b16005_limited_english_rate",
+   "numerator": [
+    "Total!!Native!!Speak another language!!Speak English less than \"very well\"",
+    "Total!!Foreign born!!Speak another language!!Speak English less than \"very well\""
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c21001_veteran_rate",
+   "numerator": [
+    "Total!!Male!!18 to 64 years!!Veteran",
+    "Total!!Male!!65 years and over!!Veteran",
+    "Total!!Female!!18 to 64 years!!Veteran",
+    "Total!!Female!!65 years and over!!Veteran"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c15002_less_than_hs_rate",
+   "numerator": [
+    "Total!!Male!!Less than high school diploma",
+    "Total!!Female!!Less than high school diploma"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c15002_hs_or_higher_rate",
+   "numerator": [
+    "Total!!Male!!High school graduate (includes equivalency)",
+    "Total!!Male!!Some college or associate's degree",
+    "Total!!Male!!Bachelor's degree or higher",
+    "Total!!Female!!High school graduate (includes equivalency)",
+    "Total!!Female!!Some college or associate's degree",
+    "Total!!Female!!Bachelor's degree or higher"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c15002_bachelors_or_higher_rate",
+   "numerator": [
+    "Total!!Male!!Bachelor's degree or higher",
+    "Total!!Female!!Bachelor's degree or higher"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_c15002_population_25plus",
+   "vars": [
+    "Total"
+   ]
+  },
+  {
+   "id": "acs5_b14007_enrolled_rate",
+   "numerator": [
+    "Total!!Enrolled in school"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b14007_enrolled_students",
+   "vars": [
+    "Total!!Enrolled in school"
+   ]
+  },
+  {
+   "id": "acs5_b14007_preschool_students",
+   "vars": [
+    "Total!!Enrolled in school!!Enrolled in nursery school, preschool"
+   ]
+  },
+  {
+   "id": "acs5_b14007_k12_students",
+   "vars": [
+    "Total!!Enrolled in school!!Enrolled in kindergarten",
+    "Total!!Enrolled in school!!Enrolled in grade 1",
+    "Total!!Enrolled in school!!Enrolled in grade 2",
+    "Total!!Enrolled in school!!Enrolled in grade 3",
+    "Total!!Enrolled in school!!Enrolled in grade 4",
+    "Total!!Enrolled in school!!Enrolled in grade 5",
+    "Total!!Enrolled in school!!Enrolled in grade 6",
+    "Total!!Enrolled in school!!Enrolled in grade 7",
+    "Total!!Enrolled in school!!Enrolled in grade 8",
+    "Total!!Enrolled in school!!Enrolled in grade 9",
+    "Total!!Enrolled in school!!Enrolled in grade 10",
+    "Total!!Enrolled in school!!Enrolled in grade 11",
+    "Total!!Enrolled in school!!Enrolled in grade 12"
+   ]
+  },
+  {
+   "id": "acs5_b14007_college_students",
+   "vars": [
+    "Total!!Enrolled in school!!Enrolled in college, undergraduate years",
+    "Total!!Enrolled in school!!Graduate or professional school"
+   ]
+  },
+  {
+   "id": "acs5_b15003_graduate_degree_rate",
+   "numerator": [
+    "Total!!Master's degree",
+    "Total!!Professional school degree",
+    "Total!!Doctorate degree"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b15003_associates_rate",
+   "numerator": [
+    "Total!!Associate's degree"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b14003_preschool_enrollment_rate_3to4",
+   "numerator": [
+    "Total!!Male!!Enrolled in public school!!3 and 4 years",
+    "Total!!Male!!Enrolled in private school!!3 and 4 years",
+    "Total!!Female!!Enrolled in public school!!3 and 4 years",
+    "Total!!Female!!Enrolled in private school!!3 and 4 years"
+   ],
+   "denominator_plus": [
+    "Total!!Male!!Enrolled in public school!!3 and 4 years",
+    "Total!!Male!!Enrolled in private school!!3 and 4 years",
+    "Total!!Male!!Not enrolled in school!!3 and 4 years",
+    "Total!!Female!!Enrolled in public school!!3 and 4 years",
+    "Total!!Female!!Enrolled in private school!!3 and 4 years",
+    "Total!!Female!!Not enrolled in school!!3 and 4 years"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b14005_not_enrolled_no_diploma_rate",
+   "numerator": [
+    "Total!!Male!!Not enrolled in school!!Not high school graduate",
+    "Total!!Female!!Not enrolled in school!!Not high school graduate"
+   ],
+   "denominator_plus": [
+    "Total"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b28005_children_no_broadband_rate",
+   "numerator": [
+    "Total!!Under 18 years!!Has a computer!!With dial-up Internet subscription alone",
+    "Total!!Under 18 years!!Has a computer!!Without an Internet subscription",
+    "Total!!Under 18 years!!No computer"
+   ],
+   "denominator_plus": [
+    "Total!!Under 18 years"
+   ],
+   "denominator_minus": []
+  },
+  {
+   "id": "acs5_b28005_children_no_computer_rate",
+   "numerator": [
+    "Total!!Under 18 years!!No computer"
+   ],
+   "denominator_plus": [
+    "Total!!Under 18 years"
+   ],
+   "denominator_minus": []
+  }
+ ],
+ "pass": true,
+ "failed_gates": []
+}

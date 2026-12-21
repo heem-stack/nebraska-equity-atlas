@@ -1,0 +1,2807 @@
+{
+ "nea_civ_citizen_voting_age_share_pct": {
+  "indicator": "U.S. citizens as share of population 18+ (citizen voting-age share)",
+  "label": "U.S. citizens as share of population 18+ (citizen voting-age share)",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "U.S. citizens as share of population 18+ (citizen voting-age share). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "ACS 5-year B05003",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_civic_acs5_place_race_2010.json",
+   "geo_indicators_civic_acs5_place_race_2011.json",
+   "geo_indicators_civic_acs5_place_race_2012.json",
+   "geo_indicators_civic_acs5_place_race_2013.json",
+   "geo_indicators_civic_acs5_place_race_2014.json",
+   "geo_indicators_civic_acs5_place_race_2015.json",
+   "geo_indicators_civic_acs5_place_race_2016.json",
+   "geo_indicators_civic_acs5_place_race_2017.json",
+   "geo_indicators_civic_acs5_place_race_2018.json",
+   "geo_indicators_civic_acs5_place_race_2019.json",
+   "geo_indicators_civic_acs5_place_race_2020.json",
+   "geo_indicators_civic_acs5_place_race_2021.json",
+   "geo_indicators_civic_acs5_place_race_2022.json",
+   "geo_indicators_civic_acs5_place_race_2023.json",
+   "geo_indicators_civic_acs5_place_race_2024.json",
+   "geo_indicators_civic_acs5_race_2010.json",
+   "geo_indicators_civic_acs5_race_2011.json",
+   "geo_indicators_civic_acs5_race_2012.json",
+   "geo_indicators_civic_acs5_race_2013.json",
+   "geo_indicators_civic_acs5_race_2014.json",
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json",
+   "geo_indicators_civic_acs5_tract_race_2010.json",
+   "geo_indicators_civic_acs5_tract_race_2011.json",
+   "geo_indicators_civic_acs5_tract_race_2012.json",
+   "geo_indicators_civic_acs5_tract_race_2013.json",
+   "geo_indicators_civic_acs5_tract_race_2014.json",
+   "geo_indicators_civic_acs5_tract_race_2015.json",
+   "geo_indicators_civic_acs5_tract_race_2016.json",
+   "geo_indicators_civic_acs5_tract_race_2017.json",
+   "geo_indicators_civic_acs5_tract_race_2018.json",
+   "geo_indicators_civic_acs5_tract_race_2019.json",
+   "geo_indicators_civic_acs5_tract_race_2020.json",
+   "geo_indicators_civic_acs5_tract_race_2021.json",
+   "geo_indicators_civic_acs5_tract_race_2022.json",
+   "geo_indicators_civic_acs5_tract_race_2023.json",
+   "geo_indicators_civic_acs5_tract_race_2024.json",
+   "geo_indicators_civic_acs5_zcta_race_2011.json",
+   "geo_indicators_civic_acs5_zcta_race_2012.json",
+   "geo_indicators_civic_acs5_zcta_race_2013.json",
+   "geo_indicators_civic_acs5_zcta_race_2014.json",
+   "geo_indicators_civic_acs5_zcta_race_2015.json",
+   "geo_indicators_civic_acs5_zcta_race_2016.json",
+   "geo_indicators_civic_acs5_zcta_race_2017.json",
+   "geo_indicators_civic_acs5_zcta_race_2018.json",
+   "geo_indicators_civic_acs5_zcta_race_2019.json",
+   "geo_indicators_civic_acs5_zcta_race_2020.json",
+   "geo_indicators_civic_acs5_zcta_race_2021.json",
+   "geo_indicators_civic_acs5_zcta_race_2022.json",
+   "geo_indicators_civic_acs5_zcta_race_2023.json",
+   "geo_indicators_civic_acs5_zcta_race_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_registered_pct": {
+  "indicator": "Registered to vote, citizens 18+",
+  "label": "Registered to vote, citizens 18+",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Registered to vote, citizens 18+. Source: Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API. Measure: pct_registered.",
+  "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+  "race_basis": "CPS Voting Supplement: Hispanic any race; White = White-only non-Hispanic; Black/Asian/AIAN/NHPI = single race; Multiracial = 2+ races. Sample n<30 suppressed; MOE approximated (design effect 2).",
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_registered_pooled_midterm_pct": {
+  "indicator": "Registered to vote, citizens 18+",
+  "label": "Registered to vote, citizens 18+",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Registered to vote, citizens 18+. Source: Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API. Measure: pct_registered.",
+  "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+  "race_basis": "CPS Voting Supplement: Hispanic any race; White = White-only non-Hispanic; Black/Asian/AIAN/NHPI = single race; Multiracial = 2+ races. Sample n<30 suppressed; MOE approximated (design effect 2).",
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_registered_pooled_presidential_pct": {
+  "indicator": "Registered to vote, citizens 18+",
+  "label": "Registered to vote, citizens 18+",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Registered to vote, citizens 18+. Source: Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API. Measure: pct_registered.",
+  "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+  "race_basis": "CPS Voting Supplement: Hispanic any race; White = White-only non-Hispanic; Black/Asian/AIAN/NHPI = single race; Multiracial = 2+ races. Sample n<30 suppressed; MOE approximated (design effect 2).",
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_turnout_pct": {
+  "indicator": "Voter turnout, citizens 18+",
+  "label": "Voter turnout, citizens 18+",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Voter turnout, citizens 18+. Source: Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API. Measure: pct_turnout.",
+  "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+  "race_basis": "CPS Voting Supplement: Hispanic any race; White = White-only non-Hispanic; Black/Asian/AIAN/NHPI = single race; Multiracial = 2+ races. Sample n<30 suppressed; MOE approximated (design effect 2).",
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_turnout_pooled_midterm_pct": {
+  "indicator": "Voter turnout, citizens 18+",
+  "label": "Voter turnout, citizens 18+",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Voter turnout, citizens 18+. Source: Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API. Measure: pct_turnout.",
+  "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+  "race_basis": "CPS Voting Supplement: Hispanic any race; White = White-only non-Hispanic; Black/Asian/AIAN/NHPI = single race; Multiracial = 2+ races. Sample n<30 suppressed; MOE approximated (design effect 2).",
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_turnout_pooled_presidential_pct": {
+  "indicator": "Voter turnout, citizens 18+",
+  "label": "Voter turnout, citizens 18+",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Voter turnout, citizens 18+. Source: Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API. Measure: pct_turnout.",
+  "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
+  "race_basis": "CPS Voting Supplement: Hispanic any race; White = White-only non-Hispanic; Black/Asian/AIAN/NHPI = single race; Multiracial = 2+ races. Sample n<30 suppressed; MOE approximated (design effect 2).",
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_eac_mail_ballots_returned_pct": {
+  "indicator": "Mail ballots returned as a share of mail ballots sent (EAC EAVS, all races)",
+  "label": "Mail ballots returned as a share of mail ballots sent (EAC EAVS, all races)",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "Mail ballots returned as a share of mail ballots sent (EAC EAVS, all races). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "EAC EAVS public release (bulk CSV)",
+  "race_basis": "EAC EAVS has no race dimension: race_group all only. Jurisdictions are counties; turnout denominator = registered voters.",
+  "files": [
+   "geo_indicators_civic_eac_eavs_county_2012.json",
+   "geo_indicators_civic_eac_eavs_county_2014.json",
+   "geo_indicators_civic_eac_eavs_county_2016_2024.json"
+  ]
+ },
+ "nea_civ_eac_provisional_ballots_count": {
+  "indicator": "Provisional ballots cast (EAC EAVS, all races)",
+  "label": "Provisional ballots cast (EAC EAVS, all races)",
+  "domain": "civic",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Provisional ballots cast (EAC EAVS, all races). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "EAC EAVS public release (bulk CSV)",
+  "race_basis": "EAC EAVS has no race dimension: race_group all only. Jurisdictions are counties; turnout denominator = registered voters.",
+  "files": [
+   "geo_indicators_civic_eac_eavs_county_2012.json",
+   "geo_indicators_civic_eac_eavs_county_2014.json",
+   "geo_indicators_civic_eac_eavs_county_2016_2024.json"
+  ]
+ },
+ "nea_civ_eac_registered_voters_count": {
+  "indicator": "Registered voters (EAC EAVS, all races)",
+  "label": "Registered voters (EAC EAVS, all races)",
+  "domain": "civic",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Registered voters (EAC EAVS, all races). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "EAC EAVS public release (bulk CSV)",
+  "race_basis": "EAC EAVS has no race dimension: race_group all only. Jurisdictions are counties; turnout denominator = registered voters.",
+  "files": [
+   "geo_indicators_civic_eac_eavs_county_2012.json",
+   "geo_indicators_civic_eac_eavs_county_2014.json",
+   "geo_indicators_civic_eac_eavs_county_2016_2024.json"
+  ]
+ },
+ "nea_civ_eac_turnout_of_registered_pct": {
+  "indicator": "Turnout: participating voters as a share of registered voters (EAC EAVS, all races)",
+  "label": "Turnout: participating voters as a share of registered voters (EAC EAVS, all races)",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Turnout: participating voters as a share of registered voters (EAC EAVS, all races). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "EAC EAVS public release (bulk CSV)",
+  "race_basis": "EAC EAVS has no race dimension: race_group all only. Jurisdictions are counties; turnout denominator = registered voters.",
+  "files": [
+   "geo_indicators_civic_eac_eavs_county_2012.json",
+   "geo_indicators_civic_eac_eavs_county_2014.json",
+   "geo_indicators_civic_eac_eavs_county_2016_2024.json"
+  ]
+ },
+ "nea_civ_eac_voters_count": {
+  "indicator": "Voters who participated in the November general election (EAC EAVS, all races)",
+  "label": "Voters who participated in the November general election (EAC EAVS, all races)",
+  "domain": "civic",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Voters who participated in the November general election (EAC EAVS, all races). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "EAC EAVS public release (bulk CSV)",
+  "race_basis": "EAC EAVS has no race dimension: race_group all only. Jurisdictions are counties; turnout denominator = registered voters.",
+  "files": [
+   "geo_indicators_civic_eac_eavs_county_2012.json",
+   "geo_indicators_civic_eac_eavs_county_2014.json",
+   "geo_indicators_civic_eac_eavs_county_2016_2024.json"
+  ]
+ },
+ "nea_civ_foreign_born_share_pct": {
+  "indicator": "Foreign-born share of population",
+  "label": "Foreign-born share of population",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "Foreign-born share of population. ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "ACS 5-year B05003",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_civic_acs5_place_race_2010.json",
+   "geo_indicators_civic_acs5_place_race_2011.json",
+   "geo_indicators_civic_acs5_place_race_2012.json",
+   "geo_indicators_civic_acs5_place_race_2013.json",
+   "geo_indicators_civic_acs5_place_race_2014.json",
+   "geo_indicators_civic_acs5_place_race_2015.json",
+   "geo_indicators_civic_acs5_place_race_2016.json",
+   "geo_indicators_civic_acs5_place_race_2017.json",
+   "geo_indicators_civic_acs5_place_race_2018.json",
+   "geo_indicators_civic_acs5_place_race_2019.json",
+   "geo_indicators_civic_acs5_place_race_2020.json",
+   "geo_indicators_civic_acs5_place_race_2021.json",
+   "geo_indicators_civic_acs5_place_race_2022.json",
+   "geo_indicators_civic_acs5_place_race_2023.json",
+   "geo_indicators_civic_acs5_place_race_2024.json",
+   "geo_indicators_civic_acs5_race_2010.json",
+   "geo_indicators_civic_acs5_race_2011.json",
+   "geo_indicators_civic_acs5_race_2012.json",
+   "geo_indicators_civic_acs5_race_2013.json",
+   "geo_indicators_civic_acs5_race_2014.json",
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json",
+   "geo_indicators_civic_acs5_tract_race_2010.json",
+   "geo_indicators_civic_acs5_tract_race_2011.json",
+   "geo_indicators_civic_acs5_tract_race_2012.json",
+   "geo_indicators_civic_acs5_tract_race_2013.json",
+   "geo_indicators_civic_acs5_tract_race_2014.json",
+   "geo_indicators_civic_acs5_tract_race_2015.json",
+   "geo_indicators_civic_acs5_tract_race_2016.json",
+   "geo_indicators_civic_acs5_tract_race_2017.json",
+   "geo_indicators_civic_acs5_tract_race_2018.json",
+   "geo_indicators_civic_acs5_tract_race_2019.json",
+   "geo_indicators_civic_acs5_tract_race_2020.json",
+   "geo_indicators_civic_acs5_tract_race_2021.json",
+   "geo_indicators_civic_acs5_tract_race_2022.json",
+   "geo_indicators_civic_acs5_tract_race_2023.json",
+   "geo_indicators_civic_acs5_tract_race_2024.json",
+   "geo_indicators_civic_acs5_zcta_race_2011.json",
+   "geo_indicators_civic_acs5_zcta_race_2012.json",
+   "geo_indicators_civic_acs5_zcta_race_2013.json",
+   "geo_indicators_civic_acs5_zcta_race_2014.json",
+   "geo_indicators_civic_acs5_zcta_race_2015.json",
+   "geo_indicators_civic_acs5_zcta_race_2016.json",
+   "geo_indicators_civic_acs5_zcta_race_2017.json",
+   "geo_indicators_civic_acs5_zcta_race_2018.json",
+   "geo_indicators_civic_acs5_zcta_race_2019.json",
+   "geo_indicators_civic_acs5_zcta_race_2020.json",
+   "geo_indicators_civic_acs5_zcta_race_2021.json",
+   "geo_indicators_civic_acs5_zcta_race_2022.json",
+   "geo_indicators_civic_acs5_zcta_race_2023.json",
+   "geo_indicators_civic_acs5_zcta_race_2024.json"
+  ]
+ },
+ "nea_civ_lep_share_pct": {
+  "indicator": "Limited English proficiency share (speaks English less than \"very well\", pop 5+)",
+  "label": "Limited English proficiency share (speaks English less than \"very well\", pop 5+)",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Limited English proficiency share (speaks English less than \"very well\", pop 5+). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "ACS 5-year B16005",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_civic_acs5_place_race_2010.json",
+   "geo_indicators_civic_acs5_place_race_2011.json",
+   "geo_indicators_civic_acs5_place_race_2012.json",
+   "geo_indicators_civic_acs5_place_race_2013.json",
+   "geo_indicators_civic_acs5_place_race_2014.json",
+   "geo_indicators_civic_acs5_place_race_2015.json",
+   "geo_indicators_civic_acs5_place_race_2016.json",
+   "geo_indicators_civic_acs5_place_race_2017.json",
+   "geo_indicators_civic_acs5_place_race_2018.json",
+   "geo_indicators_civic_acs5_place_race_2019.json",
+   "geo_indicators_civic_acs5_place_race_2020.json",
+   "geo_indicators_civic_acs5_place_race_2021.json",
+   "geo_indicators_civic_acs5_place_race_2022.json",
+   "geo_indicators_civic_acs5_place_race_2023.json",
+   "geo_indicators_civic_acs5_place_race_2024.json",
+   "geo_indicators_civic_acs5_race_2010.json",
+   "geo_indicators_civic_acs5_race_2011.json",
+   "geo_indicators_civic_acs5_race_2012.json",
+   "geo_indicators_civic_acs5_race_2013.json",
+   "geo_indicators_civic_acs5_race_2014.json",
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json",
+   "geo_indicators_civic_acs5_tract_race_2010.json",
+   "geo_indicators_civic_acs5_tract_race_2011.json",
+   "geo_indicators_civic_acs5_tract_race_2012.json",
+   "geo_indicators_civic_acs5_tract_race_2013.json",
+   "geo_indicators_civic_acs5_tract_race_2014.json",
+   "geo_indicators_civic_acs5_tract_race_2015.json",
+   "geo_indicators_civic_acs5_tract_race_2016.json",
+   "geo_indicators_civic_acs5_tract_race_2017.json",
+   "geo_indicators_civic_acs5_tract_race_2018.json",
+   "geo_indicators_civic_acs5_tract_race_2019.json",
+   "geo_indicators_civic_acs5_tract_race_2020.json",
+   "geo_indicators_civic_acs5_tract_race_2021.json",
+   "geo_indicators_civic_acs5_tract_race_2022.json",
+   "geo_indicators_civic_acs5_tract_race_2023.json",
+   "geo_indicators_civic_acs5_tract_race_2024.json",
+   "geo_indicators_civic_acs5_zcta_race_2011.json",
+   "geo_indicators_civic_acs5_zcta_race_2012.json",
+   "geo_indicators_civic_acs5_zcta_race_2013.json",
+   "geo_indicators_civic_acs5_zcta_race_2014.json",
+   "geo_indicators_civic_acs5_zcta_race_2015.json",
+   "geo_indicators_civic_acs5_zcta_race_2016.json",
+   "geo_indicators_civic_acs5_zcta_race_2017.json",
+   "geo_indicators_civic_acs5_zcta_race_2018.json",
+   "geo_indicators_civic_acs5_zcta_race_2019.json",
+   "geo_indicators_civic_acs5_zcta_race_2020.json",
+   "geo_indicators_civic_acs5_zcta_race_2021.json",
+   "geo_indicators_civic_acs5_zcta_race_2022.json",
+   "geo_indicators_civic_acs5_zcta_race_2023.json",
+   "geo_indicators_civic_acs5_zcta_race_2024.json"
+  ]
+ },
+ "nea_civ_limited_english_household_share_pct": {
+  "indicator": "Limited-English-speaking households as share of all households (all races only)",
+  "label": "Limited-English-speaking households as share of all households (all races only)",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Limited-English-speaking households as share of all households (all races only). ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "ACS 5-year C16002 (2015: B16002)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_civic_acs5_place_race_2010.json",
+   "geo_indicators_civic_acs5_place_race_2011.json",
+   "geo_indicators_civic_acs5_place_race_2012.json",
+   "geo_indicators_civic_acs5_place_race_2013.json",
+   "geo_indicators_civic_acs5_place_race_2014.json",
+   "geo_indicators_civic_acs5_place_race_2015.json",
+   "geo_indicators_civic_acs5_place_race_2016.json",
+   "geo_indicators_civic_acs5_place_race_2017.json",
+   "geo_indicators_civic_acs5_place_race_2018.json",
+   "geo_indicators_civic_acs5_place_race_2019.json",
+   "geo_indicators_civic_acs5_place_race_2020.json",
+   "geo_indicators_civic_acs5_place_race_2021.json",
+   "geo_indicators_civic_acs5_place_race_2022.json",
+   "geo_indicators_civic_acs5_place_race_2023.json",
+   "geo_indicators_civic_acs5_place_race_2024.json",
+   "geo_indicators_civic_acs5_race_2010.json",
+   "geo_indicators_civic_acs5_race_2011.json",
+   "geo_indicators_civic_acs5_race_2012.json",
+   "geo_indicators_civic_acs5_race_2013.json",
+   "geo_indicators_civic_acs5_race_2014.json",
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json",
+   "geo_indicators_civic_acs5_tract_race_2010.json",
+   "geo_indicators_civic_acs5_tract_race_2011.json",
+   "geo_indicators_civic_acs5_tract_race_2012.json",
+   "geo_indicators_civic_acs5_tract_race_2013.json",
+   "geo_indicators_civic_acs5_tract_race_2014.json",
+   "geo_indicators_civic_acs5_tract_race_2015.json",
+   "geo_indicators_civic_acs5_tract_race_2016.json",
+   "geo_indicators_civic_acs5_tract_race_2017.json",
+   "geo_indicators_civic_acs5_tract_race_2018.json",
+   "geo_indicators_civic_acs5_tract_race_2019.json",
+   "geo_indicators_civic_acs5_tract_race_2020.json",
+   "geo_indicators_civic_acs5_tract_race_2021.json",
+   "geo_indicators_civic_acs5_tract_race_2022.json",
+   "geo_indicators_civic_acs5_tract_race_2023.json",
+   "geo_indicators_civic_acs5_tract_race_2024.json",
+   "geo_indicators_civic_acs5_zcta_race_2011.json",
+   "geo_indicators_civic_acs5_zcta_race_2012.json",
+   "geo_indicators_civic_acs5_zcta_race_2013.json",
+   "geo_indicators_civic_acs5_zcta_race_2014.json",
+   "geo_indicators_civic_acs5_zcta_race_2015.json",
+   "geo_indicators_civic_acs5_zcta_race_2016.json",
+   "geo_indicators_civic_acs5_zcta_race_2017.json",
+   "geo_indicators_civic_acs5_zcta_race_2018.json",
+   "geo_indicators_civic_acs5_zcta_race_2019.json",
+   "geo_indicators_civic_acs5_zcta_race_2020.json",
+   "geo_indicators_civic_acs5_zcta_race_2021.json",
+   "geo_indicators_civic_acs5_zcta_race_2022.json",
+   "geo_indicators_civic_acs5_zcta_race_2023.json",
+   "geo_indicators_civic_acs5_zcta_race_2024.json"
+  ]
+ },
+ "nea_civ_noncitizen_share_pct": {
+  "indicator": "Non-citizen share of population",
+  "label": "Non-citizen share of population",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "Non-citizen share of population. ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "ACS 5-year B05003",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_civic_acs5_place_race_2010.json",
+   "geo_indicators_civic_acs5_place_race_2011.json",
+   "geo_indicators_civic_acs5_place_race_2012.json",
+   "geo_indicators_civic_acs5_place_race_2013.json",
+   "geo_indicators_civic_acs5_place_race_2014.json",
+   "geo_indicators_civic_acs5_place_race_2015.json",
+   "geo_indicators_civic_acs5_place_race_2016.json",
+   "geo_indicators_civic_acs5_place_race_2017.json",
+   "geo_indicators_civic_acs5_place_race_2018.json",
+   "geo_indicators_civic_acs5_place_race_2019.json",
+   "geo_indicators_civic_acs5_place_race_2020.json",
+   "geo_indicators_civic_acs5_place_race_2021.json",
+   "geo_indicators_civic_acs5_place_race_2022.json",
+   "geo_indicators_civic_acs5_place_race_2023.json",
+   "geo_indicators_civic_acs5_place_race_2024.json",
+   "geo_indicators_civic_acs5_race_2010.json",
+   "geo_indicators_civic_acs5_race_2011.json",
+   "geo_indicators_civic_acs5_race_2012.json",
+   "geo_indicators_civic_acs5_race_2013.json",
+   "geo_indicators_civic_acs5_race_2014.json",
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json",
+   "geo_indicators_civic_acs5_tract_race_2010.json",
+   "geo_indicators_civic_acs5_tract_race_2011.json",
+   "geo_indicators_civic_acs5_tract_race_2012.json",
+   "geo_indicators_civic_acs5_tract_race_2013.json",
+   "geo_indicators_civic_acs5_tract_race_2014.json",
+   "geo_indicators_civic_acs5_tract_race_2015.json",
+   "geo_indicators_civic_acs5_tract_race_2016.json",
+   "geo_indicators_civic_acs5_tract_race_2017.json",
+   "geo_indicators_civic_acs5_tract_race_2018.json",
+   "geo_indicators_civic_acs5_tract_race_2019.json",
+   "geo_indicators_civic_acs5_tract_race_2020.json",
+   "geo_indicators_civic_acs5_tract_race_2021.json",
+   "geo_indicators_civic_acs5_tract_race_2022.json",
+   "geo_indicators_civic_acs5_tract_race_2023.json",
+   "geo_indicators_civic_acs5_tract_race_2024.json",
+   "geo_indicators_civic_acs5_zcta_race_2011.json",
+   "geo_indicators_civic_acs5_zcta_race_2012.json",
+   "geo_indicators_civic_acs5_zcta_race_2013.json",
+   "geo_indicators_civic_acs5_zcta_race_2014.json",
+   "geo_indicators_civic_acs5_zcta_race_2015.json",
+   "geo_indicators_civic_acs5_zcta_race_2016.json",
+   "geo_indicators_civic_acs5_zcta_race_2017.json",
+   "geo_indicators_civic_acs5_zcta_race_2018.json",
+   "geo_indicators_civic_acs5_zcta_race_2019.json",
+   "geo_indicators_civic_acs5_zcta_race_2020.json",
+   "geo_indicators_civic_acs5_zcta_race_2021.json",
+   "geo_indicators_civic_acs5_zcta_race_2022.json",
+   "geo_indicators_civic_acs5_zcta_race_2023.json",
+   "geo_indicators_civic_acs5_zcta_race_2024.json"
+  ]
+ },
+ "nea_civ_veteran_share_pct": {
+  "indicator": "Veterans as share of civilian population 18+",
+  "label": "Veterans as share of civilian population 18+",
+  "domain": "civic",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "Veterans as share of civilian population 18+. ACS 5-year race-iterated table; share = numerator / universe; MOE (90%) via ACS proportion formula; universe <100 suppressed.",
+  "source": "ACS 5-year C21001 (all persons: B21001)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_civic_acs5_place_race_2010.json",
+   "geo_indicators_civic_acs5_place_race_2011.json",
+   "geo_indicators_civic_acs5_place_race_2012.json",
+   "geo_indicators_civic_acs5_place_race_2013.json",
+   "geo_indicators_civic_acs5_place_race_2014.json",
+   "geo_indicators_civic_acs5_place_race_2015.json",
+   "geo_indicators_civic_acs5_place_race_2016.json",
+   "geo_indicators_civic_acs5_place_race_2017.json",
+   "geo_indicators_civic_acs5_place_race_2018.json",
+   "geo_indicators_civic_acs5_place_race_2019.json",
+   "geo_indicators_civic_acs5_place_race_2020.json",
+   "geo_indicators_civic_acs5_place_race_2021.json",
+   "geo_indicators_civic_acs5_place_race_2022.json",
+   "geo_indicators_civic_acs5_place_race_2023.json",
+   "geo_indicators_civic_acs5_place_race_2024.json",
+   "geo_indicators_civic_acs5_race_2010.json",
+   "geo_indicators_civic_acs5_race_2011.json",
+   "geo_indicators_civic_acs5_race_2012.json",
+   "geo_indicators_civic_acs5_race_2013.json",
+   "geo_indicators_civic_acs5_race_2014.json",
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json",
+   "geo_indicators_civic_acs5_tract_race_2010.json",
+   "geo_indicators_civic_acs5_tract_race_2011.json",
+   "geo_indicators_civic_acs5_tract_race_2012.json",
+   "geo_indicators_civic_acs5_tract_race_2013.json",
+   "geo_indicators_civic_acs5_tract_race_2014.json",
+   "geo_indicators_civic_acs5_tract_race_2015.json",
+   "geo_indicators_civic_acs5_tract_race_2016.json",
+   "geo_indicators_civic_acs5_tract_race_2017.json",
+   "geo_indicators_civic_acs5_tract_race_2018.json",
+   "geo_indicators_civic_acs5_tract_race_2019.json",
+   "geo_indicators_civic_acs5_tract_race_2020.json",
+   "geo_indicators_civic_acs5_tract_race_2021.json",
+   "geo_indicators_civic_acs5_tract_race_2022.json",
+   "geo_indicators_civic_acs5_tract_race_2023.json",
+   "geo_indicators_civic_acs5_tract_race_2024.json",
+   "geo_indicators_civic_acs5_zcta_race_2011.json",
+   "geo_indicators_civic_acs5_zcta_race_2012.json",
+   "geo_indicators_civic_acs5_zcta_race_2013.json",
+   "geo_indicators_civic_acs5_zcta_race_2014.json",
+   "geo_indicators_civic_acs5_zcta_race_2015.json",
+   "geo_indicators_civic_acs5_zcta_race_2016.json",
+   "geo_indicators_civic_acs5_zcta_race_2017.json",
+   "geo_indicators_civic_acs5_zcta_race_2018.json",
+   "geo_indicators_civic_acs5_zcta_race_2019.json",
+   "geo_indicators_civic_acs5_zcta_race_2020.json",
+   "geo_indicators_civic_acs5_zcta_race_2021.json",
+   "geo_indicators_civic_acs5_zcta_race_2022.json",
+   "geo_indicators_civic_acs5_zcta_race_2023.json",
+   "geo_indicators_civic_acs5_zcta_race_2024.json"
+  ]
+ },
+ "nea_cj_bjs_parole_count": {
+  "indicator": "Adults on parole (BJS APS), Dec 31 - count",
+  "label": "Adults on parole (BJS APS), Dec 31 - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Adults on parole (BJS APS), Dec 31 - count. Source: BJS statistical tables (NPS / Annual Probation and Parole Surveys).",
+  "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+  "race_basis": "BJS: White/Black/Asian/AIAN/NHPI/2+ races non-Hispanic; Hispanic any race; probation/parole Other = Asian+AIAN+NHPI+2+ combined; Unknown is its own label. Rates use all-age Census PEP populations.",
+  "files": [
+   "geo_indicators_criminal_justice_bjs_state_2018_2024.json"
+  ]
+ },
+ "nea_cj_bjs_parole_rate_per100k": {
+  "indicator": "Adults on parole per 100,000 residents of the same race (BJS APS), Dec 31",
+  "label": "Adults on parole per 100,000 residents of the same race (BJS APS), Dec 31",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Adults on parole per 100,000 residents of the same race (BJS APS), Dec 31. Source: BJS statistical tables (NPS / Annual Probation and Parole Surveys).",
+  "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+  "race_basis": "BJS: White/Black/Asian/AIAN/NHPI/2+ races non-Hispanic; Hispanic any race; probation/parole Other = Asian+AIAN+NHPI+2+ combined; Unknown is its own label. Rates use all-age Census PEP populations.",
+  "files": [
+   "geo_indicators_criminal_justice_bjs_state_2018_2024.json"
+  ]
+ },
+ "nea_cj_bjs_prisoners_count": {
+  "indicator": "Prisoners under state jurisdiction (BJS NPS), Dec 31 - count",
+  "label": "Prisoners under state jurisdiction (BJS NPS), Dec 31 - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Prisoners under state jurisdiction (BJS NPS), Dec 31 - count. Source: BJS statistical tables (NPS / Annual Probation and Parole Surveys).",
+  "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+  "race_basis": "BJS: White/Black/Asian/AIAN/NHPI/2+ races non-Hispanic; Hispanic any race; probation/parole Other = Asian+AIAN+NHPI+2+ combined; Unknown is its own label. Rates use all-age Census PEP populations.",
+  "files": [
+   "geo_indicators_criminal_justice_bjs_state_2018_2024.json"
+  ]
+ },
+ "nea_cj_bjs_prisoners_rate_per100k": {
+  "indicator": "Prisoners under state jurisdiction per 100,000 residents of the same race (BJS NPS), Dec 31",
+  "label": "Prisoners under state jurisdiction per 100,000 residents of the same race (BJS NPS), Dec 31",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Prisoners under state jurisdiction per 100,000 residents of the same race (BJS NPS), Dec 31. Source: BJS statistical tables (NPS / Annual Probation and Parole Surveys).",
+  "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+  "race_basis": "BJS: White/Black/Asian/AIAN/NHPI/2+ races non-Hispanic; Hispanic any race; probation/parole Other = Asian+AIAN+NHPI+2+ combined; Unknown is its own label. Rates use all-age Census PEP populations.",
+  "files": [
+   "geo_indicators_criminal_justice_bjs_state_2018_2024.json"
+  ]
+ },
+ "nea_cj_bjs_probation_count": {
+  "indicator": "Adults on probation (BJS APS), Dec 31 - count",
+  "label": "Adults on probation (BJS APS), Dec 31 - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Adults on probation (BJS APS), Dec 31 - count. Source: BJS statistical tables (NPS / Annual Probation and Parole Surveys).",
+  "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+  "race_basis": "BJS: White/Black/Asian/AIAN/NHPI/2+ races non-Hispanic; Hispanic any race; probation/parole Other = Asian+AIAN+NHPI+2+ combined; Unknown is its own label. Rates use all-age Census PEP populations.",
+  "files": [
+   "geo_indicators_criminal_justice_bjs_state_2018_2024.json"
+  ]
+ },
+ "nea_cj_bjs_probation_rate_per100k": {
+  "indicator": "Adults on probation per 100,000 residents of the same race (BJS APS), Dec 31",
+  "label": "Adults on probation per 100,000 residents of the same race (BJS APS), Dec 31",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Adults on probation per 100,000 residents of the same race (BJS APS), Dec 31. Source: BJS statistical tables (NPS / Annual Probation and Parole Surveys).",
+  "source": "BJS statistical tables (NPS / Annual Probation and Parole Surveys)",
+  "race_basis": "BJS: White/Black/Asian/AIAN/NHPI/2+ races non-Hispanic; Hispanic any race; probation/parole Other = Asian+AIAN+NHPI+2+ combined; Unknown is its own label. Rates use all-age Census PEP populations.",
+  "files": [
+   "geo_indicators_criminal_justice_bjs_state_2018_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrest_rate_per100k": {
+  "indicator": "Arrests per 100,000 residents of the same race (all offenses)",
+  "label": "Arrests per 100,000 residents of the same race (all offenses)",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests per 100,000 residents of the same race (all offenses). Source: FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all; denominator Census PEP race-alone pop (Hispanics included). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all; denominator Census PEP race-alone pop (Hispanics included)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrest_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests per 100,000 residents of the same race (all offenses), 5-year pooled",
+  "label": "Average annual arrests per 100,000 residents of the same race (all offenses), 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests per 100,000 residents of the same race (all offenses), 5-year pooled. Source: FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county; denominator Census PEP total person-years. Measure: arrest_rate_per_100k_race_pop_pooled_5yr.",
+  "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county; denominator Census PEP total person-years",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_aggravated_assault_count": {
+  "indicator": "Arrests for Aggravated assault - count",
+  "label": "Arrests for Aggravated assault - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Aggravated assault - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_aggravated_assault_count_pooled5yr": {
+  "indicator": "Arrests for Aggravated assault reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Aggravated assault reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Aggravated assault reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_aggravated_assault_rate_per100k": {
+  "indicator": "Arrests for Aggravated assault per 100,000 residents of the same race",
+  "label": "Arrests for Aggravated assault per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Aggravated assault per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_aggravated_assault_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Aggravated assault per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Aggravated assault per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Aggravated assault per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_all_other_count": {
+  "indicator": "Arrests for All other offenses - count",
+  "label": "Arrests for All other offenses - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for All other offenses - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_all_other_rate_per100k": {
+  "indicator": "Arrests for All other offenses per 100,000 residents of the same race",
+  "label": "Arrests for All other offenses per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for All other offenses per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_arson_count": {
+  "indicator": "Arrests for Arson - count",
+  "label": "Arrests for Arson - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Arson - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_arson_rate_per100k": {
+  "indicator": "Arrests for Arson per 100,000 residents of the same race",
+  "label": "Arrests for Arson per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Arson per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_burglary_count": {
+  "indicator": "Arrests for Burglary - count",
+  "label": "Arrests for Burglary - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Burglary - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_burglary_count_pooled5yr": {
+  "indicator": "Arrests for Burglary reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Burglary reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Burglary reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_burglary_rate_per100k": {
+  "indicator": "Arrests for Burglary per 100,000 residents of the same race",
+  "label": "Arrests for Burglary per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Burglary per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_burglary_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Burglary per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Burglary per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Burglary per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_count": {
+  "indicator": "Arrests reported to FBI (all offenses) - count",
+  "label": "Arrests reported to FBI (all offenses) - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests reported to FBI (all offenses) - count. Source: FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all. Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_count_pooled5yr": {
+  "indicator": "Arrests reported by agencies in the county (all offenses), 5-year pooled - count",
+  "label": "Arrests reported by agencies in the county (all offenses), 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests reported by agencies in the county (all offenses), 5-year pooled - count. Source: FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county. Measure: arrest_count_pooled_5yr.",
+  "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_disorderly_conduct_count": {
+  "indicator": "Arrests for Disorderly conduct - count",
+  "label": "Arrests for Disorderly conduct - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Disorderly conduct - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_disorderly_conduct_count_pooled5yr": {
+  "indicator": "Arrests for Disorderly conduct reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Disorderly conduct reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Disorderly conduct reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k": {
+  "indicator": "Arrests for Disorderly conduct per 100,000 residents of the same race",
+  "label": "Arrests for Disorderly conduct per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Disorderly conduct per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Disorderly conduct per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Disorderly conduct per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Disorderly conduct per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_all_count": {
+  "indicator": "Arrests for All drug arrests - count",
+  "label": "Arrests for All drug arrests - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for All drug arrests - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_all_count_pooled5yr": {
+  "indicator": "Arrests for All drug arrests reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for All drug arrests reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for All drug arrests reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_all_rate_per100k": {
+  "indicator": "Arrests for All drug arrests per 100,000 residents of the same race",
+  "label": "Arrests for All drug arrests per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for All drug arrests per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_all_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for All drug arrests per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for All drug arrests per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for All drug arrests per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_possession_marijuana_count": {
+  "indicator": "Arrests for Drug possession - marijuana - count",
+  "label": "Arrests for Drug possession - marijuana - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - marijuana - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_possession_marijuana_count_pooled5yr": {
+  "indicator": "Arrests for Drug possession - marijuana reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Drug possession - marijuana reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - marijuana reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k": {
+  "indicator": "Arrests for Drug possession - marijuana per 100,000 residents of the same race",
+  "label": "Arrests for Drug possession - marijuana per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - marijuana per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Drug possession - marijuana per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Drug possession - marijuana per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Drug possession - marijuana per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_possession_other_count": {
+  "indicator": "Arrests for Drug possession - other - count",
+  "label": "Arrests for Drug possession - other - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - other - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_possession_other_count_pooled5yr": {
+  "indicator": "Arrests for Drug possession - other reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Drug possession - other reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - other reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_possession_other_rate_per100k": {
+  "indicator": "Arrests for Drug possession - other per 100,000 residents of the same race",
+  "label": "Arrests for Drug possession - other per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - other per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_possession_other_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Drug possession - other per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Drug possession - other per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Drug possession - other per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_sale_manufacturing_count": {
+  "indicator": "Arrests for Drug sale/manufacturing - count",
+  "label": "Arrests for Drug sale/manufacturing - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug sale/manufacturing - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_sale_manufacturing_count_pooled5yr": {
+  "indicator": "Arrests for Drug sale/manufacturing reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Drug sale/manufacturing reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug sale/manufacturing reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k": {
+  "indicator": "Arrests for Drug sale/manufacturing per 100,000 residents of the same race",
+  "label": "Arrests for Drug sale/manufacturing per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug sale/manufacturing per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Drug sale/manufacturing per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Drug sale/manufacturing per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Drug sale/manufacturing per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_dui_count": {
+  "indicator": "Arrests for Driving under the influence - count",
+  "label": "Arrests for Driving under the influence - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Driving under the influence - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_dui_count_pooled5yr": {
+  "indicator": "Arrests for Driving under the influence reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Driving under the influence reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Driving under the influence reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_dui_rate_per100k": {
+  "indicator": "Arrests for Driving under the influence per 100,000 residents of the same race",
+  "label": "Arrests for Driving under the influence per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Driving under the influence per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_dui_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Driving under the influence per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Driving under the influence per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Driving under the influence per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_embezzlement_count": {
+  "indicator": "Arrests for Embezzlement - count",
+  "label": "Arrests for Embezzlement - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Embezzlement - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_embezzlement_rate_per100k": {
+  "indicator": "Arrests for Embezzlement per 100,000 residents of the same race",
+  "label": "Arrests for Embezzlement per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Embezzlement per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_family_offenses_count": {
+  "indicator": "Arrests for Offenses against family and children - count",
+  "label": "Arrests for Offenses against family and children - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Offenses against family and children - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_family_offenses_rate_per100k": {
+  "indicator": "Arrests for Offenses against family and children per 100,000 residents of the same race",
+  "label": "Arrests for Offenses against family and children per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Offenses against family and children per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_forgery_counterfeiting_count": {
+  "indicator": "Arrests for Forgery and counterfeiting - count",
+  "label": "Arrests for Forgery and counterfeiting - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Forgery and counterfeiting - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_forgery_counterfeiting_rate_per100k": {
+  "indicator": "Arrests for Forgery and counterfeiting per 100,000 residents of the same race",
+  "label": "Arrests for Forgery and counterfeiting per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Forgery and counterfeiting per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_fraud_count": {
+  "indicator": "Arrests for Fraud - count",
+  "label": "Arrests for Fraud - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Fraud - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_fraud_rate_per100k": {
+  "indicator": "Arrests for Fraud per 100,000 residents of the same race",
+  "label": "Arrests for Fraud per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Fraud per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_homicide_count": {
+  "indicator": "Arrests for Homicide (murder + negligent manslaughter) - count",
+  "label": "Arrests for Homicide (murder + negligent manslaughter) - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Homicide (murder + negligent manslaughter) - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_homicide_count_pooled5yr": {
+  "indicator": "Arrests for Homicide (murder + negligent manslaughter) reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Homicide (murder + negligent manslaughter) reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Homicide (murder + negligent manslaughter) reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_homicide_rate_per100k": {
+  "indicator": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race",
+  "label": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_homicide_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_human_trafficking_count": {
+  "indicator": "Arrests for Human trafficking - count",
+  "label": "Arrests for Human trafficking - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Human trafficking - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_human_trafficking_rate_per100k": {
+  "indicator": "Arrests for Human trafficking per 100,000 residents of the same race",
+  "label": "Arrests for Human trafficking per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Human trafficking per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_larceny_theft_count": {
+  "indicator": "Arrests for Larceny-theft - count",
+  "label": "Arrests for Larceny-theft - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Larceny-theft - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_larceny_theft_count_pooled5yr": {
+  "indicator": "Arrests for Larceny-theft reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Larceny-theft reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Larceny-theft reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_larceny_theft_rate_per100k": {
+  "indicator": "Arrests for Larceny-theft per 100,000 residents of the same race",
+  "label": "Arrests for Larceny-theft per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Larceny-theft per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_larceny_theft_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Larceny-theft per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Larceny-theft per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Larceny-theft per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_liquor_law_count": {
+  "indicator": "Arrests for Liquor law violations - count",
+  "label": "Arrests for Liquor law violations - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Liquor law violations - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_liquor_law_rate_per100k": {
+  "indicator": "Arrests for Liquor law violations per 100,000 residents of the same race",
+  "label": "Arrests for Liquor law violations per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Liquor law violations per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_motor_vehicle_theft_count": {
+  "indicator": "Arrests for Motor vehicle theft - count",
+  "label": "Arrests for Motor vehicle theft - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Motor vehicle theft - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_motor_vehicle_theft_count_pooled5yr": {
+  "indicator": "Arrests for Motor vehicle theft reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Motor vehicle theft reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Motor vehicle theft reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k": {
+  "indicator": "Arrests for Motor vehicle theft per 100,000 residents of the same race",
+  "label": "Arrests for Motor vehicle theft per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Motor vehicle theft per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Motor vehicle theft per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Motor vehicle theft per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Motor vehicle theft per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_rape_legacy_definition_count": {
+  "indicator": "Arrests for Rape (legacy definition) - count",
+  "label": "Arrests for Rape (legacy definition) - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Rape (legacy definition) - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_rape_legacy_definition_rate_per100k": {
+  "indicator": "Arrests for Rape (legacy definition) per 100,000 residents of the same race",
+  "label": "Arrests for Rape (legacy definition) per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Rape (legacy definition) per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_robbery_count": {
+  "indicator": "Arrests for Robbery - count",
+  "label": "Arrests for Robbery - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Robbery - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_robbery_count_pooled5yr": {
+  "indicator": "Arrests for Robbery reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Robbery reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Robbery reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_robbery_rate_per100k": {
+  "indicator": "Arrests for Robbery per 100,000 residents of the same race",
+  "label": "Arrests for Robbery per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Robbery per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_robbery_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Robbery per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Robbery per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Robbery per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_sex_offenses_nonforcible_count": {
+  "indicator": "Arrests for Sex offenses (non-forcible) - count",
+  "label": "Arrests for Sex offenses (non-forcible) - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Sex offenses (non-forcible) - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_sex_offenses_nonforcible_rate_per100k": {
+  "indicator": "Arrests for Sex offenses (non-forcible) per 100,000 residents of the same race",
+  "label": "Arrests for Sex offenses (non-forcible) per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Sex offenses (non-forcible) per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_simple_assault_count": {
+  "indicator": "Arrests for Simple assault - count",
+  "label": "Arrests for Simple assault - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Simple assault - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_simple_assault_count_pooled5yr": {
+  "indicator": "Arrests for Simple assault reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Simple assault reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Simple assault reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_simple_assault_rate_per100k": {
+  "indicator": "Arrests for Simple assault per 100,000 residents of the same race",
+  "label": "Arrests for Simple assault per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Simple assault per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_simple_assault_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Simple assault per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Simple assault per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Simple assault per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_stolen_property_count": {
+  "indicator": "Arrests for Stolen property - count",
+  "label": "Arrests for Stolen property - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Stolen property - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_stolen_property_rate_per100k": {
+  "indicator": "Arrests for Stolen property per 100,000 residents of the same race",
+  "label": "Arrests for Stolen property per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Stolen property per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_vagrancy_count": {
+  "indicator": "Arrests for Vagrancy - count",
+  "label": "Arrests for Vagrancy - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Vagrancy - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_vagrancy_rate_per100k": {
+  "indicator": "Arrests for Vagrancy per 100,000 residents of the same race",
+  "label": "Arrests for Vagrancy per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Vagrancy per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_vandalism_count": {
+  "indicator": "Arrests for Vandalism - count",
+  "label": "Arrests for Vandalism - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Vandalism - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_vandalism_count_pooled5yr": {
+  "indicator": "Arrests for Vandalism reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Vandalism reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Vandalism reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_vandalism_rate_per100k": {
+  "indicator": "Arrests for Vandalism per 100,000 residents of the same race",
+  "label": "Arrests for Vandalism per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Vandalism per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_vandalism_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Vandalism per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Vandalism per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Vandalism per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_weapons_count": {
+  "indicator": "Arrests for Weapon law violations - count",
+  "label": "Arrests for Weapon law violations - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Weapon law violations - count. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_count.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_weapons_count_pooled5yr": {
+  "indicator": "Arrests for Weapon law violations reported by agencies in the county, 5-year pooled - count",
+  "label": "Arrests for Weapon law violations reported by agencies in the county, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Weapon law violations reported by agencies in the county, 5-year pooled - count. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_arrests_weapons_rate_per100k": {
+  "indicator": "Arrests for Weapon law violations per 100,000 residents of the same race",
+  "label": "Arrests for Weapon law violations per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Weapon law violations per 100,000 residents of the same race. Source: FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov). Measure: arrest_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_weapons_rate_per100k_pooled5yr": {
+  "indicator": "Average annual arrests for Weapon law violations per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual arrests for Weapon law violations per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual arrests for Weapon law violations per 100,000 residents of the same race, 5-year pooled. Source: FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county.",
+  "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_hate_crime_incident_rate_per100k": {
+  "indicator": "Hate crime incidents per 100,000 residents of the targeted group",
+  "label": "Hate crime incidents per 100,000 residents of the targeted group",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Hate crime incidents per 100,000 residents of the targeted group. Source: FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE; denominator Census PEP race alone. Measure: hate_crime_incident_rate_per_100k_group_pop.",
+  "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE; denominator Census PEP race alone",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_hate_crime_incidents_count": {
+  "indicator": "Hate crime incidents motivated by anti-race/ethnicity bias - count",
+  "label": "Hate crime incidents motivated by anti-race/ethnicity bias - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Hate crime incidents motivated by anti-race/ethnicity bias - count. Source: FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE (incident_section.bias). Measure: hate_crime_incident_count.",
+  "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE (incident_section.bias)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_hate_crime_incidents_count_pooled5yr": {
+  "indicator": "Hate crime incidents motivated by anti-race/ethnicity bias, 5-year pooled - count",
+  "label": "Hate crime incidents motivated by anti-race/ethnicity bias, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Hate crime incidents motivated by anti-race/ethnicity bias, 5-year pooled - count. Source: FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route).",
+  "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_hate_crime_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_hate_crime_incidents_rate_per100k_pooled5yr": {
+  "indicator": "Average annual hate crime incidents motivated by anti-race/ethnicity bias per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual hate crime incidents motivated by anti-race/ethnicity bias per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual hate crime incidents motivated by anti-race/ethnicity bias per 100,000 residents of the same race, 5-year pooled. Source: FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route).",
+  "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_hate_crime_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_hate_crime_offenders_count": {
+  "indicator": "Known offenders in hate crime incidents - count (by offender race)",
+  "label": "Known offenders in hate crime incidents - count (by offender race)",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Known offenders in hate crime incidents - count (by offender race). Source: .",
+  "source": "",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_hate_offender_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_hate_crime_offenders_count_pooled5yr": {
+  "indicator": "Known offenders in hate crime incidents, 5-year pooled - count",
+  "label": "Known offenders in hate crime incidents, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Known offenders in hate crime incidents, 5-year pooled - count. Source: FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route).",
+  "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_hate_crime_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_shr_homicide_offenders_count": {
+  "indicator": "Known homicide offenders (FBI SHR/NIBRS), Nebraska - count",
+  "label": "Known homicide offenders (FBI SHR/NIBRS), Nebraska - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Known homicide offenders (FBI SHR/NIBRS), Nebraska - count. Source: FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals). Measure: homicide_offenders_count.",
+  "source": "FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_shr_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_shr_homicide_offenders_count_pooled5yr": {
+  "indicator": "Known homicide offenders, 5-year pooled - count",
+  "label": "Known homicide offenders, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Known homicide offenders, 5-year pooled - count. Source: FBI CDE /shr/agency/{ORI} aggregated to county (keyless route).",
+  "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_shr_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_shr_homicide_victim_rate_per100k": {
+  "indicator": "Homicide victims per 100,000 residents of the same race (FBI SHR/NIBRS)",
+  "label": "Homicide victims per 100,000 residents of the same race (FBI SHR/NIBRS)",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Homicide victims per 100,000 residents of the same race (FBI SHR/NIBRS). Source: FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals). Measure: homicide_victim_rate_per_100k_race_pop.",
+  "source": "FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_shr_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_shr_homicide_victims_count": {
+  "indicator": "Homicide victims (FBI SHR/NIBRS), Nebraska - count",
+  "label": "Homicide victims (FBI SHR/NIBRS), Nebraska - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Homicide victims (FBI SHR/NIBRS), Nebraska - count. Source: FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals). Measure: homicide_victims_count.",
+  "source": "FBI Crime Data Explorer SHR (cde.ucr.cjis.gov /shr/state/NE type=totals)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_shr_state_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_shr_homicide_victims_count_pooled5yr": {
+  "indicator": "Homicide victims, 5-year pooled - count",
+  "label": "Homicide victims, 5-year pooled - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Homicide victims, 5-year pooled - count. Source: FBI CDE /shr/agency/{ORI} aggregated to county (keyless route).",
+  "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_shr_county_2025.json"
+  ],
+  "kind": "count"
+ },
+ "nea_cj_fbi_shr_homicide_victims_rate_per100k_pooled5yr": {
+  "indicator": "Average annual homicide victims per 100,000 residents of the same race, 5-year pooled",
+  "label": "Average annual homicide victims per 100,000 residents of the same race, 5-year pooled",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Average annual homicide victims per 100,000 residents of the same race, 5-year pooled. Source: FBI CDE /shr/agency/{ORI} aggregated to county (keyless route).",
+  "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
+  "race_basis": "FBI arrest race = single-race alone INCLUDING Hispanic (FBI collects no Hispanic ethnicity for arrests); rate denominators are Census PEP race-alone populations (Hispanics included) so numerator and denominator match; \"Unknown\" is its own label (race_group other).",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_shr_county_2025.json"
+  ]
+ },
+ "nea_cj_gq_adult_correctional_count": {
+  "indicator": "Residents of adult correctional facilities - count",
+  "label": "Residents of adult correctional facilities - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Residents of adult correctional facilities - count. Source: Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators). Measure: gq_adult_correctional.",
+  "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2010.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2020.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_adult_correctional_per100k": {
+  "indicator": "Residents of adult correctional facilities per 100,000 residents of the same race",
+  "label": "Residents of adult correctional facilities per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Residents of adult correctional facilities per 100,000 residents of the same race. Source: Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators). Measure: gq_adult_correctional_per_100k_race_pop.",
+  "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2010.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2020.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_institutionalized_count": {
+  "indicator": "Residents of institutional group quarters (all types) - count",
+  "label": "Residents of institutional group quarters (all types) - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Residents of institutional group quarters (all types) - count. Source: Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators). Measure: gq_institutionalized.",
+  "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2010.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2020.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_institutionalized_per100k": {
+  "indicator": "Residents of institutional group quarters (all types) per 100,000 residents of the same race",
+  "label": "Residents of institutional group quarters (all types) per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Residents of institutional group quarters (all types) per 100,000 residents of the same race. Source: Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators). Measure: gq_institutionalized_per_100k_race_pop.",
+  "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2010.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2020.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_juvenile_facility_count": {
+  "indicator": "Residents of juvenile facilities - count",
+  "label": "Residents of juvenile facilities - count",
+  "domain": "justice",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Residents of juvenile facilities - count. Source: Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators). Measure: gq_juvenile.",
+  "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2010.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2020.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_juvenile_facility_per100k": {
+  "indicator": "Residents of juvenile facilities per 100,000 residents of the same race",
+  "label": "Residents of juvenile facilities per 100,000 residents of the same race",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Residents of juvenile facilities per 100,000 residents of the same race. Source: Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators). Measure: gq_juvenile_per_100k_race_pop.",
+  "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
+  "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2010.json",
+   "geo_indicators_criminal_justice_census_gq_tract_2020.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+  ]
+ },
+ "nea_cj_oa_incarceration_rate_p25_pct": {
+  "indicator": "Share of children from low-income families (parents at 25th income percentile) incarcerated in 2010, by childhood county",
+  "label": "Share of children from low-income families (parents at 25th income percentile) incarcerated in 2010, by childhood county",
+  "domain": "justice",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Share of children from low-income families (parents at 25th income percentile) incarcerated in 2010, by childhood county. Source: Opportunity Atlas (Opportunity Insights) county_outcomes_simple.csv.",
+  "source": "Opportunity Atlas (Opportunity Insights) county_outcomes_simple.csv",
+  "race_basis": "Opportunity Atlas: non-Hispanic Black, non-Hispanic White, Hispanic any race; pooled = all children. Cohort born 1978-83 raised at parental 25th income percentile; childhood county.",
+  "files": [
+   "geo_indicators_criminal_justice_opportunity_atlas_county_2010.json"
+  ]
+ },
+ "nea_edu_crdc_corporal_punishment_count": {
+  "indicator": "Students receiving corporal punishment - count",
+  "label": "Students receiving corporal punishment - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students receiving corporal punishment - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_corporal_punishment_pct": {
+  "indicator": "Students receiving corporal punishment as a share of enrolled students of the same race",
+  "label": "Students receiving corporal punishment as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students receiving corporal punishment as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_expulsion_with_services_count": {
+  "indicator": "Students expelled with educational services - count",
+  "label": "Students expelled with educational services - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students expelled with educational services - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_expulsion_with_services_pct": {
+  "indicator": "Students expelled with educational services as a share of enrolled students of the same race",
+  "label": "Students expelled with educational services as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students expelled with educational services as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_expulsion_without_services_count": {
+  "indicator": "Students expelled without educational services - count",
+  "label": "Students expelled without educational services - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students expelled without educational services - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_expulsion_without_services_pct": {
+  "indicator": "Students expelled without educational services as a share of enrolled students of the same race",
+  "label": "Students expelled without educational services as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students expelled without educational services as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_gifted_talented_count": {
+  "indicator": "Students enrolled in gifted and talented programs - count",
+  "label": "Students enrolled in gifted and talented programs - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "higher_is_better",
+  "definition": "Students enrolled in gifted and talented programs - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_gifted_talented_pct": {
+  "indicator": "Students enrolled in gifted and talented programs as a share of enrolled students of the same race",
+  "label": "Students enrolled in gifted and talented programs as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Students enrolled in gifted and talented programs as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_harassment_race_reported_count": {
+  "indicator": "Students reported harassed or bullied on the basis of race, color or national origin - count",
+  "label": "Students reported harassed or bullied on the basis of race, color or national origin - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students reported harassed or bullied on the basis of race, color or national origin - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_harassment_race_reported_pct": {
+  "indicator": "Students reported harassed or bullied on the basis of race, color or national origin as a share of enrolled students of the same race",
+  "label": "Students reported harassed or bullied on the basis of race, color or national origin as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students reported harassed or bullied on the basis of race, color or national origin as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_iss_count": {
+  "indicator": "Students receiving in-school suspension - count",
+  "label": "Students receiving in-school suspension - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students receiving in-school suspension - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_iss_pct": {
+  "indicator": "Students receiving in-school suspension as a share of enrolled students of the same race",
+  "label": "Students receiving in-school suspension as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students receiving in-school suspension as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_law_enforcement_referral_count": {
+  "indicator": "Students referred to law enforcement - count",
+  "label": "Students referred to law enforcement - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students referred to law enforcement - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_law_enforcement_referral_pct": {
+  "indicator": "Students referred to law enforcement as a share of enrolled students of the same race",
+  "label": "Students referred to law enforcement as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students referred to law enforcement as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_oos_multiple_count": {
+  "indicator": "Students with multiple out-of-school suspensions - count",
+  "label": "Students with multiple out-of-school suspensions - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students with multiple out-of-school suspensions - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_oos_multiple_pct": {
+  "indicator": "Students with multiple out-of-school suspensions as a share of enrolled students of the same race",
+  "label": "Students with multiple out-of-school suspensions as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students with multiple out-of-school suspensions as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_oos_single_count": {
+  "indicator": "Students with one out-of-school suspension - count",
+  "label": "Students with one out-of-school suspension - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students with one out-of-school suspension - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_oos_single_pct": {
+  "indicator": "Students with one out-of-school suspension as a share of enrolled students of the same race",
+  "label": "Students with one out-of-school suspension as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students with one out-of-school suspension as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_retention_count": {
+  "indicator": "Students retained in grade - count",
+  "label": "Students retained in grade - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students retained in grade - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_retention_pct": {
+  "indicator": "Students retained in grade as a share of enrolled students of the same race",
+  "label": "Students retained in grade as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students retained in grade as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_school_arrest_count": {
+  "indicator": "Students arrested for a school-related incident - count",
+  "label": "Students arrested for a school-related incident - count",
+  "domain": "education",
+  "unit": "count",
+  "scale": "count",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Students arrested for a school-related incident - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_crdc_school_arrest_pct": {
+  "indicator": "Students arrested for a school-related incident as a share of enrolled students of the same race",
+  "label": "Students arrested for a school-related incident as a share of enrolled students of the same race",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Students arrested for a school-related incident as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county).",
+  "source": "ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county)",
+  "race_basis": "CRDC: Hispanic any race; White/Black/Asian/AIAN/NHPI/two-or-more non-Hispanic. County = county of the school; rollups of school-reported student counts; students (not events).",
+  "files": [
+   "geo_indicators_education_crdc_discipline_county_2018_2022.json"
+  ]
+ },
+ "nea_edu_scorecard_avg_net_price_usd": {
+  "indicator": "Average net price (USD)",
+  "label": "Average net price (USD)",
+  "domain": "education",
+  "unit": "usd",
+  "scale": "usd",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Average net price (USD). Source: US Dept of Education College Scorecard.",
+  "source": "US Dept of Education College Scorecard",
+  "race_basis": "IPEDS race categories (Hispanic separate); institutions located in the geography, not residents.",
+  "files": [
+   "geo_indicators_education_college_scorecard_institutions_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_completion_rate_4yr_pct": {
+  "indicator": "Four-year institutions: 150%-time completion rate",
+  "label": "Four-year institutions: 150%-time completion rate",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Four-year institutions: 150%-time completion rate. Source: US Dept of Education College Scorecard.",
+  "source": "US Dept of Education College Scorecard",
+  "race_basis": "IPEDS race categories (Hispanic separate); institutions located in the geography, not residents.",
+  "files": [
+   "geo_indicators_education_college_scorecard_institutions_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_completion_rate_4yr_pct_cohort_weighted": {
+  "indicator": "Completion rate (cohort-weighted across institutions located in the geography)",
+  "label": "Completion rate (cohort-weighted across institutions located in the geography)",
+  "domain": "education",
+  "unit": "percent",
+  "scale": "percent 0-100",
+  "decimals": 1,
+  "direction": "higher_is_better",
+  "definition": "Cohort-weighted mean of institution-level 150%-time completion rates for Nebraska 4-year institutions located in the geography (Scorecard cohorts <30 suppressed). Not a residents measure.",
+  "source": "US Dept of Education College Scorecard",
+  "race_basis": "IPEDS race categories (Hispanic separate); institutions located in the geography, not residents.",
+  "files": [
+   "geo_indicators_education_college_scorecard_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_median_debt_completers_usd": {
+  "indicator": "Median debt of completers (USD)",
+  "label": "Median debt of completers (USD)",
+  "domain": "education",
+  "unit": "usd",
+  "scale": "usd",
+  "decimals": 0,
+  "direction": "lower_is_better",
+  "definition": "Median debt of completers (USD). Source: US Dept of Education College Scorecard.",
+  "source": "US Dept of Education College Scorecard",
+  "race_basis": "IPEDS race categories (Hispanic separate); institutions located in the geography, not residents.",
+  "files": [
+   "geo_indicators_education_college_scorecard_institutions_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_median_earnings_10yr_usd": {
+  "indicator": "Median earnings 10 years after entry (USD)",
+  "label": "Median earnings 10 years after entry (USD)",
+  "domain": "education",
+  "unit": "usd",
+  "scale": "usd",
+  "decimals": 0,
+  "direction": "higher_is_better",
+  "definition": "Median earnings 10 years after entry (USD). Source: US Dept of Education College Scorecard.",
+  "source": "US Dept of Education College Scorecard",
+  "race_basis": "IPEDS race categories (Hispanic separate); institutions located in the geography, not residents.",
+  "files": [
+   "geo_indicators_education_college_scorecard_institutions_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_median_earnings_6yr_usd": {
+  "indicator": "Median earnings 6 years after entry (USD)",
+  "label": "Median earnings 6 years after entry (USD)",
+  "domain": "education",
+  "unit": "usd",
+  "scale": "usd",
+  "decimals": 0,
+  "direction": "higher_is_better",
+  "definition": "Median earnings 6 years after entry (USD). Source: US Dept of Education College Scorecard.",
+  "source": "US Dept of Education College Scorecard",
+  "race_basis": "IPEDS race categories (Hispanic separate); institutions located in the geography, not residents.",
+  "files": [
+   "geo_indicators_education_college_scorecard_institutions_2012_2023.json"
+  ]
+ }
+}

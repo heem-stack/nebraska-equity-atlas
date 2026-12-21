@@ -1,0 +1,5 @@
+Race-group reconciliation (source level, Nebraska, ACS5 2024): sum of race-alone tables A..G must equal total table
+  B17001: sum(A..G)=1,930,184 total=1,930,184 diff=0
+  C23002: sum(A..G)=1,550,380 total=1,550,380 diff=0
+  emitted 2024 NE poverty universe: {'aian': 19214.0, 'all': 1930184.0, 'asian': 49918.0, 'black': 90044.0, 'hispanic': 246194.0, 'multiracial': 176018.0, 'nhpi': 969.0, 'other': 89203.0, 'white': 1454981.0}
+  emitted: white(NH)+black+aian+asian+nhpi+multiracial+other+hispanic-overlap check: sum of non-overlapping groups white_NH+hispanic <= all: True

@@ -1,0 +1,8965 @@
+{
+ "generatedAt": "2026-12-20T17:42:23.471Z",
+ "universe": 586,
+ "zctaFiles": 20,
+ "indicators": {
+  "acs5_b14003_preschool_enrollment_rate_3to4": {
+   "label": "Children 3-4 enrolled in preschool or school (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "all"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 91,
+       "suppressed": 495,
+       "missing": 0,
+       "shareWithValue": 0.155
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 95,
+       "suppressed": 491,
+       "missing": 0,
+       "shareWithValue": 0.162
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 99,
+       "suppressed": 487,
+       "missing": 0,
+       "shareWithValue": 0.169
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 101,
+       "suppressed": 485,
+       "missing": 0,
+       "shareWithValue": 0.172
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 100,
+       "suppressed": 486,
+       "missing": 0,
+       "shareWithValue": 0.171
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 103,
+       "suppressed": 483,
+       "missing": 0,
+       "shareWithValue": 0.176
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 100,
+       "suppressed": 486,
+       "missing": 0,
+       "shareWithValue": 0.171
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 92,
+       "suppressed": 494,
+       "missing": 0,
+       "shareWithValue": 0.157
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 94,
+       "suppressed": 492,
+       "missing": 0,
+       "shareWithValue": 0.16
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 94,
+       "suppressed": 492,
+       "missing": 0,
+       "shareWithValue": 0.16
+      }
+     }
+    }
+   }
+  },
+  "acs5_b14005_not_enrolled_no_diploma_rate": {
+   "label": "Youth 16-19 not in school without a diploma (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "all"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 147,
+       "suppressed": 439,
+       "missing": 0,
+       "shareWithValue": 0.251
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 147,
+       "suppressed": 439,
+       "missing": 0,
+       "shareWithValue": 0.251
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 147,
+       "suppressed": 439,
+       "missing": 0,
+       "shareWithValue": 0.251
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 147,
+       "suppressed": 439,
+       "missing": 0,
+       "shareWithValue": 0.251
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 150,
+       "suppressed": 436,
+       "missing": 0,
+       "shareWithValue": 0.256
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 153,
+       "suppressed": 433,
+       "missing": 0,
+       "shareWithValue": 0.261
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 155,
+       "suppressed": 431,
+       "missing": 0,
+       "shareWithValue": 0.265
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 156,
+       "suppressed": 430,
+       "missing": 0,
+       "shareWithValue": 0.266
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 153,
+       "suppressed": 433,
+       "missing": 0,
+       "shareWithValue": 0.261
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 154,
+       "suppressed": 432,
+       "missing": 0,
+       "shareWithValue": 0.263
+      }
+     }
+    }
+   }
+  },
+  "acs5_b14007_college_students": {
+   "label": "Students enrolled in college or graduate school",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    }
+   }
+  },
+  "acs5_b14007_enrolled_rate": {
+   "label": "Residents 3+ enrolled in school (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "all": {
+       "value": 544,
+       "suppressed": 42,
+       "missing": 0,
+       "shareWithValue": 0.928
+      },
+      "asian": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "black": {
+       "value": 68,
+       "suppressed": 518,
+       "missing": 0,
+       "shareWithValue": 0.116
+      },
+      "hispanic": {
+       "value": 128,
+       "suppressed": 458,
+       "missing": 0,
+       "shareWithValue": 0.218
+      },
+      "multiracial": {
+       "value": 81,
+       "suppressed": 505,
+       "missing": 0,
+       "shareWithValue": 0.138
+      },
+      "nhpi": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "other": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "white": {
+       "value": 542,
+       "suppressed": 44,
+       "missing": 0,
+       "shareWithValue": 0.925
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "all": {
+       "value": 539,
+       "suppressed": 47,
+       "missing": 0,
+       "shareWithValue": 0.92
+      },
+      "asian": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "black": {
+       "value": 70,
+       "suppressed": 516,
+       "missing": 0,
+       "shareWithValue": 0.119
+      },
+      "hispanic": {
+       "value": 125,
+       "suppressed": 461,
+       "missing": 0,
+       "shareWithValue": 0.213
+      },
+      "multiracial": {
+       "value": 82,
+       "suppressed": 504,
+       "missing": 0,
+       "shareWithValue": 0.14
+      },
+      "nhpi": {
+       "value": 3,
+       "suppressed": 583,
+       "missing": 0,
+       "shareWithValue": 0.005
+      },
+      "other": {
+       "value": 62,
+       "suppressed": 524,
+       "missing": 0,
+       "shareWithValue": 0.106
+      },
+      "white": {
+       "value": 533,
+       "suppressed": 53,
+       "missing": 0,
+       "shareWithValue": 0.91
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "all": {
+       "value": 537,
+       "suppressed": 49,
+       "missing": 0,
+       "shareWithValue": 0.916
+      },
+      "asian": {
+       "value": 65,
+       "suppressed": 521,
+       "missing": 0,
+       "shareWithValue": 0.111
+      },
+      "black": {
+       "value": 71,
+       "suppressed": 515,
+       "missing": 0,
+       "shareWithValue": 0.121
+      },
+      "hispanic": {
+       "value": 127,
+       "suppressed": 459,
+       "missing": 0,
+       "shareWithValue": 0.217
+      },
+      "multiracial": {
+       "value": 79,
+       "suppressed": 507,
+       "missing": 0,
+       "shareWithValue": 0.135
+      },
+      "nhpi": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "other": {
+       "value": 66,
+       "suppressed": 520,
+       "missing": 0,
+       "shareWithValue": 0.113
+      },
+      "white": {
+       "value": 534,
+       "suppressed": 52,
+       "missing": 0,
+       "shareWithValue": 0.911
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 43,
+       "suppressed": 543,
+       "missing": 0,
+       "shareWithValue": 0.073
+      },
+      "all": {
+       "value": 541,
+       "suppressed": 45,
+       "missing": 0,
+       "shareWithValue": 0.923
+      },
+      "asian": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "black": {
+       "value": 72,
+       "suppressed": 514,
+       "missing": 0,
+       "shareWithValue": 0.123
+      },
+      "hispanic": {
+       "value": 132,
+       "suppressed": 454,
+       "missing": 0,
+       "shareWithValue": 0.225
+      },
+      "multiracial": {
+       "value": 80,
+       "suppressed": 506,
+       "missing": 0,
+       "shareWithValue": 0.137
+      },
+      "nhpi": {
+       "value": 4,
+       "suppressed": 582,
+       "missing": 0,
+       "shareWithValue": 0.007
+      },
+      "other": {
+       "value": 66,
+       "suppressed": 520,
+       "missing": 0,
+       "shareWithValue": 0.113
+      },
+      "white": {
+       "value": 538,
+       "suppressed": 48,
+       "missing": 0,
+       "shareWithValue": 0.918
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 42,
+       "suppressed": 544,
+       "missing": 0,
+       "shareWithValue": 0.072
+      },
+      "all": {
+       "value": 539,
+       "suppressed": 47,
+       "missing": 0,
+       "shareWithValue": 0.92
+      },
+      "asian": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "black": {
+       "value": 75,
+       "suppressed": 511,
+       "missing": 0,
+       "shareWithValue": 0.128
+      },
+      "hispanic": {
+       "value": 130,
+       "suppressed": 456,
+       "missing": 0,
+       "shareWithValue": 0.222
+      },
+      "multiracial": {
+       "value": 85,
+       "suppressed": 501,
+       "missing": 0,
+       "shareWithValue": 0.145
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 70,
+       "suppressed": 516,
+       "missing": 0,
+       "shareWithValue": 0.119
+      },
+      "white": {
+       "value": 534,
+       "suppressed": 52,
+       "missing": 0,
+       "shareWithValue": 0.911
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 41,
+       "suppressed": 545,
+       "missing": 0,
+       "shareWithValue": 0.07
+      },
+      "all": {
+       "value": 536,
+       "suppressed": 50,
+       "missing": 0,
+       "shareWithValue": 0.915
+      },
+      "asian": {
+       "value": 68,
+       "suppressed": 518,
+       "missing": 0,
+       "shareWithValue": 0.116
+      },
+      "black": {
+       "value": 73,
+       "suppressed": 513,
+       "missing": 0,
+       "shareWithValue": 0.125
+      },
+      "hispanic": {
+       "value": 138,
+       "suppressed": 448,
+       "missing": 0,
+       "shareWithValue": 0.235
+      },
+      "multiracial": {
+       "value": 101,
+       "suppressed": 485,
+       "missing": 0,
+       "shareWithValue": 0.172
+      },
+      "nhpi": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "other": {
+       "value": 75,
+       "suppressed": 511,
+       "missing": 0,
+       "shareWithValue": 0.128
+      },
+      "white": {
+       "value": 529,
+       "suppressed": 57,
+       "missing": 0,
+       "shareWithValue": 0.903
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 44,
+       "suppressed": 542,
+       "missing": 0,
+       "shareWithValue": 0.075
+      },
+      "all": {
+       "value": 539,
+       "suppressed": 47,
+       "missing": 0,
+       "shareWithValue": 0.92
+      },
+      "asian": {
+       "value": 68,
+       "suppressed": 518,
+       "missing": 0,
+       "shareWithValue": 0.116
+      },
+      "black": {
+       "value": 74,
+       "suppressed": 512,
+       "missing": 0,
+       "shareWithValue": 0.126
+      },
+      "hispanic": {
+       "value": 140,
+       "suppressed": 446,
+       "missing": 0,
+       "shareWithValue": 0.239
+      },
+      "multiracial": {
+       "value": 115,
+       "suppressed": 471,
+       "missing": 0,
+       "shareWithValue": 0.196
+      },
+      "nhpi": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "other": {
+       "value": 80,
+       "suppressed": 506,
+       "missing": 0,
+       "shareWithValue": 0.137
+      },
+      "white": {
+       "value": 534,
+       "suppressed": 52,
+       "missing": 0,
+       "shareWithValue": 0.911
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 46,
+       "suppressed": 540,
+       "missing": 0,
+       "shareWithValue": 0.078
+      },
+      "all": {
+       "value": 538,
+       "suppressed": 48,
+       "missing": 0,
+       "shareWithValue": 0.918
+      },
+      "asian": {
+       "value": 67,
+       "suppressed": 519,
+       "missing": 0,
+       "shareWithValue": 0.114
+      },
+      "black": {
+       "value": 75,
+       "suppressed": 511,
+       "missing": 0,
+       "shareWithValue": 0.128
+      },
+      "hispanic": {
+       "value": 142,
+       "suppressed": 444,
+       "missing": 0,
+       "shareWithValue": 0.242
+      },
+      "multiracial": {
+       "value": 128,
+       "suppressed": 458,
+       "missing": 0,
+       "shareWithValue": 0.218
+      },
+      "nhpi": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "other": {
+       "value": 86,
+       "suppressed": 500,
+       "missing": 0,
+       "shareWithValue": 0.147
+      },
+      "white": {
+       "value": 534,
+       "suppressed": 52,
+       "missing": 0,
+       "shareWithValue": 0.911
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 50,
+       "suppressed": 536,
+       "missing": 0,
+       "shareWithValue": 0.085
+      },
+      "all": {
+       "value": 540,
+       "suppressed": 46,
+       "missing": 0,
+       "shareWithValue": 0.922
+      },
+      "asian": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "black": {
+       "value": 73,
+       "suppressed": 513,
+       "missing": 0,
+       "shareWithValue": 0.125
+      },
+      "hispanic": {
+       "value": 143,
+       "suppressed": 443,
+       "missing": 0,
+       "shareWithValue": 0.244
+      },
+      "multiracial": {
+       "value": 137,
+       "suppressed": 449,
+       "missing": 0,
+       "shareWithValue": 0.234
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 88,
+       "suppressed": 498,
+       "missing": 0,
+       "shareWithValue": 0.15
+      },
+      "white": {
+       "value": 535,
+       "suppressed": 51,
+       "missing": 0,
+       "shareWithValue": 0.913
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "all": {
+       "value": 539,
+       "suppressed": 47,
+       "missing": 0,
+       "shareWithValue": 0.92
+      },
+      "asian": {
+       "value": 68,
+       "suppressed": 518,
+       "missing": 0,
+       "shareWithValue": 0.116
+      },
+      "black": {
+       "value": 70,
+       "suppressed": 516,
+       "missing": 0,
+       "shareWithValue": 0.119
+      },
+      "hispanic": {
+       "value": 148,
+       "suppressed": 438,
+       "missing": 0,
+       "shareWithValue": 0.253
+      },
+      "multiracial": {
+       "value": 146,
+       "suppressed": 440,
+       "missing": 0,
+       "shareWithValue": 0.249
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 93,
+       "suppressed": 493,
+       "missing": 0,
+       "shareWithValue": 0.159
+      },
+      "white": {
+       "value": 532,
+       "suppressed": 54,
+       "missing": 0,
+       "shareWithValue": 0.908
+      }
+     }
+    }
+   }
+  },
+  "acs5_b14007_enrolled_students": {
+   "label": "Students enrolled in school",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    }
+   }
+  },
+  "acs5_b14007_k12_students": {
+   "label": "Students enrolled in grades K-12",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    }
+   }
+  },
+  "acs5_b14007_preschool_students": {
+   "label": "Students enrolled in preschool",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    }
+   }
+  },
+  "acs5_b15003_associates_rate": {
+   "label": "Adults 25+ whose highest degree is an associate's (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "all"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 519,
+       "suppressed": 67,
+       "missing": 0,
+       "shareWithValue": 0.886
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 525,
+       "suppressed": 61,
+       "missing": 0,
+       "shareWithValue": 0.896
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 523,
+       "suppressed": 63,
+       "missing": 0,
+       "shareWithValue": 0.892
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    }
+   }
+  },
+  "acs5_b15003_graduate_degree_rate": {
+   "label": "Adults 25+ with a graduate or professional degree (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "all"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 519,
+       "suppressed": 67,
+       "missing": 0,
+       "shareWithValue": 0.886
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 525,
+       "suppressed": 61,
+       "missing": 0,
+       "shareWithValue": 0.896
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 523,
+       "suppressed": 63,
+       "missing": 0,
+       "shareWithValue": 0.892
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15002_bachelors_or_higher_rate": {
+   "label": "Adults 25+ with a bachelor's degree or higher (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 12,
+       "suppressed": 574,
+       "missing": 0,
+       "shareWithValue": 0.02
+      },
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      },
+      "asian": {
+       "value": 53,
+       "suppressed": 533,
+       "missing": 0,
+       "shareWithValue": 0.09
+      },
+      "black": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "hispanic": {
+       "value": 92,
+       "suppressed": 494,
+       "missing": 0,
+       "shareWithValue": 0.157
+      },
+      "multiracial": {
+       "value": 48,
+       "suppressed": 538,
+       "missing": 0,
+       "shareWithValue": 0.082
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 33,
+       "suppressed": 553,
+       "missing": 0,
+       "shareWithValue": 0.056
+      },
+      "white": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 12,
+       "suppressed": 574,
+       "missing": 0,
+       "shareWithValue": 0.02
+      },
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      },
+      "asian": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "black": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "hispanic": {
+       "value": 93,
+       "suppressed": 493,
+       "missing": 0,
+       "shareWithValue": 0.159
+      },
+      "multiracial": {
+       "value": 53,
+       "suppressed": 533,
+       "missing": 0,
+       "shareWithValue": 0.09
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "white": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 14,
+       "suppressed": 572,
+       "missing": 0,
+       "shareWithValue": 0.024
+      },
+      "all": {
+       "value": 520,
+       "suppressed": 66,
+       "missing": 0,
+       "shareWithValue": 0.887
+      },
+      "asian": {
+       "value": 56,
+       "suppressed": 530,
+       "missing": 0,
+       "shareWithValue": 0.096
+      },
+      "black": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "hispanic": {
+       "value": 95,
+       "suppressed": 491,
+       "missing": 0,
+       "shareWithValue": 0.162
+      },
+      "multiracial": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 36,
+       "suppressed": 550,
+       "missing": 0,
+       "shareWithValue": 0.061
+      },
+      "white": {
+       "value": 517,
+       "suppressed": 69,
+       "missing": 0,
+       "shareWithValue": 0.882
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 13,
+       "suppressed": 573,
+       "missing": 0,
+       "shareWithValue": 0.022
+      },
+      "all": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      },
+      "asian": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "black": {
+       "value": 56,
+       "suppressed": 530,
+       "missing": 0,
+       "shareWithValue": 0.096
+      },
+      "hispanic": {
+       "value": 94,
+       "suppressed": 492,
+       "missing": 0,
+       "shareWithValue": 0.16
+      },
+      "multiracial": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 19,
+       "suppressed": 567,
+       "missing": 0,
+       "shareWithValue": 0.032
+      },
+      "all": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      },
+      "asian": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "black": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "hispanic": {
+       "value": 96,
+       "suppressed": 490,
+       "missing": 0,
+       "shareWithValue": 0.164
+      },
+      "multiracial": {
+       "value": 50,
+       "suppressed": 536,
+       "missing": 0,
+       "shareWithValue": 0.085
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "white": {
+       "value": 512,
+       "suppressed": 74,
+       "missing": 0,
+       "shareWithValue": 0.874
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 16,
+       "suppressed": 570,
+       "missing": 0,
+       "shareWithValue": 0.027
+      },
+      "all": {
+       "value": 525,
+       "suppressed": 61,
+       "missing": 0,
+       "shareWithValue": 0.896
+      },
+      "asian": {
+       "value": 58,
+       "suppressed": 528,
+       "missing": 0,
+       "shareWithValue": 0.099
+      },
+      "black": {
+       "value": 59,
+       "suppressed": 527,
+       "missing": 0,
+       "shareWithValue": 0.101
+      },
+      "hispanic": {
+       "value": 99,
+       "suppressed": 487,
+       "missing": 0,
+       "shareWithValue": 0.169
+      },
+      "multiracial": {
+       "value": 66,
+       "suppressed": 520,
+       "missing": 0,
+       "shareWithValue": 0.113
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 47,
+       "suppressed": 539,
+       "missing": 0,
+       "shareWithValue": 0.08
+      },
+      "white": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 18,
+       "suppressed": 568,
+       "missing": 0,
+       "shareWithValue": 0.031
+      },
+      "all": {
+       "value": 524,
+       "suppressed": 62,
+       "missing": 0,
+       "shareWithValue": 0.894
+      },
+      "asian": {
+       "value": 59,
+       "suppressed": 527,
+       "missing": 0,
+       "shareWithValue": 0.101
+      },
+      "black": {
+       "value": 59,
+       "suppressed": 527,
+       "missing": 0,
+       "shareWithValue": 0.101
+      },
+      "hispanic": {
+       "value": 101,
+       "suppressed": 485,
+       "missing": 0,
+       "shareWithValue": 0.172
+      },
+      "multiracial": {
+       "value": 80,
+       "suppressed": 506,
+       "missing": 0,
+       "shareWithValue": 0.137
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "white": {
+       "value": 519,
+       "suppressed": 67,
+       "missing": 0,
+       "shareWithValue": 0.886
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 23,
+       "suppressed": 563,
+       "missing": 0,
+       "shareWithValue": 0.039
+      },
+      "all": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      },
+      "asian": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "black": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "hispanic": {
+       "value": 105,
+       "suppressed": 481,
+       "missing": 0,
+       "shareWithValue": 0.179
+      },
+      "multiracial": {
+       "value": 95,
+       "suppressed": 491,
+       "missing": 0,
+       "shareWithValue": 0.162
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 67,
+       "suppressed": 519,
+       "missing": 0,
+       "shareWithValue": 0.114
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "all": {
+       "value": 517,
+       "suppressed": 69,
+       "missing": 0,
+       "shareWithValue": 0.882
+      },
+      "asian": {
+       "value": 56,
+       "suppressed": 530,
+       "missing": 0,
+       "shareWithValue": 0.096
+      },
+      "black": {
+       "value": 59,
+       "suppressed": 527,
+       "missing": 0,
+       "shareWithValue": 0.101
+      },
+      "hispanic": {
+       "value": 111,
+       "suppressed": 475,
+       "missing": 0,
+       "shareWithValue": 0.189
+      },
+      "multiracial": {
+       "value": 102,
+       "suppressed": 484,
+       "missing": 0,
+       "shareWithValue": 0.174
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 68,
+       "suppressed": 518,
+       "missing": 0,
+       "shareWithValue": 0.116
+      },
+      "white": {
+       "value": 511,
+       "suppressed": 75,
+       "missing": 0,
+       "shareWithValue": 0.872
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 28,
+       "suppressed": 558,
+       "missing": 0,
+       "shareWithValue": 0.048
+      },
+      "all": {
+       "value": 520,
+       "suppressed": 66,
+       "missing": 0,
+       "shareWithValue": 0.887
+      },
+      "asian": {
+       "value": 62,
+       "suppressed": 524,
+       "missing": 0,
+       "shareWithValue": 0.106
+      },
+      "black": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "hispanic": {
+       "value": 104,
+       "suppressed": 482,
+       "missing": 0,
+       "shareWithValue": 0.177
+      },
+      "multiracial": {
+       "value": 109,
+       "suppressed": 477,
+       "missing": 0,
+       "shareWithValue": 0.186
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 73,
+       "suppressed": 513,
+       "missing": 0,
+       "shareWithValue": 0.125
+      },
+      "white": {
+       "value": 512,
+       "suppressed": 74,
+       "missing": 0,
+       "shareWithValue": 0.874
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15002_hs_or_higher_rate": {
+   "label": "Adults 25+ with a high school diploma or higher (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 20,
+       "suppressed": 566,
+       "missing": 0,
+       "shareWithValue": 0.034
+      },
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      },
+      "asian": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "black": {
+       "value": 58,
+       "suppressed": 528,
+       "missing": 0,
+       "shareWithValue": 0.099
+      },
+      "hispanic": {
+       "value": 97,
+       "suppressed": 489,
+       "missing": 0,
+       "shareWithValue": 0.166
+      },
+      "multiracial": {
+       "value": 53,
+       "suppressed": 533,
+       "missing": 0,
+       "shareWithValue": 0.09
+      },
+      "nhpi": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "other": {
+       "value": 43,
+       "suppressed": 543,
+       "missing": 0,
+       "shareWithValue": 0.073
+      },
+      "white": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 20,
+       "suppressed": 566,
+       "missing": 0,
+       "shareWithValue": 0.034
+      },
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      },
+      "asian": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "black": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "hispanic": {
+       "value": 98,
+       "suppressed": 488,
+       "missing": 0,
+       "shareWithValue": 0.167
+      },
+      "multiracial": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 49,
+       "suppressed": 537,
+       "missing": 0,
+       "shareWithValue": 0.084
+      },
+      "white": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 24,
+       "suppressed": 562,
+       "missing": 0,
+       "shareWithValue": 0.041
+      },
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      },
+      "asian": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 103,
+       "suppressed": 483,
+       "missing": 0,
+       "shareWithValue": 0.176
+      },
+      "multiracial": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "white": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "all": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      },
+      "asian": {
+       "value": 56,
+       "suppressed": 530,
+       "missing": 0,
+       "shareWithValue": 0.096
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 104,
+       "suppressed": 482,
+       "missing": 0,
+       "shareWithValue": 0.177
+      },
+      "multiracial": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 26,
+       "suppressed": 560,
+       "missing": 0,
+       "shareWithValue": 0.044
+      },
+      "all": {
+       "value": 519,
+       "suppressed": 67,
+       "missing": 0,
+       "shareWithValue": 0.886
+      },
+      "asian": {
+       "value": 58,
+       "suppressed": 528,
+       "missing": 0,
+       "shareWithValue": 0.099
+      },
+      "black": {
+       "value": 62,
+       "suppressed": 524,
+       "missing": 0,
+       "shareWithValue": 0.106
+      },
+      "hispanic": {
+       "value": 103,
+       "suppressed": 483,
+       "missing": 0,
+       "shareWithValue": 0.176
+      },
+      "multiracial": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 51,
+       "suppressed": 535,
+       "missing": 0,
+       "shareWithValue": 0.087
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      },
+      "asian": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "black": {
+       "value": 63,
+       "suppressed": 523,
+       "missing": 0,
+       "shareWithValue": 0.108
+      },
+      "hispanic": {
+       "value": 107,
+       "suppressed": 479,
+       "missing": 0,
+       "shareWithValue": 0.183
+      },
+      "multiracial": {
+       "value": 72,
+       "suppressed": 514,
+       "missing": 0,
+       "shareWithValue": 0.123
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 62,
+       "suppressed": 524,
+       "missing": 0,
+       "shareWithValue": 0.106
+      },
+      "white": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 26,
+       "suppressed": 560,
+       "missing": 0,
+       "shareWithValue": 0.044
+      },
+      "all": {
+       "value": 525,
+       "suppressed": 61,
+       "missing": 0,
+       "shareWithValue": 0.896
+      },
+      "asian": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "black": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "hispanic": {
+       "value": 106,
+       "suppressed": 480,
+       "missing": 0,
+       "shareWithValue": 0.181
+      },
+      "multiracial": {
+       "value": 86,
+       "suppressed": 500,
+       "missing": 0,
+       "shareWithValue": 0.147
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "white": {
+       "value": 519,
+       "suppressed": 67,
+       "missing": 0,
+       "shareWithValue": 0.886
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "all": {
+       "value": 523,
+       "suppressed": 63,
+       "missing": 0,
+       "shareWithValue": 0.892
+      },
+      "asian": {
+       "value": 58,
+       "suppressed": 528,
+       "missing": 0,
+       "shareWithValue": 0.099
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 111,
+       "suppressed": 475,
+       "missing": 0,
+       "shareWithValue": 0.189
+      },
+      "multiracial": {
+       "value": 98,
+       "suppressed": 488,
+       "missing": 0,
+       "shareWithValue": 0.167
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 72,
+       "suppressed": 514,
+       "missing": 0,
+       "shareWithValue": 0.123
+      },
+      "white": {
+       "value": 514,
+       "suppressed": 72,
+       "missing": 0,
+       "shareWithValue": 0.877
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 29,
+       "suppressed": 557,
+       "missing": 0,
+       "shareWithValue": 0.049
+      },
+      "all": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      },
+      "asian": {
+       "value": 56,
+       "suppressed": 530,
+       "missing": 0,
+       "shareWithValue": 0.096
+      },
+      "black": {
+       "value": 63,
+       "suppressed": 523,
+       "missing": 0,
+       "shareWithValue": 0.108
+      },
+      "hispanic": {
+       "value": 115,
+       "suppressed": 471,
+       "missing": 0,
+       "shareWithValue": 0.196
+      },
+      "multiracial": {
+       "value": 105,
+       "suppressed": 481,
+       "missing": 0,
+       "shareWithValue": 0.179
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 74,
+       "suppressed": 512,
+       "missing": 0,
+       "shareWithValue": 0.126
+      },
+      "white": {
+       "value": 512,
+       "suppressed": 74,
+       "missing": 0,
+       "shareWithValue": 0.874
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 35,
+       "suppressed": 551,
+       "missing": 0,
+       "shareWithValue": 0.06
+      },
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      },
+      "asian": {
+       "value": 63,
+       "suppressed": 523,
+       "missing": 0,
+       "shareWithValue": 0.108
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 113,
+       "suppressed": 473,
+       "missing": 0,
+       "shareWithValue": 0.193
+      },
+      "multiracial": {
+       "value": 113,
+       "suppressed": 473,
+       "missing": 0,
+       "shareWithValue": 0.193
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 78,
+       "suppressed": 508,
+       "missing": 0,
+       "shareWithValue": 0.133
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15002_less_than_hs_rate": {
+   "label": "Adults 25+ without a high school diploma (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 20,
+       "suppressed": 566,
+       "missing": 0,
+       "shareWithValue": 0.034
+      },
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      },
+      "asian": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "black": {
+       "value": 58,
+       "suppressed": 528,
+       "missing": 0,
+       "shareWithValue": 0.099
+      },
+      "hispanic": {
+       "value": 97,
+       "suppressed": 489,
+       "missing": 0,
+       "shareWithValue": 0.166
+      },
+      "multiracial": {
+       "value": 53,
+       "suppressed": 533,
+       "missing": 0,
+       "shareWithValue": 0.09
+      },
+      "nhpi": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "other": {
+       "value": 43,
+       "suppressed": 543,
+       "missing": 0,
+       "shareWithValue": 0.073
+      },
+      "white": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 20,
+       "suppressed": 566,
+       "missing": 0,
+       "shareWithValue": 0.034
+      },
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      },
+      "asian": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "black": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "hispanic": {
+       "value": 98,
+       "suppressed": 488,
+       "missing": 0,
+       "shareWithValue": 0.167
+      },
+      "multiracial": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 49,
+       "suppressed": 537,
+       "missing": 0,
+       "shareWithValue": 0.084
+      },
+      "white": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 24,
+       "suppressed": 562,
+       "missing": 0,
+       "shareWithValue": 0.041
+      },
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      },
+      "asian": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 103,
+       "suppressed": 483,
+       "missing": 0,
+       "shareWithValue": 0.176
+      },
+      "multiracial": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "white": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "all": {
+       "value": 522,
+       "suppressed": 64,
+       "missing": 0,
+       "shareWithValue": 0.891
+      },
+      "asian": {
+       "value": 56,
+       "suppressed": 530,
+       "missing": 0,
+       "shareWithValue": 0.096
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 104,
+       "suppressed": 482,
+       "missing": 0,
+       "shareWithValue": 0.177
+      },
+      "multiracial": {
+       "value": 55,
+       "suppressed": 531,
+       "missing": 0,
+       "shareWithValue": 0.094
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 26,
+       "suppressed": 560,
+       "missing": 0,
+       "shareWithValue": 0.044
+      },
+      "all": {
+       "value": 519,
+       "suppressed": 67,
+       "missing": 0,
+       "shareWithValue": 0.886
+      },
+      "asian": {
+       "value": 58,
+       "suppressed": 528,
+       "missing": 0,
+       "shareWithValue": 0.099
+      },
+      "black": {
+       "value": 62,
+       "suppressed": 524,
+       "missing": 0,
+       "shareWithValue": 0.106
+      },
+      "hispanic": {
+       "value": 103,
+       "suppressed": 483,
+       "missing": 0,
+       "shareWithValue": 0.176
+      },
+      "multiracial": {
+       "value": 54,
+       "suppressed": 532,
+       "missing": 0,
+       "shareWithValue": 0.092
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 51,
+       "suppressed": 535,
+       "missing": 0,
+       "shareWithValue": 0.087
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "all": {
+       "value": 526,
+       "suppressed": 60,
+       "missing": 0,
+       "shareWithValue": 0.898
+      },
+      "asian": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "black": {
+       "value": 63,
+       "suppressed": 523,
+       "missing": 0,
+       "shareWithValue": 0.108
+      },
+      "hispanic": {
+       "value": 107,
+       "suppressed": 479,
+       "missing": 0,
+       "shareWithValue": 0.183
+      },
+      "multiracial": {
+       "value": 72,
+       "suppressed": 514,
+       "missing": 0,
+       "shareWithValue": 0.123
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 62,
+       "suppressed": 524,
+       "missing": 0,
+       "shareWithValue": 0.106
+      },
+      "white": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 26,
+       "suppressed": 560,
+       "missing": 0,
+       "shareWithValue": 0.044
+      },
+      "all": {
+       "value": 525,
+       "suppressed": 61,
+       "missing": 0,
+       "shareWithValue": 0.896
+      },
+      "asian": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "black": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "hispanic": {
+       "value": 106,
+       "suppressed": 480,
+       "missing": 0,
+       "shareWithValue": 0.181
+      },
+      "multiracial": {
+       "value": 86,
+       "suppressed": 500,
+       "missing": 0,
+       "shareWithValue": 0.147
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 64,
+       "suppressed": 522,
+       "missing": 0,
+       "shareWithValue": 0.109
+      },
+      "white": {
+       "value": 519,
+       "suppressed": 67,
+       "missing": 0,
+       "shareWithValue": 0.886
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "all": {
+       "value": 523,
+       "suppressed": 63,
+       "missing": 0,
+       "shareWithValue": 0.892
+      },
+      "asian": {
+       "value": 58,
+       "suppressed": 528,
+       "missing": 0,
+       "shareWithValue": 0.099
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 111,
+       "suppressed": 475,
+       "missing": 0,
+       "shareWithValue": 0.189
+      },
+      "multiracial": {
+       "value": 98,
+       "suppressed": 488,
+       "missing": 0,
+       "shareWithValue": 0.167
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 72,
+       "suppressed": 514,
+       "missing": 0,
+       "shareWithValue": 0.123
+      },
+      "white": {
+       "value": 514,
+       "suppressed": 72,
+       "missing": 0,
+       "shareWithValue": 0.877
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 29,
+       "suppressed": 557,
+       "missing": 0,
+       "shareWithValue": 0.049
+      },
+      "all": {
+       "value": 518,
+       "suppressed": 68,
+       "missing": 0,
+       "shareWithValue": 0.884
+      },
+      "asian": {
+       "value": 56,
+       "suppressed": 530,
+       "missing": 0,
+       "shareWithValue": 0.096
+      },
+      "black": {
+       "value": 63,
+       "suppressed": 523,
+       "missing": 0,
+       "shareWithValue": 0.108
+      },
+      "hispanic": {
+       "value": 115,
+       "suppressed": 471,
+       "missing": 0,
+       "shareWithValue": 0.196
+      },
+      "multiracial": {
+       "value": 105,
+       "suppressed": 481,
+       "missing": 0,
+       "shareWithValue": 0.179
+      },
+      "nhpi": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "other": {
+       "value": 74,
+       "suppressed": 512,
+       "missing": 0,
+       "shareWithValue": 0.126
+      },
+      "white": {
+       "value": 512,
+       "suppressed": 74,
+       "missing": 0,
+       "shareWithValue": 0.874
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 35,
+       "suppressed": 551,
+       "missing": 0,
+       "shareWithValue": 0.06
+      },
+      "all": {
+       "value": 521,
+       "suppressed": 65,
+       "missing": 0,
+       "shareWithValue": 0.889
+      },
+      "asian": {
+       "value": 63,
+       "suppressed": 523,
+       "missing": 0,
+       "shareWithValue": 0.108
+      },
+      "black": {
+       "value": 61,
+       "suppressed": 525,
+       "missing": 0,
+       "shareWithValue": 0.104
+      },
+      "hispanic": {
+       "value": 113,
+       "suppressed": 473,
+       "missing": 0,
+       "shareWithValue": 0.193
+      },
+      "multiracial": {
+       "value": 113,
+       "suppressed": 473,
+       "missing": 0,
+       "shareWithValue": 0.193
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 78,
+       "suppressed": 508,
+       "missing": 0,
+       "shareWithValue": 0.133
+      },
+      "white": {
+       "value": 513,
+       "suppressed": 73,
+       "missing": 0,
+       "shareWithValue": 0.875
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15002_population_25plus": {
+   "label": "Population age 25 and over",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "all": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "asian": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "black": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "hispanic": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "multiracial": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "nhpi": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "other": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      },
+      "white": {
+       "value": 580,
+       "suppressed": 6,
+       "missing": 0,
+       "shareWithValue": 0.99
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "all": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "asian": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "black": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "hispanic": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "multiracial": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "nhpi": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "other": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      },
+      "white": {
+       "value": 586,
+       "suppressed": 0,
+       "missing": 0,
+       "shareWithValue": 1
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15010_bachelors_holders": {
+   "label": "Adults 25+ with a bachelor's degree (field-of-degree universe)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 63,
+       "suppressed": 523,
+       "missing": 0,
+       "shareWithValue": 0.108
+      },
+      "all": {
+       "value": 571,
+       "suppressed": 15,
+       "missing": 0,
+       "shareWithValue": 0.974
+      },
+      "asian": {
+       "value": 133,
+       "suppressed": 453,
+       "missing": 0,
+       "shareWithValue": 0.227
+      },
+      "black": {
+       "value": 95,
+       "suppressed": 491,
+       "missing": 0,
+       "shareWithValue": 0.162
+      },
+      "hispanic": {
+       "value": 164,
+       "suppressed": 422,
+       "missing": 0,
+       "shareWithValue": 0.28
+      },
+      "multiracial": {
+       "value": 123,
+       "suppressed": 463,
+       "missing": 0,
+       "shareWithValue": 0.21
+      },
+      "nhpi": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "other": {
+       "value": 69,
+       "suppressed": 517,
+       "missing": 0,
+       "shareWithValue": 0.118
+      },
+      "white": {
+       "value": 570,
+       "suppressed": 16,
+       "missing": 0,
+       "shareWithValue": 0.973
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 65,
+       "suppressed": 521,
+       "missing": 0,
+       "shareWithValue": 0.111
+      },
+      "all": {
+       "value": 571,
+       "suppressed": 15,
+       "missing": 0,
+       "shareWithValue": 0.974
+      },
+      "asian": {
+       "value": 131,
+       "suppressed": 455,
+       "missing": 0,
+       "shareWithValue": 0.224
+      },
+      "black": {
+       "value": 93,
+       "suppressed": 493,
+       "missing": 0,
+       "shareWithValue": 0.159
+      },
+      "hispanic": {
+       "value": 174,
+       "suppressed": 412,
+       "missing": 0,
+       "shareWithValue": 0.297
+      },
+      "multiracial": {
+       "value": 137,
+       "suppressed": 449,
+       "missing": 0,
+       "shareWithValue": 0.234
+      },
+      "nhpi": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "other": {
+       "value": 73,
+       "suppressed": 513,
+       "missing": 0,
+       "shareWithValue": 0.125
+      },
+      "white": {
+       "value": 570,
+       "suppressed": 16,
+       "missing": 0,
+       "shareWithValue": 0.973
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 71,
+       "suppressed": 515,
+       "missing": 0,
+       "shareWithValue": 0.121
+      },
+      "all": {
+       "value": 569,
+       "suppressed": 17,
+       "missing": 0,
+       "shareWithValue": 0.971
+      },
+      "asian": {
+       "value": 126,
+       "suppressed": 460,
+       "missing": 0,
+       "shareWithValue": 0.215
+      },
+      "black": {
+       "value": 99,
+       "suppressed": 487,
+       "missing": 0,
+       "shareWithValue": 0.169
+      },
+      "hispanic": {
+       "value": 177,
+       "suppressed": 409,
+       "missing": 0,
+       "shareWithValue": 0.302
+      },
+      "multiracial": {
+       "value": 136,
+       "suppressed": 450,
+       "missing": 0,
+       "shareWithValue": 0.232
+      },
+      "nhpi": {
+       "value": 14,
+       "suppressed": 572,
+       "missing": 0,
+       "shareWithValue": 0.024
+      },
+      "other": {
+       "value": 71,
+       "suppressed": 515,
+       "missing": 0,
+       "shareWithValue": 0.121
+      },
+      "white": {
+       "value": 568,
+       "suppressed": 18,
+       "missing": 0,
+       "shareWithValue": 0.969
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 74,
+       "suppressed": 512,
+       "missing": 0,
+       "shareWithValue": 0.126
+      },
+      "all": {
+       "value": 568,
+       "suppressed": 18,
+       "missing": 0,
+       "shareWithValue": 0.969
+      },
+      "asian": {
+       "value": 135,
+       "suppressed": 451,
+       "missing": 0,
+       "shareWithValue": 0.23
+      },
+      "black": {
+       "value": 103,
+       "suppressed": 483,
+       "missing": 0,
+       "shareWithValue": 0.176
+      },
+      "hispanic": {
+       "value": 184,
+       "suppressed": 402,
+       "missing": 0,
+       "shareWithValue": 0.314
+      },
+      "multiracial": {
+       "value": 140,
+       "suppressed": 446,
+       "missing": 0,
+       "shareWithValue": 0.239
+      },
+      "nhpi": {
+       "value": 9,
+       "suppressed": 577,
+       "missing": 0,
+       "shareWithValue": 0.015
+      },
+      "other": {
+       "value": 70,
+       "suppressed": 516,
+       "missing": 0,
+       "shareWithValue": 0.119
+      },
+      "white": {
+       "value": 569,
+       "suppressed": 17,
+       "missing": 0,
+       "shareWithValue": 0.971
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 77,
+       "suppressed": 509,
+       "missing": 0,
+       "shareWithValue": 0.131
+      },
+      "all": {
+       "value": 567,
+       "suppressed": 19,
+       "missing": 0,
+       "shareWithValue": 0.968
+      },
+      "asian": {
+       "value": 134,
+       "suppressed": 452,
+       "missing": 0,
+       "shareWithValue": 0.229
+      },
+      "black": {
+       "value": 114,
+       "suppressed": 472,
+       "missing": 0,
+       "shareWithValue": 0.195
+      },
+      "hispanic": {
+       "value": 191,
+       "suppressed": 395,
+       "missing": 0,
+       "shareWithValue": 0.326
+      },
+      "multiracial": {
+       "value": 149,
+       "suppressed": 437,
+       "missing": 0,
+       "shareWithValue": 0.254
+      },
+      "nhpi": {
+       "value": 9,
+       "suppressed": 577,
+       "missing": 0,
+       "shareWithValue": 0.015
+      },
+      "other": {
+       "value": 72,
+       "suppressed": 514,
+       "missing": 0,
+       "shareWithValue": 0.123
+      },
+      "white": {
+       "value": 566,
+       "suppressed": 20,
+       "missing": 0,
+       "shareWithValue": 0.966
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 77,
+       "suppressed": 509,
+       "missing": 0,
+       "shareWithValue": 0.131
+      },
+      "all": {
+       "value": 566,
+       "suppressed": 20,
+       "missing": 0,
+       "shareWithValue": 0.966
+      },
+      "asian": {
+       "value": 130,
+       "suppressed": 456,
+       "missing": 0,
+       "shareWithValue": 0.222
+      },
+      "black": {
+       "value": 113,
+       "suppressed": 473,
+       "missing": 0,
+       "shareWithValue": 0.193
+      },
+      "hispanic": {
+       "value": 205,
+       "suppressed": 381,
+       "missing": 0,
+       "shareWithValue": 0.35
+      },
+      "multiracial": {
+       "value": 196,
+       "suppressed": 390,
+       "missing": 0,
+       "shareWithValue": 0.334
+      },
+      "nhpi": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "other": {
+       "value": 90,
+       "suppressed": 496,
+       "missing": 0,
+       "shareWithValue": 0.154
+      },
+      "white": {
+       "value": 566,
+       "suppressed": 20,
+       "missing": 0,
+       "shareWithValue": 0.966
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 78,
+       "suppressed": 508,
+       "missing": 0,
+       "shareWithValue": 0.133
+      },
+      "all": {
+       "value": 570,
+       "suppressed": 16,
+       "missing": 0,
+       "shareWithValue": 0.973
+      },
+      "asian": {
+       "value": 130,
+       "suppressed": 456,
+       "missing": 0,
+       "shareWithValue": 0.222
+      },
+      "black": {
+       "value": 108,
+       "suppressed": 478,
+       "missing": 0,
+       "shareWithValue": 0.184
+      },
+      "hispanic": {
+       "value": 213,
+       "suppressed": 373,
+       "missing": 0,
+       "shareWithValue": 0.363
+      },
+      "multiracial": {
+       "value": 239,
+       "suppressed": 347,
+       "missing": 0,
+       "shareWithValue": 0.408
+      },
+      "nhpi": {
+       "value": 16,
+       "suppressed": 570,
+       "missing": 0,
+       "shareWithValue": 0.027
+      },
+      "other": {
+       "value": 111,
+       "suppressed": 475,
+       "missing": 0,
+       "shareWithValue": 0.189
+      },
+      "white": {
+       "value": 570,
+       "suppressed": 16,
+       "missing": 0,
+       "shareWithValue": 0.973
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 77,
+       "suppressed": 509,
+       "missing": 0,
+       "shareWithValue": 0.131
+      },
+      "all": {
+       "value": 568,
+       "suppressed": 18,
+       "missing": 0,
+       "shareWithValue": 0.969
+      },
+      "asian": {
+       "value": 134,
+       "suppressed": 452,
+       "missing": 0,
+       "shareWithValue": 0.229
+      },
+      "black": {
+       "value": 106,
+       "suppressed": 480,
+       "missing": 0,
+       "shareWithValue": 0.181
+      },
+      "hispanic": {
+       "value": 222,
+       "suppressed": 364,
+       "missing": 0,
+       "shareWithValue": 0.379
+      },
+      "multiracial": {
+       "value": 266,
+       "suppressed": 320,
+       "missing": 0,
+       "shareWithValue": 0.454
+      },
+      "nhpi": {
+       "value": 11,
+       "suppressed": 575,
+       "missing": 0,
+       "shareWithValue": 0.019
+      },
+      "other": {
+       "value": 136,
+       "suppressed": 450,
+       "missing": 0,
+       "shareWithValue": 0.232
+      },
+      "white": {
+       "value": 567,
+       "suppressed": 19,
+       "missing": 0,
+       "shareWithValue": 0.968
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 78,
+       "suppressed": 508,
+       "missing": 0,
+       "shareWithValue": 0.133
+      },
+      "all": {
+       "value": 571,
+       "suppressed": 15,
+       "missing": 0,
+       "shareWithValue": 0.974
+      },
+      "asian": {
+       "value": 124,
+       "suppressed": 462,
+       "missing": 0,
+       "shareWithValue": 0.212
+      },
+      "black": {
+       "value": 99,
+       "suppressed": 487,
+       "missing": 0,
+       "shareWithValue": 0.169
+      },
+      "hispanic": {
+       "value": 240,
+       "suppressed": 346,
+       "missing": 0,
+       "shareWithValue": 0.41
+      },
+      "multiracial": {
+       "value": 298,
+       "suppressed": 288,
+       "missing": 0,
+       "shareWithValue": 0.509
+      },
+      "nhpi": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "other": {
+       "value": 143,
+       "suppressed": 443,
+       "missing": 0,
+       "shareWithValue": 0.244
+      },
+      "white": {
+       "value": 570,
+       "suppressed": 16,
+       "missing": 0,
+       "shareWithValue": 0.973
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 85,
+       "suppressed": 501,
+       "missing": 0,
+       "shareWithValue": 0.145
+      },
+      "all": {
+       "value": 570,
+       "suppressed": 16,
+       "missing": 0,
+       "shareWithValue": 0.973
+      },
+      "asian": {
+       "value": 128,
+       "suppressed": 458,
+       "missing": 0,
+       "shareWithValue": 0.218
+      },
+      "black": {
+       "value": 87,
+       "suppressed": 499,
+       "missing": 0,
+       "shareWithValue": 0.148
+      },
+      "hispanic": {
+       "value": 259,
+       "suppressed": 327,
+       "missing": 0,
+       "shareWithValue": 0.442
+      },
+      "multiracial": {
+       "value": 324,
+       "suppressed": 262,
+       "missing": 0,
+       "shareWithValue": 0.553
+      },
+      "nhpi": {
+       "value": 11,
+       "suppressed": 575,
+       "missing": 0,
+       "shareWithValue": 0.019
+      },
+      "other": {
+       "value": 173,
+       "suppressed": 413,
+       "missing": 0,
+       "shareWithValue": 0.295
+      },
+      "white": {
+       "value": 572,
+       "suppressed": 14,
+       "missing": 0,
+       "shareWithValue": 0.976
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15010_business_major_rate": {
+   "label": "Bachelor's holders whose first major is business (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 290,
+       "suppressed": 296,
+       "missing": 0,
+       "shareWithValue": 0.495
+      },
+      "asian": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "black": {
+       "value": 28,
+       "suppressed": 558,
+       "missing": 0,
+       "shareWithValue": 0.048
+      },
+      "hispanic": {
+       "value": 32,
+       "suppressed": 554,
+       "missing": 0,
+       "shareWithValue": 0.055
+      },
+      "multiracial": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "white": {
+       "value": 284,
+       "suppressed": 302,
+       "missing": 0,
+       "shareWithValue": 0.485
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 287,
+       "suppressed": 299,
+       "missing": 0,
+       "shareWithValue": 0.49
+      },
+      "asian": {
+       "value": 30,
+       "suppressed": 556,
+       "missing": 0,
+       "shareWithValue": 0.051
+      },
+      "black": {
+       "value": 32,
+       "suppressed": 554,
+       "missing": 0,
+       "shareWithValue": 0.055
+      },
+      "hispanic": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "multiracial": {
+       "value": 9,
+       "suppressed": 577,
+       "missing": 0,
+       "shareWithValue": 0.015
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 280,
+       "suppressed": 306,
+       "missing": 0,
+       "shareWithValue": 0.478
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 293,
+       "suppressed": 293,
+       "missing": 0,
+       "shareWithValue": 0.5
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "multiracial": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 289,
+       "suppressed": 297,
+       "missing": 0,
+       "shareWithValue": 0.493
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 297,
+       "suppressed": 289,
+       "missing": 0,
+       "shareWithValue": 0.507
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 42,
+       "suppressed": 544,
+       "missing": 0,
+       "shareWithValue": 0.072
+      },
+      "multiracial": {
+       "value": 8,
+       "suppressed": 578,
+       "missing": 0,
+       "shareWithValue": 0.014
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 288,
+       "suppressed": 298,
+       "missing": 0,
+       "shareWithValue": 0.491
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 300,
+       "suppressed": 286,
+       "missing": 0,
+       "shareWithValue": 0.512
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "hispanic": {
+       "value": 47,
+       "suppressed": 539,
+       "missing": 0,
+       "shareWithValue": 0.08
+      },
+      "multiracial": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 295,
+       "suppressed": 291,
+       "missing": 0,
+       "shareWithValue": 0.503
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 311,
+       "suppressed": 275,
+       "missing": 0,
+       "shareWithValue": 0.531
+      },
+      "asian": {
+       "value": 42,
+       "suppressed": 544,
+       "missing": 0,
+       "shareWithValue": 0.072
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 46,
+       "suppressed": 540,
+       "missing": 0,
+       "shareWithValue": 0.078
+      },
+      "multiracial": {
+       "value": 23,
+       "suppressed": 563,
+       "missing": 0,
+       "shareWithValue": 0.039
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "white": {
+       "value": 303,
+       "suppressed": 283,
+       "missing": 0,
+       "shareWithValue": 0.517
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 313,
+       "suppressed": 273,
+       "missing": 0,
+       "shareWithValue": 0.534
+      },
+      "asian": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "black": {
+       "value": 33,
+       "suppressed": 553,
+       "missing": 0,
+       "shareWithValue": 0.056
+      },
+      "hispanic": {
+       "value": 50,
+       "suppressed": 536,
+       "missing": 0,
+       "shareWithValue": 0.085
+      },
+      "multiracial": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "white": {
+       "value": 299,
+       "suppressed": 287,
+       "missing": 0,
+       "shareWithValue": 0.51
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 317,
+       "suppressed": 269,
+       "missing": 0,
+       "shareWithValue": 0.541
+      },
+      "asian": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "black": {
+       "value": 36,
+       "suppressed": 550,
+       "missing": 0,
+       "shareWithValue": 0.061
+      },
+      "hispanic": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "multiracial": {
+       "value": 45,
+       "suppressed": 541,
+       "missing": 0,
+       "shareWithValue": 0.077
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 15,
+       "suppressed": 571,
+       "missing": 0,
+       "shareWithValue": 0.026
+      },
+      "white": {
+       "value": 301,
+       "suppressed": 285,
+       "missing": 0,
+       "shareWithValue": 0.514
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 319,
+       "suppressed": 267,
+       "missing": 0,
+       "shareWithValue": 0.544
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "hispanic": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "multiracial": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "white": {
+       "value": 311,
+       "suppressed": 275,
+       "missing": 0,
+       "shareWithValue": 0.531
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 4,
+       "suppressed": 582,
+       "missing": 0,
+       "shareWithValue": 0.007
+      },
+      "all": {
+       "value": 324,
+       "suppressed": 262,
+       "missing": 0,
+       "shareWithValue": 0.553
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 39,
+       "suppressed": 547,
+       "missing": 0,
+       "shareWithValue": 0.067
+      },
+      "hispanic": {
+       "value": 59,
+       "suppressed": 527,
+       "missing": 0,
+       "shareWithValue": 0.101
+      },
+      "multiracial": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "white": {
+       "value": 312,
+       "suppressed": 274,
+       "missing": 0,
+       "shareWithValue": 0.532
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15010_education_major_rate": {
+   "label": "Bachelor's holders whose first major is education (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p1.json",
+    "geo_indicators_education_acs5_zcta_2016_p1.json",
+    "geo_indicators_education_acs5_zcta_2017_p2.json",
+    "geo_indicators_education_acs5_zcta_2018_p2.json",
+    "geo_indicators_education_acs5_zcta_2019_p2.json",
+    "geo_indicators_education_acs5_zcta_2020_p2.json",
+    "geo_indicators_education_acs5_zcta_2021_p2.json",
+    "geo_indicators_education_acs5_zcta_2022_p2.json",
+    "geo_indicators_education_acs5_zcta_2023_p2.json",
+    "geo_indicators_education_acs5_zcta_2024_p2.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 290,
+       "suppressed": 296,
+       "missing": 0,
+       "shareWithValue": 0.495
+      },
+      "asian": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "black": {
+       "value": 28,
+       "suppressed": 558,
+       "missing": 0,
+       "shareWithValue": 0.048
+      },
+      "hispanic": {
+       "value": 32,
+       "suppressed": 554,
+       "missing": 0,
+       "shareWithValue": 0.055
+      },
+      "multiracial": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "white": {
+       "value": 284,
+       "suppressed": 302,
+       "missing": 0,
+       "shareWithValue": 0.485
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 287,
+       "suppressed": 299,
+       "missing": 0,
+       "shareWithValue": 0.49
+      },
+      "asian": {
+       "value": 30,
+       "suppressed": 556,
+       "missing": 0,
+       "shareWithValue": 0.051
+      },
+      "black": {
+       "value": 32,
+       "suppressed": 554,
+       "missing": 0,
+       "shareWithValue": 0.055
+      },
+      "hispanic": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "multiracial": {
+       "value": 9,
+       "suppressed": 577,
+       "missing": 0,
+       "shareWithValue": 0.015
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 280,
+       "suppressed": 306,
+       "missing": 0,
+       "shareWithValue": 0.478
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 293,
+       "suppressed": 293,
+       "missing": 0,
+       "shareWithValue": 0.5
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "multiracial": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 289,
+       "suppressed": 297,
+       "missing": 0,
+       "shareWithValue": 0.493
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 297,
+       "suppressed": 289,
+       "missing": 0,
+       "shareWithValue": 0.507
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 42,
+       "suppressed": 544,
+       "missing": 0,
+       "shareWithValue": 0.072
+      },
+      "multiracial": {
+       "value": 8,
+       "suppressed": 578,
+       "missing": 0,
+       "shareWithValue": 0.014
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 288,
+       "suppressed": 298,
+       "missing": 0,
+       "shareWithValue": 0.491
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 300,
+       "suppressed": 286,
+       "missing": 0,
+       "shareWithValue": 0.512
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "hispanic": {
+       "value": 47,
+       "suppressed": 539,
+       "missing": 0,
+       "shareWithValue": 0.08
+      },
+      "multiracial": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 295,
+       "suppressed": 291,
+       "missing": 0,
+       "shareWithValue": 0.503
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 311,
+       "suppressed": 275,
+       "missing": 0,
+       "shareWithValue": 0.531
+      },
+      "asian": {
+       "value": 42,
+       "suppressed": 544,
+       "missing": 0,
+       "shareWithValue": 0.072
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 46,
+       "suppressed": 540,
+       "missing": 0,
+       "shareWithValue": 0.078
+      },
+      "multiracial": {
+       "value": 23,
+       "suppressed": 563,
+       "missing": 0,
+       "shareWithValue": 0.039
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "white": {
+       "value": 303,
+       "suppressed": 283,
+       "missing": 0,
+       "shareWithValue": 0.517
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 313,
+       "suppressed": 273,
+       "missing": 0,
+       "shareWithValue": 0.534
+      },
+      "asian": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "black": {
+       "value": 33,
+       "suppressed": 553,
+       "missing": 0,
+       "shareWithValue": 0.056
+      },
+      "hispanic": {
+       "value": 50,
+       "suppressed": 536,
+       "missing": 0,
+       "shareWithValue": 0.085
+      },
+      "multiracial": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "white": {
+       "value": 299,
+       "suppressed": 287,
+       "missing": 0,
+       "shareWithValue": 0.51
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 317,
+       "suppressed": 269,
+       "missing": 0,
+       "shareWithValue": 0.541
+      },
+      "asian": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "black": {
+       "value": 36,
+       "suppressed": 550,
+       "missing": 0,
+       "shareWithValue": 0.061
+      },
+      "hispanic": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "multiracial": {
+       "value": 45,
+       "suppressed": 541,
+       "missing": 0,
+       "shareWithValue": 0.077
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 15,
+       "suppressed": 571,
+       "missing": 0,
+       "shareWithValue": 0.026
+      },
+      "white": {
+       "value": 301,
+       "suppressed": 285,
+       "missing": 0,
+       "shareWithValue": 0.514
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 319,
+       "suppressed": 267,
+       "missing": 0,
+       "shareWithValue": 0.544
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "hispanic": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "multiracial": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "white": {
+       "value": 311,
+       "suppressed": 275,
+       "missing": 0,
+       "shareWithValue": 0.531
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 4,
+       "suppressed": 582,
+       "missing": 0,
+       "shareWithValue": 0.007
+      },
+      "all": {
+       "value": 324,
+       "suppressed": 262,
+       "missing": 0,
+       "shareWithValue": 0.553
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 39,
+       "suppressed": 547,
+       "missing": 0,
+       "shareWithValue": 0.067
+      },
+      "hispanic": {
+       "value": 59,
+       "suppressed": 527,
+       "missing": 0,
+       "shareWithValue": 0.101
+      },
+      "multiracial": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "white": {
+       "value": 312,
+       "suppressed": 274,
+       "missing": 0,
+       "shareWithValue": 0.532
+      }
+     }
+    }
+   }
+  },
+  "acs5_c15010_stem_major_rate": {
+   "label": "Bachelor's holders whose first major is science or engineering (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2015_p2.json",
+    "geo_indicators_education_acs5_zcta_2016_p2.json",
+    "geo_indicators_education_acs5_zcta_2017_p2.json",
+    "geo_indicators_education_acs5_zcta_2018_p2.json",
+    "geo_indicators_education_acs5_zcta_2019_p2.json",
+    "geo_indicators_education_acs5_zcta_2020_p2.json",
+    "geo_indicators_education_acs5_zcta_2021_p2.json",
+    "geo_indicators_education_acs5_zcta_2022_p2.json",
+    "geo_indicators_education_acs5_zcta_2023_p2.json",
+    "geo_indicators_education_acs5_zcta_2024_p2.json"
+   ],
+   "expectedRaces": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": {
+    "2015": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 290,
+       "suppressed": 296,
+       "missing": 0,
+       "shareWithValue": 0.495
+      },
+      "asian": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "black": {
+       "value": 28,
+       "suppressed": 558,
+       "missing": 0,
+       "shareWithValue": 0.048
+      },
+      "hispanic": {
+       "value": 32,
+       "suppressed": 554,
+       "missing": 0,
+       "shareWithValue": 0.055
+      },
+      "multiracial": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 1,
+       "suppressed": 585,
+       "missing": 0,
+       "shareWithValue": 0.002
+      },
+      "white": {
+       "value": 284,
+       "suppressed": 302,
+       "missing": 0,
+       "shareWithValue": 0.485
+      }
+     }
+    },
+    "2016": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 287,
+       "suppressed": 299,
+       "missing": 0,
+       "shareWithValue": 0.49
+      },
+      "asian": {
+       "value": 30,
+       "suppressed": 556,
+       "missing": 0,
+       "shareWithValue": 0.051
+      },
+      "black": {
+       "value": 32,
+       "suppressed": 554,
+       "missing": 0,
+       "shareWithValue": 0.055
+      },
+      "hispanic": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "multiracial": {
+       "value": 9,
+       "suppressed": 577,
+       "missing": 0,
+       "shareWithValue": 0.015
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 280,
+       "suppressed": 306,
+       "missing": 0,
+       "shareWithValue": 0.478
+      }
+     }
+    },
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 293,
+       "suppressed": 293,
+       "missing": 0,
+       "shareWithValue": 0.5
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "multiracial": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 289,
+       "suppressed": 297,
+       "missing": 0,
+       "shareWithValue": 0.493
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 297,
+       "suppressed": 289,
+       "missing": 0,
+       "shareWithValue": 0.507
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 42,
+       "suppressed": 544,
+       "missing": 0,
+       "shareWithValue": 0.072
+      },
+      "multiracial": {
+       "value": 8,
+       "suppressed": 578,
+       "missing": 0,
+       "shareWithValue": 0.014
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 288,
+       "suppressed": 298,
+       "missing": 0,
+       "shareWithValue": 0.491
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 300,
+       "suppressed": 286,
+       "missing": 0,
+       "shareWithValue": 0.512
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 34,
+       "suppressed": 552,
+       "missing": 0,
+       "shareWithValue": 0.058
+      },
+      "hispanic": {
+       "value": 47,
+       "suppressed": 539,
+       "missing": 0,
+       "shareWithValue": 0.08
+      },
+      "multiracial": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "white": {
+       "value": 295,
+       "suppressed": 291,
+       "missing": 0,
+       "shareWithValue": 0.503
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 311,
+       "suppressed": 275,
+       "missing": 0,
+       "shareWithValue": 0.531
+      },
+      "asian": {
+       "value": 42,
+       "suppressed": 544,
+       "missing": 0,
+       "shareWithValue": 0.072
+      },
+      "black": {
+       "value": 31,
+       "suppressed": 555,
+       "missing": 0,
+       "shareWithValue": 0.053
+      },
+      "hispanic": {
+       "value": 46,
+       "suppressed": 540,
+       "missing": 0,
+       "shareWithValue": 0.078
+      },
+      "multiracial": {
+       "value": 23,
+       "suppressed": 563,
+       "missing": 0,
+       "shareWithValue": 0.039
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 6,
+       "suppressed": 580,
+       "missing": 0,
+       "shareWithValue": 0.01
+      },
+      "white": {
+       "value": 303,
+       "suppressed": 283,
+       "missing": 0,
+       "shareWithValue": 0.517
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 313,
+       "suppressed": 273,
+       "missing": 0,
+       "shareWithValue": 0.534
+      },
+      "asian": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "black": {
+       "value": 33,
+       "suppressed": 553,
+       "missing": 0,
+       "shareWithValue": 0.056
+      },
+      "hispanic": {
+       "value": 50,
+       "suppressed": 536,
+       "missing": 0,
+       "shareWithValue": 0.085
+      },
+      "multiracial": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 10,
+       "suppressed": 576,
+       "missing": 0,
+       "shareWithValue": 0.017
+      },
+      "white": {
+       "value": 299,
+       "suppressed": 287,
+       "missing": 0,
+       "shareWithValue": 0.51
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "all": {
+       "value": 317,
+       "suppressed": 269,
+       "missing": 0,
+       "shareWithValue": 0.541
+      },
+      "asian": {
+       "value": 37,
+       "suppressed": 549,
+       "missing": 0,
+       "shareWithValue": 0.063
+      },
+      "black": {
+       "value": 36,
+       "suppressed": 550,
+       "missing": 0,
+       "shareWithValue": 0.061
+      },
+      "hispanic": {
+       "value": 57,
+       "suppressed": 529,
+       "missing": 0,
+       "shareWithValue": 0.097
+      },
+      "multiracial": {
+       "value": 45,
+       "suppressed": 541,
+       "missing": 0,
+       "shareWithValue": 0.077
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 15,
+       "suppressed": 571,
+       "missing": 0,
+       "shareWithValue": 0.026
+      },
+      "white": {
+       "value": 301,
+       "suppressed": 285,
+       "missing": 0,
+       "shareWithValue": 0.514
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 2,
+       "suppressed": 584,
+       "missing": 0,
+       "shareWithValue": 0.003
+      },
+      "all": {
+       "value": 319,
+       "suppressed": 267,
+       "missing": 0,
+       "shareWithValue": 0.544
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 38,
+       "suppressed": 548,
+       "missing": 0,
+       "shareWithValue": 0.065
+      },
+      "hispanic": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "multiracial": {
+       "value": 52,
+       "suppressed": 534,
+       "missing": 0,
+       "shareWithValue": 0.089
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "white": {
+       "value": 311,
+       "suppressed": 275,
+       "missing": 0,
+       "shareWithValue": 0.531
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "aian": {
+       "value": 4,
+       "suppressed": 582,
+       "missing": 0,
+       "shareWithValue": 0.007
+      },
+      "all": {
+       "value": 324,
+       "suppressed": 262,
+       "missing": 0,
+       "shareWithValue": 0.553
+      },
+      "asian": {
+       "value": 40,
+       "suppressed": 546,
+       "missing": 0,
+       "shareWithValue": 0.068
+      },
+      "black": {
+       "value": 39,
+       "suppressed": 547,
+       "missing": 0,
+       "shareWithValue": 0.067
+      },
+      "hispanic": {
+       "value": 59,
+       "suppressed": 527,
+       "missing": 0,
+       "shareWithValue": 0.101
+      },
+      "multiracial": {
+       "value": 60,
+       "suppressed": 526,
+       "missing": 0,
+       "shareWithValue": 0.102
+      },
+      "nhpi": {
+       "value": 0,
+       "suppressed": 586,
+       "missing": 0,
+       "shareWithValue": 0
+      },
+      "other": {
+       "value": 22,
+       "suppressed": 564,
+       "missing": 0,
+       "shareWithValue": 0.038
+      },
+      "white": {
+       "value": 312,
+       "suppressed": 274,
+       "missing": 0,
+       "shareWithValue": 0.532
+      }
+     }
+    }
+   }
+  },
+  "acs5_b28005_children_no_broadband_rate": {
+   "label": "Children under 18 without home broadband (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "all"
+   ],
+   "years": {
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 388,
+       "suppressed": 198,
+       "missing": 0,
+       "shareWithValue": 0.662
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 382,
+       "suppressed": 204,
+       "missing": 0,
+       "shareWithValue": 0.652
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 383,
+       "suppressed": 203,
+       "missing": 0,
+       "shareWithValue": 0.654
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 379,
+       "suppressed": 207,
+       "missing": 0,
+       "shareWithValue": 0.647
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 380,
+       "suppressed": 206,
+       "missing": 0,
+       "shareWithValue": 0.648
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 381,
+       "suppressed": 205,
+       "missing": 0,
+       "shareWithValue": 0.65
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 381,
+       "suppressed": 205,
+       "missing": 0,
+       "shareWithValue": 0.65
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 380,
+       "suppressed": 206,
+       "missing": 0,
+       "shareWithValue": 0.648
+      }
+     }
+    }
+   }
+  },
+  "acs5_b28005_children_no_computer_rate": {
+   "label": "Children under 18 with no computer at home (%)",
+   "files": [
+    "geo_indicators_education_acs5_zcta_2017_p1.json",
+    "geo_indicators_education_acs5_zcta_2018_p1.json",
+    "geo_indicators_education_acs5_zcta_2019_p1.json",
+    "geo_indicators_education_acs5_zcta_2020_p1.json",
+    "geo_indicators_education_acs5_zcta_2021_p1.json",
+    "geo_indicators_education_acs5_zcta_2022_p1.json",
+    "geo_indicators_education_acs5_zcta_2023_p1.json",
+    "geo_indicators_education_acs5_zcta_2024_p1.json"
+   ],
+   "expectedRaces": [
+    "all"
+   ],
+   "years": {
+    "2017": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 388,
+       "suppressed": 198,
+       "missing": 0,
+       "shareWithValue": 0.662
+      }
+     }
+    },
+    "2018": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 382,
+       "suppressed": 204,
+       "missing": 0,
+       "shareWithValue": 0.652
+      }
+     }
+    },
+    "2019": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 383,
+       "suppressed": 203,
+       "missing": 0,
+       "shareWithValue": 0.654
+      }
+     }
+    },
+    "2020": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 379,
+       "suppressed": 207,
+       "missing": 0,
+       "shareWithValue": 0.647
+      }
+     }
+    },
+    "2021": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 380,
+       "suppressed": 206,
+       "missing": 0,
+       "shareWithValue": 0.648
+      }
+     }
+    },
+    "2022": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 381,
+       "suppressed": 205,
+       "missing": 0,
+       "shareWithValue": 0.65
+      }
+     }
+    },
+    "2023": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 381,
+       "suppressed": 205,
+       "missing": 0,
+       "shareWithValue": 0.65
+      }
+     }
+    },
+    "2024": {
+     "zctasWithAnyRow": 586,
+     "zctasWithoutData": 0,
+     "races": {
+      "all": {
+       "value": 380,
+       "suppressed": 206,
+       "missing": 0,
+       "shareWithValue": 0.648
+      }
+     }
+    }
+   }
+  }
+ },
+ "totals": {
+  "cellsMissing": 0,
+  "cellsSuppressed": 337065,
+  "cellsValue": 381371,
+  "indicatorYears": 186
+ }
+}

@@ -1,0 +1,32 @@
+| indicator_id | unit | geo types (rows) | years | race groups | rows | suppressed | file(s) |
+|---|---|---|---|---|---|---|---|
+| `nea_civ_citizen_voting_age_share_pct` | percent | state 80, county 6137, place 1891 | 2015-2024 (10 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 8108 | 2189 | geo_indicators_civic_acs5_race_2015.json … (10 files) |
+| `nea_civ_cps_voter_registered_pct` | percent | state 68 | 2008-2024 (9 pts) | aian, all, asian, black, hispanic, multiracial, nhpi, white | 68 | 34 | geo_indicators_civic_cps_voting_2008_2024.json |
+| `nea_civ_cps_voter_registered_pooled_midterm_pct` | percent | state 8 | 2022 (1 pts) | aian, all, asian, black, hispanic, multiracial, nhpi, white | 8 | 1 | geo_indicators_civic_cps_voting_2008_2024.json |
+| `nea_civ_cps_voter_registered_pooled_presidential_pct` | percent | state 8 | 2024 (1 pts) | aian, all, asian, black, hispanic, multiracial, nhpi, white | 8 | 1 | geo_indicators_civic_cps_voting_2008_2024.json |
+| `nea_civ_cps_voter_turnout_pct` | percent | state 68 | 2008-2024 (9 pts) | aian, all, asian, black, hispanic, multiracial, nhpi, white | 68 | 34 | geo_indicators_civic_cps_voting_2008_2024.json |
+| `nea_civ_cps_voter_turnout_pooled_midterm_pct` | percent | state 8 | 2022 (1 pts) | aian, all, asian, black, hispanic, multiracial, nhpi, white | 8 | 1 | geo_indicators_civic_cps_voting_2008_2024.json |
+| `nea_civ_cps_voter_turnout_pooled_presidential_pct` | percent | state 8 | 2024 (1 pts) | aian, all, asian, black, hispanic, multiracial, nhpi, white | 8 | 1 | geo_indicators_civic_cps_voting_2008_2024.json |
+| `nea_civ_foreign_born_share_pct` | percent | state 80, county 6242, place 2175 | 2015-2024 (10 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 8497 | 1946 | geo_indicators_civic_acs5_race_2015.json … (10 files) |
+| `nea_civ_lep_share_pct` | percent | state 80, county 6225, place 2117 | 2015-2024 (10 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 8422 | 1992 | geo_indicators_civic_acs5_race_2015.json … (10 files) |
+| `nea_civ_limited_english_household_share_pct` | percent | state 6, county 558, place 989 | 2019-2024 (6 pts) | all | 1553 | 0 | geo_indicators_civic_acs5_race_2019.json … (6 files) |
+| `nea_civ_noncitizen_share_pct` | percent | state 80, county 6242, place 2175 | 2015-2024 (10 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 8497 | 1946 | geo_indicators_civic_acs5_race_2015.json … (10 files) |
+| `nea_civ_veteran_share_pct` | percent | state 80, county 6133, place 1888 | 2015-2024 (10 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 8101 | 2190 | geo_indicators_civic_acs5_race_2015.json … (10 files) |
+| `nea_cj_fbi_arrest_rate_per100k` | per_100k | state 74 | 2010-2025 (16 pts) | aian, asian, black, nhpi, white | 74 | 15 | geo_indicators_criminal_justice_fbi_cde_state_2025.json |
+| `nea_cj_fbi_arrest_rate_per100k_pooled5yr` | per_100k | county 930 | 2020-2025 (2 pts) | aian, asian, black, nhpi, white | 930 | 576 | geo_indicators_criminal_justice_fbi_cde_county_2025.json |
+| `nea_cj_fbi_arrests_count` | count | state 166 | 1991-2025 (35 pts) | aian, asian, black, nhpi, other, white | 166 | 0 | geo_indicators_criminal_justice_fbi_cde_state_2025.json |
+| `nea_cj_fbi_arrests_count_pooled5yr` | count | county 1116 | 2020-2025 (2 pts) | aian, asian, black, nhpi, other, white | 1116 | 0 | geo_indicators_criminal_justice_fbi_cde_county_2025.json |
+| `nea_cj_fbi_hate_crime_incident_rate_per100k` | per_100k | state 80 | 2010-2025 (16 pts) | aian, asian, black, nhpi, white | 80 | 15 | geo_indicators_criminal_justice_fbi_cde_state_2025.json |
+| `nea_cj_fbi_hate_crime_incidents_count` | count | state 245 | 1991-2025 (35 pts) | aian, asian, black, hispanic, multiracial, nhpi, white | 245 | 0 | geo_indicators_criminal_justice_fbi_cde_state_2025.json |
+| `nea_cj_gq_adult_correctional_count` | count | state 16, county 1488 | 2010-2020 (2 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 1504 | 0 | geo_indicators_criminal_justice_census_gq_2010_2020.json |
+| `nea_cj_gq_adult_correctional_per100k` | per_100k | state 16, county 1488 | 2010-2020 (2 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 1504 | 865 | geo_indicators_criminal_justice_census_gq_2010_2020.json |
+| `nea_cj_gq_institutionalized_count` | count | state 16, county 1488 | 2010-2020 (2 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 1504 | 0 | geo_indicators_criminal_justice_census_gq_2010_2020.json |
+| `nea_cj_gq_institutionalized_per100k` | per_100k | state 16, county 1488 | 2010-2020 (2 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 1504 | 865 | geo_indicators_criminal_justice_census_gq_2010_2020.json |
+| `nea_cj_gq_juvenile_facility_count` | count | state 16, county 1488 | 2010-2020 (2 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 1504 | 0 | geo_indicators_criminal_justice_census_gq_2010_2020.json |
+| `nea_cj_gq_juvenile_facility_per100k` | per_100k | state 16, county 1488 | 2010-2020 (2 pts) | aian, asian, black, hispanic, multiracial, nhpi, other, white | 1504 | 865 | geo_indicators_criminal_justice_census_gq_2010_2020.json |
+| `nea_edu_scorecard_avg_net_price_usd` | usd | institution 424 | 2012-2023 (12 pts) | all | 424 | 0 | geo_indicators_education_college_scorecard_2012_2023.json |
+| `nea_edu_scorecard_completion_rate_4yr_pct` | percent | institution 1468 | 2012-2023 (12 pts) | aian, all, asian, black, hispanic, multiracial, nhpi, white | 1468 | 891 | geo_indicators_education_college_scorecard_2012_2023.json |
+| `nea_edu_scorecard_completion_rate_4yr_pct_cohort_weighted` | percent | county 403, state 69 | 2012-2023 (12 pts) | aian, all, asian, black, hispanic, multiracial, white | 472 | 0 | geo_indicators_education_college_scorecard_2012_2023.json |
+| `nea_edu_scorecard_median_debt_completers_usd` | usd | institution 398 | 2012-2023 (12 pts) | all | 398 | 0 | geo_indicators_education_college_scorecard_2012_2023.json |
+| `nea_edu_scorecard_median_earnings_10yr_usd` | usd | institution 171 | 2012-2022 (5 pts) | all | 171 | 0 | geo_indicators_education_college_scorecard_2012_2023.json |
+| `nea_edu_scorecard_median_earnings_6yr_usd` | usd | institution 166 | 2012-2022 (5 pts) | all | 166 | 0 | geo_indicators_education_college_scorecard_2012_2023.json |

@@ -1,0 +1,3811 @@
+{
+ "acs5|poverty B17001|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 536,
+  "place:all": 536,
+  "tract:race": 503,
+  "tract:all": 503
+ },
+ "acs5|poverty B17001|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|poverty B17001|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|poverty B17001|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|poverty B17001|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|poverty B17001|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|poverty B17001|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|child poverty B17020|2009": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 93,
+  "county:all": 0,
+  "place:race": 536,
+  "place:all": 0,
+  "tract:race": 503,
+  "tract:all": 0
+ },
+ "acs5|child poverty B17020|2010": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 93,
+  "county:all": 0,
+  "place:race": 580,
+  "place:all": 0,
+  "tract:race": 532,
+  "tract:all": 0
+ },
+ "acs5|child poverty B17020|2011": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 93,
+  "county:all": 0,
+  "place:race": 580,
+  "place:all": 0,
+  "tract:race": 532,
+  "tract:all": 0
+ },
+ "acs5|child poverty B17020|2012": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 93,
+  "county:all": 0,
+  "place:race": 580,
+  "place:all": 0,
+  "tract:race": 532,
+  "tract:all": 0
+ },
+ "acs5|child poverty B17020|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|child poverty B17020|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|child poverty B17020|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|child poverty B17020|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|child poverty B17020|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|child poverty B17020|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|child poverty B17020|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|child poverty B17020|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|child poverty B17020|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|child poverty B17020|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|child poverty B17020|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|child poverty B17020|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|median hh income B19013|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 536,
+  "place:all": 536,
+  "tract:race": 503,
+  "tract:all": 503
+ },
+ "acs5|median hh income B19013|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|median hh income B19013|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|median hh income B19013|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|median hh income B19013|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|median hh income B19013|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|median hh income B19013|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|family income B19113|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 536,
+  "place:all": 536,
+  "tract:race": 503,
+  "tract:all": 503
+ },
+ "acs5|family income B19113|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|family income B19113|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|family income B19113|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|family income B19113|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|family income B19113|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|family income B19113|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|per capita income B19301|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 536,
+  "place:all": 536,
+  "tract:race": 503,
+  "tract:all": 503
+ },
+ "acs5|per capita income B19301|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|per capita income B19301|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|per capita income B19301|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|per capita income B19301|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|per capita income B19301|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|per capita income B19301|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|income distribution B19001|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 536,
+  "place:all": 536,
+  "tract:race": 503,
+  "tract:all": 503
+ },
+ "acs5|income distribution B19001|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|income distribution B19001|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|income distribution B19001|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|income distribution B19001|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|income distribution B19001|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|income distribution B19001|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|earnings B20017|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 536,
+  "place:all": 536,
+  "tract:race": 503,
+  "tract:all": 503
+ },
+ "acs5|earnings B20017|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|earnings B20017|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|earnings B20017|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|earnings B20017|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|earnings B20017|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|earnings B20017|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|labor C23002/B23025|2009": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 93,
+  "county:all": 0,
+  "place:race": 536,
+  "place:all": 0,
+  "tract:race": 503,
+  "tract:all": 0
+ },
+ "acs5|labor C23002/B23025|2010": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 93,
+  "county:all": 0,
+  "place:race": 580,
+  "place:all": 0,
+  "tract:race": 532,
+  "tract:all": 0
+ },
+ "acs5|labor C23002/B23025|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|labor C23002/B23025|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|labor C23002/B23025|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|labor C23002/B23025|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|labor C23002/B23025|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|labor C23002/B23025|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|occupation C24010|2009": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 93,
+  "place:race": 0,
+  "place:all": 536,
+  "tract:race": 0,
+  "tract:all": 503
+ },
+ "acs5|occupation C24010|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|occupation C24010|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|occupation C24010|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|occupation C24010|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|occupation C24010|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|occupation C24010|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|commute B08105/B08301|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 536,
+  "place:all": 536,
+  "tract:race": 503,
+  "tract:all": 503
+ },
+ "acs5|commute B08105/B08301|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|commute B08105/B08301|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|commute B08105/B08301|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|commute B08105/B08301|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|commute B08105/B08301|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|commute B08105/B08301|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|SNAP B22005/B22003|2009": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0,
+  "tract:race": 0,
+  "tract:all": 0
+ },
+ "acs5|SNAP B22005/B22003|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 580,
+  "place:all": 580,
+  "tract:race": 532,
+  "tract:all": 532
+ },
+ "acs5|SNAP B22005/B22003|2020": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|SNAP B22005/B22003|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|SNAP B22005/B22003|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 590,
+  "place:all": 590,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|SNAP B22005/B22003|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|SNAP B22005/B22003|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 93,
+  "county:all": 93,
+  "place:race": 593,
+  "place:all": 593,
+  "tract:race": 553,
+  "tract:all": 553
+ },
+ "acs5|gini B19083|2009": {
+  "state:all": 0,
+  "county:all": 0,
+  "place:all": 0,
+  "tract:all": 0
+ },
+ "acs5|gini B19083|2010": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2011": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2012": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2013": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2014": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2015": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2016": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2017": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2018": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2019": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 580,
+  "tract:all": 532
+ },
+ "acs5|gini B19083|2020": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 590,
+  "tract:all": 553
+ },
+ "acs5|gini B19083|2021": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 590,
+  "tract:all": 553
+ },
+ "acs5|gini B19083|2022": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 590,
+  "tract:all": 553
+ },
+ "acs5|gini B19083|2023": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 593,
+  "tract:all": 553
+ },
+ "acs5|gini B19083|2024": {
+  "state:all": 1,
+  "county:all": 93,
+  "place:all": 593,
+  "tract:all": 553
+ },
+ "acs1|poverty B17001|2005": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|poverty B17001|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|poverty B17001|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2005": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2006": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2007": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2008": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2009": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2010": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2011": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2012": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|child poverty B17020|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|child poverty B17020|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2005": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|median hh income B19013|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|median hh income B19013|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2005": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|family income B19113|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|family income B19113|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2005": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|per capita income B19301|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|per capita income B19301|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2005": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|income distribution B19001|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|income distribution B19001|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2005": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|earnings B20017|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|earnings B20017|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2005": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|labor C23002/B23025|2006": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|labor C23002/B23025|2007": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|labor C23002/B23025|2008": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|labor C23002/B23025|2009": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|labor C23002/B23025|2010": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|labor C23002/B23025|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|labor C23002/B23025|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|labor C23002/B23025|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2005": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2014": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2015": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2016": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2017": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2018": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2019": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|occupation C24010|2021": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2022": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2023": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2024": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|occupation C24010|2025": {
+  "state:race": 0,
+  "state:all": 1,
+  "county:race": 0,
+  "county:all": 3,
+  "place:race": 0,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2005": {
+  "state:race": 1,
+  "state:all": 0,
+  "county:race": 3,
+  "county:all": 0,
+  "place:race": 2,
+  "place:all": 0
+ },
+ "acs1|commute B08105/B08301|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|commute B08105/B08301|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|commute B08105/B08301|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2005": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2006": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2007": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2008": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2009": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2010": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2011": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2012": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2013": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2014": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2015": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2016": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2017": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2018": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2019": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2020": {
+  "state:race": 0,
+  "state:all": 0,
+  "county:race": 0,
+  "county:all": 0,
+  "place:race": 0,
+  "place:all": 0
+ },
+ "acs1|SNAP B22005/B22003|2021": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2022": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2023": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2024": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|SNAP B22005/B22003|2025": {
+  "state:race": 1,
+  "state:all": 1,
+  "county:race": 3,
+  "county:all": 3,
+  "place:race": 2,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2005": {
+  "state:all": 0,
+  "county:all": 0,
+  "place:all": 0
+ },
+ "acs1|gini B19083|2006": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2007": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2008": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2009": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2010": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2011": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2012": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2013": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2014": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2015": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2016": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2017": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2018": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2019": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2020": {
+  "state:all": 0,
+  "county:all": 0,
+  "place:all": 0
+ },
+ "acs1|gini B19083|2021": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2022": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2023": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2024": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ },
+ "acs1|gini B19083|2025": {
+  "state:all": 1,
+  "county:all": 3,
+  "place:all": 2
+ }
+}

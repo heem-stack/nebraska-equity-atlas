@@ -1,0 +1,3748 @@
+{
+  "domain": "economics",
+  "updated_at": "2026-12-20T14:54:22Z",
+  "entries": [
+    {
+      "output_file": "geo_indicators_economics_acs5_child_poverty_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2"
+      ],
+      "row_count": 5312,
+      "published_rows": 5312,
+      "suppressed_rows": 0,
+      "bytes": 2445751,
+      "script": "scripts/data-pull/economics/b17001_poverty_child.py",
+      "pulled_at": "2026-12-20T03:38:28Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_child_poverty_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2"
+      ],
+      "row_count": 8460,
+      "published_rows": 2986,
+      "suppressed_rows": 5474,
+      "bytes": 4034671,
+      "script": "scripts/data-pull/economics/b17001_poverty_child.py",
+      "pulled_at": "2026-12-20T02:48:29Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_child_poverty_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2"
+      ],
+      "row_count": 8256,
+      "published_rows": 8256,
+      "suppressed_rows": 0,
+      "bytes": 3756416,
+      "script": "scripts/data-pull/economics/b17001_poverty_child.py",
+      "pulled_at": "2026-12-20T03:38:42Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 43036,
+      "published_rows": 42788,
+      "suppressed_rows": 248,
+      "bytes": 20847465,
+      "script": "scripts/data-pull/economics/b20017_earnings.py",
+      "pulled_at": "2026-12-20T03:41:53Z",
+      "note": null,
+      "scale": "usd; ratio 0-2"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 33840,
+      "published_rows": 13863,
+      "suppressed_rows": 19977,
+      "bytes": 16827293,
+      "script": "scripts/data-pull/economics/b20017_earnings.py",
+      "pulled_at": "2026-12-20T02:49:04Z",
+      "note": null,
+      "scale": "usd; ratio 0-2"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 35356,
+      "published_rows": 35150,
+      "suppressed_rows": 206,
+      "bytes": 16957617,
+      "script": "scripts/data-pull/economics/b20017_earnings.py",
+      "pulled_at": "2026-12-20T03:41:09Z",
+      "note": null,
+      "scale": "usd; ratio 0-2"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2015.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2015
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 20880,
+      "published_rows": 3381,
+      "suppressed_rows": 17499,
+      "bytes": 8710544,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:48:44Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2016.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2016
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 20880,
+      "published_rows": 5436,
+      "suppressed_rows": 15444,
+      "bytes": 8795630,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:49:47Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2017.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2017
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 20880,
+      "published_rows": 5447,
+      "suppressed_rows": 15433,
+      "bytes": 8797170,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:52:18Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2018.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2018
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 20880,
+      "published_rows": 5538,
+      "suppressed_rows": 15342,
+      "bytes": 8799551,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:53:21Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2019.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2019
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 20880,
+      "published_rows": 5482,
+      "suppressed_rows": 15398,
+      "bytes": 8797431,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:54:46Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2020.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2020
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 20880,
+      "published_rows": 5430,
+      "suppressed_rows": 15450,
+      "bytes": 8798506,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:49:55Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2021.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2021
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 21096,
+      "published_rows": 5569,
+      "suppressed_rows": 15527,
+      "bytes": 8892889,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:53:22Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2022.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2022
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 21096,
+      "published_rows": 5759,
+      "suppressed_rows": 15337,
+      "bytes": 8900832,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:56:19Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2023.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2023
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 21096,
+      "published_rows": 5832,
+      "suppressed_rows": 15264,
+      "bytes": 8903655,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:57:54Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_earnings_zcta_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2024
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr",
+        "acs_median_earnings_all_workers",
+        "acs_median_earnings_ftyr_female",
+        "acs_median_earnings_ftyr_male"
+      ],
+      "row_count": 21096,
+      "published_rows": 5887,
+      "suppressed_rows": 15209,
+      "bytes": 8906796,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:58:32Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_gini_state_county_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19083"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_gini_index"
+      ],
+      "row_count": 940,
+      "published_rows": 940,
+      "suppressed_rows": 0,
+      "bytes": 394737,
+      "script": "scripts/data-pull/economics/b19083_gini.py",
+      "pulled_at": "2026-12-20T02:56:50Z",
+      "note": null,
+      "scale": "index 0-1"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 15071,
+      "published_rows": 15071,
+      "suppressed_rows": 0,
+      "bytes": 7292340,
+      "script": "scripts/data-pull/economics/b19001_income_distribution.py",
+      "pulled_at": "2026-12-20T03:43:12Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_state_county_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 16920,
+      "published_rows": 5407,
+      "suppressed_rows": 11513,
+      "bytes": 8475704,
+      "script": "scripts/data-pull/economics/b19001_income_distribution.py",
+      "pulled_at": "2026-12-20T02:56:32Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 14650,
+      "published_rows": 14650,
+      "suppressed_rows": 0,
+      "bytes": 7016366,
+      "script": "scripts/data-pull/economics/b19001_income_distribution.py",
+      "pulled_at": "2026-12-20T03:41:52Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2015.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2015
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11020,
+      "published_rows": 2777,
+      "suppressed_rows": 8243,
+      "bytes": 4888533,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:00:25Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2016.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2016
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11020,
+      "published_rows": 2798,
+      "suppressed_rows": 8222,
+      "bytes": 4888436,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:00:36Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2017.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2017
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11020,
+      "published_rows": 2833,
+      "suppressed_rows": 8187,
+      "bytes": 4888029,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:00:46Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2018.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2018
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11020,
+      "published_rows": 2838,
+      "suppressed_rows": 8182,
+      "bytes": 4888037,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:00:57Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2019.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2019
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11020,
+      "published_rows": 2796,
+      "suppressed_rows": 8224,
+      "bytes": 4888724,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:01:07Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2020.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2020
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11020,
+      "published_rows": 2840,
+      "suppressed_rows": 8180,
+      "bytes": 4888170,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:01:25Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2021.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2021
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11134,
+      "published_rows": 2880,
+      "suppressed_rows": 8254,
+      "bytes": 4938678,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:01:42Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2022.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2022
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11134,
+      "published_rows": 2930,
+      "suppressed_rows": 8204,
+      "bytes": 4939147,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:02:01Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2023.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2023
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11134,
+      "published_rows": 2946,
+      "suppressed_rows": 8188,
+      "bytes": 4939239,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:02:19Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_income_distribution_zcta_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B19001",
+        "B19001B",
+        "B19001C",
+        "B19001D",
+        "B19001E",
+        "B19001F",
+        "B19001G",
+        "B19001H",
+        "B19001I",
+        "B19083"
+      ],
+      "vintages": [
+        2024
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_gini_index",
+        "acs_households_income_100k_plus_share",
+        "acs_households_income_under_25k_share"
+      ],
+      "row_count": 11134,
+      "published_rows": 2956,
+      "suppressed_rows": 8178,
+      "bytes": 4939697,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T03:02:37Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 29241,
+      "published_rows": 29241,
+      "suppressed_rows": 0,
+      "bytes": 13589094,
+      "script": "scripts/data-pull/economics/c23002_labor_force.py",
+      "pulled_at": "2026-12-20T03:37:19Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 25380,
+      "published_rows": 10224,
+      "suppressed_rows": 15156,
+      "bytes": 12066077,
+      "script": "scripts/data-pull/economics/c23002_labor_force.py",
+      "pulled_at": "2026-12-20T02:48:15Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 27127,
+      "published_rows": 27127,
+      "suppressed_rows": 0,
+      "bytes": 12444775,
+      "script": "scripts/data-pull/economics/c23002_labor_force.py",
+      "pulled_at": "2026-12-20T03:37:23Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2015.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2015
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15660,
+      "published_rows": 3910,
+      "suppressed_rows": 11750,
+      "bytes": 6654618,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:47:58Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2016.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2016
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15660,
+      "published_rows": 3969,
+      "suppressed_rows": 11691,
+      "bytes": 6654050,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:49:01Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2017.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2017
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15660,
+      "published_rows": 3944,
+      "suppressed_rows": 11716,
+      "bytes": 6654185,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:51:10Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2018.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2018
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15660,
+      "published_rows": 3992,
+      "suppressed_rows": 11668,
+      "bytes": 6653709,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:52:36Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2019.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2019
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15660,
+      "published_rows": 3954,
+      "suppressed_rows": 11706,
+      "bytes": 6653693,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:53:38Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2020.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2020
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15660,
+      "published_rows": 3956,
+      "suppressed_rows": 11704,
+      "bytes": 6653820,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:48:19Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2021.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2021
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15822,
+      "published_rows": 4056,
+      "suppressed_rows": 11766,
+      "bytes": 6722212,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:51:56Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2022.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2022
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15822,
+      "published_rows": 4102,
+      "suppressed_rows": 11720,
+      "bytes": 6722377,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:54:12Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2023.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2023
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15822,
+      "published_rows": 4161,
+      "suppressed_rows": 11661,
+      "bytes": 6722078,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:56:48Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_labor_zcta_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2024
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio",
+        "acs_labor_force_participation_rate",
+        "acs_unemployment_rate_v2"
+      ],
+      "row_count": 15822,
+      "published_rows": 4252,
+      "suppressed_rows": 11570,
+      "bytes": 6721780,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:58:14Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_median_family_income_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_median_family_income_v2"
+      ],
+      "row_count": 12095,
+      "published_rows": 12076,
+      "suppressed_rows": 19,
+      "bytes": 5500397,
+      "script": "scripts/data-pull/economics/b19_income.py B19113",
+      "pulled_at": "2026-12-20T03:40:38Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_median_family_income_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_median_family_income_v2"
+      ],
+      "row_count": 8460,
+      "published_rows": 3608,
+      "suppressed_rows": 4852,
+      "bytes": 3921579,
+      "script": "scripts/data-pull/economics/b19_income.py B19113",
+      "pulled_at": "2026-12-20T02:49:01Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_median_family_income_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_median_family_income_v2"
+      ],
+      "row_count": 8785,
+      "published_rows": 8697,
+      "suppressed_rows": 88,
+      "bytes": 3965046,
+      "script": "scripts/data-pull/economics/b19_income.py B19113",
+      "pulled_at": "2026-12-20T03:40:28Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_median_hh_income_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_median_household_income_v2"
+      ],
+      "row_count": 12857,
+      "published_rows": 12834,
+      "suppressed_rows": 23,
+      "bytes": 5926304,
+      "script": "scripts/data-pull/economics/b19_income.py B19013",
+      "pulled_at": "2026-12-20T03:38:57Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_median_hh_income_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_median_household_income_v2"
+      ],
+      "row_count": 8460,
+      "published_rows": 3899,
+      "suppressed_rows": 4561,
+      "bytes": 3955001,
+      "script": "scripts/data-pull/economics/b19_income.py B19013",
+      "pulled_at": "2026-12-20T02:48:44Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_median_hh_income_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_median_household_income_v2"
+      ],
+      "row_count": 10057,
+      "published_rows": 9948,
+      "suppressed_rows": 109,
+      "bytes": 4603749,
+      "script": "scripts/data-pull/economics/b19_income.py B19013",
+      "pulled_at": "2026-12-20T03:39:12Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_per_capita_income_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_per_capita_income_v2"
+      ],
+      "row_count": 17704,
+      "published_rows": 17704,
+      "suppressed_rows": 0,
+      "bytes": 7961745,
+      "script": "scripts/data-pull/economics/b19_income.py B19301",
+      "pulled_at": "2026-12-20T03:39:25Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_per_capita_income_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_per_capita_income_v2"
+      ],
+      "row_count": 8460,
+      "published_rows": 5728,
+      "suppressed_rows": 2732,
+      "bytes": 3745265,
+      "script": "scripts/data-pull/economics/b19_income.py B19301",
+      "pulled_at": "2026-12-20T02:48:56Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_per_capita_income_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_per_capita_income_v2"
+      ],
+      "row_count": 15554,
+      "published_rows": 15554,
+      "suppressed_rows": 0,
+      "bytes": 6942408,
+      "script": "scripts/data-pull/economics/b19_income.py B19301",
+      "pulled_at": "2026-12-20T03:39:50Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2015.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2015
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26100,
+      "published_rows": 7355,
+      "suppressed_rows": 18745,
+      "bytes": 10404602,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:48:36Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2016.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2016
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26100,
+      "published_rows": 7344,
+      "suppressed_rows": 18756,
+      "bytes": 10405166,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:49:38Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2017.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2017
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26100,
+      "published_rows": 7386,
+      "suppressed_rows": 18714,
+      "bytes": 10405141,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:52:10Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2018.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2018
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26100,
+      "published_rows": 7405,
+      "suppressed_rows": 18695,
+      "bytes": 10405781,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:53:12Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2019.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2019
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26100,
+      "published_rows": 7415,
+      "suppressed_rows": 18685,
+      "bytes": 10406755,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:54:38Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2020.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2020
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26100,
+      "published_rows": 7578,
+      "suppressed_rows": 18522,
+      "bytes": 10408595,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:49:32Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2021.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2021
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26370,
+      "published_rows": 7790,
+      "suppressed_rows": 18580,
+      "bytes": 10520020,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:53:08Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2022.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2022
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26370,
+      "published_rows": 7878,
+      "suppressed_rows": 18492,
+      "bytes": 10526063,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:55:47Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2023.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2023
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26370,
+      "published_rows": 8076,
+      "suppressed_rows": 18294,
+      "bytes": 10531086,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:57:38Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_income_zcta_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I",
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I",
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I",
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I",
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2024
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2",
+        "acs_median_family_income_v2",
+        "acs_median_household_income_v2",
+        "acs_per_capita_income_v2",
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 26370,
+      "published_rows": 8274,
+      "suppressed_rows": 18096,
+      "bytes": 10536226,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:58:16Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_place_2015_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 10500,
+      "published_rows": 10500,
+      "suppressed_rows": 0,
+      "bytes": 4600204,
+      "script": "scripts/data-pull/economics/b17001_poverty.py",
+      "pulled_at": "2026-12-20T03:37:54Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 8460,
+      "published_rows": 3841,
+      "suppressed_rows": 4619,
+      "bytes": 3793376,
+      "script": "scripts/data-pull/economics/b17001_poverty.py",
+      "pulled_at": "2026-12-20T02:48:20Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_poverty_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_poverty_rate_v2"
+      ],
+      "row_count": 11557,
+      "published_rows": 11557,
+      "suppressed_rows": 0,
+      "bytes": 5020941,
+      "script": "scripts/data-pull/economics/b17001_poverty.py",
+      "pulled_at": "2026-12-20T03:37:59Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs5_snap_state_county_2015_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B22003",
+        "B22005B",
+        "B22005C",
+        "B22005D",
+        "B22005E",
+        "B22005F",
+        "B22005G",
+        "B22005H",
+        "B22005I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_snap_receipt_rate"
+      ],
+      "row_count": 8460,
+      "published_rows": 2906,
+      "suppressed_rows": 5554,
+      "bytes": 3972681,
+      "script": "scripts/data-pull/economics/b22005_snap.py",
+      "pulled_at": "2026-12-20T02:49:09Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs1_child_poverty_state_county_2015_2025.json",
+      "source": "Census ACS acs1 (api.census.gov/data/<yr>/acs/acs1)",
+      "tables": [
+        "B17020",
+        "B17020B",
+        "B17020C",
+        "B17020D",
+        "B17020E",
+        "B17020F",
+        "B17020G",
+        "B17020H",
+        "B17020I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_child_poverty_rate_v2_1yr"
+      ],
+      "row_count": 360,
+      "published_rows": 214,
+      "suppressed_rows": 146,
+      "bytes": 172017,
+      "script": "scripts/data-pull/economics/b17001_poverty_child.py",
+      "pulled_at": "2026-12-20T03:01:42Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs1_earnings_state_county_2015_2025.json",
+      "source": "Census ACS acs1 (api.census.gov/data/<yr>/acs/acs1)",
+      "tables": [
+        "B20017",
+        "B20017B",
+        "B20017C",
+        "B20017D",
+        "B20017E",
+        "B20017F",
+        "B20017G",
+        "B20017H",
+        "B20017I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_earnings_ratio_female_to_male_ftyr_1yr",
+        "acs_median_earnings_all_workers_1yr",
+        "acs_median_earnings_ftyr_female_1yr",
+        "acs_median_earnings_ftyr_male_1yr"
+      ],
+      "row_count": 1440,
+      "published_rows": 1191,
+      "suppressed_rows": 249,
+      "bytes": 699212,
+      "script": "scripts/data-pull/economics/b20017_earnings.py",
+      "pulled_at": "2026-12-20T03:10:56Z",
+      "note": null,
+      "scale": "usd; ratio 0-2"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs1_labor_state_county_2015_2025.json",
+      "source": "Census ACS acs1 (api.census.gov/data/<yr>/acs/acs1)",
+      "tables": [
+        "B23025",
+        "C23002B",
+        "C23002C",
+        "C23002D",
+        "C23002E",
+        "C23002F",
+        "C23002G",
+        "C23002H",
+        "C23002I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_employment_population_ratio_1yr",
+        "acs_labor_force_participation_rate_1yr",
+        "acs_unemployment_rate_v2_1yr"
+      ],
+      "row_count": 1080,
+      "published_rows": 588,
+      "suppressed_rows": 492,
+      "bytes": 521049,
+      "script": "scripts/data-pull/economics/c23002_labor_force.py",
+      "pulled_at": "2026-12-20T02:57:07Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs1_median_family_income_state_county_2015_2025.json",
+      "source": "Census ACS acs1 (api.census.gov/data/<yr>/acs/acs1)",
+      "tables": [
+        "B19113",
+        "B19113B",
+        "B19113C",
+        "B19113D",
+        "B19113E",
+        "B19113F",
+        "B19113G",
+        "B19113H",
+        "B19113I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_median_family_income_v2_1yr"
+      ],
+      "row_count": 360,
+      "published_rows": 304,
+      "suppressed_rows": 56,
+      "bytes": 162781,
+      "script": "scripts/data-pull/economics/b19_income.py B19113",
+      "pulled_at": "2026-12-20T03:08:40Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs1_median_hh_income_state_county_2015_2025.json",
+      "source": "Census ACS acs1 (api.census.gov/data/<yr>/acs/acs1)",
+      "tables": [
+        "B19013",
+        "B19013B",
+        "B19013C",
+        "B19013D",
+        "B19013E",
+        "B19013F",
+        "B19013G",
+        "B19013H",
+        "B19013I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_median_household_income_v2_1yr"
+      ],
+      "row_count": 360,
+      "published_rows": 312,
+      "suppressed_rows": 48,
+      "bytes": 164386,
+      "script": "scripts/data-pull/economics/b19_income.py B19013",
+      "pulled_at": "2026-12-20T03:03:54Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs1_per_capita_income_state_county_2015_2025.json",
+      "source": "Census ACS acs1 (api.census.gov/data/<yr>/acs/acs1)",
+      "tables": [
+        "B19301",
+        "B19301B",
+        "B19301C",
+        "B19301D",
+        "B19301E",
+        "B19301F",
+        "B19301G",
+        "B19301H",
+        "B19301I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_per_capita_income_v2_1yr"
+      ],
+      "row_count": 360,
+      "published_rows": 331,
+      "suppressed_rows": 29,
+      "bytes": 158818,
+      "script": "scripts/data-pull/economics/b19_income.py B19301",
+      "pulled_at": "2026-12-20T03:06:04Z",
+      "note": null,
+      "scale": "usd (nominal vintage-year dollars)"
+    },
+    {
+      "output_file": "geo_indicators_economics_acs1_poverty_state_county_2015_2025.json",
+      "source": "Census ACS acs1 (api.census.gov/data/<yr>/acs/acs1)",
+      "tables": [
+        "B17001",
+        "B17001B",
+        "B17001C",
+        "B17001D",
+        "B17001E",
+        "B17001F",
+        "B17001G",
+        "B17001H",
+        "B17001I"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_poverty_rate_v2_1yr"
+      ],
+      "row_count": 360,
+      "published_rows": 181,
+      "suppressed_rows": 179,
+      "bytes": 165874,
+      "script": "scripts/data-pull/economics/b17001_poverty.py",
+      "pulled_at": "2026-12-20T02:59:26Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_commute_state_county_2019_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "B08105B",
+        "B08105C",
+        "B08105D",
+        "B08105E",
+        "B08105F",
+        "B08105G",
+        "B08105H",
+        "B08105I",
+        "B08301"
+      ],
+      "vintages": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_commute_share_carpooled",
+        "acs_commute_share_drove_alone",
+        "acs_commute_share_public_transit",
+        "acs_commute_share_worked_from_home"
+      ],
+      "row_count": 20304,
+      "published_rows": 8950,
+      "suppressed_rows": 11354,
+      "bytes": 9510987,
+      "script": "scripts/data-pull/economics/b08105_commute.py",
+      "pulled_at": "2026-12-20T02:49:26Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_place_2019_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 27829,
+      "published_rows": 27829,
+      "suppressed_rows": 0,
+      "bytes": 14118365,
+      "script": "scripts/data-pull/economics/c24010_occupation.py",
+      "pulled_at": "2026-12-20T03:44:04Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_state_county_2019_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 25380,
+      "published_rows": 10008,
+      "suppressed_rows": 15372,
+      "bytes": 13206154,
+      "script": "scripts/data-pull/economics/c24010_occupation.py",
+      "pulled_at": "2026-12-20T02:49:13Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_tract_2020_2024.json",
+      "source": "Census ACS acs5 (api.census.gov/data/<yr>/acs/acs5)",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 46465,
+      "published_rows": 46465,
+      "suppressed_rows": 0,
+      "bytes": 23400587,
+      "script": "scripts/data-pull/economics/c24010_occupation.py",
+      "pulled_at": "2026-12-20T03:42:35Z",
+      "note": null,
+      "scale": "percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_zcta_2019.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2019
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 26100,
+      "published_rows": 6491,
+      "suppressed_rows": 19609,
+      "bytes": 12246538,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:54:55Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_zcta_2020.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2020
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 26100,
+      "published_rows": 6555,
+      "suppressed_rows": 19545,
+      "bytes": 12246438,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:51:12Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_zcta_2021.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2021
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 26370,
+      "published_rows": 6668,
+      "suppressed_rows": 19702,
+      "bytes": 12373774,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:53:40Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_zcta_2022.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2022
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 26370,
+      "published_rows": 6758,
+      "suppressed_rows": 19612,
+      "bytes": 12374711,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:56:44Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_zcta_2023.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2023
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 26370,
+      "published_rows": 6846,
+      "suppressed_rows": 19524,
+      "bytes": 12374384,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:58:11Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_workforce_acs5_occupation_zcta_2024.json",
+      "source": "Census ACS 5-year (api.census.gov/data/<yr>/acs/acs5), zip code tabulation area",
+      "tables": [
+        "C24010",
+        "C24010B",
+        "C24010C",
+        "C24010D",
+        "C24010E",
+        "C24010F",
+        "C24010G",
+        "C24010H",
+        "C24010I"
+      ],
+      "vintages": [
+        2024
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "acs_occupation_share_management_business_science_arts",
+        "acs_occupation_share_natural_resources_construction_maintenance",
+        "acs_occupation_share_production_transportation",
+        "acs_occupation_share_sales_office",
+        "acs_occupation_share_service"
+      ],
+      "row_count": 26370,
+      "published_rows": 6973,
+      "suppressed_rows": 19397,
+      "bytes": 12374934,
+      "script": "scripts/data-pull/economics/zcta_all.py",
+      "pulled_at": "2026-12-20T02:58:49Z",
+      "note": "586 current NE ZCTAs; null cells kept as suppressed rows with suppression_reason",
+      "scale": "percent 0-100; usd"
+    },
+    {
+      "output_file": "geo_indicators_economics_saipe_state_county_2015_2024.json",
+      "source": "Census SAIPE timeseries/poverty/saipe",
+      "tables": [
+        "SAIPE"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "saipe_child_poverty_rate",
+        "saipe_median_household_income",
+        "saipe_poverty_count",
+        "saipe_poverty_rate"
+      ],
+      "row_count": 3760,
+      "published_rows": 3760,
+      "suppressed_rows": 0,
+      "bytes": 1620924,
+      "script": "scripts/data-pull/economics/saipe_poverty_income.py",
+      "pulled_at": "2026-12-20T02:50:42Z",
+      "note": "all-races only; model-based; MOE = half the 90% CI width",
+      "scale": "percent 0-100; usd; count"
+    },
+    {
+      "output_file": "geo_indicators_economics_cbp_nonemployer_state_county_2015_2024.json",
+      "source": "Census CBP (/<yr>/cbp) and Nonemployer Statistics (/<yr>/nonemp)",
+      "tables": [
+        "CBP",
+        "NONEMP"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "cbp_annual_payroll",
+        "cbp_employment",
+        "cbp_establishments",
+        "nonemployer_establishments",
+        "nonemployer_receipts"
+      ],
+      "row_count": 4418,
+      "published_rows": 4418,
+      "suppressed_rows": 0,
+      "bytes": 1848156,
+      "script": "scripts/data-pull/economics/cbp_nonemployer_business.py",
+      "pulled_at": "2026-12-20T03:12:35Z",
+      "note": "no race detail in source",
+      "scale": "counts; usd thousands"
+    },
+    {
+      "output_file": "geo_indicators_economics_abs_state_county_2018_2024.json",
+      "source": "Census Annual Business Survey company summary (abscs) + Nonemployer Statistics by Demographics (absnesd)",
+      "tables": [
+        "ABSCS",
+        "ABSNESD"
+      ],
+      "vintages": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "abs_employer_firm_employment",
+        "abs_employer_firm_payroll",
+        "abs_employer_firm_receipts",
+        "abs_employer_firm_share",
+        "abs_employer_firms",
+        "abs_nonemployer_firm_share",
+        "abs_nonemployer_firms",
+        "abs_nonemployer_receipts"
+      ],
+      "row_count": 7645,
+      "published_rows": 5350,
+      "suppressed_rows": 2295,
+      "bytes": 3452480,
+      "script": "scripts/data-pull/economics/abs_business_ownership.py",
+      "pulled_at": "2026-12-20T02:50:52Z",
+      "note": "year = ABS YEAR field (reference year of the vintage); county only from the 2022 vintage",
+      "scale": "counts; usd thousands; percent 0-100"
+    },
+    {
+      "output_file": "geo_indicators_workforce_qwi_industry_state_2015_2017.json",
+      "source": "Census LEHD QWI (timeseries/qwi/rh)",
+      "tables": [
+        "QWI-RH-NAICS"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "qwi_avg_employment_by_industry",
+        "qwi_avg_monthly_earnings_by_industry"
+      ],
+      "row_count": 912,
+      "published_rows": 903,
+      "suppressed_rows": 9,
+      "bytes": 374683,
+      "script": "scripts/data-pull/economics/qwi_industry_race.py",
+      "pulled_at": "2026-12-20T04:24:41Z",
+      "note": null,
+      "scale": "count; usd/month"
+    },
+    {
+      "output_file": "geo_indicators_workforce_qwi_industry_state_2018_2020.json",
+      "source": "Census LEHD QWI (timeseries/qwi/rh)",
+      "tables": [
+        "QWI-RH-NAICS"
+      ],
+      "vintages": [
+        2018,
+        2019,
+        2020
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "qwi_avg_employment_by_industry",
+        "qwi_avg_monthly_earnings_by_industry"
+      ],
+      "row_count": 928,
+      "published_rows": 901,
+      "suppressed_rows": 27,
+      "bytes": 381918,
+      "script": "scripts/data-pull/economics/qwi_industry_race.py",
+      "pulled_at": "2026-12-20T04:25:25Z",
+      "note": null,
+      "scale": "count; usd/month"
+    },
+    {
+      "output_file": "geo_indicators_workforce_qwi_industry_state_2021_2023.json",
+      "source": "Census LEHD QWI (timeseries/qwi/rh)",
+      "tables": [
+        "QWI-RH-NAICS"
+      ],
+      "vintages": [
+        2021,
+        2022,
+        2023
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "qwi_avg_employment_by_industry",
+        "qwi_avg_monthly_earnings_by_industry"
+      ],
+      "row_count": 944,
+      "published_rows": 922,
+      "suppressed_rows": 22,
+      "bytes": 388300,
+      "script": "scripts/data-pull/economics/qwi_industry_race.py",
+      "pulled_at": "2026-12-20T04:11:00Z",
+      "note": null,
+      "scale": "count; usd/month"
+    },
+    {
+      "output_file": "geo_indicators_workforce_qwi_industry_state_2024_2025.json",
+      "source": "Census LEHD QWI (timeseries/qwi/rh)",
+      "tables": [
+        "QWI-RH-NAICS"
+      ],
+      "vintages": [
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "qwi_avg_employment_by_industry",
+        "qwi_avg_monthly_earnings_by_industry"
+      ],
+      "row_count": 608,
+      "published_rows": 603,
+      "suppressed_rows": 5,
+      "bytes": 249803,
+      "script": "scripts/data-pull/economics/qwi_industry_race.py",
+      "pulled_at": "2026-12-20T04:15:27Z",
+      "note": null,
+      "scale": "count; usd/month"
+    },
+    {
+      "output_file": "geo_indicators_workforce_qwi_state_county_2015_2025.json",
+      "source": "Census LEHD QWI (api.census.gov/data/timeseries/qwi/rh)",
+      "tables": [
+        "QWI-RH"
+      ],
+      "vintages": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "qwi_avg_employment",
+        "qwi_avg_monthly_earnings",
+        "qwi_hires",
+        "qwi_separations",
+        "qwi_turnover_rate"
+      ],
+      "row_count": 40395,
+      "published_rows": 28934,
+      "suppressed_rows": 11461,
+      "bytes": 17555047,
+      "script": "scripts/data-pull/economics/qwi_race_workforce.py",
+      "pulled_at": "2026-12-20T02:50:56Z",
+      "note": "race groups except hispanic are non-Hispanic; annual only when 4 quarters present",
+      "scale": "count; usd/month; percent 0-100"
+    }
+  ]
+}

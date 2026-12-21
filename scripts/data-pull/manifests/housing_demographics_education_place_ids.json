@@ -1,0 +1,3565 @@
+{
+ "places": 593,
+ "matched_existing_city_key": 533,
+ "matched_crosswalk_place_id": 582,
+ "map": [
+  {
+   "place_fips": "3100205",
+   "name": "Abie",
+   "city_key": "City:Abie",
+   "crosswalk_place_id": "city_abie"
+  },
+  {
+   "place_fips": "3100240",
+   "name": "Adams",
+   "city_key": "City:Adams",
+   "crosswalk_place_id": "city_adams"
+  },
+  {
+   "place_fips": "3100380",
+   "name": "Agnew",
+   "city_key": null,
+   "crosswalk_place_id": "city_agnew"
+  },
+  {
+   "place_fips": "3100415",
+   "name": "Ainsworth",
+   "city_key": "City:Ainsworth",
+   "crosswalk_place_id": "city_ainsworth"
+  },
+  {
+   "place_fips": "3100555",
+   "name": "Albion",
+   "city_key": "City:Albion",
+   "crosswalk_place_id": "city_albion"
+  },
+  {
+   "place_fips": "3100625",
+   "name": "Alda",
+   "city_key": "City:Alda",
+   "crosswalk_place_id": "city_alda"
+  },
+  {
+   "place_fips": "3100730",
+   "name": "Alexandria",
+   "city_key": "City:Alexandria",
+   "crosswalk_place_id": "city_alexandria"
+  },
+  {
+   "place_fips": "3100870",
+   "name": "Allen",
+   "city_key": "City:Allen",
+   "crosswalk_place_id": "city_allen"
+  },
+  {
+   "place_fips": "3100905",
+   "name": "Alliance",
+   "city_key": "City:Alliance",
+   "crosswalk_place_id": "city_alliance"
+  },
+  {
+   "place_fips": "3100975",
+   "name": "Alma",
+   "city_key": "City:Alma",
+   "crosswalk_place_id": "city_alma"
+  },
+  {
+   "place_fips": "3101150",
+   "name": "Alvo",
+   "city_key": "City:Alvo",
+   "crosswalk_place_id": "city_alvo"
+  },
+  {
+   "place_fips": "3101220",
+   "name": "Ames",
+   "city_key": null,
+   "crosswalk_place_id": "city_ames"
+  },
+  {
+   "place_fips": "3101290",
+   "name": "Amherst",
+   "city_key": "City:Amherst",
+   "crosswalk_place_id": "city_amherst"
+  },
+  {
+   "place_fips": "3101465",
+   "name": "Anoka",
+   "city_key": null,
+   "crosswalk_place_id": "city_anoka"
+  },
+  {
+   "place_fips": "3101500",
+   "name": "Anselmo",
+   "city_key": "City:Anselmo",
+   "crosswalk_place_id": "city_anselmo"
+  },
+  {
+   "place_fips": "3101535",
+   "name": "Ansley",
+   "city_key": "City:Ansley",
+   "crosswalk_place_id": "city_ansley"
+  },
+  {
+   "place_fips": "3101780",
+   "name": "Arapahoe",
+   "city_key": "City:Arapahoe",
+   "crosswalk_place_id": "city_arapahoe"
+  },
+  {
+   "place_fips": "3101850",
+   "name": "Arcadia",
+   "city_key": "City:Arcadia",
+   "crosswalk_place_id": "city_arcadia"
+  },
+  {
+   "place_fips": "3101920",
+   "name": "Archer",
+   "city_key": "City:Archer",
+   "crosswalk_place_id": "city_archer"
+  },
+  {
+   "place_fips": "3101990",
+   "name": "Arlington",
+   "city_key": "City:Arlington",
+   "crosswalk_place_id": "city_arlington"
+  },
+  {
+   "place_fips": "3102095",
+   "name": "Arnold",
+   "city_key": "City:Arnold",
+   "crosswalk_place_id": "city_arnold"
+  },
+  {
+   "place_fips": "3102200",
+   "name": "Arthur",
+   "city_key": "City:Arthur",
+   "crosswalk_place_id": "city_arthur"
+  },
+  {
+   "place_fips": "3102305",
+   "name": "Ashland",
+   "city_key": "City:Ashland",
+   "crosswalk_place_id": "city_ashland"
+  },
+  {
+   "place_fips": "3102375",
+   "name": "Ashton",
+   "city_key": "City:Ashton",
+   "crosswalk_place_id": "city_ashton"
+  },
+  {
+   "place_fips": "3102480",
+   "name": "Aten",
+   "city_key": "City:Aten",
+   "crosswalk_place_id": "city_aten"
+  },
+  {
+   "place_fips": "3102550",
+   "name": "Atkinson",
+   "city_key": "City:Atkinson",
+   "crosswalk_place_id": "city_atkinson"
+  },
+  {
+   "place_fips": "3102620",
+   "name": "Atlanta",
+   "city_key": "City:Atlanta",
+   "crosswalk_place_id": "city_atlanta"
+  },
+  {
+   "place_fips": "3102655",
+   "name": "Auburn",
+   "city_key": "City:Auburn",
+   "crosswalk_place_id": "city_auburn"
+  },
+  {
+   "place_fips": "3102690",
+   "name": "Aurora",
+   "city_key": "City:Aurora",
+   "crosswalk_place_id": "city_aurora"
+  },
+  {
+   "place_fips": "3102795",
+   "name": "Avoca",
+   "city_key": "City:Avoca",
+   "crosswalk_place_id": "city_avoca"
+  },
+  {
+   "place_fips": "3102830",
+   "name": "Axtell",
+   "city_key": "City:Axtell",
+   "crosswalk_place_id": "city_axtell"
+  },
+  {
+   "place_fips": "3102865",
+   "name": "Ayr",
+   "city_key": "City:Ayr",
+   "crosswalk_place_id": "city_ayr"
+  },
+  {
+   "place_fips": "3103005",
+   "name": "Bancroft",
+   "city_key": "City:Bancroft",
+   "crosswalk_place_id": "city_bancroft"
+  },
+  {
+   "place_fips": "3103040",
+   "name": "Barada",
+   "city_key": null,
+   "crosswalk_place_id": "city_barada"
+  },
+  {
+   "place_fips": "3103075",
+   "name": "Barneston",
+   "city_key": "City:Barneston",
+   "crosswalk_place_id": "city_barneston"
+  },
+  {
+   "place_fips": "3103145",
+   "name": "Bartlett",
+   "city_key": "City:Bartlett",
+   "crosswalk_place_id": "city_bartlett"
+  },
+  {
+   "place_fips": "3103180",
+   "name": "Bartley",
+   "city_key": "City:Bartley",
+   "crosswalk_place_id": "city_bartley"
+  },
+  {
+   "place_fips": "3103215",
+   "name": "Bassett",
+   "city_key": "City:Bassett",
+   "crosswalk_place_id": "city_bassett"
+  },
+  {
+   "place_fips": "3103250",
+   "name": "Battle Creek",
+   "city_key": "City:Battle Creek",
+   "crosswalk_place_id": "city_battle_creek"
+  },
+  {
+   "place_fips": "3103285",
+   "name": "Bayard",
+   "city_key": "City:Bayard",
+   "crosswalk_place_id": "city_bayard"
+  },
+  {
+   "place_fips": "3103355",
+   "name": "Bazile Mills",
+   "city_key": null,
+   "crosswalk_place_id": "city_bazile_mills"
+  },
+  {
+   "place_fips": "3103377",
+   "name": "Beacon View",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3103390",
+   "name": "Beatrice",
+   "city_key": "City:Beatrice",
+   "crosswalk_place_id": "city_beatrice"
+  },
+  {
+   "place_fips": "3103495",
+   "name": "Beaver City",
+   "city_key": "City:Beaver City",
+   "crosswalk_place_id": "city_beaver_city"
+  },
+  {
+   "place_fips": "3103530",
+   "name": "Beaver Crossing",
+   "city_key": "City:Beaver Crossing",
+   "crosswalk_place_id": "city_beaver_crossing"
+  },
+  {
+   "place_fips": "3103546",
+   "name": "Beaver Lake",
+   "city_key": null,
+   "crosswalk_place_id": "city_beaver_lake"
+  },
+  {
+   "place_fips": "3103600",
+   "name": "Bee",
+   "city_key": "City:Bee",
+   "crosswalk_place_id": "city_bee"
+  },
+  {
+   "place_fips": "3103635",
+   "name": "Beemer",
+   "city_key": "City:Beemer",
+   "crosswalk_place_id": "city_beemer"
+  },
+  {
+   "place_fips": "3103775",
+   "name": "Belden",
+   "city_key": "City:Belden",
+   "crosswalk_place_id": "city_belden"
+  },
+  {
+   "place_fips": "3103810",
+   "name": "Belgrade",
+   "city_key": "City:Belgrade",
+   "crosswalk_place_id": "city_belgrade"
+  },
+  {
+   "place_fips": "3103950",
+   "name": "Bellevue",
+   "city_key": "City:Bellevue",
+   "crosswalk_place_id": "city_bellevue"
+  },
+  {
+   "place_fips": "3104020",
+   "name": "Bellwood",
+   "city_key": "City:Bellwood",
+   "crosswalk_place_id": "city_bellwood"
+  },
+  {
+   "place_fips": "3104055",
+   "name": "Belmar",
+   "city_key": "City:Belmar",
+   "crosswalk_place_id": "city_belmar"
+  },
+  {
+   "place_fips": "3104160",
+   "name": "Belvidere",
+   "city_key": "City:Belvidere",
+   "crosswalk_place_id": "city_belvidere"
+  },
+  {
+   "place_fips": "3104195",
+   "name": "Benedict",
+   "city_key": "City:Benedict",
+   "crosswalk_place_id": "city_benedict"
+  },
+  {
+   "place_fips": "3104230",
+   "name": "Benkelman",
+   "city_key": "City:Benkelman",
+   "crosswalk_place_id": "city_benkelman"
+  },
+  {
+   "place_fips": "3104300",
+   "name": "Bennet",
+   "city_key": "City:Bennet",
+   "crosswalk_place_id": "city_bennet"
+  },
+  {
+   "place_fips": "3104405",
+   "name": "Bennington",
+   "city_key": "City:Bennington",
+   "crosswalk_place_id": "city_bennington"
+  },
+  {
+   "place_fips": "3104545",
+   "name": "Berea",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3104615",
+   "name": "Bertrand",
+   "city_key": "City:Bertrand",
+   "crosswalk_place_id": "city_bertrand"
+  },
+  {
+   "place_fips": "3104650",
+   "name": "Berwyn",
+   "city_key": "City:Berwyn",
+   "crosswalk_place_id": "city_berwyn"
+  },
+  {
+   "place_fips": "3104895",
+   "name": "Big Springs",
+   "city_key": "City:Big Springs",
+   "crosswalk_place_id": "city_big_springs"
+  },
+  {
+   "place_fips": "3105140",
+   "name": "Bladen",
+   "city_key": "City:Bladen",
+   "crosswalk_place_id": "city_bladen"
+  },
+  {
+   "place_fips": "3105350",
+   "name": "Blair",
+   "city_key": "City:Blair",
+   "crosswalk_place_id": "city_blair"
+  },
+  {
+   "place_fips": "3105455",
+   "name": "Bloomfield",
+   "city_key": "City:Bloomfield",
+   "crosswalk_place_id": "city_bloomfield"
+  },
+  {
+   "place_fips": "3105490",
+   "name": "Bloomington",
+   "city_key": "City:Bloomington",
+   "crosswalk_place_id": "city_bloomington"
+  },
+  {
+   "place_fips": "3105560",
+   "name": "Blue Hill",
+   "city_key": "City:Blue Hill",
+   "crosswalk_place_id": "city_blue_hill"
+  },
+  {
+   "place_fips": "3105630",
+   "name": "Blue Springs",
+   "city_key": "City:Blue Springs",
+   "crosswalk_place_id": "city_blue_springs"
+  },
+  {
+   "place_fips": "3105980",
+   "name": "Bow Valley",
+   "city_key": "City:Bow Valley",
+   "crosswalk_place_id": "city_bow_valley"
+  },
+  {
+   "place_fips": "3106015",
+   "name": "Boys Town",
+   "city_key": "City:Boys Town",
+   "crosswalk_place_id": "city_boys_town"
+  },
+  {
+   "place_fips": "3106050",
+   "name": "Bradshaw",
+   "city_key": "City:Bradshaw",
+   "crosswalk_place_id": "city_bradshaw"
+  },
+  {
+   "place_fips": "3106085",
+   "name": "Brady",
+   "city_key": "City:Brady",
+   "crosswalk_place_id": "city_brady"
+  },
+  {
+   "place_fips": "3106120",
+   "name": "Brainard",
+   "city_key": "City:Brainard",
+   "crosswalk_place_id": "city_brainard"
+  },
+  {
+   "place_fips": "3106260",
+   "name": "Brewster",
+   "city_key": "City:Brewster",
+   "crosswalk_place_id": "city_brewster"
+  },
+  {
+   "place_fips": "3106295",
+   "name": "Bridgeport",
+   "city_key": "City:Bridgeport",
+   "crosswalk_place_id": "city_bridgeport"
+  },
+  {
+   "place_fips": "3106400",
+   "name": "Bristow",
+   "city_key": "City:Bristow",
+   "crosswalk_place_id": "city_bristow"
+  },
+  {
+   "place_fips": "3106470",
+   "name": "Broadwater",
+   "city_key": "City:Broadwater",
+   "crosswalk_place_id": "city_broadwater"
+  },
+  {
+   "place_fips": "3106505",
+   "name": "Brock",
+   "city_key": "City:Brock",
+   "crosswalk_place_id": "city_brock"
+  },
+  {
+   "place_fips": "3106610",
+   "name": "Broken Bow",
+   "city_key": "City:Broken Bow",
+   "crosswalk_place_id": "city_broken_bow"
+  },
+  {
+   "place_fips": "3106680",
+   "name": "Brownlee",
+   "city_key": null,
+   "crosswalk_place_id": "city_brownlee"
+  },
+  {
+   "place_fips": "3106750",
+   "name": "Brownville",
+   "city_key": "City:Brownville",
+   "crosswalk_place_id": "city_brownville"
+  },
+  {
+   "place_fips": "3106785",
+   "name": "Brule",
+   "city_key": "City:Brule",
+   "crosswalk_place_id": "city_brule"
+  },
+  {
+   "place_fips": "3106820",
+   "name": "Bruning",
+   "city_key": "City:Bruning",
+   "crosswalk_place_id": "city_bruning"
+  },
+  {
+   "place_fips": "3106855",
+   "name": "Bruno",
+   "city_key": "City:Bruno",
+   "crosswalk_place_id": "city_bruno"
+  },
+  {
+   "place_fips": "3106890",
+   "name": "Brunswick",
+   "city_key": "City:Brunswick",
+   "crosswalk_place_id": "city_brunswick"
+  },
+  {
+   "place_fips": "3106945",
+   "name": "Buccaneer Bay",
+   "city_key": null,
+   "crosswalk_place_id": "city_buccaneer_bay"
+  },
+  {
+   "place_fips": "3107065",
+   "name": "Burchard",
+   "city_key": "City:Burchard",
+   "crosswalk_place_id": "city_burchard"
+  },
+  {
+   "place_fips": "3107205",
+   "name": "Burr",
+   "city_key": "City:Burr",
+   "crosswalk_place_id": "city_burr"
+  },
+  {
+   "place_fips": "3107310",
+   "name": "Burton",
+   "city_key": null,
+   "crosswalk_place_id": "city_burton"
+  },
+  {
+   "place_fips": "3107345",
+   "name": "Burwell",
+   "city_key": "City:Burwell",
+   "crosswalk_place_id": "city_burwell"
+  },
+  {
+   "place_fips": "3107415",
+   "name": "Bushnell",
+   "city_key": "City:Bushnell",
+   "crosswalk_place_id": "city_bushnell"
+  },
+  {
+   "place_fips": "3107485",
+   "name": "Butte",
+   "city_key": "City:Butte",
+   "crosswalk_place_id": "city_butte"
+  },
+  {
+   "place_fips": "3107555",
+   "name": "Byron",
+   "city_key": "City:Byron",
+   "crosswalk_place_id": "city_byron"
+  },
+  {
+   "place_fips": "3107625",
+   "name": "Cairo",
+   "city_key": "City:Cairo",
+   "crosswalk_place_id": "city_cairo"
+  },
+  {
+   "place_fips": "3107660",
+   "name": "Callaway",
+   "city_key": "City:Callaway",
+   "crosswalk_place_id": "city_callaway"
+  },
+  {
+   "place_fips": "3107730",
+   "name": "Cambridge",
+   "city_key": "City:Cambridge",
+   "crosswalk_place_id": "city_cambridge"
+  },
+  {
+   "place_fips": "3107870",
+   "name": "Campbell",
+   "city_key": "City:Campbell",
+   "crosswalk_place_id": "city_campbell"
+  },
+  {
+   "place_fips": "3107975",
+   "name": "Carleton",
+   "city_key": "City:Carleton",
+   "crosswalk_place_id": "city_carleton"
+  },
+  {
+   "place_fips": "3108010",
+   "name": "Carroll",
+   "city_key": "City:Carroll",
+   "crosswalk_place_id": "city_carroll"
+  },
+  {
+   "place_fips": "3108150",
+   "name": "Cedar Bluffs",
+   "city_key": "City:Cedar Bluffs",
+   "crosswalk_place_id": "city_cedar_bluffs"
+  },
+  {
+   "place_fips": "3108185",
+   "name": "Cedar Creek",
+   "city_key": "City:Cedar Creek",
+   "crosswalk_place_id": "city_cedar_creek"
+  },
+  {
+   "place_fips": "3108220",
+   "name": "Cedar Rapids",
+   "city_key": "City:Cedar Rapids",
+   "crosswalk_place_id": "city_cedar_rapids"
+  },
+  {
+   "place_fips": "3108360",
+   "name": "Center",
+   "city_key": "City:Center",
+   "crosswalk_place_id": "city_center"
+  },
+  {
+   "place_fips": "3108535",
+   "name": "Central City",
+   "city_key": "City:Central City",
+   "crosswalk_place_id": "city_central_city"
+  },
+  {
+   "place_fips": "3108570",
+   "name": "Ceresco",
+   "city_key": "City:Ceresco",
+   "crosswalk_place_id": "city_ceresco"
+  },
+  {
+   "place_fips": "3108605",
+   "name": "Chadron",
+   "city_key": "City:Chadron",
+   "crosswalk_place_id": "city_chadron"
+  },
+  {
+   "place_fips": "3108640",
+   "name": "Chalco",
+   "city_key": "City:Chalco",
+   "crosswalk_place_id": "city_chalco"
+  },
+  {
+   "place_fips": "3108675",
+   "name": "Chambers",
+   "city_key": "City:Chambers",
+   "crosswalk_place_id": "city_chambers"
+  },
+  {
+   "place_fips": "3108745",
+   "name": "Champion",
+   "city_key": "City:Champion",
+   "crosswalk_place_id": "city_champion"
+  },
+  {
+   "place_fips": "3108780",
+   "name": "Chapman",
+   "city_key": "City:Chapman",
+   "crosswalk_place_id": "city_chapman"
+  },
+  {
+   "place_fips": "3108885",
+   "name": "Chappell",
+   "city_key": "City:Chappell",
+   "crosswalk_place_id": "city_chappell"
+  },
+  {
+   "place_fips": "3108990",
+   "name": "Cheney",
+   "city_key": "City:Cheney",
+   "crosswalk_place_id": "city_cheney"
+  },
+  {
+   "place_fips": "3109095",
+   "name": "Chester",
+   "city_key": "City:Chester",
+   "crosswalk_place_id": "city_chester"
+  },
+  {
+   "place_fips": "3109165",
+   "name": "Clarks",
+   "city_key": "City:Clarks",
+   "crosswalk_place_id": "city_clarks"
+  },
+  {
+   "place_fips": "3109200",
+   "name": "Clarkson",
+   "city_key": "City:Clarkson",
+   "crosswalk_place_id": "city_clarkson"
+  },
+  {
+   "place_fips": "3109270",
+   "name": "Clatonia",
+   "city_key": "City:Clatonia",
+   "crosswalk_place_id": "city_clatonia"
+  },
+  {
+   "place_fips": "3109375",
+   "name": "Clay Center",
+   "city_key": "City:Clay Center",
+   "crosswalk_place_id": "city_clay_center"
+  },
+  {
+   "place_fips": "3109445",
+   "name": "Clearwater",
+   "city_key": "City:Clearwater",
+   "crosswalk_place_id": "city_clearwater"
+  },
+  {
+   "place_fips": "3109655",
+   "name": "Clinton",
+   "city_key": "City:Clinton",
+   "crosswalk_place_id": "city_clinton"
+  },
+  {
+   "place_fips": "3109760",
+   "name": "Cody",
+   "city_key": "City:Cody",
+   "crosswalk_place_id": "city_cody"
+  },
+  {
+   "place_fips": "3109865",
+   "name": "Coleridge",
+   "city_key": "City:Coleridge",
+   "crosswalk_place_id": "city_coleridge"
+  },
+  {
+   "place_fips": "3110005",
+   "name": "Colon",
+   "city_key": "City:Colon",
+   "crosswalk_place_id": "city_colon"
+  },
+  {
+   "place_fips": "3110110",
+   "name": "Columbus",
+   "city_key": "City:Columbus",
+   "crosswalk_place_id": "city_columbus"
+  },
+  {
+   "place_fips": "3110180",
+   "name": "Comstock",
+   "city_key": "City:Comstock",
+   "crosswalk_place_id": "city_comstock"
+  },
+  {
+   "place_fips": "3110250",
+   "name": "Concord",
+   "city_key": "City:Concord",
+   "crosswalk_place_id": "city_concord"
+  },
+  {
+   "place_fips": "3110390",
+   "name": "Cook",
+   "city_key": "City:Cook",
+   "crosswalk_place_id": "city_cook"
+  },
+  {
+   "place_fips": "3110495",
+   "name": "Cordova",
+   "city_key": "City:Cordova",
+   "crosswalk_place_id": "city_cordova"
+  },
+  {
+   "place_fips": "3110600",
+   "name": "Cornlea",
+   "city_key": null,
+   "crosswalk_place_id": "city_cornlea"
+  },
+  {
+   "place_fips": "3110635",
+   "name": "Cortland",
+   "city_key": "City:Cortland",
+   "crosswalk_place_id": "city_cortland"
+  },
+  {
+   "place_fips": "3110740",
+   "name": "Cotesfield",
+   "city_key": "City:Cotesfield",
+   "crosswalk_place_id": "city_cotesfield"
+  },
+  {
+   "place_fips": "3110985",
+   "name": "Cowles",
+   "city_key": null,
+   "crosswalk_place_id": "city_cowles"
+  },
+  {
+   "place_fips": "3111020",
+   "name": "Cozad",
+   "city_key": "City:Cozad",
+   "crosswalk_place_id": "city_cozad"
+  },
+  {
+   "place_fips": "3111055",
+   "name": "Crab Orchard",
+   "city_key": null,
+   "crosswalk_place_id": "city_crab_orchard"
+  },
+  {
+   "place_fips": "3111090",
+   "name": "Craig",
+   "city_key": "City:Craig",
+   "crosswalk_place_id": "city_craig"
+  },
+  {
+   "place_fips": "3111195",
+   "name": "Crawford",
+   "city_key": "City:Crawford",
+   "crosswalk_place_id": "city_crawford"
+  },
+  {
+   "place_fips": "3111230",
+   "name": "Creighton",
+   "city_key": "City:Creighton",
+   "crosswalk_place_id": "city_creighton"
+  },
+  {
+   "place_fips": "3111300",
+   "name": "Creston",
+   "city_key": "City:Creston",
+   "crosswalk_place_id": "city_creston"
+  },
+  {
+   "place_fips": "3111370",
+   "name": "Crete",
+   "city_key": "City:Crete",
+   "crosswalk_place_id": "city_crete"
+  },
+  {
+   "place_fips": "3111440",
+   "name": "Crofton",
+   "city_key": "City:Crofton",
+   "crosswalk_place_id": "city_crofton"
+  },
+  {
+   "place_fips": "3111475",
+   "name": "Crookston",
+   "city_key": null,
+   "crosswalk_place_id": "city_crookston"
+  },
+  {
+   "place_fips": "3111615",
+   "name": "Culbertson",
+   "city_key": "City:Culbertson",
+   "crosswalk_place_id": "city_culbertson"
+  },
+  {
+   "place_fips": "3111825",
+   "name": "Curtis",
+   "city_key": "City:Curtis",
+   "crosswalk_place_id": "city_curtis"
+  },
+  {
+   "place_fips": "3111860",
+   "name": "Cushing",
+   "city_key": "City:Cushing",
+   "crosswalk_place_id": "city_cushing"
+  },
+  {
+   "place_fips": "3112000",
+   "name": "Dakota City",
+   "city_key": "City:Dakota City",
+   "crosswalk_place_id": "city_dakota_city"
+  },
+  {
+   "place_fips": "3112070",
+   "name": "Dalton",
+   "city_key": "City:Dalton",
+   "crosswalk_place_id": "city_dalton"
+  },
+  {
+   "place_fips": "3112105",
+   "name": "Danbury",
+   "city_key": "City:Danbury",
+   "crosswalk_place_id": "city_danbury"
+  },
+  {
+   "place_fips": "3112140",
+   "name": "Dannebrog",
+   "city_key": "City:Dannebrog",
+   "crosswalk_place_id": "city_dannebrog"
+  },
+  {
+   "place_fips": "3112245",
+   "name": "Davenport",
+   "city_key": "City:Davenport",
+   "crosswalk_place_id": "city_davenport"
+  },
+  {
+   "place_fips": "3112280",
+   "name": "Davey",
+   "city_key": "City:Davey",
+   "crosswalk_place_id": "city_davey"
+  },
+  {
+   "place_fips": "3112315",
+   "name": "David City",
+   "city_key": "City:David City",
+   "crosswalk_place_id": "city_david_city"
+  },
+  {
+   "place_fips": "3112420",
+   "name": "Dawson",
+   "city_key": "City:Dawson",
+   "crosswalk_place_id": "city_dawson"
+  },
+  {
+   "place_fips": "3112455",
+   "name": "Daykin",
+   "city_key": "City:Daykin",
+   "crosswalk_place_id": "city_daykin"
+  },
+  {
+   "place_fips": "3112525",
+   "name": "Decatur",
+   "city_key": "City:Decatur",
+   "crosswalk_place_id": "city_decatur"
+  },
+  {
+   "place_fips": "3112770",
+   "name": "Denton",
+   "city_key": "City:Denton",
+   "crosswalk_place_id": "city_denton"
+  },
+  {
+   "place_fips": "3112840",
+   "name": "Deshler",
+   "city_key": "City:Deshler",
+   "crosswalk_place_id": "city_deshler"
+  },
+  {
+   "place_fips": "3112945",
+   "name": "Deweese",
+   "city_key": "City:Deweese",
+   "crosswalk_place_id": "city_deweese"
+  },
+  {
+   "place_fips": "3113015",
+   "name": "De Witt",
+   "city_key": "City:De Witt",
+   "crosswalk_place_id": "city_de_witt"
+  },
+  {
+   "place_fips": "3113085",
+   "name": "Diller",
+   "city_key": "City:Diller",
+   "crosswalk_place_id": "city_diller"
+  },
+  {
+   "place_fips": "3113190",
+   "name": "Dix",
+   "city_key": "City:Dix",
+   "crosswalk_place_id": "city_dix"
+  },
+  {
+   "place_fips": "3113225",
+   "name": "Dixon",
+   "city_key": "City:Dixon",
+   "crosswalk_place_id": "city_dixon"
+  },
+  {
+   "place_fips": "3113295",
+   "name": "Dodge",
+   "city_key": "City:Dodge",
+   "crosswalk_place_id": "city_dodge"
+  },
+  {
+   "place_fips": "3113365",
+   "name": "Doniphan",
+   "city_key": "City:Doniphan",
+   "crosswalk_place_id": "city_doniphan"
+  },
+  {
+   "place_fips": "3113435",
+   "name": "Dorchester",
+   "city_key": "City:Dorchester",
+   "crosswalk_place_id": "city_dorchester"
+  },
+  {
+   "place_fips": "3113505",
+   "name": "Douglas",
+   "city_key": "City:Douglas",
+   "crosswalk_place_id": "city_douglas"
+  },
+  {
+   "place_fips": "3113750",
+   "name": "Du Bois",
+   "city_key": "City:Du Bois",
+   "crosswalk_place_id": "city_du_bois"
+  },
+  {
+   "place_fips": "3113855",
+   "name": "Dunbar",
+   "city_key": "City:Dunbar",
+   "crosswalk_place_id": "city_dunbar"
+  },
+  {
+   "place_fips": "3113890",
+   "name": "Duncan",
+   "city_key": "City:Duncan",
+   "crosswalk_place_id": "city_duncan"
+  },
+  {
+   "place_fips": "3113960",
+   "name": "Dunning",
+   "city_key": "City:Dunning",
+   "crosswalk_place_id": "city_dunning"
+  },
+  {
+   "place_fips": "3114065",
+   "name": "Dwight",
+   "city_key": "City:Dwight",
+   "crosswalk_place_id": "city_dwight"
+  },
+  {
+   "place_fips": "3114100",
+   "name": "Eagle",
+   "city_key": "City:Eagle",
+   "crosswalk_place_id": "city_eagle"
+  },
+  {
+   "place_fips": "3114380",
+   "name": "Eddyville",
+   "city_key": "City:Eddyville",
+   "crosswalk_place_id": "city_eddyville"
+  },
+  {
+   "place_fips": "3114450",
+   "name": "Edgar",
+   "city_key": "City:Edgar",
+   "crosswalk_place_id": "city_edgar"
+  },
+  {
+   "place_fips": "3114520",
+   "name": "Edison",
+   "city_key": "City:Edison",
+   "crosswalk_place_id": "city_edison"
+  },
+  {
+   "place_fips": "3114555",
+   "name": "Elba",
+   "city_key": "City:Elba",
+   "crosswalk_place_id": "city_elba"
+  },
+  {
+   "place_fips": "3114730",
+   "name": "Elgin",
+   "city_key": "City:Elgin",
+   "crosswalk_place_id": "city_elgin"
+  },
+  {
+   "place_fips": "3114975",
+   "name": "Elk Creek",
+   "city_key": "City:Elk Creek",
+   "crosswalk_place_id": "city_elk_creek"
+  },
+  {
+   "place_fips": "3115360",
+   "name": "Elm Creek",
+   "city_key": "City:Elm Creek",
+   "crosswalk_place_id": "city_elm_creek"
+  },
+  {
+   "place_fips": "3115430",
+   "name": "Elmwood",
+   "city_key": "City:Elmwood",
+   "crosswalk_place_id": "city_elmwood"
+  },
+  {
+   "place_fips": "3115500",
+   "name": "Elsie",
+   "city_key": "City:Elsie",
+   "crosswalk_place_id": "city_elsie"
+  },
+  {
+   "place_fips": "3115570",
+   "name": "Elwood",
+   "city_key": "City:Elwood",
+   "crosswalk_place_id": "city_elwood"
+  },
+  {
+   "place_fips": "3115605",
+   "name": "Elyria",
+   "city_key": "City:Elyria",
+   "crosswalk_place_id": "city_elyria"
+  },
+  {
+   "place_fips": "3115675",
+   "name": "Emerald",
+   "city_key": null,
+   "crosswalk_place_id": "city_emerald"
+  },
+  {
+   "place_fips": "3115710",
+   "name": "Emerson",
+   "city_key": "City:Emerson",
+   "crosswalk_place_id": "city_emerson"
+  },
+  {
+   "place_fips": "3115815",
+   "name": "Emmet",
+   "city_key": null,
+   "crosswalk_place_id": "city_emmet"
+  },
+  {
+   "place_fips": "3115885",
+   "name": "Enders",
+   "city_key": null,
+   "crosswalk_place_id": "city_enders"
+  },
+  {
+   "place_fips": "3115920",
+   "name": "Endicott",
+   "city_key": "City:Endicott",
+   "crosswalk_place_id": "city_endicott"
+  },
+  {
+   "place_fips": "3116025",
+   "name": "Ericson",
+   "city_key": "City:Ericson",
+   "crosswalk_place_id": "city_ericson"
+  },
+  {
+   "place_fips": "3116165",
+   "name": "Eustis",
+   "city_key": "City:Eustis",
+   "crosswalk_place_id": "city_eustis"
+  },
+  {
+   "place_fips": "3116270",
+   "name": "Ewing",
+   "city_key": "City:Ewing",
+   "crosswalk_place_id": "city_ewing"
+  },
+  {
+   "place_fips": "3116340",
+   "name": "Exeter",
+   "city_key": "City:Exeter",
+   "crosswalk_place_id": "city_exeter"
+  },
+  {
+   "place_fips": "3116410",
+   "name": "Fairbury",
+   "city_key": "City:Fairbury",
+   "crosswalk_place_id": "city_fairbury"
+  },
+  {
+   "place_fips": "3116445",
+   "name": "Fairfield",
+   "city_key": "City:Fairfield",
+   "crosswalk_place_id": "city_fairfield"
+  },
+  {
+   "place_fips": "3116550",
+   "name": "Fairmont",
+   "city_key": "City:Fairmont",
+   "crosswalk_place_id": "city_fairmont"
+  },
+  {
+   "place_fips": "3116655",
+   "name": "Falls City",
+   "city_key": "City:Falls City",
+   "crosswalk_place_id": "city_falls_city"
+  },
+  {
+   "place_fips": "3116725",
+   "name": "Farnam",
+   "city_key": "City:Farnam",
+   "crosswalk_place_id": "city_farnam"
+  },
+  {
+   "place_fips": "3116760",
+   "name": "Farwell",
+   "city_key": "City:Farwell",
+   "crosswalk_place_id": "city_farwell"
+  },
+  {
+   "place_fips": "3116830",
+   "name": "Filley",
+   "city_key": "City:Filley",
+   "crosswalk_place_id": "city_filley"
+  },
+  {
+   "place_fips": "3116935",
+   "name": "Firth",
+   "city_key": "City:Firth",
+   "crosswalk_place_id": "city_firth"
+  },
+  {
+   "place_fips": "3117040",
+   "name": "Fontanelle",
+   "city_key": "City:Fontanelle",
+   "crosswalk_place_id": "city_fontanelle"
+  },
+  {
+   "place_fips": "3117110",
+   "name": "Fordyce",
+   "city_key": "City:Fordyce",
+   "crosswalk_place_id": "city_fordyce"
+  },
+  {
+   "place_fips": "3117145",
+   "name": "Fort Calhoun",
+   "city_key": "City:Fort Calhoun",
+   "crosswalk_place_id": "city_fort_calhoun"
+  },
+  {
+   "place_fips": "3117320",
+   "name": "Foster",
+   "city_key": "City:Foster",
+   "crosswalk_place_id": "city_foster"
+  },
+  {
+   "place_fips": "3117530",
+   "name": "Franklin",
+   "city_key": "City:Franklin",
+   "crosswalk_place_id": "city_franklin"
+  },
+  {
+   "place_fips": "3117670",
+   "name": "Fremont",
+   "city_key": "City:Fremont",
+   "crosswalk_place_id": "city_fremont"
+  },
+  {
+   "place_fips": "3117775",
+   "name": "Friend",
+   "city_key": "City:Friend",
+   "crosswalk_place_id": "city_friend"
+  },
+  {
+   "place_fips": "3117810",
+   "name": "Fullerton",
+   "city_key": "City:Fullerton",
+   "crosswalk_place_id": "city_fullerton"
+  },
+  {
+   "place_fips": "3117880",
+   "name": "Funk",
+   "city_key": "City:Funk",
+   "crosswalk_place_id": "city_funk"
+  },
+  {
+   "place_fips": "3117950",
+   "name": "Gandy",
+   "city_key": null,
+   "crosswalk_place_id": "city_gandy"
+  },
+  {
+   "place_fips": "3118230",
+   "name": "Garland",
+   "city_key": "City:Garland",
+   "crosswalk_place_id": "city_garland"
+  },
+  {
+   "place_fips": "3118300",
+   "name": "Garrison",
+   "city_key": "City:Garrison",
+   "crosswalk_place_id": "city_garrison"
+  },
+  {
+   "place_fips": "3118405",
+   "name": "Geneva",
+   "city_key": "City:Geneva",
+   "crosswalk_place_id": "city_geneva"
+  },
+  {
+   "place_fips": "3118475",
+   "name": "Genoa",
+   "city_key": "City:Genoa",
+   "crosswalk_place_id": "city_genoa"
+  },
+  {
+   "place_fips": "3118580",
+   "name": "Gering",
+   "city_key": "City:Gering",
+   "crosswalk_place_id": "city_gering"
+  },
+  {
+   "place_fips": "3118615",
+   "name": "Gibbon",
+   "city_key": "City:Gibbon",
+   "crosswalk_place_id": "city_gibbon"
+  },
+  {
+   "place_fips": "3118720",
+   "name": "Gilead",
+   "city_key": null,
+   "crosswalk_place_id": "city_gilead"
+  },
+  {
+   "place_fips": "3118825",
+   "name": "Giltner",
+   "city_key": "City:Giltner",
+   "crosswalk_place_id": "city_giltner"
+  },
+  {
+   "place_fips": "3119070",
+   "name": "Glenvil",
+   "city_key": "City:Glenvil",
+   "crosswalk_place_id": "city_glenvil"
+  },
+  {
+   "place_fips": "3119160",
+   "name": "Glenwood",
+   "city_key": "City:Glenwood",
+   "crosswalk_place_id": "city_glenwood"
+  },
+  {
+   "place_fips": "3119245",
+   "name": "Goehner",
+   "city_key": "City:Goehner",
+   "crosswalk_place_id": "city_goehner"
+  },
+  {
+   "place_fips": "3119350",
+   "name": "Gordon",
+   "city_key": "City:Gordon",
+   "crosswalk_place_id": "city_gordon"
+  },
+  {
+   "place_fips": "3119385",
+   "name": "Gothenburg",
+   "city_key": "City:Gothenburg",
+   "crosswalk_place_id": "city_gothenburg"
+  },
+  {
+   "place_fips": "3119455",
+   "name": "Grafton",
+   "city_key": "City:Grafton",
+   "crosswalk_place_id": "city_grafton"
+  },
+  {
+   "place_fips": "3119595",
+   "name": "Grand Island",
+   "city_key": "City:Grand Island",
+   "crosswalk_place_id": "city_grand_island"
+  },
+  {
+   "place_fips": "3119910",
+   "name": "Grant",
+   "city_key": "City:Grant",
+   "crosswalk_place_id": "city_grant"
+  },
+  {
+   "place_fips": "3120050",
+   "name": "Greeley Center",
+   "city_key": "City:Greeley Center",
+   "crosswalk_place_id": "city_greeley_center"
+  },
+  {
+   "place_fips": "3120190",
+   "name": "Greenwood",
+   "city_key": "City:Greenwood",
+   "crosswalk_place_id": "city_greenwood"
+  },
+  {
+   "place_fips": "3120225",
+   "name": "Gresham",
+   "city_key": "City:Gresham",
+   "crosswalk_place_id": "city_gresham"
+  },
+  {
+   "place_fips": "3120260",
+   "name": "Gretna",
+   "city_key": "City:Gretna",
+   "crosswalk_place_id": "city_gretna"
+  },
+  {
+   "place_fips": "3120295",
+   "name": "Gross",
+   "city_key": null,
+   "crosswalk_place_id": "city_gross"
+  },
+  {
+   "place_fips": "3120365",
+   "name": "Guide Rock",
+   "city_key": "City:Guide Rock",
+   "crosswalk_place_id": "city_guide_rock"
+  },
+  {
+   "place_fips": "3120435",
+   "name": "Gurley",
+   "city_key": "City:Gurley",
+   "crosswalk_place_id": "city_gurley"
+  },
+  {
+   "place_fips": "3120470",
+   "name": "Hadar",
+   "city_key": "City:Hadar",
+   "crosswalk_place_id": "city_hadar"
+  },
+  {
+   "place_fips": "3120540",
+   "name": "Haigler",
+   "city_key": "City:Haigler",
+   "crosswalk_place_id": "city_haigler"
+  },
+  {
+   "place_fips": "3120610",
+   "name": "Hallam",
+   "city_key": "City:Hallam",
+   "crosswalk_place_id": "city_hallam"
+  },
+  {
+   "place_fips": "3120680",
+   "name": "Halsey",
+   "city_key": null,
+   "crosswalk_place_id": "city_halsey"
+  },
+  {
+   "place_fips": "3120750",
+   "name": "Hamlet",
+   "city_key": "City:Hamlet",
+   "crosswalk_place_id": "city_hamlet"
+  },
+  {
+   "place_fips": "3120785",
+   "name": "Hampton",
+   "city_key": "City:Hampton",
+   "crosswalk_place_id": "city_hampton"
+  },
+  {
+   "place_fips": "3120960",
+   "name": "Harbine",
+   "city_key": "City:Harbine",
+   "crosswalk_place_id": "city_harbine"
+  },
+  {
+   "place_fips": "3120995",
+   "name": "Hardy",
+   "city_key": "City:Hardy",
+   "crosswalk_place_id": "city_hardy"
+  },
+  {
+   "place_fips": "3121030",
+   "name": "Harrisburg",
+   "city_key": "City:Harrisburg",
+   "crosswalk_place_id": "city_harrisburg"
+  },
+  {
+   "place_fips": "3121240",
+   "name": "Harrison",
+   "city_key": "City:Harrison",
+   "crosswalk_place_id": "city_harrison"
+  },
+  {
+   "place_fips": "3121275",
+   "name": "Hartington",
+   "city_key": "City:Hartington",
+   "crosswalk_place_id": "city_hartington"
+  },
+  {
+   "place_fips": "3121345",
+   "name": "Harvard",
+   "city_key": "City:Harvard",
+   "crosswalk_place_id": "city_harvard"
+  },
+  {
+   "place_fips": "3121415",
+   "name": "Hastings",
+   "city_key": "City:Hastings",
+   "crosswalk_place_id": "city_hastings"
+  },
+  {
+   "place_fips": "3121660",
+   "name": "Hayes Center",
+   "city_key": "City:Hayes Center",
+   "crosswalk_place_id": "city_hayes_center"
+  },
+  {
+   "place_fips": "3121730",
+   "name": "Hay Springs",
+   "city_key": "City:Hay Springs",
+   "crosswalk_place_id": "city_hay_springs"
+  },
+  {
+   "place_fips": "3121765",
+   "name": "Hazard",
+   "city_key": "City:Hazard",
+   "crosswalk_place_id": "city_hazard"
+  },
+  {
+   "place_fips": "3121835",
+   "name": "Heartwell",
+   "city_key": "City:Heartwell",
+   "crosswalk_place_id": "city_heartwell"
+  },
+  {
+   "place_fips": "3121905",
+   "name": "Hebron",
+   "city_key": "City:Hebron",
+   "crosswalk_place_id": "city_hebron"
+  },
+  {
+   "place_fips": "3122045",
+   "name": "Hemingford",
+   "city_key": "City:Hemingford",
+   "crosswalk_place_id": "city_hemingford"
+  },
+  {
+   "place_fips": "3122080",
+   "name": "Henderson",
+   "city_key": "City:Henderson",
+   "crosswalk_place_id": "city_henderson"
+  },
+  {
+   "place_fips": "3122115",
+   "name": "Hendley",
+   "city_key": "City:Hendley",
+   "crosswalk_place_id": "city_hendley"
+  },
+  {
+   "place_fips": "3122150",
+   "name": "Henry",
+   "city_key": "City:Henry",
+   "crosswalk_place_id": "city_henry"
+  },
+  {
+   "place_fips": "3122185",
+   "name": "Herman",
+   "city_key": "City:Herman",
+   "crosswalk_place_id": "city_herman"
+  },
+  {
+   "place_fips": "3122290",
+   "name": "Hershey",
+   "city_key": "City:Hershey",
+   "crosswalk_place_id": "city_hershey"
+  },
+  {
+   "place_fips": "3122325",
+   "name": "Hickman",
+   "city_key": "City:Hickman",
+   "crosswalk_place_id": "city_hickman"
+  },
+  {
+   "place_fips": "3122430",
+   "name": "Hildreth",
+   "city_key": "City:Hildreth",
+   "crosswalk_place_id": "city_hildreth"
+  },
+  {
+   "place_fips": "3122605",
+   "name": "Holbrook",
+   "city_key": "City:Holbrook",
+   "crosswalk_place_id": "city_holbrook"
+  },
+  {
+   "place_fips": "3122640",
+   "name": "Holdrege",
+   "city_key": "City:Holdrege",
+   "crosswalk_place_id": "city_holdrege"
+  },
+  {
+   "place_fips": "3122780",
+   "name": "Holmesville",
+   "city_key": "City:Holmesville",
+   "crosswalk_place_id": "city_holmesville"
+  },
+  {
+   "place_fips": "3122815",
+   "name": "Holstein",
+   "city_key": "City:Holstein",
+   "crosswalk_place_id": "city_holstein"
+  },
+  {
+   "place_fips": "3122920",
+   "name": "Homer",
+   "city_key": "City:Homer",
+   "crosswalk_place_id": "city_homer"
+  },
+  {
+   "place_fips": "3123025",
+   "name": "Hooper",
+   "city_key": "City:Hooper",
+   "crosswalk_place_id": "city_hooper"
+  },
+  {
+   "place_fips": "3123200",
+   "name": "Hordville",
+   "city_key": "City:Hordville",
+   "crosswalk_place_id": "city_hordville"
+  },
+  {
+   "place_fips": "3123235",
+   "name": "Hoskins",
+   "city_key": "City:Hoskins",
+   "crosswalk_place_id": "city_hoskins"
+  },
+  {
+   "place_fips": "3123270",
+   "name": "Howard City (Boelus)",
+   "city_key": "City:Howard City (Boelus)",
+   "crosswalk_place_id": "city_howard_city_(boelus)"
+  },
+  {
+   "place_fips": "3123340",
+   "name": "Howells",
+   "city_key": "City:Howells",
+   "crosswalk_place_id": "city_howells"
+  },
+  {
+   "place_fips": "3123375",
+   "name": "Hubbard",
+   "city_key": "City:Hubbard",
+   "crosswalk_place_id": "city_hubbard"
+  },
+  {
+   "place_fips": "3123410",
+   "name": "Hubbell",
+   "city_key": "City:Hubbell",
+   "crosswalk_place_id": "city_hubbell"
+  },
+  {
+   "place_fips": "3123445",
+   "name": "Humboldt",
+   "city_key": "City:Humboldt",
+   "crosswalk_place_id": "city_humboldt"
+  },
+  {
+   "place_fips": "3123480",
+   "name": "Humphrey",
+   "city_key": "City:Humphrey",
+   "crosswalk_place_id": "city_humphrey"
+  },
+  {
+   "place_fips": "3123550",
+   "name": "Huntley",
+   "city_key": "City:Huntley",
+   "crosswalk_place_id": "city_huntley"
+  },
+  {
+   "place_fips": "3123655",
+   "name": "Hyannis",
+   "city_key": "City:Hyannis",
+   "crosswalk_place_id": "city_hyannis"
+  },
+  {
+   "place_fips": "3123690",
+   "name": "Imperial",
+   "city_key": "City:Imperial",
+   "crosswalk_place_id": "city_imperial"
+  },
+  {
+   "place_fips": "3123725",
+   "name": "Inavale",
+   "city_key": "City:Inavale",
+   "crosswalk_place_id": "city_inavale"
+  },
+  {
+   "place_fips": "3123830",
+   "name": "Indianola",
+   "city_key": "City:Indianola",
+   "crosswalk_place_id": "city_indianola"
+  },
+  {
+   "place_fips": "3123970",
+   "name": "Inglewood",
+   "city_key": "City:Inglewood",
+   "crosswalk_place_id": "city_inglewood"
+  },
+  {
+   "place_fips": "3124005",
+   "name": "Inland",
+   "city_key": null,
+   "crosswalk_place_id": "city_inland"
+  },
+  {
+   "place_fips": "3124075",
+   "name": "Inman",
+   "city_key": "City:Inman",
+   "crosswalk_place_id": "city_inman"
+  },
+  {
+   "place_fips": "3124285",
+   "name": "Ithaca",
+   "city_key": "City:Ithaca",
+   "crosswalk_place_id": "city_ithaca"
+  },
+  {
+   "place_fips": "3124355",
+   "name": "Jackson",
+   "city_key": "City:Jackson",
+   "crosswalk_place_id": "city_jackson"
+  },
+  {
+   "place_fips": "3124530",
+   "name": "Jansen",
+   "city_key": "City:Jansen",
+   "crosswalk_place_id": "city_jansen"
+  },
+  {
+   "place_fips": "3124670",
+   "name": "Johnson",
+   "city_key": "City:Johnson",
+   "crosswalk_place_id": "city_johnson"
+  },
+  {
+   "place_fips": "3124740",
+   "name": "Johnstown",
+   "city_key": null,
+   "crosswalk_place_id": "city_johnstown"
+  },
+  {
+   "place_fips": "3124915",
+   "name": "Julian",
+   "city_key": "City:Julian",
+   "crosswalk_place_id": "city_julian"
+  },
+  {
+   "place_fips": "3124950",
+   "name": "Juniata",
+   "city_key": "City:Juniata",
+   "crosswalk_place_id": "city_juniata"
+  },
+  {
+   "place_fips": "3125055",
+   "name": "Kearney",
+   "city_key": "City:Kearney",
+   "crosswalk_place_id": "city_kearney"
+  },
+  {
+   "place_fips": "3125160",
+   "name": "Kenesaw",
+   "city_key": "City:Kenesaw",
+   "crosswalk_place_id": "city_kenesaw"
+  },
+  {
+   "place_fips": "3125230",
+   "name": "Kennard",
+   "city_key": "City:Kennard",
+   "crosswalk_place_id": "city_kennard"
+  },
+  {
+   "place_fips": "3125335",
+   "name": "Keystone",
+   "city_key": "City:Keystone",
+   "crosswalk_place_id": "city_keystone"
+  },
+  {
+   "place_fips": "3125405",
+   "name": "Kilgore",
+   "city_key": "City:Kilgore",
+   "crosswalk_place_id": "city_kilgore"
+  },
+  {
+   "place_fips": "3125475",
+   "name": "Kimball",
+   "city_key": "City:Kimball",
+   "crosswalk_place_id": "city_kimball"
+  },
+  {
+   "place_fips": "3125510",
+   "name": "King Lake",
+   "city_key": "City:King Lake",
+   "crosswalk_place_id": "city_king_lake"
+  },
+  {
+   "place_fips": "3125720",
+   "name": "Kramer",
+   "city_key": null,
+   "crosswalk_place_id": "city_kramer"
+  },
+  {
+   "place_fips": "3126150",
+   "name": "Lakeview",
+   "city_key": "City:Lakeview",
+   "crosswalk_place_id": "city_lakeview"
+  },
+  {
+   "place_fips": "3126156",
+   "name": "Lake Waconda",
+   "city_key": null,
+   "crosswalk_place_id": "city_lake_waconda"
+  },
+  {
+   "place_fips": "3126175",
+   "name": "Lamar",
+   "city_key": null,
+   "crosswalk_place_id": "city_lamar"
+  },
+  {
+   "place_fips": "3126315",
+   "name": "La Platte",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3126350",
+   "name": "Laurel",
+   "city_key": "City:Laurel",
+   "crosswalk_place_id": "city_laurel"
+  },
+  {
+   "place_fips": "3126385",
+   "name": "La Vista",
+   "city_key": "City:La Vista",
+   "crosswalk_place_id": "city_la_vista"
+  },
+  {
+   "place_fips": "3126420",
+   "name": "Lawrence",
+   "city_key": "City:Lawrence",
+   "crosswalk_place_id": "city_lawrence"
+  },
+  {
+   "place_fips": "3126455",
+   "name": "Lebanon",
+   "city_key": "City:Lebanon",
+   "crosswalk_place_id": "city_lebanon"
+  },
+  {
+   "place_fips": "3126560",
+   "name": "Leigh",
+   "city_key": "City:Leigh",
+   "crosswalk_place_id": "city_leigh"
+  },
+  {
+   "place_fips": "3126595",
+   "name": "Lemoyne",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3126630",
+   "name": "Leshara",
+   "city_key": "City:Leshara",
+   "crosswalk_place_id": "city_leshara"
+  },
+  {
+   "place_fips": "3126805",
+   "name": "Lewellen",
+   "city_key": "City:Lewellen",
+   "crosswalk_place_id": "city_lewellen"
+  },
+  {
+   "place_fips": "3126875",
+   "name": "Lewiston",
+   "city_key": "City:Lewiston",
+   "crosswalk_place_id": "city_lewiston"
+  },
+  {
+   "place_fips": "3126910",
+   "name": "Lexington",
+   "city_key": "City:Lexington",
+   "crosswalk_place_id": "city_lexington"
+  },
+  {
+   "place_fips": "3126980",
+   "name": "Liberty",
+   "city_key": "City:Liberty",
+   "crosswalk_place_id": "city_liberty"
+  },
+  {
+   "place_fips": "3128000",
+   "name": "Lincoln",
+   "city_key": "City:Lincoln",
+   "crosswalk_place_id": "city_lincoln"
+  },
+  {
+   "place_fips": "3128105",
+   "name": "Lindsay",
+   "city_key": "City:Lindsay",
+   "crosswalk_place_id": "city_lindsay"
+  },
+  {
+   "place_fips": "3128140",
+   "name": "Lindy",
+   "city_key": null,
+   "crosswalk_place_id": "city_lindy"
+  },
+  {
+   "place_fips": "3128165",
+   "name": "Linoma Beach",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3128245",
+   "name": "Linwood",
+   "city_key": "City:Linwood",
+   "crosswalk_place_id": "city_linwood"
+  },
+  {
+   "place_fips": "3128315",
+   "name": "Lisco",
+   "city_key": "City:Lisco",
+   "crosswalk_place_id": "city_lisco"
+  },
+  {
+   "place_fips": "3128350",
+   "name": "Litchfield",
+   "city_key": "City:Litchfield",
+   "crosswalk_place_id": "city_litchfield"
+  },
+  {
+   "place_fips": "3128420",
+   "name": "Lodgepole",
+   "city_key": "City:Lodgepole",
+   "crosswalk_place_id": "city_lodgepole"
+  },
+  {
+   "place_fips": "3129050",
+   "name": "Long Pine",
+   "city_key": "City:Long Pine",
+   "crosswalk_place_id": "city_long_pine"
+  },
+  {
+   "place_fips": "3129085",
+   "name": "Loomis",
+   "city_key": "City:Loomis",
+   "crosswalk_place_id": "city_loomis"
+  },
+  {
+   "place_fips": "3129120",
+   "name": "Lorenzo",
+   "city_key": null,
+   "crosswalk_place_id": "city_lorenzo"
+  },
+  {
+   "place_fips": "3129155",
+   "name": "Loretto",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3129175",
+   "name": "Lorton",
+   "city_key": "City:Lorton",
+   "crosswalk_place_id": "city_lorton"
+  },
+  {
+   "place_fips": "3129260",
+   "name": "Louisville",
+   "city_key": "City:Louisville",
+   "crosswalk_place_id": "city_louisville"
+  },
+  {
+   "place_fips": "3129470",
+   "name": "Loup City",
+   "city_key": "City:Loup City",
+   "crosswalk_place_id": "city_loup_city"
+  },
+  {
+   "place_fips": "3129645",
+   "name": "Lushton",
+   "city_key": "City:Lushton",
+   "crosswalk_place_id": "city_lushton"
+  },
+  {
+   "place_fips": "3129715",
+   "name": "Lyman",
+   "city_key": "City:Lyman",
+   "crosswalk_place_id": "city_lyman"
+  },
+  {
+   "place_fips": "3129750",
+   "name": "Lynch",
+   "city_key": "City:Lynch",
+   "crosswalk_place_id": "city_lynch"
+  },
+  {
+   "place_fips": "3129855",
+   "name": "Lyons",
+   "city_key": "City:Lyons",
+   "crosswalk_place_id": "city_lyons"
+  },
+  {
+   "place_fips": "3129925",
+   "name": "McCook",
+   "city_key": "City:McCook",
+   "crosswalk_place_id": "city_mccook"
+  },
+  {
+   "place_fips": "3129960",
+   "name": "McCool Junction",
+   "city_key": "City:McCool Junction",
+   "crosswalk_place_id": "city_mccool_junction"
+  },
+  {
+   "place_fips": "3130030",
+   "name": "McGrew",
+   "city_key": "City:McGrew",
+   "crosswalk_place_id": "city_mcgrew"
+  },
+  {
+   "place_fips": "3130065",
+   "name": "McLean",
+   "city_key": "City:McLean",
+   "crosswalk_place_id": "city_mclean"
+  },
+  {
+   "place_fips": "3130170",
+   "name": "Macy",
+   "city_key": "City:Macy",
+   "crosswalk_place_id": "city_macy"
+  },
+  {
+   "place_fips": "3130240",
+   "name": "Madison",
+   "city_key": "City:Madison",
+   "crosswalk_place_id": "city_madison"
+  },
+  {
+   "place_fips": "3130275",
+   "name": "Madrid",
+   "city_key": "City:Madrid",
+   "crosswalk_place_id": "city_madrid"
+  },
+  {
+   "place_fips": "3130310",
+   "name": "Magnet",
+   "city_key": "City:Magnet",
+   "crosswalk_place_id": "city_magnet"
+  },
+  {
+   "place_fips": "3130345",
+   "name": "Malcolm",
+   "city_key": "City:Malcolm",
+   "crosswalk_place_id": "city_malcolm"
+  },
+  {
+   "place_fips": "3130380",
+   "name": "Malmo",
+   "city_key": "City:Malmo",
+   "crosswalk_place_id": "city_malmo"
+  },
+  {
+   "place_fips": "3130415",
+   "name": "Manley",
+   "city_key": "City:Manley",
+   "crosswalk_place_id": "city_manley"
+  },
+  {
+   "place_fips": "3130730",
+   "name": "Marquette",
+   "city_key": "City:Marquette",
+   "crosswalk_place_id": "city_marquette"
+  },
+  {
+   "place_fips": "3130835",
+   "name": "Martell",
+   "city_key": "City:Martell",
+   "crosswalk_place_id": "city_martell"
+  },
+  {
+   "place_fips": "3130905",
+   "name": "Martin",
+   "city_key": "City:Martin",
+   "crosswalk_place_id": "city_martin"
+  },
+  {
+   "place_fips": "3130940",
+   "name": "Martinsburg",
+   "city_key": "City:Martinsburg",
+   "crosswalk_place_id": "city_martinsburg"
+  },
+  {
+   "place_fips": "3131045",
+   "name": "Maskell",
+   "city_key": "City:Maskell",
+   "crosswalk_place_id": "city_maskell"
+  },
+  {
+   "place_fips": "3131115",
+   "name": "Mason City",
+   "city_key": "City:Mason City",
+   "crosswalk_place_id": "city_mason_city"
+  },
+  {
+   "place_fips": "3131150",
+   "name": "Max",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3131220",
+   "name": "Maxwell",
+   "city_key": "City:Maxwell",
+   "crosswalk_place_id": "city_maxwell"
+  },
+  {
+   "place_fips": "3131325",
+   "name": "Maywood",
+   "city_key": "City:Maywood",
+   "crosswalk_place_id": "city_maywood"
+  },
+  {
+   "place_fips": "3131395",
+   "name": "Mead",
+   "city_key": "City:Mead",
+   "crosswalk_place_id": "city_mead"
+  },
+  {
+   "place_fips": "3131465",
+   "name": "Meadow Grove",
+   "city_key": "City:Meadow Grove",
+   "crosswalk_place_id": "city_meadow_grove"
+  },
+  {
+   "place_fips": "3131570",
+   "name": "Melbeta",
+   "city_key": "City:Melbeta",
+   "crosswalk_place_id": "city_melbeta"
+  },
+  {
+   "place_fips": "3131605",
+   "name": "Melia",
+   "city_key": "City:Melia",
+   "crosswalk_place_id": "city_melia"
+  },
+  {
+   "place_fips": "3131640",
+   "name": "Memphis",
+   "city_key": "City:Memphis",
+   "crosswalk_place_id": "city_memphis"
+  },
+  {
+   "place_fips": "3131780",
+   "name": "Merna",
+   "city_key": "City:Merna",
+   "crosswalk_place_id": "city_merna"
+  },
+  {
+   "place_fips": "3131815",
+   "name": "Merriman",
+   "city_key": "City:Merriman",
+   "crosswalk_place_id": "city_merriman"
+  },
+  {
+   "place_fips": "3132060",
+   "name": "Milford",
+   "city_key": "City:Milford",
+   "crosswalk_place_id": "city_milford"
+  },
+  {
+   "place_fips": "3132130",
+   "name": "Miller",
+   "city_key": "City:Miller",
+   "crosswalk_place_id": "city_miller"
+  },
+  {
+   "place_fips": "3132200",
+   "name": "Milligan",
+   "city_key": "City:Milligan",
+   "crosswalk_place_id": "city_milligan"
+  },
+  {
+   "place_fips": "3132305",
+   "name": "Minatare",
+   "city_key": "City:Minatare",
+   "crosswalk_place_id": "city_minatare"
+  },
+  {
+   "place_fips": "3132340",
+   "name": "Minden",
+   "city_key": "City:Minden",
+   "crosswalk_place_id": "city_minden"
+  },
+  {
+   "place_fips": "3132410",
+   "name": "Mitchell",
+   "city_key": "City:Mitchell",
+   "crosswalk_place_id": "city_mitchell"
+  },
+  {
+   "place_fips": "3132550",
+   "name": "Monowi",
+   "city_key": null,
+   "crosswalk_place_id": "city_monowi"
+  },
+  {
+   "place_fips": "3132585",
+   "name": "Monroe",
+   "city_key": "City:Monroe",
+   "crosswalk_place_id": "city_monroe"
+  },
+  {
+   "place_fips": "3132760",
+   "name": "Moorefield",
+   "city_key": "City:Moorefield",
+   "crosswalk_place_id": "city_moorefield"
+  },
+  {
+   "place_fips": "3132830",
+   "name": "Morrill",
+   "city_key": "City:Morrill",
+   "crosswalk_place_id": "city_morrill"
+  },
+  {
+   "place_fips": "3132865",
+   "name": "Morse Bluff",
+   "city_key": "City:Morse Bluff",
+   "crosswalk_place_id": "city_morse_bluff"
+  },
+  {
+   "place_fips": "3133250",
+   "name": "Mullen",
+   "city_key": "City:Mullen",
+   "crosswalk_place_id": "city_mullen"
+  },
+  {
+   "place_fips": "3133320",
+   "name": "Murdock",
+   "city_key": "City:Murdock",
+   "crosswalk_place_id": "city_murdock"
+  },
+  {
+   "place_fips": "3133425",
+   "name": "Murray",
+   "city_key": "City:Murray",
+   "crosswalk_place_id": "city_murray"
+  },
+  {
+   "place_fips": "3133530",
+   "name": "Naper",
+   "city_key": "City:Naper",
+   "crosswalk_place_id": "city_naper"
+  },
+  {
+   "place_fips": "3133565",
+   "name": "Naponee",
+   "city_key": "City:Naponee",
+   "crosswalk_place_id": "city_naponee"
+  },
+  {
+   "place_fips": "3133705",
+   "name": "Nebraska City",
+   "city_key": "City:Nebraska City",
+   "crosswalk_place_id": "city_nebraska_city"
+  },
+  {
+   "place_fips": "3133740",
+   "name": "Nehawka",
+   "city_key": "City:Nehawka",
+   "crosswalk_place_id": "city_nehawka"
+  },
+  {
+   "place_fips": "3133775",
+   "name": "Neligh",
+   "city_key": "City:Neligh",
+   "crosswalk_place_id": "city_neligh"
+  },
+  {
+   "place_fips": "3133880",
+   "name": "Nelson",
+   "city_key": "City:Nelson",
+   "crosswalk_place_id": "city_nelson"
+  },
+  {
+   "place_fips": "3133950",
+   "name": "Nemaha",
+   "city_key": "City:Nemaha",
+   "crosswalk_place_id": "city_nemaha"
+  },
+  {
+   "place_fips": "3133985",
+   "name": "Nenzel",
+   "city_key": null,
+   "crosswalk_place_id": "city_nenzel"
+  },
+  {
+   "place_fips": "3134090",
+   "name": "Newcastle",
+   "city_key": "City:Newcastle",
+   "crosswalk_place_id": "city_newcastle"
+  },
+  {
+   "place_fips": "3134230",
+   "name": "Newman Grove",
+   "city_key": "City:Newman Grove",
+   "crosswalk_place_id": "city_newman_grove"
+  },
+  {
+   "place_fips": "3134265",
+   "name": "Newport",
+   "city_key": "City:Newport",
+   "crosswalk_place_id": "city_newport"
+  },
+  {
+   "place_fips": "3134300",
+   "name": "Nickerson",
+   "city_key": "City:Nickerson",
+   "crosswalk_place_id": "city_nickerson"
+  },
+  {
+   "place_fips": "3134370",
+   "name": "Niobrara",
+   "city_key": "City:Niobrara",
+   "crosswalk_place_id": "city_niobrara"
+  },
+  {
+   "place_fips": "3134545",
+   "name": "Nora",
+   "city_key": null,
+   "crosswalk_place_id": "city_nora"
+  },
+  {
+   "place_fips": "3134615",
+   "name": "Norfolk",
+   "city_key": "City:Norfolk",
+   "crosswalk_place_id": "city_norfolk"
+  },
+  {
+   "place_fips": "3134650",
+   "name": "Norman",
+   "city_key": "City:Norman",
+   "crosswalk_place_id": "city_norman"
+  },
+  {
+   "place_fips": "3134720",
+   "name": "North Bend",
+   "city_key": "City:North Bend",
+   "crosswalk_place_id": "city_north_bend"
+  },
+  {
+   "place_fips": "3134825",
+   "name": "North Loup",
+   "city_key": "City:North Loup",
+   "crosswalk_place_id": "city_north_loup"
+  },
+  {
+   "place_fips": "3135000",
+   "name": "North Platte",
+   "city_key": "City:North Platte",
+   "crosswalk_place_id": "city_north_platte"
+  },
+  {
+   "place_fips": "3135245",
+   "name": "Oak",
+   "city_key": "City:Oak",
+   "crosswalk_place_id": "city_oak"
+  },
+  {
+   "place_fips": "3135385",
+   "name": "Oakdale",
+   "city_key": "City:Oakdale",
+   "crosswalk_place_id": "city_oakdale"
+  },
+  {
+   "place_fips": "3135490",
+   "name": "Oakland",
+   "city_key": "City:Oakland",
+   "crosswalk_place_id": "city_oakland"
+  },
+  {
+   "place_fips": "3135560",
+   "name": "Obert",
+   "city_key": null,
+   "crosswalk_place_id": "city_obert"
+  },
+  {
+   "place_fips": "3135665",
+   "name": "Oconto",
+   "city_key": "City:Oconto",
+   "crosswalk_place_id": "city_oconto"
+  },
+  {
+   "place_fips": "3135700",
+   "name": "Octavia",
+   "city_key": "City:Octavia",
+   "crosswalk_place_id": "city_octavia"
+  },
+  {
+   "place_fips": "3135735",
+   "name": "Odell",
+   "city_key": "City:Odell",
+   "crosswalk_place_id": "city_odell"
+  },
+  {
+   "place_fips": "3135770",
+   "name": "Odessa",
+   "city_key": "City:Odessa",
+   "crosswalk_place_id": "city_odessa"
+  },
+  {
+   "place_fips": "3135875",
+   "name": "Offutt AFB",
+   "city_key": "City:Offutt AFB",
+   "crosswalk_place_id": "city_offutt_afb"
+  },
+  {
+   "place_fips": "3135980",
+   "name": "Ogallala",
+   "city_key": "City:Ogallala",
+   "crosswalk_place_id": "city_ogallala"
+  },
+  {
+   "place_fips": "3136015",
+   "name": "Ohiowa",
+   "city_key": "City:Ohiowa",
+   "crosswalk_place_id": "city_ohiowa"
+  },
+  {
+   "place_fips": "3137000",
+   "name": "Omaha",
+   "city_key": "City:Omaha",
+   "crosswalk_place_id": "city_omaha"
+  },
+  {
+   "place_fips": "3137105",
+   "name": "O'Neill",
+   "city_key": "City:O'Neill",
+   "crosswalk_place_id": "city_o'neill"
+  },
+  {
+   "place_fips": "3137140",
+   "name": "Ong",
+   "city_key": "City:Ong",
+   "crosswalk_place_id": "city_ong"
+  },
+  {
+   "place_fips": "3137210",
+   "name": "Orchard",
+   "city_key": "City:Orchard",
+   "crosswalk_place_id": "city_orchard"
+  },
+  {
+   "place_fips": "3137280",
+   "name": "Ord",
+   "city_key": "City:Ord",
+   "crosswalk_place_id": "city_ord"
+  },
+  {
+   "place_fips": "3137420",
+   "name": "Orleans",
+   "city_key": "City:Orleans",
+   "crosswalk_place_id": "city_orleans"
+  },
+  {
+   "place_fips": "3137525",
+   "name": "Osceola",
+   "city_key": "City:Osceola",
+   "crosswalk_place_id": "city_osceola"
+  },
+  {
+   "place_fips": "3137560",
+   "name": "Oshkosh",
+   "city_key": "City:Oshkosh",
+   "crosswalk_place_id": "city_oshkosh"
+  },
+  {
+   "place_fips": "3137595",
+   "name": "Osmond",
+   "city_key": "City:Osmond",
+   "crosswalk_place_id": "city_osmond"
+  },
+  {
+   "place_fips": "3137630",
+   "name": "Otoe",
+   "city_key": "City:Otoe",
+   "crosswalk_place_id": "city_otoe"
+  },
+  {
+   "place_fips": "3137735",
+   "name": "Overland",
+   "city_key": "City:Overland",
+   "crosswalk_place_id": "city_overland"
+  },
+  {
+   "place_fips": "3137770",
+   "name": "Overton",
+   "city_key": "City:Overton",
+   "crosswalk_place_id": "city_overton"
+  },
+  {
+   "place_fips": "3137910",
+   "name": "Oxford",
+   "city_key": "City:Oxford",
+   "crosswalk_place_id": "city_oxford"
+  },
+  {
+   "place_fips": "3138085",
+   "name": "Page",
+   "city_key": "City:Page",
+   "crosswalk_place_id": "city_page"
+  },
+  {
+   "place_fips": "3138130",
+   "name": "Palisade",
+   "city_key": "City:Palisade",
+   "crosswalk_place_id": "city_palisade"
+  },
+  {
+   "place_fips": "3138160",
+   "name": "Palmer",
+   "city_key": "City:Palmer",
+   "crosswalk_place_id": "city_palmer"
+  },
+  {
+   "place_fips": "3138190",
+   "name": "Palmyra",
+   "city_key": "City:Palmyra",
+   "crosswalk_place_id": "city_palmyra"
+  },
+  {
+   "place_fips": "3138225",
+   "name": "Panama",
+   "city_key": "City:Panama",
+   "crosswalk_place_id": "city_panama"
+  },
+  {
+   "place_fips": "3138295",
+   "name": "Papillion",
+   "city_key": "City:Papillion",
+   "crosswalk_place_id": "city_papillion"
+  },
+  {
+   "place_fips": "3138365",
+   "name": "Parks",
+   "city_key": null,
+   "crosswalk_place_id": "city_parks"
+  },
+  {
+   "place_fips": "3138575",
+   "name": "Pawnee City",
+   "city_key": "City:Pawnee City",
+   "crosswalk_place_id": "city_pawnee_city"
+  },
+  {
+   "place_fips": "3138610",
+   "name": "Paxton",
+   "city_key": "City:Paxton",
+   "crosswalk_place_id": "city_paxton"
+  },
+  {
+   "place_fips": "3138750",
+   "name": "Pender",
+   "city_key": "City:Pender",
+   "crosswalk_place_id": "city_pender"
+  },
+  {
+   "place_fips": "3138960",
+   "name": "Peru",
+   "city_key": "City:Peru",
+   "crosswalk_place_id": "city_peru"
+  },
+  {
+   "place_fips": "3138995",
+   "name": "Petersburg",
+   "city_key": "City:Petersburg",
+   "crosswalk_place_id": "city_petersburg"
+  },
+  {
+   "place_fips": "3139030",
+   "name": "Phillips",
+   "city_key": "City:Phillips",
+   "crosswalk_place_id": "city_phillips"
+  },
+  {
+   "place_fips": "3139065",
+   "name": "Pickrell",
+   "city_key": "City:Pickrell",
+   "crosswalk_place_id": "city_pickrell"
+  },
+  {
+   "place_fips": "3139100",
+   "name": "Pierce",
+   "city_key": "City:Pierce",
+   "crosswalk_place_id": "city_pierce"
+  },
+  {
+   "place_fips": "3139135",
+   "name": "Pilger",
+   "city_key": "City:Pilger",
+   "crosswalk_place_id": "city_pilger"
+  },
+  {
+   "place_fips": "3139170",
+   "name": "Plainview",
+   "city_key": "City:Plainview",
+   "crosswalk_place_id": "city_plainview"
+  },
+  {
+   "place_fips": "3139310",
+   "name": "Platte Center",
+   "city_key": "City:Platte Center",
+   "crosswalk_place_id": "city_platte_center"
+  },
+  {
+   "place_fips": "3139345",
+   "name": "Plattsmouth",
+   "city_key": "City:Plattsmouth",
+   "crosswalk_place_id": "city_plattsmouth"
+  },
+  {
+   "place_fips": "3139380",
+   "name": "Pleasant Dale",
+   "city_key": "City:Pleasant Dale",
+   "crosswalk_place_id": "city_pleasant_dale"
+  },
+  {
+   "place_fips": "3139450",
+   "name": "Pleasanton",
+   "city_key": "City:Pleasanton",
+   "crosswalk_place_id": "city_pleasanton"
+  },
+  {
+   "place_fips": "3139590",
+   "name": "Plymouth",
+   "city_key": "City:Plymouth",
+   "crosswalk_place_id": "city_plymouth"
+  },
+  {
+   "place_fips": "3139660",
+   "name": "Polk",
+   "city_key": "City:Polk",
+   "crosswalk_place_id": "city_polk"
+  },
+  {
+   "place_fips": "3139695",
+   "name": "Ponca",
+   "city_key": "City:Ponca",
+   "crosswalk_place_id": "city_ponca"
+  },
+  {
+   "place_fips": "3139835",
+   "name": "Poole",
+   "city_key": null,
+   "crosswalk_place_id": "city_poole"
+  },
+  {
+   "place_fips": "3139870",
+   "name": "Potter",
+   "city_key": "City:Potter",
+   "crosswalk_place_id": "city_potter"
+  },
+  {
+   "place_fips": "3139975",
+   "name": "Prague",
+   "city_key": "City:Prague",
+   "crosswalk_place_id": "city_prague"
+  },
+  {
+   "place_fips": "3140255",
+   "name": "Prairie Home",
+   "city_key": null,
+   "crosswalk_place_id": "city_prairie_home"
+  },
+  {
+   "place_fips": "3140325",
+   "name": "Preston",
+   "city_key": null,
+   "crosswalk_place_id": "city_preston"
+  },
+  {
+   "place_fips": "3140360",
+   "name": "Primrose",
+   "city_key": "City:Primrose",
+   "crosswalk_place_id": "city_primrose"
+  },
+  {
+   "place_fips": "3140395",
+   "name": "Princeton",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3140430",
+   "name": "Prosser",
+   "city_key": "City:Prosser",
+   "crosswalk_place_id": "city_prosser"
+  },
+  {
+   "place_fips": "3140535",
+   "name": "Raeville",
+   "city_key": null,
+   "crosswalk_place_id": "city_raeville"
+  },
+  {
+   "place_fips": "3140570",
+   "name": "Ragan",
+   "city_key": null,
+   "crosswalk_place_id": "city_ragan"
+  },
+  {
+   "place_fips": "3140605",
+   "name": "Ralston",
+   "city_key": "City:Ralston",
+   "crosswalk_place_id": "city_ralston"
+  },
+  {
+   "place_fips": "3140675",
+   "name": "Randolph",
+   "city_key": "City:Randolph",
+   "crosswalk_place_id": "city_randolph"
+  },
+  {
+   "place_fips": "3140710",
+   "name": "Ravenna",
+   "city_key": "City:Ravenna",
+   "crosswalk_place_id": "city_ravenna"
+  },
+  {
+   "place_fips": "3140780",
+   "name": "Raymond",
+   "city_key": "City:Raymond",
+   "crosswalk_place_id": "city_raymond"
+  },
+  {
+   "place_fips": "3140920",
+   "name": "Red Cloud",
+   "city_key": "City:Red Cloud",
+   "crosswalk_place_id": "city_red_cloud"
+  },
+  {
+   "place_fips": "3141130",
+   "name": "Republican City",
+   "city_key": "City:Republican City",
+   "crosswalk_place_id": "city_republican_city"
+  },
+  {
+   "place_fips": "3141235",
+   "name": "Reynolds",
+   "city_key": "City:Reynolds",
+   "crosswalk_place_id": "city_reynolds"
+  },
+  {
+   "place_fips": "3141340",
+   "name": "Richfield",
+   "city_key": null,
+   "crosswalk_place_id": "city_richfield"
+  },
+  {
+   "place_fips": "3141375",
+   "name": "Richland",
+   "city_key": "City:Richland",
+   "crosswalk_place_id": "city_richland"
+  },
+  {
+   "place_fips": "3141480",
+   "name": "Rising City",
+   "city_key": "City:Rising City",
+   "crosswalk_place_id": "city_rising_city"
+  },
+  {
+   "place_fips": "3141515",
+   "name": "Riverdale",
+   "city_key": "City:Riverdale",
+   "crosswalk_place_id": "city_riverdale"
+  },
+  {
+   "place_fips": "3141760",
+   "name": "Riverton",
+   "city_key": "City:Riverton",
+   "crosswalk_place_id": "city_riverton"
+  },
+  {
+   "place_fips": "3141830",
+   "name": "Roca",
+   "city_key": "City:Roca",
+   "crosswalk_place_id": "city_roca"
+  },
+  {
+   "place_fips": "3142075",
+   "name": "Rockville",
+   "city_key": "City:Rockville",
+   "crosswalk_place_id": "city_rockville"
+  },
+  {
+   "place_fips": "3142145",
+   "name": "Rogers",
+   "city_key": "City:Rogers",
+   "crosswalk_place_id": "city_rogers"
+  },
+  {
+   "place_fips": "3142250",
+   "name": "Rosalie",
+   "city_key": "City:Rosalie",
+   "crosswalk_place_id": "city_rosalie"
+  },
+  {
+   "place_fips": "3142285",
+   "name": "Roscoe",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3142355",
+   "name": "Roseland",
+   "city_key": "City:Roseland",
+   "crosswalk_place_id": "city_roseland"
+  },
+  {
+   "place_fips": "3142495",
+   "name": "Royal",
+   "city_key": "City:Royal",
+   "crosswalk_place_id": "city_royal"
+  },
+  {
+   "place_fips": "3142670",
+   "name": "Rulo",
+   "city_key": "City:Rulo",
+   "crosswalk_place_id": "city_rulo"
+  },
+  {
+   "place_fips": "3142775",
+   "name": "Rushville",
+   "city_key": "City:Rushville",
+   "crosswalk_place_id": "city_rushville"
+  },
+  {
+   "place_fips": "3142810",
+   "name": "Ruskin",
+   "city_key": "City:Ruskin",
+   "crosswalk_place_id": "city_ruskin"
+  },
+  {
+   "place_fips": "3143055",
+   "name": "St. Edward",
+   "city_key": "City:St. Edward",
+   "crosswalk_place_id": "city_st._edward"
+  },
+  {
+   "place_fips": "3143090",
+   "name": "St. Helena",
+   "city_key": "City:St. Helena",
+   "crosswalk_place_id": "city_st._helena"
+  },
+  {
+   "place_fips": "3143160",
+   "name": "St. Libory",
+   "city_key": "City:St. Libory",
+   "crosswalk_place_id": "city_st._libory"
+  },
+  {
+   "place_fips": "3143265",
+   "name": "St. Paul",
+   "city_key": "City:St. Paul",
+   "crosswalk_place_id": "city_st._paul"
+  },
+  {
+   "place_fips": "3143370",
+   "name": "Salem",
+   "city_key": "City:Salem",
+   "crosswalk_place_id": "city_salem"
+  },
+  {
+   "place_fips": "3143475",
+   "name": "Santee",
+   "city_key": "City:Santee",
+   "crosswalk_place_id": "city_santee"
+  },
+  {
+   "place_fips": "3143650",
+   "name": "Sarben",
+   "city_key": null,
+   "crosswalk_place_id": "city_sarben"
+  },
+  {
+   "place_fips": "3143685",
+   "name": "Sargent",
+   "city_key": "City:Sargent",
+   "crosswalk_place_id": "city_sargent"
+  },
+  {
+   "place_fips": "3143755",
+   "name": "Saronville",
+   "city_key": "City:Saronville",
+   "crosswalk_place_id": "city_saronville"
+  },
+  {
+   "place_fips": "3144035",
+   "name": "Schuyler",
+   "city_key": "City:Schuyler",
+   "crosswalk_place_id": "city_schuyler"
+  },
+  {
+   "place_fips": "3144070",
+   "name": "Scotia",
+   "city_key": "City:Scotia",
+   "crosswalk_place_id": "city_scotia"
+  },
+  {
+   "place_fips": "3144245",
+   "name": "Scottsbluff",
+   "city_key": "City:Scottsbluff",
+   "crosswalk_place_id": "city_scottsbluff"
+  },
+  {
+   "place_fips": "3144280",
+   "name": "Scribner",
+   "city_key": "City:Scribner",
+   "crosswalk_place_id": "city_scribner"
+  },
+  {
+   "place_fips": "3144385",
+   "name": "Seneca",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3144420",
+   "name": "Seward",
+   "city_key": "City:Seward",
+   "crosswalk_place_id": "city_seward"
+  },
+  {
+   "place_fips": "3144595",
+   "name": "Shelby",
+   "city_key": "City:Shelby",
+   "crosswalk_place_id": "city_shelby"
+  },
+  {
+   "place_fips": "3144700",
+   "name": "Shelton",
+   "city_key": "City:Shelton",
+   "crosswalk_place_id": "city_shelton"
+  },
+  {
+   "place_fips": "3145085",
+   "name": "Shickley",
+   "city_key": "City:Shickley",
+   "crosswalk_place_id": "city_shickley"
+  },
+  {
+   "place_fips": "3145190",
+   "name": "Sholes",
+   "city_key": null,
+   "crosswalk_place_id": "city_sholes"
+  },
+  {
+   "place_fips": "3145225",
+   "name": "Shubert",
+   "city_key": "City:Shubert",
+   "crosswalk_place_id": "city_shubert"
+  },
+  {
+   "place_fips": "3145295",
+   "name": "Sidney",
+   "city_key": "City:Sidney",
+   "crosswalk_place_id": "city_sidney"
+  },
+  {
+   "place_fips": "3145400",
+   "name": "Silver Creek",
+   "city_key": "City:Silver Creek",
+   "crosswalk_place_id": "city_silver_creek"
+  },
+  {
+   "place_fips": "3145575",
+   "name": "Smithfield",
+   "city_key": "City:Smithfield",
+   "crosswalk_place_id": "city_smithfield"
+  },
+  {
+   "place_fips": "3145610",
+   "name": "Snyder",
+   "city_key": "City:Snyder",
+   "crosswalk_place_id": "city_snyder"
+  },
+  {
+   "place_fips": "3145680",
+   "name": "South Bend",
+   "city_key": "City:South Bend",
+   "crosswalk_place_id": "city_south_bend"
+  },
+  {
+   "place_fips": "3146030",
+   "name": "South Sioux City",
+   "city_key": "City:South Sioux City",
+   "crosswalk_place_id": "city_south_sioux_city"
+  },
+  {
+   "place_fips": "3146135",
+   "name": "Spalding",
+   "city_key": "City:Spalding",
+   "crosswalk_place_id": "city_spalding"
+  },
+  {
+   "place_fips": "3146275",
+   "name": "Spencer",
+   "city_key": "City:Spencer",
+   "crosswalk_place_id": "city_spencer"
+  },
+  {
+   "place_fips": "3146380",
+   "name": "Sprague",
+   "city_key": "City:Sprague",
+   "crosswalk_place_id": "city_sprague"
+  },
+  {
+   "place_fips": "3146520",
+   "name": "Springfield",
+   "city_key": "City:Springfield",
+   "crosswalk_place_id": "city_springfield"
+  },
+  {
+   "place_fips": "3146625",
+   "name": "Springview",
+   "city_key": "City:Springview",
+   "crosswalk_place_id": "city_springview"
+  },
+  {
+   "place_fips": "3146695",
+   "name": "Stamford",
+   "city_key": "City:Stamford",
+   "crosswalk_place_id": "city_stamford"
+  },
+  {
+   "place_fips": "3146800",
+   "name": "Stanton",
+   "city_key": "City:Stanton",
+   "crosswalk_place_id": "city_stanton"
+  },
+  {
+   "place_fips": "3146835",
+   "name": "Staplehurst",
+   "city_key": "City:Staplehurst",
+   "crosswalk_place_id": "city_staplehurst"
+  },
+  {
+   "place_fips": "3146870",
+   "name": "Stapleton",
+   "city_key": "City:Stapleton",
+   "crosswalk_place_id": "city_stapleton"
+  },
+  {
+   "place_fips": "3147010",
+   "name": "Steele City",
+   "city_key": "City:Steele City",
+   "crosswalk_place_id": "city_steele_city"
+  },
+  {
+   "place_fips": "3147080",
+   "name": "Steinauer",
+   "city_key": "City:Steinauer",
+   "crosswalk_place_id": "city_steinauer"
+  },
+  {
+   "place_fips": "3147115",
+   "name": "Stella",
+   "city_key": "City:Stella",
+   "crosswalk_place_id": "city_stella"
+  },
+  {
+   "place_fips": "3147150",
+   "name": "Sterling",
+   "city_key": "City:Sterling",
+   "crosswalk_place_id": "city_sterling"
+  },
+  {
+   "place_fips": "3147220",
+   "name": "Stockham",
+   "city_key": null,
+   "crosswalk_place_id": "city_stockham"
+  },
+  {
+   "place_fips": "3147290",
+   "name": "Stockville",
+   "city_key": null,
+   "crosswalk_place_id": "city_stockville"
+  },
+  {
+   "place_fips": "3147360",
+   "name": "Strang",
+   "city_key": null,
+   "crosswalk_place_id": "city_strang"
+  },
+  {
+   "place_fips": "3147395",
+   "name": "Stratton",
+   "city_key": "City:Stratton",
+   "crosswalk_place_id": "city_stratton"
+  },
+  {
+   "place_fips": "3147465",
+   "name": "Stromsburg",
+   "city_key": "City:Stromsburg",
+   "crosswalk_place_id": "city_stromsburg"
+  },
+  {
+   "place_fips": "3147500",
+   "name": "Stuart",
+   "city_key": "City:Stuart",
+   "crosswalk_place_id": "city_stuart"
+  },
+  {
+   "place_fips": "3147675",
+   "name": "Sumner",
+   "city_key": "City:Sumner",
+   "crosswalk_place_id": "city_sumner"
+  },
+  {
+   "place_fips": "3147745",
+   "name": "Sunol",
+   "city_key": null,
+   "crosswalk_place_id": null
+  },
+  {
+   "place_fips": "3147815",
+   "name": "Superior",
+   "city_key": "City:Superior",
+   "crosswalk_place_id": "city_superior"
+  },
+  {
+   "place_fips": "3147850",
+   "name": "Surprise",
+   "city_key": "City:Surprise",
+   "crosswalk_place_id": "city_surprise"
+  },
+  {
+   "place_fips": "3147920",
+   "name": "Sutherland",
+   "city_key": "City:Sutherland",
+   "crosswalk_place_id": "city_sutherland"
+  },
+  {
+   "place_fips": "3147955",
+   "name": "Sutton",
+   "city_key": "City:Sutton",
+   "crosswalk_place_id": "city_sutton"
+  },
+  {
+   "place_fips": "3148060",
+   "name": "Swanton",
+   "city_key": "City:Swanton",
+   "crosswalk_place_id": "city_swanton"
+  },
+  {
+   "place_fips": "3148235",
+   "name": "Syracuse",
+   "city_key": "City:Syracuse",
+   "crosswalk_place_id": "city_syracuse"
+  },
+  {
+   "place_fips": "3148270",
+   "name": "Table Rock",
+   "city_key": "City:Table Rock",
+   "crosswalk_place_id": "city_table_rock"
+  },
+  {
+   "place_fips": "3148305",
+   "name": "Talmage",
+   "city_key": "City:Talmage",
+   "crosswalk_place_id": "city_talmage"
+  },
+  {
+   "place_fips": "3148340",
+   "name": "Tamora",
+   "city_key": null,
+   "crosswalk_place_id": "city_tamora"
+  },
+  {
+   "place_fips": "3148410",
+   "name": "Tarnov",
+   "city_key": null,
+   "crosswalk_place_id": "city_tarnov"
+  },
+  {
+   "place_fips": "3148445",
+   "name": "Taylor",
+   "city_key": "City:Taylor",
+   "crosswalk_place_id": "city_taylor"
+  },
+  {
+   "place_fips": "3148480",
+   "name": "Tecumseh",
+   "city_key": "City:Tecumseh",
+   "crosswalk_place_id": "city_tecumseh"
+  },
+  {
+   "place_fips": "3148515",
+   "name": "Tekamah",
+   "city_key": "City:Tekamah",
+   "crosswalk_place_id": "city_tekamah"
+  },
+  {
+   "place_fips": "3148585",
+   "name": "Terrytown",
+   "city_key": "City:Terrytown",
+   "crosswalk_place_id": "city_terrytown"
+  },
+  {
+   "place_fips": "3148690",
+   "name": "Thayer",
+   "city_key": "City:Thayer",
+   "crosswalk_place_id": "city_thayer"
+  },
+  {
+   "place_fips": "3148760",
+   "name": "Thedford",
+   "city_key": "City:Thedford",
+   "crosswalk_place_id": "city_thedford"
+  },
+  {
+   "place_fips": "3148900",
+   "name": "Thurston",
+   "city_key": "City:Thurston",
+   "crosswalk_place_id": "city_thurston"
+  },
+  {
+   "place_fips": "3148935",
+   "name": "Tilden",
+   "city_key": "City:Tilden",
+   "crosswalk_place_id": "city_tilden"
+  },
+  {
+   "place_fips": "3149005",
+   "name": "Tobias",
+   "city_key": "City:Tobias",
+   "crosswalk_place_id": "city_tobias"
+  },
+  {
+   "place_fips": "3149145",
+   "name": "Trenton",
+   "city_key": "City:Trenton",
+   "crosswalk_place_id": "city_trenton"
+  },
+  {
+   "place_fips": "3149285",
+   "name": "Trumbull",
+   "city_key": "City:Trumbull",
+   "crosswalk_place_id": "city_trumbull"
+  },
+  {
+   "place_fips": "3149320",
+   "name": "Tryon",
+   "city_key": "City:Tryon",
+   "crosswalk_place_id": "city_tryon"
+  },
+  {
+   "place_fips": "3149425",
+   "name": "Uehling",
+   "city_key": "City:Uehling",
+   "crosswalk_place_id": "city_uehling"
+  },
+  {
+   "place_fips": "3149460",
+   "name": "Ulysses",
+   "city_key": "City:Ulysses",
+   "crosswalk_place_id": "city_ulysses"
+  },
+  {
+   "place_fips": "3149530",
+   "name": "Unadilla",
+   "city_key": "City:Unadilla",
+   "crosswalk_place_id": "city_unadilla"
+  },
+  {
+   "place_fips": "3149635",
+   "name": "Union",
+   "city_key": "City:Union",
+   "crosswalk_place_id": "city_union"
+  },
+  {
+   "place_fips": "3149880",
+   "name": "Upland",
+   "city_key": "City:Upland",
+   "crosswalk_place_id": "city_upland"
+  },
+  {
+   "place_fips": "3149915",
+   "name": "Utica",
+   "city_key": "City:Utica",
+   "crosswalk_place_id": "city_utica"
+  },
+  {
+   "place_fips": "3149950",
+   "name": "Valentine",
+   "city_key": "City:Valentine",
+   "crosswalk_place_id": "city_valentine"
+  },
+  {
+   "place_fips": "3150020",
+   "name": "Valley",
+   "city_key": "City:Valley",
+   "crosswalk_place_id": "city_valley"
+  },
+  {
+   "place_fips": "3150125",
+   "name": "Valparaiso",
+   "city_key": "City:Valparaiso",
+   "crosswalk_place_id": "city_valparaiso"
+  },
+  {
+   "place_fips": "3150230",
+   "name": "Venango",
+   "city_key": "City:Venango",
+   "crosswalk_place_id": "city_venango"
+  },
+  {
+   "place_fips": "3150265",
+   "name": "Venice",
+   "city_key": "City:Venice",
+   "crosswalk_place_id": "city_venice"
+  },
+  {
+   "place_fips": "3150335",
+   "name": "Verdel",
+   "city_key": "City:Verdel",
+   "crosswalk_place_id": "city_verdel"
+  },
+  {
+   "place_fips": "3150370",
+   "name": "Verdigre",
+   "city_key": "City:Verdigre",
+   "crosswalk_place_id": "city_verdigre"
+  },
+  {
+   "place_fips": "3150510",
+   "name": "Verdon",
+   "city_key": "City:Verdon",
+   "crosswalk_place_id": "city_verdon"
+  },
+  {
+   "place_fips": "3150790",
+   "name": "Virginia",
+   "city_key": "City:Virginia",
+   "crosswalk_place_id": "city_virginia"
+  },
+  {
+   "place_fips": "3150895",
+   "name": "Waco",
+   "city_key": "City:Waco",
+   "crosswalk_place_id": "city_waco"
+  },
+  {
+   "place_fips": "3150965",
+   "name": "Wahoo",
+   "city_key": "City:Wahoo",
+   "crosswalk_place_id": "city_wahoo"
+  },
+  {
+   "place_fips": "3151070",
+   "name": "Wakefield",
+   "city_key": "City:Wakefield",
+   "crosswalk_place_id": "city_wakefield"
+  },
+  {
+   "place_fips": "3151175",
+   "name": "Wallace",
+   "city_key": "City:Wallace",
+   "crosswalk_place_id": "city_wallace"
+  },
+  {
+   "place_fips": "3151245",
+   "name": "Walthill",
+   "city_key": "City:Walthill",
+   "crosswalk_place_id": "city_walthill"
+  },
+  {
+   "place_fips": "3151280",
+   "name": "Walton",
+   "city_key": "City:Walton",
+   "crosswalk_place_id": "city_walton"
+  },
+  {
+   "place_fips": "3151350",
+   "name": "Wann",
+   "city_key": "City:Wann",
+   "crosswalk_place_id": "city_wann"
+  },
+  {
+   "place_fips": "3151595",
+   "name": "Washington",
+   "city_key": "City:Washington",
+   "crosswalk_place_id": "city_washington"
+  },
+  {
+   "place_fips": "3151630",
+   "name": "Waterbury",
+   "city_key": "City:Waterbury",
+   "crosswalk_place_id": "city_waterbury"
+  },
+  {
+   "place_fips": "3151665",
+   "name": "Waterloo",
+   "city_key": "City:Waterloo",
+   "crosswalk_place_id": "city_waterloo"
+  },
+  {
+   "place_fips": "3151700",
+   "name": "Wauneta",
+   "city_key": "City:Wauneta",
+   "crosswalk_place_id": "city_wauneta"
+  },
+  {
+   "place_fips": "3151735",
+   "name": "Wausa",
+   "city_key": "City:Wausa",
+   "crosswalk_place_id": "city_wausa"
+  },
+  {
+   "place_fips": "3151770",
+   "name": "Waverly",
+   "city_key": "City:Waverly",
+   "crosswalk_place_id": "city_waverly"
+  },
+  {
+   "place_fips": "3151840",
+   "name": "Wayne",
+   "city_key": "City:Wayne",
+   "crosswalk_place_id": "city_wayne"
+  },
+  {
+   "place_fips": "3152015",
+   "name": "Weeping Water",
+   "city_key": "City:Weeping Water",
+   "crosswalk_place_id": "city_weeping_water"
+  },
+  {
+   "place_fips": "3152085",
+   "name": "Wellfleet",
+   "city_key": "City:Wellfleet",
+   "crosswalk_place_id": "city_wellfleet"
+  },
+  {
+   "place_fips": "3152295",
+   "name": "Western",
+   "city_key": "City:Western",
+   "crosswalk_place_id": "city_western"
+  },
+  {
+   "place_fips": "3152330",
+   "name": "Westerville",
+   "city_key": null,
+   "crosswalk_place_id": "city_westerville"
+  },
+  {
+   "place_fips": "3152540",
+   "name": "Weston",
+   "city_key": "City:Weston",
+   "crosswalk_place_id": "city_weston"
+  },
+  {
+   "place_fips": "3152575",
+   "name": "West Point",
+   "city_key": "City:West Point",
+   "crosswalk_place_id": "city_west_point"
+  },
+  {
+   "place_fips": "3152855",
+   "name": "White Clay",
+   "city_key": null,
+   "crosswalk_place_id": "city_white_clay"
+  },
+  {
+   "place_fips": "3152925",
+   "name": "Whitney",
+   "city_key": "City:Whitney",
+   "crosswalk_place_id": "city_whitney"
+  },
+  {
+   "place_fips": "3152960",
+   "name": "Wilber",
+   "city_key": "City:Wilber",
+   "crosswalk_place_id": "city_wilber"
+  },
+  {
+   "place_fips": "3152995",
+   "name": "Wilcox",
+   "city_key": "City:Wilcox",
+   "crosswalk_place_id": "city_wilcox"
+  },
+  {
+   "place_fips": "3153205",
+   "name": "Willow Island",
+   "city_key": null,
+   "crosswalk_place_id": "city_willow_island"
+  },
+  {
+   "place_fips": "3153240",
+   "name": "Wilsonville",
+   "city_key": "City:Wilsonville",
+   "crosswalk_place_id": "city_wilsonville"
+  },
+  {
+   "place_fips": "3153275",
+   "name": "Winnebago",
+   "city_key": "City:Winnebago",
+   "crosswalk_place_id": "city_winnebago"
+  },
+  {
+   "place_fips": "3153345",
+   "name": "Winnetoon",
+   "city_key": "City:Winnetoon",
+   "crosswalk_place_id": "city_winnetoon"
+  },
+  {
+   "place_fips": "3153380",
+   "name": "Winside",
+   "city_key": "City:Winside",
+   "crosswalk_place_id": "city_winside"
+  },
+  {
+   "place_fips": "3153415",
+   "name": "Winslow",
+   "city_key": "City:Winslow",
+   "crosswalk_place_id": "city_winslow"
+  },
+  {
+   "place_fips": "3153450",
+   "name": "Wisner",
+   "city_key": "City:Wisner",
+   "crosswalk_place_id": "city_wisner"
+  },
+  {
+   "place_fips": "3153520",
+   "name": "Wolbach",
+   "city_key": "City:Wolbach",
+   "crosswalk_place_id": "city_wolbach"
+  },
+  {
+   "place_fips": "3153555",
+   "name": "Wood Lake",
+   "city_key": null,
+   "crosswalk_place_id": "city_wood_lake"
+  },
+  {
+   "place_fips": "3153575",
+   "name": "Woodland Hills",
+   "city_key": "City:Woodland Hills",
+   "crosswalk_place_id": "city_woodland_hills"
+  },
+  {
+   "place_fips": "3153580",
+   "name": "Woodland Park",
+   "city_key": "City:Woodland Park",
+   "crosswalk_place_id": "city_woodland_park"
+  },
+  {
+   "place_fips": "3153660",
+   "name": "Wood River",
+   "city_key": "City:Wood River",
+   "crosswalk_place_id": "city_wood_river"
+  },
+  {
+   "place_fips": "3153835",
+   "name": "Wymore",
+   "city_key": "City:Wymore",
+   "crosswalk_place_id": "city_wymore"
+  },
+  {
+   "place_fips": "3153905",
+   "name": "Wynot",
+   "city_key": "City:Wynot",
+   "crosswalk_place_id": "city_wynot"
+  },
+  {
+   "place_fips": "3154020",
+   "name": "Yankee Hill",
+   "city_key": "City:Yankee Hill",
+   "crosswalk_place_id": "city_yankee_hill"
+  },
+  {
+   "place_fips": "3154045",
+   "name": "York",
+   "city_key": "City:York",
+   "crosswalk_place_id": "city_york"
+  },
+  {
+   "place_fips": "3154115",
+   "name": "Yutan",
+   "city_key": "City:Yutan",
+   "crosswalk_place_id": "city_yutan"
+  }
+ ]
+}

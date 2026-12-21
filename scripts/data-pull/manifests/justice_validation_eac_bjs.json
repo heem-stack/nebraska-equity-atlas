@@ -1,0 +1,343 @@
+{
+ "checks": [
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2016,
+   "county": "31115",
+   "file": 73.07,
+   "raw": 73.07
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2016,
+   "county": "31143",
+   "file": 74.15,
+   "raw": 74.15
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2016,
+   "county": "31119",
+   "file": 67.75,
+   "raw": 67.75
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2016,
+   "county": "31131",
+   "file": 72.41,
+   "raw": 72.41
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2016,
+   "county": "31151",
+   "file": 74.88,
+   "raw": 74.88
+  },
+  {
+   "check": "eac_state_sum",
+   "ok": true,
+   "year": 2016,
+   "voters": 869815.0,
+   "registered": 1211101.0,
+   "counties": 93
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2018,
+   "county": "31049",
+   "file": 52.08,
+   "raw": 52.08
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2018,
+   "county": "31047",
+   "file": 47.12,
+   "raw": 47.12
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2018,
+   "county": "31131",
+   "file": 61.47,
+   "raw": 61.47
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2018,
+   "county": "31121",
+   "file": 75.23,
+   "raw": 75.23
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2018,
+   "county": "31161",
+   "file": 54.64,
+   "raw": 54.64
+  },
+  {
+   "check": "eac_state_sum",
+   "ok": true,
+   "year": 2018,
+   "voters": 708924.0,
+   "registered": 1219276.0,
+   "counties": 93
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2020,
+   "county": "31157",
+   "file": 64.1,
+   "raw": 64.1
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2020,
+   "county": "31047",
+   "file": 67.61,
+   "raw": 67.61
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2020,
+   "county": "31025",
+   "file": 85.25,
+   "raw": 85.25
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2020,
+   "county": "31115",
+   "file": 86.72,
+   "raw": 86.72
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2020,
+   "county": "31077",
+   "file": 80.8,
+   "raw": 80.8
+  },
+  {
+   "check": "eac_state_sum",
+   "ok": true,
+   "year": 2020,
+   "voters": 966786.0,
+   "registered": 1266730.0,
+   "counties": 93
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2022,
+   "county": "31037",
+   "file": 47.31,
+   "raw": 47.31
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2022,
+   "county": "31023",
+   "file": 63.69,
+   "raw": 63.69
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2022,
+   "county": "31137",
+   "file": 60.79,
+   "raw": 60.79
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2022,
+   "county": "31177",
+   "file": 59.28,
+   "raw": 59.28
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2022,
+   "county": "31163",
+   "file": 62.18,
+   "raw": 62.18
+  },
+  {
+   "check": "eac_state_sum",
+   "ok": true,
+   "year": 2022,
+   "voters": 682741.0,
+   "registered": 1242930.0,
+   "counties": 93
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2024,
+   "county": "31011",
+   "file": 84.54,
+   "raw": 84.54
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2024,
+   "county": "31153",
+   "file": 78.7,
+   "raw": 78.7
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2024,
+   "county": "31101",
+   "file": 74.45,
+   "raw": 74.45
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2024,
+   "county": "31115",
+   "file": 84.36,
+   "raw": 84.36
+  },
+  {
+   "check": "eac_turnout",
+   "ok": true,
+   "year": 2024,
+   "county": "31167",
+   "file": 83.15,
+   "raw": 83.15
+  },
+  {
+   "check": "eac_state_sum",
+   "ok": true,
+   "year": 2024,
+   "voters": 965145.0,
+   "registered": 1263487.0,
+   "counties": 93
+  },
+  {
+   "check": "bjs_prisoners_total_and_black",
+   "ok": true,
+   "year": 2023,
+   "raw_total": "5931",
+   "raw_black": "1695"
+  },
+  {
+   "check": "bjs_prisoners_total_and_black",
+   "ok": true,
+   "year": 2022,
+   "raw_total": "5649",
+   "raw_black": "1600"
+  },
+  {
+   "check": "bjs_prisoners_total_and_black",
+   "ok": true,
+   "year": 2020,
+   "raw_total": "5306",
+   "raw_black": "1454"
+  },
+  {
+   "check": "bjs_probation_black",
+   "ok": true,
+   "year": 2023,
+   "file": 1520,
+   "raw_row": [
+    "11510",
+    "8460",
+    "3050",
+    "7140",
+    "1520",
+    "2110",
+    "730"
+   ]
+  },
+  {
+   "check": "bjs_parole_black",
+   "ok": true,
+   "year": 2023,
+   "file": 200,
+   "raw_row": [
+    "860",
+    "780",
+    "80",
+    "0",
+    "500",
+    "200",
+    "120",
+    "40",
+    "10"
+   ]
+  },
+  {
+   "check": "bjs_probation_black",
+   "ok": true,
+   "year": 2022,
+   "file": 1590,
+   "raw_row": [
+    "11420",
+    "8260",
+    "3160",
+    "0",
+    "7230",
+    "1590",
+    "1900",
+    "700",
+    "0"
+   ]
+  },
+  {
+   "check": "bjs_parole_black",
+   "ok": true,
+   "year": 2021,
+   "file": 230,
+   "raw_row": [
+    "940",
+    "830",
+    "100",
+    "0",
+    "530",
+    "230",
+    "130",
+    "50"
+   ]
+  },
+  {
+   "check": "bjs_rate_black_2023",
+   "ok": true,
+   "file": 1709.4,
+   "fresh_pop": 99155
+  },
+  {
+   "check": "bjs_rate_black_2019",
+   "ok": true,
+   "file": 1644.0,
+   "fresh_pop": 94830
+  }
+ ],
+ "fail": 0
+}

@@ -1,0 +1,198 @@
+{
+ "domain": "health_cdc_brfss",
+ "pulled_at": "2026-12-20T14:51:18Z",
+ "source": "https://data.cdc.gov/resource/dttw-5yxu.json (locationabbr=NE)",
+ "rows_pulled": 60793,
+ "file": {
+  "geo_indicators_health_cdc_brfss_state_2011_2025.json": {
+   "rows": 5610,
+   "indicator_ids": 143,
+   "suppressed_rows": 3565
+  }
+ },
+ "identity_key": "indicator_id (= questionid + response), year, race_group",
+ "root_cause_F35": "CDC BRFSS Prevalence Data (data.cdc.gov dttw-5yxu) -> Nebraska state-level prevalence by race/ethnicity, 2011-2023, with a CORRECT join key.",
+ "legacy_supersession": {
+  "cdc_brfss_cancer": [
+   "Other Cancer",
+   "Skin Cancer"
+  ],
+  "cdc_brfss_cardiovascular": [
+   "Cardiovascular Disease"
+  ],
+  "cdc_brfss_physical_inactivity": [
+   "Exercise"
+  ],
+  "cdc_brfss_mammogram": [
+   "Mammogram"
+  ],
+  "cdc_brfss_smoking": [
+   "Current Smoker Status"
+  ],
+  "cdc_brfss_alcohol_consumption": [
+   "Alcohol Consumption"
+  ],
+  "cdc_brfss_asthma": [
+   "Asthma"
+  ],
+  "cdc_brfss_depression": [
+   "Depression"
+  ],
+  "cdc_brfss_diabetes": [
+   "Diabetes"
+  ],
+  "cdc_brfss_disability": [
+   "Disability status"
+  ]
+ },
+ "questions_not_published": [
+  {
+   "topic": "Overall Health",
+   "questionid": "GENHLTH",
+   "responses": [
+    "Excellent",
+    "Fair",
+    "Good",
+    "Poor",
+    "Very good"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Smoker Status",
+   "questionid": "_SMOKER3",
+   "responses": [
+    "Former smoker",
+    "Never smoked",
+    "Smoke everyday",
+    "Smoke some days"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Arthritis",
+   "questionid": "_LMTACT1",
+   "responses": [
+    "Have arthritis, have limited usual activities",
+    "Have arthritis, no limited usual activities",
+    "Not told they have arthritis"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Arthritis",
+   "questionid": "_LMTSCL1",
+   "responses": [
+    "Have arthritis, social activities limited a little",
+    "Have arthritis, social activities limited a lot",
+    "Have arthritis, social activities not limited",
+    "Not told they have arthritis"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Arthritis",
+   "questionid": "_LMTWRK1",
+   "responses": [
+    "Have arthritis and have limited work",
+    "Have arthritis and no limited work",
+    "Not told they have arthritis"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Smokeless Tobacco",
+   "questionid": "USENOW3",
+   "responses": [
+    "Every day",
+    "Not at all",
+    "Some days"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "E-Cigarette Use",
+   "questionid": "_ECIGSTS",
+   "responses": [
+    "Current E-cigarette user - every day",
+    "Current E-cigarette user - some days",
+    "Former E-cigarette user",
+    "Never used E-cigarettes"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Arthritis",
+   "questionid": "_LMTACT2",
+   "responses": [
+    "Have arthritis, have limited usual activities",
+    "Have arthritis, no limited usual activities",
+    "Not told they have arthritis"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Arthritis",
+   "questionid": "_LMTWRK2",
+   "responses": [
+    "Have arthritis and have limited work",
+    "Have arthritis and no limited work",
+    "Not told they have arthritis"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Arthritis",
+   "questionid": "_LMTACT3",
+   "responses": [
+    "Have arthritis, have limited usual activities",
+    "Have arthritis, no limited usual activities",
+    "Not told they have arthritis"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "Arthritis",
+   "questionid": "_LMTWRK3",
+   "responses": [
+    "Have arthritis and have limited work",
+    "Have arthritis and no limited work",
+    "Not told they have arthritis"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "E-Cigarette Use",
+   "questionid": "ECIGNOW1",
+   "responses": [
+    "Current E-cigarette user - every day",
+    "Current E-cigarette user - some days",
+    "Former E-cigarette user",
+    "Never used E-cigarettes"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "E-Cigarette Use",
+   "questionid": "ECIGNOW2",
+   "responses": [
+    "Current E-cigarette user - every day",
+    "Current E-cigarette user - some days",
+    "Former E-cigarette user",
+    "Never used E-cigarettes"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  },
+  {
+   "topic": "E-Cigarette Use",
+   "questionid": "ECIGNOW3",
+   "responses": [
+    "Current E-cigarette user - every day",
+    "Current E-cigarette user - some days",
+    "Former E-cigarette user",
+    "Never used E-cigarettes"
+   ],
+   "reason": "multi-category / no single outcome response; not published"
+  }
+ ]
+}

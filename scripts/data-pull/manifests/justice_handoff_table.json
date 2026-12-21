@@ -1,0 +1,965 @@
+{
+ "nea_civ_citizen_voting_age_share_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 80,
+   "county": 6137,
+   "place": 1891
+  },
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 8108,
+  "suppressed": 2189,
+  "files": [
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_registered_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 68
+  },
+  "years": [
+   2008,
+   2010,
+   2012,
+   2014,
+   2016,
+   2018,
+   2020,
+   2022,
+   2024
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 68,
+  "suppressed": 34,
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_registered_pooled_midterm_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 8
+  },
+  "years": [
+   2022
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 8,
+  "suppressed": 1,
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_registered_pooled_presidential_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 8
+  },
+  "years": [
+   2024
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 8,
+  "suppressed": 1,
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_turnout_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 68
+  },
+  "years": [
+   2008,
+   2010,
+   2012,
+   2014,
+   2016,
+   2018,
+   2020,
+   2022,
+   2024
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 68,
+  "suppressed": 34,
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_turnout_pooled_midterm_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 8
+  },
+  "years": [
+   2022
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 8,
+  "suppressed": 1,
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_cps_voter_turnout_pooled_presidential_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 8
+  },
+  "years": [
+   2024
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 8,
+  "suppressed": 1,
+  "files": [
+   "geo_indicators_civic_cps_voting_2008_2024.json"
+  ]
+ },
+ "nea_civ_foreign_born_share_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 80,
+   "county": 6242,
+   "place": 2175
+  },
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 8497,
+  "suppressed": 1946,
+  "files": [
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json"
+  ]
+ },
+ "nea_civ_lep_share_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 80,
+   "county": 6225,
+   "place": 2117
+  },
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 8422,
+  "suppressed": 1992,
+  "files": [
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json"
+  ]
+ },
+ "nea_civ_limited_english_household_share_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 6,
+   "county": 558,
+   "place": 989
+  },
+  "years": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "races": [
+   "all"
+  ],
+  "rows": 1553,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json"
+  ]
+ },
+ "nea_civ_noncitizen_share_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 80,
+   "county": 6242,
+   "place": 2175
+  },
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 8497,
+  "suppressed": 1946,
+  "files": [
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json"
+  ]
+ },
+ "nea_civ_veteran_share_pct": {
+  "unit": "percent",
+  "geo": {
+   "state": 80,
+   "county": 6133,
+   "place": 1888
+  },
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 8101,
+  "suppressed": 2190,
+  "files": [
+   "geo_indicators_civic_acs5_race_2015.json",
+   "geo_indicators_civic_acs5_race_2016.json",
+   "geo_indicators_civic_acs5_race_2017.json",
+   "geo_indicators_civic_acs5_race_2018.json",
+   "geo_indicators_civic_acs5_race_2019.json",
+   "geo_indicators_civic_acs5_race_2020.json",
+   "geo_indicators_civic_acs5_race_2021.json",
+   "geo_indicators_civic_acs5_race_2022.json",
+   "geo_indicators_civic_acs5_race_2023.json",
+   "geo_indicators_civic_acs5_race_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrest_rate_per100k": {
+  "unit": "per_100k",
+  "geo": {
+   "state": 74
+  },
+  "years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "nhpi",
+   "white"
+  ],
+  "rows": 74,
+  "suppressed": 15,
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrest_rate_per100k_pooled5yr": {
+  "unit": "per_100k",
+  "geo": {
+   "county": 930
+  },
+  "years": [
+   2020,
+   2025
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "nhpi",
+   "white"
+  ],
+  "rows": 930,
+  "suppressed": 576,
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_count": {
+  "unit": "count",
+  "geo": {
+   "state": 166
+  },
+  "years": [
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 166,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_count_pooled5yr": {
+  "unit": "count",
+  "geo": {
+   "county": 1116
+  },
+  "years": [
+   2020,
+   2025
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 1116,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_county_2025.json"
+  ]
+ },
+ "nea_cj_fbi_hate_crime_incident_rate_per100k": {
+  "unit": "per_100k",
+  "geo": {
+   "state": 80
+  },
+  "years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "nhpi",
+   "white"
+  ],
+  "rows": 80,
+  "suppressed": 15,
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ]
+ },
+ "nea_cj_fbi_hate_crime_incidents_count": {
+  "unit": "count",
+  "geo": {
+   "state": 245
+  },
+  "years": [
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 245,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_state_2025.json"
+  ]
+ },
+ "nea_cj_gq_adult_correctional_count": {
+  "unit": "count",
+  "geo": {
+   "state": 16,
+   "county": 1488
+  },
+  "years": [
+   2010,
+   2020
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 1504,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_adult_correctional_per100k": {
+  "unit": "per_100k",
+  "geo": {
+   "state": 16,
+   "county": 1488
+  },
+  "years": [
+   2010,
+   2020
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 1504,
+  "suppressed": 865,
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_institutionalized_count": {
+  "unit": "count",
+  "geo": {
+   "state": 16,
+   "county": 1488
+  },
+  "years": [
+   2010,
+   2020
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 1504,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_institutionalized_per100k": {
+  "unit": "per_100k",
+  "geo": {
+   "state": 16,
+   "county": 1488
+  },
+  "years": [
+   2010,
+   2020
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 1504,
+  "suppressed": 865,
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_juvenile_facility_count": {
+  "unit": "count",
+  "geo": {
+   "state": 16,
+   "county": 1488
+  },
+  "years": [
+   2010,
+   2020
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 1504,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json"
+  ]
+ },
+ "nea_cj_gq_juvenile_facility_per100k": {
+  "unit": "per_100k",
+  "geo": {
+   "state": 16,
+   "county": 1488
+  },
+  "years": [
+   2010,
+   2020
+  ],
+  "races": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "other",
+   "white"
+  ],
+  "rows": 1504,
+  "suppressed": 865,
+  "files": [
+   "geo_indicators_criminal_justice_census_gq_2010_2020.json"
+  ]
+ },
+ "nea_edu_scorecard_avg_net_price_usd": {
+  "unit": "usd",
+  "geo": {
+   "institution": 424
+  },
+  "years": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "races": [
+   "all"
+  ],
+  "rows": 424,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_education_college_scorecard_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_completion_rate_4yr_pct": {
+  "unit": "percent",
+  "geo": {
+   "institution": 1468
+  },
+  "years": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "nhpi",
+   "white"
+  ],
+  "rows": 1468,
+  "suppressed": 891,
+  "files": [
+   "geo_indicators_education_college_scorecard_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_completion_rate_4yr_pct_cohort_weighted": {
+  "unit": "percent",
+  "geo": {
+   "county": 403,
+   "state": 69
+  },
+  "years": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "races": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "multiracial",
+   "white"
+  ],
+  "rows": 472,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_education_college_scorecard_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_median_debt_completers_usd": {
+  "unit": "usd",
+  "geo": {
+   "institution": 398
+  },
+  "years": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "races": [
+   "all"
+  ],
+  "rows": 398,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_education_college_scorecard_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_median_earnings_10yr_usd": {
+  "unit": "usd",
+  "geo": {
+   "institution": 171
+  },
+  "years": [
+   2012,
+   2013,
+   2014,
+   2020,
+   2022
+  ],
+  "races": [
+   "all"
+  ],
+  "rows": 171,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_education_college_scorecard_2012_2023.json"
+  ]
+ },
+ "nea_edu_scorecard_median_earnings_6yr_usd": {
+  "unit": "usd",
+  "geo": {
+   "institution": 166
+  },
+  "years": [
+   2012,
+   2013,
+   2014,
+   2020,
+   2022
+  ],
+  "races": [
+   "all"
+  ],
+  "rows": 166,
+  "suppressed": 0,
+  "files": [
+   "geo_indicators_education_college_scorecard_2012_2023.json"
+  ]
+ }
+}

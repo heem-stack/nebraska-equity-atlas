@@ -1,0 +1,1161 @@
+{
+ "universe": 586,
+ "indicators": 52,
+ "indicator_years": 494,
+ "expected_cells": 1309124,
+ "missing_cells": 0,
+ "suppressed_by_reason": {
+  "zero_population": 595936,
+  "low_n": 337092,
+  "zcta_not_defined_for_vintage": 6444,
+  "api_no_estimate": 1416
+ },
+ "published_values": 379956,
+ "per_indicator": {
+  "acs5_b08141_workers_no_vehicle_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b08201_one_person_no_vehicle_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b08303_commute_45plus_min_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b08303_commute_60plus_min_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b09005_children_single_parent_households_pct": {
+   "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 3516,
+   "missing": 0
+  },
+  "acs5_b09010_children_in_benefit_households_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b10051_grandparents_responsible_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "other",
+    "white"
+   ],
+   "expected": 46880,
+   "missing": 0
+  },
+  "acs5_b11001_female_householder_family_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b11001_living_alone_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b11001_married_couple_family_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b17010_family_child_poverty_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b17010_family_poverty_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b17010_single_mother_family_poverty_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "other",
+    "white"
+   ],
+   "expected": 46880,
+   "missing": 0
+  },
+  "acs5_b18101_disability_18_64_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b18101_disability_65plus_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b18101_disability_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b18101_disability_under18_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_b19057_public_assistance_income_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b22003_poor_households_receiving_snap_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b22003_snap_households_below_poverty_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25040_heat_electricity_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25040_heat_fuel_oil_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25040_heat_no_fuel_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25040_heat_propane_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25040_heat_utility_gas_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25040_heat_wood_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25044_no_vehicle_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25044_owner_no_vehicle_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25044_renter_no_vehicle_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25047_lacking_plumbing_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b25051_lacking_kitchen_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b27002_private_coverage_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b27003_public_coverage_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs5_b28002_broadband_any_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 4688,
+   "missing": 0
+  },
+  "acs5_b28002_cellular_only_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 4688,
+   "missing": 0
+  },
+  "acs5_b28002_no_internet_subscription_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 4688,
+   "missing": 0
+  },
+  "acs5_b28003_households_computer_broadband_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 4688,
+   "missing": 0
+  },
+  "acs5_b28003_households_computer_no_internet_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 4688,
+   "missing": 0
+  },
+  "acs5_b28003_households_no_computer_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 4688,
+   "missing": 0
+  },
+  "acs5_b28009_persons_computer_broadband_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 42192,
+   "missing": 0
+  },
+  "acs5_b28009_persons_computer_no_internet_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 42192,
+   "missing": 0
+  },
+  "acs5_b28009_persons_no_computer_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 42192,
+   "missing": 0
+  },
+  "acs5_c27001_uninsured_19_64_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 42192,
+   "missing": 0
+  },
+  "acs5_c27001_uninsured_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs5_c27001_uninsured_under19_pct": {
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 42192,
+   "missing": 0
+  },
+  "acs5_c27007_medicaid_pct": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "all"
+   ],
+   "expected": 5860,
+   "missing": 0
+  },
+  "acs_commute_share_carpooled": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs_commute_share_drove_alone": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs_commute_share_public_transit": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs_commute_share_walked": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs_commute_share_worked_from_home": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  },
+  "acs_snap_receipt_rate": {
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "expected": 52740,
+   "missing": 0
+  }
+ },
+ "missing_detail": []
+}

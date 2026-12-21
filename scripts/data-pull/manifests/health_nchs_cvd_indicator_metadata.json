@@ -1,0 +1,50 @@
+{
+ "health.heart_disease_mortality_male": {
+  "label": "Heart Disease Mortality (NCHS), male",
+  "domain": "health",
+  "unit": "rate_per_100k",
+  "kind": "rate",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Age-standardized heart disease death rate per 100,000 adults 35+ (male), 3-year average, county rates spatially smoothed (CDC/NCHS NVSS, Interactive Atlas of Heart Disease and Stroke). Race groups non-Hispanic except Hispanic.",
+  "source": "CDC NCHS National Vital Statistics System via data.cdc.gov (Heart Disease / Stroke Mortality Data Among US Adults 35+ by State/Territory and County)",
+  "vintage": "2014-2024"
+ },
+ "health.heart_disease_mortality_female": {
+  "label": "Heart Disease Mortality (NCHS), female",
+  "domain": "health",
+  "unit": "rate_per_100k",
+  "kind": "rate",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Age-standardized heart disease death rate per 100,000 adults 35+ (female), 3-year average, county rates spatially smoothed (CDC/NCHS NVSS, Interactive Atlas of Heart Disease and Stroke). Race groups non-Hispanic except Hispanic.",
+  "source": "CDC NCHS National Vital Statistics System via data.cdc.gov (Heart Disease / Stroke Mortality Data Among US Adults 35+ by State/Territory and County)",
+  "vintage": "2014-2024"
+ },
+ "health.stroke_mortality_male": {
+  "label": "Stroke Mortality (NCHS), male",
+  "domain": "health",
+  "unit": "rate_per_100k",
+  "kind": "rate",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Age-standardized stroke death rate per 100,000 adults 35+ (male), 3-year average, county rates spatially smoothed (CDC/NCHS NVSS, Interactive Atlas of Heart Disease and Stroke). Race groups non-Hispanic except Hispanic.",
+  "source": "CDC NCHS National Vital Statistics System via data.cdc.gov (Heart Disease / Stroke Mortality Data Among US Adults 35+ by State/Territory and County)",
+  "vintage": "2014-2024"
+ },
+ "health.stroke_mortality_female": {
+  "label": "Stroke Mortality (NCHS), female",
+  "domain": "health",
+  "unit": "rate_per_100k",
+  "kind": "rate",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Age-standardized stroke death rate per 100,000 adults 35+ (female), 3-year average, county rates spatially smoothed (CDC/NCHS NVSS, Interactive Atlas of Heart Disease and Stroke). Race groups non-Hispanic except Hispanic.",
+  "source": "CDC NCHS National Vital Statistics System via data.cdc.gov (Heart Disease / Stroke Mortality Data Among US Adults 35+ by State/Territory and County)",
+  "vintage": "2014-2024"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "2009": 503,
+ "2010": 532,
+ "2014": 532,
+ "2019": 532,
+ "2020": 553,
+ "2024": 553,
+ "ids_2009_not_in_2010_vintage": 139,
+ "ids_2010_vintage_not_in_2009": 168,
+ "ids_2009_not_in_2020_vintage": 149,
+ "site_tract_ids_served": 571,
+ "ids_2009_not_in_site_tract_set": 140
+}

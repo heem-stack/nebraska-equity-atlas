@@ -1,0 +1,586 @@
+{
+  "abs_employer_firm_employment": {
+    "decimals": 0,
+    "definition": "Annual Business Survey.",
+    "direction": "higher_is_better",
+    "indicator": "Employees of employer firms by owner race",
+    "scale": "count",
+    "unit": "count"
+  },
+  "abs_employer_firm_payroll": {
+    "decimals": 0,
+    "definition": "Annual Business Survey.",
+    "direction": "higher_is_better",
+    "indicator": "Annual payroll of employer firms by owner race",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "abs_employer_firm_receipts": {
+    "decimals": 0,
+    "definition": "Annual Business Survey.",
+    "direction": "higher_is_better",
+    "indicator": "Sales/receipts of employer firms by owner race",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "abs_employer_firm_share": {
+    "decimals": 1,
+    "definition": "Employer firms owned by this race group as a percent of all Nebraska employer firms (overlapping groups).",
+    "direction": "higher_is_better",
+    "indicator": "Share of employer firms by owner race",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "abs_employer_firms": {
+    "decimals": 0,
+    "definition": "Annual Business Survey, employer firms by race/ethnicity of owner; firms can have owners of several races.",
+    "direction": "higher_is_better",
+    "indicator": "Employer firms by owner race",
+    "scale": "count",
+    "unit": "count"
+  },
+  "abs_nonemployer_firm_share": {
+    "decimals": 1,
+    "definition": "Nonemployer firms owned by this race group as a percent of all nonemployer firms (overlapping groups).",
+    "direction": "higher_is_better",
+    "indicator": "Share of nonemployer firms by owner race",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "abs_nonemployer_firms": {
+    "decimals": 0,
+    "definition": "Nonemployer Statistics by Demographics (NES-D), firms without paid employees by race/ethnicity of owner.",
+    "direction": "higher_is_better",
+    "indicator": "Nonemployer firms by owner race",
+    "scale": "count",
+    "unit": "count"
+  },
+  "abs_nonemployer_receipts": {
+    "decimals": 0,
+    "definition": "NES-D receipts (converted from $1,000 to dollars).",
+    "direction": "higher_is_better",
+    "indicator": "Receipts of nonemployer firms by owner race",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_child_poverty_rate_v2": {
+    "decimals": 1,
+    "definition": "Children under 18 below the poverty level as a percent of children for whom poverty status is determined (ACS B17020A-I).",
+    "direction": "lower_is_better",
+    "indicator": "Child poverty rate (under 18)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_child_poverty_rate_v2_1yr": {
+    "decimals": 1,
+    "definition": "Children under 18 below the poverty level as a percent of children for whom poverty status is determined (ACS B17020A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "lower_is_better",
+    "indicator": "Child poverty rate (under 18) (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_commute_share_carpooled": {
+    "decimals": 1,
+    "definition": "Share of workers 16+ who carpooled.",
+    "direction": "neutral",
+    "indicator": "Commute: carpooled",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_commute_share_drove_alone": {
+    "decimals": 1,
+    "definition": "Share of workers 16+ who drove alone to work (ACS B08105A-I; B08301 for all).",
+    "direction": "neutral",
+    "indicator": "Commute: drove alone",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_commute_share_public_transit": {
+    "decimals": 1,
+    "definition": "Share of workers 16+ who took public transportation.",
+    "direction": "neutral",
+    "indicator": "Commute: public transportation",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_commute_share_worked_from_home": {
+    "decimals": 1,
+    "definition": "Share of workers 16+ who worked from home.",
+    "direction": "neutral",
+    "indicator": "Worked from home",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_earnings_ratio_female_to_male_ftyr": {
+    "decimals": 2,
+    "definition": "Female median / male median earnings, full-time year-round, within the same race group. 1.00 means parity.",
+    "direction": "higher_is_better",
+    "indicator": "Women's earnings as a share of men's (full time, year-round)",
+    "scale": "ratio",
+    "unit": "ratio"
+  },
+  "acs_earnings_ratio_female_to_male_ftyr_1yr": {
+    "decimals": 2,
+    "definition": "Female median / male median earnings, full-time year-round, within the same race group. 1.00 means parity. ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Women's earnings as a share of men's (full time, year-round) (ACS 1-year)",
+    "scale": "ratio",
+    "unit": "ratio"
+  },
+  "acs_employment_population_ratio": {
+    "decimals": 1,
+    "definition": "Employed civilians as a percent of all people 16+.",
+    "direction": "higher_is_better",
+    "indicator": "Employment-to-population ratio",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_employment_population_ratio_1yr": {
+    "decimals": 1,
+    "definition": "Employed civilians as a percent of all people 16+. ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Employment-to-population ratio (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_gini_index": {
+    "decimals": 3,
+    "definition": "Gini index of household income inequality, 0 = perfect equality, 1 = perfect inequality (ACS B19083; all races only, the Census publishes no race detail).",
+    "direction": "lower_is_better",
+    "indicator": "Gini index of income inequality",
+    "scale": "index",
+    "unit": "index"
+  },
+  "acs_gini_index_1yr": {
+    "decimals": 3,
+    "definition": "Gini index of household income inequality, 0 = perfect equality, 1 = perfect inequality (ACS B19083; all races only, the Census publishes no race detail). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "lower_is_better",
+    "indicator": "Gini index of income inequality (ACS 1-year)",
+    "scale": "index",
+    "unit": "index"
+  },
+  "acs_households_income_100k_plus_share": {
+    "decimals": 1,
+    "definition": "Share of households with income of $100,000 or more (ACS B19001A-I; B19001 for all).",
+    "direction": "higher_is_better",
+    "indicator": "Households with income of $100,000 or more",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_households_income_100k_plus_share_1yr": {
+    "decimals": 1,
+    "definition": "Share of households with income of $100,000 or more (ACS B19001A-I; B19001 for all). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Households with income of $100,000 or more (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_households_income_under_25k_share": {
+    "decimals": 1,
+    "definition": "Share of households with income below $25,000 in the past 12 months, nominal vintage-year dollars (ACS B19001A-I; B19001 for all).",
+    "direction": "lower_is_better",
+    "indicator": "Households with income under $25,000",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_households_income_under_25k_share_1yr": {
+    "decimals": 1,
+    "definition": "Share of households with income below $25,000 in the past 12 months, nominal vintage-year dollars (ACS B19001A-I; B19001 for all). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "lower_is_better",
+    "indicator": "Households with income under $25,000 (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_labor_force_participation_rate": {
+    "decimals": 1,
+    "definition": "People 16+ in the labor force as a percent of all people 16+.",
+    "direction": "higher_is_better",
+    "indicator": "Labor force participation rate",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_labor_force_participation_rate_1yr": {
+    "decimals": 1,
+    "definition": "People 16+ in the labor force as a percent of all people 16+. ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Labor force participation rate (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_median_earnings_all_workers": {
+    "decimals": 0,
+    "definition": "Median earnings in the past 12 months, all workers with earnings (ACS B20017A-I).",
+    "direction": "higher_is_better",
+    "indicator": "Median earnings, all workers",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_earnings_all_workers_1yr": {
+    "decimals": 0,
+    "definition": "Median earnings in the past 12 months, all workers with earnings (ACS B20017A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Median earnings, all workers (ACS 1-year)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_earnings_ftyr_female": {
+    "decimals": 0,
+    "definition": "ACS B20017A-I, female full-time year-round workers.",
+    "direction": "higher_is_better",
+    "indicator": "Median earnings, women working full time year-round",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_earnings_ftyr_female_1yr": {
+    "decimals": 0,
+    "definition": "ACS B20017A-I, female full-time year-round workers. ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Median earnings, women working full time year-round (ACS 1-year)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_earnings_ftyr_male": {
+    "decimals": 0,
+    "definition": "ACS B20017A-I, male full-time year-round workers.",
+    "direction": "higher_is_better",
+    "indicator": "Median earnings, men working full time year-round",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_earnings_ftyr_male_1yr": {
+    "decimals": 0,
+    "definition": "ACS B20017A-I, male full-time year-round workers. ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Median earnings, men working full time year-round (ACS 1-year)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_family_income_v2": {
+    "decimals": 0,
+    "definition": "Median family income in the past 12 months, inflation-adjusted (ACS B19113A-I).",
+    "direction": "higher_is_better",
+    "indicator": "Median family income",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_family_income_v2_1yr": {
+    "decimals": 0,
+    "definition": "Median family income in the past 12 months, inflation-adjusted (ACS B19113A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Median family income (ACS 1-year)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_household_income_v2": {
+    "decimals": 0,
+    "definition": "Median household income in the past 12 months, inflation-adjusted to the survey year (ACS B19013A-I).",
+    "direction": "higher_is_better",
+    "indicator": "Median household income",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_median_household_income_v2_1yr": {
+    "decimals": 0,
+    "definition": "Median household income in the past 12 months, inflation-adjusted to the survey year (ACS B19013A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Median household income (ACS 1-year)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_occupation_share_management_business_science_arts": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I).",
+    "direction": "neutral",
+    "indicator": "Employed in management, business, science and arts occupations",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_management_business_science_arts_1yr": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "neutral",
+    "indicator": "Employed in management, business, science and arts occupations (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_natural_resources_construction_maintenance": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I).",
+    "direction": "neutral",
+    "indicator": "Employed in natural resources, construction and maintenance occupations",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_natural_resources_construction_maintenance_1yr": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "neutral",
+    "indicator": "Employed in natural resources, construction and maintenance occupations (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_production_transportation": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I).",
+    "direction": "neutral",
+    "indicator": "Employed in production, transportation and material moving occupations",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_production_transportation_1yr": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "neutral",
+    "indicator": "Employed in production, transportation and material moving occupations (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_sales_office": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I).",
+    "direction": "neutral",
+    "indicator": "Employed in sales and office occupations",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_sales_office_1yr": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "neutral",
+    "indicator": "Employed in sales and office occupations (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_service": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I).",
+    "direction": "neutral",
+    "indicator": "Employed in service occupations",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_occupation_share_service_1yr": {
+    "decimals": 1,
+    "definition": "Share of civilian employed people 16+ (ACS C24010A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "neutral",
+    "indicator": "Employed in service occupations (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_per_capita_income_v2": {
+    "decimals": 0,
+    "definition": "Per capita income in the past 12 months, inflation-adjusted to the survey year (ACS B19301A-I).",
+    "direction": "higher_is_better",
+    "indicator": "Per capita income",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_per_capita_income_v2_1yr": {
+    "decimals": 0,
+    "definition": "Per capita income in the past 12 months, inflation-adjusted to the survey year (ACS B19301A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "higher_is_better",
+    "indicator": "Per capita income (ACS 1-year)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "acs_poverty_rate_v2": {
+    "decimals": 1,
+    "definition": "People below the federal poverty level as a percent of people for whom poverty status is determined (ACS B17001A-I).",
+    "direction": "lower_is_better",
+    "indicator": "Poverty rate",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_poverty_rate_v2_1yr": {
+    "decimals": 1,
+    "definition": "People below the federal poverty level as a percent of people for whom poverty status is determined (ACS B17001A-I). ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "lower_is_better",
+    "indicator": "Poverty rate (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_snap_receipt_rate": {
+    "decimals": 1,
+    "definition": "Households that received SNAP in the past 12 months as a percent of all households (B22005A-I, B22003 for all).",
+    "direction": "lower_is_better",
+    "indicator": "Households receiving SNAP",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_unemployment_rate_v2": {
+    "decimals": 1,
+    "definition": "Unemployed civilians as a percent of the civilian labor force (ACS C23002A-I; B23025 for all races). Replaces the defective acs_unemployment_rate.",
+    "direction": "lower_is_better",
+    "indicator": "Unemployment rate",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "acs_unemployment_rate_v2_1yr": {
+    "decimals": 1,
+    "definition": "Unemployed civilians as a percent of the civilian labor force (ACS C23002A-I; B23025 for all races). Replaces the defective acs_unemployment_rate. ACS 1-year estimate: single-year sample, only areas with 65,000+ people; more current but noisier than 5-year.",
+    "direction": "lower_is_better",
+    "indicator": "Unemployment rate (ACS 1-year)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "bls_laus_labor_force": {
+    "decimals": 0,
+    "definition": "BLS LAUS annual-average civilian labor force; all races only.",
+    "direction": "neutral",
+    "indicator": "Labor force (BLS LAUS, annual average)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "bls_laus_unemployment_rate": {
+    "decimals": 1,
+    "definition": "BLS Local Area Unemployment Statistics annual-average unemployment rate; all races only (LAUS has no race detail). More current than ACS.",
+    "direction": "lower_is_better",
+    "indicator": "Unemployment rate (BLS LAUS, annual average)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "cbp_annual_payroll": {
+    "decimals": 0,
+    "definition": "County Business Patterns annual payroll (converted from $1,000 to dollars).",
+    "direction": "neutral",
+    "indicator": "Annual payroll, employer establishments",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "cbp_employment": {
+    "decimals": 0,
+    "definition": "County Business Patterns paid employment, mid-March; all industries.",
+    "direction": "neutral",
+    "indicator": "Employer-establishment employment",
+    "scale": "count",
+    "unit": "count"
+  },
+  "cbp_establishments": {
+    "decimals": 0,
+    "definition": "County Business Patterns, all industries; all races (no race detail in source).",
+    "direction": "neutral",
+    "indicator": "Employer establishments",
+    "scale": "count",
+    "unit": "count"
+  },
+  "lodes_jobs_by_residence": {
+    "decimals": 0,
+    "definition": "LEHD LODES residence-area jobs (all job types) by race of the worker; White = White alone (any ethnicity), Hispanic = any race; counts include synthetic-data noise. A population-size measure: not comparable across race groups as a disparity.",
+    "direction": "neutral",
+    "indicator": "Jobs held by residents, by worker race (LODES)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "lodes_jobs_by_workplace": {
+    "decimals": 0,
+    "definition": "LEHD LODES workplace-area jobs (all job types) by race of the worker; White = White alone (any ethnicity), Hispanic = any race. A composition count, not a disparity.",
+    "direction": "neutral",
+    "indicator": "Jobs located in the area, by worker race (LODES)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "nonemployer_establishments": {
+    "decimals": 0,
+    "definition": "Census Nonemployer Statistics, all industries; no race detail in source.",
+    "direction": "neutral",
+    "indicator": "Nonemployer businesses",
+    "scale": "count",
+    "unit": "count"
+  },
+  "nonemployer_receipts": {
+    "decimals": 0,
+    "definition": "Census Nonemployer Statistics receipts (converted from $1,000 to dollars).",
+    "direction": "neutral",
+    "indicator": "Nonemployer receipts",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "qwi_avg_employment": {
+    "decimals": 0,
+    "definition": "Mean of the four quarterly QWI employment counts (all industries, all ownership).",
+    "direction": "higher_is_better",
+    "indicator": "Average quarterly employment (QWI)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "qwi_avg_employment_by_industry": {
+    "decimals": 0,
+    "definition": "Mean of four quarterly QWI employment counts within a NAICS sector (the measure field names the sector).",
+    "direction": "higher_is_better",
+    "indicator": "Average quarterly employment by industry (QWI)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "qwi_avg_monthly_earnings": {
+    "decimals": 0,
+    "definition": "Mean of quarterly QWI average monthly earnings for full-quarter employees.",
+    "direction": "higher_is_better",
+    "indicator": "Average monthly earnings, stable jobs (QWI)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "qwi_avg_monthly_earnings_by_industry": {
+    "decimals": 0,
+    "definition": "Mean of quarterly QWI average monthly earnings of stable jobs within a NAICS sector (the measure field names the sector).",
+    "direction": "higher_is_better",
+    "indicator": "Average monthly earnings by industry (QWI)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "qwi_hires": {
+    "decimals": 0,
+    "definition": "Sum of quarterly QWI hires.",
+    "direction": "neutral",
+    "indicator": "Hires per year (QWI)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "qwi_separations": {
+    "decimals": 0,
+    "definition": "Sum of quarterly QWI separations.",
+    "direction": "neutral",
+    "indicator": "Separations per year (QWI)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "qwi_turnover_rate": {
+    "decimals": 1,
+    "definition": "Mean quarterly QWI turnover rate for full-quarter employees, x100.",
+    "direction": "lower_is_better",
+    "indicator": "Turnover rate (QWI)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "saipe_child_poverty_rate": {
+    "decimals": 1,
+    "definition": "Census SAIPE model-based estimate; all races only.",
+    "direction": "lower_is_better",
+    "indicator": "Child poverty rate, ages 0-17 (SAIPE model)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  },
+  "saipe_median_household_income": {
+    "decimals": 0,
+    "definition": "Census SAIPE model-based estimate; all races only.",
+    "direction": "higher_is_better",
+    "indicator": "Median household income (SAIPE model)",
+    "scale": "usd",
+    "unit": "usd"
+  },
+  "saipe_poverty_count": {
+    "decimals": 0,
+    "definition": "Census SAIPE model-based count; all races only.",
+    "direction": "lower_is_better",
+    "indicator": "People in poverty (SAIPE model)",
+    "scale": "count",
+    "unit": "count"
+  },
+  "saipe_poverty_rate": {
+    "decimals": 1,
+    "definition": "Census SAIPE model-based estimate; all races only.",
+    "direction": "lower_is_better",
+    "indicator": "Poverty rate, all ages (SAIPE model)",
+    "scale": "percent 0-100",
+    "unit": "percent"
+  }
+}

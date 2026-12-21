@@ -1,0 +1,70 @@
+
+=== geo_indicators_economics_saipe_state_county_2015_2024.json: 3760 rows
+duplicate identity keys: 0
+  saipe_child_poverty_rate: rows=940 nonnull=940 out_of_range=0 min=5 max=35.6
+  saipe_median_household_income: rows=940 nonnull=940 out_of_range=0 min=38701 max=102043
+  saipe_poverty_count: rows=940 nonnull=940 out_of_range=0 min=43 max=224696
+  saipe_poverty_rate: rows=940 nonnull=940 out_of_range=0 min=4.9 max=25.6
+  counties: 93 (expected 93)
+  spot checks: 24 done, 0 mismatches
+
+=== geo_indicators_economics_cbp_nonemployer_state_county_2015_2024.json: 4418 rows
+duplicate identity keys: 0
+  cbp_annual_payroll: rows=846 nonnull=846 out_of_range=0 min=296000.0 max=53092996000.0
+  cbp_employment: rows=846 nonnull=846 out_of_range=0 min=10 max=923066
+  cbp_establishments: rows=846 nonnull=846 out_of_range=0 min=6 max=56503
+  nonemployer_establishments: rows=940 nonnull=940 out_of_range=0 min=37 max=160736
+  nonemployer_receipts: rows=940 nonnull=940 out_of_range=0 min=880000.0 max=9262282000.0
+  counties: 93 (expected 93)
+  spot checks: 30 done, 0 mismatches
+
+=== geo_indicators_economics_abs_state_county_2018_2024.json: 7645 rows
+duplicate identity keys: 0
+  abs_employer_firm_employment: rows=1007 nonnull=879 out_of_range=0 min=0 max=885225
+  abs_employer_firm_payroll: rows=1007 nonnull=879 out_of_range=0 min=0.0 max=50644579000.0
+  abs_employer_firm_receipts: rows=1007 nonnull=879 out_of_range=0 min=0.0 max=382651401000.0
+  abs_employer_firm_share: rows=1007 nonnull=764 out_of_range=0 min=0 max=100
+  abs_employer_firms: rows=1007 nonnull=879 out_of_range=0 min=0 max=43189
+  abs_nonemployer_firm_share: rows=870 nonnull=856 out_of_range=0 min=0.05 max=100
+  abs_nonemployer_firms: rows=870 nonnull=856 out_of_range=0 min=20 max=161000
+  abs_nonemployer_receipts: rows=870 nonnull=856 out_of_range=0 min=229000.0 max=9262282000.0
+  counties: 93 (expected 93)
+  spot checks: 48 done, 0 mismatches
+
+=== geo_indicators_workforce_qwi_state_county_2015_2025.json: 40395 rows
+duplicate identity keys: 0
+  qwi_avg_employment: rows=8079 nonnull=7021 out_of_range=0 min=0 max=854184
+  qwi_avg_monthly_earnings: rows=8079 nonnull=7082 out_of_range=0 min=124 max=23106
+  qwi_hires: rows=8079 nonnull=5771 out_of_range=0 min=0 max=617544
+  qwi_separations: rows=8079 nonnull=5748 out_of_range=0 min=0 max=594557
+  qwi_turnover_rate: rows=8079 nonnull=3312 out_of_range=0 min=0 max=31.7
+  counties: 93 (expected 93)
+  spot checks: 30 done, 0 mismatches
+
+=== geo_indicators_workforce_qwi_industry_state_2015_2017.json: 912 rows
+duplicate identity keys: 0
+  qwi_avg_employment_by_industry: rows=456 nonnull=453 out_of_range=0 min=0.0 max=128539.0
+  qwi_avg_monthly_earnings_by_industry: rows=456 nonnull=450 out_of_range=0 min=1074.0 max=12613.0
+  counties: 0 (expected 93)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_workforce_qwi_industry_state_2018_2020.json: 928 rows
+duplicate identity keys: 0
+  qwi_avg_employment_by_industry: rows=464 nonnull=451 out_of_range=0 min=0.0 max=130503.0
+  qwi_avg_monthly_earnings_by_industry: rows=464 nonnull=450 out_of_range=0 min=1192.0 max=11812.0
+  counties: 0 (expected 93)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_workforce_qwi_industry_state_2021_2023.json: 944 rows
+duplicate identity keys: 0
+  qwi_avg_employment_by_industry: rows=472 nonnull=461 out_of_range=0 min=0.0 max=131131.0
+  qwi_avg_monthly_earnings_by_industry: rows=472 nonnull=461 out_of_range=0 min=1494.0 max=17025.0
+  counties: 0 (expected 93)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_workforce_qwi_industry_state_2024_2025.json: 608 rows
+duplicate identity keys: 0
+  qwi_avg_employment_by_industry: rows=304 nonnull=301 out_of_range=0 min=0.0 max=142222.0
+  qwi_avg_monthly_earnings_by_industry: rows=304 nonnull=302 out_of_range=0 min=1324.0 max=14528.0
+  counties: 0 (expected 93)
+  spot checks: 12 done, 0 mismatches

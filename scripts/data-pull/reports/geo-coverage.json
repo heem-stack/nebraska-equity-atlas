@@ -1,0 +1,1047 @@
+{
+ "generatedAt": "2026-12-20T14:41:39.058Z",
+ "universe": {
+  "county": 93,
+  "zcta": 586,
+  "place": 593,
+  "tract": 553
+ },
+ "levels": {
+  "county": {
+   "universe": 93,
+   "indicators": 184,
+   "medianShare": 1,
+   "below50": 15,
+   "full": 150,
+   "lowest": [
+    {
+     "id": "acs_child_poverty_rate_v2_1yr",
+     "label": "Child poverty rate (under 18) (ACS 1-year)",
+     "domain": "economics",
+     "unit": "percent",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 2,
+     "blackShare": 0.022
+    },
+    {
+     "id": "acs_earnings_ratio_female_to_male_ftyr_1yr",
+     "label": "Women's earnings as a share of men's (full time, year-round) (ACS 1-year)",
+     "domain": "economics",
+     "unit": "ratio",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs_median_earnings_all_workers_1yr",
+     "label": "Median earnings, all workers (ACS 1-year)",
+     "domain": "economics",
+     "unit": "usd",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs_median_earnings_ftyr_female_1yr",
+     "label": "Median earnings, women working full time year-round (ACS 1-year)",
+     "domain": "economics",
+     "unit": "usd",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs_median_earnings_ftyr_male_1yr",
+     "label": "Median earnings, men working full time year-round (ACS 1-year)",
+     "domain": "economics",
+     "unit": "usd",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs_employment_population_ratio_1yr",
+     "label": "Employment-to-population ratio (ACS 1-year)",
+     "domain": "workforce",
+     "unit": "percent",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 2,
+     "blackShare": 0.022
+    },
+    {
+     "id": "acs_labor_force_participation_rate_1yr",
+     "label": "Labor force participation rate (ACS 1-year)",
+     "domain": "workforce",
+     "unit": "percent",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 2,
+     "blackShare": 0.022
+    },
+    {
+     "id": "acs_unemployment_rate_v2_1yr",
+     "label": "Unemployment rate (ACS 1-year)",
+     "domain": "economics",
+     "unit": "percent",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 2,
+     "blackShare": 0.022
+    },
+    {
+     "id": "acs_median_family_income_v2_1yr",
+     "label": "Median family income (ACS 1-year)",
+     "domain": "economics",
+     "unit": "usd",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs_median_household_income_v2_1yr",
+     "label": "Median household income (ACS 1-year)",
+     "domain": "economics",
+     "unit": "usd",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs_per_capita_income_v2_1yr",
+     "label": "Per capita income (ACS 1-year)",
+     "domain": "economics",
+     "unit": "usd",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs_poverty_rate_v2_1yr",
+     "label": "Poverty rate (ACS 1-year)",
+     "domain": "economics",
+     "unit": "percent",
+     "geos": 3,
+     "share": 0.032,
+     "blackGeos": 1,
+     "blackShare": 0.011
+    },
+    {
+     "id": "nea_edu_scorecard_completion_rate_4yr_pct_cohort_weighted",
+     "label": "Completion rate (cohort-weighted across institutions located in the geography)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 12,
+     "share": 0.129,
+     "blackGeos": 5,
+     "blackShare": 0.054
+    },
+    {
+     "id": "hud_qct_tract_count",
+     "label": "HUD Qualified Census Tracts in county",
+     "domain": "housing",
+     "unit": "count",
+     "geos": 13,
+     "share": 0.14,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b10051_grandparents_responsible_pct",
+     "label": "Grandparents responsible for their grandchildren (% of grandparents living with grandchildren)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 44,
+     "share": 0.473,
+     "blackGeos": 3,
+     "blackShare": 0.032
+    },
+    {
+     "id": "acs5_b17010_single_mother_family_poverty_pct",
+     "label": "Female-householder families with children below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 58,
+     "share": 0.624,
+     "blackGeos": 6,
+     "blackShare": 0.065
+    },
+    {
+     "id": "acs5_b14003_preschool_enrollment_rate_3to4",
+     "label": "Children 3-4 enrolled in preschool or school (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 66,
+     "share": 0.71,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_snap_households_below_poverty_pct",
+     "label": "SNAP households with income below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 70,
+     "share": 0.753,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b14005_not_enrolled_no_diploma_rate",
+     "label": "Youth 16-19 not in school without a diploma (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 75,
+     "share": 0.806,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_poor_households_receiving_snap_pct",
+     "label": "Households below poverty that receive SNAP (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 78,
+     "share": 0.839,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25140_renter_cost_burdened_rate",
+     "label": "Rent burden, renters paying over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 79,
+     "share": 0.849,
+     "blackGeos": 9,
+     "blackShare": 0.097
+    },
+    {
+     "id": "acs5_b25140_renter_severe_cost_burdened_rate",
+     "label": "Severe rent burden, renters paying over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 79,
+     "share": 0.849,
+     "blackGeos": 9,
+     "blackShare": 0.097
+    },
+    {
+     "id": "acs5_b25070_rent_burdened_rate",
+     "label": "Rent burden, all renters paying 30%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 82,
+     "share": 0.882,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25070_severe_rent_burdened_rate",
+     "label": "Severe rent burden, all renters paying 50%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 82,
+     "share": 0.882,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b17010_family_child_poverty_pct",
+     "label": "Families with related children under 18 below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 84,
+     "share": 0.903,
+     "blackGeos": 8,
+     "blackShare": 0.086
+    }
+   ]
+  },
+  "zcta": {
+   "universe": 586,
+   "indicators": 133,
+   "medianShare": 0.896,
+   "below50": 11,
+   "full": 10,
+   "lowest": [
+    {
+     "id": "acs5_b10051_grandparents_responsible_pct",
+     "label": "Grandparents responsible for their grandchildren (% of grandparents living with grandchildren)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 86,
+     "share": 0.147,
+     "blackGeos": 7,
+     "blackShare": 0.012
+    },
+    {
+     "id": "acs5_b17010_single_mother_family_poverty_pct",
+     "label": "Female-householder families with children below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 108,
+     "share": 0.184,
+     "blackGeos": 28,
+     "blackShare": 0.048
+    },
+    {
+     "id": "acs5_b14003_preschool_enrollment_rate_3to4",
+     "label": "Children 3-4 enrolled in preschool or school (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 121,
+     "share": 0.206,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_snap_households_below_poverty_pct",
+     "label": "SNAP households with income below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 127,
+     "share": 0.217,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_poor_households_receiving_snap_pct",
+     "label": "Households below poverty that receive SNAP (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 154,
+     "share": 0.263,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25140_renter_cost_burdened_rate",
+     "label": "Rent burden, renters paying over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 185,
+     "share": 0.316,
+     "blackGeos": 41,
+     "blackShare": 0.07
+    },
+    {
+     "id": "acs5_b25140_renter_severe_cost_burdened_rate",
+     "label": "Severe rent burden, renters paying over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 185,
+     "share": 0.316,
+     "blackGeos": 41,
+     "blackShare": 0.07
+    },
+    {
+     "id": "acs5_b14005_not_enrolled_no_diploma_rate",
+     "label": "Youth 16-19 not in school without a diploma (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 199,
+     "share": 0.34,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25070_rent_burdened_rate",
+     "label": "Rent burden, all renters paying 30%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 225,
+     "share": 0.384,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25070_severe_rent_burdened_rate",
+     "label": "Severe rent burden, all renters paying 50%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 225,
+     "share": 0.384,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25044_renter_no_vehicle_pct",
+     "label": "Renter households with no vehicle available (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 265,
+     "share": 0.452,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b08201_one_person_no_vehicle_pct",
+     "label": "One-person households with no vehicle (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 306,
+     "share": 0.522,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b17010_family_child_poverty_pct",
+     "label": "Families with related children under 18 below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 311,
+     "share": 0.531,
+     "blackGeos": 43,
+     "blackShare": 0.073
+    },
+    {
+     "id": "acs5_b09005_children_single_parent_households_pct",
+     "label": "Children in households with no spouse/partner of the householder (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 428,
+     "share": 0.73,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b28005_children_no_broadband_rate",
+     "label": "Children under 18 without home broadband (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 439,
+     "share": 0.749,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b28005_children_no_computer_rate",
+     "label": "Children under 18 with no computer at home (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 439,
+     "share": 0.749,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b18101_disability_65plus_pct",
+     "label": "Adults 65+ with a disability (%)",
+     "domain": "health",
+     "unit": "percent",
+     "geos": 439,
+     "share": 0.749,
+     "blackGeos": 20,
+     "blackShare": 0.034
+    },
+    {
+     "id": "acs5_b09010_children_in_benefit_households_pct",
+     "label": "Children in households receiving SSI, cash assistance or SNAP (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 448,
+     "share": 0.765,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b18101_disability_under18_pct",
+     "label": "Children under 18 with a disability (%)",
+     "domain": "health",
+     "unit": "percent",
+     "geos": 449,
+     "share": 0.766,
+     "blackGeos": 62,
+     "blackShare": 0.106
+    },
+    {
+     "id": "acs5_c27001_uninsured_under19_pct",
+     "label": "Uninsured rate, children under 19 (%)",
+     "domain": "health_insurance",
+     "unit": "percent",
+     "geos": 450,
+     "share": 0.768,
+     "blackGeos": 62,
+     "blackShare": 0.106
+    },
+    {
+     "id": "acs5_b25140_owner_cost_burdened_rate",
+     "label": "Owner cost burden, over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 456,
+     "share": 0.778,
+     "blackGeos": 25,
+     "blackShare": 0.043
+    },
+    {
+     "id": "acs5_b25140_owner_severe_cost_burdened_rate",
+     "label": "Severe owner cost burden, over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 456,
+     "share": 0.778,
+     "blackGeos": 25,
+     "blackShare": 0.043
+    },
+    {
+     "id": "acs5_b17010_family_poverty_pct",
+     "label": "Families below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 467,
+     "share": 0.797,
+     "blackGeos": 50,
+     "blackShare": 0.085
+    },
+    {
+     "id": "acs5_b25140_cost_burdened_rate",
+     "label": "Housing cost burden, over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 475,
+     "share": 0.811,
+     "blackGeos": 50,
+     "blackShare": 0.085
+    },
+    {
+     "id": "acs5_b25140_severe_cost_burdened_rate",
+     "label": "Severe housing cost burden, over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 475,
+     "share": 0.811,
+     "blackGeos": 50,
+     "blackShare": 0.085
+    }
+   ]
+  },
+  "place": {
+   "universe": 593,
+   "indicators": 129,
+   "medianShare": 0.661,
+   "below50": 23,
+   "full": 7,
+   "lowest": [
+    {
+     "id": "acs5_b10051_grandparents_responsible_pct",
+     "label": "Grandparents responsible for their grandchildren (% of grandparents living with grandchildren)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 29,
+     "share": 0.049,
+     "blackGeos": 2,
+     "blackShare": 0.003
+    },
+    {
+     "id": "acs5_b17010_single_mother_family_poverty_pct",
+     "label": "Female-householder families with children below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 45,
+     "share": 0.076,
+     "blackGeos": 5,
+     "blackShare": 0.008
+    },
+    {
+     "id": "acs5_b14003_preschool_enrollment_rate_3to4",
+     "label": "Children 3-4 enrolled in preschool or school (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 50,
+     "share": 0.084,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_snap_households_below_poverty_pct",
+     "label": "SNAP households with income below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 61,
+     "share": 0.103,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_poor_households_receiving_snap_pct",
+     "label": "Households below poverty that receive SNAP (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 74,
+     "share": 0.125,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b14005_not_enrolled_no_diploma_rate",
+     "label": "Youth 16-19 not in school without a diploma (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 87,
+     "share": 0.147,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25140_renter_cost_burdened_rate",
+     "label": "Rent burden, renters paying over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 117,
+     "share": 0.197,
+     "blackGeos": 10,
+     "blackShare": 0.017
+    },
+    {
+     "id": "acs5_b25140_renter_severe_cost_burdened_rate",
+     "label": "Severe rent burden, renters paying over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 117,
+     "share": 0.197,
+     "blackGeos": 10,
+     "blackShare": 0.017
+    },
+    {
+     "id": "acs5_b25070_rent_burdened_rate",
+     "label": "Rent burden, all renters paying 30%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 137,
+     "share": 0.231,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25070_severe_rent_burdened_rate",
+     "label": "Severe rent burden, all renters paying 50%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 137,
+     "share": 0.231,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25044_renter_no_vehicle_pct",
+     "label": "Renter households with no vehicle available (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 139,
+     "share": 0.234,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b17010_family_child_poverty_pct",
+     "label": "Families with related children under 18 below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 161,
+     "share": 0.272,
+     "blackGeos": 10,
+     "blackShare": 0.017
+    },
+    {
+     "id": "acs5_b08201_one_person_no_vehicle_pct",
+     "label": "One-person households with no vehicle (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 178,
+     "share": 0.3,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b18101_disability_65plus_pct",
+     "label": "Adults 65+ with a disability (%)",
+     "domain": "health",
+     "unit": "percent",
+     "geos": 227,
+     "share": 0.383,
+     "blackGeos": 5,
+     "blackShare": 0.008
+    },
+    {
+     "id": "acs5_b28005_children_no_broadband_rate",
+     "label": "Children under 18 without home broadband (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 260,
+     "share": 0.438,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b28005_children_no_computer_rate",
+     "label": "Children under 18 with no computer at home (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 260,
+     "share": 0.438,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b09005_children_single_parent_households_pct",
+     "label": "Children in households with no spouse/partner of the householder (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 260,
+     "share": 0.438,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b09010_children_in_benefit_households_pct",
+     "label": "Children in households receiving SSI, cash assistance or SNAP (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 260,
+     "share": 0.438,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b18101_disability_under18_pct",
+     "label": "Children under 18 with a disability (%)",
+     "domain": "health",
+     "unit": "percent",
+     "geos": 261,
+     "share": 0.44,
+     "blackGeos": 14,
+     "blackShare": 0.024
+    },
+    {
+     "id": "acs5_b17010_family_poverty_pct",
+     "label": "Families below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 265,
+     "share": 0.447,
+     "blackGeos": 11,
+     "blackShare": 0.019
+    },
+    {
+     "id": "acs5_c27001_uninsured_under19_pct",
+     "label": "Uninsured rate, children under 19 (%)",
+     "domain": "health_insurance",
+     "unit": "percent",
+     "geos": 266,
+     "share": 0.449,
+     "blackGeos": 14,
+     "blackShare": 0.024
+    },
+    {
+     "id": "acs5_b25140_owner_cost_burdened_rate",
+     "label": "Owner cost burden, over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 290,
+     "share": 0.489,
+     "blackGeos": 4,
+     "blackShare": 0.007
+    },
+    {
+     "id": "acs5_b25140_owner_severe_cost_burdened_rate",
+     "label": "Severe owner cost burden, over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 290,
+     "share": 0.489,
+     "blackGeos": 4,
+     "blackShare": 0.007
+    },
+    {
+     "id": "acs5_b25044_owner_no_vehicle_pct",
+     "label": "Owner households with no vehicle available (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 314,
+     "share": 0.53,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25140_cost_burdened_rate",
+     "label": "Housing cost burden, over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 326,
+     "share": 0.55,
+     "blackGeos": 12,
+     "blackShare": 0.02
+    }
+   ]
+  },
+  "tract": {
+   "universe": 553,
+   "indicators": 123,
+   "medianShare": 0.993,
+   "below50": 5,
+   "full": 9,
+   "lowest": [
+    {
+     "id": "acs5_b10051_grandparents_responsible_pct",
+     "label": "Grandparents responsible for their grandchildren (% of grandparents living with grandchildren)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 64,
+     "share": 0.116,
+     "blackGeos": 2,
+     "blackShare": 0.004
+    },
+    {
+     "id": "hud_qct_designated",
+     "label": "HUD Qualified Census Tract (1 = designated)",
+     "domain": "housing",
+     "unit": "flag",
+     "geos": 82,
+     "share": 0.148,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b17010_single_mother_family_poverty_pct",
+     "label": "Female-householder families with children below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 191,
+     "share": 0.345,
+     "blackGeos": 22,
+     "blackShare": 0.04
+    },
+    {
+     "id": "acs5_b14003_preschool_enrollment_rate_3to4",
+     "label": "Children 3-4 enrolled in preschool or school (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 209,
+     "share": 0.378,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_snap_households_below_poverty_pct",
+     "label": "SNAP households with income below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 236,
+     "share": 0.427,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b22003_poor_households_receiving_snap_pct",
+     "label": "Households below poverty that receive SNAP (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 342,
+     "share": 0.618,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b14005_not_enrolled_no_diploma_rate",
+     "label": "Youth 16-19 not in school without a diploma (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 431,
+     "share": 0.779,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25070_rent_burdened_rate",
+     "label": "Rent burden, all renters paying 30%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 487,
+     "share": 0.881,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25070_severe_rent_burdened_rate",
+     "label": "Severe rent burden, all renters paying 50%+ of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 487,
+     "share": 0.881,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25140_renter_cost_burdened_rate",
+     "label": "Rent burden, renters paying over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 487,
+     "share": 0.881,
+     "blackGeos": 78,
+     "blackShare": 0.141
+    },
+    {
+     "id": "acs5_b25140_renter_severe_cost_burdened_rate",
+     "label": "Severe rent burden, renters paying over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 487,
+     "share": 0.881,
+     "blackGeos": 78,
+     "blackShare": 0.141
+    },
+    {
+     "id": "acs5_b25071_median_rent_burden",
+     "label": "Median gross rent as % of household income",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 507,
+     "share": 0.917,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b14007_preschool_students",
+     "label": "Students enrolled in preschool",
+     "domain": "education",
+     "unit": "count",
+     "geos": 509,
+     "share": 0.92,
+     "blackGeos": 51,
+     "blackShare": 0.092
+    },
+    {
+     "id": "acs5_b25044_renter_no_vehicle_pct",
+     "label": "Renter households with no vehicle available (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 515,
+     "share": 0.931,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b17010_family_child_poverty_pct",
+     "label": "Families with related children under 18 below poverty (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 530,
+     "share": 0.958,
+     "blackGeos": 40,
+     "blackShare": 0.072
+    },
+    {
+     "id": "acs5_b08201_one_person_no_vehicle_pct",
+     "label": "One-person households with no vehicle (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 532,
+     "share": 0.962,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25064_median_gross_rent",
+     "label": "Median gross rent ($/month)",
+     "domain": "housing",
+     "unit": "dollars",
+     "geos": 533,
+     "share": 0.964,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b25077_median_home_value",
+     "label": "Median home value ($)",
+     "domain": "housing",
+     "unit": "dollars",
+     "geos": 540,
+     "share": 0.976,
+     "blackGeos": 47,
+     "blackShare": 0.085
+    },
+    {
+     "id": "acs5_b25140_owner_cost_burdened_rate",
+     "label": "Owner cost burden, over 30% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 541,
+     "share": 0.978,
+     "blackGeos": 28,
+     "blackShare": 0.051
+    },
+    {
+     "id": "acs5_b25140_owner_severe_cost_burdened_rate",
+     "label": "Severe owner cost burden, over 50% of income (%)",
+     "domain": "housing",
+     "unit": "percent",
+     "geos": 541,
+     "share": 0.978,
+     "blackGeos": 28,
+     "blackShare": 0.051
+    },
+    {
+     "id": "acs5_b25044_owner_no_vehicle_pct",
+     "label": "Owner households with no vehicle available (%)",
+     "domain": "infrastructure",
+     "unit": "percent",
+     "geos": 541,
+     "share": 0.978,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b28005_children_no_broadband_rate",
+     "label": "Children under 18 without home broadband (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 543,
+     "share": 0.982,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b28005_children_no_computer_rate",
+     "label": "Children under 18 with no computer at home (%)",
+     "domain": "education",
+     "unit": "percent",
+     "geos": 543,
+     "share": 0.982,
+     "blackGeos": 0,
+     "blackShare": 0
+    },
+    {
+     "id": "acs5_b18101_disability_under18_pct",
+     "label": "Children under 18 with a disability (%)",
+     "domain": "health",
+     "unit": "percent",
+     "geos": 543,
+     "share": 0.982,
+     "blackGeos": 81,
+     "blackShare": 0.146
+    },
+    {
+     "id": "acs5_b09005_children_single_parent_households_pct",
+     "label": "Children in households with no spouse/partner of the householder (%)",
+     "domain": "social_services",
+     "unit": "percent",
+     "geos": 543,
+     "share": 0.982,
+     "blackGeos": 0,
+     "blackShare": 0
+    }
+   ]
+  }
+ }
+}

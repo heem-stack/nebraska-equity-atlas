@@ -1,0 +1,1002 @@
+{
+ "geo_indicators_economics_acs5_child_poverty_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_child_poverty_tract_2009.json\",\n \"rows\": 687,\n \"fails\": {\n  \"GEO_ID_TRACT\": 170\n },\n \"warns\": {},\n \"indicators\": 1,\n \"compareCapableCellShare\": 0.057,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980200\",\n   \"31019969201\",\n   \"31021983100\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_child_poverty_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_child_poverty_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_child_poverty_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_earnings_tract_2009.json\",\n \"rows\": 6914,\n \"fails\": {\n  \"GEO_ID_TRACT\": 1775\n },\n \"warns\": {},\n \"indicators\": 4,\n \"compareCapableCellShare\": 0.405,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980200\",\n   \"31011980200\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_earnings_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_earnings_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2011.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2012.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2013.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_earnings_zcta_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_gini_place_2010_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_gini_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_gini_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_gini_tract_2010_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_income_distribution_tract_2009.json\",\n \"rows\": 2422,\n \"fails\": {\n  \"GEO_ID_TRACT\": 596\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 0.143,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980200\",\n   \"31011980200\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_income_distribution_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_income_distribution_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2011.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2012.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2013.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_income_distribution_zcta_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_labor_tract_2009.json\",\n \"rows\": 2883,\n \"fails\": {\n  \"GEO_ID_TRACT\": 661\n },\n \"warns\": {\n  \"UNEMPLOYMENT_OVER_60\": 1\n },\n \"indicators\": 3,\n \"compareCapableCellShare\": 0.236,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980200\",\n   \"31019969201\",\n   \"31019969201\"\n  ],\n  \"RANGE\": [\n   \"acs_unemployment_rate_v2 max=88.52\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_labor_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_labor_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2011.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2012.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2013.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_labor_zcta_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_median_family_income_tract_2009.json\",\n \"rows\": 1814,\n \"fails\": {\n  \"GEO_ID_TRACT\": 462\n },\n \"warns\": {},\n \"indicators\": 1,\n \"compareCapableCellShare\": 0.28,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980200\",\n   \"31011980200\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_median_family_income_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_median_family_income_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_family_income_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_median_hh_income_tract_2009.json\",\n \"rows\": 2066,\n \"fails\": {\n  \"GEO_ID_TRACT\": 510\n },\n \"warns\": {},\n \"indicators\": 1,\n \"compareCapableCellShare\": 0.323,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980200\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_median_hh_income_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_median_hh_income_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_median_hh_income_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_per_capita_income_tract_2009.json\",\n \"rows\": 2672,\n \"fails\": {\n  \"GEO_ID_TRACT\": 684\n },\n \"warns\": {\n  \"NEGATIVE_VALUES\": 1\n },\n \"indicators\": 1,\n \"compareCapableCellShare\": 0.455,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980200\"\n  ],\n  \"NEG\": [\n   \"acs_per_capita_income_v2 min=-4177\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_per_capita_income_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_per_capita_income_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_per_capita_income_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2011.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2012.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2013.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_income_zcta_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_place_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_place_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_place_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_state_county_2009.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_state_county_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_tract_2009.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_economics_acs5_poverty_tract_2009.json\",\n \"rows\": 1742,\n \"fails\": {\n  \"GEO_ID_TRACT\": 426\n },\n \"warns\": {},\n \"indicators\": 1,\n \"compareCapableCellShare\": 0.207,\n \"samples\": {\n  \"GEO_ID\": [\n   \"31011980100\",\n   \"31011980100\",\n   \"31011980200\",\n   \"31011980200\"\n  ]\n }\n}\n==> geo_indicators_economics_acs5_poverty_tract_2009.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_economics_acs5_poverty_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_poverty_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs5_snap_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_child_poverty_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_child_poverty_state_county_2005_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_child_poverty_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_earnings_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_earnings_state_county_2005_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_earnings_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_gini_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_gini_state_county_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_income_distribution_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_income_distribution_state_county_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_labor_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_labor_state_county_2005_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_labor_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_median_family_income_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_median_family_income_state_county_2005_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_median_family_income_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_median_hh_income_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_median_hh_income_state_county_2005_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_median_hh_income_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_per_capita_income_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_per_capita_income_state_county_2005_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_per_capita_income_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_poverty_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_poverty_state_county_2005_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_acs1_poverty_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_commute_state_county_2019_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_place_2010_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_place_2019_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_state_county_2010_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_state_county_2019_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_tract_2010_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_tract_2015_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_tract_2020_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2011.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2012.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2013.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2014.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs5_occupation_zcta_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_saipe_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_cbp_nonemployer_state_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_abs_state_county_2018_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_county_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_state_2015_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_state_2018_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_state_2021_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_industry_state_2024_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_qwi_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_economics_bls_laus_state_county_2015_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_county_2015_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_place_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2015.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2016.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2017.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2018.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2019.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2020.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2021.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2022.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2023.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_tract_2024.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_lodes_zcta_2015.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2015.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2015.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2016.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2016.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2016.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2017.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2017.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2017.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2018.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2018.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2018.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2019.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2019.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2019.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2020.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2020.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2020.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2021.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2021.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2021.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2022.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2022.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2022.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2023.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2023.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2023.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_lodes_zcta_2024.json": {
+  "lint": false,
+  "validate": true,
+  "lint_tail": "{\n \"file\": \"geo_indicators_workforce_lodes_zcta_2024.json\",\n \"rows\": 9472,\n \"fails\": {\n  \"GEO_ID_ZCTA\": 96\n },\n \"warns\": {},\n \"indicators\": 2,\n \"compareCapableCellShare\": 1,\n \"samples\": {\n  \"GEO_ID\": [\n   \"51557\",\n   \"51557\",\n   \"51557\",\n   \"51557\"\n  ]\n }\n}\n==> geo_indicators_workforce_lodes_zcta_2024.json: FAIL\n",
+  "validate_tail": "data:validate  intake (1 file, strict)   rows served 0   registry 1229 indicators\nclass             severity  keys    count\nLABEL_DUP         warn      59      152\n\nPASS\n"
+ },
+ "geo_indicators_workforce_acs1_occupation_place_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ },
+ "geo_indicators_workforce_acs1_occupation_state_county_2005_2025.json": {
+  "lint": true,
+  "validate": true
+ }
+}

@@ -1,0 +1,1925 @@
+{
+ "checks": [
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2015,
+   "pums_all": 12.84,
+   "table_all": 12.98,
+   "diff": -0.14,
+   "z": -0.66
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2015,
+   "pums_all": 74.95,
+   "table_all": 74.75,
+   "diff": 0.2,
+   "z": 0.63
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2015,
+   "pums_all": 26.67,
+   "table_all": 26.86,
+   "diff": -0.19,
+   "z": -0.9
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2015,
+   "pums_all": 5.62,
+   "table_all": 5.7,
+   "diff": -0.08,
+   "z": -0.47
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2015,
+   "pums_all": 12.77,
+   "table_all": 12.98,
+   "diff": -0.21,
+   "z": -0.52
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2015,
+   "pums_all": 2.0,
+   "table_all": 1.99,
+   "diff": 0.01,
+   "z": 0.15
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2015,
+   "pums_all": 61.88,
+   "table_all": 61.78,
+   "diff": 0.1,
+   "z": 0.33
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2015,
+   "pums_all": 7.57,
+   "table_all": 7.68,
+   "diff": -0.11,
+   "z": -0.7
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2015,
+   "pums_all": 27.73,
+   "table_all": 27.69,
+   "diff": 0.04,
+   "z": 0.15
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2015,
+   "pums_all": 0.47,
+   "table_all": 0.44,
+   "diff": 0.03,
+   "z": 0.58
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2015,
+   "pums_all": 1.33,
+   "table_all": 1.37,
+   "diff": -0.04,
+   "z": -0.74
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2015,
+   "pums_all": 0.25,
+   "table_all": 0.29,
+   "diff": -0.04,
+   "z": -0.75
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2015,
+   "pums_all": 1.99,
+   "table_all": 2.05,
+   "diff": -0.06,
+   "z": -0.62
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2015,
+   "pums_all": 2.96,
+   "table_all": 2.9,
+   "diff": 0.06,
+   "z": 0.49
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2015,
+   "pums_all": 6.11,
+   "table_all": 6.12,
+   "diff": -0.01,
+   "z": -0.05
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2015,
+   "pums": 7.59,
+   "table": 7.74,
+   "diff": -0.15,
+   "z": -0.71
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2015,
+   "pums": 17.68,
+   "table": 16.67,
+   "diff": 1.01,
+   "z": 0.75
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2015,
+   "pums": 33.37,
+   "table": 30.29,
+   "diff": 3.08,
+   "z": 1.18
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2015,
+   "pums": 8.91,
+   "table": 10.63,
+   "diff": -1.72,
+   "z": -1.28
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2015,
+   "pums": 31.19,
+   "table": 31.24,
+   "diff": -0.05,
+   "z": -0.02
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2015,
+   "pums": 13.75,
+   "table": 12.79,
+   "diff": 0.96,
+   "z": 0.69
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2015,
+   "pums": 24.97,
+   "table": 25.93,
+   "diff": -0.96,
+   "z": -0.91
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2015,
+   "pums": 10.1,
+   "table": 10.27,
+   "diff": -0.17,
+   "z": -0.8
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2016,
+   "pums_all": 13.03,
+   "table_all": 12.98,
+   "diff": 0.05,
+   "z": 0.22
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2016,
+   "pums_all": 75.27,
+   "table_all": 75.18,
+   "diff": 0.09,
+   "z": 0.29
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2016,
+   "pums_all": 27.03,
+   "table_all": 27.05,
+   "diff": -0.02,
+   "z": -0.11
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2016,
+   "pums_all": 5.63,
+   "table_all": 5.66,
+   "diff": -0.03,
+   "z": -0.2
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2016,
+   "pums_all": 12.78,
+   "table_all": 12.89,
+   "diff": -0.11,
+   "z": -0.28
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2016,
+   "pums_all": 1.95,
+   "table_all": 1.95,
+   "diff": 0.0,
+   "z": 0.01
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2016,
+   "pums_all": 60.82,
+   "table_all": 60.76,
+   "diff": 0.06,
+   "z": 0.18
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2016,
+   "pums_all": 7.51,
+   "table_all": 7.55,
+   "diff": -0.04,
+   "z": -0.26
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2016,
+   "pums_all": 28.91,
+   "table_all": 28.92,
+   "diff": -0.01,
+   "z": -0.02
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2016,
+   "pums_all": 0.43,
+   "table_all": 0.39,
+   "diff": 0.04,
+   "z": 0.85
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2016,
+   "pums_all": 1.31,
+   "table_all": 1.37,
+   "diff": -0.06,
+   "z": -0.85
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2016,
+   "pums_all": 0.32,
+   "table_all": 0.31,
+   "diff": 0.01,
+   "z": 0.19
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2016,
+   "pums_all": 1.87,
+   "table_all": 1.97,
+   "diff": -0.1,
+   "z": -0.91
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2016,
+   "pums_all": 2.98,
+   "table_all": 2.86,
+   "diff": 0.12,
+   "z": 0.96
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2016,
+   "pums_all": 6.13,
+   "table_all": 6.13,
+   "diff": -0.0,
+   "z": -0.01
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2016,
+   "pums": 7.0,
+   "table": 7.14,
+   "diff": -0.14,
+   "z": -0.73
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2016,
+   "pums": 17.2,
+   "table": 16.37,
+   "diff": 0.83,
+   "z": 0.69
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2016,
+   "pums": 32.17,
+   "table": 29.07,
+   "diff": 3.1,
+   "z": 1.36
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2016,
+   "pums": 7.14,
+   "table": 9.86,
+   "diff": -2.72,
+   "z": -2.33
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2016,
+   "pums": 27.18,
+   "table": 28.31,
+   "diff": -1.13,
+   "z": -0.42
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2016,
+   "pums": 12.62,
+   "table": 12.3,
+   "diff": 0.32,
+   "z": 0.23
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2016,
+   "pums": 23.71,
+   "table": 24.91,
+   "diff": -1.2,
+   "z": -1.13
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2016,
+   "pums": 9.45,
+   "table": 9.68,
+   "diff": -0.23,
+   "z": -1.16
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2017,
+   "pums_all": 12.98,
+   "table_all": 12.88,
+   "diff": 0.1,
+   "z": 0.53
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2017,
+   "pums_all": 75.54,
+   "table_all": 75.74,
+   "diff": -0.2,
+   "z": -0.63
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2017,
+   "pums_all": 27.24,
+   "table_all": 27.19,
+   "diff": 0.05,
+   "z": 0.26
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2017,
+   "pums_all": 5.58,
+   "table_all": 5.56,
+   "diff": 0.02,
+   "z": 0.15
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2017,
+   "pums_all": 12.72,
+   "table_all": 12.73,
+   "diff": -0.01,
+   "z": -0.02
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2017,
+   "pums_all": 1.88,
+   "table_all": 1.87,
+   "diff": 0.01,
+   "z": 0.06
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2017,
+   "pums_all": 59.78,
+   "table_all": 59.75,
+   "diff": 0.03,
+   "z": 0.1
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2017,
+   "pums_all": 7.45,
+   "table_all": 7.48,
+   "diff": -0.03,
+   "z": -0.23
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2017,
+   "pums_all": 30.2,
+   "table_all": 30.1,
+   "diff": 0.1,
+   "z": 0.34
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2017,
+   "pums_all": 0.39,
+   "table_all": 0.36,
+   "diff": 0.03,
+   "z": 0.59
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2017,
+   "pums_all": 1.24,
+   "table_all": 1.3,
+   "diff": -0.06,
+   "z": -0.95
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2017,
+   "pums_all": 0.32,
+   "table_all": 0.36,
+   "diff": -0.04,
+   "z": -0.87
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2017,
+   "pums_all": 1.88,
+   "table_all": 1.92,
+   "diff": -0.04,
+   "z": -0.46
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2017,
+   "pums_all": 2.9,
+   "table_all": 2.83,
+   "diff": 0.07,
+   "z": 0.58
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2017,
+   "pums_all": 6.13,
+   "table_all": 6.21,
+   "diff": -0.08,
+   "z": -0.55
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2017,
+   "pums": 6.62,
+   "table": 6.61,
+   "diff": 0.01,
+   "z": 0.07
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2017,
+   "pums": 16.35,
+   "table": 15.5,
+   "diff": 0.85,
+   "z": 0.76
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2017,
+   "pums": 28.75,
+   "table": 26.06,
+   "diff": 2.69,
+   "z": 1.2
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2017,
+   "pums": 6.26,
+   "table": 8.54,
+   "diff": -2.28,
+   "z": -2.14
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2017,
+   "pums": 24.07,
+   "table": 25.79,
+   "diff": -1.72,
+   "z": -0.74
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2017,
+   "pums": 12.14,
+   "table": 11.2,
+   "diff": 0.94,
+   "z": 0.69
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2017,
+   "pums": 22.14,
+   "table": 23.18,
+   "diff": -1.04,
+   "z": -0.99
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2017,
+   "pums": 8.96,
+   "table": 9.04,
+   "diff": -0.08,
+   "z": -0.37
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2018,
+   "pums_all": 13.02,
+   "table_all": 12.97,
+   "diff": 0.05,
+   "z": 0.25
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2018,
+   "pums_all": 75.69,
+   "table_all": 76.04,
+   "diff": -0.35,
+   "z": -1.24
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2018,
+   "pums_all": 27.61,
+   "table_all": 27.59,
+   "diff": 0.02,
+   "z": 0.08
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2018,
+   "pums_all": 5.35,
+   "table_all": 5.37,
+   "diff": -0.02,
+   "z": -0.14
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2018,
+   "pums_all": 12.22,
+   "table_all": 12.34,
+   "diff": -0.12,
+   "z": -0.26
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2018,
+   "pums_all": 1.79,
+   "table_all": 1.79,
+   "diff": 0.0,
+   "z": 0.04
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2018,
+   "pums_all": 59.45,
+   "table_all": 59.32,
+   "diff": 0.13,
+   "z": 0.45
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2018,
+   "pums_all": 7.48,
+   "table_all": 7.45,
+   "diff": 0.03,
+   "z": 0.2
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2018,
+   "pums_all": 30.48,
+   "table_all": 30.57,
+   "diff": -0.09,
+   "z": -0.31
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2018,
+   "pums_all": 0.39,
+   "table_all": 0.38,
+   "diff": 0.01,
+   "z": 0.28
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2018,
+   "pums_all": 1.2,
+   "table_all": 1.24,
+   "diff": -0.04,
+   "z": -0.66
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2018,
+   "pums_all": 0.37,
+   "table_all": 0.38,
+   "diff": -0.01,
+   "z": -0.11
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2018,
+   "pums_all": 1.83,
+   "table_all": 1.85,
+   "diff": -0.02,
+   "z": -0.26
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2018,
+   "pums_all": 3.07,
+   "table_all": 2.95,
+   "diff": 0.12,
+   "z": 1.15
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2018,
+   "pums_all": 6.36,
+   "table_all": 6.43,
+   "diff": -0.07,
+   "z": -0.45
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2018,
+   "pums": 6.27,
+   "table": 6.02,
+   "diff": 0.25,
+   "z": 1.36
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2018,
+   "pums": 14.19,
+   "table": 14.19,
+   "diff": 0.0,
+   "z": 0.0
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2018,
+   "pums": 25.29,
+   "table": 26.88,
+   "diff": -1.59,
+   "z": -0.71
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2018,
+   "pums": 6.13,
+   "table": 7.51,
+   "diff": -1.38,
+   "z": -1.58
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2018,
+   "pums": 21.95,
+   "table": 23.29,
+   "diff": -1.34,
+   "z": -0.6
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2018,
+   "pums": 11.86,
+   "table": 9.95,
+   "diff": 1.91,
+   "z": 1.4
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2018,
+   "pums": 21.63,
+   "table": 22.24,
+   "diff": -0.61,
+   "z": -0.64
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2018,
+   "pums": 8.53,
+   "table": 8.42,
+   "diff": 0.11,
+   "z": 0.59
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2019,
+   "pums_all": 12.92,
+   "table_all": 12.88,
+   "diff": 0.04,
+   "z": 0.2
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2019,
+   "pums_all": 75.73,
+   "table_all": 76.06,
+   "diff": -0.33,
+   "z": -1.15
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2019,
+   "pums_all": 27.81,
+   "table_all": 27.74,
+   "diff": 0.07,
+   "z": 0.33
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2019,
+   "pums_all": 5.52,
+   "table_all": 5.39,
+   "diff": 0.13,
+   "z": 0.8
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2019,
+   "pums_all": 12.58,
+   "table_all": 12.46,
+   "diff": 0.12,
+   "z": 0.28
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2019,
+   "pums_all": 1.87,
+   "table_all": 1.76,
+   "diff": 0.11,
+   "z": 1.1
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2019,
+   "pums_all": 59.08,
+   "table_all": 59.17,
+   "diff": -0.09,
+   "z": -0.26
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2019,
+   "pums_all": 7.48,
+   "table_all": 7.38,
+   "diff": 0.1,
+   "z": 0.62
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2019,
+   "pums_all": 30.8,
+   "table_all": 30.78,
+   "diff": 0.02,
+   "z": 0.06
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2019,
+   "pums_all": 0.43,
+   "table_all": 0.38,
+   "diff": 0.05,
+   "z": 0.91
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2019,
+   "pums_all": 1.11,
+   "table_all": 1.18,
+   "diff": -0.07,
+   "z": -1.12
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2019,
+   "pums_all": 0.45,
+   "table_all": 0.4,
+   "diff": 0.05,
+   "z": 0.91
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2019,
+   "pums_all": 1.68,
+   "table_all": 1.71,
+   "diff": -0.03,
+   "z": -0.31
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2019,
+   "pums_all": 3.16,
+   "table_all": 3.1,
+   "diff": 0.06,
+   "z": 0.52
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2019,
+   "pums_all": 6.6,
+   "table_all": 6.63,
+   "diff": -0.03,
+   "z": -0.18
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2019,
+   "pums": 5.95,
+   "table": 5.76,
+   "diff": 0.19,
+   "z": 1.2
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2019,
+   "pums": 15.24,
+   "table": 14.48,
+   "diff": 0.76,
+   "z": 0.62
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2019,
+   "pums": 23.18,
+   "table": 23.46,
+   "diff": -0.28,
+   "z": -0.15
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2019,
+   "pums": 7.69,
+   "table": 8.04,
+   "diff": -0.35,
+   "z": -0.33
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2019,
+   "pums": 19.42,
+   "table": 22.09,
+   "diff": -2.67,
+   "z": -1.21
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2019,
+   "pums": 11.28,
+   "table": 10.25,
+   "diff": 1.03,
+   "z": 0.71
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2019,
+   "pums": 21.12,
+   "table": 21.48,
+   "diff": -0.36,
+   "z": -0.36
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2019,
+   "pums": 8.32,
+   "table": 8.16,
+   "diff": 0.16,
+   "z": 0.91
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2020,
+   "pums_all": 12.9,
+   "table_all": 13.01,
+   "diff": -0.11,
+   "z": -0.53
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2020,
+   "pums_all": 75.59,
+   "table_all": 75.75,
+   "diff": -0.16,
+   "z": -0.52
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2020,
+   "pums_all": 28.14,
+   "table_all": 28.25,
+   "diff": -0.11,
+   "z": -0.51
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2020,
+   "pums_all": 5.3,
+   "table_all": 5.32,
+   "diff": -0.02,
+   "z": -0.11
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2020,
+   "pums_all": 12.19,
+   "table_all": 12.29,
+   "diff": -0.1,
+   "z": -0.23
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2020,
+   "pums_all": 1.77,
+   "table_all": 1.75,
+   "diff": 0.02,
+   "z": 0.16
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2020,
+   "pums_all": 59.15,
+   "table_all": 59.17,
+   "diff": -0.02,
+   "z": -0.07
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2020,
+   "pums_all": 7.36,
+   "table_all": 7.23,
+   "diff": 0.13,
+   "z": 0.85
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2020,
+   "pums_all": 30.81,
+   "table_all": 30.95,
+   "diff": -0.14,
+   "z": -0.42
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2020,
+   "pums_all": 0.45,
+   "table_all": 0.42,
+   "diff": 0.03,
+   "z": 0.61
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2020,
+   "pums_all": 1.06,
+   "table_all": 1.1,
+   "diff": -0.04,
+   "z": -0.71
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2020,
+   "pums_all": 0.47,
+   "table_all": 0.39,
+   "diff": 0.08,
+   "z": 1.65
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2020,
+   "pums_all": 1.82,
+   "table_all": 1.89,
+   "diff": -0.07,
+   "z": -0.84
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2020,
+   "pums_all": 3.19,
+   "table_all": 3.21,
+   "diff": -0.02,
+   "z": -0.13
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2020,
+   "pums_all": 6.67,
+   "table_all": 6.77,
+   "diff": -0.1,
+   "z": -0.59
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2020,
+   "pums": 5.84,
+   "table": 5.69,
+   "diff": 0.15,
+   "z": 0.82
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2020,
+   "pums": 15.15,
+   "table": 14.32,
+   "diff": 0.83,
+   "z": 0.68
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2020,
+   "pums": 21.86,
+   "table": 22.98,
+   "diff": -1.12,
+   "z": -0.6
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2020,
+   "pums": 8.27,
+   "table": 8.0,
+   "diff": 0.27,
+   "z": 0.22
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2020,
+   "pums": 22.31,
+   "table": 22.83,
+   "diff": -0.52,
+   "z": -0.26
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2020,
+   "pums": 15.46,
+   "table": 14.39,
+   "diff": 1.07,
+   "z": 0.6
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2020,
+   "pums": 21.98,
+   "table": 21.48,
+   "diff": 0.5,
+   "z": 0.43
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2020,
+   "pums": 8.38,
+   "table": 8.14,
+   "diff": 0.24,
+   "z": 1.16
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2021,
+   "pums_all": 13.32,
+   "table_all": 13.41,
+   "diff": -0.09,
+   "z": -0.43
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2021,
+   "pums_all": 75.27,
+   "table_all": 75.31,
+   "diff": -0.04,
+   "z": -0.16
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2021,
+   "pums_all": 28.6,
+   "table_all": 28.7,
+   "diff": -0.1,
+   "z": -0.49
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2021,
+   "pums_all": 5.02,
+   "table_all": 5.07,
+   "diff": -0.05,
+   "z": -0.31
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2021,
+   "pums_all": 11.59,
+   "table_all": 11.76,
+   "diff": -0.17,
+   "z": -0.43
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2021,
+   "pums_all": 1.75,
+   "table_all": 1.74,
+   "diff": 0.01,
+   "z": 0.11
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2021,
+   "pums_all": 59.39,
+   "table_all": 59.53,
+   "diff": -0.14,
+   "z": -0.45
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2021,
+   "pums_all": 7.27,
+   "table_all": 7.08,
+   "diff": 0.19,
+   "z": 1.31
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2021,
+   "pums_all": 30.75,
+   "table_all": 30.88,
+   "diff": -0.13,
+   "z": -0.45
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2021,
+   "pums_all": 0.43,
+   "table_all": 0.4,
+   "diff": 0.03,
+   "z": 0.57
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2021,
+   "pums_all": 1.04,
+   "table_all": 1.01,
+   "diff": 0.03,
+   "z": 0.55
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2021,
+   "pums_all": 0.43,
+   "table_all": 0.39,
+   "diff": 0.04,
+   "z": 0.8
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2021,
+   "pums_all": 1.92,
+   "table_all": 1.97,
+   "diff": -0.05,
+   "z": -0.54
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2021,
+   "pums_all": 3.34,
+   "table_all": 3.42,
+   "diff": -0.08,
+   "z": -0.67
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2021,
+   "pums_all": 6.98,
+   "table_all": 7.04,
+   "diff": -0.06,
+   "z": -0.29
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2021,
+   "pums": 5.64,
+   "table": 5.64,
+   "diff": 0.0,
+   "z": 0.03
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2021,
+   "pums": 13.88,
+   "table": 13.66,
+   "diff": 0.22,
+   "z": 0.17
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2021,
+   "pums": 22.83,
+   "table": 20.51,
+   "diff": 2.32,
+   "z": 1.1
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2021,
+   "pums": 8.45,
+   "table": 7.78,
+   "diff": 0.67,
+   "z": 0.59
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2021,
+   "pums": 24.18,
+   "table": 23.24,
+   "diff": 0.94,
+   "z": 0.45
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2021,
+   "pums": 15.09,
+   "table": 14.04,
+   "diff": 1.05,
+   "z": 0.78
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2021,
+   "pums": 21.81,
+   "table": 20.89,
+   "diff": 0.92,
+   "z": 0.83
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2021,
+   "pums": 8.18,
+   "table": 8.03,
+   "diff": 0.15,
+   "z": 0.82
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2022,
+   "pums_all": 13.97,
+   "table_all": 14.14,
+   "diff": -0.17,
+   "z": -0.78
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2022,
+   "pums_all": 74.87,
+   "table_all": 74.65,
+   "diff": 0.22,
+   "z": 0.81
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2022,
+   "pums_all": 29.56,
+   "table_all": 29.76,
+   "diff": -0.2,
+   "z": -0.94
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2022,
+   "pums_all": 5.02,
+   "table_all": 5.05,
+   "diff": -0.03,
+   "z": -0.18
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2022,
+   "pums_all": 11.54,
+   "table_all": 11.71,
+   "diff": -0.17,
+   "z": -0.4
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2022,
+   "pums_all": 1.75,
+   "table_all": 1.71,
+   "diff": 0.04,
+   "z": 0.45
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2022,
+   "pums_all": 59.62,
+   "table_all": 59.63,
+   "diff": -0.01,
+   "z": -0.03
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2022,
+   "pums_all": 7.32,
+   "table_all": 7.1,
+   "diff": 0.22,
+   "z": 1.5
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2022,
+   "pums_all": 30.56,
+   "table_all": 30.82,
+   "diff": -0.26,
+   "z": -0.93
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2022,
+   "pums_all": 0.38,
+   "table_all": 0.38,
+   "diff": -0.0,
+   "z": -0.03
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2022,
+   "pums_all": 0.97,
+   "table_all": 0.96,
+   "diff": 0.01,
+   "z": 0.21
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2022,
+   "pums_all": 0.48,
+   "table_all": 0.41,
+   "diff": 0.07,
+   "z": 1.41
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2022,
+   "pums_all": 1.9,
+   "table_all": 1.96,
+   "diff": -0.06,
+   "z": -0.56
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2022,
+   "pums_all": 3.42,
+   "table_all": 3.47,
+   "diff": -0.05,
+   "z": -0.38
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2022,
+   "pums_all": 7.13,
+   "table_all": 6.99,
+   "diff": 0.14,
+   "z": 0.73
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2022,
+   "pums": 5.32,
+   "table": 5.4,
+   "diff": -0.08,
+   "z": -0.47
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2022,
+   "pums": 12.9,
+   "table": 13.48,
+   "diff": -0.58,
+   "z": -0.44
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2022,
+   "pums": 23.72,
+   "table": 20.61,
+   "diff": 3.11,
+   "z": 1.43
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2022,
+   "pums": 7.88,
+   "table": 7.37,
+   "diff": 0.51,
+   "z": 0.45
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2022,
+   "pums": 23.9,
+   "table": 22.8,
+   "diff": 1.1,
+   "z": 0.56
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2022,
+   "pums": 13.7,
+   "table": 13.71,
+   "diff": -0.01,
+   "z": -0.01
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2022,
+   "pums": 21.38,
+   "table": 20.68,
+   "diff": 0.7,
+   "z": 0.68
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2022,
+   "pums": 7.84,
+   "table": 7.81,
+   "diff": 0.03,
+   "z": 0.18
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2023,
+   "pums_all": 14.72,
+   "table_all": 14.77,
+   "diff": -0.05,
+   "z": -0.22
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2023,
+   "pums_all": 74.61,
+   "table_all": 74.36,
+   "diff": 0.25,
+   "z": 0.95
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2023,
+   "pums_all": 30.34,
+   "table_all": 30.5,
+   "diff": -0.16,
+   "z": -0.72
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2023,
+   "pums_all": 5.04,
+   "table_all": 5.23,
+   "diff": -0.19,
+   "z": -1.35
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2023,
+   "pums_all": 11.5,
+   "table_all": 12.08,
+   "diff": -0.58,
+   "z": -1.45
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2023,
+   "pums_all": 1.79,
+   "table_all": 1.79,
+   "diff": 0.0,
+   "z": 0.01
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2023,
+   "pums_all": 59.23,
+   "table_all": 59.38,
+   "diff": -0.15,
+   "z": -0.51
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2023,
+   "pums_all": 7.26,
+   "table_all": 7.06,
+   "diff": 0.2,
+   "z": 1.39
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2023,
+   "pums_all": 31.12,
+   "table_all": 31.21,
+   "diff": -0.09,
+   "z": -0.29
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2023,
+   "pums_all": 0.35,
+   "table_all": 0.35,
+   "diff": 0.0,
+   "z": 0.04
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2023,
+   "pums_all": 0.9,
+   "table_all": 0.89,
+   "diff": 0.01,
+   "z": 0.17
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2023,
+   "pums_all": 0.48,
+   "table_all": 0.42,
+   "diff": 0.06,
+   "z": 1.21
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2023,
+   "pums_all": 1.86,
+   "table_all": 1.9,
+   "diff": -0.04,
+   "z": -0.42
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2023,
+   "pums_all": 3.48,
+   "table_all": 3.53,
+   "diff": -0.05,
+   "z": -0.4
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2023,
+   "pums_all": 7.11,
+   "table_all": 7.04,
+   "diff": 0.07,
+   "z": 0.4
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2023,
+   "pums": 4.8,
+   "table": 5.03,
+   "diff": -0.23,
+   "z": -1.43
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2023,
+   "pums": 12.86,
+   "table": 13.23,
+   "diff": -0.37,
+   "z": -0.27
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2023,
+   "pums": 22.48,
+   "table": 20.25,
+   "diff": 2.23,
+   "z": 1.04
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2023,
+   "pums": 7.53,
+   "table": 7.02,
+   "diff": 0.51,
+   "z": 0.37
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2023,
+   "pums": 23.01,
+   "table": 21.86,
+   "diff": 1.15,
+   "z": 0.65
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2023,
+   "pums": 13.82,
+   "table": 13.75,
+   "diff": 0.07,
+   "z": 0.07
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2023,
+   "pums": 20.45,
+   "table": 19.74,
+   "diff": 0.71,
+   "z": 0.72
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2023,
+   "pums": 7.34,
+   "table": 7.43,
+   "diff": -0.09,
+   "z": -0.46
+  },
+  {
+   "id": "acs5_c27007_medicaid_pct",
+   "year": 2024,
+   "pums_all": 15.31,
+   "table_all": 15.38,
+   "diff": -0.07,
+   "z": -0.32
+  },
+  {
+   "id": "acs5_b27002_private_coverage_pct",
+   "year": 2024,
+   "pums_all": 73.79,
+   "table_all": 73.91,
+   "diff": -0.12,
+   "z": -0.45
+  },
+  {
+   "id": "acs5_b27003_public_coverage_pct",
+   "year": 2024,
+   "pums_all": 31.24,
+   "table_all": 31.37,
+   "diff": -0.13,
+   "z": -0.57
+  },
+  {
+   "id": "acs5_b25044_no_vehicle_pct",
+   "year": 2024,
+   "pums_all": 5.1,
+   "table_all": 5.42,
+   "diff": -0.32,
+   "z": -2.27
+  },
+  {
+   "id": "acs5_b25044_renter_no_vehicle_pct",
+   "year": 2024,
+   "pums_all": 11.81,
+   "table_all": 12.46,
+   "diff": -0.65,
+   "z": -1.55
+  },
+  {
+   "id": "acs5_b25044_owner_no_vehicle_pct",
+   "year": 2024,
+   "pums_all": 1.73,
+   "table_all": 1.88,
+   "diff": -0.15,
+   "z": -1.69
+  },
+  {
+   "id": "acs5_b25040_heat_utility_gas_pct",
+   "year": 2024,
+   "pums_all": 59.19,
+   "table_all": 59.21,
+   "diff": -0.02,
+   "z": -0.07
+  },
+  {
+   "id": "acs5_b25040_heat_propane_pct",
+   "year": 2024,
+   "pums_all": 7.32,
+   "table_all": 7.04,
+   "diff": 0.28,
+   "z": 1.91
+  },
+  {
+   "id": "acs5_b25040_heat_electricity_pct",
+   "year": 2024,
+   "pums_all": 31.26,
+   "table_all": 31.54,
+   "diff": -0.28,
+   "z": -0.86
+  },
+  {
+   "id": "acs5_b25040_heat_fuel_oil_pct",
+   "year": 2024,
+   "pums_all": 0.31,
+   "table_all": 0.32,
+   "diff": -0.01,
+   "z": -0.18
+  },
+  {
+   "id": "acs5_b25040_heat_wood_pct",
+   "year": 2024,
+   "pums_all": 0.82,
+   "table_all": 0.81,
+   "diff": 0.01,
+   "z": 0.22
+  },
+  {
+   "id": "acs5_b25040_heat_no_fuel_pct",
+   "year": 2024,
+   "pums_all": 0.46,
+   "table_all": 0.43,
+   "diff": 0.03,
+   "z": 0.5
+  },
+  {
+   "id": "acs5_b19057_public_assistance_income_pct",
+   "year": 2024,
+   "pums_all": 1.93,
+   "table_all": 2.01,
+   "diff": -0.08,
+   "z": -0.88
+  },
+  {
+   "id": "acs5_b08303_commute_60plus_min_pct",
+   "year": 2024,
+   "pums_all": 3.55,
+   "table_all": 3.56,
+   "diff": -0.01,
+   "z": -0.06
+  },
+  {
+   "id": "acs5_b08303_commute_45plus_min_pct",
+   "year": 2024,
+   "pums_all": 6.98,
+   "table_all": 6.97,
+   "diff": 0.01,
+   "z": 0.07
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "white",
+   "year": 2024,
+   "pums": 4.71,
+   "table": 4.81,
+   "diff": -0.1,
+   "z": -0.62
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "black",
+   "year": 2024,
+   "pums": 12.37,
+   "table": 12.47,
+   "diff": -0.1,
+   "z": -0.08
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "aian",
+   "year": 2024,
+   "pums": 21.65,
+   "table": 18.4,
+   "diff": 3.25,
+   "z": 1.54
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "asian",
+   "year": 2024,
+   "pums": 7.35,
+   "table": 6.19,
+   "diff": 1.16,
+   "z": 0.83
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "other",
+   "year": 2024,
+   "pums": 24.31,
+   "table": 21.57,
+   "diff": 2.74,
+   "z": 1.72
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "multiracial",
+   "year": 2024,
+   "pums": 14.3,
+   "table": 13.64,
+   "diff": 0.66,
+   "z": 0.57
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "hispanic",
+   "year": 2024,
+   "pums": 20.8,
+   "table": 19.36,
+   "diff": 1.44,
+   "z": 1.31
+  },
+  {
+   "id": "RACE-MASK check: acs5_c27001_uninsured_pct",
+   "race": "all",
+   "year": 2024,
+   "pums": 7.32,
+   "table": 7.17,
+   "diff": 0.15,
+   "z": 0.74
+  }
+ ],
+ "failures": []
+}

@@ -1,0 +1,660 @@
+{
+ "files": {
+  "geo_indicators_civic_acs5_race_2015.json": {
+   "rows": 4324,
+   "bytes": 2299817,
+   "suppressed": 2431
+  },
+  "geo_indicators_civic_acs5_race_2016.json": {
+   "rows": 4324,
+   "bytes": 2300171,
+   "suppressed": 2399
+  },
+  "geo_indicators_civic_acs5_race_2017.json": {
+   "rows": 4324,
+   "bytes": 2300426,
+   "suppressed": 2371
+  },
+  "geo_indicators_civic_acs5_race_2018.json": {
+   "rows": 4324,
+   "bytes": 2300486,
+   "suppressed": 2336
+  },
+  "geo_indicators_civic_acs5_race_2019.json": {
+   "rows": 4324,
+   "bytes": 2300536,
+   "suppressed": 2325
+  },
+  "geo_indicators_civic_acs5_race_2020.json": {
+   "rows": 4324,
+   "bytes": 2299227,
+   "suppressed": 2241
+  },
+  "geo_indicators_civic_acs5_race_2021.json": {
+   "rows": 4324,
+   "bytes": 2297428,
+   "suppressed": 2207
+  },
+  "geo_indicators_civic_acs5_race_2022.json": {
+   "rows": 4324,
+   "bytes": 2297151,
+   "suppressed": 2138
+  },
+  "geo_indicators_civic_acs5_race_2023.json": {
+   "rows": 4324,
+   "bytes": 2295223,
+   "suppressed": 2122
+  },
+  "geo_indicators_civic_acs5_race_2024.json": {
+   "rows": 4324,
+   "bytes": 2293346,
+   "suppressed": 2066
+  },
+  "geo_indicators_civic_cps_voting_2008_2024.json": {
+   "rows": 168,
+   "bytes": 96451,
+   "suppressed": 72
+  },
+  "geo_indicators_criminal_justice_census_gq_2010_2020.json": {
+   "rows": 10152,
+   "bytes": 6479659,
+   "suppressed": 2595
+  },
+  "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json": {
+   "rows": 63396,
+   "bytes": 26919114,
+   "suppressed": 22248
+  },
+  "geo_indicators_criminal_justice_fbi_cde_county_2025.json": {
+   "rows": 2046,
+   "bytes": 1300812,
+   "suppressed": 582
+  },
+  "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json": {
+   "rows": 4428,
+   "bytes": 2445637,
+   "suppressed": 891
+  },
+  "geo_indicators_criminal_justice_fbi_cde_state_2025.json": {
+   "rows": 565,
+   "bytes": 361800,
+   "suppressed": 69
+  },
+  "geo_indicators_education_college_scorecard_2012_2023.json": {
+   "rows": 472,
+   "bytes": 400485,
+   "suppressed": 0
+  },
+  "geo_indicators_education_college_scorecard_institutions_2012_2023.json": {
+   "rows": 2627,
+   "bytes": 2310847,
+   "suppressed": 891
+  }
+ },
+ "gates": {
+  "no_duplicate_identity_keys": {
+   "pass": true,
+   "detail": "0 duplicates over 127094 keys"
+  },
+  "single_unit_per_indicator_id": {
+   "pass": true,
+   "detail": "84 indicator_ids"
+  },
+  "counts_and_rates_separate_ids": {
+   "pass": true,
+   "detail": ""
+  },
+  "values_in_plausible_ranges": {
+   "pass": true,
+   "detail": "0 bad; sample []"
+  },
+  "canonical_race_labels": {
+   "pass": true,
+   "detail": ""
+  },
+  "county_fips_5digit_nebraska": {
+   "pass": true,
+   "detail": ""
+  },
+  "state_code_31": {
+   "pass": true,
+   "detail": ""
+  },
+  "suppressed_rows_have_null_value": {
+   "pass": true,
+   "detail": ""
+  },
+  "every_county_file_has_all_93_counties": {
+   "pass": true,
+   "detail": "files with partial/invalid county sets: []"
+  },
+  "scorecard_county_ids_valid_subset": {
+   "pass": true,
+   "detail": "12 counties host institutions"
+  },
+  "acs_cps_rows_carry_moe": {
+   "pass": true,
+   "detail": ""
+  },
+  "decennial_2010_race_pops_sum_to_state_total": {
+   "pass": true,
+   "detail": "sum=1826341 api=1826341"
+  },
+  "decennial_2010_correctional_race_groups_sum_to_total": {
+   "pass": true,
+   "detail": "sum=8084 all-race total=8084"
+  },
+  "decennial_2020_race_pops_sum_to_state_total": {
+   "pass": true,
+   "detail": "sum=1961504 api=1961504"
+  },
+  "decennial_2020_correctional_race_groups_sum_to_total": {
+   "pass": true,
+   "detail": "sum=8998 all-race total=8998"
+  },
+  "pep_state_race_pops_sum_to_total_all_years": {
+   "pass": true,
+   "detail": "[]"
+  },
+  "fbi_window_2016-2020_state_pool_equals_sum_of_years_black": {
+   "pass": true,
+   "detail": "pool=62726 yearsum=62726"
+  },
+  "fbi_window_2016-2020_agency_sum_matches_state_black": {
+   "pass": true,
+   "detail": "agency sum / state = 0.9998"
+  },
+  "fbi_window_2021-2025_state_pool_equals_sum_of_years_black": {
+   "pass": true,
+   "detail": "pool=47656 yearsum=47656"
+  },
+  "fbi_window_2021-2025_agency_sum_matches_state_black": {
+   "pass": true,
+   "detail": "agency sum / state = 1.0000"
+  },
+  "cps_reproduces_existing_site_series": {
+   "pass": true,
+   "detail": "16 of 16 comparable Black/White turnout points identical (rest suppressed here for n<30)"
+  }
+ },
+ "spot_checks": [
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_noncitizen_share_pct",
+   "geo": "31055@2024",
+   "race": "black",
+   "file_value": 7.3,
+   "independent_value": 7.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_noncitizen_share_pct",
+   "geo": "31055@2024",
+   "race": "hispanic",
+   "file_value": 24.66,
+   "independent_value": 24.66,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_noncitizen_share_pct",
+   "geo": "31109@2022",
+   "race": "white",
+   "file_value": 1.02,
+   "independent_value": 1.02,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_veteran_share_pct",
+   "geo": "31055@2024",
+   "race": "black",
+   "file_value": 6.3,
+   "independent_value": 6.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_veteran_share_pct",
+   "geo": "31109@2024",
+   "race": "white",
+   "file_value": 6.19,
+   "independent_value": 6.19,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_veteran_share_pct",
+   "geo": "31055@2021",
+   "race": "hispanic",
+   "file_value": 2.99,
+   "independent_value": 2.99,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_lep_share_pct",
+   "geo": "31055@2024",
+   "race": "hispanic",
+   "file_value": 31.32,
+   "independent_value": 31.32,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_lep_share_pct",
+   "geo": "31055@2023",
+   "race": "black",
+   "file_value": 7.88,
+   "independent_value": 7.89,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_lep_share_pct",
+   "geo": "31019@2019",
+   "race": "white",
+   "file_value": 0.44,
+   "independent_value": 0.44,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_noncitizen_share_pct",
+   "geo": "31@2024",
+   "race": "black",
+   "file_value": 9.51,
+   "independent_value": 9.51,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_citizen_voting_age_share_pct",
+   "geo": "31055@2024",
+   "race": "black",
+   "file_value": 90.81,
+   "independent_value": 90.81,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_foreign_born_share_pct",
+   "geo": "31055@2022",
+   "race": "black",
+   "file_value": 12.12,
+   "independent_value": 12.12,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_limited_english_household_share_pct",
+   "geo": "31@2024",
+   "race": "all",
+   "file_value": 2.65,
+   "independent_value": 2.6,
+   "ok": true,
+   "note": "vs ACS subject table S1602_C04_001E (published to 1 decimal, tolerance = rounding)"
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_limited_english_household_share_pct",
+   "geo": "31055@2024",
+   "race": "all",
+   "file_value": 2.86,
+   "independent_value": 2.9,
+   "ok": true,
+   "note": "vs ACS subject table S1602_C04_001E (published to 1 decimal, tolerance = rounding)"
+  },
+  {
+   "family": "acs_civic",
+   "indicator": "nea_civ_limited_english_household_share_pct",
+   "geo": "31109@2019",
+   "race": "all",
+   "file_value": 2.84,
+   "independent_value": 2.8,
+   "ok": true,
+   "note": "vs ACS subject table S1602_C04_001E (published to 1 decimal, tolerance = rounding)"
+  },
+  {
+   "family": "decennial_gq",
+   "indicator": "nea_cj_gq_adult_correctional_count",
+   "geo": "31055@2010",
+   "race": "black",
+   "file_value": 763,
+   "independent_value": 763.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "decennial_gq",
+   "indicator": "nea_cj_gq_adult_correctional_count",
+   "geo": "31109@2010",
+   "race": "white",
+   "file_value": 1679,
+   "independent_value": 1679.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "decennial_gq",
+   "indicator": "nea_cj_gq_adult_correctional_count",
+   "geo": "31@2010",
+   "race": "aian",
+   "file_value": 328,
+   "independent_value": 328.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "decennial_gq",
+   "indicator": "nea_cj_gq_adult_correctional_count",
+   "geo": "31055@2020",
+   "race": "black",
+   "file_value": 761,
+   "independent_value": 761.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "decennial_gq",
+   "indicator": "nea_cj_gq_adult_correctional_count",
+   "geo": "31@2020",
+   "race": "hispanic",
+   "file_value": 1454,
+   "independent_value": 1454.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "family": "decennial_gq_rate",
+   "indicator": "nea_cj_gq_adult_correctional_per100k",
+   "geo": "31079@2010",
+   "race": "asian",
+   "file_value": 329.5,
+   "independent_value": 329.5,
+   "ok": true,
+   "note": "recompute from num/den"
+  },
+  {
+   "family": "decennial_gq_rate",
+   "indicator": "nea_cj_gq_adult_correctional_per100k",
+   "geo": "31175@2020",
+   "race": "all",
+   "file_value": 0.0,
+   "independent_value": 0.0,
+   "ok": true,
+   "note": "recompute from num/den"
+  },
+  {
+   "family": "decennial_gq_rate",
+   "indicator": "nea_cj_gq_adult_correctional_per100k",
+   "geo": "68812@2010",
+   "race": "white",
+   "file_value": 0.0,
+   "independent_value": 0.0,
+   "ok": true,
+   "note": "recompute from num/den"
+  },
+  {
+   "family": "decennial_gq_rate",
+   "indicator": "nea_cj_gq_adult_correctional_per100k",
+   "geo": "68112@2010",
+   "race": "multiracial",
+   "file_value": 0.0,
+   "independent_value": 0.0,
+   "ok": true,
+   "note": "recompute from num/den"
+  },
+  {
+   "family": "decennial_gq_rate",
+   "indicator": "nea_cj_gq_adult_correctional_per100k",
+   "geo": "68524@2010",
+   "race": "other",
+   "file_value": 1980.2,
+   "independent_value": 1980.2,
+   "ok": true,
+   "note": "recompute from num/den"
+  },
+  {
+   "family": "fbi_state_count",
+   "indicator": "nea_cj_fbi_arrests_count",
+   "geo": "31@2019",
+   "race": "black",
+   "file_value": 13631,
+   "independent_value": 13631.0,
+   "ok": true,
+   "note": "fresh uncached CDE call"
+  },
+  {
+   "family": "fbi_state_count",
+   "indicator": "nea_cj_fbi_arrests_count",
+   "geo": "31@2023",
+   "race": "white",
+   "file_value": 34869,
+   "independent_value": 34869.0,
+   "ok": true,
+   "note": "fresh uncached CDE call; cell suppressed (agency_not_reporting), raw count compared"
+  },
+  {
+   "family": "fbi_state_count",
+   "indicator": "nea_cj_fbi_arrests_count",
+   "geo": "31@2016",
+   "race": "asian",
+   "file_value": 515,
+   "independent_value": 515.0,
+   "ok": true,
+   "note": "fresh uncached CDE call"
+  },
+  {
+   "family": "fbi_state_rate",
+   "indicator": "nea_cj_fbi_arrest_rate_per100k",
+   "geo": "31@2019",
+   "race": "black",
+   "file_value": 13527.8,
+   "independent_value": 13527.8,
+   "ok": true,
+   "note": "denominator re-fetched from Census PEP"
+  },
+  {
+   "family": "fbi_state_rate",
+   "indicator": "nea_cj_fbi_arrest_rate_per100k",
+   "geo": "31@2022",
+   "race": "white",
+   "file_value": 1879.1,
+   "independent_value": 1879.1,
+   "ok": true,
+   "note": "denominator re-fetched from Census PEP; suppressed cell, raw rate compared"
+  },
+  {
+   "family": "cps",
+   "indicator": "nea_civ_cps_voter_turnout_pct",
+   "geo": "31@2016",
+   "race": "black",
+   "file_value": 59.52,
+   "independent_value": 59.52,
+   "ok": true,
+   "note": "vs pre-existing site series (published CPS tables method)"
+  },
+  {
+   "family": "cps",
+   "indicator": "nea_civ_cps_voter_turnout_pct",
+   "geo": "31@2020",
+   "race": "white",
+   "file_value": 66.64,
+   "independent_value": 66.64,
+   "ok": true,
+   "note": "vs pre-existing site series (published CPS tables method)"
+  },
+  {
+   "family": "cps",
+   "indicator": "nea_civ_cps_voter_turnout_pct",
+   "geo": "31@2012",
+   "race": "black",
+   "file_value": 66.85,
+   "independent_value": 66.85,
+   "ok": true,
+   "note": "vs pre-existing site series (published CPS tables method)"
+  },
+  {
+   "family": "cps",
+   "indicator": "nea_civ_cps_voter_turnout_pct",
+   "geo": "31@2024",
+   "race": "white",
+   "file_value": 72.32,
+   "independent_value": 72.32,
+   "ok": true,
+   "note": "vs pre-existing site series (published CPS tables method)"
+  },
+  {
+   "family": "cps",
+   "indicator": "nea_civ_cps_voter_turnout_pct",
+   "geo": "31@2018",
+   "race": "black",
+   "file_value": 27.79,
+   "independent_value": 27.79,
+   "ok": true,
+   "note": "vs pre-existing site series (published CPS tables method)"
+  },
+  {
+   "family": "scorecard",
+   "indicator": "nea_edu_scorecard_completion_rate_4yr_pct",
+   "geo": "181464@2023",
+   "race": "black",
+   "file_value": 41.3,
+   "independent_value": 41.3,
+   "ok": true,
+   "note": "cohort=138"
+  },
+  {
+   "family": "scorecard",
+   "indicator": "nea_edu_scorecard_completion_rate_4yr_pct",
+   "geo": "181464@2019",
+   "race": "black",
+   "file_value": 49.6,
+   "independent_value": 49.6,
+   "ok": true,
+   "note": "cohort=135"
+  },
+  {
+   "family": "scorecard",
+   "indicator": "nea_edu_scorecard_completion_rate_4yr_pct",
+   "geo": "180814@2022",
+   "race": "black",
+   "file_value": null,
+   "independent_value": null,
+   "ok": true,
+   "note": "cohort=6"
+  },
+  {
+   "family": "scorecard",
+   "indicator": "nea_edu_scorecard_completion_rate_4yr_pct",
+   "geo": "181394@2021",
+   "race": "black",
+   "file_value": 37.6,
+   "independent_value": 37.6,
+   "ok": true,
+   "note": "cohort=117"
+  },
+  {
+   "family": "scorecard",
+   "indicator": "nea_edu_scorecard_completion_rate_4yr_pct",
+   "geo": "181783@2020",
+   "race": "black",
+   "file_value": null,
+   "independent_value": null,
+   "ok": true,
+   "note": "cohort=26"
+  }
+ ],
+ "failures": [],
+ "max_rate_by_indicator": {
+  "nea_cj_gq_adult_correctional_per100k": 97463.8,
+  "nea_cj_gq_juvenile_facility_per100k": 85128.2,
+  "nea_cj_gq_institutionalized_per100k": 97463.8,
+  "nea_cj_fbi_arrest_rate_per100k_pooled5yr": 40771.8,
+  "nea_cj_fbi_arrests_homicide_rate_per100k": 78.0,
+  "nea_cj_fbi_arrests_rape_legacy_definition_rate_per100k": 63.4,
+  "nea_cj_fbi_arrests_robbery_rate_per100k": 239.5,
+  "nea_cj_fbi_arrests_aggravated_assault_rate_per100k": 623.0,
+  "nea_cj_fbi_arrests_simple_assault_rate_per100k": 2426.7,
+  "nea_cj_fbi_arrests_burglary_rate_per100k": 229.2,
+  "nea_cj_fbi_arrests_larceny_theft_rate_per100k": 2408.7,
+  "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k": 133.0,
+  "nea_cj_fbi_arrests_arson_rate_per100k": 25.0,
+  "nea_cj_fbi_arrests_stolen_property_rate_per100k": 253.1,
+  "nea_cj_fbi_arrests_vandalism_rate_per100k": 644.5,
+  "nea_cj_fbi_arrests_weapons_rate_per100k": 393.6,
+  "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k": 1931.7,
+  "nea_cj_fbi_arrests_drug_possession_other_rate_per100k": 1399.3,
+  "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k": 311.3,
+  "nea_cj_fbi_arrests_drug_all_rate_per100k": 5037.9,
+  "nea_cj_fbi_arrests_dui_rate_per100k": 1119.5,
+  "nea_cj_fbi_arrests_liquor_law_rate_per100k": 1802.8,
+  "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k": 1177.0,
+  "nea_cj_fbi_arrests_vagrancy_rate_per100k": 307.3,
+  "nea_cj_fbi_arrests_family_offenses_rate_per100k": 352.2,
+  "nea_cj_fbi_arrests_fraud_rate_per100k": 390.3,
+  "nea_cj_fbi_arrests_all_other_rate_per100k": 4011.0,
+  "nea_cj_fbi_arrests_forgery_counterfeiting_rate_per100k": 132.1,
+  "nea_cj_fbi_arrests_embezzlement_rate_per100k": 20.2,
+  "nea_cj_fbi_arrests_sex_offenses_nonforcible_rate_per100k": 139.0,
+  "nea_cj_fbi_arrests_human_trafficking_rate_per100k": 39.0,
+  "nea_cj_fbi_arrest_rate_per100k": 16818.5,
+  "nea_cj_fbi_hate_crime_incident_rate_per100k": 25.49
+ },
+ "geo_counts": {
+  "geo_indicators_civic_acs5_race_2015.json|county": 93,
+  "geo_indicators_civic_acs5_race_2015.json|state": 1,
+  "geo_indicators_civic_acs5_race_2016.json|county": 93,
+  "geo_indicators_civic_acs5_race_2016.json|state": 1,
+  "geo_indicators_civic_acs5_race_2017.json|county": 93,
+  "geo_indicators_civic_acs5_race_2017.json|state": 1,
+  "geo_indicators_civic_acs5_race_2018.json|county": 93,
+  "geo_indicators_civic_acs5_race_2018.json|state": 1,
+  "geo_indicators_civic_acs5_race_2019.json|county": 93,
+  "geo_indicators_civic_acs5_race_2019.json|state": 1,
+  "geo_indicators_civic_acs5_race_2020.json|county": 93,
+  "geo_indicators_civic_acs5_race_2020.json|state": 1,
+  "geo_indicators_civic_acs5_race_2021.json|county": 93,
+  "geo_indicators_civic_acs5_race_2021.json|state": 1,
+  "geo_indicators_civic_acs5_race_2022.json|county": 93,
+  "geo_indicators_civic_acs5_race_2022.json|state": 1,
+  "geo_indicators_civic_acs5_race_2023.json|county": 93,
+  "geo_indicators_civic_acs5_race_2023.json|state": 1,
+  "geo_indicators_civic_acs5_race_2024.json|county": 93,
+  "geo_indicators_civic_acs5_race_2024.json|state": 1,
+  "geo_indicators_civic_cps_voting_2008_2024.json|state": 1,
+  "geo_indicators_criminal_justice_census_gq_2010_2020.json|county": 93,
+  "geo_indicators_criminal_justice_census_gq_2010_2020.json|state": 1,
+  "geo_indicators_criminal_justice_fbi_cde_county_2025.json|county": 93,
+  "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json|state": 1,
+  "geo_indicators_criminal_justice_fbi_cde_state_2025.json|state": 1,
+  "geo_indicators_education_college_scorecard_2012_2023.json|county": 12,
+  "geo_indicators_education_college_scorecard_2012_2023.json|state": 1,
+  "geo_indicators_education_college_scorecard_institutions_2012_2023.json|institution": 38
+ },
+ "n_spot_checks": 40,
+ "spot_checks_failed": 0,
+ "spot_checks_by_family": {
+  "acs_civic": 15,
+  "decennial_gq": 5,
+  "decennial_gq_rate": 5,
+  "fbi_state_count": 3,
+  "fbi_state_rate": 2,
+  "cps": 5,
+  "scorecard": 5
+ }
+}

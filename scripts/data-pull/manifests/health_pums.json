@@ -1,0 +1,33 @@
+{
+ "domain": "health_pums",
+ "pulled_at": "2026-12-20T15:44:33Z",
+ "file": {
+  "geo_indicators_health_pums_state_race_2015_2024.json": {
+   "rows": 1200,
+   "ids": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs5_b19057_public_assistance_income_pct",
+    "acs5_b25040_heat_electricity_pct",
+    "acs5_b25040_heat_fuel_oil_pct",
+    "acs5_b25040_heat_no_fuel_pct",
+    "acs5_b25040_heat_propane_pct",
+    "acs5_b25040_heat_utility_gas_pct",
+    "acs5_b25040_heat_wood_pct",
+    "acs5_b25044_no_vehicle_pct",
+    "acs5_b25044_owner_no_vehicle_pct",
+    "acs5_b25044_renter_no_vehicle_pct",
+    "acs5_b27002_private_coverage_pct",
+    "acs5_b27003_public_coverage_pct",
+    "acs5_c27007_medicaid_pct"
+   ]
+  }
+ },
+ "source": "api.census.gov/data/<yr>/acs/acs5/pums (state 31), replicate-weight MOE",
+ "method": "State-level RACE rows for measures Census does not tabulate by race, computed from the ACS 5-year PUMS microdata (Census Data API, /acs/acs5/pums).\n\nWhy: B19057, B27002, B27003, C27007, B25044, B25040, B25047, B08303 ... have NO race iteration (verified: /groups/<table><A-I> returns 404 for all of them),\nso the table pulls could only publish 'All'. PUMS carries RAC1P + HISP + the same variables, so shares by race can be computed at the STATE level (PUMS geography is\nstate/PUMA, not county, so county/place/ZIP race rows for these stay source-level empty).\n\nMethod (documented, checked against the published table totals):\n  * race groups = the SAME basis as the ACS race-iteration tables A-I: white = RAC1P 1 & HISP 01 (non-Hispanic), hispanic = HISP != 01 (any race); black = RAC1P 2,\n    aian = 3/4/5, asian = 6, nhpi = 7, other = 8, multiracial = 9 are race ALONE, any Hispanic origin (the tables have no non-Hispanic version of those).\n  * persons: civilian non-institutional (TYPE/TYPEHUGQ != 2, MIL != 1), weight PWGTP.  Households: householder records (RELP 0 / RELSHIPP 20) in housing units, weight WGTP,\n    race of the householder.  Share = sum(w*flag)/sum(w*universe) * 100.\n  * MOE = 1.645 * SDR standard error from the 80 replicate weights (ACS-prescribed): SE = sqrt(4/80 * sum_r (est_r - est)^2).\n  * suppression: unweighted universe < 100 records -> value null, suppressed, reason low_n.\n  * rows reuse the table-based ids (same definition, same universe, same race basis); only non-'All' state rows are published (the All rows already come from the tables).\n  * VALIDATION: the All-race PUMS estimate must agree with the published table value within 2.576 SE (see validate section in main()).\nRaw API responses are reduced to numpy arrays and cached under .cache/health_social_infra/pums (git-ignored). No key is written anywhere.\nUsage: python pums_state_race.py [years...]   -> geo_indicators_health_pums_state_race_2015_2024.json (all years run) + manifests/health_pums.json\n",
+ "validation": {
+  "checks": 230,
+  "failures": 0,
+  "report": "scripts/data-pull/reports/health_pums_validation.json"
+ }
+}

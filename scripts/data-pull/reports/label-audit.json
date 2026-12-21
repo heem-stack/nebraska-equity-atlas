@@ -1,0 +1,1523 @@
+{
+ "generatedAt": "2026-12-20T14:43:59.743Z",
+ "indicators": 934,
+ "summary": {
+  "RAW_CODE": 4,
+  "UNDERSCORE": 2,
+  "LOWERCASE_START": 4,
+  "TITLE_CASE": 194,
+  "TOO_LONG": 6,
+  "ABBREV": 3,
+  "NO_UNIT": 0,
+  "NO_LABEL": 0,
+  "DUP_LABEL": 30
+ },
+ "issues": {
+  "RAW_CODE": [
+   {
+    "id": "acs5_2023_b25003_homeownership_rate",
+    "label": "B25003 Homeownership Rate"
+   },
+   {
+    "id": "acs5_2023_b25003_renter_rate",
+    "label": "B25003 Renter Rate"
+   },
+   {
+    "id": "criminal_justice.jail_rate_per100k_race",
+    "label": "Jail Rate Per100k"
+   },
+   {
+    "id": "criminal_justice.prison_rate_per100k_race",
+    "label": "Prison Rate Per100k"
+   }
+  ],
+  "UNDERSCORE": [
+   {
+    "id": "justice.arrest_given_stop",
+    "label": "arrest_given_stop",
+    "suggest": "Arrest given stop"
+   },
+   {
+    "id": "justice.search_rate",
+    "label": "search_rate",
+    "suggest": "Search rate"
+   }
+  ],
+  "LOWERCASE_START": [
+   {
+    "id": "justice.arrest_given_stop",
+    "label": "arrest_given_stop",
+    "suggest": "Arrest given stop"
+   },
+   {
+    "id": "justice.arrests",
+    "label": "arrests",
+    "suggest": "Arrests"
+   },
+   {
+    "id": "justice.jail",
+    "label": "jail",
+    "suggest": "Jail"
+   },
+   {
+    "id": "justice.search_rate",
+    "label": "search_rate",
+    "suggest": "Search rate"
+   }
+  ],
+  "TITLE_CASE": [
+   {
+    "id": "acs_child_poverty_rate_2024",
+    "label": "Child Poverty Rate by Race",
+    "suggest": "Child poverty rate by race"
+   },
+   {
+    "id": "acs_mhi_allrace_zcta",
+    "label": "Median Household Income by Race",
+    "suggest": "Median household income by race"
+   },
+   {
+    "id": "acs_per_capita_income_2023",
+    "label": "Per Capita Income by Race",
+    "suggest": "Per capita income by race"
+   },
+   {
+    "id": "acs_poverty_rate_2023",
+    "label": "Poverty Rate by Race",
+    "suggest": "Poverty rate by race"
+   },
+   {
+    "id": "acs_poverty_rate_2024",
+    "label": "Poverty Rate by Race",
+    "suggest": "Poverty rate by race"
+   },
+   {
+    "id": "acs5_2022.bachelors_or_higher",
+    "label": "Bachelor's Degree or Higher (2022)",
+    "suggest": "Bachelor's degree or higher (2022)"
+   },
+   {
+    "id": "acs5_2024.female_householder_no_spouse_households",
+    "label": "Female Householder No Spouse Households",
+    "suggest": "Female householder no spouse households"
+   },
+   {
+    "id": "acs5_2024.moved_in_past_year",
+    "label": "Moved In Past Year",
+    "suggest": "Moved in past year"
+   },
+   {
+    "id": "arrest_given_stop_jailed",
+    "label": "Arrest Given Stop Jailed",
+    "suggest": "Arrest given stop jailed"
+   },
+   {
+    "id": "bachelor_degree_rate",
+    "label": "Bachelor's Degree or Higher (%)",
+    "suggest": "Bachelor's degree or higher (%)"
+   },
+   {
+    "id": "bachelors_plus_rate",
+    "label": "Bachelor's Degree or Higher",
+    "suggest": "Bachelor's degree or higher"
+   },
+   {
+    "id": "brfss_pooled.14_activitylimitation_days_hrqol4_all_adults_skip_0_days",
+    "label": "14 Activitylimitation Days Hrqol4 All Adults Skip 0 Days",
+    "suggest": "14 activitylimitation days Hrqol4 all adults skip 0 days"
+   },
+   {
+    "id": "brfss_pooled.14_mentally_unhealthy_days_frequent_mental_distress_hrqol4",
+    "label": "14 Mentally Unhealthy Days Frequent Mental Distress Hrqol4",
+    "suggest": "14 mentally unhealthy days frequent mental distress Hrqol4"
+   },
+   {
+    "id": "brfss_pooled.14_physically_unhealthy_days_hrqol4",
+    "label": "14 Physically Unhealthy Days Hrqol4",
+    "suggest": "14 physically unhealthy days Hrqol4"
+   },
+   {
+    "id": "brfss_pooled.blind_or_serious_difficulty_seeing",
+    "label": "Blind Or Serious Difficulty Seeing",
+    "suggest": "Blind or serious difficulty seeing"
+   },
+   {
+    "id": "brfss_pooled.could_not_pay_bills_sdh_module",
+    "label": "Could Not Pay Bills Sdh Module",
+    "suggest": "Could not pay bills sdh module"
+   },
+   {
+    "id": "brfss_pooled.could_not_see_a_doctor_because_of_cost_12_months",
+    "label": "Could Not See A Doctor Because Of Cost 12 Months",
+    "suggest": "Could not see a doctor because of cost 12 months"
+   },
+   {
+    "id": "brfss_pooled.deaf_or_serious_difficulty_hearing",
+    "label": "Deaf Or Serious Difficulty Hearing",
+    "suggest": "Deaf or serious difficulty hearing"
+   },
+   {
+    "id": "brfss_pooled.dissatisfied_or_very_dissatisfied_with_life",
+    "label": "Dissatisfied Or Very Dissatisfied With Life",
+    "suggest": "Dissatisfied or very dissatisfied with life"
+   },
+   {
+    "id": "brfss_pooled.ever_told_depressive_disorder",
+    "label": "Ever Told Depressive Disorder",
+    "suggest": "Ever told depressive disorder"
+   },
+   {
+    "id": "brfss_pooled.ever_told_diabetes_excl_gestational",
+    "label": "Ever Told Diabetes Excl Gestational",
+    "suggest": "Ever told diabetes excl gestational"
+   },
+   {
+    "id": "brfss_pooled.ever_told_high_blood_pressure",
+    "label": "Ever Told High Blood Pressure",
+    "suggest": "Ever told high blood pressure"
+   },
+   {
+    "id": "brfss_pooled.fair_or_poor_general_health_hrqol4",
+    "label": "Fair Or Poor General Health Hrqol4",
+    "suggest": "Fair or poor general health Hrqol4"
+   },
+   {
+    "id": "brfss_pooled.feels_socially_isolatedlonely_usually_or_always",
+    "label": "Feels Socially Isolatedlonely Usually Or Always",
+    "suggest": "Feels socially isolatedlonely usually or always"
+   },
+   {
+    "id": "brfss_pooled.food_insecurity_food_bought_did_not_last_sdh_module",
+    "label": "Food Insecurity Food Bought Did Not Last Sdh Module",
+    "suggest": "Food insecurity food bought did not last sdh module"
+   },
+   {
+    "id": "brfss_pooled.lack_of_reliable_transportation_sdh_module",
+    "label": "Lack Of Reliable Transportation Sdh Module",
+    "suggest": "Lack of reliable transportation sdh module"
+   },
+   {
+    "id": "brfss_pooled.no_dental_visit_within_the_past_year",
+    "label": "No Dental Visit Within The Past Year",
+    "suggest": "No dental visit within the past year"
+   },
+   {
+    "id": "brfss_pooled.no_health_insurance_adults_1864",
+    "label": "No Health Insurance Adults 1864",
+    "suggest": "No health insurance adults 1864"
+   },
+   {
+    "id": "brfss_pooled.no_leisuretime_physical_activity",
+    "label": "No Leisuretime Physical Activity",
+    "suggest": "No leisuretime physical activity"
+   },
+   {
+    "id": "brfss_pooled.no_personal_doctor_or_healthcare_provider",
+    "label": "No Personal Doctor Or Healthcare Provider",
+    "suggest": "No personal doctor or healthcare provider"
+   },
+   {
+    "id": "brfss_pooled.rarely_or_never_gets_emotional_support",
+    "label": "Rarely Or Never Gets Emotional Support",
+    "suggest": "Rarely or never gets emotional support"
+   },
+   {
+    "id": "brfss_pooled.received_food_stampssnap_past_12_months",
+    "label": "Received Food Stampssnap Past 12 Months",
+    "suggest": "Received food stampssnap past 12 months"
+   },
+   {
+    "id": "brfss_pooled.serious_difficulty_walking_or_climbing_stairs",
+    "label": "Serious Difficulty Walking Or Climbing Stairs",
+    "suggest": "Serious difficulty walking or climbing stairs"
+   },
+   {
+    "id": "brfss.14_days_mental_health_not_good_past_30",
+    "label": "14 Days Mental Health Not Good Past 30",
+    "suggest": "14 days mental health not good past 30"
+   },
+   {
+    "id": "brfss.14_days_physical_health_not_good_past_30",
+    "label": "14 Days Physical Health Not Good Past 30",
+    "suggest": "14 days physical health not good past 30"
+   },
+   {
+    "id": "brfss.binge_drinking_past_30_days",
+    "label": "Binge Drinking Past 30 Days",
+    "suggest": "Binge drinking past 30 days"
+   },
+   {
+    "id": "brfss.blind_or_serious_difficulty_seeing",
+    "label": "Blind Or Serious Difficulty Seeing",
+    "suggest": "Blind or serious difficulty seeing"
+   },
+   {
+    "id": "brfss.could_not_see_a_doctor_because_of_cost_past_12_months",
+    "label": "Could Not See A Doctor Because Of Cost Past 12 Months",
+    "suggest": "Could not see a doctor because of cost past 12 months"
+   },
+   {
+    "id": "brfss.deaf_or_serious_difficulty_hearing",
+    "label": "Deaf Or Serious Difficulty Hearing",
+    "suggest": "Deaf or serious difficulty hearing"
+   },
+   {
+    "id": "brfss.did_not_graduate_high_school",
+    "label": "Did Not Graduate High School",
+    "suggest": "Did not graduate high school"
+   },
+   {
+    "id": "brfss.ever_told_cancer_any_type",
+    "label": "Ever Told Cancer Any Type",
+    "suggest": "Ever told cancer any type"
+   },
+   {
+    "id": "brfss.ever_told_copdemphysemachronic_bronchitis",
+    "label": "Ever Told Copdemphysemachronic Bronchitis",
+    "suggest": "Ever told copdemphysemachronic bronchitis"
+   },
+   {
+    "id": "brfss.ever_told_coronary_heart_disease_or_heart_attack",
+    "label": "Ever Told Coronary Heart Disease Or Heart Attack",
+    "suggest": "Ever told coronary heart disease or heart attack"
+   },
+   {
+    "id": "brfss.ever_told_depressive_disorder",
+    "label": "Ever Told Depressive Disorder",
+    "suggest": "Ever told depressive disorder"
+   },
+   {
+    "id": "brfss.ever_told_diabetes_excl_gestational",
+    "label": "Ever Told Diabetes Excl Gestational",
+    "suggest": "Ever told diabetes excl gestational"
+   },
+   {
+    "id": "brfss.ever_told_high_blood_pressure",
+    "label": "Ever Told High Blood Pressure",
+    "suggest": "Ever told high blood pressure"
+   },
+   {
+    "id": "brfss.ever_told_high_cholesterol",
+    "label": "Ever Told High Cholesterol",
+    "suggest": "Ever told high cholesterol"
+   },
+   {
+    "id": "brfss.ever_told_kidney_disease",
+    "label": "Ever Told Kidney Disease",
+    "suggest": "Ever told kidney disease"
+   },
+   {
+    "id": "brfss.fair_or_poor_general_health",
+    "label": "Fair Or Poor General Health",
+    "suggest": "Fair or poor general health"
+   },
+   {
+    "id": "brfss.flu_shot_or_spray_past_12_months",
+    "label": "Flu Shot Or Spray Past 12 Months",
+    "suggest": "Flu shot or spray past 12 months"
+   },
+   {
+    "id": "brfss.household_income_100000_or_more",
+    "label": "Household Income 100000 Or More",
+    "suggest": "Household income 100000 or more"
+   },
+   {
+    "id": "brfss.no_health_insurance_adults_1864",
+    "label": "No Health Insurance Adults 1864",
+    "suggest": "No health insurance adults 1864"
+   },
+   {
+    "id": "brfss.no_leisuretime_physical_activity_past_30_days",
+    "label": "No Leisuretime Physical Activity Past 30 Days",
+    "suggest": "No leisuretime physical activity past 30 days"
+   },
+   {
+    "id": "brfss.no_routine_checkup_within_the_past_year",
+    "label": "No Routine Checkup Within The Past Year",
+    "suggest": "No routine checkup within the past year"
+   },
+   {
+    "id": "brfss.overweight_or_obese_bmi_25",
+    "label": "Overweight Or Obese Bmi 25",
+    "suggest": "Overweight or obese Bmi 25"
+   },
+   {
+    "id": "cancer_prevalence",
+    "label": "Cancer Prevalence excl. Skin (%)",
+    "suggest": "Cancer prevalence excl. skin (%)"
+   },
+   {
+    "id": "cfpb_hmda_mortgage_denial_rate_ne_2024",
+    "label": "Cfpb HMDA Mortgage Denial Rate Nebraska 2024",
+    "suggest": "Cfpb HMDA mortgage denial rate Nebraska 2024"
+   },
+   {
+    "id": "coi30_employment_rate_zcta",
+    "label": "Employment Rate (COI State Z-Score)",
+    "suggest": "Employment rate (COI state z-score)"
+   },
+   {
+    "id": "coi30_he_overall",
+    "label": "Health & Housing Environment Score",
+    "suggest": "Health & housing environment score"
+   },
+   {
+    "id": "coi30_health_environment_quintile_zcta",
+    "label": "COI30 Health Environment Quintile",
+    "suggest": "COI30 health environment quintile"
+   },
+   {
+    "id": "coi30_health_environment_rank_zcta",
+    "label": "COI30 Health Environment Percentile Rank",
+    "suggest": "COI30 health environment percentile rank"
+   },
+   {
+    "id": "coi30_health_environment_zcta",
+    "label": "COI30 Health Environment Index",
+    "suggest": "COI30 health environment index"
+   },
+   {
+    "id": "coi30_health_resources_zcta",
+    "label": "Health Resources Access (COI State)",
+    "suggest": "Health resources access (COI state)"
+   },
+   {
+    "id": "coi30_health_socioeconomic_quintile_zcta",
+    "label": "COI30 Health Socioeconomic Quintile",
+    "suggest": "COI30 health socioeconomic quintile"
+   },
+   {
+    "id": "coi30_health_socioeconomic_rank_zcta",
+    "label": "COI30 Health Socioeconomic Percentile Rank",
+    "suggest": "COI30 health socioeconomic percentile rank"
+   },
+   {
+    "id": "coi30_health_socioeconomic_zcta",
+    "label": "COI30 Health Socioeconomic Index",
+    "suggest": "COI30 health socioeconomic index"
+   },
+   {
+    "id": "coi30_housing_quality_zcta",
+    "label": "Housing Quality (COI State Z-Score)",
+    "suggest": "Housing quality (COI state z-score)"
+   },
+   {
+    "id": "coi30_housing_quintile_zcta",
+    "label": "Housing Quality Quintile (1=Very Low)",
+    "suggest": "Housing quality quintile (1=Very low)"
+   },
+   {
+    "id": "coi30_income_level_zcta",
+    "label": "Income Level (COI State Z-Score)",
+    "suggest": "Income level (COI state z-score)"
+   },
+   {
+    "id": "coi30_income_quintile_zcta",
+    "label": "Income Level Quintile (1=Very Low)",
+    "suggest": "Income level quintile (1=Very low)"
+   },
+   {
+    "id": "coi30_lead_exposure_zcta",
+    "label": "Lead/Toxic Exposure (COI State Z-Score)",
+    "suggest": "Lead/toxic exposure (COI state z-score)"
+   },
+   {
+    "id": "coi30_school_proficiency_zcta",
+    "label": "School Proficiency (COI State Z-Score)",
+    "suggest": "School proficiency (COI state z-score)"
+   },
+   {
+    "id": "coi30_se_hq_jobs",
+    "label": "High Quality Jobs Access",
+    "suggest": "High quality jobs access"
+   },
+   {
+    "id": "coi30_wealth_level_zcta",
+    "label": "Wealth Level (COI State Z-Score)",
+    "suggest": "Wealth level (COI state z-score)"
+   },
+   {
+    "id": "criminal_justice.arrest_representation_ratio_black",
+    "label": "Arrest Representation Ratio Black",
+    "suggest": "Arrest representation ratio Black"
+   },
+   {
+    "id": "criminal_justice.jail_disparity_ratio_black_white",
+    "label": "Jail Disparity Ratio Black White",
+    "suggest": "Jail disparity ratio Black White"
+   },
+   {
+    "id": "criminal_justice.juvenile_probation_revocation_rate_race",
+    "label": "Juvenile Probation Revocation Rate",
+    "suggest": "Juvenile probation revocation rate"
+   },
+   {
+    "id": "criminal_justice.prison_disparity_ratio_black_white",
+    "label": "Prison Disparity Ratio Black White",
+    "suggest": "Prison disparity ratio Black White"
+   },
+   {
+    "id": "DEM001",
+    "label": "Population Share by Race",
+    "suggest": "Population share by race"
+   },
+   {
+    "id": "DEM003",
+    "label": "Median Age by Race",
+    "suggest": "Median age by race"
+   },
+   {
+    "id": "DEM004",
+    "label": "Foreign-Born Rate by Race",
+    "suggest": "Foreign-born rate by race"
+   },
+   {
+    "id": "DEM005",
+    "label": "Linguistic Isolation by Race",
+    "suggest": "Linguistic isolation by race"
+   },
+   {
+    "id": "demographics.nativity_foreign_born_share",
+    "label": "Nativity Foreign Born Share",
+    "suggest": "Nativity foreign born share"
+   },
+   {
+    "id": "economics.abs_employer_firms_share_race",
+    "label": "ABS Employer Firms Share",
+    "suggest": "ABS employer firms share"
+   },
+   {
+    "id": "economics.acs_ne_housing_pre1940_share_2023",
+    "label": "Nebraska Housing Pre1940 Share 2023",
+    "suggest": "Nebraska housing Pre1940 share 2023"
+   },
+   {
+    "id": "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023",
+    "label": "Nebraska Owner Cost Burden 30plus With Mortgage 2023",
+    "suggest": "Nebraska owner cost burden 30plus with mortgage 2023"
+   },
+   {
+    "id": "economics.hmda_home_purchase_denial_race_2025",
+    "label": "HMDA Home Purchase Denial Race 2025",
+    "suggest": "HMDA home purchase denial race 2025"
+   },
+   {
+    "id": "education.teens_not_in_school_not_grad_race",
+    "label": "Teens Not In School Not Grad",
+    "suggest": "Teens not in school not grad"
+   },
+   {
+    "id": "health.low_birth_weight_allrace",
+    "label": "Low Birth Weight Allrace",
+    "suggest": "Low birth weight allrace"
+   },
+   {
+    "id": "health.medicaid_enrollee_race_share",
+    "label": "Medicaid Enrollee Race Share",
+    "suggest": "Medicaid enrollee race share"
+   },
+   {
+    "id": "health.sahie_uninsured_allrace_r7",
+    "label": "Sahie Uninsured Allrace R7",
+    "suggest": "Sahie uninsured allrace R7"
+   },
+   {
+    "id": "high_blood_pressure_prevalence",
+    "label": "High Blood Pressure (% adults)",
+    "suggest": "High blood pressure (% adults)"
+   },
+   {
+    "id": "housing.pit_overall_homeless_representation_ratio",
+    "label": "PIT Overall Homeless Representation Ratio",
+    "suggest": "PIT overall homeless representation ratio"
+   },
+   {
+    "id": "juvenile_placement_rate_ojjdp",
+    "label": "Juvenile Placement Rate OJJDP",
+    "suggest": "Juvenile placement rate OJJDP"
+   },
+   {
+    "id": "kidscount_10195",
+    "label": "Children Without Health Insurance by Race/Ethnicity (2008–2016 vintage)",
+    "suggest": "Children without health insurance by race/ethnicity (2008–2016 vintage)"
+   },
+   {
+    "id": "kidscount_10196",
+    "label": "Children Without Health Insurance by Race/Ethnicity (2017–2024 vintage)",
+    "suggest": "Children without health insurance by race/ethnicity (2017–2024 vintage)"
+   },
+   {
+    "id": "kidscount_103",
+    "label": "Child Population by Race/Ethnicity",
+    "suggest": "Child population by race/ethnicity"
+   },
+   {
+    "id": "kidscount_10382",
+    "label": "Children Who Have Health Insurance by Insurance Type and Race/Ethnicity",
+    "suggest": "Children who have health insurance by insurance type and race/ethnicity"
+   },
+   {
+    "id": "kidscount_107",
+    "label": "Children in Single-Parent Families by Race/Ethnicity",
+    "suggest": "Children in single-parent families by race/ethnicity"
+   },
+   {
+    "id": "kidscount_11052",
+    "label": "Child and Teen Death Rate by Race/Ethnicity (2005–2017 vintage)",
+    "suggest": "Child and teen death rate by race/ethnicity (2005–2017 vintage)"
+   },
+   {
+    "id": "kidscount_11053",
+    "label": "Child and Teen Death Rate by Race/Ethnicity (2018–2024 vintage)",
+    "suggest": "Child and teen death rate by race/ethnicity (2018–2024 vintage)"
+   },
+   {
+    "id": "kidscount_11054",
+    "label": "Teen Deaths from All Causes by Race/Ethnicity (2004–2017 vintage)",
+    "suggest": "Teen deaths from all causes by race/ethnicity (2004–2017 vintage)"
+   },
+   {
+    "id": "kidscount_11055",
+    "label": "Teen Deaths from All Causes by Race/Ethnicity (2018–2024 vintage)",
+    "suggest": "Teen deaths from all causes by race/ethnicity (2018–2024 vintage)"
+   },
+   {
+    "id": "nea_demographics_disability_sped_2425",
+    "label": "Special Education (IDEA Part B Disability Categories)",
+    "suggest": "Special education (IDEA part b disability categories)"
+   },
+   {
+    "id": "nea_demographics_enrollment_2025",
+    "label": "School Enrollment by Race and Gender",
+    "suggest": "School enrollment by race and gender"
+   },
+   {
+    "id": "nea_disability_pct_acs_2024",
+    "label": "Disability Status by Race (ACS 2024)",
+    "suggest": "Disability status by race (ACS 2024)"
+   },
+   {
+    "id": "nea_economics_racial_equity_in_income",
+    "label": "Racial Equity in Income",
+    "suggest": "Racial equity in income"
+   },
+   {
+    "id": "nea_health_chr_average_grade_performance",
+    "label": "CHR 2025: Average Grade Performance",
+    "suggest": "CHR 2025: average grade performance"
+   },
+   {
+    "id": "nea_housing_psh_occupancy",
+    "label": "HUD Permanent Supportive Housing",
+    "suggest": "HUD permanent supportive housing"
+   },
+   {
+    "id": "nea_housing_severe_burden_renters_20230113",
+    "label": "Housing Severe Burden Renters",
+    "suggest": "Housing severe burden renters"
+   },
+   {
+    "id": "nea_jj_adult_court_2025",
+    "label": "Juvenile Justice Adult Court (JJ 2025)",
+    "suggest": "Juvenile justice adult court (JJ 2025)"
+   },
+   {
+    "id": "nea_jj_probation_activity_2025",
+    "label": "Juvenile Justice Probation Activity (JJ 2025)",
+    "suggest": "Juvenile justice probation activity (JJ 2025)"
+   },
+   {
+    "id": "nea_racial_equity_in_income_20230418",
+    "label": "Racial Equity in Income",
+    "suggest": "Racial equity in income"
+   },
+   {
+    "id": "nea_sj_acs_pct_deep_poverty",
+    "label": "Deep Poverty Rate (<50% FPL)",
+    "suggest": "Deep poverty rate (<50% FPL)"
+   },
+   {
+    "id": "nea_sj_affh_tenants_all_programs",
+    "label": "Federally-Assisted Housing Tenants — All programs",
+    "suggest": "Federally-assisted housing tenants — all programs"
+   },
+   {
+    "id": "nea_sj_affh_tenants_other_multifamily",
+    "label": "Federally-Assisted Housing Tenants — Other Multifamily",
+    "suggest": "Federally-assisted housing tenants — other multifamily"
+   },
+   {
+    "id": "nea_sj_affh_tenants_project_based_section_8",
+    "label": "Federally-Assisted Housing Tenants — Project Based Section 8",
+    "suggest": "Federally-assisted housing tenants — project based section 8"
+   },
+   {
+    "id": "nea_sj_affh_tenants_public_housing",
+    "label": "Federally-Assisted Housing Tenants — Public Housing",
+    "suggest": "Federally-assisted housing tenants — public housing"
+   },
+   {
+    "id": "nea_sj_alice_pct_below_threshold",
+    "label": "ALICE Household Financial Hardship",
+    "suggest": "ALICE household financial hardship"
+   },
+   {
+    "id": "nea_sj_jj_placed_out_home_per100",
+    "label": "JJ Probation: Placed Out of Home per 100 Placed",
+    "suggest": "JJ probation: placed out of home per 100 placed"
+   },
+   {
+    "id": "nea_sj_jj_probation_length_months",
+    "label": "JJ Probation: Average Length (Months)",
+    "suggest": "JJ probation: average length (months)"
+   },
+   {
+    "id": "nea_sj_jj_satisfactory_release_per100",
+    "label": "JJ Probation: Satisfactory Release per 100 Placed",
+    "suggest": "JJ probation: satisfactory release per 100 placed"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_all_other_offenses",
+    "label": "NIBRS Arrests — All Other Offenses",
+    "suggest": "NIBRS arrests — all other offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_animal_cruelty",
+    "label": "NIBRS Arrests — Animal Cruelty",
+    "suggest": "NIBRS arrests — animal cruelty"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_assault_offenses",
+    "label": "NIBRS Arrests — Assault Offenses",
+    "suggest": "NIBRS arrests — assault offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_all_other_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — All Other Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — all other offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_animal_cruelty",
+    "label": "NIBRS Arrests Black Representation Ratio — Animal Cruelty",
+    "suggest": "NIBRS arrests Black representation ratio — animal cruelty"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_arson",
+    "label": "NIBRS Arrests Black Representation Ratio — Arson",
+    "suggest": "NIBRS arrests Black representation ratio — arson"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_assault_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Assault Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — assault offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_bribery",
+    "label": "NIBRS Arrests Black Representation Ratio — Bribery",
+    "suggest": "NIBRS arrests Black representation ratio — bribery"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_burglary_breaking_&_entering",
+    "label": "NIBRS Arrests Black Representation Ratio — Burglary/Breaking & Entering",
+    "suggest": "NIBRS arrests Black representation ratio — burglary/breaking & entering"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_counterfeiting_forgery",
+    "label": "NIBRS Arrests Black Representation Ratio — Counterfeiting/Forgery",
+    "suggest": "NIBRS arrests Black representation ratio — counterfeiting/forgery"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_curfew_loitering_vagrancy_viol",
+    "label": "NIBRS Arrests Black Representation Ratio — Curfew/Loitering/Vagrancy Violations",
+    "suggest": "NIBRS arrests Black representation ratio — curfew/loitering/vagrancy violations"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_destruction_damage_vandalism_o",
+    "label": "NIBRS Arrests Black Representation Ratio — Destruction/Damage/Vandalism of Property",
+    "suggest": "NIBRS arrests Black representation ratio — destruction/damage/vandalism of property"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_disorderly_conduct",
+    "label": "NIBRS Arrests Black Representation Ratio — Disorderly Conduct",
+    "suggest": "NIBRS arrests Black representation ratio — disorderly conduct"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_driving_under_the_influence",
+    "label": "NIBRS Arrests Black Representation Ratio — Driving Under the Influence",
+    "suggest": "NIBRS arrests Black representation ratio — driving under the influence"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_drug_narcotic_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Drug/Narcotic Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — drug/narcotic offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_embezzlement",
+    "label": "NIBRS Arrests Black Representation Ratio — Embezzlement",
+    "suggest": "NIBRS arrests Black representation ratio — embezzlement"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_extortion_blackmail",
+    "label": "NIBRS Arrests Black Representation Ratio — Extortion/Blackmail",
+    "suggest": "NIBRS arrests Black representation ratio — extortion/blackmail"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_family_offenses,_nonviolent",
+    "label": "NIBRS Arrests Black Representation Ratio — Family Offenses, Nonviolent",
+    "suggest": "NIBRS arrests Black representation ratio — family offenses, nonviolent"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_fraud_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Fraud Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — fraud offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_homicide_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Homicide Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — homicide offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_human_trafficking",
+    "label": "NIBRS Arrests Black Representation Ratio — Human Trafficking",
+    "suggest": "NIBRS arrests Black representation ratio — human trafficking"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_kidnapping_abduction",
+    "label": "NIBRS Arrests Black Representation Ratio — Kidnapping/Abduction",
+    "suggest": "NIBRS arrests Black representation ratio — kidnapping/abduction"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_larceny_theft_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Larceny/Theft Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — larceny/theft offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_liquor_law_violations",
+    "label": "NIBRS Arrests Black Representation Ratio — Liquor Law Violations",
+    "suggest": "NIBRS arrests Black representation ratio — liquor law violations"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_motor_vehicle_theft",
+    "label": "NIBRS Arrests Black Representation Ratio — Motor Vehicle Theft",
+    "suggest": "NIBRS arrests Black representation ratio — motor vehicle theft"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_pornography_obscene_material",
+    "label": "NIBRS Arrests Black Representation Ratio — Pornography/Obscene Material",
+    "suggest": "NIBRS arrests Black representation ratio — pornography/obscene material"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_prostitution_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Prostitution Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — prostitution offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_robbery",
+    "label": "NIBRS Arrests Black Representation Ratio — Robbery",
+    "suggest": "NIBRS arrests Black representation ratio — robbery"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Sex Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — sex offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses,_non-forcible",
+    "label": "NIBRS Arrests Black Representation Ratio — Sex Offenses, Non-forcible",
+    "suggest": "NIBRS arrests Black representation ratio — sex offenses, non-forcible"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_stolen_property_offenses",
+    "label": "NIBRS Arrests Black Representation Ratio — Stolen Property Offenses",
+    "suggest": "NIBRS arrests Black representation ratio — stolen property offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_trespass_of_real_property",
+    "label": "NIBRS Arrests Black Representation Ratio — Trespass of Real Property",
+    "suggest": "NIBRS arrests Black representation ratio — trespass of real property"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_black_rr_weapon_law_violations",
+    "label": "NIBRS Arrests Black Representation Ratio — Weapon Law Violations",
+    "suggest": "NIBRS arrests Black representation ratio — weapon law violations"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_burglary_breaking_&_entering",
+    "label": "NIBRS Arrests — Burglary/Breaking & Entering",
+    "suggest": "NIBRS arrests — burglary/breaking & entering"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_curfew_loitering_vagrancy_viol",
+    "label": "NIBRS Arrests — Curfew/Loitering/Vagrancy Violations",
+    "suggest": "NIBRS arrests — curfew/loitering/vagrancy violations"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_disorderly_conduct",
+    "label": "NIBRS Arrests — Disorderly Conduct",
+    "suggest": "NIBRS arrests — disorderly conduct"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_driving_under_the_influence",
+    "label": "NIBRS Arrests — Driving Under the Influence",
+    "suggest": "NIBRS arrests — driving under the influence"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_drug_narcotic_offenses",
+    "label": "NIBRS Arrests — Drug/Narcotic Offenses",
+    "suggest": "NIBRS arrests — drug/narcotic offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_family_offenses,_nonviolent",
+    "label": "NIBRS Arrests — Family Offenses, Nonviolent",
+    "suggest": "NIBRS arrests — family offenses, nonviolent"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_fraud_offenses",
+    "label": "NIBRS Arrests — Fraud Offenses",
+    "suggest": "NIBRS arrests — fraud offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_homicide_offenses",
+    "label": "NIBRS Arrests — Homicide Offenses",
+    "suggest": "NIBRS arrests — homicide offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_human_trafficking",
+    "label": "NIBRS Arrests — Human Trafficking",
+    "suggest": "NIBRS arrests — human trafficking"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_larceny_theft_offenses",
+    "label": "NIBRS Arrests — Larceny/Theft Offenses",
+    "suggest": "NIBRS arrests — larceny/theft offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_liquor_law_violations",
+    "label": "NIBRS Arrests — Liquor Law Violations",
+    "suggest": "NIBRS arrests — liquor law violations"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_motor_vehicle_theft",
+    "label": "NIBRS Arrests — Motor Vehicle Theft",
+    "suggest": "NIBRS arrests — motor vehicle theft"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_pornography_obscene_material",
+    "label": "NIBRS Arrests — Pornography/Obscene Material",
+    "suggest": "NIBRS arrests — pornography/obscene material"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_prostitution_offenses",
+    "label": "NIBRS Arrests — Prostitution Offenses",
+    "suggest": "NIBRS arrests — prostitution offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_sex_offenses",
+    "label": "NIBRS Arrests — Sex Offenses",
+    "suggest": "NIBRS arrests — sex offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_sex_offenses,_non-forcible",
+    "label": "NIBRS Arrests — Sex Offenses, Non-forcible",
+    "suggest": "NIBRS arrests — sex offenses, non-forcible"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_stolen_property_offenses",
+    "label": "NIBRS Arrests — Stolen Property Offenses",
+    "suggest": "NIBRS arrests — stolen property offenses"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_trespass_of_real_property",
+    "label": "NIBRS Arrests — Trespass of Real Property",
+    "suggest": "NIBRS arrests — trespass of real property"
+   },
+   {
+    "id": "nea_sj_nibrs_arrests_weapon_law_violations",
+    "label": "NIBRS Arrests — Weapon Law Violations",
+    "suggest": "NIBRS arrests — weapon law violations"
+   },
+   {
+    "id": "nea_sj_parole_revocation_rate_pooled",
+    "label": "Parole Revocation Rate (FY2018-23 Pooled)",
+    "suggest": "Parole revocation rate (FY2018-23 pooled)"
+   },
+   {
+    "id": "nea_sj_snap_takeup_proxy",
+    "label": "SNAP Take-Up Proxy (HH per Poor Person)",
+    "suggest": "SNAP take-up proxy (HH per poor person)"
+   },
+   {
+    "id": "nea_sj_traffic_stop_disparity_index",
+    "label": "Traffic Stop Disparity Index",
+    "suggest": "Traffic stop disparity index"
+   },
+   {
+    "id": "nea_voter_registration",
+    "label": "Voter Registration by Party",
+    "suggest": "Voter registration by party"
+   },
+   {
+    "id": "nea.business_revenue_per_firm",
+    "label": "Business Revenue Per Firm",
+    "suggest": "Business revenue per firm"
+   },
+   {
+    "id": "nea.gdp_racial_equity_gap_usd",
+    "label": "Gdp Racial Equity Gap Usd",
+    "suggest": "Gdp racial equity gap usd"
+   },
+   {
+    "id": "nea.labor_force_participation_rate",
+    "label": "Labor Force Participation Rate",
+    "suggest": "Labor force participation rate"
+   },
+   {
+    "id": "nea.qwi_avg_quarterly_earnings",
+    "label": "QWI Avg Quarterly Earnings",
+    "suggest": "QWI avg quarterly earnings"
+   },
+   {
+    "id": "no_leisure_physical_activity",
+    "label": "No Leisure Physical Activity (%)",
+    "suggest": "No leisure physical activity (%)"
+   },
+   {
+    "id": "qwi_employment_count_2024",
+    "label": "Employment Count by Race (QWI)",
+    "suggest": "Employment count by race (QWI)"
+   },
+   {
+    "id": "qwi_employment_share_2024",
+    "label": "Employment Share by Race (QWI)",
+    "suggest": "Employment share by race (QWI)"
+   },
+   {
+    "id": "qwi_monthly_earnings_2024",
+    "label": "Monthly Earnings by Race (QWI)",
+    "suggest": "Monthly earnings by race (QWI)"
+   },
+   {
+    "id": "social_justice.jail_booking_race_share",
+    "label": "Jail Booking Race Share",
+    "suggest": "Jail booking race share"
+   },
+   {
+    "id": "social_justice.juvenile_placement_race_share",
+    "label": "Juvenile Placement Race Share",
+    "suggest": "Juvenile placement race share"
+   },
+   {
+    "id": "SS001",
+    "label": "Poverty Rate by Race",
+    "suggest": "Poverty rate by race"
+   },
+   {
+    "id": "SS002",
+    "label": "Child Poverty Rate by Race",
+    "suggest": "Child poverty rate by race"
+   },
+   {
+    "id": "SS005",
+    "label": "Housing Instability (Renter Share) by Race",
+    "suggest": "Housing instability (renter share) by race"
+   },
+   {
+    "id": "SS006",
+    "label": "Disability Rate by Race",
+    "suggest": "Disability rate by race"
+   },
+   {
+    "id": "WF003",
+    "label": "Labor Force Participation Rate",
+    "suggest": "Labor force participation rate"
+   },
+   {
+    "id": "WF008",
+    "label": "Wage Gap (Relative to White Median)",
+    "suggest": "Wage gap (relative to White median)"
+   }
+  ],
+  "TOO_LONG": [
+   {
+    "id": "acs5_b10051_grandparents_responsible_pct",
+    "label": "Grandparents responsible for their grandchildren (% of grandparents living with grandchildren)",
+    "length": 94
+   },
+   {
+    "id": "nea_cj_fbi_arrest_rate_per100k_pooled5yr",
+    "label": "Average annual arrests per 100,000 residents of the same race (all offenses), 5-year pooled",
+    "length": 91
+   },
+   {
+    "id": "nea_cj_fbi_arrests_homicide_rate_per100k",
+    "label": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the same race",
+    "length": 93
+   },
+   {
+    "id": "nea_cj_gq_institutionalized_per100k",
+    "label": "Residents of institutional group quarters (all types) per 100,000 residents of the same race",
+    "length": 92
+   },
+   {
+    "id": "nea_cj_oa_incarceration_rate_p25_pct",
+    "label": "Share of children from low-income families (parents at 25th income percentile) incarcerated in 2010, by childhood county",
+    "length": 120
+   },
+   {
+    "id": "nea_cj_bjs_prisoners_rate_per100k",
+    "label": "Prisoners under state jurisdiction per 100,000 residents of the same race (BJS NPS), Dec 31",
+    "length": 91
+   }
+  ],
+  "ABBREV": [
+   {
+    "id": "cancer_prevalence",
+    "label": "Cancer Prevalence excl. Skin (%)"
+   },
+   {
+    "id": "nea_civ_lep_share_pct",
+    "label": "Limited English proficiency share (speaks English less than \"very well\", pop 5+)"
+   },
+   {
+    "id": "nea_sj_snap_takeup_proxy",
+    "label": "SNAP Take-Up Proxy (HH per Poor Person)"
+   }
+  ],
+  "NO_UNIT": [],
+  "NO_LABEL": [],
+  "DUP_LABEL": [
+   {
+    "label": "labor force participation rate",
+    "domain": "workforce",
+    "ids": [
+     {
+      "id": "acs_labor_force_participation_rate",
+      "liveInShards": true
+     },
+     {
+      "id": "WF003",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "median household income",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs_median_household_income",
+      "liveInShards": false
+     },
+     {
+      "id": "acs_median_household_income_v2",
+      "liveInShards": true
+     }
+    ]
+   },
+   {
+    "label": "per capita income",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs_per_capita_income_v2",
+      "liveInShards": true
+     },
+     {
+      "id": "per_capita_income",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "poverty rate",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs_poverty_rate",
+      "liveInShards": false
+     },
+     {
+      "id": "acs_poverty_rate_v2",
+      "liveInShards": true
+     }
+    ]
+   },
+   {
+    "label": "poverty rate by race",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs_poverty_rate_2023",
+      "liveInShards": false
+     },
+     {
+      "id": "acs_poverty_rate_2024",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "total population",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs_total_population",
+      "liveInShards": false
+     },
+     {
+      "id": "acs5_2022.total_population",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "unemployment rate",
+    "domain": "other",
+    "ids": [
+     {
+      "id": "acs_unemployment_rate",
+      "liveInShards": false
+     },
+     {
+      "id": "nea_unemployment_20230110",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "homeownership rate (2022)",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs5_2022.homeownership_rate",
+      "liveInShards": false
+     },
+     {
+      "id": "homeownership_rate",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "poverty rate (2022)",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs5_2022.poverty_rate",
+      "liveInShards": false
+     },
+     {
+      "id": "nea.poverty_rate",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "unemployment rate (2022)",
+    "domain": "economics",
+    "ids": [
+     {
+      "id": "acs5_2022.unemployment_rate",
+      "liveInShards": false
+     },
+     {
+      "id": "nea.unemployment_rate",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "arrests",
+    "domain": "criminal_justice",
+    "ids": [
+     {
+      "id": "arrests",
+      "liveInShards": false
+     },
+     {
+      "id": "justice.arrests",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "blind or serious difficulty seeing",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss_pooled.blind_or_serious_difficulty_seeing",
+      "liveInShards": false
+     },
+     {
+      "id": "brfss.blind_or_serious_difficulty_seeing",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "current cigarette smoker",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss_pooled.current_cigarette_smoker",
+      "liveInShards": false
+     },
+     {
+      "id": "brfss.current_cigarette_smoker",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "deaf or serious difficulty hearing",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss_pooled.deaf_or_serious_difficulty_hearing",
+      "liveInShards": false
+     },
+     {
+      "id": "brfss.deaf_or_serious_difficulty_hearing",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "ever told depressive disorder",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss_pooled.ever_told_depressive_disorder",
+      "liveInShards": false
+     },
+     {
+      "id": "brfss.ever_told_depressive_disorder",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "ever told diabetes excl gestational",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss_pooled.ever_told_diabetes_excl_gestational",
+      "liveInShards": false
+     },
+     {
+      "id": "brfss.ever_told_diabetes_excl_gestational",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "ever told high blood pressure",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss_pooled.ever_told_high_blood_pressure",
+      "liveInShards": false
+     },
+     {
+      "id": "brfss.ever_told_high_blood_pressure",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "no health insurance adults 1864",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss_pooled.no_health_insurance_adults_1864",
+      "liveInShards": false
+     },
+     {
+      "id": "brfss.no_health_insurance_adults_1864",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "current asthma",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss.current_asthma",
+      "liveInShards": false
+     },
+     {
+      "id": "health.current_asthma",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "heavy drinking",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "brfss.heavy_drinking",
+      "liveInShards": false
+     },
+     {
+      "id": "cdc_brfss_heavy_drinking",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "binge drinking",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "cdc_brfss_binge_drinking",
+      "liveInShards": false
+     },
+     {
+      "id": "health.binge_drinking",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "diabetes prevalence",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "cdc_brfss_diabetes",
+      "liveInShards": false
+     },
+     {
+      "id": "health.diabetes_prevalence",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "current smoking",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "cdc_brfss_smoking",
+      "liveInShards": false
+     },
+     {
+      "id": "current_smoking",
+      "liveInShards": false
+     },
+     {
+      "id": "health.current_smoking",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "cost barrier care",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "cost_barrier_care",
+      "liveInShards": false
+     },
+     {
+      "id": "health.cost_barrier_care",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "fair poor health",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "fair_poor_health",
+      "liveInShards": false
+     },
+     {
+      "id": "health.fair_poor_health",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "no personal doctor",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "health.no_personal_doctor",
+      "liveInShards": false
+     },
+     {
+      "id": "no_personal_doctor",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "no physical activity",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "health.no_physical_activity",
+      "liveInShards": false
+     },
+     {
+      "id": "no_physical_activity",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "poor mental health",
+    "domain": "health",
+    "ids": [
+     {
+      "id": "health.poor_mental_health",
+      "liveInShards": false
+     },
+     {
+      "id": "poor_mental_health",
+      "liveInShards": false
+     }
+    ]
+   },
+   {
+    "label": "registered to vote, citizens 18+",
+    "domain": "civic",
+    "ids": [
+     {
+      "id": "nea_civ_cps_voter_registered_pct",
+      "liveInShards": true
+     },
+     {
+      "id": "nea_civ_cps_voter_registered_pooled_midterm_pct",
+      "liveInShards": true
+     },
+     {
+      "id": "nea_civ_cps_voter_registered_pooled_presidential_pct",
+      "liveInShards": true
+     }
+    ]
+   },
+   {
+    "label": "voter turnout, citizens 18+",
+    "domain": "civic",
+    "ids": [
+     {
+      "id": "nea_civ_cps_voter_turnout_pct",
+      "liveInShards": true
+     },
+     {
+      "id": "nea_civ_cps_voter_turnout_pooled_midterm_pct",
+      "liveInShards": true
+     },
+     {
+      "id": "nea_civ_cps_voter_turnout_pooled_presidential_pct",
+      "liveInShards": true
+     }
+    ]
+   }
+  ]
+ }
+}

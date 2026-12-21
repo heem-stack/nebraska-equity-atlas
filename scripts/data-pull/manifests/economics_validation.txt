@@ -1,0 +1,761 @@
+
+=== geo_indicators_economics_acs5_child_poverty_place_2015_2024.json: 5312 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5312 nonnull=5312 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'place': 5312}
+  places with >=1 value: 348
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_child_poverty_state_county_2015_2024.json: 8460 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=8460 nonnull=2986 suppressed=5474 out_of_range=0 supp_with_value=0 min=0.0 max=95.35 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 90 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_child_poverty_tract_2020_2024.json: 8256 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=8256 nonnull=8256 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'tract': 8256}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_place_2015_2024.json: 43036 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=7363 nonnull=7363 suppressed=0 out_of_range=0 supp_with_value=0 min=0.18 max=3.11 geo_types={'place': 7363}
+  acs_median_earnings_all_workers: rows=13918 nonnull=13918 suppressed=0 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'place': 13918}
+  acs_median_earnings_ftyr_female: rows=10420 nonnull=10420 suppressed=0 out_of_range=0 supp_with_value=0 min=2499.0 max=130625.0 geo_types={'place': 10420}
+  acs_median_earnings_ftyr_male: rows=11335 nonnull=11335 suppressed=0 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'place': 11335}
+  places with >=1 value: 582
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 24 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_state_county_2015_2024.json: 33840 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=8460 nonnull=2625 suppressed=5835 out_of_range=0 supp_with_value=0 min=0.22 max=3.55 geo_types={'county': 8370, 'state': 90}
+  acs_median_earnings_all_workers: rows=8460 nonnull=4406 suppressed=4054 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'county': 8370, 'state': 90}
+  acs_median_earnings_ftyr_female: rows=8460 nonnull=3265 suppressed=5195 out_of_range=0 supp_with_value=0 min=2499.0 max=185729.0 geo_types={'county': 8370, 'state': 90}
+  acs_median_earnings_ftyr_male: rows=8460 nonnull=3660 suppressed=4800 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 48 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_tract_2020_2024.json: 35356 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5776 nonnull=5776 suppressed=0 out_of_range=0 supp_with_value=0 min=0.14 max=3.89 geo_types={'tract': 5776}
+  acs_median_earnings_all_workers: rows=12234 nonnull=12234 suppressed=0 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'tract': 12234}
+  acs_median_earnings_ftyr_female: rows=8123 nonnull=8123 suppressed=0 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'tract': 8123}
+  acs_median_earnings_ftyr_male: rows=9223 nonnull=9223 suppressed=0 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'tract': 9223}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 24 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2015.json: 20880 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5220 nonnull=696 suppressed=4524 out_of_range=0 supp_with_value=0 min=0.32 max=1.93 geo_types={'zcta': 5220}
+  acs_median_earnings_all_workers: rows=5220 nonnull=1046 suppressed=4174 out_of_range=0 supp_with_value=0 min=2499.0 max=230920.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_female: rows=5220 nonnull=815 suppressed=4405 out_of_range=0 supp_with_value=0 min=13750.0 max=100694.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_male: rows=5220 nonnull=848 suppressed=4372 out_of_range=0 supp_with_value=0 min=17500.0 max=103750.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2016.json: 20880 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5220 nonnull=971 suppressed=4249 out_of_range=0 supp_with_value=0 min=0.3 max=2.77 geo_types={'zcta': 5220}
+  acs_median_earnings_all_workers: rows=5220 nonnull=1706 suppressed=3514 out_of_range=0 supp_with_value=0 min=2499.0 max=137750.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_female: rows=5220 nonnull=1345 suppressed=3875 out_of_range=0 supp_with_value=0 min=13229.0 max=110231.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_male: rows=5220 nonnull=1447 suppressed=3773 out_of_range=0 supp_with_value=0 min=10573.0 max=250001.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2017.json: 20880 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5220 nonnull=952 suppressed=4268 out_of_range=0 supp_with_value=0 min=0.26 max=2.03 geo_types={'zcta': 5220}
+  acs_median_earnings_all_workers: rows=5220 nonnull=1724 suppressed=3496 out_of_range=0 supp_with_value=0 min=2499.0 max=112891.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_female: rows=5220 nonnull=1340 suppressed=3880 out_of_range=0 supp_with_value=0 min=13269.0 max=147740.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_male: rows=5220 nonnull=1466 suppressed=3754 out_of_range=0 supp_with_value=0 min=2499.0 max=146146.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2018.json: 20880 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5220 nonnull=1010 suppressed=4210 out_of_range=0 supp_with_value=0 min=0.26 max=1.55 geo_types={'zcta': 5220}
+  acs_median_earnings_all_workers: rows=5220 nonnull=1745 suppressed=3475 out_of_range=0 supp_with_value=0 min=2499.0 max=115847.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_female: rows=5220 nonnull=1349 suppressed=3871 out_of_range=0 supp_with_value=0 min=11833.0 max=115600.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_male: rows=5220 nonnull=1474 suppressed=3746 out_of_range=0 supp_with_value=0 min=13380.0 max=145208.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2019.json: 20880 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5220 nonnull=973 suppressed=4247 out_of_range=0 supp_with_value=0 min=0.32 max=1.71 geo_types={'zcta': 5220}
+  acs_median_earnings_all_workers: rows=5220 nonnull=1733 suppressed=3487 out_of_range=0 supp_with_value=0 min=2499.0 max=115645.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_female: rows=5220 nonnull=1339 suppressed=3881 out_of_range=0 supp_with_value=0 min=12422.0 max=106250.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_male: rows=5220 nonnull=1463 suppressed=3757 out_of_range=0 supp_with_value=0 min=11667.0 max=148313.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2020.json: 20880 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5220 nonnull=918 suppressed=4302 out_of_range=0 supp_with_value=0 min=0.28 max=1.88 geo_types={'zcta': 5220}
+  acs_median_earnings_all_workers: rows=5220 nonnull=1755 suppressed=3465 out_of_range=0 supp_with_value=0 min=2499.0 max=118500.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_female: rows=5220 nonnull=1337 suppressed=3883 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'zcta': 5220}
+  acs_median_earnings_ftyr_male: rows=5220 nonnull=1458 suppressed=3762 out_of_range=0 supp_with_value=0 min=16759.0 max=250001.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2021.json: 21096 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5274 nonnull=923 suppressed=4351 out_of_range=0 supp_with_value=0 min=0.26 max=3.02 geo_types={'zcta': 5274}
+  acs_median_earnings_all_workers: rows=5274 nonnull=1824 suppressed=3450 out_of_range=0 supp_with_value=0 min=2499.0 max=105568.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_female: rows=5274 nonnull=1359 suppressed=3915 out_of_range=0 supp_with_value=0 min=2499.0 max=150859.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_male: rows=5274 nonnull=1496 suppressed=3778 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2022.json: 21096 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5274 nonnull=965 suppressed=4309 out_of_range=0 supp_with_value=0 min=0.31 max=3.49 geo_types={'zcta': 5274}
+  acs_median_earnings_all_workers: rows=5274 nonnull=1871 suppressed=3403 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_female: rows=5274 nonnull=1415 suppressed=3859 out_of_range=0 supp_with_value=0 min=2499.0 max=117601.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_male: rows=5274 nonnull=1546 suppressed=3728 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2023.json: 21096 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5274 nonnull=960 suppressed=4314 out_of_range=0 supp_with_value=0 min=0.26 max=2.26 geo_types={'zcta': 5274}
+  acs_median_earnings_all_workers: rows=5274 nonnull=1922 suppressed=3352 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_female: rows=5274 nonnull=1449 suppressed=3825 out_of_range=0 supp_with_value=0 min=8594.0 max=168214.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_male: rows=5274 nonnull=1534 suppressed=3740 out_of_range=0 supp_with_value=0 min=18750.0 max=250001.0 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_earnings_zcta_2024.json: 21096 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr: rows=5274 nonnull=950 suppressed=4324 out_of_range=0 supp_with_value=0 min=0.15 max=4.18 geo_types={'zcta': 5274}
+  acs_median_earnings_all_workers: rows=5274 nonnull=1943 suppressed=3331 out_of_range=0 supp_with_value=0 min=2499.0 max=223125.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_female: rows=5274 nonnull=1446 suppressed=3828 out_of_range=0 supp_with_value=0 min=2499.0 max=183125.0 geo_types={'zcta': 5274}
+  acs_median_earnings_ftyr_male: rows=5274 nonnull=1580 suppressed=3694 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 16 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_gini_state_county_2015_2024.json: 940 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=940 nonnull=940 suppressed=0 out_of_range=0 supp_with_value=0 min=0.304 max=0.542 geo_types={'county': 930, 'state': 10}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_place_2015_2024.json: 15071 rows
+duplicate identity keys: 0
+  acs_households_income_100k_plus_share: rows=7150 nonnull=7150 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'place': 7150}
+  acs_households_income_under_25k_share: rows=7921 nonnull=7921 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'place': 7921}
+  places with >=1 value: 454
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_state_county_2015_2024.json: 16920 rows
+duplicate identity keys: 0
+  acs_households_income_100k_plus_share: rows=8460 nonnull=2732 suppressed=5728 out_of_range=0 supp_with_value=0 min=0.0 max=65.52 geo_types={'county': 8370, 'state': 90}
+  acs_households_income_under_25k_share: rows=8460 nonnull=2675 suppressed=5785 out_of_range=0 supp_with_value=0 min=0.0 max=97.4 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 180 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 24 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_tract_2020_2024.json: 14650 rows
+duplicate identity keys: 0
+  acs_households_income_100k_plus_share: rows=7255 nonnull=7255 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'tract': 7255}
+  acs_households_income_under_25k_share: rows=7395 nonnull=7395 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'tract': 7395}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2015.json: 11020 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=580 nonnull=577 suppressed=3 out_of_range=0 supp_with_value=0 min=0.108 max=0.704 geo_types={'zcta': 580}
+  acs_households_income_100k_plus_share: rows=5220 nonnull=1060 suppressed=4160 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_households_income_under_25k_share: rows=5220 nonnull=1140 suppressed=4080 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2016.json: 11020 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=580 nonnull=577 suppressed=3 out_of_range=0 supp_with_value=0 min=0.049 max=0.729 geo_types={'zcta': 580}
+  acs_households_income_100k_plus_share: rows=5220 nonnull=1075 suppressed=4145 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_households_income_under_25k_share: rows=5220 nonnull=1146 suppressed=4074 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2017.json: 11020 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=580 nonnull=577 suppressed=3 out_of_range=0 supp_with_value=0 min=0.037 max=0.734 geo_types={'zcta': 580}
+  acs_households_income_100k_plus_share: rows=5220 nonnull=1101 suppressed=4119 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_households_income_under_25k_share: rows=5220 nonnull=1155 suppressed=4065 out_of_range=0 supp_with_value=0 min=0.0 max=76.22 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2018.json: 11020 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=580 nonnull=575 suppressed=5 out_of_range=0 supp_with_value=0 min=0.088 max=0.723 geo_types={'zcta': 580}
+  acs_households_income_100k_plus_share: rows=5220 nonnull=1129 suppressed=4091 out_of_range=0 supp_with_value=0 min=0.0 max=96.55 geo_types={'zcta': 5220}
+  acs_households_income_under_25k_share: rows=5220 nonnull=1134 suppressed=4086 out_of_range=0 supp_with_value=0 min=0.0 max=70.24 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2019.json: 11020 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=580 nonnull=575 suppressed=5 out_of_range=0 supp_with_value=0 min=0.064 max=0.798 geo_types={'zcta': 580}
+  acs_households_income_100k_plus_share: rows=5220 nonnull=1109 suppressed=4111 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_households_income_under_25k_share: rows=5220 nonnull=1112 suppressed=4108 out_of_range=0 supp_with_value=0 min=0.0 max=70.18 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2020.json: 11020 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=580 nonnull=574 suppressed=6 out_of_range=0 supp_with_value=0 min=0.078 max=0.776 geo_types={'zcta': 580}
+  acs_households_income_100k_plus_share: rows=5220 nonnull=1133 suppressed=4087 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_households_income_under_25k_share: rows=5220 nonnull=1133 suppressed=4087 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2021.json: 11134 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=586 nonnull=576 suppressed=10 out_of_range=0 supp_with_value=0 min=0.013 max=0.784 geo_types={'zcta': 586}
+  acs_households_income_100k_plus_share: rows=5274 nonnull=1163 suppressed=4111 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_households_income_under_25k_share: rows=5274 nonnull=1141 suppressed=4133 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2022.json: 11134 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=586 nonnull=577 suppressed=9 out_of_range=0 supp_with_value=0 min=0.014 max=0.697 geo_types={'zcta': 586}
+  acs_households_income_100k_plus_share: rows=5274 nonnull=1211 suppressed=4063 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_households_income_under_25k_share: rows=5274 nonnull=1142 suppressed=4132 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2023.json: 11134 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=586 nonnull=577 suppressed=9 out_of_range=0 supp_with_value=0 min=0.146 max=0.849 geo_types={'zcta': 586}
+  acs_households_income_100k_plus_share: rows=5274 nonnull=1234 suppressed=4040 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_households_income_under_25k_share: rows=5274 nonnull=1135 suppressed=4139 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_income_distribution_zcta_2024.json: 11134 rows
+duplicate identity keys: 0
+  acs_gini_index: rows=586 nonnull=577 suppressed=9 out_of_range=0 supp_with_value=0 min=0.095 max=0.849 geo_types={'zcta': 586}
+  acs_households_income_100k_plus_share: rows=5274 nonnull=1253 suppressed=4021 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_households_income_under_25k_share: rows=5274 nonnull=1126 suppressed=4148 out_of_range=0 supp_with_value=0 min=0.0 max=96.3 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_place_2015_2024.json: 29241 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=10950 nonnull=10950 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'place': 10950}
+  acs_labor_force_participation_rate: rows=10807 nonnull=10807 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'place': 10807}
+  acs_unemployment_rate_v2: rows=7484 nonnull=7484 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=49.55 geo_types={'place': 7484}
+  places with >=1 value: 544
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 18 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_state_county_2015_2024.json: 25380 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=8460 nonnull=3555 suppressed=4905 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'county': 8370, 'state': 90}
+  acs_labor_force_participation_rate: rows=8460 nonnull=3538 suppressed=4922 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'county': 8370, 'state': 90}
+  acs_unemployment_rate_v2: rows=8460 nonnull=3131 suppressed=5329 out_of_range=0 supp_with_value=0 min=0.0 max=33.59 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 270 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 36 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_tract_2020_2024.json: 27127 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=8798 nonnull=8798 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'tract': 8798}
+  acs_labor_force_participation_rate: rows=8594 nonnull=8594 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'tract': 8594}
+  acs_unemployment_rate_v2: rows=9735 nonnull=9735 suppressed=0 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'tract': 9735}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 18 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2015.json: 15660 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5220 nonnull=1380 suppressed=3840 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_labor_force_participation_rate: rows=5220 nonnull=1355 suppressed=3865 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_unemployment_rate_v2: rows=5220 nonnull=1175 suppressed=4045 out_of_range=0 supp_with_value=0 min=0.0 max=41.74 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2016.json: 15660 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5220 nonnull=1396 suppressed=3824 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_labor_force_participation_rate: rows=5220 nonnull=1366 suppressed=3854 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_unemployment_rate_v2: rows=5220 nonnull=1207 suppressed=4013 out_of_range=0 supp_with_value=0 min=0.0 max=37.47 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2017.json: 15660 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5220 nonnull=1372 suppressed=3848 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_labor_force_participation_rate: rows=5220 nonnull=1365 suppressed=3855 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_unemployment_rate_v2: rows=5220 nonnull=1207 suppressed=4013 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2018.json: 15660 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5220 nonnull=1383 suppressed=3837 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_labor_force_participation_rate: rows=5220 nonnull=1372 suppressed=3848 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_unemployment_rate_v2: rows=5220 nonnull=1237 suppressed=3983 out_of_range=0 supp_with_value=0 min=0.0 max=35.28 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2019.json: 15660 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5220 nonnull=1371 suppressed=3849 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_labor_force_participation_rate: rows=5220 nonnull=1350 suppressed=3870 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_unemployment_rate_v2: rows=5220 nonnull=1233 suppressed=3987 out_of_range=0 supp_with_value=0 min=0.0 max=37.05 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2020.json: 15660 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5220 nonnull=1360 suppressed=3860 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_labor_force_participation_rate: rows=5220 nonnull=1340 suppressed=3880 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5220}
+  acs_unemployment_rate_v2: rows=5220 nonnull=1256 suppressed=3964 out_of_range=0 supp_with_value=0 min=0.0 max=49.55 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2021.json: 15822 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5274 nonnull=1397 suppressed=3877 out_of_range=0 supp_with_value=0 min=2.69 max=100.0 geo_types={'zcta': 5274}
+  acs_labor_force_participation_rate: rows=5274 nonnull=1379 suppressed=3895 out_of_range=0 supp_with_value=0 min=2.69 max=100.0 geo_types={'zcta': 5274}
+  acs_unemployment_rate_v2: rows=5274 nonnull=1280 suppressed=3994 out_of_range=0 supp_with_value=0 min=0.0 max=45.58 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2022.json: 15822 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5274 nonnull=1426 suppressed=3848 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_labor_force_participation_rate: rows=5274 nonnull=1383 suppressed=3891 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_unemployment_rate_v2: rows=5274 nonnull=1293 suppressed=3981 out_of_range=0 supp_with_value=0 min=0.0 max=38.67 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2023.json: 15822 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5274 nonnull=1431 suppressed=3843 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_labor_force_participation_rate: rows=5274 nonnull=1402 suppressed=3872 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_unemployment_rate_v2: rows=5274 nonnull=1328 suppressed=3946 out_of_range=0 supp_with_value=0 min=0.0 max=42.42 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_labor_zcta_2024.json: 15822 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio: rows=5274 nonnull=1455 suppressed=3819 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_labor_force_participation_rate: rows=5274 nonnull=1431 suppressed=3843 out_of_range=0 supp_with_value=0 min=0.0 max=100.0 geo_types={'zcta': 5274}
+  acs_unemployment_rate_v2: rows=5274 nonnull=1366 suppressed=3908 out_of_range=0 supp_with_value=0 min=0.0 max=33.99 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_median_family_income_place_2015_2024.json: 12095 rows
+duplicate identity keys: 0
+  acs_median_family_income_v2: rows=12095 nonnull=12095 suppressed=0 out_of_range=0 supp_with_value=0 min=2499.0 max=250001.0 geo_types={'place': 12095}
+  places with >=1 value: 569
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_median_family_income_state_county_2015_2024.json: 8460 rows
+duplicate identity keys: 0
+  acs_median_family_income_v2: rows=8460 nonnull=3627 suppressed=4833 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_median_family_income_tract_2020_2024.json: 8785 rows
+duplicate identity keys: 0
+  acs_median_family_income_v2: rows=8785 nonnull=8785 suppressed=0 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'tract': 8785}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_median_hh_income_place_2015_2024.json: 12857 rows
+duplicate identity keys: 0
+  acs_median_household_income_v2: rows=12857 nonnull=12857 suppressed=0 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'place': 12857}
+  places with >=1 value: 576
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_median_hh_income_state_county_2015_2024.json: 8460 rows
+duplicate identity keys: 0
+  acs_median_household_income_v2: rows=8460 nonnull=3914 suppressed=4546 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_median_hh_income_tract_2020_2024.json: 10057 rows
+duplicate identity keys: 0
+  acs_median_household_income_v2: rows=10057 nonnull=10057 suppressed=0 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'tract': 10057}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_per_capita_income_place_2015_2024.json: 17704 rows
+duplicate identity keys: 0
+  acs_per_capita_income_v2: rows=17704 nonnull=17704 suppressed=0 out_of_range=0 supp_with_value=0 min=94 max=370133 geo_types={'place': 17704}
+  places with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_per_capita_income_state_county_2015_2024.json: 8460 rows
+duplicate identity keys: 0
+  acs_per_capita_income_v2: rows=8460 nonnull=5728 suppressed=2732 out_of_range=0 supp_with_value=0 min=473 max=327550 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_per_capita_income_tract_2020_2024.json: 15554 rows
+duplicate identity keys: 0
+  acs_per_capita_income_v2: rows=15554 nonnull=15554 suppressed=0 out_of_range=0 supp_with_value=0 min=273 max=717728 geo_types={'tract': 15554}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2015.json: 26100 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5220 nonnull=937 suppressed=4465 out_of_range=0 supp_with_value=182 min=0 max=95.35 geo_types={'zcta': 5220}
+  acs_median_family_income_v2: rows=5220 nonnull=1436 suppressed=3784 out_of_range=0 supp_with_value=0 min=2499 max=192500 geo_types={'zcta': 5220}
+  acs_median_household_income_v2: rows=5220 nonnull=1515 suppressed=3705 out_of_range=0 supp_with_value=0 min=2499 max=178646 geo_types={'zcta': 5220}
+  acs_per_capita_income_v2: rows=5220 nonnull=2016 suppressed=3204 out_of_range=0 supp_with_value=0 min=190 max=232783 geo_types={'zcta': 5220}
+  acs_poverty_rate_v2: rows=5220 nonnull=1455 suppressed=3934 out_of_range=0 supp_with_value=169 min=0 max=100 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2016.json: 26100 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5220 nonnull=933 suppressed=4462 out_of_range=0 supp_with_value=175 min=0 max=95 geo_types={'zcta': 5220}
+  acs_median_family_income_v2: rows=5220 nonnull=1435 suppressed=3785 out_of_range=0 supp_with_value=0 min=2499 max=231055 geo_types={'zcta': 5220}
+  acs_median_household_income_v2: rows=5220 nonnull=1522 suppressed=3698 out_of_range=0 supp_with_value=0 min=2499 max=230898 geo_types={'zcta': 5220}
+  acs_per_capita_income_v2: rows=5220 nonnull=2016 suppressed=3204 out_of_range=0 supp_with_value=0 min=94 max=212805 geo_types={'zcta': 5220}
+  acs_poverty_rate_v2: rows=5220 nonnull=1441 suppressed=3959 out_of_range=0 supp_with_value=180 min=0 max=100 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2017.json: 26100 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5220 nonnull=957 suppressed=4475 out_of_range=0 supp_with_value=212 min=0 max=96.23 geo_types={'zcta': 5220}
+  acs_median_family_income_v2: rows=5220 nonnull=1424 suppressed=3796 out_of_range=0 supp_with_value=0 min=2499 max=236154 geo_types={'zcta': 5220}
+  acs_median_household_income_v2: rows=5220 nonnull=1509 suppressed=3711 out_of_range=0 supp_with_value=0 min=2499 max=235994 geo_types={'zcta': 5220}
+  acs_per_capita_income_v2: rows=5220 nonnull=2049 suppressed=3171 out_of_range=0 supp_with_value=0 min=128 max=171572 geo_types={'zcta': 5220}
+  acs_poverty_rate_v2: rows=5220 nonnull=1451 suppressed=3952 out_of_range=0 supp_with_value=183 min=0 max=100 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2018.json: 26100 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5220 nonnull=947 suppressed=4496 out_of_range=0 supp_with_value=223 min=0 max=98.35 geo_types={'zcta': 5220}
+  acs_median_family_income_v2: rows=5220 nonnull=1446 suppressed=3774 out_of_range=0 supp_with_value=0 min=14183 max=240993 geo_types={'zcta': 5220}
+  acs_median_household_income_v2: rows=5220 nonnull=1504 suppressed=3716 out_of_range=0 supp_with_value=0 min=2499 max=240846 geo_types={'zcta': 5220}
+  acs_per_capita_income_v2: rows=5220 nonnull=2043 suppressed=3177 out_of_range=0 supp_with_value=0 min=326 max=224765 geo_types={'zcta': 5220}
+  acs_poverty_rate_v2: rows=5220 nonnull=1466 suppressed=3934 out_of_range=0 supp_with_value=180 min=0 max=100 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2019.json: 26100 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5220 nonnull=929 suppressed=4513 out_of_range=0 supp_with_value=222 min=0 max=93.55 geo_types={'zcta': 5220}
+  acs_median_family_income_v2: rows=5220 nonnull=1437 suppressed=3783 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5220}
+  acs_median_household_income_v2: rows=5220 nonnull=1516 suppressed=3704 out_of_range=0 supp_with_value=0 min=2499 max=245821 geo_types={'zcta': 5220}
+  acs_per_capita_income_v2: rows=5220 nonnull=2067 suppressed=3153 out_of_range=0 supp_with_value=0 min=344 max=232098 geo_types={'zcta': 5220}
+  acs_poverty_rate_v2: rows=5220 nonnull=1471 suppressed=3937 out_of_range=0 supp_with_value=188 min=0 max=100 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2020.json: 26100 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5220 nonnull=954 suppressed=4534 out_of_range=0 supp_with_value=268 min=0 max=91.84 geo_types={'zcta': 5220}
+  acs_median_family_income_v2: rows=5220 nonnull=1438 suppressed=3782 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5220}
+  acs_median_household_income_v2: rows=5220 nonnull=1553 suppressed=3667 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5220}
+  acs_per_capita_income_v2: rows=5220 nonnull=2114 suppressed=3106 out_of_range=0 supp_with_value=0 min=283 max=260802 geo_types={'zcta': 5220}
+  acs_poverty_rate_v2: rows=5220 nonnull=1528 suppressed=3929 out_of_range=0 supp_with_value=237 min=0 max=100 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2021.json: 26370 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5274 nonnull=970 suppressed=4584 out_of_range=0 supp_with_value=280 min=0 max=89.39 geo_types={'zcta': 5274}
+  acs_median_family_income_v2: rows=5274 nonnull=1488 suppressed=3786 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_median_household_income_v2: rows=5274 nonnull=1578 suppressed=3696 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_per_capita_income_v2: rows=5274 nonnull=2188 suppressed=3086 out_of_range=0 supp_with_value=0 min=453 max=370133 geo_types={'zcta': 5274}
+  acs_poverty_rate_v2: rows=5274 nonnull=1575 suppressed=3942 out_of_range=0 supp_with_value=243 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2022.json: 26370 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5274 nonnull=953 suppressed=4575 out_of_range=0 supp_with_value=254 min=0 max=91.03 geo_types={'zcta': 5274}
+  acs_median_family_income_v2: rows=5274 nonnull=1509 suppressed=3765 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_median_household_income_v2: rows=5274 nonnull=1598 suppressed=3676 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_per_capita_income_v2: rows=5274 nonnull=2268 suppressed=3006 out_of_range=0 supp_with_value=0 min=387 max=280951 geo_types={'zcta': 5274}
+  acs_poverty_rate_v2: rows=5274 nonnull=1563 suppressed=3945 out_of_range=0 supp_with_value=234 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2023.json: 26370 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5274 nonnull=973 suppressed=4576 out_of_range=0 supp_with_value=275 min=0 max=94.2 geo_types={'zcta': 5274}
+  acs_median_family_income_v2: rows=5274 nonnull=1535 suppressed=3739 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_median_household_income_v2: rows=5274 nonnull=1666 suppressed=3608 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_per_capita_income_v2: rows=5274 nonnull=2317 suppressed=2957 out_of_range=0 supp_with_value=0 min=565 max=327550 geo_types={'zcta': 5274}
+  acs_poverty_rate_v2: rows=5274 nonnull=1601 suppressed=3908 out_of_range=0 supp_with_value=235 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_income_zcta_2024.json: 26370 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2: rows=5274 nonnull=1011 suppressed=4569 out_of_range=0 supp_with_value=306 min=0 max=100 geo_types={'zcta': 5274}
+  acs_median_family_income_v2: rows=5274 nonnull=1550 suppressed=3724 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_median_household_income_v2: rows=5274 nonnull=1705 suppressed=3569 out_of_range=0 supp_with_value=0 min=2499 max=250001 geo_types={'zcta': 5274}
+  acs_per_capita_income_v2: rows=5274 nonnull=2401 suppressed=2873 out_of_range=0 supp_with_value=0 min=483 max=313746 geo_types={'zcta': 5274}
+  acs_poverty_rate_v2: rows=5274 nonnull=1619 suppressed=3885 out_of_range=0 supp_with_value=230 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_place_2015_2024.json: 10500 rows
+duplicate identity keys: 0
+  acs_poverty_rate_v2: rows=10500 nonnull=10500 suppressed=1693 out_of_range=0 supp_with_value=1693 min=0 max=100 geo_types={'place': 10500}
+  places with >=1 value: 533
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_state_county_2015_2024.json: 8460 rows
+duplicate identity keys: 0
+  acs_poverty_rate_v2: rows=8460 nonnull=3841 suppressed=5015 out_of_range=0 supp_with_value=396 min=0 max=100 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 90 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_poverty_tract_2020_2024.json: 11557 rows
+duplicate identity keys: 0
+  acs_poverty_rate_v2: rows=11557 nonnull=11557 suppressed=3435 out_of_range=0 supp_with_value=3435 min=0 max=100 geo_types={'tract': 11557}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 6 done, 0 mismatches
+
+=== geo_indicators_economics_acs5_snap_state_county_2015_2024.json: 8460 rows
+duplicate identity keys: 0
+  acs_snap_receipt_rate: rows=8460 nonnull=2906 suppressed=5883 out_of_range=0 supp_with_value=329 min=0 max=100 geo_types={'county': 8370, 'state': 90}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 90 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs1_child_poverty_state_county_2015_2025.json: 360 rows
+duplicate identity keys: 0
+  acs_child_poverty_rate_v2_1yr: rows=360 nonnull=214 suppressed=146 out_of_range=0 supp_with_value=0 min=3.01 max=46.52 geo_types={'county': 270, 'state': 90}
+  counties: 3 (expected 93) state rows present: True
+  county->state denominator reconciliation: 63 series, worst gap 73.032%; >2% gaps: 63 (gaps expected where counties are suppressed/null)
+     (('acs_child_poverty_rate_v2_1yr', 'all', 2015), 0.442)
+     (('acs_child_poverty_rate_v2_1yr', 'asian', 2015), 0.424)
+     (('acs_child_poverty_rate_v2_1yr', 'black', 2015), 0.288)
+     (('acs_child_poverty_rate_v2_1yr', 'hispanic', 2015), 0.471)
+     (('acs_child_poverty_rate_v2_1yr', 'multiracial', 2015), 0.395)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs1_earnings_state_county_2015_2025.json: 1440 rows
+duplicate identity keys: 0
+  acs_earnings_ratio_female_to_male_ftyr_1yr: rows=360 nonnull=240 suppressed=120 out_of_range=0 supp_with_value=0 min=0.47 max=1.42 geo_types={'county': 270, 'state': 90}
+  acs_median_earnings_all_workers_1yr: rows=360 nonnull=324 suppressed=36 out_of_range=0 supp_with_value=0 min=2499 max=60023 geo_types={'county': 270, 'state': 90}
+  acs_median_earnings_ftyr_female_1yr: rows=360 nonnull=314 suppressed=46 out_of_range=0 supp_with_value=0 min=11260 max=80410 geo_types={'county': 270, 'state': 90}
+  acs_median_earnings_ftyr_male_1yr: rows=360 nonnull=314 suppressed=46 out_of_range=0 supp_with_value=0 min=17115 max=152780 geo_types={'county': 270, 'state': 90}
+  counties: 3 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 48 done, 0 mismatches
+
+=== geo_indicators_economics_acs1_labor_state_county_2015_2025.json: 1080 rows
+duplicate identity keys: 0
+  acs_employment_population_ratio_1yr: rows=360 nonnull=196 suppressed=164 out_of_range=0 supp_with_value=0 min=50.9 max=78.27 geo_types={'county': 270, 'state': 90}
+  acs_labor_force_participation_rate_1yr: rows=360 nonnull=196 suppressed=164 out_of_range=0 supp_with_value=0 min=60.2 max=84.22 geo_types={'county': 270, 'state': 90}
+  acs_unemployment_rate_v2_1yr: rows=360 nonnull=196 suppressed=164 out_of_range=0 supp_with_value=0 min=1.11 max=18.82 geo_types={'county': 270, 'state': 90}
+  counties: 3 (expected 93) state rows present: True
+  county->state denominator reconciliation: 168 series, worst gap 67.931%; >2% gaps: 168 (gaps expected where counties are suppressed/null)
+     (('acs_employment_population_ratio_1yr', 'all', 2015), 0.46)
+     (('acs_employment_population_ratio_1yr', 'black', 2015), 0.322)
+     (('acs_employment_population_ratio_1yr', 'hispanic', 2015), 0.588)
+     (('acs_employment_population_ratio_1yr', 'white', 2015), 0.487)
+     (('acs_employment_population_ratio_1yr', 'asian', 2015), 0.671)
+  spot checks: 36 done, 0 mismatches
+
+=== geo_indicators_economics_acs1_median_family_income_state_county_2015_2025.json: 360 rows
+duplicate identity keys: 0
+  acs_median_family_income_v2_1yr: rows=360 nonnull=304 suppressed=56 out_of_range=0 supp_with_value=0 min=23611 max=153199 geo_types={'county': 270, 'state': 90}
+  counties: 3 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs1_median_hh_income_state_county_2015_2025.json: 360 rows
+duplicate identity keys: 0
+  acs_median_household_income_v2_1yr: rows=360 nonnull=312 suppressed=48 out_of_range=0 supp_with_value=0 min=22546 max=147941 geo_types={'county': 270, 'state': 90}
+  counties: 3 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs1_per_capita_income_state_county_2015_2025.json: 360 rows
+duplicate identity keys: 0
+  acs_per_capita_income_v2_1yr: rows=360 nonnull=331 suppressed=29 out_of_range=0 supp_with_value=0 min=6939 max=95967 geo_types={'county': 270, 'state': 90}
+  counties: 3 (expected 93) state rows present: True
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_economics_acs1_poverty_state_county_2015_2025.json: 360 rows
+duplicate identity keys: 0
+  acs_poverty_rate_v2_1yr: rows=360 nonnull=181 suppressed=179 out_of_range=0 supp_with_value=0 min=3.56 max=32.34 geo_types={'county': 270, 'state': 90}
+  counties: 3 (expected 93) state rows present: True
+  county->state denominator reconciliation: 56 series, worst gap 69.190%; >2% gaps: 56 (gaps expected where counties are suppressed/null)
+     (('acs_poverty_rate_v2_1yr', 'all', 2015), 0.455)
+     (('acs_poverty_rate_v2_1yr', 'asian', 2015), 0.52)
+     (('acs_poverty_rate_v2_1yr', 'black', 2015), 0.298)
+     (('acs_poverty_rate_v2_1yr', 'hispanic', 2015), 0.656)
+     (('acs_poverty_rate_v2_1yr', 'multiracial', 2015), 0.661)
+  spot checks: 12 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_commute_state_county_2019_2024.json: 20304 rows
+duplicate identity keys: 0
+  acs_commute_share_carpooled: rows=5076 nonnull=2075 suppressed=3287 out_of_range=0 supp_with_value=286 min=0 max=100 geo_types={'county': 5022, 'state': 54}
+  acs_commute_share_drove_alone: rows=5076 nonnull=2250 suppressed=3115 out_of_range=0 supp_with_value=289 min=0 max=100 geo_types={'county': 5022, 'state': 54}
+  acs_commute_share_public_transit: rows=5076 nonnull=2426 suppressed=3003 out_of_range=0 supp_with_value=353 min=0 max=9.27 geo_types={'county': 5022, 'state': 54}
+  acs_commute_share_worked_from_home: rows=5076 nonnull=2199 suppressed=3438 out_of_range=0 supp_with_value=561 min=0 max=100 geo_types={'county': 5022, 'state': 54}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 216 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 48 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_place_2019_2024.json: 27829 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=6022 nonnull=6022 suppressed=1144 out_of_range=0 supp_with_value=1144 min=0 max=100 geo_types={'place': 6022}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5111 nonnull=5111 suppressed=777 out_of_range=0 supp_with_value=777 min=0 max=100 geo_types={'place': 5111}
+  acs_occupation_share_production_transportation: rows=5551 nonnull=5551 suppressed=870 out_of_range=0 supp_with_value=870 min=0 max=100 geo_types={'place': 5551}
+  acs_occupation_share_sales_office: rows=5657 nonnull=5657 suppressed=964 out_of_range=0 supp_with_value=964 min=0 max=100 geo_types={'place': 5657}
+  acs_occupation_share_service: rows=5488 nonnull=5488 suppressed=844 out_of_range=0 supp_with_value=844 min=0 max=100 geo_types={'place': 5488}
+  places with >=1 value: 490
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 30 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_state_county_2019_2024.json: 25380 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=5076 nonnull=2041 suppressed=3176 out_of_range=0 supp_with_value=141 min=0 max=100 geo_types={'county': 5022, 'state': 54}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5076 nonnull=1989 suppressed=3281 out_of_range=0 supp_with_value=194 min=0 max=73.91 geo_types={'county': 5022, 'state': 54}
+  acs_occupation_share_production_transportation: rows=5076 nonnull=1984 suppressed=3211 out_of_range=0 supp_with_value=119 min=0 max=100 geo_types={'county': 5022, 'state': 54}
+  acs_occupation_share_sales_office: rows=5076 nonnull=1966 suppressed=3251 out_of_range=0 supp_with_value=141 min=0 max=100 geo_types={'county': 5022, 'state': 54}
+  acs_occupation_share_service: rows=5076 nonnull=2028 suppressed=3196 out_of_range=0 supp_with_value=148 min=0 max=100 geo_types={'county': 5022, 'state': 54}
+  counties: 93 (expected 93) state rows present: True
+  county->state denominator reconciliation: 270 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 60 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_tract_2020_2024.json: 46465 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=9048 nonnull=9048 suppressed=1369 out_of_range=0 supp_with_value=1369 min=0 max=100 geo_types={'tract': 9048}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=9848 nonnull=9848 suppressed=2942 out_of_range=0 supp_with_value=2942 min=0 max=100 geo_types={'tract': 9848}
+  acs_occupation_share_production_transportation: rows=9246 nonnull=9246 suppressed=1905 out_of_range=0 supp_with_value=1905 min=0 max=100 geo_types={'tract': 9246}
+  acs_occupation_share_sales_office: rows=9114 nonnull=9114 suppressed=1705 out_of_range=0 supp_with_value=1705 min=0 max=100 geo_types={'tract': 9114}
+  acs_occupation_share_service: rows=9209 nonnull=9209 suppressed=1741 out_of_range=0 supp_with_value=1741 min=0 max=100 geo_types={'tract': 9209}
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 30 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_zcta_2019.json: 26100 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=5220 nonnull=1353 suppressed=3997 out_of_range=0 supp_with_value=130 min=0 max=74.67 geo_types={'zcta': 5220}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5220 nonnull=1260 suppressed=4120 out_of_range=0 supp_with_value=160 min=0 max=63.5 geo_types={'zcta': 5220}
+  acs_occupation_share_production_transportation: rows=5220 nonnull=1278 suppressed=4044 out_of_range=0 supp_with_value=102 min=0 max=75.93 geo_types={'zcta': 5220}
+  acs_occupation_share_sales_office: rows=5220 nonnull=1315 suppressed=4021 out_of_range=0 supp_with_value=116 min=0 max=72.16 geo_types={'zcta': 5220}
+  acs_occupation_share_service: rows=5220 nonnull=1285 suppressed=4029 out_of_range=0 supp_with_value=94 min=0 max=64.38 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_zcta_2020.json: 26100 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=5220 nonnull=1361 suppressed=3980 out_of_range=0 supp_with_value=121 min=0 max=100 geo_types={'zcta': 5220}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5220 nonnull=1287 suppressed=4098 out_of_range=0 supp_with_value=165 min=0 max=100 geo_types={'zcta': 5220}
+  acs_occupation_share_production_transportation: rows=5220 nonnull=1292 suppressed=4035 out_of_range=0 supp_with_value=107 min=0 max=100 geo_types={'zcta': 5220}
+  acs_occupation_share_sales_office: rows=5220 nonnull=1325 suppressed=4016 out_of_range=0 supp_with_value=121 min=0 max=63.89 geo_types={'zcta': 5220}
+  acs_occupation_share_service: rows=5220 nonnull=1290 suppressed=4050 out_of_range=0 supp_with_value=120 min=0 max=100 geo_types={'zcta': 5220}
+  ZCTAs with >=1 value: 580
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_zcta_2021.json: 26370 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=5274 nonnull=1405 suppressed=4006 out_of_range=0 supp_with_value=137 min=0 max=88.06 geo_types={'zcta': 5274}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5274 nonnull=1320 suppressed=4131 out_of_range=0 supp_with_value=177 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_production_transportation: rows=5274 nonnull=1302 suppressed=4072 out_of_range=0 supp_with_value=100 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_sales_office: rows=5274 nonnull=1338 suppressed=4040 out_of_range=0 supp_with_value=104 min=0 max=70.59 geo_types={'zcta': 5274}
+  acs_occupation_share_service: rows=5274 nonnull=1303 suppressed=4069 out_of_range=0 supp_with_value=98 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_zcta_2022.json: 26370 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=5274 nonnull=1407 suppressed=3984 out_of_range=0 supp_with_value=117 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5274 nonnull=1327 suppressed=4119 out_of_range=0 supp_with_value=172 min=0 max=62.3 geo_types={'zcta': 5274}
+  acs_occupation_share_production_transportation: rows=5274 nonnull=1339 suppressed=4045 out_of_range=0 supp_with_value=110 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_sales_office: rows=5274 nonnull=1359 suppressed=4020 out_of_range=0 supp_with_value=105 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_service: rows=5274 nonnull=1326 suppressed=4055 out_of_range=0 supp_with_value=107 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_zcta_2023.json: 26370 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=5274 nonnull=1434 suppressed=3980 out_of_range=0 supp_with_value=140 min=0 max=85 geo_types={'zcta': 5274}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5274 nonnull=1340 suppressed=4106 out_of_range=0 supp_with_value=172 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_production_transportation: rows=5274 nonnull=1365 suppressed=4035 out_of_range=0 supp_with_value=126 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_sales_office: rows=5274 nonnull=1364 suppressed=4017 out_of_range=0 supp_with_value=107 min=0 max=62.41 geo_types={'zcta': 5274}
+  acs_occupation_share_service: rows=5274 nonnull=1343 suppressed=4050 out_of_range=0 supp_with_value=119 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+=== geo_indicators_workforce_acs5_occupation_zcta_2024.json: 26370 rows
+duplicate identity keys: 0
+  acs_occupation_share_management_business_science_arts: rows=5274 nonnull=1461 suppressed=3972 out_of_range=0 supp_with_value=159 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_natural_resources_construction_maintenance: rows=5274 nonnull=1348 suppressed=4105 out_of_range=0 supp_with_value=179 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_production_transportation: rows=5274 nonnull=1384 suppressed=4030 out_of_range=0 supp_with_value=140 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_sales_office: rows=5274 nonnull=1403 suppressed=4010 out_of_range=0 supp_with_value=139 min=0 max=100 geo_types={'zcta': 5274}
+  acs_occupation_share_service: rows=5274 nonnull=1377 suppressed=4033 out_of_range=0 supp_with_value=136 min=0 max=100 geo_types={'zcta': 5274}
+  ZCTAs with >=1 value: 586
+  county->state denominator reconciliation: 0 series, worst gap 0.000%; >2% gaps: 0 (gaps expected where counties are suppressed/null)
+  spot checks: 20 done, 0 mismatches
+
+TOTAL duplicate keys: 0

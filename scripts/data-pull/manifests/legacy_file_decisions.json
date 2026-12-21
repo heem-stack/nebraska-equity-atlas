@@ -1,0 +1,24 @@
+{
+  "decided": "2026-12-20",
+  "owner": "data-gap-wiring",
+  "note": "Decisions for legacy public/data files that were deliberately unwired by earlier audits. 'retired' = not wired, kept on disk for audit/downloads history, validator should treat as retired (not UNWIRED). 'replaced' = wired via a clean derived file.",
+  "files": {
+    "geo_indicators_economics__business_revenue.json": {
+      "decision": "replaced",
+      "reason": "16,686 rows with ~40-50 values per (geo, race, year): 19 NAICS sectors x firm type 0/1/2 x detailed race codes, nothing marked 'the' value. A clean all-industries / all-firm-types / broad-race slice is derived deterministically.",
+      "replacement": "geo_indicators_economics_business_revenue_allfirms.json (nea_business_revenue_per_firm_all, usd)",
+      "script": "scripts/data-pull/wiring/derive-business-revenue.mjs",
+      "evidence": "slice has 352 rows, 0 duplicate keys; every 2017-2022 cell in the legacy file is an exact 0 'not published' placeholder, carried as suppressed with reason not_published (only SBO 2007/2012 and ABS 2018-2021 state/county/place cells have values)"
+    },
+    "geo_indicators_education_allrace_county.json": {
+      "decision": "retired",
+      "reason": "1,350 rows, ALL with empty value fields (0 rows with a value); its 3 real ids (nea_educational_attainment, nea_school_discipline, nea_school_poverty) are served with values by other wired files",
+      "evidence": "node check: rows with non-empty value = 0 of 1350"
+    },
+    "geo_indicators_education_crdc_allrace.json": {
+      "decision": "retired",
+      "reason": "175 state rows, 25 CRDC ids, 100% redundant with geo_indicators_education_allrace_v2.json (exact value match for every race; school_arrest NHPI is a raw '[object Object]' serialization bug in this file). v2's race labels (04 Asian, 07 Multiracial) were corrected by data-integrity, so v2 is now the correct copy.",
+      "evidence": "school_arrest: v2 04=Asian 0.0312, 07=Multiracial 0.095; crdc 04=Asian non-Hispanic 0.0312, 07=Multiracial 0.095"
+    }
+  }
+}

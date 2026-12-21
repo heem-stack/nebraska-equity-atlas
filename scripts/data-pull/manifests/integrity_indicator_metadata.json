@@ -1,0 +1,50 @@
+{
+ "nea_business_revenue_per_firm_all": {
+  "label": "Average business revenue per firm",
+  "domain": "economics",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "higher_better",
+  "comparableAcrossRaces": true,
+  "measureType": "mean",
+  "definition": "Average receipts per firm, all industries and firm types (Census SBO/ABS legacy export); exact-0 'not published' placeholders are carried as suppressed rows (reason not_published).",
+  "source": "U.S. Census Bureau Survey of Business Owners / Annual Business Survey (legacy export, derived by data-gap-wiring)",
+  "race_basis": "mixed"
+ },
+ "nea_cj_jail_population_count": {
+  "label": "Persons confined in county jails on the survey reference day",
+  "domain": "criminal_justice",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "measureType": "count",
+  "definition": "Persons confined in county jail(s) on the survey reference day, by race. Caveats: 2019 is a census of all jails; 2021-2023 (Annual Survey of Jails) is a national sample, so only counties whose jail was sampled have county rows. County value = reported count in jails located in that county (unweighted); state value = survey-weighted estimate (no variance). A single reference-day (midyear) count, not admissions; residents may be held in other counties. Race-specific cells are suppressed when the county total is under 10.",
+  "source": "U.S. Bureau of Justice Statistics, Census of Jails 2019 (ICPSR 38323) and Annual Survey of Jails 2021-2023 (ICPSR 38573/38900/39202), public-use files",
+  "race_basis": "nonhispanic_all"
+ },
+ "nea_cj_jail_rate_per100k": {
+  "label": "Persons confined in county jails per 100,000 residents of the same race",
+  "domain": "criminal_justice",
+  "unit": "rate_per_100k",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "measureType": "rate",
+  "definition": "Persons confined in county jail(s) on the survey reference day per 100,000 county residents of the same race (denominator: ACS 5-year B03002, all ages). Caveats: 2019 is a census of all jails; 2021-2023 (Annual Survey of Jails) is a national sample, so only counties whose jail was sampled have county rows. County value = reported count in jails located in that county (unweighted); state value = survey-weighted estimate (no variance). A single reference-day (midyear) count, not admissions; residents may be held in other counties. Race-specific cells are suppressed when the county total is under 10.",
+  "source": "U.S. Bureau of Justice Statistics, Census of Jails 2019 (ICPSR 38323) and Annual Survey of Jails 2021-2023 (ICPSR 38573/38900/39202), public-use files",
+  "race_basis": "nonhispanic_all"
+ },
+ "nea_economics_quarterly_employment_qwi": {
+  "label": "Average quarterly employment (QWI)",
+  "domain": "economics",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "measureType": "count",
+  "definition": "Average number of jobs in the quarter by race of worker, Quarterly Workforce Indicators (the employment count that weights the quarterly earnings average). Split from the quarterly earnings id on 2026-12-21 because the two quantities shared one id and employment counts displayed as dollars.",
+  "source": "U.S. Census Bureau, Quarterly Workforce Indicators (QWI)",
+  "vintage": "2024"
+ }
+}

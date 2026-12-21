@@ -1,0 +1,190 @@
+{
+ "domain": "health_social_infra_suppressed",
+ "assembled_at": "2026-12-21T02:36:56Z",
+ "files": {
+  "geo_indicators_health_acs5_place_suppressed_2015_2024.json": {
+   "rows": 14360,
+   "geography_levels": [
+    "place"
+   ],
+   "domain": "health",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "indicator_ids": [
+    "acs5_b18101_disability_18_64_pct",
+    "acs5_b18101_disability_65plus_pct",
+    "acs5_b18101_disability_under18_pct"
+   ],
+   "suppressed_rows": 14360,
+   "suppression_reasons": {
+    "low_n": 13478,
+    "zero_population": 882
+   },
+   "bytes": 6186863
+  },
+  "geo_indicators_health_acs5_tract_suppressed_2015_2024.json": {
+   "rows": 21513,
+   "geography_levels": [
+    "tract"
+   ],
+   "domain": "health",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "indicator_ids": [
+    "acs5_b18101_disability_18_64_pct",
+    "acs5_b18101_disability_65plus_pct",
+    "acs5_b18101_disability_under18_pct"
+   ],
+   "suppressed_rows": 21513,
+   "suppression_reasons": {
+    "low_n": 15729,
+    "zero_population": 5784
+   },
+   "bytes": 10153818
+  },
+  "geo_indicators_social_services_acs5_place_suppressed_2015_2024.json": {
+   "rows": 12469,
+   "geography_levels": [
+    "place"
+   ],
+   "domain": "social_services",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "indicator_ids": [
+    "acs5_b17010_family_child_poverty_pct",
+    "acs5_b17010_single_mother_family_poverty_pct",
+    "acs5_b22003_poor_households_receiving_snap_pct",
+    "acs5_b22003_snap_households_below_poverty_pct"
+   ],
+   "suppressed_rows": 12469,
+   "suppression_reasons": {
+    "low_n": 12143,
+    "zero_population": 326
+   },
+   "bytes": 5799458
+  },
+  "geo_indicators_social_services_acs5_tract_suppressed_2015_2024.json": {
+   "rows": 16281,
+   "geography_levels": [
+    "tract"
+   ],
+   "domain": "social_services",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "indicator_ids": [
+    "acs5_b17010_family_child_poverty_pct",
+    "acs5_b17010_single_mother_family_poverty_pct",
+    "acs5_b22003_poor_households_receiving_snap_pct",
+    "acs5_b22003_snap_households_below_poverty_pct"
+   ],
+   "suppressed_rows": 16281,
+   "suppression_reasons": {
+    "low_n": 15267,
+    "zero_population": 1014
+   },
+   "bytes": 8229380
+  },
+  "geo_indicators_infrastructure_acs5_place_suppressed_2015_2024.json": {
+   "rows": 1762,
+   "geography_levels": [
+    "place"
+   ],
+   "domain": "infrastructure",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "indicator_ids": [
+    "acs5_b08201_one_person_no_vehicle_pct"
+   ],
+   "suppressed_rows": 1762,
+   "suppression_reasons": {
+    "low_n": 1752,
+    "zero_population": 10
+   },
+   "bytes": 782521
+  },
+  "geo_indicators_infrastructure_acs5_tract_suppressed_2015_2024.json": {
+   "rows": 214,
+   "geography_levels": [
+    "tract"
+   ],
+   "domain": "infrastructure",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "indicator_ids": [
+    "acs5_b08201_one_person_no_vehicle_pct"
+   ],
+   "suppressed_rows": 214,
+   "suppression_reasons": {
+    "low_n": 207,
+    "zero_population": 7
+   },
+   "bytes": 102910
+  }
+ },
+ "rules": {
+  "purpose": "Explicit suppressed place/tract rows for cells the source publishes at the race-table level (<T><letter>_001E >= 100) where the indicator's own universe (age band, families with related children, female-householder families, SNAP/poor households, one-person households) is < 100 (low_n) or 0 (zero_population). value null, suppressed true, denominator = own universe. Closes data-integrity open cells (64,623 health/social_services + 1,976 infrastructure) without inventing a value. Complements (does not replace) the published-only place/tract files in health_social_infra.json.",
+  "generator": "scripts/data-pull/health_social_infra/assemble_suppressed.py (inputs: cached Census API pulls via acs_engine KEEP_SUPP=1; proof: open_cell_proof.py)",
+  "b08201_universe": "acs5_b08201_one_person_no_vehicle_pct: race-table-level gate = B08201_001E (all households) >= 100 (data-integrity universe); own universe (denominator) = B08201_007E (1-person households); numerator = B08201_008E (1-person households with no vehicle available). low_n: 1 <= B08201_007E <= 99; zero_population: B08201_007E = 0.",
+  "generator_b08201": "scripts/data-pull/health_social_infra/open_cell_proof_b08201.py --emit (cache-only; proof place 3,316 = 1,554 served + 1,752 low_n + 10 zero_pop; tract 5,384 = 5,170 + 207 + 7; real gap 0)"
+ }
+}

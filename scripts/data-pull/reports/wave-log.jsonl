@@ -1,0 +1,822 @@
+{"ts":"2026-12-20T14:52:21.558Z","wave":"rebuild-domain-canon","step":"lock","status":"OK","ms":4,"detail":{"pid":21332}}
+{"ts":"2026-12-20T15:04:08.633Z","wave":"rebuild-domain-canon","step":"shards","status":"OK","ms":707038,"detail":{"sources":"229","rowsIn":5610370,"rowsOut":5610370,"shards":"county=93 place=593 state=1 tract=553 zcta=587"}}
+{"ts":"2026-12-20T15:06:27.745Z","wave":"rebuild-domain-canon","step":"verify","status":"OK","ms":139110,"detail":{"line":"index: 229 sources, 1827 shards, 5610370 rows","ok":true}}
+{"ts":"2026-12-20T15:06:34.010Z","wave":"rebuild-domain-canon","step":"index","status":"OK","ms":6264,"detail":{"line":"indexed 84 of 84 files (0 always-fetched), 115586 bytes"}}
+{"ts":"2026-12-20T15:08:49.751Z","wave":"rebuild-domain-canon","step":"dups","status":"OK","ms":135740,"detail":{"line":"OK: no new duplicate-fact clusters (471 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T15:08:49.753Z","wave":"rebuild-domain-canon","step":"done","status":"OK","ms":988199,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-20T15:30:59.215Z","wave":"wave2-justice-health-new","step":"lock","status":"OK","ms":8,"detail":{"pid":25876}}
+{"ts":"2026-12-20T15:30:59.229Z","wave":"wave2-justice-health-new","step":"select","status":"OK","ms":0,"detail":{"candidates":22}}
+{"ts":"2026-12-20T15:31:10.885Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":11655,"detail":{"file":"geo_indicators_civic_acs5_place_race_2015.json"}}
+{"ts":"2026-12-20T15:31:18.115Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":7228,"detail":{"file":"geo_indicators_civic_acs5_place_race_2016.json"}}
+{"ts":"2026-12-20T15:31:32.644Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":14527,"detail":{"file":"geo_indicators_civic_acs5_place_race_2017.json"}}
+{"ts":"2026-12-20T15:31:44.145Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":11500,"detail":{"file":"geo_indicators_civic_acs5_place_race_2018.json"}}
+{"ts":"2026-12-20T15:31:54.398Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":10252,"detail":{"file":"geo_indicators_civic_acs5_place_race_2020.json"}}
+{"ts":"2026-12-20T15:32:01.880Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":7481,"detail":{"file":"geo_indicators_civic_acs5_place_race_2021.json"}}
+{"ts":"2026-12-20T15:32:08.431Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":6550,"detail":{"file":"geo_indicators_civic_acs5_place_race_2022.json"}}
+{"ts":"2026-12-20T15:32:27.568Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":19136,"detail":{"file":"geo_indicators_civic_acs5_place_race_2023.json"}}
+{"ts":"2026-12-20T15:32:43.679Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":7452,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2020.json"}}
+{"ts":"2026-12-20T15:32:51.990Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":8310,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2021.json"}}
+{"ts":"2026-12-20T15:33:03.506Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":5226,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2022.json"}}
+{"ts":"2026-12-20T15:33:18.399Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":14892,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2023.json"}}
+{"ts":"2026-12-20T15:33:29.519Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":11119,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2024.json"}}
+{"ts":"2026-12-20T15:33:46.641Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":17121,"detail":{"file":"geo_indicators_criminal_justice_census_gq_place_2010_2020.json"}}
+{"ts":"2026-12-20T15:33:56.525Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":6416,"detail":{"file":"geo_indicators_criminal_justice_census_gq_tract_2020.json"}}
+{"ts":"2026-12-20T15:34:14.746Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":18220,"detail":{"file":"geo_indicators_education_crdc_discipline_county_2018_2022.json"}}
+{"ts":"2026-12-20T15:34:22.623Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":2941,"detail":{"file":"geo_indicators_health_cdc_brfss_state_2011_2025.json"}}
+{"ts":"2026-12-20T15:34:25.841Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":3217,"detail":{"file":"geo_indicators_health_nchs_cvd_county_state_2014_2024.json"}}
+{"ts":"2026-12-20T15:34:28.302Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":2460,"detail":{"file":"geo_indicators_health_places_county_2022_2023.json"}}
+{"ts":"2026-12-20T15:34:30.844Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":2541,"detail":{"file":"geo_indicators_health_places_place_2022_2023.json"}}
+{"ts":"2026-12-20T15:34:34.521Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":3676,"detail":{"file":"geo_indicators_health_places_tract_2022_2023.json"}}
+{"ts":"2026-12-20T15:34:37.208Z","wave":"wave2-justice-health-new","step":"lint","status":"OK","ms":2686,"detail":{"file":"geo_indicators_health_places_zcta_2022_2023.json"}}
+{"ts":"2026-12-20T15:34:53.369Z","wave":"wave2-justice-health-new","step":"validate","status":"FAIL","ms":16158,"detail":{"tail":"  META_MISSING geo_indicators_education_crdc_discipline_county_2018_2022.json nea_edu_crdc_harassment_race_reported_count: 1  indicator_id has no entry in public/data/indicator_registry.json |   META_MISSING geo_indicators_education_crdc_discipline_county_2018_2022.json nea_edu_crdc_harassment_race_reported_pct: 1  indicator_id has no entry in public/data/indicator_registry.json |   META_MISSING g"}}
+{"ts":"2026-12-20T15:35:50.685Z","wave":"wave2-justice-health-new","step":"register","status":"OK","ms":12391,"detail":{"added":21,"rejected":1,"manifests":4}}
+{"ts":"2026-12-20T15:49:57.944Z","wave":"wave2-justice-health-new","step":"shards","status":"OK","ms":847257,"detail":{"sources":"250","rowsIn":6131853,"rowsOut":6131853,"shards":"county=93 place=593 state=1 tract=553 zcta=587"}}
+{"ts":"2026-12-20T15:51:44.714Z","wave":"wave2-justice-health-new","step":"verify","status":"FAIL","ms":106769,"detail":{"tail":"FAIL source missing: geo_indicators_housing_acs5_zcta_2023.json | FAIL source missing: geo_indicators_housing_acs5_zcta_2024.json | FAIL shards are STALE: geo_indicators_housing_hud_qct_2025_2026.json changed since the shard build (2026-12-20T15:49:57.201Z); rebuild | FAIL shards are STALE: geo_indicators_infrastructure_acs5_statecounty_2017_2018.json changed since the shard build (2026-12-20T15:4"}}
+{"ts":"2026-12-20T15:51:44.716Z","wave":"wave2-justice-health-new","step":"done","status":"FAIL","ms":1245509,"detail":{"added":21,"rejected":1}}
+{"ts":"2026-12-20T15:51:54.883Z","wave":"wave3-eavs-2012-2014","step":"lock","status":"OK","ms":4,"detail":{"pid":1828}}
+{"ts":"2026-12-20T15:51:54.897Z","wave":"wave3-eavs-2012-2014","step":"select","status":"OK","ms":0,"detail":{"candidates":2}}
+{"ts":"2026-12-20T15:51:59.055Z","wave":"wave3-eavs-2012-2014","step":"lint","status":"OK","ms":4157,"detail":{"file":"geo_indicators_civic_eac_eavs_county_2012.json"}}
+{"ts":"2026-12-20T15:52:03.631Z","wave":"wave3-eavs-2012-2014","step":"lint","status":"OK","ms":4575,"detail":{"file":"geo_indicators_civic_eac_eavs_county_2014.json"}}
+{"ts":"2026-12-20T15:52:05.163Z","wave":"wave3-eavs-2012-2014","step":"validate","status":"OK","ms":1531,"detail":{"files":2}}
+{"ts":"2026-12-20T15:52:06.451Z","wave":"wave3-eavs-2012-2014","step":"register","status":"OK","ms":1283,"detail":{"added":2,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T15:58:21.949Z","wave":"wave3-eavs-2012-2014","step":"lock","status":"OK","ms":168,"detail":{"pid":10108}}
+{"ts":"2026-12-20T15:58:21.973Z","wave":"wave3-eavs-2012-2014","step":"select","status":"OK","ms":0,"detail":{"candidates":0}}
+{"ts":"2026-12-20T15:58:21.975Z","wave":"wave3-eavs-2012-2014","step":"register","status":"SKIP","ms":0,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-20T15:58:23.048Z","wave":"wave3-eavs-2012-2014","step":"preflight","status":"FAIL","ms":0,"detail":{"truncated":1,"files":[{"file":"geo_indicators_infrastructure_acs5_zcta_2023.json","bytes":8849764,"lastChar":"\""}],"error":"source does not end with } or ] (interrupted write?)"}}
+{"ts":"2026-12-20T16:17:09.767Z","wave":"wave4-hde-round2-pums-eavs","step":"lock","status":"OK","ms":3,"detail":{"pid":2788}}
+{"ts":"2026-12-20T16:17:09.784Z","wave":"wave4-hde-round2-pums-eavs","step":"select","status":"OK","ms":0,"detail":{"candidates":77}}
+{"ts":"2026-12-20T16:17:11.006Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1220,"detail":{"file":"geo_indicators_demographics_acs5_place_2015.json"}}
+{"ts":"2026-12-20T16:17:12.149Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1142,"detail":{"file":"geo_indicators_demographics_acs5_place_2016.json"}}
+{"ts":"2026-12-20T16:17:13.196Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1046,"detail":{"file":"geo_indicators_demographics_acs5_place_2017.json"}}
+{"ts":"2026-12-20T16:17:14.204Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1007,"detail":{"file":"geo_indicators_demographics_acs5_place_2018.json"}}
+{"ts":"2026-12-20T16:17:15.900Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1695,"detail":{"file":"geo_indicators_demographics_acs5_place_2020.json"}}
+{"ts":"2026-12-20T16:17:17.298Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1397,"detail":{"file":"geo_indicators_demographics_acs5_place_2021.json"}}
+{"ts":"2026-12-20T16:17:18.295Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":996,"detail":{"file":"geo_indicators_demographics_acs5_place_2022.json"}}
+{"ts":"2026-12-20T16:17:19.429Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1133,"detail":{"file":"geo_indicators_demographics_acs5_place_2023.json"}}
+{"ts":"2026-12-20T16:17:20.514Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1084,"detail":{"file":"geo_indicators_demographics_acs5_place_2025.json"}}
+{"ts":"2026-12-20T16:17:21.824Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1309,"detail":{"file":"geo_indicators_demographics_acs5_statecounty_2009_2013.json"}}
+{"ts":"2026-12-20T16:17:23.341Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1516,"detail":{"file":"geo_indicators_demographics_acs5_tract_2021.json"}}
+{"ts":"2026-12-20T16:17:24.922Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1580,"detail":{"file":"geo_indicators_demographics_acs5_tract_2022.json"}}
+{"ts":"2026-12-20T16:17:26.085Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1162,"detail":{"file":"geo_indicators_demographics_acs5_tract_2023.json"}}
+{"ts":"2026-12-20T16:17:27.082Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":997,"detail":{"file":"geo_indicators_education_acs5_place_2015.json"}}
+{"ts":"2026-12-20T16:17:28.358Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1275,"detail":{"file":"geo_indicators_education_acs5_place_2016.json"}}
+{"ts":"2026-12-20T16:17:29.362Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1003,"detail":{"file":"geo_indicators_education_acs5_place_2017.json"}}
+{"ts":"2026-12-20T16:17:30.795Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1432,"detail":{"file":"geo_indicators_education_acs5_place_2018.json"}}
+{"ts":"2026-12-20T16:17:32.547Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1750,"detail":{"file":"geo_indicators_education_acs5_place_2020.json"}}
+{"ts":"2026-12-20T16:17:33.749Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1201,"detail":{"file":"geo_indicators_education_acs5_place_2021.json"}}
+{"ts":"2026-12-20T16:17:35.105Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1355,"detail":{"file":"geo_indicators_education_acs5_place_2022.json"}}
+{"ts":"2026-12-20T16:17:36.828Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1722,"detail":{"file":"geo_indicators_education_acs5_place_2023.json"}}
+{"ts":"2026-12-20T16:17:37.673Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":845,"detail":{"file":"geo_indicators_education_acs5_place_2025.json"}}
+{"ts":"2026-12-20T16:17:38.646Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":972,"detail":{"file":"geo_indicators_education_acs5_statecounty_2009_2013.json"}}
+{"ts":"2026-12-20T16:17:40.265Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1618,"detail":{"file":"geo_indicators_education_acs5_statecounty_2019_2024_p1.json"}}
+{"ts":"2026-12-20T16:17:41.481Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1215,"detail":{"file":"geo_indicators_education_acs5_statecounty_2019_2024_p2.json"}}
+{"ts":"2026-12-20T16:17:44.238Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":2756,"detail":{"file":"geo_indicators_education_acs5_tract_2021_p1.json"}}
+{"ts":"2026-12-20T16:17:46.599Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":2360,"detail":{"file":"geo_indicators_education_acs5_tract_2021_p2.json"}}
+{"ts":"2026-12-20T16:17:48.721Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":2121,"detail":{"file":"geo_indicators_education_acs5_tract_2022_p1.json"}}
+{"ts":"2026-12-20T16:17:50.219Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1497,"detail":{"file":"geo_indicators_education_acs5_tract_2022_p2.json"}}
+{"ts":"2026-12-20T16:17:52.177Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1957,"detail":{"file":"geo_indicators_education_acs5_tract_2023_p1.json"}}
+{"ts":"2026-12-20T16:17:53.241Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1063,"detail":{"file":"geo_indicators_education_acs5_tract_2023_p2.json"}}
+{"ts":"2026-12-20T16:17:54.639Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1398,"detail":{"file":"geo_indicators_education_acs5_tract_2024_p1.json"}}
+{"ts":"2026-12-20T16:17:55.343Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":703,"detail":{"file":"geo_indicators_education_acs5_tract_2024_p2.json"}}
+{"ts":"2026-12-20T16:17:56.547Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1204,"detail":{"file":"geo_indicators_education_acs5_zcta_2015_p1.json"}}
+{"ts":"2026-12-20T16:17:57.370Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":822,"detail":{"file":"geo_indicators_education_acs5_zcta_2015_p2.json"}}
+{"ts":"2026-12-20T16:17:58.422Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1051,"detail":{"file":"geo_indicators_education_acs5_zcta_2016_p1.json"}}
+{"ts":"2026-12-20T16:17:59.085Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":662,"detail":{"file":"geo_indicators_education_acs5_zcta_2016_p2.json"}}
+{"ts":"2026-12-20T16:18:00.093Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1008,"detail":{"file":"geo_indicators_education_acs5_zcta_2017_p1.json"}}
+{"ts":"2026-12-20T16:18:00.801Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":708,"detail":{"file":"geo_indicators_education_acs5_zcta_2017_p2.json"}}
+{"ts":"2026-12-20T16:18:02.173Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1371,"detail":{"file":"geo_indicators_education_acs5_zcta_2018_p1.json"}}
+{"ts":"2026-12-20T16:18:03.012Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":838,"detail":{"file":"geo_indicators_education_acs5_zcta_2018_p2.json"}}
+{"ts":"2026-12-20T16:18:04.301Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1288,"detail":{"file":"geo_indicators_education_acs5_zcta_2019_p1.json"}}
+{"ts":"2026-12-20T16:18:05.056Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":754,"detail":{"file":"geo_indicators_education_acs5_zcta_2019_p2.json"}}
+{"ts":"2026-12-20T16:18:06.086Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1029,"detail":{"file":"geo_indicators_education_acs5_zcta_2020_p1.json"}}
+{"ts":"2026-12-20T16:18:06.757Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":671,"detail":{"file":"geo_indicators_education_acs5_zcta_2020_p2.json"}}
+{"ts":"2026-12-20T16:18:07.832Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1075,"detail":{"file":"geo_indicators_education_acs5_zcta_2021_p1.json"}}
+{"ts":"2026-12-20T16:18:08.591Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":758,"detail":{"file":"geo_indicators_education_acs5_zcta_2021_p2.json"}}
+{"ts":"2026-12-20T16:18:09.760Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1168,"detail":{"file":"geo_indicators_education_acs5_zcta_2022_p1.json"}}
+{"ts":"2026-12-20T16:18:10.739Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":978,"detail":{"file":"geo_indicators_education_acs5_zcta_2022_p2.json"}}
+{"ts":"2026-12-20T16:18:13.164Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":2424,"detail":{"file":"geo_indicators_education_acs5_zcta_2023_p1.json"}}
+{"ts":"2026-12-20T16:18:14.351Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1185,"detail":{"file":"geo_indicators_education_acs5_zcta_2023_p2.json"}}
+{"ts":"2026-12-20T16:18:16.204Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1852,"detail":{"file":"geo_indicators_education_acs5_zcta_2024_p1.json"}}
+{"ts":"2026-12-20T16:18:17.233Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1028,"detail":{"file":"geo_indicators_education_acs5_zcta_2024_p2.json"}}
+{"ts":"2026-12-20T16:18:18.179Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":944,"detail":{"file":"geo_indicators_health_pums_state_race_2015_2024.json"}}
+{"ts":"2026-12-20T16:18:19.332Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1152,"detail":{"file":"geo_indicators_housing_acs5_place_2015.json"}}
+{"ts":"2026-12-20T16:18:20.338Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1005,"detail":{"file":"geo_indicators_housing_acs5_place_2016.json"}}
+{"ts":"2026-12-20T16:18:21.554Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1215,"detail":{"file":"geo_indicators_housing_acs5_place_2017.json"}}
+{"ts":"2026-12-20T16:18:22.832Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1277,"detail":{"file":"geo_indicators_housing_acs5_place_2018.json"}}
+{"ts":"2026-12-20T16:18:23.975Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1142,"detail":{"file":"geo_indicators_housing_acs5_place_2020.json"}}
+{"ts":"2026-12-20T16:18:25.275Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1299,"detail":{"file":"geo_indicators_housing_acs5_place_2021.json"}}
+{"ts":"2026-12-20T16:18:26.774Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1497,"detail":{"file":"geo_indicators_housing_acs5_place_2022.json"}}
+{"ts":"2026-12-20T16:18:28.067Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1293,"detail":{"file":"geo_indicators_housing_acs5_place_2023.json"}}
+{"ts":"2026-12-20T16:18:28.986Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":919,"detail":{"file":"geo_indicators_housing_acs5_place_2025.json"}}
+{"ts":"2026-12-20T16:18:30.340Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1353,"detail":{"file":"geo_indicators_housing_acs5_statecounty_2009_2013.json"}}
+{"ts":"2026-12-20T16:18:31.519Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1178,"detail":{"file":"geo_indicators_housing_acs5_tract_2020.json"}}
+{"ts":"2026-12-20T16:18:32.753Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1233,"detail":{"file":"geo_indicators_housing_acs5_tract_2021.json"}}
+{"ts":"2026-12-20T16:18:33.811Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1058,"detail":{"file":"geo_indicators_housing_acs5_tract_2022.json"}}
+{"ts":"2026-12-20T16:18:34.857Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1045,"detail":{"file":"geo_indicators_housing_acs5_tract_2023_p1.json"}}
+{"ts":"2026-12-20T16:18:35.586Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":728,"detail":{"file":"geo_indicators_housing_acs5_tract_2023_p2.json"}}
+{"ts":"2026-12-20T16:18:36.595Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1008,"detail":{"file":"geo_indicators_housing_acs5_tract_2024_p1.json"}}
+{"ts":"2026-12-20T16:18:37.417Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":822,"detail":{"file":"geo_indicators_housing_acs5_tract_2024_p2.json"}}
+{"ts":"2026-12-20T16:18:38.712Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1294,"detail":{"file":"geo_indicators_housing_acs5_zcta_2022_p1.json"}}
+{"ts":"2026-12-20T16:18:39.716Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1003,"detail":{"file":"geo_indicators_housing_acs5_zcta_2022_p2.json"}}
+{"ts":"2026-12-20T16:18:42.512Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":2795,"detail":{"file":"geo_indicators_housing_acs5_zcta_2023_p1.json"}}
+{"ts":"2026-12-20T16:18:44.039Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1526,"detail":{"file":"geo_indicators_housing_acs5_zcta_2023_p2.json"}}
+{"ts":"2026-12-20T16:18:46.090Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":2050,"detail":{"file":"geo_indicators_housing_acs5_zcta_2024_p1.json"}}
+{"ts":"2026-12-20T16:18:47.472Z","wave":"wave4-hde-round2-pums-eavs","step":"lint","status":"OK","ms":1382,"detail":{"file":"geo_indicators_housing_acs5_zcta_2024_p2.json"}}
+{"ts":"2026-12-20T16:19:14.100Z","wave":"wave4-hde-round2-pums-eavs","step":"validate","status":"FAIL","ms":26627,"detail":{"tail":"  META_MISSING geo_indicators_housing_acs5_place_2023.json acs1_b25140_owner_severe_cost_burdened_rate: 1  indicator_id has no entry in public/data/indicator_registry.json |   META_MISSING geo_indicators_housing_acs5_place_2023.json acs1_b25140_renter_cost_burdened_rate: 1  indicator_id has no entry in public/data/indicator_registry.json |   META_MISSING geo_indicators_housing_acs5_place_2023.json"}}
+{"ts":"2026-12-20T16:20:53.800Z","wave":"wave4-hde-round2-pums-eavs","step":"register","status":"OK","ms":2618,"detail":{"added":13,"rejected":64,"manifests":2}}
+{"ts":"2026-12-20T16:20:53.937Z","wave":"wave4-hde-round2-pums-eavs","step":"preflight","status":"OK","ms":0,"detail":{"checked":249}}
+{"ts":"2026-12-20T16:25:05.571Z","wave":"wave4-hde-round2-pums-eavs","step":"shards","status":"OK","ms":251631,"detail":{"sources":"249","rowsIn":5791516,"rowsOut":5791516,"shards":"county=93 place=593 state=1 tract=553 zcta=587"}}
+{"ts":"2026-12-20T16:26:02.987Z","wave":"wave4-hde-round2-pums-eavs","step":"verify","status":"OK","ms":57415,"detail":{"line":"index: 249 sources, 1827 shards, 5791516 rows","ok":true}}
+{"ts":"2026-12-20T16:26:07.097Z","wave":"wave4-hde-round2-pums-eavs","step":"index","status":"OK","ms":4109,"detail":{"line":"indexed 84 of 84 files (0 always-fetched), 101933 bytes"}}
+{"ts":"2026-12-20T16:28:00.873Z","wave":"wave4-hde-round2-pums-eavs","step":"dups","status":"FAIL","ms":113775,"detail":{"tail":" 7: 00007FF7BF2D7DED node::AsyncResource::CallbackScope::CallbackScope+2124541\r |  8: 00007FF7BD9DC030 X509_STORE_get_lookup_certs+44896\r |  9: 00007FF7BDA5FE19 v8::Unlocker::~Unlocker+9273\r | 10: 00007FF7BD5D3262 v8::CodeEvent::GetFunctionName+130210\r | 11: 0000027F419F75FA"}}
+{"ts":"2026-12-20T16:28:00.874Z","wave":"wave4-hde-round2-pums-eavs","step":"done","status":"FAIL","ms":651110,"detail":{"added":13,"rejected":64}}
+{"ts":"2026-12-20T16:39:59.418Z","wave":"wave5-hde-all-crdc","step":"lock","status":"OK","ms":2,"detail":{"pid":2712}}
+{"ts":"2026-12-20T16:39:59.430Z","wave":"wave5-hde-all-crdc","step":"select","status":"OK","ms":0,"detail":{"candidates":104}}
+{"ts":"2026-12-20T16:40:00.209Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":779,"detail":{"file":"geo_indicators_demographics_acs5_place_2015.json"}}
+{"ts":"2026-12-20T16:40:01.002Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":792,"detail":{"file":"geo_indicators_demographics_acs5_place_2016.json"}}
+{"ts":"2026-12-20T16:40:01.776Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":773,"detail":{"file":"geo_indicators_demographics_acs5_place_2017.json"}}
+{"ts":"2026-12-20T16:40:02.600Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":823,"detail":{"file":"geo_indicators_demographics_acs5_place_2018.json"}}
+{"ts":"2026-12-20T16:40:03.522Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":921,"detail":{"file":"geo_indicators_demographics_acs5_place_2021.json"}}
+{"ts":"2026-12-20T16:40:04.474Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":951,"detail":{"file":"geo_indicators_demographics_acs5_place_2022.json"}}
+{"ts":"2026-12-20T16:40:05.426Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":951,"detail":{"file":"geo_indicators_demographics_acs5_place_2023.json"}}
+{"ts":"2026-12-20T16:40:06.221Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":794,"detail":{"file":"geo_indicators_demographics_acs5_place_2025.json"}}
+{"ts":"2026-12-20T16:40:07.193Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":971,"detail":{"file":"geo_indicators_demographics_acs5_tract_2010.json"}}
+{"ts":"2026-12-20T16:40:08.117Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":923,"detail":{"file":"geo_indicators_demographics_acs5_tract_2011.json"}}
+{"ts":"2026-12-20T16:40:08.992Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":874,"detail":{"file":"geo_indicators_demographics_acs5_tract_2012.json"}}
+{"ts":"2026-12-20T16:40:09.859Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":867,"detail":{"file":"geo_indicators_demographics_acs5_tract_2013.json"}}
+{"ts":"2026-12-20T16:40:10.803Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":943,"detail":{"file":"geo_indicators_demographics_acs5_tract_2014.json"}}
+{"ts":"2026-12-20T16:40:11.878Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1074,"detail":{"file":"geo_indicators_demographics_acs5_tract_2015.json"}}
+{"ts":"2026-12-20T16:40:12.937Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1058,"detail":{"file":"geo_indicators_demographics_acs5_tract_2016.json"}}
+{"ts":"2026-12-20T16:40:13.899Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":961,"detail":{"file":"geo_indicators_demographics_acs5_tract_2017.json"}}
+{"ts":"2026-12-20T16:40:14.784Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":885,"detail":{"file":"geo_indicators_demographics_acs5_tract_2018.json"}}
+{"ts":"2026-12-20T16:40:15.664Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":879,"detail":{"file":"geo_indicators_demographics_acs5_tract_2019.json"}}
+{"ts":"2026-12-20T16:40:16.549Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":885,"detail":{"file":"geo_indicators_demographics_acs5_tract_2020.json"}}
+{"ts":"2026-12-20T16:40:17.503Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":953,"detail":{"file":"geo_indicators_education_acs5_place_2015.json"}}
+{"ts":"2026-12-20T16:40:18.476Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":972,"detail":{"file":"geo_indicators_education_acs5_place_2016.json"}}
+{"ts":"2026-12-20T16:40:19.513Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1036,"detail":{"file":"geo_indicators_education_acs5_place_2017.json"}}
+{"ts":"2026-12-20T16:40:22.182Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":2669,"detail":{"file":"geo_indicators_education_acs5_place_2018.json"}}
+{"ts":"2026-12-20T16:40:23.869Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1686,"detail":{"file":"geo_indicators_education_acs5_place_2020.json"}}
+{"ts":"2026-12-20T16:40:25.231Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1361,"detail":{"file":"geo_indicators_education_acs5_place_2021.json"}}
+{"ts":"2026-12-20T16:40:26.687Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1455,"detail":{"file":"geo_indicators_education_acs5_place_2022.json"}}
+{"ts":"2026-12-20T16:40:27.708Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1020,"detail":{"file":"geo_indicators_education_acs5_place_2023.json"}}
+{"ts":"2026-12-20T16:40:28.214Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":505,"detail":{"file":"geo_indicators_education_acs5_place_2025.json"}}
+{"ts":"2026-12-20T16:40:29.049Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":834,"detail":{"file":"geo_indicators_education_acs5_statecounty_2009_2013.json"}}
+{"ts":"2026-12-20T16:40:30.524Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1474,"detail":{"file":"geo_indicators_education_acs5_statecounty_2019_2024_p1.json"}}
+{"ts":"2026-12-20T16:40:31.367Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":842,"detail":{"file":"geo_indicators_education_acs5_statecounty_2019_2024_p2.json"}}
+{"ts":"2026-12-20T16:40:32.233Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":866,"detail":{"file":"geo_indicators_education_acs5_tract_2010.json"}}
+{"ts":"2026-12-20T16:40:33.098Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":864,"detail":{"file":"geo_indicators_education_acs5_tract_2011.json"}}
+{"ts":"2026-12-20T16:40:34.245Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1147,"detail":{"file":"geo_indicators_education_acs5_tract_2012.json"}}
+{"ts":"2026-12-20T16:40:35.327Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1082,"detail":{"file":"geo_indicators_education_acs5_tract_2013.json"}}
+{"ts":"2026-12-20T16:40:36.512Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1185,"detail":{"file":"geo_indicators_education_acs5_tract_2014_p1.json"}}
+{"ts":"2026-12-20T16:40:37.204Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":691,"detail":{"file":"geo_indicators_education_acs5_tract_2014_p2.json"}}
+{"ts":"2026-12-20T16:40:38.390Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1186,"detail":{"file":"geo_indicators_education_acs5_tract_2015_p1.json"}}
+{"ts":"2026-12-20T16:40:39.063Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":673,"detail":{"file":"geo_indicators_education_acs5_tract_2015_p2.json"}}
+{"ts":"2026-12-20T16:40:40.219Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1155,"detail":{"file":"geo_indicators_education_acs5_tract_2016_p1.json"}}
+{"ts":"2026-12-20T16:40:40.825Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":605,"detail":{"file":"geo_indicators_education_acs5_tract_2016_p2.json"}}
+{"ts":"2026-12-20T16:40:41.888Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1061,"detail":{"file":"geo_indicators_education_acs5_tract_2017_p1.json"}}
+{"ts":"2026-12-20T16:40:42.567Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":679,"detail":{"file":"geo_indicators_education_acs5_tract_2017_p2.json"}}
+{"ts":"2026-12-20T16:40:43.623Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1055,"detail":{"file":"geo_indicators_education_acs5_tract_2018_p1.json"}}
+{"ts":"2026-12-20T16:40:44.244Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":621,"detail":{"file":"geo_indicators_education_acs5_tract_2018_p2.json"}}
+{"ts":"2026-12-20T16:40:45.393Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1149,"detail":{"file":"geo_indicators_education_acs5_tract_2019_p1.json"}}
+{"ts":"2026-12-20T16:40:46.073Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":679,"detail":{"file":"geo_indicators_education_acs5_tract_2019_p2.json"}}
+{"ts":"2026-12-20T16:40:47.283Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1210,"detail":{"file":"geo_indicators_education_acs5_tract_2020_p1.json"}}
+{"ts":"2026-12-20T16:40:48.207Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":923,"detail":{"file":"geo_indicators_education_acs5_tract_2020_p2.json"}}
+{"ts":"2026-12-20T16:40:49.348Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1140,"detail":{"file":"geo_indicators_education_acs5_tract_2021_p1.json"}}
+{"ts":"2026-12-20T16:40:50.307Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":958,"detail":{"file":"geo_indicators_education_acs5_tract_2021_p2.json"}}
+{"ts":"2026-12-20T16:40:51.596Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1288,"detail":{"file":"geo_indicators_education_acs5_tract_2022_p1.json"}}
+{"ts":"2026-12-20T16:40:52.401Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":804,"detail":{"file":"geo_indicators_education_acs5_tract_2022_p2.json"}}
+{"ts":"2026-12-20T16:40:53.659Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1257,"detail":{"file":"geo_indicators_education_acs5_tract_2023_p1.json"}}
+{"ts":"2026-12-20T16:40:54.307Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":647,"detail":{"file":"geo_indicators_education_acs5_tract_2023_p2.json"}}
+{"ts":"2026-12-20T16:40:55.429Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1122,"detail":{"file":"geo_indicators_education_acs5_tract_2024_p1.json"}}
+{"ts":"2026-12-20T16:40:56.169Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":739,"detail":{"file":"geo_indicators_education_acs5_tract_2024_p2.json"}}
+{"ts":"2026-12-20T16:40:57.226Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1056,"detail":{"file":"geo_indicators_education_acs5_zcta_2015_p1.json"}}
+{"ts":"2026-12-20T16:40:57.788Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":561,"detail":{"file":"geo_indicators_education_acs5_zcta_2015_p2.json"}}
+{"ts":"2026-12-20T16:40:58.602Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":814,"detail":{"file":"geo_indicators_education_acs5_zcta_2016_p1.json"}}
+{"ts":"2026-12-20T16:40:59.131Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":528,"detail":{"file":"geo_indicators_education_acs5_zcta_2016_p2.json"}}
+{"ts":"2026-12-20T16:40:59.919Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":787,"detail":{"file":"geo_indicators_education_acs5_zcta_2017_p1.json"}}
+{"ts":"2026-12-20T16:41:00.480Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":561,"detail":{"file":"geo_indicators_education_acs5_zcta_2017_p2.json"}}
+{"ts":"2026-12-20T16:41:01.340Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":859,"detail":{"file":"geo_indicators_education_acs5_zcta_2018_p1.json"}}
+{"ts":"2026-12-20T16:41:01.898Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":558,"detail":{"file":"geo_indicators_education_acs5_zcta_2018_p2.json"}}
+{"ts":"2026-12-20T16:41:02.829Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":930,"detail":{"file":"geo_indicators_education_acs5_zcta_2019_p1.json"}}
+{"ts":"2026-12-20T16:41:03.533Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":704,"detail":{"file":"geo_indicators_education_acs5_zcta_2019_p2.json"}}
+{"ts":"2026-12-20T16:41:04.512Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":978,"detail":{"file":"geo_indicators_education_acs5_zcta_2020_p1.json"}}
+{"ts":"2026-12-20T16:41:05.214Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":701,"detail":{"file":"geo_indicators_education_acs5_zcta_2020_p2.json"}}
+{"ts":"2026-12-20T16:41:06.303Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1088,"detail":{"file":"geo_indicators_education_acs5_zcta_2021_p1.json"}}
+{"ts":"2026-12-20T16:41:06.947Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":643,"detail":{"file":"geo_indicators_education_acs5_zcta_2021_p2.json"}}
+{"ts":"2026-12-20T16:41:07.910Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":963,"detail":{"file":"geo_indicators_education_acs5_zcta_2022_p1.json"}}
+{"ts":"2026-12-20T16:41:08.557Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":646,"detail":{"file":"geo_indicators_education_acs5_zcta_2022_p2.json"}}
+{"ts":"2026-12-20T16:41:09.628Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1071,"detail":{"file":"geo_indicators_education_acs5_zcta_2023_p1.json"}}
+{"ts":"2026-12-20T16:41:10.331Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":703,"detail":{"file":"geo_indicators_education_acs5_zcta_2023_p2.json"}}
+{"ts":"2026-12-20T16:41:11.380Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1049,"detail":{"file":"geo_indicators_education_acs5_zcta_2024_p1.json"}}
+{"ts":"2026-12-20T16:41:12.074Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":693,"detail":{"file":"geo_indicators_education_acs5_zcta_2024_p2.json"}}
+{"ts":"2026-12-20T16:41:13.163Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1088,"detail":{"file":"geo_indicators_education_crdc_discipline_county_2018_2022.json"}}
+{"ts":"2026-12-20T16:41:13.970Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":806,"detail":{"file":"geo_indicators_housing_acs5_place_2015.json"}}
+{"ts":"2026-12-20T16:41:14.731Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":760,"detail":{"file":"geo_indicators_housing_acs5_place_2016.json"}}
+{"ts":"2026-12-20T16:41:15.558Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":826,"detail":{"file":"geo_indicators_housing_acs5_place_2017.json"}}
+{"ts":"2026-12-20T16:41:16.358Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":800,"detail":{"file":"geo_indicators_housing_acs5_place_2018.json"}}
+{"ts":"2026-12-20T16:41:17.303Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":945,"detail":{"file":"geo_indicators_housing_acs5_place_2020.json"}}
+{"ts":"2026-12-20T16:41:18.070Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":766,"detail":{"file":"geo_indicators_housing_acs5_place_2021.json"}}
+{"ts":"2026-12-20T16:41:18.947Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":876,"detail":{"file":"geo_indicators_housing_acs5_place_2022.json"}}
+{"ts":"2026-12-20T16:41:20.081Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1133,"detail":{"file":"geo_indicators_housing_acs5_place_2023.json"}}
+{"ts":"2026-12-20T16:41:20.753Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":671,"detail":{"file":"geo_indicators_housing_acs5_place_2025.json"}}
+{"ts":"2026-12-20T16:41:21.597Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":843,"detail":{"file":"geo_indicators_housing_acs5_tract_2010.json"}}
+{"ts":"2026-12-20T16:41:22.585Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":987,"detail":{"file":"geo_indicators_housing_acs5_tract_2011.json"}}
+{"ts":"2026-12-20T16:41:23.420Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":834,"detail":{"file":"geo_indicators_housing_acs5_tract_2012.json"}}
+{"ts":"2026-12-20T16:41:24.331Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":910,"detail":{"file":"geo_indicators_housing_acs5_tract_2013.json"}}
+{"ts":"2026-12-20T16:41:25.326Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":994,"detail":{"file":"geo_indicators_housing_acs5_tract_2014.json"}}
+{"ts":"2026-12-20T16:41:26.249Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":922,"detail":{"file":"geo_indicators_housing_acs5_tract_2015.json"}}
+{"ts":"2026-12-20T16:41:27.170Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":921,"detail":{"file":"geo_indicators_housing_acs5_tract_2016.json"}}
+{"ts":"2026-12-20T16:41:27.849Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":678,"detail":{"file":"geo_indicators_housing_acs5_tract_2017.json"}}
+{"ts":"2026-12-20T16:41:28.599Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":750,"detail":{"file":"geo_indicators_housing_acs5_tract_2018.json"}}
+{"ts":"2026-12-20T16:41:29.326Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":727,"detail":{"file":"geo_indicators_housing_acs5_tract_2019.json"}}
+{"ts":"2026-12-20T16:41:30.198Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":871,"detail":{"file":"geo_indicators_housing_acs5_tract_2020.json"}}
+{"ts":"2026-12-20T16:41:31.065Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":866,"detail":{"file":"geo_indicators_housing_acs5_tract_2022.json"}}
+{"ts":"2026-12-20T16:41:31.860Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":794,"detail":{"file":"geo_indicators_housing_acs5_tract_2023_p1.json"}}
+{"ts":"2026-12-20T16:41:32.856Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":996,"detail":{"file":"geo_indicators_housing_acs5_tract_2024_p1.json"}}
+{"ts":"2026-12-20T16:41:33.914Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1057,"detail":{"file":"geo_indicators_housing_acs5_zcta_2022_p1.json"}}
+{"ts":"2026-12-20T16:41:34.939Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":1025,"detail":{"file":"geo_indicators_housing_acs5_zcta_2023_p1.json"}}
+{"ts":"2026-12-20T16:41:35.930Z","wave":"wave5-hde-all-crdc","step":"lint","status":"OK","ms":991,"detail":{"file":"geo_indicators_housing_acs5_zcta_2024_p1.json"}}
+{"ts":"2026-12-20T16:42:01.109Z","wave":"wave5-hde-all-crdc","step":"validate","status":"OK","ms":25178,"detail":{"files":104}}
+{"ts":"2026-12-20T16:42:16.805Z","wave":"wave5-hde-all-crdc","step":"register","status":"OK","ms":15692,"detail":{"added":104,"rejected":0,"manifests":2}}
+{"ts":"2026-12-20T16:42:17.199Z","wave":"wave5-hde-all-crdc","step":"preflight","status":"OK","ms":0,"detail":{"checked":353}}
+{"ts":"2026-12-20T16:49:06.074Z","wave":"wave5-hde-all-crdc","step":"shards","status":"OK","ms":408874,"detail":{"sources":"353","rowsIn":9237118,"rowsOut":9237118,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T16:49:37.779Z","wave":"wave5-hde-all-crdc","step":"verify","status":"FAIL","ms":31703,"detail":{"tail":"index: 353 sources, 1846 shards, 9237118 rows | FAIL shards are STALE: geo_indicators_housing_acs5_statecounty_2014_2018.json changed since the shard build (2026-12-20T16:49:05.959Z); rebuild | 1 problem(s)"}}
+{"ts":"2026-12-20T16:49:37.780Z","wave":"wave5-hde-all-crdc","step":"done","status":"FAIL","ms":578364,"detail":{"added":104,"rejected":0}}
+{"ts":"2026-12-20T16:50:41.581Z","wave":"wave6-hde-statecounty-resplit","step":"lock","status":"OK","ms":2,"detail":{"pid":22952}}
+{"ts":"2026-12-20T16:50:41.586Z","wave":"wave6-hde-statecounty-resplit","step":"select","status":"OK","ms":0,"detail":{"candidates":2}}
+{"ts":"2026-12-20T16:50:42.649Z","wave":"wave6-hde-statecounty-resplit","step":"lint","status":"OK","ms":1062,"detail":{"file":"geo_indicators_housing_acs5_statecounty_2019_2024_p1.json"}}
+{"ts":"2026-12-20T16:50:43.473Z","wave":"wave6-hde-statecounty-resplit","step":"lint","status":"OK","ms":823,"detail":{"file":"geo_indicators_housing_acs5_statecounty_2019_2024_p2.json"}}
+{"ts":"2026-12-20T16:50:44.481Z","wave":"wave6-hde-statecounty-resplit","step":"validate","status":"FAIL","ms":1007,"detail":{"tail":"  META_MISSING geo_indicators_housing_acs5_statecounty_2019_2024_p1.json hmda_avg_loan_amount: 1  indicator_id has no entry in public/data/indicator_registry.json |   META_MISSING geo_indicators_housing_acs5_statecounty_2019_2024_p2.json hmda_denial_rate: 1  indicator_id has no entry in public/data/indicator_registry.json |   META_MISSING geo_indicators_housing_acs5_statecounty_2019_2024_p2.json h"}}
+{"ts":"2026-12-20T16:50:46.672Z","wave":"wave6-hde-statecounty-resplit","step":"register","status":"SKIP","ms":0,"detail":{"added":0,"rejected":2}}
+{"ts":"2026-12-20T16:50:46.846Z","wave":"wave6-hde-statecounty-resplit","step":"preflight","status":"OK","ms":0,"detail":{"checked":352}}
+{"ts":"2026-12-20T16:53:49.190Z","wave":"wave6-hde-statecounty-resplit","step":"shards","status":"FAIL","ms":182343,"detail":{"tail":"  syscall: 'open',\r |   path: 'C:\\\\Users\\\\meeha\\\\Desktop\\\\State of Black Nebraska\\\\nebraska-equity-atlas\\\\public\\\\data\\\\geo_indicators_housing_acs5_place_2025.json'\r | }\r | \r | Node.js v24.19.0"}}
+{"ts":"2026-12-20T16:53:49.191Z","wave":"wave6-hde-statecounty-resplit","step":"done","status":"FAIL","ms":187612,"detail":{"added":0,"rejected":2}}
+{"ts":"2026-12-20T16:59:27.928Z","wave":"wave7-hde-corrected-final","step":"lock","status":"OK","ms":2,"detail":{"pid":3012}}
+{"ts":"2026-12-20T16:59:27.938Z","wave":"wave7-hde-corrected-final","step":"select","status":"OK","ms":0,"detail":{"candidates":11}}
+{"ts":"2026-12-20T16:59:28.568Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":629,"detail":{"file":"geo_indicators_demographics_acs1_place.json"}}
+{"ts":"2026-12-20T16:59:29.222Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":653,"detail":{"file":"geo_indicators_demographics_acs1_statecounty.json"}}
+{"ts":"2026-12-20T16:59:29.808Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":585,"detail":{"file":"geo_indicators_education_acs1_place.json"}}
+{"ts":"2026-12-20T16:59:30.474Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":665,"detail":{"file":"geo_indicators_education_acs1_profile_s0201_education.json"}}
+{"ts":"2026-12-20T16:59:31.110Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":635,"detail":{"file":"geo_indicators_education_acs1_statecounty.json"}}
+{"ts":"2026-12-20T16:59:31.763Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":652,"detail":{"file":"geo_indicators_housing_acs1_place.json"}}
+{"ts":"2026-12-20T16:59:32.437Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":673,"detail":{"file":"geo_indicators_housing_acs1_profile_s0201_housing.json"}}
+{"ts":"2026-12-20T16:59:33.109Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":672,"detail":{"file":"geo_indicators_housing_acs1_statecounty.json"}}
+{"ts":"2026-12-20T16:59:34.330Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":1220,"detail":{"file":"geo_indicators_housing_acs5_statecounty_2019_2024.json"}}
+{"ts":"2026-12-20T16:59:35.485Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":1154,"detail":{"file":"geo_indicators_housing_dec_dhc2020_tenure.json"}}
+{"ts":"2026-12-20T16:59:36.440Z","wave":"wave7-hde-corrected-final","step":"lint","status":"OK","ms":954,"detail":{"file":"geo_indicators_housing_hmda_mortgage_2018_2025.json"}}
+{"ts":"2026-12-20T16:59:37.825Z","wave":"wave7-hde-corrected-final","step":"validate","status":"OK","ms":1384,"detail":{"files":11}}
+{"ts":"2026-12-20T16:59:38.409Z","wave":"wave7-hde-corrected-final","step":"register","status":"OK","ms":581,"detail":{"added":11,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T16:59:38.573Z","wave":"wave7-hde-corrected-final","step":"preflight","status":"OK","ms":0,"detail":{"checked":360}}
+{"ts":"2026-12-20T17:05:40.363Z","wave":"wave7-hde-corrected-final","step":"shards","status":"OK","ms":361789,"detail":{"sources":"360","rowsIn":9257672,"rowsOut":9257672,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T17:07:17.093Z","wave":"wave7-hde-corrected-final","step":"verify","status":"OK","ms":96728,"detail":{"line":"index: 360 sources, 1846 shards, 9257672 rows","ok":true}}
+{"ts":"2026-12-20T17:07:21.294Z","wave":"wave7-hde-corrected-final","step":"index","status":"OK","ms":4199,"detail":{"line":"indexed 84 of 84 files (0 always-fetched), 101933 bytes"}}
+{"ts":"2026-12-20T17:09:40.307Z","wave":"wave7-hde-corrected-final","step":"dups","status":"OK","ms":139012,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T17:09:40.308Z","wave":"wave7-hde-corrected-final","step":"done","status":"OK","ms":612382,"detail":{"added":11,"rejected":0}}
+{"ts":"2026-12-20T17:42:33.856Z","wave":"wave8-rebuild-hde-final","step":"lock","status":"OK","ms":3,"detail":{"pid":26760}}
+{"ts":"2026-12-20T17:42:34.155Z","wave":"wave8-rebuild-hde-final","step":"preflight","status":"OK","ms":0,"detail":{"checked":360}}
+{"ts":"2026-12-20T17:50:28.474Z","wave":"wave8-rebuild-hde-final","step":"shards","status":"OK","ms":474318,"detail":{"sources":"360","rowsIn":9272881,"rowsOut":9272881,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T17:52:46.456Z","wave":"wave8-rebuild-hde-final","step":"verify","status":"OK","ms":137980,"detail":{"line":"index: 360 sources, 1846 shards, 9272881 rows","ok":true}}
+{"ts":"2026-12-20T17:52:50.977Z","wave":"wave8-rebuild-hde-final","step":"index","status":"OK","ms":4519,"detail":{"line":"indexed 81 of 84 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T17:55:05.053Z","wave":"wave8-rebuild-hde-final","step":"dups","status":"OK","ms":134075,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T17:55:05.055Z","wave":"wave8-rebuild-hde-final","step":"done","status":"OK","ms":751203,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-20T18:28:48.251Z","wave":"wave9-econ-batches-ABCD","step":"lock","status":"OK","ms":4,"detail":{"pid":20952}}
+{"ts":"2026-12-20T18:28:48.292Z","wave":"wave9-econ-batches-ABCD","step":"select","status":"OK","ms":0,"detail":{"candidates":142}}
+{"ts":"2026-12-20T18:28:49.636Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1343,"detail":{"file":"geo_indicators_economics_acs1_child_poverty_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:28:50.884Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1247,"detail":{"file":"geo_indicators_economics_acs1_child_poverty_state_county_2005_2014.json"}}
+{"ts":"2026-12-20T18:28:52.096Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1211,"detail":{"file":"geo_indicators_economics_acs1_earnings_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:28:53.584Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1487,"detail":{"file":"geo_indicators_economics_acs1_earnings_state_county_2005_2014.json"}}
+{"ts":"2026-12-20T18:28:54.990Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1404,"detail":{"file":"geo_indicators_economics_acs1_gini_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:28:56.211Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1220,"detail":{"file":"geo_indicators_economics_acs1_gini_state_county_2005_2025.json"}}
+{"ts":"2026-12-20T18:28:57.392Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1180,"detail":{"file":"geo_indicators_economics_acs1_income_distribution_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:28:58.397Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1004,"detail":{"file":"geo_indicators_economics_acs1_income_distribution_state_county_2005_2025.json"}}
+{"ts":"2026-12-20T18:28:59.312Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":914,"detail":{"file":"geo_indicators_economics_acs1_labor_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:29:00.518Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1205,"detail":{"file":"geo_indicators_economics_acs1_labor_state_county_2005_2014.json"}}
+{"ts":"2026-12-20T18:29:01.672Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1153,"detail":{"file":"geo_indicators_economics_acs1_median_family_income_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:29:03.250Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1577,"detail":{"file":"geo_indicators_economics_acs1_median_family_income_state_county_2005_2014.json"}}
+{"ts":"2026-12-20T18:29:04.790Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1539,"detail":{"file":"geo_indicators_economics_acs1_median_hh_income_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:29:06.036Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1245,"detail":{"file":"geo_indicators_economics_acs1_median_hh_income_state_county_2005_2014.json"}}
+{"ts":"2026-12-20T18:29:07.126Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1089,"detail":{"file":"geo_indicators_economics_acs1_per_capita_income_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:29:08.168Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1041,"detail":{"file":"geo_indicators_economics_acs1_per_capita_income_state_county_2005_2014.json"}}
+{"ts":"2026-12-20T18:29:09.149Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":980,"detail":{"file":"geo_indicators_economics_acs1_poverty_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:29:10.182Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1032,"detail":{"file":"geo_indicators_economics_acs1_poverty_state_county_2005_2014.json"}}
+{"ts":"2026-12-20T18:29:11.360Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1177,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_place_2009.json"}}
+{"ts":"2026-12-20T18:29:12.645Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1284,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:14.047Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1401,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_state_county_2009.json"}}
+{"ts":"2026-12-20T18:29:15.524Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1475,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:17.032Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1507,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:18.517Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1484,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:29:20.010Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1492,"detail":{"file":"geo_indicators_economics_acs5_earnings_place_2009.json"}}
+{"ts":"2026-12-20T18:29:22.118Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2107,"detail":{"file":"geo_indicators_economics_acs5_earnings_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:24.221Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2102,"detail":{"file":"geo_indicators_economics_acs5_earnings_state_county_2009.json"}}
+{"ts":"2026-12-20T18:29:26.432Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2210,"detail":{"file":"geo_indicators_economics_acs5_earnings_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:28.676Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2243,"detail":{"file":"geo_indicators_economics_acs5_earnings_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:30.326Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1649,"detail":{"file":"geo_indicators_economics_acs5_earnings_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:29:31.890Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1563,"detail":{"file":"geo_indicators_economics_acs5_earnings_zcta_2011.json"}}
+{"ts":"2026-12-20T18:29:33.717Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1826,"detail":{"file":"geo_indicators_economics_acs5_earnings_zcta_2012.json"}}
+{"ts":"2026-12-20T18:29:35.538Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1819,"detail":{"file":"geo_indicators_economics_acs5_earnings_zcta_2013.json"}}
+{"ts":"2026-12-20T18:29:37.609Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2070,"detail":{"file":"geo_indicators_economics_acs5_earnings_zcta_2014.json"}}
+{"ts":"2026-12-20T18:29:39.300Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1689,"detail":{"file":"geo_indicators_economics_acs5_gini_place_2010_2024.json"}}
+{"ts":"2026-12-20T18:29:41.168Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1867,"detail":{"file":"geo_indicators_economics_acs5_gini_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:42.948Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1779,"detail":{"file":"geo_indicators_economics_acs5_gini_tract_2010_2024.json"}}
+{"ts":"2026-12-20T18:29:44.560Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1611,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_place_2009.json"}}
+{"ts":"2026-12-20T18:29:46.409Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1848,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:48.069Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1659,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_state_county_2009.json"}}
+{"ts":"2026-12-20T18:29:49.857Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1787,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:51.783Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1925,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:29:53.950Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2166,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:29:55.968Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2017,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_zcta_2011.json"}}
+{"ts":"2026-12-20T18:29:58.031Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2062,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_zcta_2012.json"}}
+{"ts":"2026-12-20T18:30:00.162Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2129,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_zcta_2013.json"}}
+{"ts":"2026-12-20T18:30:02.515Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2351,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_zcta_2014.json"}}
+{"ts":"2026-12-20T18:30:04.486Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1970,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2009.json"}}
+{"ts":"2026-12-20T18:30:06.609Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2121,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:08.521Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1910,"detail":{"file":"geo_indicators_economics_acs5_labor_state_county_2009.json"}}
+{"ts":"2026-12-20T18:30:10.409Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1887,"detail":{"file":"geo_indicators_economics_acs5_labor_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:12.704Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2294,"detail":{"file":"geo_indicators_economics_acs5_labor_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:14.996Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2290,"detail":{"file":"geo_indicators_economics_acs5_labor_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:30:16.900Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1903,"detail":{"file":"geo_indicators_economics_acs5_labor_zcta_2011.json"}}
+{"ts":"2026-12-20T18:30:18.764Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1863,"detail":{"file":"geo_indicators_economics_acs5_labor_zcta_2012.json"}}
+{"ts":"2026-12-20T18:30:20.754Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1989,"detail":{"file":"geo_indicators_economics_acs5_labor_zcta_2013.json"}}
+{"ts":"2026-12-20T18:30:23.083Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2327,"detail":{"file":"geo_indicators_economics_acs5_labor_zcta_2014.json"}}
+{"ts":"2026-12-20T18:30:25.132Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2048,"detail":{"file":"geo_indicators_economics_acs5_median_family_income_place_2009.json"}}
+{"ts":"2026-12-20T18:30:26.896Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1763,"detail":{"file":"geo_indicators_economics_acs5_median_family_income_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:28.077Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1180,"detail":{"file":"geo_indicators_economics_acs5_median_family_income_state_county_2009.json"}}
+{"ts":"2026-12-20T18:30:29.519Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1441,"detail":{"file":"geo_indicators_economics_acs5_median_family_income_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:30.943Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1423,"detail":{"file":"geo_indicators_economics_acs5_median_family_income_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:32.355Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1411,"detail":{"file":"geo_indicators_economics_acs5_median_family_income_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:30:33.670Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1314,"detail":{"file":"geo_indicators_economics_acs5_median_hh_income_place_2009.json"}}
+{"ts":"2026-12-20T18:30:35.129Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1458,"detail":{"file":"geo_indicators_economics_acs5_median_hh_income_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:36.245Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1115,"detail":{"file":"geo_indicators_economics_acs5_median_hh_income_state_county_2009.json"}}
+{"ts":"2026-12-20T18:30:37.410Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1164,"detail":{"file":"geo_indicators_economics_acs5_median_hh_income_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:38.532Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1121,"detail":{"file":"geo_indicators_economics_acs5_median_hh_income_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:39.705Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1172,"detail":{"file":"geo_indicators_economics_acs5_median_hh_income_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:30:40.845Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1139,"detail":{"file":"geo_indicators_economics_acs5_per_capita_income_place_2009.json"}}
+{"ts":"2026-12-20T18:30:42.078Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1232,"detail":{"file":"geo_indicators_economics_acs5_per_capita_income_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:43.225Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1146,"detail":{"file":"geo_indicators_economics_acs5_per_capita_income_state_county_2009.json"}}
+{"ts":"2026-12-20T18:30:44.522Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1296,"detail":{"file":"geo_indicators_economics_acs5_per_capita_income_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:45.947Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1424,"detail":{"file":"geo_indicators_economics_acs5_per_capita_income_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:47.342Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1394,"detail":{"file":"geo_indicators_economics_acs5_per_capita_income_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:30:48.938Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1594,"detail":{"file":"geo_indicators_economics_acs5_poverty_income_zcta_2011.json"}}
+{"ts":"2026-12-20T18:30:50.564Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1625,"detail":{"file":"geo_indicators_economics_acs5_poverty_income_zcta_2012.json"}}
+{"ts":"2026-12-20T18:30:52.851Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2286,"detail":{"file":"geo_indicators_economics_acs5_poverty_income_zcta_2013.json"}}
+{"ts":"2026-12-20T18:30:55.610Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2757,"detail":{"file":"geo_indicators_economics_acs5_poverty_income_zcta_2014.json"}}
+{"ts":"2026-12-20T18:30:56.881Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1270,"detail":{"file":"geo_indicators_economics_acs5_poverty_place_2009.json"}}
+{"ts":"2026-12-20T18:30:58.101Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1219,"detail":{"file":"geo_indicators_economics_acs5_poverty_place_2010_2014.json"}}
+{"ts":"2026-12-20T18:30:59.149Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1047,"detail":{"file":"geo_indicators_economics_acs5_poverty_state_county_2009.json"}}
+{"ts":"2026-12-20T18:31:00.355Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1205,"detail":{"file":"geo_indicators_economics_acs5_poverty_state_county_2010_2014.json"}}
+{"ts":"2026-12-20T18:31:01.391Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1035,"detail":{"file":"geo_indicators_economics_acs5_poverty_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:31:02.507Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1115,"detail":{"file":"geo_indicators_economics_acs5_poverty_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:31:03.389Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":881,"detail":{"file":"geo_indicators_economics_bls_laus_state_county_2015_2025.json"}}
+{"ts":"2026-12-20T18:31:04.278Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":888,"detail":{"file":"geo_indicators_workforce_acs1_occupation_place_2005_2025.json"}}
+{"ts":"2026-12-20T18:31:05.235Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":956,"detail":{"file":"geo_indicators_workforce_acs1_occupation_state_county_2005_2025.json"}}
+{"ts":"2026-12-20T18:31:07.218Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1982,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018.json"}}
+{"ts":"2026-12-20T18:31:08.932Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1713,"detail":{"file":"geo_indicators_workforce_acs5_occupation_state_county_2010_2018.json"}}
+{"ts":"2026-12-20T18:31:10.649Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1716,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2010_2014.json"}}
+{"ts":"2026-12-20T18:31:12.272Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1622,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2015_2019.json"}}
+{"ts":"2026-12-20T18:31:13.635Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1362,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2011.json"}}
+{"ts":"2026-12-20T18:31:15.178Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1542,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2012.json"}}
+{"ts":"2026-12-20T18:31:17.019Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1840,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2013.json"}}
+{"ts":"2026-12-20T18:31:18.907Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1887,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2014.json"}}
+{"ts":"2026-12-20T18:31:21.768Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2860,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2015.json"}}
+{"ts":"2026-12-20T18:31:24.092Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2323,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2016.json"}}
+{"ts":"2026-12-20T18:31:26.581Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2488,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2017.json"}}
+{"ts":"2026-12-20T18:31:30.844Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":4261,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_2018.json"}}
+{"ts":"2026-12-20T18:31:32.997Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2152,"detail":{"file":"geo_indicators_workforce_lodes_county_2015_2024.json"}}
+{"ts":"2026-12-20T18:31:34.409Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1411,"detail":{"file":"geo_indicators_workforce_lodes_place_2015.json"}}
+{"ts":"2026-12-20T18:31:35.914Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1503,"detail":{"file":"geo_indicators_workforce_lodes_place_2016.json"}}
+{"ts":"2026-12-20T18:31:39.043Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3128,"detail":{"file":"geo_indicators_workforce_lodes_place_2017.json"}}
+{"ts":"2026-12-20T18:31:41.952Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2907,"detail":{"file":"geo_indicators_workforce_lodes_place_2018.json"}}
+{"ts":"2026-12-20T18:31:44.104Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2151,"detail":{"file":"geo_indicators_workforce_lodes_place_2019.json"}}
+{"ts":"2026-12-20T18:31:46.225Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2120,"detail":{"file":"geo_indicators_workforce_lodes_place_2020.json"}}
+{"ts":"2026-12-20T18:31:47.924Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1697,"detail":{"file":"geo_indicators_workforce_lodes_place_2021.json"}}
+{"ts":"2026-12-20T18:31:50.033Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2108,"detail":{"file":"geo_indicators_workforce_lodes_place_2022.json"}}
+{"ts":"2026-12-20T18:31:53.126Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3092,"detail":{"file":"geo_indicators_workforce_lodes_place_2023.json"}}
+{"ts":"2026-12-20T18:31:56.603Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3476,"detail":{"file":"geo_indicators_workforce_lodes_place_2024.json"}}
+{"ts":"2026-12-20T18:31:58.477Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1873,"detail":{"file":"geo_indicators_workforce_lodes_tract_2015.json"}}
+{"ts":"2026-12-20T18:32:00.156Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1678,"detail":{"file":"geo_indicators_workforce_lodes_tract_2016.json"}}
+{"ts":"2026-12-20T18:32:02.092Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1935,"detail":{"file":"geo_indicators_workforce_lodes_tract_2017.json"}}
+{"ts":"2026-12-20T18:32:04.275Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2182,"detail":{"file":"geo_indicators_workforce_lodes_tract_2018.json"}}
+{"ts":"2026-12-20T18:32:06.285Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2009,"detail":{"file":"geo_indicators_workforce_lodes_tract_2019.json"}}
+{"ts":"2026-12-20T18:32:07.763Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1477,"detail":{"file":"geo_indicators_workforce_lodes_tract_2020.json"}}
+{"ts":"2026-12-20T18:32:09.711Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1948,"detail":{"file":"geo_indicators_workforce_lodes_tract_2021.json"}}
+{"ts":"2026-12-20T18:32:11.702Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1990,"detail":{"file":"geo_indicators_workforce_lodes_tract_2022.json"}}
+{"ts":"2026-12-20T18:32:13.478Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1775,"detail":{"file":"geo_indicators_workforce_lodes_tract_2023.json"}}
+{"ts":"2026-12-20T18:32:15.063Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1584,"detail":{"file":"geo_indicators_workforce_lodes_tract_2024.json"}}
+{"ts":"2026-12-20T18:32:16.727Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1663,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2015.json"}}
+{"ts":"2026-12-20T18:32:18.677Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1948,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2016.json"}}
+{"ts":"2026-12-20T18:32:21.423Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2745,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2017.json"}}
+{"ts":"2026-12-20T18:32:25.084Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3660,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2018.json"}}
+{"ts":"2026-12-20T18:32:27.964Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2878,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2019.json"}}
+{"ts":"2026-12-20T18:32:30.021Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2056,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2020.json"}}
+{"ts":"2026-12-20T18:32:31.821Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":1799,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2021.json"}}
+{"ts":"2026-12-20T18:32:34.873Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3051,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2022.json"}}
+{"ts":"2026-12-20T18:32:37.696Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2822,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2023.json"}}
+{"ts":"2026-12-20T18:32:40.265Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2567,"detail":{"file":"geo_indicators_workforce_lodes_zcta_2024.json"}}
+{"ts":"2026-12-20T18:32:43.908Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3642,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2015.json"}}
+{"ts":"2026-12-20T18:32:46.577Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":2667,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2016.json"}}
+{"ts":"2026-12-20T18:32:50.560Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3981,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2017.json"}}
+{"ts":"2026-12-20T18:32:56.048Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":5487,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2018.json"}}
+{"ts":"2026-12-20T18:33:02.690Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":6641,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2019.json"}}
+{"ts":"2026-12-20T18:33:10.576Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":7885,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2020.json"}}
+{"ts":"2026-12-20T18:33:16.060Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":5483,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2021.json"}}
+{"ts":"2026-12-20T18:33:21.698Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":5636,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2022.json"}}
+{"ts":"2026-12-20T18:33:27.022Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":5322,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2023.json"}}
+{"ts":"2026-12-20T18:33:31.006Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":3983,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2024.json"}}
+{"ts":"2026-12-20T18:33:37.763Z","wave":"wave9-econ-batches-ABCD","step":"lint","status":"OK","ms":6756,"detail":{"file":"geo_indicators_workforce_qwi_industry_county_2025.json"}}
+{"ts":"2026-12-20T18:34:29.937Z","wave":"wave9-econ-batches-ABCD","step":"validate","status":"OK","ms":52172,"detail":{"files":142}}
+{"ts":"2026-12-20T18:34:59.214Z","wave":"wave9-econ-batches-ABCD","step":"register","status":"OK","ms":29270,"detail":{"added":142,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T18:35:00.616Z","wave":"wave9-econ-batches-ABCD","step":"preflight","status":"OK","ms":0,"detail":{"checked":502}}
+{"ts":"2026-12-20T18:56:59.566Z","wave":"wave9-econ-batches-ABCD","step":"shards","status":"OK","ms":1318949,"detail":{"sources":"502","rowsIn":10905759,"rowsOut":10905759,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T19:02:06.021Z","wave":"wave9-econ-batches-ABCD","step":"verify","status":"OK","ms":306453,"detail":{"line":"index: 502 sources, 1846 shards, 10905759 rows","ok":true}}
+{"ts":"2026-12-20T19:02:14.951Z","wave":"wave9-econ-batches-ABCD","step":"index","status":"OK","ms":8929,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T19:08:10.399Z","wave":"wave9-econ-batches-ABCD","step":"dups","status":"OK","ms":355447,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T19:08:10.401Z","wave":"wave9-econ-batches-ABCD","step":"done","status":"OK","ms":2362155,"detail":{"added":142,"rejected":0}}
+{"ts":"2026-12-20T19:49:19.914Z","wave":"wave10-combined-health-econ-justice-biz","step":"lock","status":"OK","ms":4,"detail":{"pid":26720}}
+{"ts":"2026-12-20T19:49:19.972Z","wave":"wave10-combined-health-econ-justice-biz","step":"select","status":"OK","ms":0,"detail":{"candidates":133}}
+{"ts":"2026-12-20T19:49:24.805Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":3844,"detail":{"file":"geo_indicators_civic_acs5_place_race_2010.json"}}
+{"ts":"2026-12-20T19:49:28.730Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2293,"detail":{"file":"geo_indicators_civic_acs5_place_race_2011.json"}}
+{"ts":"2026-12-20T19:49:33.539Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":4098,"detail":{"file":"geo_indicators_civic_acs5_place_race_2012.json"}}
+{"ts":"2026-12-20T19:49:40.046Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":4658,"detail":{"file":"geo_indicators_civic_acs5_place_race_2013.json"}}
+{"ts":"2026-12-20T19:49:44.664Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":3046,"detail":{"file":"geo_indicators_civic_acs5_place_race_2014.json"}}
+{"ts":"2026-12-20T19:49:47.854Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2638,"detail":{"file":"geo_indicators_civic_acs5_race_2010.json"}}
+{"ts":"2026-12-20T19:49:52.129Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":3343,"detail":{"file":"geo_indicators_civic_acs5_race_2011.json"}}
+{"ts":"2026-12-20T19:49:55.246Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2513,"detail":{"file":"geo_indicators_civic_acs5_race_2012.json"}}
+{"ts":"2026-12-20T19:49:59.571Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":3746,"detail":{"file":"geo_indicators_civic_acs5_race_2013.json"}}
+{"ts":"2026-12-20T19:50:02.786Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2580,"detail":{"file":"geo_indicators_civic_acs5_race_2014.json"}}
+{"ts":"2026-12-20T19:50:06.603Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2811,"detail":{"file":"geo_indicators_civic_acs5_zcta_race_2011.json"}}
+{"ts":"2026-12-20T19:50:10.660Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2814,"detail":{"file":"geo_indicators_civic_acs5_zcta_race_2012.json"}}
+{"ts":"2026-12-20T19:50:14.615Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2886,"detail":{"file":"geo_indicators_civic_acs5_zcta_race_2013.json"}}
+{"ts":"2026-12-20T19:50:18.341Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2634,"detail":{"file":"geo_indicators_civic_acs5_zcta_race_2014.json"}}
+{"ts":"2026-12-20T19:50:20.862Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2116,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_place_2009_suppressed.json"}}
+{"ts":"2026-12-20T19:50:23.148Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1773,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_place_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:50:25.799Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2018,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_place_2015_2024_suppressed.json"}}
+{"ts":"2026-12-20T19:50:28.169Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1772,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_tract_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:50:31.662Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2536,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_tract_2015_2019_suppressed.json"}}
+{"ts":"2026-12-20T19:50:34.091Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1963,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_tract_2020_2024_suppressed.json"}}
+{"ts":"2026-12-20T19:50:36.445Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1981,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_place_2009_suppressed.json"}}
+{"ts":"2026-12-20T19:50:38.845Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1859,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_place_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:50:41.621Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2087,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_place_2015_2024_suppressed.json"}}
+{"ts":"2026-12-20T19:50:44.102Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1873,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_tract_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:50:46.664Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2018,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_tract_2015_2019_suppressed.json"}}
+{"ts":"2026-12-20T19:50:49.249Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1972,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_tract_2020_2024_suppressed.json"}}
+{"ts":"2026-12-20T19:50:51.272Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1617,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2009_suppressed.json"}}
+{"ts":"2026-12-20T19:50:54.712Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2928,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:50:56.680Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1622,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2015.json"}}
+{"ts":"2026-12-20T19:50:58.628Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1626,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2016.json"}}
+{"ts":"2026-12-20T19:51:00.581Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1585,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2017.json"}}
+{"ts":"2026-12-20T19:51:02.486Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1559,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2018.json"}}
+{"ts":"2026-12-20T19:51:04.411Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1607,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2019.json"}}
+{"ts":"2026-12-20T19:51:06.393Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1663,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2020.json"}}
+{"ts":"2026-12-20T19:51:08.583Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1817,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2021.json"}}
+{"ts":"2026-12-20T19:51:10.686Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1695,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2022.json"}}
+{"ts":"2026-12-20T19:51:13.000Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1939,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2023.json"}}
+{"ts":"2026-12-20T19:51:15.420Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1937,"detail":{"file":"geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2024.json"}}
+{"ts":"2026-12-20T19:51:18.580Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2421,"detail":{"file":"geo_indicators_economics_acs5_labor_tract_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:51:21.639Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2219,"detail":{"file":"geo_indicators_economics_acs5_labor_tract_2015_2019_suppressed.json"}}
+{"ts":"2026-12-20T19:51:24.590Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2162,"detail":{"file":"geo_indicators_economics_acs5_labor_tract_2020_2024_suppressed.json"}}
+{"ts":"2026-12-20T19:51:26.607Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1656,"detail":{"file":"geo_indicators_economics_acs5_poverty_place_2009_suppressed.json"}}
+{"ts":"2026-12-20T19:51:28.952Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1898,"detail":{"file":"geo_indicators_economics_acs5_poverty_place_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:51:31.421Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1859,"detail":{"file":"geo_indicators_economics_acs5_poverty_place_2015_2024_suppressed.json"}}
+{"ts":"2026-12-20T19:51:33.598Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1739,"detail":{"file":"geo_indicators_economics_acs5_poverty_tract_2010_2014_suppressed.json"}}
+{"ts":"2026-12-20T19:51:35.865Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1769,"detail":{"file":"geo_indicators_economics_acs5_poverty_tract_2015_2019_suppressed.json"}}
+{"ts":"2026-12-20T19:51:38.597Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2223,"detail":{"file":"geo_indicators_economics_acs5_poverty_tract_2020_2024_suppressed.json"}}
+{"ts":"2026-12-20T19:51:41.573Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2403,"detail":{"file":"geo_indicators_economics_business_revenue_allfirms.json"}}
+{"ts":"2026-12-20T19:51:45.424Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":3000,"detail":{"file":"geo_indicators_health_acs5_place_2015.json"}}
+{"ts":"2026-12-20T19:51:48.196Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2243,"detail":{"file":"geo_indicators_health_acs5_place_2016.json"}}
+{"ts":"2026-12-20T19:51:51.123Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2262,"detail":{"file":"geo_indicators_health_acs5_place_2017.json"}}
+{"ts":"2026-12-20T19:51:53.753Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2123,"detail":{"file":"geo_indicators_health_acs5_place_2018.json"}}
+{"ts":"2026-12-20T19:51:56.487Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2194,"detail":{"file":"geo_indicators_health_acs5_place_2019.json"}}
+{"ts":"2026-12-20T19:51:59.170Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2200,"detail":{"file":"geo_indicators_health_acs5_place_2020.json"}}
+{"ts":"2026-12-20T19:52:01.526Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1869,"detail":{"file":"geo_indicators_health_acs5_place_2021.json"}}
+{"ts":"2026-12-20T19:52:03.999Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2014,"detail":{"file":"geo_indicators_health_acs5_place_2022.json"}}
+{"ts":"2026-12-20T19:52:07.134Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2646,"detail":{"file":"geo_indicators_health_acs5_place_2023.json"}}
+{"ts":"2026-12-20T19:52:09.931Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2262,"detail":{"file":"geo_indicators_health_acs5_place_2024.json"}}
+{"ts":"2026-12-20T19:52:12.262Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1840,"detail":{"file":"geo_indicators_health_acs5_tract_2015.json"}}
+{"ts":"2026-12-20T19:52:14.983Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2144,"detail":{"file":"geo_indicators_health_acs5_tract_2016.json"}}
+{"ts":"2026-12-20T19:52:17.544Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1971,"detail":{"file":"geo_indicators_health_acs5_tract_2017.json"}}
+{"ts":"2026-12-20T19:52:19.857Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1826,"detail":{"file":"geo_indicators_health_acs5_tract_2018.json"}}
+{"ts":"2026-12-20T19:52:22.009Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1646,"detail":{"file":"geo_indicators_health_acs5_tract_2019.json"}}
+{"ts":"2026-12-20T19:52:24.009Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1526,"detail":{"file":"geo_indicators_health_acs5_tract_2020.json"}}
+{"ts":"2026-12-20T19:52:25.923Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1478,"detail":{"file":"geo_indicators_health_acs5_tract_2021.json"}}
+{"ts":"2026-12-20T19:52:28.169Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1861,"detail":{"file":"geo_indicators_health_acs5_tract_2022.json"}}
+{"ts":"2026-12-20T19:52:30.404Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1610,"detail":{"file":"geo_indicators_health_acs5_tract_2023.json"}}
+{"ts":"2026-12-20T19:52:32.414Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1525,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2015.json"}}
+{"ts":"2026-12-20T19:52:34.047Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1299,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2016.json"}}
+{"ts":"2026-12-20T19:52:35.555Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1119,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2017.json"}}
+{"ts":"2026-12-20T19:52:37.092Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1191,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2018.json"}}
+{"ts":"2026-12-20T19:52:39.221Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1673,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2020.json"}}
+{"ts":"2026-12-20T19:52:41.472Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1754,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2021.json"}}
+{"ts":"2026-12-20T19:52:43.870Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1917,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2022.json"}}
+{"ts":"2026-12-20T19:52:45.740Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1364,"detail":{"file":"geo_indicators_infrastructure_acs5_place_2023.json"}}
+{"ts":"2026-12-20T19:52:47.724Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1564,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2015.json"}}
+{"ts":"2026-12-20T19:52:50.077Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1780,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2016.json"}}
+{"ts":"2026-12-20T19:52:52.591Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1860,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2017.json"}}
+{"ts":"2026-12-20T19:52:55.258Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2109,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2018.json"}}
+{"ts":"2026-12-20T19:52:58.555Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2320,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2019.json"}}
+{"ts":"2026-12-20T19:53:01.768Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2699,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2020.json"}}
+{"ts":"2026-12-20T19:53:04.976Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2317,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2021.json"}}
+{"ts":"2026-12-20T19:53:08.158Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2417,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2022.json"}}
+{"ts":"2026-12-20T19:53:11.692Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2582,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_2023.json"}}
+{"ts":"2026-12-20T19:53:14.639Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2280,"detail":{"file":"geo_indicators_social_services_acs5_place_2015.json"}}
+{"ts":"2026-12-20T19:53:17.869Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2704,"detail":{"file":"geo_indicators_social_services_acs5_place_2016.json"}}
+{"ts":"2026-12-20T19:53:20.351Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2047,"detail":{"file":"geo_indicators_social_services_acs5_place_2017.json"}}
+{"ts":"2026-12-20T19:53:22.703Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1978,"detail":{"file":"geo_indicators_social_services_acs5_place_2018.json"}}
+{"ts":"2026-12-20T19:53:24.725Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1663,"detail":{"file":"geo_indicators_social_services_acs5_place_2019.json"}}
+{"ts":"2026-12-20T19:53:26.818Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1717,"detail":{"file":"geo_indicators_social_services_acs5_place_2020.json"}}
+{"ts":"2026-12-20T19:53:29.044Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1879,"detail":{"file":"geo_indicators_social_services_acs5_place_2021.json"}}
+{"ts":"2026-12-20T19:53:31.095Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1713,"detail":{"file":"geo_indicators_social_services_acs5_place_2022.json"}}
+{"ts":"2026-12-20T19:53:32.655Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1237,"detail":{"file":"geo_indicators_social_services_acs5_place_2023.json"}}
+{"ts":"2026-12-20T19:53:34.946Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1877,"detail":{"file":"geo_indicators_social_services_acs5_place_2024.json"}}
+{"ts":"2026-12-20T19:53:37.893Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2393,"detail":{"file":"geo_indicators_social_services_acs5_tract_2015.json"}}
+{"ts":"2026-12-20T19:53:40.498Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2067,"detail":{"file":"geo_indicators_social_services_acs5_tract_2016.json"}}
+{"ts":"2026-12-20T19:53:42.849Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1871,"detail":{"file":"geo_indicators_social_services_acs5_tract_2017.json"}}
+{"ts":"2026-12-20T19:53:45.085Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1737,"detail":{"file":"geo_indicators_social_services_acs5_tract_2018.json"}}
+{"ts":"2026-12-20T19:53:47.681Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2046,"detail":{"file":"geo_indicators_social_services_acs5_tract_2019.json"}}
+{"ts":"2026-12-20T19:53:50.581Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2336,"detail":{"file":"geo_indicators_social_services_acs5_tract_2020.json"}}
+{"ts":"2026-12-20T19:53:53.446Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2119,"detail":{"file":"geo_indicators_social_services_acs5_tract_2021.json"}}
+{"ts":"2026-12-20T19:53:55.213Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1409,"detail":{"file":"geo_indicators_social_services_acs5_tract_2022.json"}}
+{"ts":"2026-12-20T19:53:56.677Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1091,"detail":{"file":"geo_indicators_social_services_acs5_tract_2023.json"}}
+{"ts":"2026-12-20T19:53:58.629Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1665,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2010.json"}}
+{"ts":"2026-12-20T19:54:00.512Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1541,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2011.json"}}
+{"ts":"2026-12-20T19:54:02.354Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1513,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2012.json"}}
+{"ts":"2026-12-20T19:54:04.264Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1485,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2013.json"}}
+{"ts":"2026-12-20T19:54:06.913Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2230,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2014.json"}}
+{"ts":"2026-12-20T19:54:10.190Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2679,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2015.json"}}
+{"ts":"2026-12-20T19:54:13.104Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2197,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2016.json"}}
+{"ts":"2026-12-20T19:54:16.371Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2654,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2017.json"}}
+{"ts":"2026-12-20T19:54:18.427Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1537,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2010_2018_suppressed_2018.json"}}
+{"ts":"2026-12-20T19:54:20.263Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1412,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2019_2024_suppressed_2019.json"}}
+{"ts":"2026-12-20T19:54:22.182Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1529,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2019_2024_suppressed_2020.json"}}
+{"ts":"2026-12-20T19:54:23.758Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1276,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2019_2024_suppressed_2021.json"}}
+{"ts":"2026-12-20T19:54:25.755Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1631,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2019_2024_suppressed_2022.json"}}
+{"ts":"2026-12-20T19:54:27.579Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1487,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2019_2024_suppressed_2023.json"}}
+{"ts":"2026-12-20T19:54:29.355Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1400,"detail":{"file":"geo_indicators_workforce_acs5_occupation_place_2019_2024_suppressed_2024.json"}}
+{"ts":"2026-12-20T19:54:31.155Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1459,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2010_2014_suppressed_2010.json"}}
+{"ts":"2026-12-20T19:54:33.103Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1579,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2010_2014_suppressed_2011.json"}}
+{"ts":"2026-12-20T19:54:34.889Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1458,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2010_2014_suppressed_2012.json"}}
+{"ts":"2026-12-20T19:54:36.764Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1515,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2010_2014_suppressed_2013.json"}}
+{"ts":"2026-12-20T19:54:38.861Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1665,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2010_2014_suppressed_2014.json"}}
+{"ts":"2026-12-20T19:54:41.047Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1765,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2015_2019_suppressed_2015.json"}}
+{"ts":"2026-12-20T19:54:43.460Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1986,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2015_2019_suppressed_2016.json"}}
+{"ts":"2026-12-20T19:54:45.932Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1912,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2015_2019_suppressed_2017.json"}}
+{"ts":"2026-12-20T19:54:48.323Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1888,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2015_2019_suppressed_2018.json"}}
+{"ts":"2026-12-20T19:54:50.998Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2155,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2015_2019_suppressed_2019.json"}}
+{"ts":"2026-12-20T19:54:53.438Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2009,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2020_2024_suppressed_2020.json"}}
+{"ts":"2026-12-20T19:54:55.523Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1462,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2020_2024_suppressed_2021.json"}}
+{"ts":"2026-12-20T19:54:57.367Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1479,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2020_2024_suppressed_2022.json"}}
+{"ts":"2026-12-20T19:55:00.285Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":2127,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2020_2024_suppressed_2023.json"}}
+{"ts":"2026-12-20T19:55:02.503Z","wave":"wave10-combined-health-econ-justice-biz","step":"lint","status":"OK","ms":1664,"detail":{"file":"geo_indicators_workforce_acs5_occupation_tract_2020_2024_suppressed_2024.json"}}
+{"ts":"2026-12-20T19:55:39.731Z","wave":"wave10-combined-health-econ-justice-biz","step":"validate","status":"OK","ms":37227,"detail":{"files":133}}
+{"ts":"2026-12-20T19:55:57.030Z","wave":"wave10-combined-health-econ-justice-biz","step":"register","status":"OK","ms":17290,"detail":{"added":133,"rejected":0,"manifests":3}}
+{"ts":"2026-12-20T19:55:57.401Z","wave":"wave10-combined-health-econ-justice-biz","step":"preflight","status":"OK","ms":0,"detail":{"checked":633}}
+{"ts":"2026-12-20T20:11:45.244Z","wave":"wave10-combined-health-econ-justice-biz","step":"shards","status":"OK","ms":947840,"detail":{"sources":"633","rowsIn":12377515,"rowsOut":12377387,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T20:13:16.331Z","wave":"wave10-combined-health-econ-justice-biz","step":"verify","status":"FAIL","ms":91086,"detail":{"tail":"FAIL source row without usable geography: geo_indicators_economics_business_revenue_allfirms.json | FAIL source row without usable geography: geo_indicators_economics_business_revenue_allfirms.json | FAIL source row without usable geography: geo_indicators_economics_business_revenue_allfirms.json | FAIL source row without usable geography: geo_indicators_economics_business_revenue_allfirms.json | "}}
+{"ts":"2026-12-20T20:13:16.331Z","wave":"wave10-combined-health-econ-justice-biz","step":"done","status":"FAIL","ms":1436421,"detail":{"added":133,"rejected":0}}
+{"ts":"2026-12-20T20:13:52.931Z","wave":"wave11-rebuild-bizrev-fix","step":"lock","status":"OK","ms":3,"detail":{"pid":20660}}
+{"ts":"2026-12-20T20:13:53.048Z","wave":"wave11-rebuild-bizrev-fix","step":"preflight","status":"OK","ms":0,"detail":{"checked":633}}
+{"ts":"2026-12-20T20:23:55.216Z","wave":"wave11-rebuild-bizrev-fix","step":"shards","status":"OK","ms":602167,"detail":{"sources":"633","rowsIn":12377387,"rowsOut":12377387,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T20:24:50.853Z","wave":"wave11-rebuild-bizrev-fix","step":"verify","status":"FAIL","ms":55636,"detail":{"tail":"index: 633 sources, 1846 shards, 12377387 rows | FAIL shards are STALE: geo_indicators_civic_acs5_place_race_2010.json changed since the shard build (2026-12-20T20:23:46.722Z); rebuild | 1 problem(s)"}}
+{"ts":"2026-12-20T20:24:50.855Z","wave":"wave11-rebuild-bizrev-fix","step":"done","status":"FAIL","ms":657927,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-20T20:25:11.075Z","wave":"wave12-justice-fbi-county-inland","step":"lock","status":"OK","ms":5,"detail":{"pid":27376}}
+{"ts":"2026-12-20T20:25:11.089Z","wave":"wave12-justice-fbi-county-inland","step":"select","status":"OK","ms":0,"detail":{"candidates":3}}
+{"ts":"2026-12-20T20:25:13.559Z","wave":"wave12-justice-fbi-county-inland","step":"lint","status":"OK","ms":2140,"detail":{"file":"geo_indicators_criminal_justice_fbi_cde_hate_crime_county_2025.json"}}
+{"ts":"2026-12-20T20:25:17.237Z","wave":"wave12-justice-fbi-county-inland","step":"lint","status":"OK","ms":2820,"detail":{"file":"geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"}}
+{"ts":"2026-12-20T20:25:19.725Z","wave":"wave12-justice-fbi-county-inland","step":"lint","status":"OK","ms":2088,"detail":{"file":"geo_indicators_criminal_justice_fbi_cde_shr_county_2025.json"}}
+{"ts":"2026-12-20T20:25:21.834Z","wave":"wave12-justice-fbi-county-inland","step":"validate","status":"OK","ms":2108,"detail":{"files":3}}
+{"ts":"2026-12-20T20:25:22.448Z","wave":"wave12-justice-fbi-county-inland","step":"register","status":"OK","ms":607,"detail":{"added":3,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T20:25:22.844Z","wave":"wave12-justice-fbi-county-inland","step":"preflight","status":"OK","ms":0,"detail":{"checked":636}}
+{"ts":"2026-12-20T20:36:40.045Z","wave":"wave12-justice-fbi-county-inland","step":"shards","status":"OK","ms":677199,"detail":{"sources":"636","rowsIn":12422259,"rowsOut":12422259,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T20:37:08.796Z","wave":"wave12-justice-fbi-county-inland","step":"verify","status":"FAIL","ms":28750,"detail":{"tail":"FAIL shards are STALE: geo_indicators_civic_acs5_tract_race_2022.json changed since the shard build (2026-12-20T20:36:32.544Z); rebuild | FAIL shards are STALE: geo_indicators_civic_acs5_tract_race_2023.json changed since the shard build (2026-12-20T20:36:32.544Z); rebuild | FAIL shards are STALE: geo_indicators_civic_acs5_tract_race_2024.json changed since the shard build (2026-12-20T20:36:32.544"}}
+{"ts":"2026-12-20T20:37:08.796Z","wave":"wave12-justice-fbi-county-inland","step":"done","status":"FAIL","ms":717726,"detail":{"added":3,"rejected":0}}
+{"ts":"2026-12-20T20:38:32.409Z","wave":"wave13-justice-restore-batch7","step":"lock","status":"OK","ms":2,"detail":{"pid":25928}}
+{"ts":"2026-12-20T20:38:32.416Z","wave":"wave13-justice-restore-batch7","step":"select","status":"OK","ms":0,"detail":{"candidates":11}}
+{"ts":"2026-12-20T20:38:33.558Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":833,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2010.json"}}
+{"ts":"2026-12-20T20:38:34.669Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":828,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2011.json"}}
+{"ts":"2026-12-20T20:38:35.777Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":811,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2012.json"}}
+{"ts":"2026-12-20T20:38:36.899Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":822,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2013.json"}}
+{"ts":"2026-12-20T20:38:38.150Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":869,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2014.json"}}
+{"ts":"2026-12-20T20:38:39.291Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":853,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2015.json"}}
+{"ts":"2026-12-20T20:38:40.611Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":936,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2016.json"}}
+{"ts":"2026-12-20T20:38:41.730Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":821,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2017.json"}}
+{"ts":"2026-12-20T20:38:42.818Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":791,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2018.json"}}
+{"ts":"2026-12-20T20:38:43.925Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":815,"detail":{"file":"geo_indicators_civic_acs5_tract_race_2019.json"}}
+{"ts":"2026-12-20T20:38:45.035Z","wave":"wave13-justice-restore-batch7","step":"lint","status":"OK","ms":829,"detail":{"file":"geo_indicators_criminal_justice_census_gq_tract_2010.json"}}
+{"ts":"2026-12-20T20:38:47.904Z","wave":"wave13-justice-restore-batch7","step":"validate","status":"OK","ms":2869,"detail":{"files":11}}
+{"ts":"2026-12-20T20:38:49.372Z","wave":"wave13-justice-restore-batch7","step":"register","status":"OK","ms":1464,"detail":{"added":11,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T20:38:49.556Z","wave":"wave13-justice-restore-batch7","step":"preflight","status":"OK","ms":0,"detail":{"checked":647}}
+{"ts":"2026-12-20T20:49:18.172Z","wave":"wave13-justice-restore-batch7","step":"shards","status":"OK","ms":628616,"detail":{"sources":"647","rowsIn":12695707,"rowsOut":12695707,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T20:50:43.120Z","wave":"wave13-justice-restore-batch7","step":"verify","status":"OK","ms":84946,"detail":{"line":"index: 647 sources, 1846 shards, 12695707 rows","ok":true}}
+{"ts":"2026-12-20T20:50:45.060Z","wave":"wave13-justice-restore-batch7","step":"index","status":"OK","ms":1939,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T20:52:51.119Z","wave":"wave13-justice-restore-batch7","step":"dups","status":"FAIL","ms":126059,"detail":{"tail":" 7: 00007FF7BF2D7DED node::AsyncResource::CallbackScope::CallbackScope+2124541\r |  8: 00007FF7BD9DC030 X509_STORE_get_lookup_certs+44896\r |  9: 00007FF7BDA5FE19 v8::Unlocker::~Unlocker+9273\r | 10: 00007FF7BD5D3262 v8::CodeEvent::GetFunctionName+130210\r | 11: 000001F23D2F75FA"}}
+{"ts":"2026-12-20T20:52:51.120Z","wave":"wave13-justice-restore-batch7","step":"done","status":"FAIL","ms":858713,"detail":{"added":11,"rejected":0}}
+{"ts":"2026-12-20T21:30:16.269Z","wave":"wave14-jails","step":"lock","status":"OK","ms":2,"detail":{"pid":27208}}
+{"ts":"2026-12-20T21:30:16.408Z","wave":"wave14-jails","step":"preflight","status":"OK","ms":0,"detail":{"checked":647}}
+{"ts":"2026-12-20T21:30:17.365Z","wave":"wave-2026-12-20T21:30","step":"lock","status":"FAIL","ms":0,"detail":{"heldBy":{"pid":27208,"wave":"wave14-jails","since":"2026-12-20T21:30:16.268Z"}}}
+{"ts":"2026-12-20T21:30:33.408Z","wave":"wave14-jails","step":"lock","status":"OK","ms":2,"detail":{"pid":24888}}
+{"ts":"2026-12-20T21:30:33.411Z","wave":"wave14-jails","step":"select","status":"OK","ms":0,"detail":{"candidates":1}}
+{"ts":"2026-12-20T21:30:34.047Z","wave":"wave14-jails","step":"lint","status":"OK","ms":512,"detail":{"file":"geo_indicators_criminal_justice_icpsr_jails_2019_2023.json"}}
+{"ts":"2026-12-20T21:30:34.435Z","wave":"wave14-jails","step":"validate","status":"OK","ms":387,"detail":{"files":1}}
+{"ts":"2026-12-20T21:30:34.576Z","wave":"wave14-jails","step":"register","status":"OK","ms":139,"detail":{"added":1,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T21:30:34.741Z","wave":"wave14-jails","step":"preflight","status":"OK","ms":0,"detail":{"checked":648}}
+{"ts":"2026-12-20T21:37:40.235Z","wave":"wave14-jails","step":"shards","status":"OK","ms":425492,"detail":{"sources":"648","rowsIn":12702851,"rowsOut":12702851,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T21:39:18.293Z","wave":"wave14-jails","step":"verify","status":"OK","ms":98057,"detail":{"line":"index: 648 sources, 1846 shards, 12702851 rows","ok":true}}
+{"ts":"2026-12-20T21:39:20.512Z","wave":"wave14-jails","step":"index","status":"OK","ms":2218,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T21:42:57.476Z","wave":"wave14-jails","step":"dups","status":"OK","ms":216963,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T21:42:57.477Z","wave":"wave14-jails","step":"done","status":"OK","ms":744071,"detail":{"added":1,"rejected":0}}
+{"ts":"2026-12-20T22:06:29.791Z","wave":"wave15-housing-coded-medians","step":"lock","status":"OK","ms":1,"detail":{"pid":24224}}
+{"ts":"2026-12-20T22:06:29.917Z","wave":"wave15-housing-coded-medians","step":"preflight","status":"OK","ms":0,"detail":{"checked":648}}
+{"ts":"2026-12-20T22:13:40.769Z","wave":"wave15-housing-coded-medians","step":"shards","status":"OK","ms":430852,"detail":{"sources":"648","rowsIn":12702851,"rowsOut":12702851,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T22:15:24.675Z","wave":"wave15-housing-coded-medians","step":"verify","status":"OK","ms":103905,"detail":{"line":"index: 648 sources, 1846 shards, 12702851 rows","ok":true}}
+{"ts":"2026-12-20T22:15:26.639Z","wave":"wave15-housing-coded-medians","step":"index","status":"OK","ms":1963,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T22:18:47.212Z","wave":"wave15-housing-coded-medians","step":"dups","status":"OK","ms":200572,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T22:18:47.213Z","wave":"wave15-housing-coded-medians","step":"done","status":"OK","ms":737424,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-20T22:45:55.314Z","wave":"wave16-ccd-enrollment","step":"lock","status":"OK","ms":7,"detail":{"pid":15076}}
+{"ts":"2026-12-20T22:45:55.329Z","wave":"wave16-ccd-enrollment","step":"select","status":"OK","ms":0,"detail":{"candidates":5}}
+{"ts":"2026-12-20T22:45:56.595Z","wave":"wave16-ccd-enrollment","step":"lint","status":"OK","ms":911,"detail":{"file":"geo_indicators_education_ccd_enrollment_place_p1.json"}}
+{"ts":"2026-12-20T22:45:58.010Z","wave":"wave16-ccd-enrollment","step":"lint","status":"OK","ms":1121,"detail":{"file":"geo_indicators_education_ccd_enrollment_place_p2.json"}}
+{"ts":"2026-12-20T22:45:59.038Z","wave":"wave16-ccd-enrollment","step":"lint","status":"OK","ms":817,"detail":{"file":"geo_indicators_education_ccd_enrollment_statecounty.json"}}
+{"ts":"2026-12-20T22:46:00.077Z","wave":"wave16-ccd-enrollment","step":"lint","status":"OK","ms":808,"detail":{"file":"geo_indicators_education_ccd_enrollment_zcta_p1.json"}}
+{"ts":"2026-12-20T22:46:01.241Z","wave":"wave16-ccd-enrollment","step":"lint","status":"OK","ms":882,"detail":{"file":"geo_indicators_education_ccd_enrollment_zcta_p2.json"}}
+{"ts":"2026-12-20T22:46:02.361Z","wave":"wave16-ccd-enrollment","step":"validate","status":"OK","ms":1119,"detail":{"files":5}}
+{"ts":"2026-12-20T22:46:02.879Z","wave":"wave16-ccd-enrollment","step":"register","status":"OK","ms":515,"detail":{"added":5,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T22:46:03.048Z","wave":"wave16-ccd-enrollment","step":"preflight","status":"OK","ms":0,"detail":{"checked":653}}
+{"ts":"2026-12-20T22:55:36.299Z","wave":"wave16-ccd-enrollment","step":"shards","status":"OK","ms":573249,"detail":{"sources":"653","rowsIn":12853091,"rowsOut":12853091,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T22:57:34.622Z","wave":"wave16-ccd-enrollment","step":"verify","status":"OK","ms":118323,"detail":{"line":"index: 653 sources, 1846 shards, 12853091 rows","ok":true}}
+{"ts":"2026-12-20T22:57:37.126Z","wave":"wave16-ccd-enrollment","step":"index","status":"OK","ms":2503,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T23:03:12.160Z","wave":"wave16-ccd-enrollment","step":"dups","status":"OK","ms":335032,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T23:03:12.161Z","wave":"wave16-ccd-enrollment","step":"done","status":"OK","ms":1036854,"detail":{"added":5,"rejected":0}}
+{"ts":"2026-12-20T23:03:54.859Z","wave":"wave17-health-social-suppressed","step":"lock","status":"OK","ms":2,"detail":{"pid":23908}}
+{"ts":"2026-12-20T23:03:54.863Z","wave":"wave17-health-social-suppressed","step":"select","status":"OK","ms":0,"detail":{"candidates":4}}
+{"ts":"2026-12-20T23:03:56.451Z","wave":"wave17-health-social-suppressed","step":"lint","status":"OK","ms":1398,"detail":{"file":"geo_indicators_health_acs5_place_suppressed_2015_2024.json"}}
+{"ts":"2026-12-20T23:03:57.705Z","wave":"wave17-health-social-suppressed","step":"lint","status":"OK","ms":900,"detail":{"file":"geo_indicators_health_acs5_tract_suppressed_2015_2024.json"}}
+{"ts":"2026-12-20T23:03:58.772Z","wave":"wave17-health-social-suppressed","step":"lint","status":"OK","ms":820,"detail":{"file":"geo_indicators_social_services_acs5_place_suppressed_2015_2024.json"}}
+{"ts":"2026-12-20T23:03:59.817Z","wave":"wave17-health-social-suppressed","step":"lint","status":"OK","ms":799,"detail":{"file":"geo_indicators_social_services_acs5_tract_suppressed_2015_2024.json"}}
+{"ts":"2026-12-20T23:04:00.979Z","wave":"wave17-health-social-suppressed","step":"validate","status":"OK","ms":1161,"detail":{"files":4}}
+{"ts":"2026-12-20T23:04:01.706Z","wave":"wave17-health-social-suppressed","step":"register","status":"OK","ms":722,"detail":{"added":4,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T23:04:01.990Z","wave":"wave17-health-social-suppressed","step":"preflight","status":"OK","ms":0,"detail":{"checked":657}}
+{"ts":"2026-12-20T23:12:11.211Z","wave":"wave17-health-social-suppressed","step":"shards","status":"OK","ms":489219,"detail":{"sources":"657","rowsIn":12917714,"rowsOut":12917714,"shards":"county=93 place=593 state=1 tract=572 zcta=587"}}
+{"ts":"2026-12-20T23:13:37.564Z","wave":"wave17-health-social-suppressed","step":"verify","status":"OK","ms":86352,"detail":{"line":"index: 657 sources, 1846 shards, 12917714 rows","ok":true}}
+{"ts":"2026-12-20T23:13:39.715Z","wave":"wave17-health-social-suppressed","step":"index","status":"OK","ms":2150,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T23:17:05.512Z","wave":"wave17-health-social-suppressed","step":"dups","status":"OK","ms":205796,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T23:17:05.513Z","wave":"wave17-health-social-suppressed","step":"done","status":"OK","ms":790656,"detail":{"added":4,"rejected":0}}
+{"ts":"2026-12-20T23:35:43.743Z","wave":"wave18-housing-batch3","step":"lock","status":"OK","ms":4,"detail":{"pid":4280}}
+{"ts":"2026-12-20T23:35:43.783Z","wave":"wave18-housing-batch3","step":"select","status":"OK","ms":0,"detail":{"candidates":18}}
+{"ts":"2026-12-20T23:35:45.498Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1364,"detail":{"file":"geo_indicators_demographics_acs5_place_2009.json"}}
+{"ts":"2026-12-20T23:35:47.038Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1130,"detail":{"file":"geo_indicators_demographics_acs5_place_2010.json"}}
+{"ts":"2026-12-20T23:35:48.577Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1213,"detail":{"file":"geo_indicators_demographics_acs5_place_2011.json"}}
+{"ts":"2026-12-20T23:35:50.090Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1166,"detail":{"file":"geo_indicators_demographics_acs5_place_2012.json"}}
+{"ts":"2026-12-20T23:35:51.623Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1204,"detail":{"file":"geo_indicators_demographics_acs5_place_2013.json"}}
+{"ts":"2026-12-20T23:35:52.793Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":898,"detail":{"file":"geo_indicators_demographics_acs5_tract_2009.json"}}
+{"ts":"2026-12-20T23:35:54.093Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1004,"detail":{"file":"geo_indicators_education_acs5_place_2009.json"}}
+{"ts":"2026-12-20T23:35:55.124Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":809,"detail":{"file":"geo_indicators_education_acs5_place_2010.json"}}
+{"ts":"2026-12-20T23:35:56.232Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":844,"detail":{"file":"geo_indicators_education_acs5_place_2011.json"}}
+{"ts":"2026-12-20T23:35:57.573Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1016,"detail":{"file":"geo_indicators_education_acs5_place_2012.json"}}
+{"ts":"2026-12-20T23:35:59.105Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1159,"detail":{"file":"geo_indicators_education_acs5_place_2013.json"}}
+{"ts":"2026-12-20T23:36:00.398Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1036,"detail":{"file":"geo_indicators_education_acs5_tract_2009.json"}}
+{"ts":"2026-12-20T23:36:01.583Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":927,"detail":{"file":"geo_indicators_housing_acs5_place_2009.json"}}
+{"ts":"2026-12-20T23:36:02.764Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":884,"detail":{"file":"geo_indicators_housing_acs5_place_2010.json"}}
+{"ts":"2026-12-20T23:36:03.896Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":880,"detail":{"file":"geo_indicators_housing_acs5_place_2011.json"}}
+{"ts":"2026-12-20T23:36:05.323Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1177,"detail":{"file":"geo_indicators_housing_acs5_place_2012.json"}}
+{"ts":"2026-12-20T23:36:07.361Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1539,"detail":{"file":"geo_indicators_housing_acs5_place_2013.json"}}
+{"ts":"2026-12-20T23:36:09.201Z","wave":"wave18-housing-batch3","step":"lint","status":"OK","ms":1467,"detail":{"file":"geo_indicators_housing_acs5_tract_2009.json"}}
+{"ts":"2026-12-20T23:36:15.680Z","wave":"wave18-housing-batch3","step":"validate","status":"OK","ms":6477,"detail":{"files":18}}
+{"ts":"2026-12-20T23:36:19.307Z","wave":"wave18-housing-batch3","step":"register","status":"OK","ms":3620,"detail":{"added":18,"rejected":0,"manifests":1}}
+{"ts":"2026-12-20T23:36:20.394Z","wave":"wave18-housing-batch3","step":"preflight","status":"OK","ms":0,"detail":{"checked":675}}
+{"ts":"2026-12-20T23:49:36.381Z","wave":"wave18-housing-batch3","step":"shards","status":"OK","ms":795984,"detail":{"sources":"675","rowsIn":13308576,"rowsOut":13308576,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-20T23:52:23.511Z","wave":"wave18-housing-batch3","step":"verify","status":"OK","ms":167129,"detail":{"line":"index: 675 sources, 1985 shards, 13308576 rows","ok":true}}
+{"ts":"2026-12-20T23:52:26.566Z","wave":"wave18-housing-batch3","step":"index","status":"OK","ms":3054,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-20T23:57:37.891Z","wave":"wave18-housing-batch3","step":"dups","status":"OK","ms":311324,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-20T23:57:37.892Z","wave":"wave18-housing-batch3","step":"done","status":"OK","ms":1314153,"detail":{"added":18,"rejected":0}}
+{"ts":"2026-12-21T01:11:39.454Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"lock","status":"OK","ms":3,"detail":{"pid":24312}}
+{"ts":"2026-12-21T01:11:39.462Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"select","status":"OK","ms":0,"detail":{"candidates":2}}
+{"ts":"2026-12-21T01:11:40.362Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"lint","status":"OK","ms":753,"detail":{"file":"geo_indicators_infrastructure_acs5_place_suppressed_2015_2024.json"}}
+{"ts":"2026-12-21T01:11:41.201Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"lint","status":"OK","ms":691,"detail":{"file":"geo_indicators_infrastructure_acs5_tract_suppressed_2015_2024.json"}}
+{"ts":"2026-12-21T01:11:41.682Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"validate","status":"OK","ms":479,"detail":{"files":2}}
+{"ts":"2026-12-21T01:11:41.824Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"register","status":"OK","ms":138,"detail":{"added":2,"rejected":0,"manifests":1}}
+{"ts":"2026-12-21T01:11:42.044Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"preflight","status":"OK","ms":0,"detail":{"checked":677}}
+{"ts":"2026-12-21T01:22:00.428Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"shards","status":"OK","ms":618383,"detail":{"sources":"677","rowsIn":13310552,"rowsOut":13310552,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T01:23:42.742Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"verify","status":"OK","ms":102313,"detail":{"line":"index: 677 sources, 1985 shards, 13310552 rows","ok":true}}
+{"ts":"2026-12-21T01:23:45.741Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"index","status":"OK","ms":2998,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-21T01:28:57.082Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"dups","status":"OK","ms":311338,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T01:28:57.083Z","wave":"wave19-housing-b4b5-infra-suppressed","step":"done","status":"OK","ms":1037631,"detail":{"added":2,"rejected":0}}
+{"ts":"2026-12-21T01:29:16.178Z","wave":"wave20-econ-unpublished","step":"lock","status":"OK","ms":3,"detail":{"pid":8160}}
+{"ts":"2026-12-21T01:29:16.187Z","wave":"wave20-econ-unpublished","step":"select","status":"OK","ms":0,"detail":{"candidates":13}}
+{"ts":"2026-12-21T01:29:17.047Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":697,"detail":{"file":"geo_indicators_economics_acs1_earnings_place_2005_2014_unpublished.json"}}
+{"ts":"2026-12-21T01:29:17.879Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":680,"detail":{"file":"geo_indicators_economics_acs1_earnings_place_2015_2024_unpublished.json"}}
+{"ts":"2026-12-21T01:29:18.760Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":735,"detail":{"file":"geo_indicators_economics_acs1_median_hh_income_place_2017_2017_unpublished.json"}}
+{"ts":"2026-12-21T01:29:19.703Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":773,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_place_2013_2014_unpublished.json"}}
+{"ts":"2026-12-21T01:29:20.549Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":701,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_place_2015_2024_unpublished.json"}}
+{"ts":"2026-12-21T01:29:21.402Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":707,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_tract_2013_2014_unpublished.json"}}
+{"ts":"2026-12-21T01:29:22.274Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":726,"detail":{"file":"geo_indicators_economics_acs5_child_poverty_tract_2015_2024_unpublished.json"}}
+{"ts":"2026-12-21T01:29:23.707Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":1249,"detail":{"file":"geo_indicators_economics_acs5_earnings_place_2009_2014_unpublished.json"}}
+{"ts":"2026-12-21T01:29:25.260Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":1203,"detail":{"file":"geo_indicators_economics_acs5_earnings_place_2015_2024_unpublished.json"}}
+{"ts":"2026-12-21T01:29:26.356Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":827,"detail":{"file":"geo_indicators_economics_acs5_earnings_tract_2010_2014_unpublished.json"}}
+{"ts":"2026-12-21T01:29:27.386Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":806,"detail":{"file":"geo_indicators_economics_acs5_earnings_tract_2015_2024_unpublished.json"}}
+{"ts":"2026-12-21T01:29:28.249Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":716,"detail":{"file":"geo_indicators_economics_acs5_zcta_retired_2015_2020.json"}}
+{"ts":"2026-12-21T01:29:29.074Z","wave":"wave20-econ-unpublished","step":"lint","status":"OK","ms":684,"detail":{"file":"geo_indicators_workforce_acs5_occupation_zcta_retired_2015_2020.json"}}
+{"ts":"2026-12-21T01:29:29.894Z","wave":"wave20-econ-unpublished","step":"validate","status":"OK","ms":819,"detail":{"files":13}}
+{"ts":"2026-12-21T01:29:30.260Z","wave":"wave20-econ-unpublished","step":"register","status":"OK","ms":362,"detail":{"added":13,"rejected":0,"manifests":1}}
+{"ts":"2026-12-21T01:29:30.495Z","wave":"wave20-econ-unpublished","step":"preflight","status":"OK","ms":0,"detail":{"checked":690}}
+{"ts":"2026-12-21T01:39:23.282Z","wave":"wave20-econ-unpublished","step":"shards","status":"OK","ms":592785,"detail":{"sources":"690","rowsIn":13348573,"rowsOut":13348573,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T01:41:03.293Z","wave":"wave20-econ-unpublished","step":"verify","status":"OK","ms":100011,"detail":{"line":"index: 690 sources, 1985 shards, 13348573 rows","ok":true}}
+{"ts":"2026-12-21T01:41:05.454Z","wave":"wave20-econ-unpublished","step":"index","status":"OK","ms":2159,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-21T01:45:21.976Z","wave":"wave20-econ-unpublished","step":"dups","status":"OK","ms":256522,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T01:45:21.977Z","wave":"wave20-econ-unpublished","step":"done","status":"OK","ms":965802,"detail":{"added":13,"rejected":0}}
+{"ts":"2026-12-21T01:52:35.047Z","wave":"wave21-econ-tract2009-housing-b4","step":"lock","status":"OK","ms":1,"detail":{"pid":5228}}
+{"ts":"2026-12-21T01:52:35.052Z","wave":"wave21-econ-tract2009-housing-b4","step":"select","status":"OK","ms":0,"detail":{"candidates":8}}
+{"ts":"2026-12-21T01:52:35.600Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":430,"detail":{"file":"geo_indicators_economics_acs5_earnings_tract_2009.json"}}
+{"ts":"2026-12-21T01:52:36.079Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":391,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_tract_2009.json"}}
+{"ts":"2026-12-21T01:52:36.549Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":375,"detail":{"file":"geo_indicators_economics_acs5_income_distribution_tract_2009_suppressed.json"}}
+{"ts":"2026-12-21T01:52:37.023Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":387,"detail":{"file":"geo_indicators_economics_acs5_median_family_income_tract_2009.json"}}
+{"ts":"2026-12-21T01:52:37.490Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":376,"detail":{"file":"geo_indicators_economics_acs5_median_hh_income_tract_2009.json"}}
+{"ts":"2026-12-21T01:52:37.969Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":386,"detail":{"file":"geo_indicators_economics_acs5_per_capita_income_tract_2009.json"}}
+{"ts":"2026-12-21T01:52:38.439Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":381,"detail":{"file":"geo_indicators_economics_acs5_poverty_tract_2009.json"}}
+{"ts":"2026-12-21T01:52:38.900Z","wave":"wave21-econ-tract2009-housing-b4","step":"lint","status":"OK","ms":374,"detail":{"file":"geo_indicators_economics_acs5_poverty_tract_2009_suppressed.json"}}
+{"ts":"2026-12-21T01:52:39.273Z","wave":"wave21-econ-tract2009-housing-b4","step":"validate","status":"OK","ms":372,"detail":{"files":8}}
+{"ts":"2026-12-21T01:52:39.418Z","wave":"wave21-econ-tract2009-housing-b4","step":"register","status":"OK","ms":142,"detail":{"added":8,"rejected":0,"manifests":1}}
+{"ts":"2026-12-21T01:52:39.537Z","wave":"wave21-econ-tract2009-housing-b4","step":"preflight","status":"OK","ms":0,"detail":{"checked":698}}
+{"ts":"2026-12-21T02:01:46.424Z","wave":"wave21-econ-tract2009-housing-b4","step":"shards","status":"OK","ms":546885,"detail":{"sources":"698","rowsIn":13384560,"rowsOut":13384560,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T02:03:34.269Z","wave":"wave21-econ-tract2009-housing-b4","step":"verify","status":"OK","ms":107844,"detail":{"line":"index: 698 sources, 1985 shards, 13384560 rows","ok":true}}
+{"ts":"2026-12-21T02:03:36.487Z","wave":"wave21-econ-tract2009-housing-b4","step":"index","status":"OK","ms":2218,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-21T02:08:01.410Z","wave":"wave21-econ-tract2009-housing-b4","step":"dups","status":"OK","ms":264921,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T02:08:01.410Z","wave":"wave21-econ-tract2009-housing-b4","step":"done","status":"OK","ms":926364,"detail":{"added":8,"rejected":0}}
+{"ts":"2026-12-21T02:22:59.974Z","wave":"wave22-crdc-batch5","step":"lock","status":"OK","ms":3,"detail":{"pid":928}}
+{"ts":"2026-12-21T02:22:59.985Z","wave":"wave22-crdc-batch5","step":"select","status":"OK","ms":0,"detail":{"candidates":17}}
+{"ts":"2026-12-21T02:23:01.778Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1457,"detail":{"file":"geo_indicators_education_crdc_discipline_county_2012.json"}}
+{"ts":"2026-12-21T02:23:02.936Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":876,"detail":{"file":"geo_indicators_education_crdc_discipline_county_2014.json"}}
+{"ts":"2026-12-21T02:23:03.909Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":751,"detail":{"file":"geo_indicators_education_crdc_discipline_county_2016.json"}}
+{"ts":"2026-12-21T02:23:05.130Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":918,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2012_p1.json"}}
+{"ts":"2026-12-21T02:23:06.337Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":918,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2012_p2.json"}}
+{"ts":"2026-12-21T02:23:07.843Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1002,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2014.json"}}
+{"ts":"2026-12-21T02:23:09.128Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":947,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2016.json"}}
+{"ts":"2026-12-21T02:23:10.799Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1330,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2018.json"}}
+{"ts":"2026-12-21T02:23:13.041Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1394,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2021.json"}}
+{"ts":"2026-12-21T02:23:14.637Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1225,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2022.json"}}
+{"ts":"2026-12-21T02:23:15.761Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":847,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2012_p1.json"}}
+{"ts":"2026-12-21T02:23:16.888Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":877,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2012_p2.json"}}
+{"ts":"2026-12-21T02:23:18.233Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":956,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2014.json"}}
+{"ts":"2026-12-21T02:23:19.597Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1015,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2016.json"}}
+{"ts":"2026-12-21T02:23:20.929Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":997,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2018.json"}}
+{"ts":"2026-12-21T02:23:22.582Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1294,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2021.json"}}
+{"ts":"2026-12-21T02:23:24.049Z","wave":"wave22-crdc-batch5","step":"lint","status":"OK","ms":1025,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2022.json"}}
+{"ts":"2026-12-21T02:23:29.085Z","wave":"wave22-crdc-batch5","step":"validate","status":"OK","ms":5035,"detail":{"files":17}}
+{"ts":"2026-12-21T02:23:32.999Z","wave":"wave22-crdc-batch5","step":"register","status":"OK","ms":3909,"detail":{"added":17,"rejected":0,"manifests":1}}
+{"ts":"2026-12-21T02:23:33.198Z","wave":"wave22-crdc-batch5","step":"preflight","status":"OK","ms":0,"detail":{"checked":715}}
+{"ts":"2026-12-21T02:34:03.069Z","wave":"wave22-crdc-batch5","step":"shards","status":"OK","ms":629870,"detail":{"sources":"715","rowsIn":14021488,"rowsOut":14021488,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T02:35:55.010Z","wave":"wave22-crdc-batch5","step":"verify","status":"OK","ms":111940,"detail":{"line":"index: 715 sources, 1985 shards, 14021488 rows","ok":true}}
+{"ts":"2026-12-21T02:35:56.721Z","wave":"wave22-crdc-batch5","step":"index","status":"OK","ms":1710,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-21T02:40:04.993Z","wave":"wave22-crdc-batch5","step":"dups","status":"OK","ms":248271,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T02:40:04.994Z","wave":"wave22-crdc-batch5","step":"done","status":"OK","ms":1025023,"detail":{"added":17,"rejected":0}}
+{"ts":"2026-12-21T02:50:25.594Z","wave":"wave23-f97-high-moe-rebuild","step":"lock","status":"OK","ms":1,"detail":{"pid":7376}}
+{"ts":"2026-12-21T02:50:26.025Z","wave":"wave23-f97-high-moe-rebuild","step":"preflight","status":"OK","ms":0,"detail":{"checked":715}}
+{"ts":"2026-12-21T02:57:24.028Z","wave":"wave23-f97-high-moe-rebuild","step":"shards","status":"OK","ms":418003,"detail":{"sources":"715","rowsIn":14021488,"rowsOut":14021488,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T02:58:49.996Z","wave":"wave23-f97-high-moe-rebuild","step":"verify","status":"OK","ms":85967,"detail":{"line":"index: 715 sources, 1985 shards, 14021488 rows","ok":true}}
+{"ts":"2026-12-21T02:58:51.710Z","wave":"wave23-f97-high-moe-rebuild","step":"index","status":"OK","ms":1714,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-21T03:02:16.635Z","wave":"wave23-f97-high-moe-rebuild","step":"dups","status":"OK","ms":204925,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T03:02:16.636Z","wave":"wave23-f97-high-moe-rebuild","step":"done","status":"OK","ms":711043,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-21T03:24:51.903Z","wave":"wave24-f98-negative-income","step":"lock","status":"OK","ms":1,"detail":{"pid":22156}}
+{"ts":"2026-12-21T03:24:52.346Z","wave":"wave24-f98-negative-income","step":"preflight","status":"OK","ms":0,"detail":{"checked":715}}
+{"ts":"2026-12-21T03:31:36.367Z","wave":"wave24-f98-negative-income","step":"shards","status":"OK","ms":404019,"detail":{"sources":"715","rowsIn":14021488,"rowsOut":14021488,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T03:33:03.660Z","wave":"wave24-f98-negative-income","step":"verify","status":"OK","ms":87292,"detail":{"line":"index: 715 sources, 1985 shards, 14021488 rows","ok":true}}
+{"ts":"2026-12-21T03:33:05.377Z","wave":"wave24-f98-negative-income","step":"index","status":"OK","ms":1717,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-21T03:36:28.540Z","wave":"wave24-f98-negative-income","step":"dups","status":"OK","ms":203162,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T03:36:28.541Z","wave":"wave24-f98-negative-income","step":"done","status":"OK","ms":696640,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-21T07:11:38.659Z","wave":"wave27-gate-noop","step":"lock","status":"OK","ms":7,"detail":{"pid":1064}}
+{"ts":"2026-12-21T07:11:39.263Z","wave":"wave27-gate-noop","step":"preflight","status":"OK","ms":0,"detail":{"checked":715}}
+{"ts":"2026-12-21T07:22:32.119Z","wave":"wave27-gate-noop","step":"shards","status":"OK","ms":652853,"detail":{"sources":"715","rowsIn":14021488,"rowsOut":14021488,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T07:24:23.850Z","wave":"wave27-gate-noop","step":"verify","status":"OK","ms":111729,"detail":{"line":"index: 715 sources, 1985 shards, 14021488 rows","ok":true}}
+{"ts":"2026-12-21T07:24:25.918Z","wave":"wave27-gate-noop","step":"index","status":"OK","ms":2068,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101667 bytes"}}
+{"ts":"2026-12-21T07:30:46.437Z","wave":"wave27-gate-noop","step":"dups","status":"OK","ms":380518,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T07:31:17.200Z","wave":"wave27-gate-noop","step":"catalog","status":"OK","ms":30762,"detail":{"line":"catalog: 1386 indicators, 14,680,464 rows (was 1386 indicators, 14,680,464 rows), 15 domains"}}
+{"ts":"2026-12-21T07:31:17.372Z","wave":"wave27-gate-noop","step":"home","status":"OK","ms":171,"detail":{"line":"build-home-stats: up to date (1265 / 14 / 1985 / 14680464)"}}
+{"ts":"2026-12-21T07:31:17.373Z","wave":"wave27-gate-noop","step":"done","status":"OK","ms":1178721,"detail":{"added":0,"rejected":0}}
+{"ts":"2026-12-21T08:03:37.588Z","wave":"wave28-crdc-2024-final","step":"lock","status":"OK","ms":1,"detail":{"pid":26060}}
+{"ts":"2026-12-21T08:03:37.592Z","wave":"wave28-crdc-2024-final","step":"select","status":"OK","ms":0,"detail":{"candidates":4}}
+{"ts":"2026-12-21T08:03:38.195Z","wave":"wave28-crdc-2024-final","step":"lint","status":"OK","ms":469,"detail":{"file":"geo_indicators_education_crdc_discipline_county_2024.json"}}
+{"ts":"2026-12-21T08:03:39.017Z","wave":"wave28-crdc-2024-final","step":"lint","status":"OK","ms":605,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2024.json"}}
+{"ts":"2026-12-21T08:03:39.726Z","wave":"wave28-crdc-2024-final","step":"lint","status":"OK","ms":550,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2024_p1.json"}}
+{"ts":"2026-12-21T08:03:40.423Z","wave":"wave28-crdc-2024-final","step":"lint","status":"OK","ms":513,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2024_p2.json"}}
+{"ts":"2026-12-21T08:03:41.237Z","wave":"wave28-crdc-2024-final","step":"validate","status":"FAIL","ms":814,"detail":{"tail":"RACE_BASIS_UNVERIFIEDwarn      90      90 |  | 1 violation key(s) exceed zero: |   LABEL_DOMAIN_SPLIT  education.oss_suspension: 2  'students without disabilities with exactly one out-of-school suspension' sits in education + economics (education.oss_suspension, oos_suspension_1): one measure, one domain |  | FAIL"}}
+{"ts":"2026-12-21T08:03:42.825Z","wave":"wave28-crdc-2024-final","step":"register","status":"SKIP","ms":0,"detail":{"added":0,"rejected":4}}
+{"ts":"2026-12-21T08:03:43.239Z","wave":"wave28-crdc-2024-final","step":"preflight","status":"OK","ms":0,"detail":{"checked":715}}
+{"ts":"2026-12-21T08:09:39.058Z","wave":"wave28b-crdc-2024-final","step":"lock","status":"OK","ms":1,"detail":{"pid":18684}}
+{"ts":"2026-12-21T08:09:39.064Z","wave":"wave28b-crdc-2024-final","step":"select","status":"OK","ms":0,"detail":{"candidates":4}}
+{"ts":"2026-12-21T08:09:39.665Z","wave":"wave28b-crdc-2024-final","step":"lint","status":"OK","ms":464,"detail":{"file":"geo_indicators_education_crdc_discipline_county_2024.json"}}
+{"ts":"2026-12-21T08:09:40.518Z","wave":"wave28b-crdc-2024-final","step":"lint","status":"OK","ms":629,"detail":{"file":"geo_indicators_education_crdc_discipline_place_2024.json"}}
+{"ts":"2026-12-21T08:09:41.176Z","wave":"wave28b-crdc-2024-final","step":"lint","status":"OK","ms":501,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2024_p1.json"}}
+{"ts":"2026-12-21T08:09:41.915Z","wave":"wave28b-crdc-2024-final","step":"lint","status":"OK","ms":581,"detail":{"file":"geo_indicators_education_crdc_discipline_zcta_2024_p2.json"}}
+{"ts":"2026-12-21T08:09:42.780Z","wave":"wave28b-crdc-2024-final","step":"validate","status":"OK","ms":864,"detail":{"files":4}}
+{"ts":"2026-12-21T08:09:43.175Z","wave":"wave28b-crdc-2024-final","step":"register","status":"OK","ms":393,"detail":{"added":4,"rejected":0,"manifests":1}}
+{"ts":"2026-12-21T08:09:43.627Z","wave":"wave28b-crdc-2024-final","step":"preflight","status":"OK","ms":0,"detail":{"checked":719}}
+{"ts":"2026-12-21T08:18:29.240Z","wave":"wave28b-crdc-2024-final","step":"shards","status":"OK","ms":525612,"detail":{"sources":"719","rowsIn":14137824,"rowsOut":14137824,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T08:19:06.514Z","wave":"wave28b-crdc-2024-final","step":"verify","status":"FAIL","ms":37273,"detail":{"tail":"FAIL shards are STALE: geo_indicators_education_crdc_discipline_county_2024.json changed since the shard build (2026-12-21T08:18:22.524Z); rebuild | FAIL shards are STALE: geo_indicators_education_crdc_discipline_place_2024.json changed since the shard build (2026-12-21T08:18:22.524Z); rebuild | FAIL shards are STALE: geo_indicators_education_crdc_discipline_zcta_2024_p1.json changed since the sha"}}
+{"ts":"2026-12-21T08:19:06.515Z","wave":"wave28b-crdc-2024-final","step":"done","status":"FAIL","ms":567459,"detail":{"added":4,"rejected":0}}
+{"ts":"2026-12-21T08:21:13.103Z","wave":"wave28c-rebuild","step":"lock","status":"OK","ms":2,"detail":{"pid":4784}}
+{"ts":"2026-12-21T08:21:13.232Z","wave":"wave28c-rebuild","step":"preflight","status":"OK","ms":0,"detail":{"checked":719}}
+{"ts":"2026-12-21T08:28:14.434Z","wave":"wave28c-rebuild","step":"shards","status":"OK","ms":421201,"detail":{"sources":"719","rowsIn":14137824,"rowsOut":14137824,"shards":"county=93 place=593 state=1 tract=711 zcta=587"}}
+{"ts":"2026-12-21T08:29:41.177Z","wave":"wave28c-rebuild","step":"verify","status":"OK","ms":86742,"detail":{"line":"index: 719 sources, 1985 shards, 14137824 rows","ok":true}}
+{"ts":"2026-12-21T08:29:42.883Z","wave":"wave28c-rebuild","step":"index","status":"OK","ms":1705,"detail":{"line":"indexed 81 of 81 files (0 always-fetched), 101635 bytes"}}
+{"ts":"2026-12-21T08:33:00.941Z","wave":"wave28c-rebuild","step":"dups","status":"OK","ms":198057,"detail":{"line":"OK: no new duplicate-fact clusters (372 total clusters, all within documented KNOWN_CONFLICTS baselines)."}}
+{"ts":"2026-12-21T08:33:15.846Z","wave":"wave28c-rebuild","step":"catalog","status":"OK","ms":14905,"detail":{"line":"catalog: 1386 indicators, 14,796,627 rows (was 1386 indicators, 14,680,464 rows), 15 domains"}}
+{"ts":"2026-12-21T08:33:15.969Z","wave":"wave28c-rebuild","step":"home","status":"OK","ms":122,"detail":{"line":"build-home-stats: up to date (1258 / 14 / 1985 / 14796627)"}}
+{"ts":"2026-12-21T08:33:15.970Z","wave":"wave28c-rebuild","step":"done","status":"OK","ms":722870,"detail":{"added":0,"rejected":0}}
