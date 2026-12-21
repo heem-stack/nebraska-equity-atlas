@@ -141,11 +141,16 @@ export function resolveGeoName(rawGeoId: string, geoType?: string): string {
   // touching any of the existing shape-based heuristics for the geo types that already worked.
   // Only one real CBSA exists in this dataset (Omaha-Council Bluffs, confirmed by scanning every
   // wired file's geo_type=='3' rows), so this is a fixed name for now, same as 'NE' below.
+  // an 11-digit Nebraska id with no geoType is a census tract (a county is 5 digits), so the title names the tract,
+  // not the county its first five digits would truncate to
+  if (!geoType && /^31\d{9}$/.test(rawGeoId)) return resolveTractName(rawGeoId);
   if (geoType === 'us' || geoType === 'national') return 'United States';
   if (geoType === 'cbsa') return 'Omaha-Council Bluffs, NE-IA Metro Area';
   if (rawGeoId === 'NE' || rawGeoId === '31') return 'Nebraska (Statewide)';
   // Normalize IPUMS long FIPS (>5 all-digit chars) to standard 5-char county FIPS
-  const geoId = rawGeoId.length > 5 && /^\d+$/.test(rawGeoId) ? rawGeoId.substring(0, 5) : rawGeoId;
+  // (only when those five digits really are a Nebraska county: an unrecognised 6-digit id such as 123456 must not
+  // be renamed "ZIP Code 12345")
+  const geoId = rawGeoId.length > 5 && /^\d+$/.test(rawGeoId) && COUNTY_NAMES[rawGeoId.substring(0, 5)] ? rawGeoId.substring(0, 5) : rawGeoId;
   const county = COUNTY_NAMES[geoId];
   if (county) return county;
   if (/^\d{5}$/.test(geoId)) return `ZIP Code ${geoId}, Nebraska`;

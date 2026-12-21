@@ -31,7 +31,7 @@ const RACE_CODE_TO_GROUP: Record<string, string> = {
   I: 'aian',   AIA: 'aian',   AIAN: 'aian',
   P: 'nhpi',   NHP: 'nhpi',   NHPI: 'nhpi',
   MUL: 'multiracial', TWO_PLUS: 'multiracial', M: 'multiracial',
-  ALL: 'all',  OTHER: 'other', UNKNOWN: 'other',
+  ALL: 'all',  OTHER: 'other',
   // geo_indicators_justice_canonical.json uses numeric codes '01'–'06'
   '01': 'black', '02': 'white', '03': 'hispanic',
   '04': 'asian', '05': 'aian',  '06': 'nhpi',
@@ -80,7 +80,7 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   'all races': 'all',
   'all': 'all',
   'some other race alone': 'other',
-  'unknown/not reported': 'other',
+  // 'unknown / not reported / not recorded' are NOT a race (data-standard s3): deliberately unmapped so they stay out of the 9 groups and out of Other
   // Long-form ACS/Census labels found in geo_indicators_health_allrace_county.json et al.
   'black or african american alone, not hispanic or latino': 'black',
   'white alone, not hispanic or latino': 'white',
@@ -148,7 +148,6 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   'non-hispanic two or more race groups': 'multiracial',
   'ne state avg': 'all',
   'native hawaiian or pacific islander, non-hispanic': 'nhpi',
-  'unknown': 'other',
   'black nh': 'black',
   'am. indian': 'aian',
   'asian or pacific islander': 'asian',
@@ -166,7 +165,6 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   'hispanic/latina/e/o only': 'hispanic',
   'non-hispanic and multiple race': 'multiracial',
   'hispanic, any race': 'hispanic',
-  'not recorded': 'other',
 
   // 2026-12-17: the sex-combined labels this file's own comment above used to defer -- confirmed
   // by scanning every raceth_label/race_label/race_group value in every wired public/data/*.json
@@ -199,6 +197,17 @@ const RACE_LABEL_TO_GROUP: Record<string, string> = {
   // treatment as 'all students'/'overall' above.
   'all races - female': 'all',
   'all races - male': 'all',
+
+  // 2026-12-19 (data-integrity standard, docs/data-standard.md section 3): the four remaining real
+  // spellings scripts/data-quality/validate.mjs found unresolved in wired files. Each is an
+  // unambiguous respelling, not a guess: 'Total less than 18' is KIDS COUNT's all-children baseline
+  // (52 rows, geo_indicators_education_kidscount.json); 'Minority' is HUD PSH's aggregate (27 rows,
+  // geo_indicators_housing_expanded.json) -- an aggregate of non-White groups, i.e. 'people_of_color',
+  // never a race; the two 'Other' spellings are residual categories (4 rows each).
+  'total less than 18': 'all',
+  'minority': 'people_of_color',
+  'middle eastern or north african': 'other',
+  'other (including multiple races, non-hispanic)': 'other',
 };
 
 export function mapRaceCode(raceCode: string, raceLabel?: string): string {

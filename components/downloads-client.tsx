@@ -1,10 +1,11 @@
 ﻿'use client'
 
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { getDomainLabel } from '@/lib/canonical/domains';
 import { normalizeRace } from '@/lib/canonical/race';
 import { resolveGeo, type GeoLevel } from '@/lib/canonical/geography';
 import { fetchData } from '@/lib/fetch-data';
+import { decodeShard, type GeoShard } from '@/lib/geo-shard';
+import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, isSuppressedRow, publishedValue } from '@/lib/data-guards';
 import { GlossaryTerm } from '@/components/glossary-term';
 
 type RawRow = {
@@ -31,14 +32,22 @@ type RawRow = {
   measure?: string | number;
 };
 
-type IndicatorMeta = { id: string; domain: string; rowCount: number; name?: string; description?: string; vintage?: string; source?: string; data_year?: number | string };
+type IndicatorMeta = { id: string; domain: string; rowCount: number; /** rows per geography level, newer (sharded) indicators only */ levels?: Record<string, number>; canonical_domain?: string; unit?: string; name?: string; description?: string; vintage?: string; source?: string; data_year?: number | string };
 
 type DownloadsMeta = {
   totalRows: number;
   totalIndicators: number;
+  /** site-wide indicator count: registry ids minus superseded and hidden (lib/data-guards.ts indicatorCount) */
+  indicatorHeadline?: number;
+  /** curated legacy series with no registry entry; listed, not counted in the headline */
+  legacyCount?: number;
+  /** registry series that exist only as school-level (institution) files; counted in the headline, downloadable */
+  downloadOnlyCount?: number;
   totalDomains: number;
   indicators: IndicatorMeta[];
   domainFiles: Record<string, string[]>;
+  /** number of geographies (shard files) per level, for per-geography size estimates */
+  shardGeos?: Record<string, number>;
 };
 
 type ExportRow = {
@@ -51,6 +60,10 @@ type ExportRow = {
   year: number;
   measure: string;
   unit: string;
+  /** true when the cell must not be used as an estimate (small universe, high margin of error, top/bottom-coded, not published ...). The raw value, when one exists, is kept for transparency. */
+  suppressed?: boolean;
+  /** Why a cell is suppressed; '' for published values. */
+  suppression_reason?: string;
 };
 
 // Race group definitions. Matching is delegated to lib/canonical/race.ts's normalizeRace(),
@@ -212,20 +225,9 @@ const GEO_FILTER_LABELS: Record<GeoFilterOption, { option: string; stat: string;
 const GEO_SUPPLEMENTAL_FILES: Partial<Record<GeoFilterOption, string[]>> = {
   city: ['/data/geo_indicators_city.json', '/data/geo_indicators_city_supplemental.json'],
   qct: ['/data/geo_indicators_tract.json'],
-  // Split into one file per year 2026-12-18 -- the combined file exceeded Cloudflare Pages' 25 MiB
-  // per-file limit and was silently failing every production deploy since this session's ZCTA backfill.
-  zip: [
-    '/data/geo_indicators_acs_allrace_zcta_2015.json',
-    '/data/geo_indicators_acs_allrace_zcta_2016.json',
-    '/data/geo_indicators_acs_allrace_zcta_2017.json',
-    '/data/geo_indicators_acs_allrace_zcta_2018.json',
-    '/data/geo_indicators_acs_allrace_zcta_2019.json',
-    '/data/geo_indicators_acs_allrace_zcta_2020.json',
-    '/data/geo_indicators_acs_allrace_zcta_2021.json',
-    '/data/geo_indicators_acs_allrace_zcta_2022.json',
-    '/data/geo_indicators_acs_allrace_zcta_2023.json',
-    '/data/geo_indicators_acs_allrace_zcta_2024.json',
-  ],
+  // ZIP / ZCTA data is served from the per-ZIP shards (see planShardLoad / fetchShardRows below), not from whole files: the ten
+  // geo_indicators_acs_allrace_zcta_<year>.json files that used to be listed here are empty after data-integrity's
+  // supersession fixes.
 };
 
 // DL-6: Approximate Nebraska county centroids [lng, lat] keyed by 5-digit FIPS
@@ -441,34 +443,98 @@ function mapRaw(raw: RawRow, domain: string): ExportRow {
     year: Number.isNaN(yr as number) ? 0 : (yr as number),
     measure: raw.measure != null ? String(raw.measure) : '',
     unit: inferUnit(raw),
+    suppressed: rawVal == null || Number.isNaN(rawVal as number) || isSuppressedRow(raw as never),
   };
 }
 
-// Overrides only for domains whose canonical title-cased label (from
-// lib/canonical/domains.ts's getDomainLabel()) isn't the label we want to show;
-// anything not listed here falls back to getDomainLabel() instead of the raw
-// slug, so a domain added to domains_meta.json later doesn't need a matching
-// entry added here too (this is how 'infrastructure' was found missing:
-// interpretability-audit found downloads_meta.json carries real 'infrastructure'
-// rows, but neither this map nor DOMAIN_ORDER below had an entry for it, so
-// those indicators' domain badge showed the raw slug and the domain had no
-// filter button at all).
-const DOMAIN_LABELS: Record<string, string> = {
-  workforce: 'Workforce Development',
-  zcta: 'ZCTA / ZIP',
-  environment: 'Environment',
-  child_family_welfare: 'Child & Family Welfare',
-};
+// Domains: tabs, badges and the exported domain column all use the 14 canonical slugs (lib/data-guards.ts); the catalog's
+// `domain` field stays the technical tag rows are matched on (`${row.domain}|${id}`), `canonical_domain` is what readers see.
+/** indicator rows rendered per page: the catalog (1,300+ entries) is filtered in memory but only one page is in the DOM */
+export const CATALOG_PAGE_SIZE = 50;
 
-// 'geographic' added for canonical_extended.json's 1 food-access-disparity row, newly wired
-// into downloads_meta.json -- same missing-entry pattern as the comment above describes for
-// 'infrastructure'. getDomainLabel() already has a label for it (lib/canonical/domains.ts's
-// EXTRA_CATALOG_ENTRIES), so no DOMAIN_LABELS entry is needed, only this one.
-const DOMAIN_ORDER = ['economics', 'education', 'health', 'housing', 'infrastructure', 'social_justice', 'social_services', 'criminal_justice', 'workforce', 'demographics', 'zcta', 'population', 'civic', 'environment', 'environmental_health', 'health_insurance', 'child_family_welfare', 'geographic', 'other'];
+function canonicalOf(i: { domain: string; canonical_domain?: string }): string {
+  return i.canonical_domain ?? canonicalDomain(i.domain);
+}
 
 function formatLabel(id: string): string {
   const part = id.includes('.') ? id.split('.').slice(1).join(' ') : id;
   return part.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+// ── Per-geography export from the sharded Census pipeline (public/data/geo_shards) ───────────────────
+// The 229 newer data files (housing, demographics, education, economics, workforce, justice/civic,
+// health/social services/infrastructure) are served as one small shard per geography instead of whole
+// files (see lib/geo-shard.ts). The export reads the shard(s) for the chosen geography level (state,
+// county, ZIP/ZCTA, census tract, city/place) and, with an id, exactly one geography.
+const GEO_FILTER_TO_SHARD_LEVEL: Partial<Record<GeoFilterOption, string>> = { state: 'state', county: 'county', zip: 'zcta', qct: 'tract', city: 'place' };
+// Above this many rows an in-browser export freezes the tab: ask the user to narrow it instead.
+export const MAX_SHARD_EXPORT_ROWS = 900_000;
+
+export function shardIdFor(level: string, geoId: string): string {
+  const raw = geoId.trim();
+  if (level === 'place') {
+    const norm = raw.replace(/[\s:]+/g, '_').toLowerCase();
+    return norm.startsWith('city_') ? norm : `city_${norm}`;
+  }
+  return raw;
+}
+
+type ShardPlan = { level: string; ids: string[]; rows: number; message?: string };
+
+export async function planShardLoad(geoFilter: GeoFilterOption, geoId: string, activeDomain: string): Promise<ShardPlan | null> {
+  const level = GEO_FILTER_TO_SHARD_LEVEL[geoFilter];
+  if (!level) return null;
+  const idx = await fetchData('/data/geo_shards/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const known: Record<string, { rows: number }> | undefined = idx?.levels?.[level];
+  if (!known) return null;
+  let ids: string[];
+  if (level === 'state') ids = ['31'];
+  else if (geoId.trim()) ids = [shardIdFor(level, geoId)].filter((id) => id in known);
+  else ids = Object.keys(known);
+  const rows = ids.reduce((n, id) => n + (known[id]?.rows ?? 0), 0);
+  if (geoId.trim() && ids.length === 0) return { level, ids, rows: 0, message: `No newer-pipeline data found for "${geoId}" at this geography level.` };
+  if (rows > MAX_SHARD_EXPORT_ROWS && activeDomain === 'all') {
+    return { level, ids, rows, message: `This selection is about ${rows.toLocaleString()} rows, too many for one in-browser download. Pick one domain or enter a single ${GEO_FILTER_LABELS[geoFilter].stat} (e.g. ${GEO_FILTER_LABELS[geoFilter].idPlaceholder || 'an id'}) and try again.` };
+  }
+  return { level, ids, rows };
+}
+
+async function fetchShardRows(level: string, ids: string[], onShard: (rows: RawRow[]) => void): Promise<void> {
+  let next = 0;
+  const worker = async () => {
+    while (next < ids.length) {
+      const id = ids[next++];
+      const shard = await fetchData(`/data/geo_shards/${level}/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? (r.json() as Promise<GeoShard>) : null)).catch(() => null);
+      if (shard) onShard(decodeShard(shard) as unknown as RawRow[]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(8, Math.max(1, ids.length)) }, worker));
+}
+
+export function mapShardRow(raw: RawRow, domain: string): ExportRow {
+  const id = raw.indicator_id ?? '';
+  const unit = (raw as { unit?: string }).unit ?? '';
+  const num = typeof raw.value === 'number' && Number.isFinite(raw.value) ? raw.value : null;
+  const flagged = isSuppressedRow(raw as never);
+  // the page rule (CV > 0.40, zero share with a wide margin) also applies to a cell the producer did not flag
+  const unreliable = !flagged && num != null && publishedValue(raw as never, unit) == null;
+  const suppressed = num == null || flagged || unreliable;
+  const yr = typeof raw.year === 'string' ? parseInt(raw.year, 10) : (raw.year ?? 0);
+  const label = (raw as { raceth_label?: string }).raceth_label ?? raw.race_group ?? '';
+  const reason = (raw as { suppression_reason?: string }).suppression_reason;
+  return {
+    indicator_id: id,
+    indicator_name: raw.indicator ?? formatLabel(id),
+    domain,
+    geography_id: String(raw.geography_id ?? ''),
+    race_group: label,
+    value: num, // the raw value is kept when the source has one; `suppressed` says whether it may be used
+    year: Number.isNaN(yr as number) ? 0 : (yr as number),
+    measure: raw.measure != null ? String(raw.measure) : '',
+    unit,
+    suppressed,
+    suppression_reason: suppressed ? (reason ?? (unreliable ? 'unreliable_estimate' : 'suppressed')) : '',
+  };
 }
 
 function triggerDownload(blob: Blob, filename: string) {
@@ -631,15 +697,22 @@ export default function DownloadsClient() {
 
   const domains = useMemo(() => {
     if (!meta) return [];
-    const d = new Set(meta.indicators.map((i) => i.domain));
-    return DOMAIN_ORDER.filter((dom) => d.has(dom));
+    // one list for the whole site: the 14 canonical slugs of domains_meta.json (data-guards), never the legacy tags
+    const d = new Set(meta.indicators.map((i) => canonicalOf(i)));
+    return CANONICAL_DOMAINS.filter((dom) => d.has(dom));
   }, [meta]);
+
+  // technical row-domain tags (`${row.domain}|${id}` is how rows match catalog entries) behind the selected canonical domain
+  const techDomains = useMemo(() => {
+    if (!meta || activeDomain === 'all') return null;
+    return new Set(meta.indicators.filter((i) => canonicalOf(i) === activeDomain).map((i) => i.domain));
+  }, [meta, activeDomain]);
 
   const filtered = useMemo(() => {
     if (!meta) return [];
     let list = activeDomain === 'all'
       ? meta.indicators
-      : meta.indicators.filter((i) => i.domain === activeDomain);
+      : meta.indicators.filter((i) => canonicalOf(i) === activeDomain);
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       list = list.filter(i =>
@@ -651,10 +724,24 @@ export default function DownloadsClient() {
     return list;
   }, [meta, activeDomain, search]);
 
-  const filteredRowCount = useMemo(
-    () => filtered.reduce((sum, i) => sum + i.rowCount, 0),
-    [filtered],
+  // paging: search/filter run on the full catalog in memory, only one page of rows is rendered
+  const [page, setPage] = useState(1);
+  useEffect(() => { setPage(1); }, [activeDomain, search]);
+  const pageCount = Math.max(1, Math.ceil(filtered.length / CATALOG_PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const pageRows = useMemo(
+    () => filtered.slice((safePage - 1) * CATALOG_PAGE_SIZE, safePage * CATALOG_PAGE_SIZE),
+    [filtered, safePage],
   );
+
+  // Row estimate for the selected geography level: newer (sharded) indicators carry exact per-level row counts
+  // (divided by the number of geographies at that level when a single geography is chosen); legacy catalog
+  // entries only have one flat total across levels.
+  const filteredRowCount = useMemo(() => {
+    const level = GEO_FILTER_TO_SHARD_LEVEL[geoFilter];
+    const geos = level && geoId.trim() ? Math.max(1, meta?.shardGeos?.[level] ?? 1) : 1;
+    return Math.round(filtered.reduce((sum, i) => sum + (i.levels && level ? (i.levels[level] ?? 0) / geos : i.rowCount), 0));
+  }, [filtered, geoFilter, geoId, meta]);
 
   const fileToDomain = useMemo(
     () => (meta ? buildFileToDomain(meta.domainFiles) : {}),
@@ -681,7 +768,7 @@ export default function DownloadsClient() {
         // row-level resolveGeo() filter a few lines below is what actually decides inclusion.
         filesToFetch = [...all].filter(f => { const c = classifyFile(f); return c === geoFilter || c === undefined; });
       } else {
-        const domainFiles = meta.domainFiles[activeDomain] ?? [];
+        const domainFiles = [...new Set([...(techDomains ?? [])].flatMap((t) => meta.domainFiles[t] ?? []))];
         filesToFetch = domainFiles.filter(f => { const c = classifyFile(f); return c === geoFilter || c === undefined; });
         // health domain uses the mixed health.json file for state-level
         if (geoFilter === 'state' && activeDomain === 'health' && !filesToFetch.includes('/data/geo_indicators_health.json')) {
@@ -731,7 +818,7 @@ export default function DownloadsClient() {
         for (const row of expandedRows) {
           const id = row.indicator_id ?? row.indicator ?? '';
           const domain = getRowDomain(file, id, row, fileToDomain);
-          if (activeDomain !== 'all' && domain !== activeDomain) continue;
+          if (techDomains && !techDomains.has(domain)) continue;
           // Row-level geography safety check: classifyFile() picks files by filename, but
           // several files are schema-mixed across geo levels (national/state/CBSA/county/ZCTA
           // rows all in one file) -- a file classified "state" can still contain mostly non-
@@ -740,7 +827,8 @@ export default function DownloadsClient() {
           // (classifyGeoLevel/resolveGeo return undefined for anything unrecognized) are passed
           // through rather than dropped, so this only tightens accuracy, never silently removes
           // previously-included data.
-          const resolvedRow = resolveGeo(row);
+          // College Scorecard rows are institution-level: the closest download geography is 'school'
+          const resolvedRow = resolveGeo(row.geography_level === 'institution' ? { ...row, geo_type: 'school' } : row);
           if (resolvedRow.level !== undefined && resolvedRow.level !== GEO_FILTER_TO_LEVEL[geoFilter]) continue;
           // D2: filter by specific geo_id if provided -- normalize both sides so a composite
           // geo_code_long ("4000000000031055") correctly matches a plain 5-digit FIPS ("31055")
@@ -752,6 +840,20 @@ export default function DownloadsClient() {
           }
           exportRows.push(mapRaw(row, domain));
         }
+      }
+
+      // Newer-pipeline rows for the chosen geography (shards). Domain comes from the row itself.
+      const shardPlan = await planShardLoad(geoFilter, geoId, activeDomain);
+      // too large for one in-browser download: stop before building anything (a missing geography is not an error: legacy rows may still exist)
+      if (shardPlan && shardPlan.rows > MAX_SHARD_EXPORT_ROWS && shardPlan.message) { alert(shardPlan.message); return; }
+      if (shardPlan && shardPlan.ids.length > 0) {
+        await fetchShardRows(shardPlan.level, shardPlan.ids, (rows) => {
+          for (const row of rows) {
+            const domain = (row.domain as string | undefined) ?? 'other';
+            if (techDomains && !techDomains.has(domain)) continue;
+            exportRows.push(mapShardRow(row, domain));
+          }
+        });
       }
 
       // Catalog-membership filter: some ids (poverty_rate, total_population, owner_occupancy_rate
@@ -781,9 +883,15 @@ export default function DownloadsClient() {
       // catalogIds filter above, so a matching catalog entry (and its real name) is guaranteed
       // to exist; overwrite with it instead of re-deriving a label from the id.
       const catalogNames = new Map(filtered.map(i => [`${i.domain}|${i.id}`, i.name]));
+      // Units: the catalog carries the registry's reader-facing unit text (indicator_labels.json), so the unit
+      // column is the same vocabulary for every pipeline instead of whatever string each producer wrote
+      // ('percent', 'dollars', 'persons_per_household', ...). Entries without a registry unit keep the row's own.
+      const catalogUnits = new Map(filtered.map(i => [`${i.domain}|${i.id}`, (i as { unit?: string }).unit]));
+      const catalogCanon = new Map(filtered.map(i => [`${i.domain}|${i.id}`, canonicalOf(i)]));
       exportRows = exportRows.map(r => {
-        const realName = catalogNames.get(`${r.domain}|${r.indicator_id}`);
-        return realName ? { ...r, indicator_name: realName } : r;
+        const key = `${r.domain}|${r.indicator_id}`;
+        // the exported domain column is the canonical domain, never the legacy tag ('zcta', 'other', 'geographic' ...)
+        return { ...r, indicator_name: catalogNames.get(key) || r.indicator_name, unit: catalogUnits.get(key) || r.unit, domain: catalogCanon.get(key) || canonicalDomain(r.domain) };
       });
 
       // D1: filter by selected race groups
@@ -798,22 +906,22 @@ export default function DownloadsClient() {
       const suffix = activeDomain !== 'all' ? `-${activeDomain}` : '';
 
       if (format === 'csv') {
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit', 'suppressed', 'suppression_reason'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year, `"${r.measure}"`, r.unit].join(',')
+          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year, `"${r.measure}"`, r.unit, r.suppressed ? 'true' : 'false', r.suppression_reason ?? ''].join(',')
         );
         triggerDownload(
           new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
           `nebraska-equity-atlas${suffix}.csv`
         );
       } else if (format === 'shapefile') {
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit', 'suppressed', 'suppression_reason'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year, `"${r.measure}"`, r.unit].join(',')
+          [r.indicator_id, `"${r.indicator_name}"`, r.domain, r.geography_id, `"${r.race_group}"`, r.value ?? '', r.year, `"${r.measure}"`, r.unit, r.suppressed ? 'true' : 'false', r.suppression_reason ?? ''].join(',')
         );
         const csvData = new TextEncoder().encode([headers.join(','), ...rows].join('\n'));
         const readmeData = new TextEncoder().encode(
-          'Nebraska Equity Atlas — Shapefile Export\r\nThis ZIP contains the attribute table as CSV for use with GIS software.\r\nImport the CSV into QGIS or ArcGIS as a table layer.\r\nGeography IDs correspond to FIPS codes for the selected geography level.\r\n'
+          'Nebraska Equity Atlas — Shapefile Export\r\nThis ZIP contains the attribute table as CSV for use with GIS software.\r\nImport the CSV into QGIS or ArcGIS as a table layer.\r\nGeography IDs correspond to FIPS codes for the selected geography level.\r\nThe suppressed column marks cells that must NOT be used as estimates (small universe, high margin of error, top/bottom-coded, not published); suppression_reason says why. Any value on such a row is kept only for transparency.\r\n'
         );
         triggerDownload(
           createZip([
@@ -823,9 +931,9 @@ export default function DownloadsClient() {
           `nebraska-equity-atlas${suffix}.zip`
         );
       } else if (format === 'pdf') {
-        const headers = ['Indicator ID', 'Indicator', 'Domain', 'Geography', 'Race Group', 'Value', 'Year', 'Measure', 'Unit'];
+        const headers = ['Indicator ID', 'Indicator', 'Domain', 'Geography', 'Race Group', 'Value', 'Year', 'Measure', 'Unit', 'Suppressed', 'Suppression reason'];
         const tableRows = exportRows.slice(0, 500).map(r =>
-          `<tr><td>${r.indicator_id}</td><td>${r.indicator_name}</td><td>${r.domain}</td><td>${r.geography_id}</td><td>${r.race_group}</td><td>${r.value ?? '—'}</td><td>${r.year}</td><td>${r.measure}</td><td>${r.unit}</td></tr>`
+          `<tr><td>${r.indicator_id}</td><td>${r.indicator_name}</td><td>${r.domain}</td><td>${r.geography_id}</td><td>${r.race_group}</td><td>${r.value ?? '—'}</td><td>${r.year}</td><td>${r.measure}</td><td>${r.unit}</td><td>${r.suppressed ? 'true' : 'false'}</td><td>${r.suppression_reason ?? ''}</td></tr>`
         ).join('');
         const html = `<!DOCTYPE html><html><head><title>Nebraska Equity Atlas${suffix}</title><style>body{font-family:sans-serif;font-size:10px;margin:16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:3px 5px;text-align:left}th{background:#1a3f5c;color:#fff}tr:nth-child(even){background:#f5f5f5}h2{font-size:14px;margin-bottom:4px}p{margin:4px 0 8px}button{padding:6px 12px;margin-bottom:12px;cursor:pointer}@media print{button{display:none}}</style></head><body><h2>Nebraska Equity Atlas — Data Report${suffix ? ` (${suffix})` : ''}</h2><p>Generated: ${new Date().toLocaleDateString()} · ${exportRows.length.toLocaleString()} records</p><button onclick="window.print()">Print / Save as PDF</button><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${tableRows}</tbody></table>${exportRows.length > 500 ? `<p><em>Showing first 500 of ${exportRows.length.toLocaleString()} records. Download CSV for full dataset.</em></p>` : ''}</body></html>`;
         const win = window.open('', '_blank');
@@ -863,6 +971,8 @@ export default function DownloadsClient() {
             year: r.year,
             measure: r.measure,
             unit: r.unit,
+            suppressed: r.suppressed ?? false,
+            suppression_reason: r.suppression_reason ?? '',
           },
         }));
         triggerDownload(
@@ -871,9 +981,9 @@ export default function DownloadsClient() {
         );
       } else if (format === 'stata') {
         // Stata-ready CSV: standard CSV importable with `import delimited` in Stata
-        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'];
+        const headers = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit', 'suppressed', 'suppression_reason'];
         const rows = exportRows.map((r) =>
-          [r.indicator_id, `"${r.indicator_name.replace(/"/g, '""')}"`, r.domain, r.geography_id, `"${r.race_group.replace(/"/g, '""')}"`, r.value ?? '', r.year, `"${r.measure.replace(/"/g, '""')}"`, r.unit].join(',')
+          [r.indicator_id, `"${r.indicator_name.replace(/"/g, '""')}"`, r.domain, r.geography_id, `"${r.race_group.replace(/"/g, '""')}"`, r.value ?? '', r.year, `"${r.measure.replace(/"/g, '""')}"`, r.unit, r.suppressed ? 'true' : 'false', r.suppression_reason ?? ''].join(',')
         );
         triggerDownload(
           new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' }),
@@ -891,7 +1001,7 @@ export default function DownloadsClient() {
           if (s == null) return '';
           return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         };
-        const cols = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit'] as const;
+        const cols = ['indicator_id', 'indicator_name', 'domain', 'geography_id', 'race_group', 'value', 'year', 'measure', 'unit', 'suppressed', 'suppression_reason'] as const;
         const headerRow = `<Row>${cols.map((c) => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('')}</Row>`;
         const dataRows = exportRows.map((r) =>
           `<Row>${cols.map((c) => {
@@ -932,7 +1042,7 @@ export default function DownloadsClient() {
       {/* Summary tiles */}
       <div className="stat-tiles">
         <div className="stat-tile">
-          <div className="stat-tile__value">{meta.totalIndicators}</div>
+          <div className="stat-tile__value">{(meta.indicatorHeadline ?? meta.totalIndicators).toLocaleString()}</div>
           <div className="stat-tile__label">Indicators available</div>
         </div>
         <div className="stat-tile">
@@ -948,6 +1058,13 @@ export default function DownloadsClient() {
           <div className="stat-tile__label">Geography ({GEO_FILTER_LABELS[geoFilter].stat})</div>
         </div>
       </div>
+      {(meta.downloadOnlyCount || meta.legacyCount) ? (
+        <p style={{ fontSize: '0.82rem', color: 'var(--g-ink-light)', margin: 'var(--space-2) 0 0' }}>
+          The indicator count is the number of indicators in the Nebraska Equity Atlas indicator registry.
+          {meta.downloadOnlyCount ? <> It includes {meta.downloadOnlyCount} school-level download-only series (college institutions) that are not shown on the results pages.</> : null}
+          {meta.legacyCount ? <> Not counted: {meta.legacyCount} legacy files, older curated series that are listed below for download but are not in the registry.</> : null}
+        </p>
+      ) : null}
 
       {/* Domain filter */}
       <div className="downloads-domain-filter">
@@ -979,7 +1096,7 @@ export default function DownloadsClient() {
               }}
               onClick={() => setActiveDomain(activeDomain === d ? 'all' : d)}
             >
-              {DOMAIN_LABELS[d] ?? getDomainLabel(d)}
+              {domainLabel(d)}
             </button>
           ))}
         </div>
@@ -1140,13 +1257,13 @@ export default function DownloadsClient() {
        * instead, so it's not read as reflecting the current geography selection.
        */}
       <p style={{ fontSize: '0.8rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-2)', marginBottom: 0 }}>
-        This count is a total across all geography levels the selected indicators cover, not just &quot;{GEO_FILTER_LABELS[geoFilter].option}&quot; — the actual export is filtered to that geography and may contain fewer rows.
+        Row counts for the newer Census-sourced indicators are estimated for &quot;{GEO_FILTER_LABELS[geoFilter].option}&quot;{geoId.trim() ? ' and the geography you entered' : ''}; older indicators show their total across all geography levels, so the actual export may contain fewer rows.
       </p>
 
       {/* Data quality note */}
       <p style={{ fontSize: '0.82rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-4)', marginBottom: 0 }}>
-        <strong>Data quality note:</strong> Data suppressed for groups with &lt;10 observations.
-        Rate ratios unavailable when denominator is &lt;1%.
+        <strong>Data quality note:</strong> Estimates are left blank (suppressed, with a reason in the suppression_reason column) when a group&apos;s
+        denominator is under 100, when the margin of error is more than 40% of the estimate, or when a zero percentage has a margin of error above 9 points. Every export has a <code>suppressed</code> column; a value on a row where suppressed is true must not be used as an estimate.
         {geoFilter !== 'state' && (
           <> Geography filter applied: <strong>{GEO_FILTER_LABELS[geoFilter].option}</strong>{geoId ? ` — ID: ${geoId}` : ' (all)'}.</>
         )}
@@ -1174,7 +1291,8 @@ export default function DownloadsClient() {
 
       {/* Indicator table */}
       <div className="gov-table-wrap" style={{ marginTop: 'var(--space-6)' }}>
-        <table className="gov-table">
+        <table className="gov-table" aria-describedby="dl-table-status">
+          <caption style={{ position: "absolute", left: "-9999px" }}>Indicators available for download</caption>
           <thead>
             <tr>
               <th>Indicator</th>
@@ -1185,8 +1303,8 @@ export default function DownloadsClient() {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((ind) => (
-              <tr key={ind.id}>
+            {pageRows.map((ind) => (
+              <tr key={`${ind.domain}|${ind.id}`}>
                 <td>
                   <div style={{ fontWeight: 600 }}>{ind.name ?? formatLabel(ind.id)}</div>
                   {ind.description && (
@@ -1200,10 +1318,10 @@ export default function DownloadsClient() {
                 </td>
                 <td>
                   <span
-                    className={`topic-pill topic-pill--${ind.domain}`}
+                    className={`topic-pill topic-pill--${canonicalOf(ind)}`}
                     style={{ display: 'inline-block', fontSize: '0.75rem', padding: '2px 8px' }}
                   >
-                    {DOMAIN_LABELS[ind.domain] ?? getDomainLabel(ind.domain)}
+                    {domainLabel(canonicalOf(ind))}
                   </span>
                 </td>
                 <td style={{ fontSize: '0.82rem' }}>
@@ -1238,6 +1356,15 @@ export default function DownloadsClient() {
           </tbody>
         </table>
       </div>
+      <nav aria-label="Indicator table pages" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginTop: 'var(--space-3)', flexWrap: 'wrap' }}>
+        <p id="dl-table-status" role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.85rem', color: 'var(--g-ink-light)' }}>
+          {filtered.length === 0
+            ? 'No series match.'
+            : `Showing ${(safePage - 1) * CATALOG_PAGE_SIZE + 1}–${Math.min(safePage * CATALOG_PAGE_SIZE, filtered.length)} of ${filtered.length.toLocaleString()} listed series (page ${safePage} of ${pageCount}).`}
+        </p>
+        <button type="button" onClick={() => setPage(safePage - 1)} disabled={safePage <= 1} aria-label="Previous page of indicators" style={{ padding: 'var(--space-2) var(--space-3)', border: '2px solid var(--g-border)', borderRadius: 'var(--radius-sm)', background: 'var(--g-bg-light)', cursor: safePage <= 1 ? 'default' : 'pointer', opacity: safePage <= 1 ? 0.5 : 1 }}>Previous</button>
+        <button type="button" onClick={() => setPage(safePage + 1)} disabled={safePage >= pageCount} aria-label="Next page of indicators" style={{ padding: 'var(--space-2) var(--space-3)', border: '2px solid var(--g-border)', borderRadius: 'var(--radius-sm)', background: 'var(--g-bg-light)', cursor: safePage >= pageCount ? 'default' : 'pointer', opacity: safePage >= pageCount ? 0.5 : 1 }}>Next</button>
+      </nav>
 
       {/* D9: Canonical bulk download links */}
       <div className="equity-gap-panel" style={{ marginTop: 'var(--space-8)' }}>
@@ -1251,7 +1378,7 @@ export default function DownloadsClient() {
             <div style={{ flex: 1 }}>
               <strong>iter.duckdb</strong> — Full analytical database snapshot
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>
-                DuckDB format · All 380+ indicators · All geographies · All race groups · ~21&nbsp;GB — needs a DuckDB client (not a spreadsheet app); the same file this site&apos;s own in-browser queries use.
+                DuckDB format · All indicators · All geographies · All race groups · ~21&nbsp;GB — needs a DuckDB client (not a spreadsheet app); the same file this site&apos;s own in-browser queries use.
               </div>
             </div>
             {process.env.NEXT_PUBLIC_R2_URL ? (
@@ -1361,8 +1488,8 @@ export default function DownloadsClient() {
           <div style={{ padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>
             <strong style={{ fontSize: '0.85rem' }}>Suppression Rule</strong>
             <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-1)', lineHeight: 1.6 }}>
-              Values are suppressed (null) for race groups with &lt;10 observations or
-              where denominator population is &lt;1% of geography total.
+              Values are suppressed (null, with a suppression_reason) when a group&apos;s denominator is under 100, when the
+              margin of error exceeds 40% of the estimate, or when a zero percentage has a margin of error above 9 points.
             </div>
           </div>
           <div style={{ padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>

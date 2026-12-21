@@ -1,11 +1,14 @@
 ﻿export const runtime = 'edge';
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import ResultsClient from '@/components/results-client';
 import Breadcrumb from '@/components/breadcrumb';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 import { resolveGeoName } from '@/lib/geo-name';
 import ReiScoreBadge from '@/components/rei-score-badge';
+import SeoIntro from '@/components/seo-intro';
+import { subjectDomains } from '@/lib/seo-site';
 
 
 interface Props {
@@ -16,11 +19,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const geo = searchParams.geo ?? '';
   const geoName = resolveGeoName(geo, searchParams.geoType);
   const title = geoName
-    ? `${geoName} — Racial Equity Indicators`
-    : 'Nebraska Racial Equity Results';
+    ? `${geoName} Equity Data`
+    : 'Nebraska Equity Data by Place';
   const description = geoName
-    ? `Race-disaggregated equity indicators for ${geoName}. Health, economic, education, and housing disparities by race group.`
-    : 'Race-disaggregated equity indicators for Nebraska geographies. Compare health, economic, education, and housing disparities by race group.';
+    ? `Race and ethnicity equity indicators for ${geoName}: health, economic, education, and housing gaps by race group, with sources and data years.`
+    : 'Race and ethnicity equity indicators for Nebraska places: compare health, economic, education, and housing gaps by group, with sources and data years.';
 
   return {
     title,
@@ -41,9 +44,9 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       title,
       description,
       type: 'website',
-      url: geo
-        ? `https://neequityatlas.com/results?geo=${encodeURIComponent(geo)}` // keep raw geo in URL
-        : 'https://neequityatlas.com/results',
+      // Same as the canonical: every /results query variant consolidates to /results. The indexable
+      // per-place pages are /nebraska/[slug], which link into /results?geo=...
+      url: 'https://neequityatlas.com/results',
       siteName: 'Nebraska Equity Atlas',
       locale: 'en_US',
     },
@@ -79,13 +82,25 @@ const resultsBreadcrumbLd = breadcrumbJsonLd([
   { name: 'Results', url: 'https://neequityatlas.com/results' },
 ]);
 
+// SEO CONTRACT (do not remove when restructuring the results UX):
+// The <SeoIntro id="results-seo-summary"> block at the bottom of this page is the only crawlable,
+// server-rendered text for /results. ResultsClient renders its tables and charts after client JS runs,
+// so crawlers and AI tools never see them. Keep, in the server HTML and outside ResultsClient:
+//   1. exactly one <h1> (the header above) that names the geography,
+//   2. the #results-seo-summary section: the full name "Nebraska Equity Atlas", the selected place,
+//      how groups are compared (with the place's overall rate; on the statewide page the Nebraska state average,
+//      the "NE State Avg" row), the shared definitions of indicator and measure, and links to /search,
+//      /downloads and /methodology.
+// Moving it inside ResultsClient, or making it conditional on client state, blanks the page for search.
+// __tests__/seo-pages.test.ts checks the markup contract.
 export default function ResultsPage({ searchParams }: Props) {
   const { geo = '', geos = '', races = '', domains = '', geoType = '', fundingProgram = '' } = searchParams;
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
   const geoName = resolveGeoName(geo, geoType);
+  const isStatewide = geoType === 'state' || geo.toUpperCase() === 'NE';
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={resultsDatasetLd} />
       <JsonLd data={resultsBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Search', href: '/search' }, { label: geoName || 'Results' }]} />
@@ -96,7 +111,7 @@ export default function ResultsPage({ searchParams }: Props) {
             {geo && <ReiScoreBadge geo={geo} />}
           </h1>
           <p className="page-header__lead">
-            Race-disaggregated indicators for {geoName || 'selected geography'}.
+            Nebraska Equity Atlas race and ethnicity indicators for {geoName || 'the selected place'}.
           </p>
         </div>
       </header>
@@ -108,6 +123,45 @@ export default function ResultsPage({ searchParams }: Props) {
         geoType={geoType}
         fundingProgram={fundingProgram || undefined}
       />
+      <SeoIntro
+        id="results-seo-summary"
+        heading={geoName ? `About these results for ${geoName}` : 'About these results'}
+        links={
+          geoName
+            ? [
+                { href: '/search', label: 'Search another place' },
+                { href: '/analyze', label: 'Analyze racial equity gaps' },
+                { href: '/downloads', label: 'Download the data' },
+                { href: '/methodology', label: 'How gaps are calculated' },
+              ]
+            : [
+                { href: '/search', label: 'Choose a place to see results' },
+                { href: '/downloads', label: 'Download the data' },
+                { href: '/methodology', label: 'How gaps are calculated' },
+              ]
+        }
+      >
+        <p>
+          {geoName
+            ? `This page lists race and ethnicity equity indicators for ${geoName}.`
+            : 'This page lists race and ethnicity equity indicators for the Nebraska place you choose in Search.'}{' '}
+          Each indicator compares every race and ethnicity group with{' '}
+          {isStatewide
+            ? 'the Nebraska state average (the "NE State Avg" row)'
+            : geoName
+              ? `the overall rate for ${geoName} (on the statewide page, the Nebraska state average)`
+              : 'the overall rate for that place (for Nebraska as a whole, the Nebraska state average)'}
+          , using a rate ratio and a rate difference, and shows the source and data year. A value that fails the
+          reliability rules, such as a very small group, is suppressed and never shown. Race and ethnicity categories
+          differ by source; the <Link href="/methodology#race-basis">methodology page</Link> explains each.
+        </p>
+        <p style={{ marginTop: '0.75rem' }}>
+          Domains include {subjectDomains.map((d) => d.label).join(', ')}. Not every indicator is available for every
+          place; smaller geographies have fewer indicators than the state as a whole. In the counts on this site, an
+          indicator is one distinct statistic, such as the poverty rate. A measure is one row in a results table: an
+          indicator can be reported in more than one way, so a table can have more rows than there are indicators.
+        </p>
+      </SeoIntro>
     </main>
   );
 }

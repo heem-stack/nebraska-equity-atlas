@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { resolveCityToGeographies, getCityCountyFips } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
-import { getDomainCatalog, resolveDomainAlias, resolveUiFilterSlug } from '@/lib/canonical/domains';
+import { domainChips } from '@/lib/domain-chips';
 
 // S6: 9 race groups including NE State Average (raceth='00') and People of Color aggregate
 // 2026-12-17: added 'Other' (slug 'other') -- results-client.tsx's CANONICAL_RACE_ORDER has 10
@@ -30,36 +30,11 @@ const RACES: Array<{ label: string; slug: string }> = [
 ];
 const ALL_RACE_SLUGS = RACES.map(r => r.slug);
 
-// S3: Full 13-domain taxonomy — ZIP Code Data and Other removed
-const CATEGORIES: Array<{ label: string; slug: string }> = [
-  { label: 'Education', slug: 'education' },
-  { label: 'Health', slug: 'health' },
-  { label: 'Economics', slug: 'economics' },
-  { label: 'Social Justice', slug: 'social_justice' },
-  { label: 'Civic Engagement', slug: 'civic' },
-  { label: 'Workforce Development', slug: 'workforce' },
-  { label: 'Demographics', slug: 'demographics' },
-  { label: 'Social Services', slug: 'social_services' },
-  { label: 'Housing & Infrastructure', slug: 'housing' },
-  { label: 'Criminal Justice', slug: 'criminal_justice' },
-  { label: 'Environmental Health', slug: 'environmental_health' },
-  { label: 'Health Insurance', slug: 'health_insurance' },
-  { label: 'Child & Family Welfare', slug: 'child_family_welfare' },
-  // 'Policy & Legislation' removed 2026-12-16: matches zero ALL_DATA_FILES entries — not an
-  // indicator domain at all. Legislation/bill-tracking data lives in the separate /legislation
-  // feature, structurally incompatible with race-disaggregated indicator rows. Checking this
-  // box always returned an empty results table.
-  // 2026-12-17: added 'Other' and 'Geographic' -- both are real, live, already-wired domains
-  // (results-client.tsx's ALL_DATA_FILES has `{ domain: 'other' }` entries, e.g.
-  // geo_indicators_other.json, and a `{ domain: 'geographic' }` entry,
-  // geo_indicators_geographic.json), and both are visibly listed with real indicator counts in
-  // the page's own "Browse by Domain" panel ("Other: 19", "Geographic: 1") -- but neither had a
-  // checkbox here, so `?domains=other`/`?domains=geographic` only worked if a user typed the URL
-  // by hand. The site's own domain-count display was advertising domains this filter couldn't
-  // reach.
-  { label: 'Other', slug: 'other' },
-  { label: 'Geographic', slug: 'geographic' },
-];
+// Domain filters come from lib/domain-chips.ts: the canonical domains with registry-derived counts, in the vocabulary
+// the Results filter reads (?domains=). The older 'Other' and 'Geographic' checkboxes are gone: no canonical domain has
+// those names, and the legacy tags behind them were counted as subject areas.
+const DOMAIN_CHIPS = domainChips();
+const CATEGORIES: Array<{ label: string; slug: string }> = DOMAIN_CHIPS.map(({ label, slug }) => ({ label, slug }));
 
 // S7: Added QCT; S4: County listed for sub-selector trigger
 // 2026-12-17: added 'us' and 'cbsa' -- lib/canonical/geography.ts recognizes 10 real GeoLevel
@@ -222,27 +197,8 @@ export default function SearchSidebar() {
   const [geo, setGeo] = useState(params.get('q') ?? '');
   const [zipError, setZipError] = useState<string | null>(null);
   const [fundingProgram, setFundingProgram] = useState('');
-  // S9: domain count badges. 2026-12-18: this used to fetch
-  // 'https://data.pprpinnovations.com/api/domains/counts' -- a URL lib/api.ts's own comment
-  // already documents as "not a real backend for this static-JSON site". That domain isn't in
-  // the CSP connect-src allowlist either, so every page load threw a blocked-by-CSP console
-  // error for a request that could never succeed -- the badges have silently never rendered
-  // (domainCounts stayed {} forever, so the `domainCounts[slug] != null` check below was always
-  // false). Fixed by computing counts the same way topic-pills.tsx already does for Home's
-  // pills: getDomainCatalog() is a local, synchronous, already-loaded catalog -- no fetch, no
-  // network, no CSP issue, and the badges actually show real numbers now. Lazy useState
-  // initializer so this only runs once, not on every render.
-  const [domainCounts] = useState<Record<string, number>>(() => {
-    const domainCatalog = getDomainCatalog();
-    const computed: Record<string, number> = {};
-    for (const { slug } of CATEGORIES) {
-      const uiSlug = resolveUiFilterSlug(resolveDomainAlias(slug));
-      computed[slug] = domainCatalog
-        .filter((d) => resolveUiFilterSlug(resolveDomainAlias(d.slug)) === uiSlug)
-        .reduce((sum, d) => sum + d.indicatorCount, 0);
-    }
-    return computed;
-  });
+  // S9: domain count badges: registry-derived counts (lib/domain-chips.ts), the same numbers Home's topic chips show.
+  const domainCounts: Record<string, number> = Object.fromEntries(DOMAIN_CHIPS.map((c) => [c.slug, c.count]));
 
   // S6: default all 8 races checked when no URL param present
   const urlRaces = params.get('races')?.split(',').filter(Boolean) ?? [];

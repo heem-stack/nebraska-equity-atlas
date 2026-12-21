@@ -157,6 +157,8 @@ const UI_FILTER_ALIASES: Record<string, string[]> = {
   environmental_health: ['environment'],
   economics: ['qwi', 'employment', 'labor'],
   health: ['chr', 'county_health', 'chr_health', 'acs_health'],
+  // the registry emits workforce_development; ALL_DATA_FILES tags and the search checkbox still say 'workforce'
+  workforce_development: ['workforce'],
 };
 
 const UI_FILTER_ALIAS_REVERSE: Record<string, string> = (() => {

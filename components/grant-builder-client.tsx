@@ -7,9 +7,12 @@ import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { classifyStrength, strongestRateRatio, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
 import { fetchData } from '@/lib/fetch-data';
+import { decodeShard, shardUrl, type GeoShard } from '@/lib/geo-shard';
 import { resolveDomainAlias, resolveUiFilterSlug } from '@/lib/canonical/domains';
 import { raceSlug } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
+import RaceBasisNote from '@/components/race-basis-note';
+import { domainLabel, publishedValue, safeRateRatio } from '@/lib/data-guards';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -109,6 +112,11 @@ export interface AllRaceZctaRow {
   value: number | null;
   year: number;
   source: string;
+  /** 90% margin of error as published (same unit as value); lets lib/data-guards apply the CV > 0.40 rule */
+  moe?: number | null;
+  unit?: string;
+  /** the registry id this row came from (indicator_id may be a legacy alias, see ZCTA_SHARD_ID_ALIASES) */
+  registry_id?: string;
 }
 
 /**
@@ -684,21 +692,9 @@ type DomainKey = (typeof ALL_DOMAINS)[number];
 // vs 'multiracial' key mismatch). Fixing getDomainLabel()'s title-casing to
 // special-case "&" domains is a shared-module change affecting every other
 // page that calls it, out of scope for a Grant-Builder-only fix.
-const DOMAIN_LABELS: Record<DomainKey, string> = {
-  education: 'Education',
-  health: 'Health',
-  economics: 'Economics',
-  social_justice: 'Social Justice',
-  civic_engagement: 'Civic Engagement',
-  workforce_development: 'Workforce Development',
-  demographics: 'Demographics',
-  social_services: 'Social Services',
-  housing_infrastructure: 'Housing & Infrastructure',
-  criminal_justice: 'Criminal Justice',
-  environmental_health: 'Environmental Health',
-  health_insurance: 'Health Insurance',
-  child_family_welfare: 'Child & Family Welfare',
-};
+// Reader labels come from lib/data-guards.ts so the grant builder names a domain exactly like Results and Downloads.
+// ALL_DOMAINS keeps the two display merges (housing_infrastructure, civic_engagement); domainLabel() resolves both.
+const DOMAIN_LABELS = Object.fromEntries(ALL_DOMAINS.map((d) => [d, domainLabel(d)])) as Record<DomainKey, string>;
 
 // All 5 selectable geography types
 const GEO_MODES = [
@@ -728,37 +724,60 @@ const RACE_GROUP_KEY_MAP: Partial<Record<RaceGroup, string>> = {
 
 // ============= Module-level data caches =======================================
 
-let _allRaceCache: AllRaceZctaRow[] | null = null;
+const _allRaceByZip = new Map<string, AllRaceZctaRow[]>();
 let _equityGapCache: Record<string, number> | null = null;
 let _hp2030Cache: Record<string, Hp2030BenchmarkEntry> | null = null;
 
-// Split into one file per year 2026-12-18 -- the combined file exceeded Cloudflare Pages' 25 MiB
-// per-file limit and was silently failing every production deploy since this session's ZCTA backfill.
-const ALL_RACE_ZCTA_YEAR_FILES = [
-  '/data/geo_indicators_acs_allrace_zcta_2015.json',
-  '/data/geo_indicators_acs_allrace_zcta_2016.json',
-  '/data/geo_indicators_acs_allrace_zcta_2017.json',
-  '/data/geo_indicators_acs_allrace_zcta_2018.json',
-  '/data/geo_indicators_acs_allrace_zcta_2019.json',
-  '/data/geo_indicators_acs_allrace_zcta_2020.json',
-  '/data/geo_indicators_acs_allrace_zcta_2021.json',
-  '/data/geo_indicators_acs_allrace_zcta_2022.json',
-  '/data/geo_indicators_acs_allrace_zcta_2023.json',
-  '/data/geo_indicators_acs_allrace_zcta_2024.json',
-];
+// 2026-12-20: ZIP-level race data now comes from ONE per-ZIP shard of the Census pipeline
+// (public/data/geo_shards/zcta/<zip>.json, all vintages 2015-2024 x all race groups; format and decoder in
+// lib/geo-shard.ts) instead of the ten geo_indicators_acs_allrace_zcta_<year>.json files, which data-integrity
+// emptied when their five indicators were superseded by race-complete replacements. This component's lookups
+// are written against the legacy indicator ids, so the replacements are exposed under those ids (same
+// concept, new race-complete values): see ZCTA_SHARD_ID_ALIASES.
+const ZCTA_SHARD_ID_ALIASES: Record<string, string> = {
+  acs_poverty_rate_v2: 'acs_poverty_rate',
+  acs_median_household_income_v2: 'acs_median_household_income',
+  acs_unemployment_rate_v2: 'acs_unemployment_rate',
+  acs5_b25003_homeownership_rate: 'acs_homeownership_rate',
+  acs5_c15002_bachelors_or_higher_rate: 'acs_bachelors_or_higher',
+  acs5_b01001_population: 'acs_total_population',
+  // ZIP-level uninsured rate by race: replaces geo_indicators_zcta_health_insurance_allrace.json (retired); same concept
+  acs5_c27001_uninsured_pct: 'health_insurance.pct_uninsured_zcta',
+};
 
-async function fetchAllRace(): Promise<AllRaceZctaRow[]> {
-  if (_allRaceCache) return _allRaceCache;
+async function fetchAllRace(zip: string): Promise<AllRaceZctaRow[]> {
+  const cached = _allRaceByZip.get(zip);
+  if (cached) return cached;
   try {
-    const results = await Promise.all(
-      ALL_RACE_ZCTA_YEAR_FILES.map(async url => {
-        const res = await fetchData(url, { signal: AbortSignal.timeout(10000) });
-        if (!res.ok) return [];
-        return (await res.json()) as AllRaceZctaRow[];
-      }),
-    );
-    _allRaceCache = results.flat();
-    return _allRaceCache;
+    const res = await fetchData(shardUrl('zcta', zip), { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) return [];
+    const decoded = decodeShard((await res.json()) as GeoShard);
+    const rows: AllRaceZctaRow[] = [];
+    for (const r of decoded) {
+      // the one number a page may show: null for a suppressed cell (any reason), a 0 share with a wide margin, or CV > 0.40
+      if (publishedValue(r as never, (r as { unit?: string }).unit) == null) continue;
+      const aliased = ZCTA_SHARD_ID_ALIASES[r.indicator_id];
+      // keep the legacy-id indicators this component looks up by id, plus every published percent indicator
+      // (they feed Top Equity Gaps); raw counts/medians under other ids are not rate-comparable
+      if (!aliased && r.unit !== 'percent' && r.unit !== 'percent_0_100') continue;
+      rows.push({
+        indicator_id: aliased ?? r.indicator_id,
+        domain: r.domain ?? '',
+        geography_id: zip,
+        geography_name: `ZCTA5 ${zip}`,
+        race_group: r.race_group,
+        value: r.value,
+        year: Number(r.year),
+        source: r.source_file ?? '',
+        registry_id: r.indicator_id,
+        moe: typeof (r as { moe?: unknown }).moe === 'number' ? (r as { moe: number }).moe : null,
+        unit: (r as { unit?: string }).unit,
+      });
+    }
+    // callers rely on ASCENDING year order ("last row wins" = most recent year): never depend on shard row order
+    rows.sort((a, b) => a.year - b.year);
+    _allRaceByZip.set(zip, rows);
+    return rows;
   } catch {
     return [];
   }
@@ -830,20 +849,11 @@ async function fetchZctaCentroids(): Promise<Record<string, [number, number]>> {
 
 // ============= ZCTA health insurance allrace (GB-05) =========================
 
-let _healthInsCache: AllRaceZctaRow[] | null = null;
-
+// The legacy geo_indicators_zcta_health_insurance_allrace.json is retired (data-integrity). Its ZIP-level uninsured
+// rate by race now comes from the ZIP shard (acs5_c27001_uninsured_pct, aliased to the legacy id in
+// ZCTA_SHARD_ID_ALIASES and returned by fetchAllRace), so there is nothing separate to fetch.
 async function fetchZctaHealthIns(): Promise<AllRaceZctaRow[]> {
-  if (_healthInsCache) return _healthInsCache;
-  try {
-    const res = await fetchData('/data/geo_indicators_zcta_health_insurance_allrace.json', {
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return [];
-    _healthInsCache = (await res.json()) as AllRaceZctaRow[];
-    return _healthInsCache;
-  } catch {
-    return [];
-  }
+  return [];
 }
 
 // Two of hp2030_benchmarks.json's 20 entries are dollar-denominated (median
@@ -926,7 +936,7 @@ function inferZctaUnit(indicatorId: string): string {
   return 'percent_0_100'; // poverty_rate, unemployment_rate, homeownership_rate, bachelors_or_higher
 }
 
-function getZctaGaps(
+export function getZctaGaps(
   rows: AllRaceZctaRow[],
   zip: string,
   domains: string[],
@@ -947,7 +957,7 @@ function getZctaGaps(
   const zipRows = rows.filter((r) => r.geography_id === zip && domains.includes(normalizeDataDomain(r.domain)));
   const byIndicator = new Map<
     string,
-    { target?: number; comparison?: number; targetYear?: number; comparisonYear?: number; domain: string }
+    { target?: number; comparison?: number; targetYear?: number; comparisonYear?: number; domain: string; unit?: string; targetMoe?: number | null; comparisonMoe?: number | null }
   >();
   for (const row of zipRows) {
     if (!byIndicator.has(row.indicator_id)) {
@@ -957,22 +967,24 @@ function getZctaGaps(
       byIndicator.set(row.indicator_id, { domain: normalizeDataDomain(row.domain) });
     }
     const entry = byIndicator.get(row.indicator_id)!;
-    // ALL_RACE_ZCTA_YEAR_FILES is read in ascending-year order and `rows`
-    // preserves that order (fetchAllRace() just concatenates the per-year
-    // results), so this unconditional overwrite already behaves as "most
+    // fetchAllRace() returns this ZIP's rows sorted by ascending year (it sorts
+    // explicitly), so this unconditional overwrite already behaves as "most
     // recent available year wins" for the VALUE -- but nothing previously
     // recorded which year actually won, so the vintage label below was a
     // hardcoded 'ACS 2023' regardless. Confirmed live (ZIP 68508, White vs
     // Hispanic/Latino Poverty Rate): the displayed 44.7%/51.4% values are
-    // 2024 data (geo_indicators_acs_allrace_zcta_2024.json), not 2023 --
+    // 2024 data (ZIP shard, vintage 2024), not 2023 --
     // tracking the year each side's value came from fixes the citation to
     // match what was actually used.
+    if (row.unit && !entry.unit) entry.unit = row.unit;
     if (row.race_group === primaryRaceKey && row.value != null) {
       entry.target = row.value;
+      entry.targetMoe = row.moe ?? null;
       entry.targetYear = row.year;
     }
     if (row.race_group === comparisonRaceKey && row.value != null) {
       entry.comparison = row.value;
+      entry.comparisonMoe = row.moe ?? null;
       entry.comparisonYear = row.year;
     }
   }
@@ -990,8 +1002,12 @@ function getZctaGaps(
     // that same classification to exclude it from the ranking here too,
     // rather than inventing a second, separate indicator list.
     if (inferZctaUnit(id) === 'count') continue;
-    const rr = entry.target / entry.comparison;
-    if (rr <= 0 || rr >= 100) continue;
+    // safeRateRatio: null for a suppressed/unpublishable side, a zero reference or mixed units, never Infinity/NaN
+    // the row's own unit goes straight to the guards (lib/data-guards.ts canonicalUnit treats 'percent' and 'percent_0_100' as one);
+    // rows with no unit (legacy) fall back to this file's inference
+    const ratioUnit = entry.unit ?? inferZctaUnit(id);
+    const rr = safeRateRatio({ value: entry.target, unit: ratioUnit, moe: entry.targetMoe }, { value: entry.comparison, unit: ratioUnit, moe: entry.comparisonMoe }, { unit: ratioUnit });
+    if (rr == null || rr <= 0 || rr >= 100) continue;
     // Was a hardcoded 'ACS 2023' regardless of which year's row actually won
     // above -- see that assignment's comment. These are ACS5 rolling 5-year
     // estimates (the same convention CANONICAL_SAFE_INDICATORS' own vintage
@@ -1162,7 +1178,6 @@ const COUNTY_CITY_SOURCE_FILES = [
   'geo_indicators_economics__wages_$15_hr.json',
   'geo_indicators_environmental_health.json',
   'geo_indicators_health_chronic_allrace.json',
-  'geo_indicators_health_insurance_allrace.json',
   'geo_indicators_social_services_allrace.json',
   'geo_indicators_workforce_allrace.json',
 ] as const;
@@ -1229,7 +1244,7 @@ const COUNTY_CITY_SAFE_INDICATORS: {
   { id: 'nea_air_pollution_20230309', file: 'geo_indicators_environmental_health.json', label: 'Air Pollution', domain: 'environmental_health', unit: 'percent_0_100' },
   { id: 'nea_tree_canopy_20250730', file: 'geo_indicators_environmental_health.json', label: 'Urban Tree Canopy', domain: 'environmental_health', unit: 'percent_0_100_fraction' },
   { id: 'uninsured_rate', file: 'geo_indicators_health_chronic_allrace.json', label: 'Uninsured Rate (Chronic Disease Survey)', domain: 'health', unit: 'percent_0_100_fraction' },
-  { id: 'health.uninsured_rate', file: 'geo_indicators_health_insurance_allrace.json', label: 'Uninsured Rate', domain: 'health_insurance', unit: 'percent_0_100' },
+  // health.uninsured_rate (geo_indicators_health_insurance_allrace.json) retired: superseded by the registry's acs5_c27001_uninsured_* ids
   { id: 'SS001', file: 'geo_indicators_social_services_allrace.json', label: 'Poverty Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
   { id: 'SS002', file: 'geo_indicators_social_services_allrace.json', label: 'Child Poverty Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
   { id: 'SS003', file: 'geo_indicators_social_services_allrace.json', label: 'SNAP Participation Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
@@ -2203,13 +2218,13 @@ export default function GrantBuilderClient({
 
     // GB-01, GB-02, GW-01: load supplemental ZIP data
     const [allRace, equityGapMap, hp2030Data, healthInsData] = await Promise.all([
-      fetchAllRace(),
+      fetchAllRace(zip),
       fetchEquityGapByZcta(),
       fetchHp2030(),
       fetchZctaHealthIns(),
     ]);
 
-    const zipRows = allRace.filter((r) => r.geography_id === zip);
+    const zipRows = allRace; // already this ZIP's shard rows
     const zipHealthInsRows = healthInsData.filter((r) => r.geography_id === zip);
     const zipAllRows = [...zipRows, ...zipHealthInsRows];
     setAllRaceRows(zipAllRows);
@@ -3270,6 +3285,7 @@ export default function GrantBuilderClient({
                     scopeNotice={geoScopeNotice}
                     builtRaces={builtRaces}
                   />
+                  <RaceBasisNote ids={[...new Set(allRaceRows.map((r) => r.registry_id).filter((x): x is string => !!x))]} />
                 </SectionBlock>
 
                 {/* Section D */}

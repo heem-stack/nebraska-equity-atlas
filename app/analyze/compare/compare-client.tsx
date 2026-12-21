@@ -1,12 +1,15 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
 import RaceComparisonChart from '@/components/race-comparison-chart';
 import { DOMAIN_OPTIONS } from '@/lib/domain-constants';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { AlertTriangle } from 'lucide-react';
+import RaceBasisNote from '@/components/race-basis-note';
+import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
+import { publishedValue, canonicalDomain } from '@/lib/data-guards';
 
 const RACE_LABELS: Record<string, string> = {
   ne_state_avg: 'NE State Avg',
@@ -97,14 +100,19 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
   const [geoB, setGeoB] = useState('');
   const [domain, setDomain] = useState('');
   const [selectedIndicator, setSelectedIndicator] = useState('');
+  // The registry names superseded ids (their cells live under the replacement id): keep them out of the picker.
+  const [registry, setRegistry] = useState<Registry | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadIndicatorRegistry().then(r => { if (live) setRegistry(r); }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
 
-  function getGeoName(id: string): string {
-    return geoNames[id] ?? id;
-  }
+  const getGeoName = useCallback((id: string): string => geoNames[id] ?? id, [geoNames]);
 
   // Only show domains that exist in the data
   const availableDomains = useMemo(() => {
-    const domainsInData = new Set(data.map((r) => r.domain).filter(Boolean));
+    const domainsInData = new Set(data.map((r) => canonicalDomain(r.domain)).filter(Boolean));
     return DOMAIN_OPTIONS.filter((o) => o.value === '' || domainsInData.has(o.value));
   }, [data]);
 
@@ -113,13 +121,14 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
     const set = new Set<string>();
     for (const r of data) if (r.geography_id) set.add(r.geography_id);
     return Array.from(set).sort((a, b) => getGeoName(a).localeCompare(getGeoName(b)));
-  }, [data, geoNames]);
+  }, [data, getGeoName]);
 
   // Indicators available for selected domain (deduplicated by display label)
   const indicators = useMemo(() => {
     const byId = new Map<string, string>();
     for (const r of data) {
-      if (domain && r.domain !== domain) continue;
+      if (domain && canonicalDomain(r.domain) !== domain) continue;
+      if (registry?.get(r.indicator_id)?.supersededBy) continue;
       if (!byId.has(r.indicator_id)) {
         byId.set(r.indicator_id, formatIndicatorLabel(r.indicator_id, r.label));
       }
@@ -133,10 +142,10 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
       }
     }
     return result.sort((a, b) => a.label.localeCompare(b.label));
-  }, [data, domain]);
+  }, [data, domain, registry]);
 
   // Values for each geo × indicator
-  function buildValues(geoId: string) {
+  const buildValues = useCallback((geoId: string) => {
     if (!geoId || !selectedIndicator) return [];
     const rows = data.filter((r) => r.geography_id === geoId && r.indicator_id === selectedIndicator);
     return rows.map((r) => {
@@ -146,14 +155,15 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
       return {
         race: normalized,
         raceLabel: getRaceLabel(normalized, rawLabel),
-        value: r.value as number | null,
+        // a suppressed or unreliable cell keeps its raw value in the data but is never charted or tabulated
+        value: publishedValue(r, r.unit),
         moe: r.moe,
       };
     }).filter((v) => v.value != null);
-  }
+  }, [data, selectedIndicator]);
 
-  const valuesA = useMemo(() => buildValues(geoA), [geoA, selectedIndicator, data]);
-  const valuesB = useMemo(() => buildValues(geoB), [geoB, selectedIndicator, data]);
+  const valuesA = useMemo(() => buildValues(geoA), [buildValues, geoA]);
+  const valuesB = useMemo(() => buildValues(geoB), [buildValues, geoB]);
   const indicatorLabel = indicators.find((i) => i.value === selectedIndicator)?.label ?? selectedIndicator;
   const indicatorUnit = useMemo(() => {
     if (!selectedIndicator) return '';
@@ -173,8 +183,9 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
       {/* Controls */}
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem', alignItems: 'flex-end' }}>
         <div>
-          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Domain</label>
+          <label htmlFor="cmp-domain" style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Domain</label>
           <select
+            id="cmp-domain"
             value={domain}
             onChange={(e) => { setDomain(e.target.value); setSelectedIndicator(''); }}
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
@@ -183,8 +194,9 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
           </select>
         </div>
         <div style={{ flex: 1, minWidth: 200 }}>
-          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Indicator</label>
+          <label htmlFor="cmp-indicator" style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Indicator</label>
           <select
+            id="cmp-indicator"
             value={selectedIndicator}
             onChange={(e) => setSelectedIndicator(e.target.value)}
             style={{ width: '100%', fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
@@ -194,8 +206,9 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
           </select>
         </div>
         <div>
-          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Geography A</label>
+          <label htmlFor="cmp-geo-a" style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Geography A</label>
           <select
+            id="cmp-geo-a"
             value={geoA}
             onChange={(e) => setGeoA(e.target.value)}
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
@@ -205,8 +218,9 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
           </select>
         </div>
         <div>
-          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Geography B</label>
+          <label htmlFor="cmp-geo-b" style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Geography B</label>
           <select
+            id="cmp-geo-b"
             value={geoB}
             onChange={(e) => setGeoB(e.target.value)}
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
@@ -268,6 +282,8 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
         </p>
       )}
 
+      {selectedIndicator && <RaceBasisNote ids={[selectedIndicator]} registry={registry} />}
+
       {/* Difference table */}
       {selectedIndicator && geoA && geoB && valuesA.length > 0 && valuesB.length > 0 && (() => {
         const races = Array.from(new Set([...valuesA.map((v) => v.race), ...valuesB.map((v) => v.race)]));
@@ -311,6 +327,7 @@ export default function CompareClient({ data, geoNames = {} }: Props) {
                 })}
               </tbody>
             </table>
+            <p style={{ fontSize: 11, color: '#71767a', marginTop: 6 }}>A dash means no published estimate: the figure is suppressed (small sample or wide margin of error) or not available.</p>
           </div>
         );
       })()}

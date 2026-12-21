@@ -1,15 +1,8 @@
 ﻿import type { Metadata } from 'next';
-import type { IndicatorRow } from '@/lib/types';
-import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
 import criminalJusticeAllrace from '@/public/data/geo_indicators_criminal_justice_allrace.json';
 import socialJusticeR1Raw from '@/public/data/geo_indicators_social_justice_r1_allrace.json';
-import analyzeToolsRaw from '@/public/data/analyze_tools_data.json';
-import zctagapsRaw from '@/public/data/equity_gap_by_zcta.json';
-import countyAllraceRaw from '@/public/data/geo_indicators_acs_allrace_county.json';
-import countyEducationRaw from '@/public/data/geo_indicators_education_allrace_county.json';
-import countyHealthRaw from '@/public/data/geo_indicators_health_allrace_county.json';
 import Breadcrumb from '@/components/breadcrumb';
-import AnalyzeClient from '@/components/analyze-client';
+import AnalyzeDataLoader from '@/components/analyze-data-loader';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
@@ -56,31 +49,6 @@ export const metadata: Metadata = {
   },
 };
 
-type AllraceItem = { indicator_id: string; race_code: string; value: number };
-type CanonicalItem = { indicator_id: string; domain?: string; label?: string; black?: number | null; white?: number | null; rate_ratio?: number | null };
-type ToolDataMap = Record<string, { allrace: AllraceItem[]; canonical?: CanonicalItem[] }>;
-
-type SJR1Item = { indicator_id: string; domain: string; geography_id: string; value: number; raceth_label?: string; year?: string | number };
-const socialJusticeR1 = (socialJusticeR1Raw as unknown as SJR1Item[]).map(r => ({
-  ...r,
-  race_code: r.raceth_label ?? '',
-  race_group: r.raceth_label ?? '',
-  year: typeof r.year === 'string' ? (parseInt(r.year) || 2023) : (r.year ?? 2023),
-})) as unknown as IndicatorRow[];
-
-const ALL_ROWS = [
-  ...(canonicalAllrace as unknown as IndicatorRow[]),
-  ...(criminalJusticeAllrace as unknown as IndicatorRow[]),
-  ...socialJusticeR1,
-];
-const TOOL_DATA = analyzeToolsRaw as unknown as ToolDataMap;
-const ZCTA_GAPS = zctagapsRaw as Record<string, number>;
-const COUNTY_DATA = [
-  ...(countyAllraceRaw as unknown as IndicatorRow[]),
-  ...(countyEducationRaw as unknown as IndicatorRow[]),
-  ...(countyHealthRaw as unknown as IndicatorRow[]),
-].filter((r) => r.geography_id !== 'NE');
-
 const breadcrumbLd = breadcrumbJsonLd([
   { name: 'Home', url: 'https://neequityatlas.com' },
   { name: 'Analyze', url: 'https://neequityatlas.com/analyze' },
@@ -103,7 +71,7 @@ const datasetLd = datasetJsonLd({
 
 export default function AnalyzeJusticePage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={datasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Criminal Justice' }]} />
@@ -115,7 +83,7 @@ export default function AnalyzeJusticePage() {
           </p>
         </div>
       </header>
-      <AnalyzeClient data={ALL_ROWS} countyData={COUNTY_DATA} toolData={TOOL_DATA} zctaGaps={ZCTA_GAPS} defaultDomain="criminal_justice" />
+      <AnalyzeDataLoader defaultDomain="criminal_justice" />
     </main>
   );
 }

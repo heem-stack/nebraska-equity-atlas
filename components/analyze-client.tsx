@@ -1,83 +1,47 @@
 ﻿'use client';
 
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useRef, useId, Children, cloneElement, isValidElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import supplementalData from '@/public/data/analyze_supplemental_data.json';
 import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
 import GEO_OPTIONS from '@/public/data/analyze_geo_options.json';
 const ALL_COUNTIES = GEO_OPTIONS.counties;
 const ALL_CITIES = (GEO_OPTIONS as unknown as { cities: { id: string; display: string }[] }).cities ?? [];
-import downloadsMeta from '@/public/data/downloads_meta.json';
 import INDICATOR_OPTIONS from '@/public/data/analyze_indicator_options.json';
-import REI_SCORES_RAW from '@/public/data/rei_scores.json';
 type ReiScoreRow = {
   geo_id: string; geo_type: string; rei: number; n_domains: number;
   domain_scores: Record<string, number>; race_disparity: Record<string, number>;
   domains: Record<string, { iod: number; n_indicators: number; indicators: Array<{ indicator_id: string; iod: number; race_rrs: Record<string, number>; n_races: number }> }>;
 };
-const REI_SCORES = REI_SCORES_RAW as unknown as ReiScoreRow[];
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell,
-  ResponsiveContainer, ReferenceLine,
-} from 'recharts';
+let reiScoresCache: ReiScoreRow[] | null = null;
+let reiScoresPromise: Promise<ReiScoreRow[]> | null = null;
+function loadReiScores(): Promise<ReiScoreRow[]> {
+  if (!reiScoresPromise) {
+    reiScoresPromise = fetch('/data/rei_scores.json')
+      .then((r) => { if (!r.ok) throw new Error(`rei_scores: HTTP ${r.status}`); return r.json() as Promise<ReiScoreRow[]>; })
+      .then((d) => { reiScoresCache = d; return d; });
+    reiScoresPromise.catch(() => { reiScoresPromise = null; });
+  }
+  return reiScoresPromise;
+}
+
+import dynamic from 'next/dynamic';
 import { fetchAvailableYears } from '@/lib/api';
+import { loadCountyShardRows } from '@/lib/analyze-county-shard';
+import { buildCanMap, groupValue, dynRateRatio, type CanSummary } from '@/lib/analyze-can-map';
+import { publishedValue, safeRateRatio, canonicalDomain, domainLabel as guardDomainLabel, CANONICAL_DOMAINS, type GuardRow } from '@/lib/data-guards';
+import RaceBasisNote from '@/components/race-basis-note';
+
+// recharts is loaded only when a tool actually draws a chart; the fixed-height placeholder keeps layout stable.
+const AnalyzeBarChart = dynamic(() => import('@/components/analyze-bar-chart'), {
+  ssr: false,
+  loading: () => <div style={{ height: 200 }} aria-hidden="true" />,
+});
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { DOMAIN_LABELS as CANONICAL_DOMAIN_LABELS } from '@/lib/domain-constants';
 import { GlossaryTerm } from '@/components/glossary-term';
 
-
-type CanSummary = {
-  indicatorId: string; domain: string; black: number | null; white?: number | null; rr?: number | null; year?: number;
-  hispanic?: number | null; asian?: number | null; aian?: number | null; nhpi?: number | null;
-  multiracial?: number | null; other?: number | null; ne_state_avg?: number | null; poc?: number | null;
-};
-
-function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
-  const groups = new Map<string, IndicatorRow[]>();
-  for (const r of rows) {
-    if (!groups.has(r.indicator_id)) groups.set(r.indicator_id, []);
-    groups.get(r.indicator_id)!.push(r);
-  }
-  const map = new Map<string, CanSummary>();
-  for (const [id, grp] of groups) {
-    const getCode = (r: IndicatorRow): string | undefined =>
-      (r as unknown as { race_code?: string }).race_code ?? r.race_group;
-    const b = grp.find(r => { const c = getCode(r); return c === 'B' || c === 'BLA' || c === 'Black or African American' || c === 'black' || c === 'Black' || c === 'Black alone' || c === 'Black or African American alone'; });
-    const w = grp.find(r => { const c = getCode(r); return c === 'W' || c === 'WNH' || c === 'WHI' || c === 'W_NH' || c === 'white' || (typeof c === 'string' && c.startsWith('White') && !c.includes('Not')); });
-    const h = grp.find(r => { const c = getCode(r); return c === 'H' || c === 'HIS' || c === 'Hispanic or Latino' || c === 'hispanic' || c === 'Hispanic (any race)' || c === 'Hispanic/Latino' || c === 'Hispanic' || c === 'Hispanic or Latino (any race)' || c === 'Latino'; });
-    const a = grp.find(r => { const c = getCode(r); return c === 'A' || c === 'ASI' || c === 'asian' || c === 'Asian alone' || c === 'Asian'; });
-    const n = grp.find(r => { const c = getCode(r); return c === 'AIA' || c === 'AIAN' || c === 'American Indian or Alaska Native' || c === 'aian' || c === 'American Indian and Alaska Native alone' || c === 'American Indian and Alaska Native' || c === 'American Indian/Alaska Native alone' || c === 'American Indian / Alaska Native alone' || c === 'American Indian / Alaska Native' || c === 'Native American' || c === 'American Indian'; });
-    const p = grp.find(r => { const c = getCode(r); return c === 'NHP' || c === 'NHPI' || c === 'nhpi' || c === 'Native Hawaiian and Other Pacific Islander alone' || c === 'Native Hawaiian and Other Pacific Islander' || c === 'Native Hawaiian / Pacific Islander alone' || c === 'Native Hawaiian/Pacific Islander'; });
-    const m = grp.find(r => { const c = getCode(r); return c === 'MUL' || c === 'TOM' || c === 'Two or more races' || c === 'Two or More Races' || c === 'multiracial' || c === 'Multiracial' || c === 'Two or more races alone' || c === 'Other/Two+ races'; });
-    const oth = grp.find(r => { const c = getCode(r); return c === 'O' || c === 'OTH' || c === 'OTHER' || c === 'other' || c === 'Other' || c === 'Some other race alone' || c === 'Other race'; });
-    const tot = grp.find(r => { const c = getCode(r); return c === 'TOT' || c === 'total' || c === 'Total' || c === 'Nebraska State Average' || c === 'NE State Average' || c === 'All' || c === 'All races'; });
-    // 2026-12-17: 'People of color'/poc is a real, distinct race_group in the newer
-    // "_r1_allrace" source files (confirmed via geo_indicators_social_justice_r1_allrace.json
-    // and geo_indicators_education_r1_allrace.json, which both carry a 9-code schema where
-    // raceth=06 is 'Mixed/other' (multiracial) and raceth=07 is a SEPARATE 'People of color'
-    // aggregate with its own real values). Deliberately NOT matching on raw strings that could
-    // also appear in the older/legacy "_allrace"/"_allrace_v2" files, where raceth=07 carries
-    // CONFLICTING labels on the same row (race_label says 'Multiracial', raceth_label says
-    // 'People of color') -- those legacy files are not currently imported by any Analyze page
-    // (confirmed via grep across app/analyze/*/page.tsx), so this matcher only ever sees the
-    // clean, unambiguous r1-style rows in practice; if a legacy file is ever wired in later,
-    // re-check for the same race_label/raceth_label conflict before trusting this match.
-    const poc = grp.find(r => { const c = getCode(r); return c === 'POC' || c === 'poc' || c === 'People of color' || c === 'People of Color'; });
-    const yr = (grp[0] as unknown as { vintage_year?: number }).vintage_year ?? grp[0].vintage_year ?? undefined;
-    const anyRacePresent = [b, w, h, a, n, p, m, oth, tot, poc].some(x => x?.value != null);
-    if (anyRacePresent) {
-      map.set(id, {
-        indicatorId: id, domain: grp[0].domain,
-        black: b?.value ?? null, white: w?.value ?? null,
-        year: yr as number | undefined,
-        hispanic: h?.value ?? null, asian: a?.value ?? null, aian: n?.value ?? null,
-        nhpi: p?.value ?? null, multiracial: m?.value ?? null, other: oth?.value ?? null, ne_state_avg: tot?.value ?? null,
-        poc: poc?.value ?? null,
-      });
-    }
-  }
-  return map;
-}
 
 function fmt(n: number | null | undefined, d = 1): string {
   return n != null ? n.toFixed(d) : 'N/A';
@@ -464,6 +428,24 @@ const INDICATOR_LABELS: Record<string, string> = {
   'WF008': 'Wage Gap (Relative to White Median)',
 };
 
+/** Tool input row: a visible <label> tied to its control(s) so screen readers announce the control by that label.
+ *  Every select/input child without its own aria-label receives a shared generated id. */
+function AzField({ label, children }: { label: string; children: ReactNode }) {
+  const baseId = useId();
+  let n = 0;
+  const wired = Children.map(children, child => {
+    if (!isValidElement(child)) return child;
+    const p = child.props as { id?: string; 'aria-label'?: string };
+    if ((child.type === 'select' || child.type === 'input') && !p['aria-label'] && !p.id) {
+      const id = n === 0 ? baseId : baseId + '-' + n;
+      n += 1;
+      return cloneElement(child as ReactElement<{ id?: string }>, { id });
+    }
+    return child;
+  });
+  return <div className="az-field"><label htmlFor={baseId}>{label}</label>{wired}</div>;
+}
+
 export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, defaultDomain = 'all' }: Props) {
   const [outputs, setOutputs] = useState<Record<string, string>>({});
   // Set by cv() when a tool's result actually used one of the pooled 2020-2024 ACS indicators;
@@ -471,6 +453,16 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   const cvUsedPooledEstimateRef = useRef(false);
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [domain, setDomain] = useState(defaultDomain);
+  // ?domain=... / ?domains=... (including old slugs such as justice or workforce) selects the matching tool group
+  useEffect(() => {
+    const qs = new URLSearchParams(window.location.search);
+    const raw = qs.get('domain') ?? qs.get('domains');
+    if (!raw) return;
+    const want = canonicalDomain(raw.split(',')[0]);
+    const toolGroup: Record<string, string> = { housing: 'urban', workforce_development: 'workforce_development' };
+    const target = toolGroup[want] ?? want;
+    if (target === 'all' || TOOLS.some(t => t.domain === target)) setDomain(target);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [indSearch, setIndSearch] = useState('');
   const [selectedGeo, setSelectedGeo] = useState<string>('state');
   const [selectedGeoId, setSelectedGeoId] = useState<string>('NE');
@@ -487,6 +479,21 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   useEffect(() => {
     fetchAvailableYears().then(setAvailableYears).catch(() => {});
   }, []);
+  // Large lookup tables are fetched only for the domains whose tools need them, not bundled into every analyze page.
+  const [reiScores, setReiScores] = useState<ReiScoreRow[] | null>(reiScoresCache);
+  useEffect(() => {
+    if (reiScores || (domain !== 'demographics' && domain !== 'all')) return;
+    let alive = true;
+    loadReiScores().then((d) => { if (alive) setReiScores(d); }, () => {});
+    return () => { alive = false; };
+  }, [domain, reiScores]);
+  const [countyShard, setCountyShard] = useState<{ fips: string; rows: IndicatorRow[] } | null>(null);
+  useEffect(() => {
+    if (!/^31\d{3}$/.test(selectedGeoId)) return;
+    let alive = true;
+    loadCountyShardRows(selectedGeoId).then((rows) => { if (alive) setCountyShard({ fips: selectedGeoId, rows }); }, () => {});
+    return () => { alive = false; };
+  }, [selectedGeoId]);
   useEffect(() => {
     import('dompurify').then(m => {
       const dp = m.default;
@@ -505,12 +512,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (selectedGeoId === 'NE') return data;
     const normalizeId = (r: IndicatorRow): IndicatorRow =>
       COUNTY_ID_MAP[r.indicator_id] ? { ...r, indicator_id: COUNTY_ID_MAP[r.indicator_id] } : r;
+    const fromShard = countyShard && countyShard.fips === selectedGeoId ? countyShard.rows : [];
     if (countyData) {
       const filtered = countyData.filter((r: IndicatorRow) => r.geography_id === selectedGeoId);
-      if (filtered.length > 0) return filtered.map(normalizeId);
+      if (filtered.length > 0 || fromShard.length > 0) return [...filtered, ...fromShard].map(normalizeId);
     }
-    return data.filter((r: IndicatorRow) => r.geography_id === selectedGeoId).map(normalizeId);
-  }, [data, countyData, selectedGeoId]);
+    return [...data.filter((r: IndicatorRow) => r.geography_id === selectedGeoId), ...fromShard].map(normalizeId);
+  }, [data, countyData, selectedGeoId, countyShard]);
 
   const canMap = useMemo(() => buildCanMap(geoFilteredData), [geoFilteredData]);
   const neCanMap = useMemo(() => buildCanMap(data), [data]);
@@ -538,7 +546,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       // Use NE State Average as reference if available; fall back to white
       const refVal = (v.ne_state_avg != null && v.ne_state_avg > 0) ? v.ne_state_avg
         : (v.white != null && v.white > 0) ? v.white : null;
-      if (v.black != null && refVal != null) v.rr = v.black / refVal;
+      if (v.black != null && refVal != null) v.rr = safeRateRatio({ value: v.black }, { value: refVal });
     }
     return map;
   }, [toolData]);
@@ -549,7 +557,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       type CanItem = { indicator_id: string; black?: number | null; white?: number | null; rate_ratio?: number | null; domain?: string; label?: string };
       for (const item of ((tool as unknown as { canonical?: CanItem[] }).canonical ?? [])) {
         if (!map.has(item.indicator_id) && (item.black != null || item.white != null)) {
-          const rr = item.rate_ratio ?? null;
+          const rr = item.rate_ratio != null && Number.isFinite(item.rate_ratio) && item.white !== 0 ? item.rate_ratio : null;
           map.set(item.indicator_id, { black: item.black ?? null, white: item.white ?? null, rr, domain: item.domain, label: item.label });
         }
       }
@@ -592,10 +600,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   // Dynamic rate ratio: focusRace / compareRace (uses component state ? no hardcoded Black/White)
   function getDynRR(c: CvResult | CanSummary | null): number | null {
-    const fv = getGroupValue(c, focusRace);
-    const rv = getGroupValue(c, compareRace);
-    if (fv == null || rv == null || rv === 0) return null;
-    return fv / rv;
+    return dynRateRatio(c as unknown as Record<string, number | null | undefined> | null, focusRace, compareRace);
   }
 
   // Human-readable labels for the selected races
@@ -678,7 +683,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (!c) return row('flag-gold', label, 'Data not available for selected indicator.');
     const focusVal = getGroupValue(c, focusRace);
     const compareVal = getGroupValue(c, compareRace);
-    const dynRR = focusVal != null && compareVal != null && compareVal !== 0 ? focusVal / compareVal : null;
+    const dynRR = safeRateRatio({ value: focusVal }, { value: compareVal });
     const lw = (dynRR ?? 1) < 1;
     const cls = focusVal != null ? rrClass(dynRR ?? 1, lw) : 'flag-gold';
     const rrStr = dynRR != null ? ` — ${dynRR.toFixed(2)}x vs ${cLabel}` : '';
@@ -714,7 +719,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     for (const r of geoFilteredData) {
       if (r.indicator_id === indicatorId) {
         const code = (r as IndicatorRow & { race_code?: string }).race_code ?? r.race_group ?? '';
-        if (r.value != null) addRow(code, r.value as number);
+        const pv = publishedValue(r as unknown as GuardRow);
+        if (pv != null) addRow(code, pv);
       }
     }
     const ORDER = ['NE State Avg', 'Black', 'White', 'Hispanic', 'Asian', 'AIAN', 'NHPI', 'Multiracial'];
@@ -1476,8 +1482,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     };
 
     const domainInds = new Set<string>();
-    for (const [id, c] of canonicalToolMap.entries()) { if (c.domain === domainKey) domainInds.add(id); }
-    for (const r of geoFilteredData) { if (r.domain === domainKey) domainInds.add(r.indicator_id); }
+    const wantDomain = canonicalDomain(domainKey);
+    for (const [id, c] of canonicalToolMap.entries()) { if (canonicalDomain(c.domain) === wantDomain) domainInds.add(id); }
+    for (const r of geoFilteredData) { if (canonicalDomain(r.domain) === wantDomain) domainInds.add(r.indicator_id); }
 
     const rows = Array.from(domainInds).map(id => {
       const raceVals = cvAll(id);
@@ -2315,14 +2322,17 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const geoId = selectedGeoId === 'NE' ? '31'
       : selectedGeoId.startsWith('City:') ? '31'
       : selectedGeoId;
-    const reiRow = REI_SCORES.find(r => r.geo_id === geoId)
-      ?? REI_SCORES.find(r => r.geo_id === '31');
+    const reiList = reiScores ?? [];
+    const reiRow = reiList.find(r => r.geo_id === geoId)
+      ?? reiList.find(r => r.geo_id === '31');
     if (!reiRow) {
       out('rei1', wrap(row('flag-gold', 'Racial Equity Index', `REI data not available for the selected geography — NE statewide data is loading. Try selecting Nebraska (statewide) if another geography is selected.`), cite('Source: Nebraska Equity Atlas REI methodology. Scores 0–100; 100 = perfect equity.')));
       return;
     }
     const reiCls = reiRow.rei >= 70 ? 'flag-grn' : reiRow.rei >= 40 ? 'flag-gold' : 'flag-red';
     const totalIndicators = Object.values(reiRow.domains).reduce((s, d) => s + d.n_indicators, 0);
+    // gifted_talented is an input to the Education score but is not comparable across race groups (registry: comparableAcrossRaces=false)
+    const reiHasGifted = Object.values(reiRow.domains).some(d => d.indicators.some(i => i.indicator_id === 'gifted_talented'));
     const domainRows = Object.entries(reiRow.domain_scores)
       .sort((a, b) => b[1] - a[1])
       .map(([d, s]) => {
@@ -2339,6 +2349,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row(reiCls, 'Overall Racial Equity Index Score',
         `${reiRow.rei.toFixed(1)} / 100 — ${reiRow.rei >= 70 ? 'HIGH equity' : reiRow.rei >= 40 ? 'MODERATE equity' : 'LOW equity'}`),
       row('', 'Coverage', `${reiRow.n_domains} domains — ${totalIndicators} indicators`),
+      reiHasGifted ? cite('Note: the Education score includes gifted-and-talented enrollment, which is not comparable across race groups; read the Education score and the race-specific scores as indicative.') : '',
       '<div class="az-cite" style="font-weight:700;border-left:3px solid #374151;margin-top:8px;background:transparent">Domain Scores (higher = more equitable)</div>',
       ...domainRows,
       '<div class="az-cite" style="font-weight:700;border-left:3px solid #374151;margin-top:8px;background:transparent">Race-Specific Equity Scores</div>',
@@ -2647,66 +2658,66 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
 
   const TOOLS: ToolDef[] = [
     { id:'ph1', domain:'health', badge:'PH-1', color:'ph', title:'Premature Death Gap Calculator', desc:'Compute years of potential life lost (YPLL) by race from CHR 2025 vs HP2030 benchmark.', onRun:runPH1,
-      inputs: <div className="az-field"><label>County</label><select value={inp('ph1-county','Douglas')} onChange={e=>{setInp('ph1-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
+      inputs: <AzField label="County"><select value={inp('ph1-county','Douglas')} onChange={e=>{setInp('ph1-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></AzField> },
     { id:'ph2', domain:'health', badge:'PH-2', color:'ph', title:'Health Disparity Screener', desc:'Compare rates across racial and ethnic groups for any health indicator.', onRun:runPH2,
-      inputs: <div className="az-field"><label>Indicator</label><input type="text" placeholder="Search health indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>ind.domain==='health'&&(!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase()))).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></div> },
+      inputs: <AzField label="Indicator"><input type="text" aria-label="Search health indicators" placeholder="Search health indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>ind.domain==='health'&&(!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase()))).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></AzField> },
     { id:'ph3', domain:'health', badge:'PH-3', color:'ph', title:'Uninsured Rate Access Panel', desc:'Statewide uninsurance and Medicaid enrollment analysis by race and ethnicity.', onRun:() => runPH3(), inputs:null },
     { id:'ph4', domain:'health', badge:'PH-4', color:'ph', title:'Mental Health Resource Gap', desc:'HPSA shortage areas combined with uninsurance as access barriers.', onRun:runPH4,
-      inputs: <div className="az-field"><label>County</label><select value={inp('ph4-county','Douglas')} onChange={e=>{setInp('ph4-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
+      inputs: <AzField label="County"><select value={inp('ph4-county','Douglas')} onChange={e=>{setInp('ph4-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></AzField> },
     { id:'ph5', domain:'health', badge:'PH-5', color:'ph', title:'Environmental Burden Index', desc:'Food access desert exposure and poverty concentration by race.', onRun:() => runPH5(), inputs:null },
     { id:'hi1', domain:'health_insurance', badge:'HI-1', color:'ph', title:'Uninsured Rate Gap Analyzer', desc:'Uninsured rate by race with disparity ratio, absolute gap, and HP2030 benchmark comparison.', onRun:runHI1, inputs:null },
     { id:'hi2', domain:'health_insurance', badge:'HI-2', color:'ph', title:'Insurance Disparity Screener', desc:'Compare health insurance coverage indicators across racial and ethnic groups.', onRun:runHI2,
-      inputs: <div className="az-field"><label>Indicator</label><input type="text" placeholder="Search indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('hi2-ind','acs5_2024.uninsured')} onChange={e=>setInp('hi2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase())).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></div> },
+      inputs: <AzField label="Indicator"><input type="text" aria-label="Search indicators" placeholder="Search indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('hi2-ind','acs5_2024.uninsured')} onChange={e=>setInp('hi2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase())).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></AzField> },
     { id:'hi3', domain:'health_insurance', badge:'HI-3', color:'ph', title:'Medicaid/CHIP Enrollment Profile', desc:'KFF Medicaid enrollment data by race with HP2030 benchmark comparison.', onRun:runHI3, inputs:null },
     { id:'hi4', domain:'health_insurance', badge:'HI-4', color:'ph', title:'Insurance Coverage Barriers', desc:'Combined uninsured rate and cost-barrier-to-care analysis by race.', onRun:runHI4, inputs:null },
     { id:'hi5', domain:'health_insurance', badge:'HI-5', color:'ph', title:'Health Insurance Needs Statement', desc:'Auto-generate a data-driven health insurance needs statement for grant applications.', onRun:runHI5, inputs:null },
     { id:'up1', domain:'urban', badge:'UP-1', color:'urban', title:'Segregation Index', desc:'HOLC redlining zones and residential dissimilarity in Nebraska cities.', onRun:runUP1,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('up1-geo','City:Omaha')} onChange={e=>setInp('up1-geo',e.target.value)}>{[...GEO_OPTIONS.state.map(s=><option key={s.id} value={s.id}>{s.display}</option>),...GEO_OPTIONS.cities.map(c=><option key={c.id} value={c.id}>{c.display}</option>)]}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('up1-geo','City:Omaha')} onChange={e=>setInp('up1-geo',e.target.value)}>{[...GEO_OPTIONS.state.map(s=><option key={s.id} value={s.id}>{s.display}</option>),...GEO_OPTIONS.cities.map(c=><option key={c.id} value={c.id}>{c.display}</option>)]}</select></AzField> },
     { id:'up2', domain:'urban', badge:'UP-2', color:'urban', title:'Transit Equity Analyzer', desc:'Public transit dependency gap by race and ethnicity.', onRun:runUP2, inputs:null },
     { id:'up3', domain:'urban', badge:'UP-3', color:'urban', title:'Green Space Access', desc:'Park access and poverty concentration by race in NE urban areas.', onRun:runUP3, inputs:null },
     { id:'up4', domain:'urban', badge:'UP-4', color:'urban', title:'Displacement Risk Score', desc:'NE statewide + Douglas Co. benchmarks: cost burden, mortgage denial, ALICE distress. Not ZIP-specific — see Search page for local data.', onRun:runUP4,
-      inputs: <div className="az-field"><label>ZIP Code</label><input type="text" value={inp('up4-zip','68104')} onChange={e=>setInp('up4-zip',e.target.value)} style={{width:'90px'}} maxLength={5} /></div> },
+      inputs: <AzField label="ZIP Code"><input type="text" value={inp('up4-zip','68104')} onChange={e=>setInp('up4-zip',e.target.value)} style={{width:'90px'}} maxLength={5} /></AzField> },
     { id:'up5', domain:'urban', badge:'UP-5', color:'urban', title:'Infrastructure Investment Gap', desc:'Plumbing deficiencies, pre-1940 housing, and cost burden disparities.', onRun:runUP5, inputs:null },
     { id:'cp1', domain:'construction', badge:'CP-1', color:'cp', title:'Minority Contractor Finder', desc:'Black employer firm supply and government contracting representation.', onRun:runCP1,
-      inputs: <div className="az-field"><label>County</label><select value={inp('cp1-county','Douglas')} onChange={e=>{setInp('cp1-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></div> },
+      inputs: <AzField label="County"><select value={inp('cp1-county','Douglas')} onChange={e=>{setInp('cp1-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></AzField> },
     { id:'cp2', domain:'construction', badge:'CP-2', color:'cp', title:'DBE Goal Calculator', desc:'Recommended DBE participation goal based on project value and market share.', onRun:runCP2,
-      inputs: <div className="az-field"><label>Project Amount ($)</label><input type="text" value={inp('cp2-amt','5000000')} onChange={e=>setInp('cp2-amt',e.target.value)} style={{width:'120px'}} /></div> },
+      inputs: <AzField label="Project Amount ($)"><input type="text" value={inp('cp2-amt','5000000')} onChange={e=>setInp('cp2-amt',e.target.value)} style={{width:'120px'}} /></AzField> },
     { id:'cp3', domain:'construction', badge:'CP-3', color:'cp', title:'Prevailing Wage Checker', desc:'Wage access disparities and housing wage gap for NE workers.', onRun:runCP3, inputs:null },
     { id:'cp4', domain:'construction', badge:'CP-4', color:'cp', title:'Section 3 Workforce Requirements', desc:'HUD Section 3 trigger analysis and local hire requirement calculation.', onRun:runCP4,
-      inputs: <div className="az-field"><label>Project Amount ($)</label><input type="text" value={inp('cp4-amt','500000')} onChange={e=>setInp('cp4-amt',e.target.value)} style={{width:'120px'}} /></div> },
+      inputs: <AzField label="Project Amount ($)"><input type="text" value={inp('cp4-amt','500000')} onChange={e=>setInp('cp4-amt',e.target.value)} style={{width:'120px'}} /></AzField> },
     { id:'cp5', domain:'construction', badge:'CP-5', color:'cp', title:'Community Benefit Tracker', desc:'Project baseline metrics: poverty, income gap, living wage deficit.', onRun:runCP5, inputs:null },
     { id:'bb1', domain:'infrastructure', badge:'BB-1', color:'cp', title:'Broadband Access Equity', desc:'Broadband subscription rates by race — digital divide analysis across Nebraska.', onRun:runBB1, inputs:null },
     { id:'tr1', domain:'infrastructure', badge:'TR-1', color:'cp', title:'Public Transit Access Equity', desc:'Public transit commute rates by race — transportation access disparity analysis.', onRun:runTR1, inputs:null },
     { id:'ec1', domain:'economics', badge:'EC-1', color:'ec', title:'Income Inequality Decomposition', desc:'Income and poverty gap by race with per capita breakdown.', onRun:() => runEC1(),
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec1-geo','Nebraska statewide')} onChange={e=>{setInp('ec1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('ec1-geo','Nebraska statewide')} onChange={e=>{setInp('ec1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'ec2', domain:'economics', badge:'EC-2', color:'ec', title:'Labor Market Discrimination Index', desc:'Unemployment ratio and occupational concentration — structural barriers.', onRun:runEC2,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec2-geo','Nebraska statewide')} onChange={e=>{setInp('ec2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('ec2-geo','Nebraska statewide')} onChange={e=>{setInp('ec2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'ec3', domain:'economics', badge:'EC-3', color:'ec', title:'Business Formation Gap', desc:'Minority-owned firms, SBA loan data, and capital access denial rates.', onRun:runEC3,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec3-geo','Nebraska statewide')} onChange={e=>{setInp('ec3-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('ec3-geo','Nebraska statewide')} onChange={e=>{setInp('ec3-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'ec4', domain:'economics', badge:'EC-4', color:'ec', title:'Credit Access Disparity (HMDA)', desc:'Mortgage denial rate by year and race across all racial and ethnic groups.', onRun:runEC4,
-      inputs: <><div className="az-field"><label>Geography</label><select value={inp('ec4-geo','Nebraska statewide')} onChange={e=>{setInp('ec4-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div><div className="az-field"><label>Year</label><select value={String(selectedYear)} onChange={e=>setSelectedYear(Number(e.target.value))}>{[...availableYears].sort((a,b)=>b-a).map(y=><option key={y} value={String(y)}>{y}</option>)}</select></div></> },
+      inputs: <><AzField label="Geography"><select value={inp('ec4-geo','Nebraska statewide')} onChange={e=>{setInp('ec4-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField><AzField label="Year"><select value={String(selectedYear)} onChange={e=>setSelectedYear(Number(e.target.value))}>{[...availableYears].sort((a,b)=>b-a).map(y=><option key={y} value={String(y)}>{y}</option>)}</select></AzField></> },
     { id:'ec5', domain:'economics', badge:'EC-5', color:'ec', title:'Economic Mobility Predictor', desc:'Composite mobility score: income + homeownership + education + employment.', onRun:runEC5,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('ec5-geo','Nebraska statewide')} onChange={e=>{setInp('ec5-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('ec5-geo','Nebraska statewide')} onChange={e=>{setInp('ec5-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'gw1', domain:'grants', badge:'GW-1', color:'gw', title:'Needs Statement Generator', desc:'Auto-generate a data-driven needs statement by program area.', onRun:runGW1,
-      inputs: <><div className="az-field"><label>Program Area</label><select value={inp('gw1-area','Health')} onChange={e=>setInp('gw1-area',e.target.value)}>{(supplementalData as unknown as {gw1ProgramAreas:string[]}).gw1ProgramAreas?.map(a=><option key={a} value={a}>{a}</option>)}</select></div><div className="az-field"><label>Geography</label><input type="text" value={inp('gw1-geo','Nebraska statewide')} onChange={e=>setInp('gw1-geo',e.target.value)} style={{width:'160px'}} /></div></> },
+      inputs: <><AzField label="Program Area"><select value={inp('gw1-area','Health')} onChange={e=>setInp('gw1-area',e.target.value)}>{(supplementalData as unknown as {gw1ProgramAreas:string[]}).gw1ProgramAreas?.map(a=><option key={a} value={a}>{a}</option>)}</select></AzField><AzField label="Geography"><input type="text" value={inp('gw1-geo','Nebraska statewide')} onChange={e=>setInp('gw1-geo',e.target.value)} style={{width:'160px'}} /></AzField></> },
     { id:'gw2', domain:'grants', badge:'GW-2', color:'gw', title:'Target Population Data Pull', desc:'Pull top 8 disparity indicators for a domain — ready to paste.', onRun:runGW2,
-      inputs: <div className="az-field"><label>Domain</label><select value={inp('gw2-domain','economics')} onChange={e=>setInp('gw2-domain',e.target.value)}>{Object.keys((downloadsMeta as unknown as {domainFiles: Record<string,unknown>}).domainFiles ?? {}).sort().map(d=><option key={d} value={d}>{CANONICAL_DOMAIN_LABELS[d] ?? d}</option>)}</select></div> },
+      inputs: <AzField label="Domain"><select value={inp('gw2-domain','economics')} onChange={e=>setInp('gw2-domain',e.target.value)}>{CANONICAL_DOMAINS.map(d=><option key={d} value={d}>{guardDomainLabel(d)}</option>)}</select></AzField> },
     { id:'gw3', domain:'grants', badge:'GW-3', color:'gw', title:'Comparable Outcomes Database', desc:'Evidence from comparable programs for outcome-based grant writing.', onRun:runGW3,
-      inputs: <div className="az-field"><label>Program Type</label><select value={inp('gw3-type','Workforce Development')} onChange={e=>setInp('gw3-type',e.target.value)}>{(supplementalData as unknown as {gw3ProgramTypes:{value:string;label:string}[]}).gw3ProgramTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></div> },
+      inputs: <AzField label="Program Type"><select value={inp('gw3-type','Workforce Development')} onChange={e=>setInp('gw3-type',e.target.value)}>{(supplementalData as unknown as {gw3ProgramTypes:{value:string;label:string}[]}).gw3ProgramTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></AzField> },
     { id:'gw4', domain:'grants', badge:'GW-4', color:'gw', title:'Budget Justification Builder', desc:'Cost benchmarks and wage data for HUD/ED/HRSA grant budgets.', onRun:runGW4,
-      inputs: <div className="az-field"><label>Program Type</label><select value={inp('gw4-type','Workforce Development')} onChange={e=>setInp('gw4-type',e.target.value)}>{(supplementalData as unknown as {gw4ProgramTypes:{value:string;label:string}[]}).gw4ProgramTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></div> },
+      inputs: <AzField label="Program Type"><select value={inp('gw4-type','Workforce Development')} onChange={e=>setInp('gw4-type',e.target.value)}>{(supplementalData as unknown as {gw4ProgramTypes:{value:string;label:string}[]}).gw4ProgramTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></AzField> },
     { id:'gw5', domain:'grants', badge:'GW-5', color:'gw', title:'Logic Model Validator', desc:'Validate a program goal against equity baselines and logic model structure.', onRun:runGW5,
-      inputs: <div className="az-field"><label>Program Goal</label><input type="text" value={inp('gw5-goal','')} onChange={e=>setInp('gw5-goal',e.target.value)} placeholder="e.g. Increase Black homeownership by 10pp" style={{width:'260px'}} /></div> },
+      inputs: <AzField label="Program Goal"><input type="text" value={inp('gw5-goal','')} onChange={e=>setInp('gw5-goal',e.target.value)} placeholder="e.g. Increase Black homeownership by 10pp" style={{width:'260px'}} /></AzField> },
     { id:'cl1', domain:'legal', badge:'CL-1', color:'cl', title:'Disparate Impact Calculator', desc:'4/5ths rule analysis for employment, juvenile justice, or housing.', onRun:runCL1,
-      inputs: <div className="az-field"><label>Area</label><select value={inp('cl1-type','Employment')} onChange={e=>setInp('cl1-type',e.target.value)}>{(supplementalData as unknown as {cl1Areas:{value:string;label:string}[]}).cl1Areas?.map(a=><option key={a.value} value={a.value}>{a.label}</option>)}</select></div> },
+      inputs: <AzField label="Area"><select value={inp('cl1-type','Employment')} onChange={e=>setInp('cl1-type',e.target.value)}>{(supplementalData as unknown as {cl1Areas:{value:string;label:string}[]}).cl1Areas?.map(a=><option key={a.value} value={a.value}>{a.label}</option>)}</select></AzField> },
     { id:'cl2', domain:'legal', badge:'CL-2', color:'cl', title:'Discrimination Evidence Compiler', desc:'NEOC charges, JJ petitions, HMDA, and traffic stop data for legal briefs.', onRun:runCL2,
-      inputs: <div className="az-field"><label>Evidence Type</label><select value={inp('cl2-type','All')} onChange={e=>setInp('cl2-type',e.target.value)}>{(supplementalData as unknown as {cl2EvidenceTypes:{value:string;label:string}[]}).cl2EvidenceTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></div> },
+      inputs: <AzField label="Evidence Type"><select value={inp('cl2-type','All')} onChange={e=>setInp('cl2-type',e.target.value)}>{(supplementalData as unknown as {cl2EvidenceTypes:{value:string;label:string}[]}).cl2EvidenceTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></AzField> },
     { id:'cl3', domain:'legal', badge:'CL-3', color:'cl', title:'Fair Housing Violation Screener', desc:'FHA protected-class indicators: homeownership, denial rates, HOLC, ALICE.', onRun:runCL3,
-      inputs: <div className="az-field"><label>ZIP Code</label><input type="text" value={inp('cl3-zip','68104')} onChange={e=>setInp('cl3-zip',e.target.value)} style={{width:'80px'}} maxLength={5} /></div> },
+      inputs: <AzField label="ZIP Code"><input type="text" value={inp('cl3-zip','68104')} onChange={e=>setInp('cl3-zip',e.target.value)} style={{width:'80px'}} maxLength={5} /></AzField> },
     { id:'cl4', domain:'legal', badge:'CL-4', color:'cl', title:'Title VI Compliance Checker', desc:'Title VI documentation requirements by program type.', onRun:runCL4,
-      inputs: <div className="az-field"><label>Program Type</label><select value={inp('cl4-prog','Community Development')} onChange={e=>setInp('cl4-prog',e.target.value)}>{(supplementalData as unknown as {cl4ProgramTypes:string[]}).cl4ProgramTypes?.map(t=><option key={t} value={t}>{t}</option>)}</select></div> },
+      inputs: <AzField label="Program Type"><select value={inp('cl4-prog','Community Development')} onChange={e=>setInp('cl4-prog',e.target.value)}>{(supplementalData as unknown as {cl4ProgramTypes:string[]}).cl4ProgramTypes?.map(t=><option key={t} value={t}>{t}</option>)}</select></AzField> },
     { id:'cl5', domain:'legal', badge:'CL-5', color:'cl', title:'Pattern & Practice Documenter', desc:'Longitudinal evidence tables for pattern-or-practice discrimination cases.', onRun:runCL5,
-      inputs: <div className="az-field"><label>Discrimination Type</label><select value={inp('cl5-type','Employment Discrimination')} onChange={e=>setInp('cl5-type',e.target.value)}>{(supplementalData as unknown as {cl5DiscriminationTypes:{value:string;label:string}[]}).cl5DiscriminationTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></div> },
+      inputs: <AzField label="Discrimination Type"><select value={inp('cl5-type','Employment Discrimination')} onChange={e=>setInp('cl5-type',e.target.value)}>{(supplementalData as unknown as {cl5DiscriminationTypes:{value:string;label:string}[]}).cl5DiscriminationTypes?.map(t=><option key={t.value} value={t.value}>{t.label}</option>)}</select></AzField> },
     { id:'cj1', domain:'criminal_justice', badge:'CJ-1', color:'cl', title:'Juvenile Justice Disparity Calculator', desc:'Juvenile placement share by race and disproportionate minority contact (DMC) analysis.', onRun:runCJ1, inputs:null },
     { id:'cj2', domain:'criminal_justice', badge:'CJ-2', color:'cl', title:'Incarceration Rate Gap', desc:'Jail booking share and Vera Institute incarceration rate ratio by race.', onRun:runCJ2, inputs:null },
     { id:'cj3', domain:'criminal_justice', badge:'CJ-3', color:'cl', title:'Crime Victim & Arrest Profile', desc:'NIBRS crime victim, known offender, and arrestee shares by race for Nebraska.', onRun:runCJ3, inputs:null },
@@ -2734,15 +2745,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'cv4', domain:'civic', badge:'CV-4', color:'ec', title:'Civic Infrastructure Assessment', desc:'Black-led nonprofits, Black business associations, civic deserts, and foundation funding gaps.', onRun:runCV4, inputs:null },
     { id:'cv5', domain:'civic', badge:'CV-5', color:'ec', title:'Civic Engagement Needs Statement', desc:'Auto-generate a data-driven civic engagement needs statement for grant applications or advocacy.', onRun:runCV5, inputs:null },
     { id:'wf1', domain:'workforce_development', badge:'WF-1', color:'ec', title:'Unemployment Gap Analyzer', desc:'Unemployment rate and disparity ratio by race — structural employment barriers.', onRun:runWF1,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf1-geo','Nebraska statewide')} onChange={e=>{setInp('wf1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('wf1-geo','Nebraska statewide')} onChange={e=>{setInp('wf1-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'wf2', domain:'workforce_development', badge:'WF-2', color:'ec', title:'Wage Equity Index', desc:'Median earnings by race, earnings ratio, and annual wage gap across all racial and ethnic groups.', onRun:runWF2,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf2-geo','Nebraska statewide')} onChange={e=>{setInp('wf2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('wf2-geo','Nebraska statewide')} onChange={e=>{setInp('wf2-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'wf3', domain:'workforce_development', badge:'WF-3', color:'ec', title:'Workforce Representation Index', desc:'Private-sector employment share and employer firm ownership rates by race.', onRun:runWF3,
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf3-geo','Nebraska statewide')} onChange={e=>{setInp('wf3-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('wf3-geo','Nebraska statewide')} onChange={e=>{setInp('wf3-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'wf4', domain:'workforce_development', badge:'WF-4', color:'ec', title:'Economic Participation Barriers', desc:'SNAP enrollment, poverty rate, and wage parity score — barriers to workforce entry by race.', onRun:() => runWF4(),
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf4-geo','Nebraska statewide')} onChange={e=>{setInp('wf4-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('wf4-geo','Nebraska statewide')} onChange={e=>{setInp('wf4-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'wf5', domain:'workforce_development', badge:'WF-5', color:'ec', title:'Workforce Development Needs Statement', desc:'Auto-generate a data-driven workforce development needs statement for grant applications or program design.', onRun:() => runWF5(),
-      inputs: <div className="az-field"><label>Geography</label><select value={inp('wf5-geo','Nebraska statewide')} onChange={e=>{setInp('wf5-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></div> },
+      inputs: <AzField label="Geography"><select value={inp('wf5-geo','Nebraska statewide')} onChange={e=>{setInp('wf5-geo',e.target.value);const c=ALL_COUNTIES.find(x=>x.name===e.target.value);setSelectedGeoId(c?c.id:'NE');}}><option value="Nebraska statewide">Nebraska statewide</option>{ALL_COUNTIES.map(c=><option key={c.name} value={c.name}>{c.display}</option>)}</select></AzField> },
     { id:'ed1', domain:'education', badge:'ED-1', color:'ph', title:'Educational Attainment Gap', desc:"Bachelor's degree attainment, HS diploma rates, and graduation by race.", onRun:runED1, inputs:null },
     { id:'ed2', domain:'education', badge:'ED-2', color:'ph', title:'Graduation Rate Progress', desc:'4-year graduation rate by race vs HP2030 AH-R01 target (90%) — gap and annual increase needed.', onRun:runED2, inputs:null },
     { id:'ed3', domain:'education', badge:'ED-3', color:'ph', title:'Education Access by Location', desc:'Graduation rate, degree attainment, and broadband access by race for selected geography.', onRun:runED3, inputs:null },
@@ -2771,6 +2782,16 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   }
 
   const visibleTools = domain === 'all' ? TOOLS : TOOLS.filter(t => t.domain === domain);
+  // Indicators the visible tools read. Tools without a primary indicator fall back to the statewide indicators of the same
+  // domain, so every page that compares race groups says on what race and ethnicity basis (RaceBasisNote).
+  const toolIndicatorIds = useMemo(() => {
+    const primary = Array.from(new Set(visibleTools.map(t => TOOL_PRIMARY[t.id]?.id).filter((x): x is string => !!x)));
+    if (primary.length > 0) return primary;
+    const want = domain === 'all' ? null : canonicalDomain(domain === 'urban' ? 'housing' : domain);
+    const ids = new Set<string>();
+    for (const r of data) if (!want || canonicalDomain(r.domain) === want) ids.add(r.indicator_id);
+    return Array.from(ids);
+  }, [domain, data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="container" style={{ padding: 'var(--space-6) var(--space-4)' }}>
@@ -2788,8 +2809,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         {/* Tool grid */}
         <div className="az-main">
           <div className="az-geo-banner" style={{ display:'flex', alignItems:'center', gap:'var(--space-3)', marginBottom:'var(--space-4)', padding:'var(--space-3) var(--space-4)', background:'var(--g-surface-2,#f3f4f6)', borderRadius:'8px', flexWrap:'wrap' }}>
-            <span style={{ fontWeight:700, fontSize:'0.875rem' }}>Geography:</span>
+            <label htmlFor="az-banner-geo" style={{ fontWeight:700, fontSize:'0.875rem' }}>Geography:</label>
             <select
+              id="az-banner-geo"
               value={selectedGeoId}
               onChange={e => {
                 const val = e.target.value;
@@ -2812,20 +2834,21 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
                 {selectedGeoId.startsWith('City:') ? 'City-level' : 'County-level'} coverage varies by indicator — tools without sub-state data show statewide values
               </span>
             )}
-            <span style={{ marginLeft:'var(--space-3)', fontWeight:700, fontSize:'0.875rem' }}>Year:</span>
+            <label htmlFor="az-banner-year" style={{ marginLeft:'var(--space-3)', fontWeight:700, fontSize:'0.875rem' }}>Year:</label>
             <select
+              id="az-banner-year"
               value={selectedYear}
               onChange={e => setSelectedYear(Number(e.target.value))}
               style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}
             >
               {[...availableYears].sort((a,b)=>b-a).map(y=><option key={y} value={y}>{y}</option>)}
             </select>
-            <span style={{ marginLeft:'var(--space-3)', fontWeight:700, fontSize:'0.875rem' }}>Focus Race:</span>
-            <select value={focusRace} onChange={e => { setFocusRace(e.target.value); setOutputs({}); }} style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}>
+            <label htmlFor="az-banner-focus-race" style={{ marginLeft:'var(--space-3)', fontWeight:700, fontSize:'0.875rem' }}>Focus Race:</label>
+            <select id="az-banner-focus-race" value={focusRace} onChange={e => { setFocusRace(e.target.value); setOutputs({}); }} style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}>
               {(['black','white','hispanic','asian','aian','nhpi','multiracial','other','poc','ne_state_avg'] as string[]).map(k => <option key={k} value={k}>{RACE_SLUG_TO_LABEL[k]??k}</option>)}
             </select>
-            <span style={{ fontWeight:700, fontSize:'0.875rem' }}>vs.</span>
-            <select value={compareRace} onChange={e => { setCompareRace(e.target.value); setOutputs({}); }} style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}>
+            <span style={{ fontWeight:700, fontSize:'0.875rem' }} aria-hidden="true">vs.</span>
+            <select aria-label="vs. comparison race" value={compareRace} onChange={e => { setCompareRace(e.target.value); setOutputs({}); }} style={{ fontSize:'0.875rem', padding:'4px 8px', borderRadius:'6px', border:'1px solid var(--g-border)' }}>
               {(['white','black','hispanic','asian','aian','nhpi','multiracial','other','poc','ne_state_avg'] as string[]).map(k => <option key={k} value={k}>{RACE_SLUG_TO_LABEL[k]??k}</option>)}
             </select>
             <span style={{ fontSize:'0.75rem', color:'var(--g-ink-light)', marginLeft:'4px' }}>RR = {fLabel} / {cLabel}</span>
@@ -2876,28 +2899,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
                           Export CSV
                         </button>
                       </div>
-                      <ResponsiveContainer width="100%" height={200}>
-                        <BarChart data={rows} margin={{ top: 4, right: 8, left: 8, bottom: 55 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                          <XAxis dataKey="race_group" tick={{ fontSize: 9 }} interval={0} angle={-35} textAnchor="end" height={70} />
-                          <YAxis tick={{ fontSize: 10 }} />
-                          <Tooltip formatter={(v: number) => [cfg.unit === '$' ? fmtDollar(v) : v.toFixed(2) + cfg.unit, cfg.label] as [string, string]} />
-                          <Bar dataKey="rate" radius={[3, 3, 0, 0]}>
-                            {rows.map((entry) => (
-                              <Cell key={entry.race_group} fill={RACE_COLORS[entry.race_group] ?? '#9CA3AF'} />
-                            ))}
-                          </Bar>
-                          {hp2030Entry && (
-                            <ReferenceLine
-                              y={hp2030Entry.target}
-                              stroke="#059669"
-                              strokeDasharray="6 3"
-                              strokeWidth={2}
-                              label={{ value: 'HP2030: ' + hp2030Entry.target + cfg.unit, position: 'insideTopRight', fontSize: 10, fill: '#059669', fontWeight: 600 }}
-                            />
-                          )}
-                        </BarChart>
-                      </ResponsiveContainer>
+                      <AnalyzeBarChart rows={rows} unit={cfg.unit} label={cfg.label} hp2030Target={hp2030Entry ? hp2030Entry.target : null} colors={RACE_COLORS} />
                       {(() => {
                         const ref = rows.find(r => r.race_group === 'NE State Avg');
                         const refRate = ref?.rate ?? 0;
@@ -2940,6 +2942,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
               );
             })}
           </div>
+          {/* placed after the tools so the caption loading in never pushes the controls down (CLS) */}
+          <div style={{ marginTop: '1rem' }}><RaceBasisNote ids={toolIndicatorIds} /></div>
         </div>
       </div>
     </div>

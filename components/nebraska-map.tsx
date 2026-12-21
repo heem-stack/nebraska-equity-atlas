@@ -99,16 +99,18 @@ export default function NebraskaMap() {
     if (!containerRef.current) return;
 
     let map: maplibre.Map | null = null;
+    // init() is async and the map is only created after its fetches resolve. Under React Strict Mode the effect runs,
+    // cleans up, and runs again before the first map exists, so cleanup found nothing to remove and BOTH runs later built a
+    // map in the same container (two canvases, two sets of zoom buttons). A cancelled flag stops the stale run.
+    let cancelled = false;
 
     async function init() {
       try {
         // Required for Cloudflare Pages / static hosting: workers cannot resolve
         // their own bundle via importScripts without an explicit URL.
-        if (typeof maplibre.setWorkerUrl === 'function') {
-          maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
-        } else {
-          (maplibre as unknown as { workerUrl: string }).workerUrl = '/maplibre-gl-csp-worker.js';
-        }
+        // maplibre-gl >= 3 exports setWorkerUrl(); the old `maplibre.workerUrl = ...` fallback this used to carry
+        // never ran on the installed v6 and made webpack warn that 'workerUrl' is not exported.
+        maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
 
         // Load GeoJSON and county-level indicator data in parallel
         const [res, indRes] = await Promise.all([
@@ -117,6 +119,7 @@ export default function NebraskaMap() {
         ]);
         const geojson: CountyGeoJSON = await res.json();
         const indData: IndicatorRow[] = await indRes.json();
+        if (cancelled) return;
 
         // Build FIPS → poverty rate lookup (raceth=total, all-population baseline)
         const povertyLookup = new Map<string, number>();
@@ -376,7 +379,9 @@ export default function NebraskaMap() {
     init();
 
     return () => {
+      cancelled = true;
       map?.remove();
+      map = null;
     };
   }, [router]);
 

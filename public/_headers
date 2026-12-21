@@ -40,8 +40,18 @@
 /manifest.json
   Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
 
-# Sitemap and robots — short TTL
+# Sitemap, robots and llms.txt — short edge TTL so new pages and policy changes reach crawlers
+# within the hour instead of up to a day.
 /sitemap.xml
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /robots.txt
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/llms.txt
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+
+# R3 / ADR-006: content-hashed v2 shards (/data/geo_shards_v2/s/<level>/<id>.<hash8>.json). The name IS the SHA-256 of the bytes, so a
+# changed shard gets a new URL and these can be cached for a year. Placed AFTER /data/* on purpose: Pages applies rules in file order and
+# `! Cache-Control` removes the short TTL that /data/* already added. The per-level maps (map.<level>.json) and index.json stay on /data/*.
+/data/geo_shards_v2/s/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

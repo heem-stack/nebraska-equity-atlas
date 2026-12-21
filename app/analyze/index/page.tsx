@@ -9,10 +9,16 @@ import { computeEquityIndex, NON_REF_RACES, RACE_DISPLAY_NAMES } from '@/lib/equ
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
+const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
+const EQUITY_INDEX = computeEquityIndex(ALL_ROWS);
+// the number of indicators that actually contribute to the index, counted from the data (not a claim)
+const SCORED_INDICATORS = EQUITY_INDEX.domainScores.reduce((n, d) => n + d.indicatorCount, 0);
+
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://neequityatlas.com/analyze/index' },
   title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. 100+ indicators scored against Nebraska state average — see where each racial group falls short on equity.',
+    `Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. ${SCORED_INDICATORS} indicators scored against Nebraska state average — see where each racial group falls short on equity.`,
   keywords: [
     'Nebraska racial equity index',
     'Black disparity score Nebraska',
@@ -40,12 +46,11 @@ export const metadata: Metadata = {
   },
 };
 
-const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
 
 const equityIndexDatasetLd = datasetJsonLd({
   name: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    'Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — 100+ indicators scored against Nebraska state average.',
+    `Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — ${SCORED_INDICATORS} indicators scored against Nebraska state average.`,
   url: 'https://neequityatlas.com/analyze/index',
   keywords: [
     'Nebraska racial equity index',
@@ -62,10 +67,10 @@ const equityIndexBreadcrumbLd = breadcrumbJsonLd([
 ]);
 
 export default function EquityIndexPage() {
-  const result = computeEquityIndex(ALL_ROWS);
+  const result = EQUITY_INDEX;
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={equityIndexDatasetLd} />
       <JsonLd data={equityIndexBreadcrumbLd} />
       <Breadcrumb

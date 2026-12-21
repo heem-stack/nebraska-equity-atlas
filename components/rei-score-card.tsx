@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { fetchData } from '@/lib/fetch-data';
 import { GlossaryTerm, GlossaryIcon } from '@/components/glossary-term';
+import { reiColor, reiTier, worstDomain } from '@/lib/rei-tier';
 
 interface ReiEntry {
   geo_id: string;
@@ -16,6 +17,8 @@ interface ReiEntry {
 
 interface Props {
   geo: string;
+  /** Domains available for this place in the live data; shown as "N of M" so the snapshot's coverage is explicit. */
+  liveDomainCount?: number;
 }
 
 const DOMAIN_LABELS: Record<string, string> = {
@@ -53,20 +56,6 @@ function normalizeGeo(id: string): string {
   // Strip IPUMS 16-char prefix to 5-char FIPS/ZIP, matching normalizeGeoCode in results-client
   if (id.length > 10) return id.slice(-5);
   return id.replace(/^0+/, '').trim();
-}
-
-function reiColor(rei: number): string {
-  if (rei >= 70) return '#00A91C';
-  if (rei >= 50) return '#FDB81E';
-  if (rei >= 30) return '#C05600';
-  return '#D54309';
-}
-
-function reiTier(rei: number): string {
-  if (rei >= 70) return 'Strong equity';
-  if (rei >= 50) return 'Moderate equity';
-  if (rei >= 30) return 'Significant disparity';
-  return 'Severe disparity';
 }
 
 function domainColor(iod: number): string {
@@ -118,13 +107,13 @@ function Gauge({ value, color }: { value: number; color: string }) {
         / 100
       </text>
       {/* Scale labels */}
-      <text x={polar(startAngle, r + 6).x} y={polar(startAngle, r + 6).y} textAnchor="middle" fontSize={7} fill="#71767a">0</text>
-      <text x={polar(trackEnd, r + 6).x} y={polar(trackEnd, r + 6).y} textAnchor="middle" fontSize={7} fill="#71767a">100</text>
+      <text x={polar(startAngle, r + 6).x} y={polar(startAngle, r + 6).y} textAnchor="middle" fontSize={8} fill="#71767a">0</text>
+      <text x={polar(trackEnd, r + 6).x} y={polar(trackEnd, r + 6).y} textAnchor="middle" fontSize={8} fill="#71767a">100</text>
     </svg>
   );
 }
 
-export default function ReiScoreCard({ geo }: Props) {
+export default function ReiScoreCard({ geo, liveDomainCount }: Props) {
   const [entry, setEntry] = useState<ReiEntry | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -148,8 +137,9 @@ export default function ReiScoreCard({ geo }: Props) {
   if (!loaded || !entry) return null;
 
   const rei = entry.rei;
-  const color = reiColor(rei);
-  const tier = reiTier(rei);
+  const color = reiColor(rei, entry.domain_scores);
+  const tier = reiTier(rei, entry.domain_scores);
+  const worst = worstDomain(entry.domain_scores);
 
   const domainEntries = Object.entries(entry.domain_scores)
     .map(([d, iod]) => ({ domain: d, iod, equity: Math.round(100 - iod) }))
@@ -203,37 +193,31 @@ export default function ReiScoreCard({ geo }: Props) {
           <div style={{ fontSize: '0.75rem', fontWeight: 700, color, marginTop: '-0.25rem' }}>
             {tier}
           </div>
-          <div style={{ fontSize: '0.625rem', color: '#71767a', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#71767a', marginTop: '0.25rem' }}>
             100 = perfect equity · {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''}
           </div>
-          <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.2rem' }}>
-            {/* 2026-12-17: was a hardcoded "(Economics, Education, Housing, Social Justice where
-                available)" regardless of which domains this entry actually has -- confirmed wrong
-                live (the statewide entry's real domains are civic/economics/education/health/
-                social_justice, not that list at all). Now names the actual domains from this
-                entry's own domain_scores keys. */}
-            REI from {entry.n_domains} domain{entry.n_domains !== 1 ? 's' : ''} with race data
-            ({domainEntries.map(d => DOMAIN_LABELS[d.domain] ?? d.domain).join(', ')})
+          <div style={{ fontSize: '0.75rem', color: '#565C65', marginTop: '0.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.2rem', flexWrap: 'wrap' }}>
+            {/* Names the real domains in this entry and, when the live data has more, says so
+                ("2 of 12") so a partial index never reads as a whole-place verdict. */}
+            Based on {entry.n_domains}{liveDomainCount && liveDomainCount > entry.n_domains ? ` of ${liveDomainCount}` : ''} domain{(liveDomainCount ?? entry.n_domains) !== 1 ? 's' : ''} with
+            race-by-race data ({domainEntries.map(d => DOMAIN_LABELS[d.domain] ?? d.domain).join(', ')})
             <GlossaryIcon glossaryKey="rei" />
           </div>
-          {/* This score is a periodically-regenerated snapshot (public/data/rei_scores.json),
-              computed from a narrower set of source files than the catalog now covers -- it can
-              legitimately cover fewer domains than the live "Disparity by Domain" section below,
-              which always reflects the current full catalog. Not a bug in either number; flagging
-              so the difference doesn't read as inconsistency. */}
-          <div style={{ fontSize: '0.5rem', color: '#A9AEB1', marginTop: '0.25rem', fontStyle: 'italic' }}>
-            Periodic snapshot — may cover fewer domains than the live breakdown below
-          </div>
+          {tier === 'Mixed equity' && worst && (
+            <div role="note" style={{ fontSize: '0.75rem', color: '#3D4551', marginTop: '0.375rem', borderLeft: '3px solid #FDB81E', paddingLeft: '0.5rem', textAlign: 'left' }}>
+              The average looks strong, but {DOMAIN_LABELS[worst.domain] ?? worst.domain} scores only {worst.equity}/100.
+            </div>
+          )}
         </div>
 
         {/* ── Domain bars ── */}
         <div>
-          <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: '#565C65', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#565C65', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
             Domain breakdown
           </div>
           {domainEntries.map(({ domain, iod, equity }) => (
             <div key={domain} style={{ marginBottom: '0.4rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.75rem', marginBottom: '0.1rem' }}>
                 <span style={{ color: '#1B1B1B' }}>{DOMAIN_LABELS[domain] ?? domain}</span>
                 <span style={{ color: domainColor(iod), fontWeight: 600, flexShrink: 0 }}>{equity}</span>
               </div>
@@ -242,19 +226,19 @@ export default function ReiScoreCard({ geo }: Props) {
               </div>
             </div>
           ))}
-          <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.375rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#71767a', marginTop: '0.375rem' }}>
             Equity score per domain (100 = no disparity)
           </div>
         </div>
 
         {/* ── Race disparity ranking ── */}
         <div>
-          <div style={{ fontSize: '0.6875rem', fontWeight: 700, color: '#565C65', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#565C65', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.5rem' }}>
             Group disparity
           </div>
           {raceEntries.map(([race, disp]) => (
             <div key={race} style={{ marginBottom: '0.4rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.6875rem', marginBottom: '0.1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.75rem', marginBottom: '0.1rem' }}>
                 <span style={{ color: RACE_COLORS[race] ?? '#1B1B1B', fontWeight: 600 }}>
                   {race === 'aian' || race === 'nhpi' ? (
                     <GlossaryTerm glossaryKey={race} style={{ color: 'inherit' }}>
@@ -278,7 +262,7 @@ export default function ReiScoreCard({ geo }: Props) {
               </div>
             </div>
           ))}
-          <div style={{ fontSize: '0.5625rem', color: '#71767a', marginTop: '0.375rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#71767a', marginTop: '0.375rem' }}>
             Avg disparity from NE mean (higher = greater gap)
           </div>
         </div>

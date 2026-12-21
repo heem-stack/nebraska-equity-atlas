@@ -52,9 +52,12 @@ export function datasetJsonLd(opts: DatasetJsonLdOptions): Record<string, unknow
     includedInDataCatalog: {
       '@id': 'https://neequityatlas.com/#datacatalog',
     },
+    publisher: {
+      '@id': 'https://neequityatlas.com/#organization',
+    },
     spatialCoverage: 'Nebraska, United States',
-    temporalCoverage: '2015/2024',
     isAccessibleForFree: true,
-    license: 'https://creativecommons.org/licenses/by/4.0/',
+    // Terms of Use (compilation copyright, non-commercial use, attribution) live at /help#policies.
+    usageInfo: 'https://neequityatlas.com/help#policies',
   };
 }

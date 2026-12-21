@@ -70,7 +70,7 @@ const datasetLd = datasetJsonLd({
 
 export default function BudgetPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={datasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Budget & Spending' }]} />

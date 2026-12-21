@@ -1,0 +1,30 @@
+# Nebraska Equity Atlas
+
+> Nebraska Equity Atlas (https://neequityatlas.com) is a free, public data portal from PPRP Innovations. It publishes race and ethnicity equity data for Nebraska at the state, county, city and ZIP code level, covering health, economics, education, housing, criminal justice and social justice. "NE" in this name means Nebraska, not "national".
+
+All data is publicly sourced. Main sources: U.S. Census Bureau American Community Survey (ACS), Bureau of Labor Statistics (BLS), FBI Uniform Crime Reporting (UCR), HUD (including CHAS), and CDC (including BRFSS). Data is disaggregated by race and ethnicity so disparities between groups can be compared for the same place and year.
+
+Run by: PPRP Innovations (https://www.pprpinnovations.com/), a public policy research and practice organization based in Omaha, Nebraska. Contact: info@pprpinnovations.com
+
+## Key pages
+
+- [Home](https://neequityatlas.com/): overview and ZIP, city or county search
+- [Search](https://neequityatlas.com/search): find a Nebraska county, city or ZIP code
+- [Results](https://neequityatlas.com/results): indicator results and race disparities for a selected place
+- [Analyze](https://neequityatlas.com/analyze): analysis tools by topic (health, education, employment, housing, justice and more)
+- [Downloads](https://neequityatlas.com/downloads): download the underlying datasets
+- [Legislation](https://neequityatlas.com/legislation): Nebraska racial equity legislation tracker
+- [Budget](https://neequityatlas.com/budget): federal spending data
+- [Grant Builder](https://neequityatlas.com/grant-builder): build grant-ready evidence from the data
+- [Counties and cities](https://neequityatlas.com/nebraska): a page for each Nebraska county and city with key race-disaggregated indicators
+- [Methodology](https://neequityatlas.com/methodology): data sources, vintages, how disparities are computed, and limitations
+- [Help](https://neequityatlas.com/help): how to use the Atlas
+
+## Machine-readable
+
+- Sitemap: https://neequityatlas.com/sitemap.xml
+- Robots: https://neequityatlas.com/robots.txt
+
+## Citation
+
+Please cite as: Nebraska Equity Atlas, PPRP Innovations, https://neequityatlas.com, with the data source and year shown on each indicator.

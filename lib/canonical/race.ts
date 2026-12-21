@@ -47,7 +47,7 @@ const CODE_MAP: Record<string, CanonicalRace> = {
   I: 'aian', AIA: 'aian', AIAN: 'aian',
   P: 'nhpi', NHP: 'nhpi', NHPI: 'nhpi',
   MUL: 'multiracial', TWO_PLUS: 'multiracial', M: 'multiracial',
-  ALL: 'all', OTHER: 'other', UNKNOWN: 'other',
+  ALL: 'all', OTHER: 'other',
   '01': 'white', '02': 'black', '03': 'hispanic',
   '04': 'asian', '05': 'aian', '06': 'nhpi',
 };
@@ -117,7 +117,7 @@ export const LABEL_MAP: Record<string, CanonicalRace> = {
   // only ever a LABEL_MAP *target*, never a recognized bare key itself.
   multi: 'multiracial',
   'some other race alone': 'other',
-  'unknown/not reported': 'other',
+  // 'unknown / not reported / not recorded' are NOT a race (data-standard s3): deliberately unmapped so they stay out of the 9 groups and out of Other
   other: 'other',
   poc: 'people_of_color',
   'people of color': 'people_of_color',
@@ -162,7 +162,6 @@ export const LABEL_MAP: Record<string, CanonicalRace> = {
   'hispanic/latina/e/o only': 'hispanic',
   'total / all races': 'all',
   'other / multiracial': 'multiracial',
-  unknown: 'other',
 
   /**
    * 2026-12-17: pipeline-etl-audit's year/race/geo completeness sweep (the user's "full access
@@ -209,7 +208,6 @@ export const LABEL_MAP: Record<string, CanonicalRace> = {
   white_nh: 'white',
   'multiracial nh': 'multiracial',
   overall: 'all',
-  'not recorded': 'other',
   'other/unknown': 'other',
   ne_state_avg: 'all',
   'asian and pacific islander': 'asian',

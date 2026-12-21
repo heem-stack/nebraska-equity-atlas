@@ -1,30 +1,21 @@
 ﻿import { getHomeStats } from '@/lib/data';
 import homeStatsJson from '@/public/data/home_stats.json';
-import { getDomainCatalog } from '@/lib/canonical/domains';
+import { totalIndicators as siteTotalIndicators, domainCount } from '@/lib/seo-site';
 import Breadcrumb from '@/components/breadcrumb';
 import HelpClient from '@/components/help-client';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 
 import type { Metadata } from 'next';
 
-// This page's "Live dataset stats" tiles were reading home_stats.json's totalIndicators (112)
-// and totalDomains (13) -- dead fields home-stats.tsx stopped using when it switched to the
-// live catalog, confirmed stale by the same breadth audit that caught app/page.tsx's "100+"
-// claim. The indicators/domains tiles below now use the identical computation as Home's own
-// stat tiles, so this page can't silently drift back out of sync with what Home and Search
-// actually show (totalRaceGroups/totalGeoUnits are unaffected -- home-stats.tsx still reads
-// those two from this same static file, so they already match Home).
-const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
-const subjectDomains = getDomainCatalog().filter(
-  (d) => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug)
-);
-const totalIndicators = subjectDomains.reduce((sum, d) => sum + d.indicatorCount, 0);
-const totalDomains = subjectDomains.length;
+// The "Live dataset stats" tiles read the same build-derived totals as Home and the copy (lib/seo-site.ts, from
+// home_stats.json, refreshed from the registry on every build), so Help can no longer disagree with them.
+const totalIndicators = siteTotalIndicators;
+const totalDomains = domainCount;
 
 export const metadata: Metadata = {
-  title: 'Help Center — How to Use Nebraska Equity Atlas',
+  title: 'Help Center & Data Guide',
   description:
-    'Help center for Nebraska Equity Atlas. Learn how to search equity data, filter by race and geography, download datasets, analyze racial disparities, and build grant needs statements.',
+    'Learn how to search Nebraska Equity Atlas, filter by race and place, download datasets, analyze disparities, and build grant needs statements.',
   keywords: [
     'Nebraska equity atlas help',
     'how to use Nebraska equity data',
@@ -71,7 +62,7 @@ const helpBreadcrumbLd = breadcrumbJsonLd([
 
 export default function HelpPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={helpBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Help Center' }]} />
       <header className="page-header">

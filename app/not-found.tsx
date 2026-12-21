@@ -1,12 +1,14 @@
 ﻿import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '404 — Page Not Found | Nebraska Equity Atlas',
+  title: 'Page Not Found (404)',
 };
 
 export default function NotFound() {
   return (
     <main
+      id="main-content"
+      tabIndex={-1}
       style={{
         textAlign: 'center',
         padding: '4rem 1rem',

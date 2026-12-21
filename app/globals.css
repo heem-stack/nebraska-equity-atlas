@@ -81,6 +81,23 @@ h3 { font-size: 1.25rem; }
 
 p { margin: 0 0 var(--space-4) 0; }
 
+/* Skip link: first focusable element on every page; hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: var(--space-2, 8px);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--space-2, 8px) var(--space-4, 16px);
+  background: var(--g-white, #fff);
+  color: var(--g-primary-darker, #162e51);
+  font-weight: 700;
+  border: 2px solid var(--g-primary-darker, #162e51);
+  border-radius: 4px;
+  text-decoration: underline;
+}
+.skip-link:focus { top: var(--space-2, 8px); outline: 3px solid var(--g-accent-gold, #face00); outline-offset: 2px; }
+#main-content:focus { outline: none; }
+
 /* Gov Banner */
 .gov-banner {
   background: var(--g-primary-darker);

@@ -1,15 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { getDomainCatalog } from '@/lib/canonical/domains';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { RACE_LABELS } from '@/lib/canonical/race';
-
-// 'zcta' is excluded: lib/canonical/domains.ts's own docstring flags it as not a real
-// subject-matter domain — its indicators are the same bachelors/homeownership/MHI rows
-// already counted under their real domain, just mistagged by geography level. Counting
-// it here would double-count those indicators in the site-wide total.
-const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
 
 interface RaceEntry {
   label: string;
@@ -183,10 +176,11 @@ export default function HomeStats() {
 
   if (!stats) return null;
 
-  const subjectDomains = getDomainCatalog().filter(
-    (d) => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug)
-  );
-  const totalIndicators = subjectDomains.reduce((sum, d) => sum + d.indicatorCount, 0);
+  // Indicators and domains come from home_stats.json, which the build refreshes from the indicator registry
+  // (distinct ids not superseded or hidden; the 14 canonical domains). The legacy downloads_meta catalog this
+  // tile used to sum counted non-subject buckets as domains and disagreed with Search, Help and the copy.
+  const totalIndicators = stats.totalIndicators ?? 0;
+  const totalDomains = stats.totalDomains ?? 0;
 
   // 'all' excluded: it's RACE_LABELS' entry for the NE State Avg reference row (the baseline
   // every race group is compared against), not a race/ethnicity group itself. This was a
@@ -201,7 +195,7 @@ export default function HomeStats() {
 
   const statTiles = [
     { label: 'Indicators', value: totalIndicators.toLocaleString() },
-    { label: 'Domains', value: String(subjectDomains.length) },
+    { label: 'Domains', value: String(totalDomains) },
     { label: 'Race / Ethnicity Groups', value: String(totalRaceGroups) },
     { label: 'Geographic Units', value: (stats.totalGeoUnits ?? 0).toLocaleString() },
   ];

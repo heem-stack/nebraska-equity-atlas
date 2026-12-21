@@ -1,8 +1,22 @@
 ﻿import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import TopicPills from '@/components/topic-pills';
-import { getDomainCatalog } from '@/lib/canonical/domains';
+import SeoIntro from '@/components/seo-intro';
+import { FAQ } from '@/lib/seo-faq';
+import NebraskaGeoLinks from '@/components/nebraska-geo-links';
+import JsonLd from '@/components/json-ld';
+import {
+  SITE_URL,
+  indicatorCountApprox,
+  domainCount,
+  raceGroupCount,
+  geoUnitCount,
+  SOURCE_LIST,
+} from '@/lib/seo-site';
+import RaceBasisNote from '@/components/race-basis-note';
+import homeStatsJson from '@/public/data/home_stats.json';
 
 const ZipSearch = dynamic(() => import('@/components/zip-search'), { ssr: false });
 const HomeStats = dynamic(() => import('@/components/home-stats'), { ssr: false });
@@ -10,24 +24,17 @@ const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: fa
 
 export const runtime = 'edge';
 
-// Was a hand-typed "100+" in every description/OG/Twitter/JSON-LD string below -- confirmed
-// stale by a direct breadth audit: the live catalog (home-stats.tsx's own on-page tile, derived
-// the same way) currently totals 597 real indicators, so the SEO copy understated the site's
-// actual breadth by nearly 6x to every search engine and social-share preview. Rounded down to
-// the nearest 100 (same exclusion of the non-subject 'zcta' bucket home-stats.tsx already
-// applies) instead of hardcoding the exact live number, so normal single-digit catalog changes
-// don't require touching this file again, while staying always-true and self-correcting as the
-// catalog grows the same way the on-page stat tile already does.
-const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
-const totalIndicators = getDomainCatalog()
-  .filter((d) => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug))
-  .reduce((sum, d) => sum + d.indicatorCount, 0);
-const indicatorCountClaim = `${Math.floor(totalIndicators / 100) * 100}+`;
+// indicatorCountApprox, domainCount and geoUnitCount (lib/seo-site.ts) come from public/data/home_stats.json,
+// which the build refreshes from the registry, so this copy always matches the stat tiles below.
+const HEADLINE_IDS = [
+  ...homeStatsJson.headline_indicators.map((h) => h.indicator_id),
+  ...homeStatsJson.topEquityGaps.map((g) => g.indicator_id),
+];
 
 export const metadata: Metadata = {
-  title: { absolute: 'Nebraska Equity Atlas — Race, Equity & Disparity Data for Nebraska' },
+  title: { absolute: 'Nebraska Equity Atlas: Race & Equity Data for Nebraska' },
   description:
-    `Nebraska Equity Atlas: free public race and disparity data for Nebraska at state, county, city, and ZIP code level. ${indicatorCountClaim} indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. All 93 Nebraska counties covered. Sourced from ACS, BLS, CDC, HUD, and FBI UCR.`,
+    `Free public data on racial and ethnic equity in Nebraska: about ${indicatorCountApprox} indicators by ZIP code, city, and county from ACS, BLS, CDC, HUD, and FBI UCR.`,
   keywords: [
     'Nebraska equity data',
     'Nebraska racial equity',
@@ -84,7 +91,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Nebraska Equity Atlas — Race & Equity Data for Nebraska',
     description:
-      `Explore ${indicatorCountClaim} race and equity indicators across Nebraska ZIP codes, cities, and counties. Free public data on health, economics, education, housing, and social justice.`,
+      `Explore about ${indicatorCountApprox} race and equity indicators across Nebraska ZIP codes, cities, and counties. Free public data on health, economics, education, housing, and social justice.`,
     type: 'website',
     url: 'https://neequityatlas.com',
     siteName: 'Nebraska Equity Atlas',
@@ -93,164 +100,50 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Equity Atlas — Race & Equity Data for Nebraska',
-    description: `Explore ${indicatorCountClaim} race and equity indicators across Nebraska ZIP codes, cities, and counties.`,
+    description: `Explore about ${indicatorCountApprox} race and equity indicators across Nebraska ZIP codes, cities, and counties.`,
   },
   alternates: {
     canonical: 'https://neequityatlas.com',
   },
 };
 
-const homeDatasetJsonLd = {
+// One WebPage node that points at the site-wide WebSite / Organization / DataCatalog / Dataset
+// nodes defined once in app/layout.tsx (same @ids), instead of re-declaring a second DataCatalog
+// and Organization with colliding @ids on this page.
+const homeWebPageJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'DataCatalog',
-  '@id': 'https://neequityatlas.com/#datacatalog',
-  name: 'Nebraska Equity Atlas — Race & Disparity Data Catalog',
-  description:
-    `Free public race and disparity data for Nebraska. ${indicatorCountClaim} equity indicators across health, economics, education, housing, and social justice — searchable by ZIP code, city, and county. Sourced from U.S. Census ACS, BLS, CDC BRFSS, HUD CHAS, and FBI UCR.`,
-  url: 'https://neequityatlas.com',
-  keywords: [
-    'Nebraska racial equity',
-    'racial disparities Nebraska',
-    'Nebraska disparity data',
-    'Black Nebraska data',
-    'Nebraska health disparities',
-    'Nebraska economic disparities',
-    'Nebraska race statistics',
-    'equity indicators Nebraska',
-    'Nebraska poverty by race',
-    'Nebraska income by race',
-    'Nebraska graduation rate by race',
-    'Nebraska infant mortality by race',
-    'Nebraska equity data free',
-    'Omaha racial equity data',
-    'Premature Death Gap Calculator Nebraska',
-    'Health Disparity Screener Nebraska',
-    'Uninsured Rate Access Panel Nebraska',
-    'Mental Health Resource Gap Nebraska',
-    'Environmental Burden Index Nebraska',
-    'Segregation Index Nebraska',
-    'Transit Equity Analyzer Nebraska',
-    'Green Space Access Nebraska',
-    'Displacement Risk Score Nebraska',
-    'Infrastructure Investment Gap Nebraska',
-    'Income Inequality Decomposition Nebraska',
-    'Labor Market Discrimination Index Nebraska',
-    'Business Formation Gap Nebraska',
-    'Credit Access Disparity HMDA Nebraska',
-    'Economic Mobility Predictor Nebraska',
-    'Needs Statement Generator Nebraska',
-    'Target Population Data Pull Nebraska',
-    'Comparable Outcomes Database Nebraska',
-    'Budget Justification Builder Nebraska',
-    'Logic Model Validator Nebraska',
-    'Disparate Impact Calculator Nebraska',
-    'Discrimination Evidence Compiler Nebraska',
-    'Fair Housing Violation Screener Nebraska',
-    'Title VI Compliance Checker Nebraska',
-    'Pattern Practice Documenter Nebraska',
-    'Juvenile Justice Disparity Calculator Nebraska',
-    'Incarceration Rate Gap Nebraska',
-    'Crime Victim Arrest Profile Nebraska',
-    'Traffic Stop Disparity Index Nebraska',
-    'Criminal Justice Needs Statement Nebraska',
-    'Poverty Rate 2030 Target Gap Nebraska',
-    'Uninsured Rate Progress Nebraska',
-    'Graduation Rate Progress Nebraska',
-    'Incarceration Parity Goal Nebraska',
-    'HP2030 Multi-Metric Scorecard Nebraska',
-    'Geographic Equity Profile Nebraska',
-    'Housing Economic Spatial Analysis Nebraska',
-    'Education Access by Location Nebraska',
-    'Regional Health Access Nebraska',
-    'Geographic Needs Statement Nebraska',
-    'Racial Population Profile Nebraska',
-    'Age Household Structure Nebraska',
-    'Educational Attainment by Race Nebraska',
-    'Nativity Immigration Profile Nebraska',
-    'Racial Equity Index Scorecard Nebraska',
-    'Demographics Needs Statement Nebraska',
-    'Voter Registration Turnout Gap Nebraska',
-    'Political Representation Gap Nebraska',
-    'Civic Participation Index Nebraska',
-    'Civic Infrastructure Assessment Nebraska',
-    'Civic Engagement Needs Statement Nebraska',
-  ],
-  creator: {
-    '@type': 'Organization',
-    '@id': 'https://neequityatlas.com/#organization',
-    name: 'PPRP Innovations',
-    url: 'https://neequityatlas.com',
-  },
-  spatialCoverage: [
-    { '@type': 'Place', name: 'Nebraska', containedInPlace: { '@type': 'Country', name: 'United States' } },
-    { '@type': 'AdministrativeArea', name: 'Douglas County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Lancaster County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Sarpy County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Hall County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Buffalo County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Dodge County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Madison County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Scotts Bluff County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Adams County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Dakota County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Platte County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Cass County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Gage County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'York County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Seward County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Dawson County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Lincoln County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Thurston County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Cherry County, Nebraska' },
-    { '@type': 'AdministrativeArea', name: 'Custer County, Nebraska' },
-    { '@type': 'City', name: 'Omaha, Nebraska' },
-    { '@type': 'City', name: 'Lincoln, Nebraska' },
-    { '@type': 'City', name: 'Bellevue, Nebraska' },
-    { '@type': 'City', name: 'Grand Island, Nebraska' },
-    { '@type': 'City', name: 'Kearney, Nebraska' },
-    { '@type': 'City', name: 'Fremont, Nebraska' },
-    { '@type': 'City', name: 'Hastings, Nebraska' },
-    { '@type': 'City', name: 'Norfolk, Nebraska' },
-    { '@type': 'City', name: 'North Platte, Nebraska' },
-    { '@type': 'City', name: 'Columbus, Nebraska' },
-    { '@type': 'City', name: 'South Sioux City, Nebraska' },
-    { '@type': 'City', name: 'Scottsbluff, Nebraska' },
-    { '@type': 'City', name: 'Beatrice, Nebraska' },
-    { '@type': 'City', name: 'Lexington, Nebraska' },
-    { '@type': 'City', name: 'Schuyler, Nebraska' },
-  ],
-  variableMeasured: [
-    { '@type': 'PropertyValue', name: 'State-level', description: 'Nebraska statewide racial equity indicators' },
-    { '@type': 'PropertyValue', name: 'County-level', description: 'County-level racial equity data for all 93 Nebraska counties' },
-    { '@type': 'PropertyValue', name: 'City/Place-level', description: 'City and place-level racial equity data for 35+ Nebraska cities' },
-    { '@type': 'PropertyValue', name: 'ZIP Code (ZCTA)', description: 'ZIP code tabulation area racial equity data for Nebraska ZCTAs 68001–69399' },
-  ],
-  temporalCoverage: '2015/2024',
-  isAccessibleForFree: true,
-  license: 'https://creativecommons.org/licenses/by/4.0/',
-  measurementTechnique: 'U.S. Census ACS, CDC BRFSS, Bureau of Labor Statistics, HUD CHAS, FBI UCR',
-  about: [
-    'Racial equity in Nebraska',
-    'Health disparities by race',
-    'Economic disparities by race',
-    'Education outcomes by race',
-    'Housing disparities by race',
-  ],
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}/#webpage`,
+  url: SITE_URL,
+  name: 'Nebraska Equity Atlas — Race, Equity & Disparity Data for Nebraska',
+  description: `Free public race and disparity data for Nebraska. About ${indicatorCountApprox} equity indicators in ${domainCount} domains, searchable by ZIP code, city, and county.`,
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  about: { '@id': `${SITE_URL}/#dataset` },
+  mainEntity: { '@id': `${SITE_URL}/#datacatalog` },
 };
+
+const HOME_ABOUT_LINKS = [
+  { href: '/search', label: 'Search by ZIP code, city, or county' },
+  { href: '/analyze', label: 'Analyze racial equity gaps' },
+  { href: '/downloads', label: 'Download CSV and JSON data' },
+  { href: '/legislation', label: 'Legislation tracker' },
+  { href: '/grant-builder', label: 'Grant needs statement builder' },
+  { href: '/methodology', label: 'Methodology, sources, and FAQ' },
+];
 
 export default function Home() {
   return (
-    <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeDatasetJsonLd) }}
-      />
+    <main id="main-content" tabIndex={-1}>
+      <JsonLd data={homeWebPageJsonLd} />
       <header className="page-header">
         <div className="page-header__inner">
           <h1>Nebraska Equity Atlas</h1>
           <p className="page-header__lead">
-            Explore race and ethnicity equity data across Nebraska ZIP codes, cities, and counties.
-            All data is publicly sourced from ACS, BLS, FBI UCR, HUD, and CDC.
+            Nebraska Equity Atlas is a free public data tool from PPRP Innovations in Omaha that compares
+            outcomes by race and ethnicity across Nebraska ZIP codes, cities, and counties, using public data
+            from ACS, BLS, FBI UCR, HUD, and CDC.
           </p>
         </div>
       </header>
@@ -276,6 +169,9 @@ export default function Home() {
         <Suspense fallback={null}>
           <HomeStats />
         </Suspense>
+        <div style={{ marginTop: '1rem' }}>
+          <RaceBasisNote ids={HEADLINE_IDS} />
+        </div>
 
         {/* 2026-12-17 (home-audit): removed the "Statewide Snapshot" section (race-bar-chart.tsx)
             -- it duplicated HomeStats' own "Key Equity Gaps" section immediately above with less
@@ -291,6 +187,37 @@ export default function Home() {
           <TopicPills />
         </section>
       </div>
+
+      <NebraskaGeoLinks />
+
+      <SeoIntro heading="About Nebraska Equity Atlas" links={HOME_ABOUT_LINKS} linksLabel="Explore the Nebraska Equity Atlas">
+        <p>
+          Nebraska Equity Atlas is a free, public data tool from PPRP Innovations in Omaha, Nebraska. It shows how
+          outcomes differ by race and ethnicity across the state, with about {indicatorCountApprox} indicators in{' '}
+          {domainCount} domains, covering {raceGroupCount} race and ethnicity groups and{' '}
+          {geoUnitCount.toLocaleString()} geographic units: Nebraska as a whole, all 93 counties, cities and towns, and ZIP codes.
+        </p>
+        <p style={{ marginTop: '0.75rem' }}>
+          Every indicator comes from public sources: {SOURCE_LIST}, along with state and federal education,
+          health, and justice data. Each number is shown with its source and data year, and each race and ethnicity
+          group is compared with the Nebraska state average. Read the{' '}
+          <Link href="/methodology">methodology and FAQ</Link> for the full list of sources, how gaps are calculated, and the
+          limits of the data.
+        </p>
+      </SeoIntro>
+
+      <section className="container" aria-label="Quick answers" style={{ paddingBottom: '3rem' }}>
+        <h2>Quick answers</h2>
+        {FAQ.slice(0, 4).map((item) => (
+          <div key={item.q} style={{ marginTop: '1rem', maxWidth: '60rem' }}>
+            <h3>{item.q}</h3>
+            <p style={{ color: '#3d4551', fontSize: '0.95rem', lineHeight: 1.6 }}>{item.a}</p>
+          </div>
+        ))}
+        <p style={{ marginTop: '1rem' }}>
+          <Link href="/methodology">More answers on the methodology page</Link>
+        </p>
+      </section>
     </main>
   );
 }

@@ -4,6 +4,21 @@ import { useState, useMemo, useEffect } from 'react';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm, GlossaryIcon } from '@/components/glossary-term';
 import { fetchData } from '@/lib/fetch-data';
+import { CANONICAL_DOMAINS } from '@/lib/data-guards';
+import LegislationRaceBasis from '@/components/legislation-race-basis';
+import {
+  FILTER_DOMAINS,
+  POLICY_TOPICS,
+  analyzeHref,
+  domainsFromSearch,
+  formatGapRatio,
+  gapCovers,
+  gapMatchesFilter,
+  gapRatio,
+  resolveBillDomains,
+  resultsHref,
+  topicLabel,
+} from '@/lib/legislation-domains';
 
 // 2026-12-18: moved here from app/legislation/page.tsx. The three raw JSON files below
 // (legislation_bills_v2.json 7.9 MB, legislation_federal_bills.json 4.5 MB,
@@ -35,29 +50,11 @@ type RawBill = {
   domain_confidence: number;
 };
 
-// L6/L9: 13-domain map
-const DOMAIN_MAP: Record<string, string> = {
-  'Criminal Justice': 'criminal_justice',
-  'Economics': 'economics',
-  'Education': 'education',
-  'Health': 'health',
-  'Housing': 'housing',
-  'Social Justice': 'social_justice',
-  'Workforce': 'workforce',
-  'Civil Rights': 'civil_rights',
-  'Civic': 'civic',
-  'Demographics': 'demographics',
-  'Infrastructure': 'infrastructure',
-  'Social Services': 'social_services',
-  'Policy & Legislation': 'policy_legislation',
-  'Other': 'other',
-  // Federal bills' equity_domains/domain_tags already use lowercase canonical slugs directly
-  // (not display names like the state-bill map above) — 'other' covers ~17.5% of federal bills
-  // that would otherwise be dropped to domains: [] by the VALID_DOMAINS filter below.
-  'other': 'other',
-};
-
-const VALID_DOMAINS = new Set(Object.values(DOMAIN_MAP));
+// Bill domain tags: the three bill files spell domains differently (display names such as
+// "Criminal Justice", lowercase slugs, the old 'workforce' / 'civic_engagement' slugs). Every tag is
+// resolved once, at load time, by lib/legislation-domains.ts resolveBillDomains() to either one of the
+// 14 canonical data domains (CANONICAL_DOMAINS) or a legislation-only policy topic (civil_rights, other).
+// Anything else is dropped, so a raw slug can never reach a chip or a tag.
 
 type NewBillJson = {
   bill_id: string; bill_number: string; title: string; description: string;
@@ -85,8 +82,7 @@ function isPlaceholderSponsor(sponsor: string): boolean {
 
 function mapNewBill(b: NewBillJson): Bill {
   const rawDomains = toArr(b.equity_domains);
-  const domains = (rawDomains.length ? rawDomains : toArr(b.domain_tags))
-    .filter((d) => VALID_DOMAINS.has(d));
+  const domains = resolveBillDomains(rawDomains.length ? rawDomains : toArr(b.domain_tags));
   return {
     id: b.bill_id,
     number: b.bill_number,
@@ -147,10 +143,7 @@ function mapRawStatus(code: string): string {
 
 function mapRawDomains(equityDomains: string[] | null | undefined, equityDomain: string): string[] {
   const sources = (equityDomains?.length ?? 0) > 0 ? equityDomains! : [equityDomain];
-  const mapped = sources
-    .map((d) => DOMAIN_MAP[d])
-    .filter((d): d is string => !!d && VALID_DOMAINS.has(d));
-  return [...new Set(mapped)];
+  return resolveBillDomains(sources);
 }
 
 async function fetchFederalBillsClient(): Promise<Bill[]> {
@@ -222,36 +215,23 @@ export interface EquityGapEntry {
 }
 
 
-// L6/L9: 13 equity domains
-const DOMAIN_LABELS: Record<string, string> = {
-  economics: 'Economics',
-  education: 'Education',
-  health: 'Health',
-  housing: 'Housing',
-  criminal_justice: 'Criminal Justice',
-  workforce: 'Workforce',
-  civil_rights: 'Civil Rights',
-  social_justice: 'Social Justice',
-  civic: 'Civic',
-  demographics: 'Demographics',
-  infrastructure: 'Infrastructure',
-  social_services: 'Social Services',
-  other: 'Other',
-};
-
+// Chip / tag colors by filter slug (14 canonical data domains + the policy topics).
 const DOMAIN_COLORS: Record<string, string> = {
   economics: '#1a4480',
   education: '#005ea2',
   health: '#2e8540',
+  health_insurance: '#1f8b7a',
   housing: '#d83933',
+  infrastructure: '#3d6b35',
   criminal_justice: '#8b4513',
-  workforce: '#4d2c91',
-  civil_rights: '#c05600',
+  workforce_development: '#4d2c91',
   social_justice: '#5c3317',
+  social_services: '#6b4c7d',
+  child_family_welfare: '#c05600',
+  environmental_health: '#3d7b2f',
   civic: '#7a5100',
   demographics: '#005ea2',
-  infrastructure: '#3d6b35',
-  social_services: '#6b4c7d',
+  civil_rights: '#c05600',
   other: '#71767a',
 };
 
@@ -269,13 +249,8 @@ const STATUS_DISPLAY_LABELS: Record<string, string> = {
   'Dead/Failed': 'Failed',
 };
 
-// L9: 13 canonical domain keys — matches DOMAIN_MAP in page.tsx
-const ALL_DOMAINS = [
-  'economics', 'education', 'health', 'housing',
-  'criminal_justice', 'workforce', 'civil_rights',
-  'social_justice', 'civic', 'demographics',
-  'infrastructure', 'social_services', 'other',
-];
+// The domain filter is built from CANONICAL_DOMAINS (14 data domains) via FILTER_DOMAINS; legislation-only
+// topic tags that are not data domains (POLICY_TOPICS) are a separate, labelled chip group.
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
 const STATUS_TABS = [
   { id: '', label: 'All' },
@@ -291,16 +266,6 @@ const PAGE_SIZE = 50;
 // zero data_points) means genuinely no data, not a low score — see countyFillColor()/the map
 // render below, which must render a distinct "no data" state rather than defaulting to a number.
 
-// Map equity gap JSON domain keys → UI bill domain keys (they diverge on some entries)
-const DOMAIN_ALIAS: Record<string, string> = {
-  workforce_development: 'workforce',
-  housing_infrastructure: 'housing',
-  civic_engagement: 'civic',
-  child_family_welfare: 'social_services',
-  health_insurance: 'health',
-  environmental_health: 'infrastructure',
-};
-
 // Which counties are most impacted by each equity domain
 const DOMAIN_HIGH_IMPACT: Record<string, string[]> = {
   criminal_justice: ['31055', '31173', '31109', '31043', '31153'],
@@ -308,13 +273,17 @@ const DOMAIN_HIGH_IMPACT: Record<string, string[]> = {
   education: ['31055', '31109', '31043', '31037', '31173', '31079'],
   housing: ['31055', '31109', '31153', '31043', '31079', '31047'],
   economics: ['31055', '31109', '31043', '31047', '31079', '31037', '31141'],
-  workforce: ['31055', '31043', '31047', '31079', '31037', '31141', '31119'],
+  workforce_development: ['31055', '31043', '31047', '31079', '31037', '31141', '31119'],
   civil_rights: ['31055', '31109', '31173', '31043'],
   social_justice: ['31055', '31109', '31173'],
   demographics: ['31043', '31037', '31173', '31055', '31079', '31047'],
   infrastructure: ['31055', '31173', '31043', '31119', '31157', '31013'],
   social_services: ['31055', '31173', '31043', '31109', '31079', '31047'],
   civic: ['31173', '31055', '31109', '31043'],
+  // Domains the old tagger folded into a neighbour keep that neighbour's county list.
+  child_family_welfare: ['31055', '31173', '31043', '31109', '31079', '31047'],
+  health_insurance: ['31055', '31109', '31043', '31173', '31079', '31047'],
+  environmental_health: ['31055', '31173', '31043', '31119', '31157', '31013'],
 };
 
 // Distinct from both the blue disparity ramp and the gray domain-highlight colors below, so a
@@ -372,6 +341,14 @@ export default function LegislationClient({
   const [billsLoading, setBillsLoading] = useState(true);
   const [billsLoadError, setBillsLoadError] = useState(false);
 
+  // Old and shared links: ?domains=justice,workforce (or ?domain=health) resolve through canonicalDomain to the
+  // canonical filter chips. Read once after mount, so server and first client render agree.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const fromUrl = domainsFromSearch(window.location.search);
+    if (fromUrl.length > 0) setDomainFilter(fromUrl);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     setBillsLoading(true);
@@ -402,8 +379,8 @@ export default function LegislationClient({
     setPage(0);
   }, [search, domainFilter, chamberFilter, statusTab, equityOnly, billSource]);
 
-  // L6: always show all 12 canonical domains
-  const availableDomains = ALL_DOMAINS;
+  // The 14 canonical data domains, always all shown (a domain with no tagged bills reads "(0)").
+  const availableDomains = FILTER_DOMAINS;
 
   // Both bill-source tab labels were hardcoded to a single session ("109th Legislature",
   // "119th Congress") -- wrong as soon as a second session's bills were merged into either
@@ -529,6 +506,25 @@ export default function LegislationClient({
     setSelectedBill((prev) => (prev?.id === bill.id ? null : bill));
   }
 
+  function renderTopicChip(d: string) {
+    const active = domainFilter.includes(d);
+    return (
+      <button
+        type="button"
+        key={d}
+        onClick={() => toggleDomain(d)}
+        aria-pressed={active}
+        className={`legislation-chip${active ? ' legislation-chip--active' : ''}`}
+        style={active ? { background: DOMAIN_COLORS[d], borderColor: DOMAIN_COLORS[d], color: '#fff' } : {}}
+      >
+        {topicLabel(d)}
+        <span className="legislation-chip-count" style={{ fontSize: '0.75em', opacity: 0.72, marginLeft: '0.25em' }}>
+          ({domainCounts[d] ?? 0})
+        </span>
+      </button>
+    );
+  }
+
   return (
     <div>
       {/* Federal/State source toggle */}
@@ -582,27 +578,23 @@ export default function LegislationClient({
           aria-label="Search legislation"
         />
         {availableDomains.length > 0 && (
-          <div className="legislation-filter-chips">
-            {availableDomains.map((d) => (
-              <button
-                type="button"
-                key={d}
-                onClick={() => toggleDomain(d)}
-                className={`legislation-chip${domainFilter.includes(d) ? ' legislation-chip--active' : ''}`}
-                style={
-                  domainFilter.includes(d)
-                    ? { background: DOMAIN_COLORS[d], borderColor: DOMAIN_COLORS[d], color: '#fff' }
-                    : {}
-                }
-              >
-                {DOMAIN_LABELS[d] ?? d}
-                <span className="legislation-chip-count" style={{ fontSize: '0.75em', opacity: 0.72, marginLeft: '0.25em' }}>
-                  ({domainCounts[d] ?? 0})
-                </span>
-              </button>
-            ))}
+          <div className="legislation-filter-chips" role="group" aria-label="Filter by domain">
+            <span className="legislation-chip-group-label" style={{ fontSize: '0.75rem', fontWeight: 600, color: '#565c65', alignSelf: 'center' }}>
+              Domain ({CANONICAL_DOMAINS.length})
+            </span>
+            {availableDomains.map((d) => renderTopicChip(d))}
           </div>
         )}
+        <div className="legislation-filter-chips" role="group" aria-label="Filter by policy topic">
+          <span
+            className="legislation-chip-group-label"
+            title="Legislation-only tags that are not data domains"
+            style={{ fontSize: '0.75rem', fontWeight: 600, color: '#565c65', alignSelf: 'center' }}
+          >
+            Policy topic
+          </span>
+          {POLICY_TOPICS.map((t) => renderTopicChip(t.slug))}
+        </div>
         {availableChambers.length > 1 && (
           <div className="legislation-filter-chips">
             {availableChambers.map((c) => (
@@ -838,7 +830,7 @@ export default function LegislationClient({
                           className="legislation-domain-tag"
                           style={{ background: DOMAIN_COLORS[d] ?? '#005ea2' }}
                         >
-                          {DOMAIN_LABELS[d] ?? d}
+                          {topicLabel(d)}
                         </span>
                       ))}
                     </div>
@@ -897,14 +889,17 @@ export default function LegislationClient({
                               View full bill on LegiScan ↗
                             </a>
                           )}
-                          {bill.domains.length > 0 && (
-                            <a
-                              href={`/results?domain=${bill.domains[0]}`}
-                              className="legislation-related-link"
-                            >
-                              View related indicators →
-                            </a>
-                          )}
+                          {(() => {
+                            // /results takes ?domains= and only knows data domains; a bill tagged only
+                            // with a policy topic (civil rights, other) has no related-indicator page.
+                            const dataDomain = bill.domains.find((d) => resultsHref(d));
+                            const href = dataDomain ? resultsHref(dataDomain) : null;
+                            return href ? (
+                              <a href={href} className="legislation-related-link">
+                                View related indicators →
+                              </a>
+                            ) : null;
+                          })()}
                         </div>
                       </div>
                     )}
@@ -990,7 +985,7 @@ export default function LegislationClient({
                 Nebraska statewide · 93 counties · equity disparity index
                 {domainFilter.length > 0 && (
                   <span style={{ color: '#005ea2', fontWeight: 600, marginLeft: '0.5rem' }}>
-                    · {domainFilter.map(d => DOMAIN_LABELS[d] ?? d).join(', ')} impact highlighted
+                    · {domainFilter.map(topicLabel).join(', ')} impact highlighted
                   </span>
                 )}
               </div>
@@ -1099,7 +1094,7 @@ export default function LegislationClient({
               {domainFilter.length > 0 ? (
                 <>
                   <strong>Most impacted counties</strong> for{' '}
-                  {domainFilter.map(d => DOMAIN_LABELS[d] ?? d).join(' & ')}:{' '}
+                  {domainFilter.map(topicLabel).join(' & ')}:{' '}
                   {domainFilter
                     .flatMap(d => DOMAIN_HIGH_IMPACT[d] ?? [])
                     .filter((fips, i, arr) => arr.indexOf(fips) === i)
@@ -1137,14 +1132,17 @@ export default function LegislationClient({
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '0.75rem' }}>
               {(domainFilter.length > 0
-                ? domainEquityData.filter(g => domainFilter.includes(DOMAIN_ALIAS[g.domain] ?? g.domain))
+                ? domainEquityData.filter(g => gapMatchesFilter(g.domain, domainFilter))
                 : domainEquityData
               ).map(gap => {
-                const billDomain = DOMAIN_ALIAS[gap.domain] ?? gap.domain;
-                const domainBillCount = filteredBills.filter(b => b.domains.includes(billDomain)).length;
+                // housing_infrastructure is one score covering two canonical domains; every other gap entry covers one
+                const covers = gapCovers(gap.domain);
+                const billDomain = covers[0] ?? gap.domain;
+                const domainBillCount = filteredBills.filter(b => b.domains.some(d => covers.includes(d))).length;
                 const equityBillCount = filteredBills.filter(b =>
-                  b.domains.includes(billDomain) && (b.equity_flagged || b.equity_keyword)
+                  b.domains.some(d => covers.includes(d)) && (b.equity_flagged || b.equity_keyword)
                 ).length;
+                const ratio = gapRatio(gap.max_rr);
                 const highImpactCounties = (DOMAIN_HIGH_IMPACT[billDomain] ?? [])
                   .slice(0, 3)
                   .map(fips => {
@@ -1186,8 +1184,8 @@ export default function LegislationClient({
                     <div style={{ fontSize: '0.78rem', color: '#71767a', lineHeight: 1.6 }}>
                       {gap.max_rr !== undefined && (
                         <div>
-                          Rate ratio: <strong style={{ color: '#162e51' }}>{gap.max_rr.toFixed(2)}×</strong>
-                          {gap.driving_race && (
+                          Rate ratio: <strong style={{ color: '#162e51' }}>{formatGapRatio(gap.max_rr)}</strong>
+                          {ratio != null && ratio > 1 && gap.driving_race && (
                             <span style={{ marginLeft: '0.25rem' }}>
                               ({getRaceLabel(gap.driving_race)} pop. most affected)
                             </span>
@@ -1208,7 +1206,7 @@ export default function LegislationClient({
                     </div>
 
                     <a
-                      href={`/analyze?domain=${billDomain}`}
+                      href={analyzeHref(billDomain)}
                       style={{
                         display: 'inline-block', marginTop: '0.625rem',
                         fontSize: '0.78rem', color: gap.color, fontWeight: 600,
@@ -1222,12 +1220,15 @@ export default function LegislationClient({
               })}
             </div>
 
-            {domainFilter.length === 0 && domainEquityData.length > 6 && (
+            {domainFilter.length === 0 && domainEquityData.length > 1 && (
               <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: '#71767a', textAlign: 'center' }}>
-                Showing top 6 of {domainEquityData.length} domains by disparity score.
+                Showing all {domainEquityData.length} domain scores, widest gap first.
                 Select domain filters above to focus the equity impact analysis.
               </div>
             )}
+            <div style={{ marginTop: '0.75rem' }}>
+              <LegislationRaceBasis domains={domainEquityData.flatMap(g => gapCovers(g.domain))} />
+            </div>
           </div>
         )}
       </div>

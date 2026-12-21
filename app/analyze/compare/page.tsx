@@ -1,9 +1,7 @@
-﻿import type { IndicatorRow } from '@/lib/types';
-import countyAllraceData from '@/public/data/geo_indicators_county_allrace.json';
-import cityData from '@/public/data/geo_indicators_city.json';
-import geoCrosswalkData from '@/public/data/geo_crosswalk.json';
-import Breadcrumb from '@/components/breadcrumb';
-import CompareClient from './compare-client';
+﻿import Breadcrumb from '@/components/breadcrumb';
+import CompareDataLoader from './compare-data-loader';
+import SeoIntro from '@/components/seo-intro';
+import { getCities, getCounties } from '@/lib/seo-geo';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
@@ -46,137 +44,6 @@ export const metadata: Metadata = {
   },
 };
 
-type RawCountyRow = {
-  indicator: string;
-  indicator_id: string;
-  year: string;
-  raceth_label: string;
-  geo_type: string;
-  GEO_NAME: string;
-  geo_code_long: string;
-  raceth: string;
-  measure: string;
-  value: number | null;
-  domain: string;
-  vintage: string;
-};
-
-type RawCityRow = {
-  indicator_id: string;
-  domain: string;
-  geography_id: string;
-  geography_level: string;
-  geography_name: string;
-  race_group: string;
-  value: number | null;
-  year: number;
-  unit: string;
-  suppressed: boolean;
-  source: string;
-  label: string;
-  raceth_label: string;
-};
-
-// Normalize the various raw unit/measure signals in THIS page's two data sources
-// (geo_indicators_county_allrace.json's `measure` field, e.g. "poverty_rate_percent",
-// and geo_indicators_city.json's `unit` field, e.g. "percent") to one short display
-// unit so the compare UI can show "%", "$", etc. instead of a bare number.
-// Deliberately not lib/canonical/units.ts's inferUnit(): that function's regexes
-// (`/^p[a-z]+[A-Z]/`, `/^pct[_A-Z]/`, etc.) are tuned for results-client.tsx's
-// coded measure prefixes and do not match this page's plain-English measure
-// strings — e.g. inferUnit('poverty_rate_percent', 'acs5_2022.poverty_rate')
-// falls through to its 'count' default instead of 'percent_0_100'. Reusing it
-// here as-is would silently misclassify this page's percent/dollar indicators;
-// extending it to also cover this convention is better done in that module,
-// not worked around per-caller.
-function inferMeasureUnit(measureOrUnit: string | undefined): string {
-  if (!measureOrUnit) return '';
-  const s = measureOrUnit.toLowerCase();
-  if (s === 'dollars' || s.endsWith('_usd') || s.includes('income') || s.includes('value')) return '$';
-  if (s === 'percent' || s.endsWith('_percent') || s.includes('rate') || s.includes('share')) return '%';
-  return '';
-}
-
-const RACETH_TO_GROUP: Record<string, string> = {
-  black: 'black',
-  white: 'white',
-  hispanic: 'hispanic',
-  asian: 'asian',
-  aian: 'aian',
-  nhpi: 'nhpi',
-  multi: 'multiracial',
-  total: 'all',
-};
-
-// Normalize IPUMS/Census GEOID to 5-digit FIPS (e.g., "0500000US31055" → "31055")
-function normalizeToFips(code: string): string {
-  if (/^\d{5}$/.test(code)) return code;
-  const m = code.match(/US(\d{5})$/);
-  if (m) return m[1];
-  const tail = code.slice(-5);
-  if (/^\d{5}$/.test(tail)) return tail;
-  return code;
-}
-
-const COUNTY_ROWS: IndicatorRow[] = (countyAllraceData as unknown as RawCountyRow[]).map((r) => ({
-  indicator_id: r.indicator_id,
-  domain: r.domain,
-  geography_id: normalizeToFips(r.geo_code_long),
-  race_group: RACETH_TO_GROUP[r.raceth] ?? r.raceth,
-  race_code: r.raceth,
-  race_label: r.raceth_label,
-  value: r.value,
-  year: parseInt(r.year, 10) || 0,
-  label: r.indicator,
-  vintage: r.vintage,
-  geography_level: r.geo_type,
-  unit: inferMeasureUnit(r.measure),
-}));
-
-// Suppressed rows are passed through with the flag intact (not dropped
-// server-side) so the client can render them distinctly from a true gap
-// instead of the two being indistinguishable by the time they'd reach it.
-const CITY_ROWS: IndicatorRow[] = (cityData as unknown as RawCityRow[])
-  .map((r) => ({
-    indicator_id: r.indicator_id,
-    domain: r.domain,
-    geography_id: r.geography_id,
-    race_group: RACETH_TO_GROUP[r.race_group] ?? r.race_group,
-    race_code: r.race_group,
-    race_label: r.raceth_label,
-    value: r.value,
-    year: r.year,
-    label: r.label,
-    geography_level: r.geography_level,
-    suppressed: r.suppressed,
-    unit: inferMeasureUnit(r.unit),
-  }));
-
-const ALL_ROWS: IndicatorRow[] = [...COUNTY_ROWS, ...CITY_ROWS];
-
-// Build geography name lookup: seed from geo_crosswalk.json, then override with
-// GEO_NAME from the county data (which already has "Douglas County, NE" format),
-// then add city names.
-type CrosswalkEntry = { geography_id: string; geography_type: string; name: string };
-const GEO_NAMES: Record<string, string> = {};
-for (const entry of geoCrosswalkData as unknown as CrosswalkEntry[]) {
-  if (entry.geography_type === 'county') {
-    GEO_NAMES[entry.geography_id] = `${entry.name}, NE`;
-  } else {
-    GEO_NAMES[entry.geography_id] = entry.name;
-  }
-}
-for (const r of countyAllraceData as unknown as RawCountyRow[]) {
-  if (r.geo_code_long && r.GEO_NAME) {
-    GEO_NAMES[normalizeToFips(r.geo_code_long)] = r.GEO_NAME;
-  }
-}
-for (const r of cityData as unknown as RawCityRow[]) {
-  if (r.geography_id && r.geography_name) {
-    GEO_NAMES[r.geography_id] = `${r.geography_name} (City)`;
-  }
-}
-
 const compareDatasetLd = datasetJsonLd({
   name: 'Nebraska Geographic Equity Comparison — Side-by-Side Race Data',
   description:
@@ -198,8 +65,10 @@ const compareBreadcrumbLd = breadcrumbJsonLd([
 ]);
 
 export default function ComparePage() {
+  const counties = getCounties();
+  const cities = getCities();
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={compareDatasetLd} />
       <JsonLd data={compareBreadcrumbLd} />
       <Breadcrumb
@@ -213,11 +82,32 @@ export default function ComparePage() {
         <div className="page-header__inner">
           <h1>Compare Nebraska Geographies</h1>
           <p className="page-header__lead">
-            Compare racial equity indicators across Nebraska counties and cities side-by-side by race and ethnicity.
+            Compare how race and ethnic groups fare in any two Nebraska counties or cities. Pick an indicator and two places to see the gap side by side.
           </p>
         </div>
       </header>
-      <CompareClient data={ALL_ROWS} geoNames={GEO_NAMES} />
+      <CompareDataLoader />
+      <SeoIntro heading="How the comparison works">
+        <p>
+          Choose a topic such as health, education, economics, housing or social justice, then an indicator, and two Nebraska places. The tool
+          shows each place&rsquo;s value for every race and ethnic group that has data, next to the Nebraska state average, so you can see where
+          gaps are larger or smaller. Figures come from public sources including the American Community Survey (ACS), CDC, HUD, BLS and FBI UCR.
+        </p>
+      </SeoIntro>
+      <SeoIntro
+        heading={`${counties.length} Nebraska counties you can compare`}
+        linksLabel="Nebraska county pages"
+        links={counties.map((c) => ({ href: c.path, label: c.name }))}
+      >
+        <p>Open any county for its own page of race and equity data, or select it above to compare it with another place.</p>
+      </SeoIntro>
+      <SeoIntro
+        heading={`${cities.length} Nebraska cities you can compare`}
+        linksLabel="Nebraska city pages"
+        links={cities.map((c) => ({ href: c.path, label: c.name }))}
+      >
+        <p>Cities and towns with published race and equity data are listed here.</p>
+      </SeoIntro>
     </main>
   );
 }

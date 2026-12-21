@@ -1,27 +1,20 @@
 ﻿import Breadcrumb from '@/components/breadcrumb';
 import DownloadsClient from '@/components/downloads-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
-import downloadsMeta from '@/public/data/downloads_meta.json';
+import SeoIntro from '@/components/seo-intro';
+import { subjectDomains, indicatorCountApprox, domainCount } from '@/lib/seo-site';
 
 import type { Metadata } from 'next';
 
-// Was a hand-typed read of home_stats.json's dead `totalIndicators` field (112) -- confirmed
-// stale by the same breadth audit that caught app/page.tsx's "100+" claim: this page's own
-// on-page stat tile (downloads-client.tsx) already shows the live downloads_meta.json count
-// (619+), so the SEO description/OG/Twitter/JSON-LD text was telling search engines and
-// social-share previews a number ~5.5x smaller than what a visitor actually finds on the page.
-// Filters test/placeholder ids the same way downloads-client.tsx does, so this always matches
-// what the live page renders rather than drifting from it.
-const indicatorCount = downloadsMeta.indicators.filter(
-  (i) => !/^(nea_test|testing)/i.test(i.id)
-).length;
+// The indicator count in copy comes from lib/seo-site.ts (home_stats.json, refreshed from the registry on every build) so it
+// matches Home, Search and Methodology. The legacy downloads_meta.json tally this file used to count disagrees with them.
 
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Download Nebraska Race & Equity Data — Datasets & Data Downloads',
+  title: 'Download Nebraska Equity Data',
   description:
-    `Download free Nebraska racial equity datasets in CSV or JSON format. ${indicatorCount} indicators across economics, education, health, housing, and social justice. Data sourced from ACS, BLS, CDC, HUD, and FBI UCR.`,
+    `Download free Nebraska racial equity data as CSV or JSON: about ${indicatorCountApprox} indicators on health, economics, education, housing, and justice, with sources.`,
   keywords: [
     'download Nebraska equity data',
     'Nebraska race data CSV download',
@@ -48,9 +41,9 @@ export const metadata: Metadata = {
     'Nebraska race data open dataset CSV',
   ],
   openGraph: {
-    title: 'Download Nebraska Race & Equity Data — Datasets & Data Downloads',
+    title: 'Download Nebraska Equity Data (CSV & JSON)',
     description:
-      `Free Nebraska racial equity datasets in CSV or JSON format. ${indicatorCount} indicators across economics, education, health, housing, and social justice.`,
+      `Free Nebraska racial equity datasets in CSV or JSON format. About ${indicatorCountApprox} indicators across economics, education, health, housing, and social justice.`,
     type: 'website',
     url: 'https://neequityatlas.com/downloads',
     siteName: 'Nebraska Equity Atlas',
@@ -58,8 +51,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Download Nebraska Race & Equity Data — Datasets & Data Downloads',
-    description: `Free Nebraska racial equity datasets. ${indicatorCount} indicators across health, economics, education, and housing.`,
+    title: 'Download Nebraska Equity Data (CSV & JSON)',
+    description: `Free Nebraska racial equity datasets. About ${indicatorCountApprox} indicators across health, economics, education, and housing.`,
   },
   alternates: {
     canonical: 'https://neequityatlas.com/downloads',
@@ -74,7 +67,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const downloadsDatasetLd = datasetJsonLd({
   name: 'Nebraska Equity Atlas — Downloadable Race & Disparity Datasets',
   description:
-    `Free downloadable racial equity datasets for Nebraska: ${indicatorCount} indicators in CSV and JSON format covering health, economics, education, housing, and social justice disparities. Sourced from ACS, BLS, CDC BRFSS, HUD CHAS, and FBI UCR.`,
+    `Free downloadable racial equity datasets for Nebraska: about ${indicatorCountApprox} indicators in CSV and JSON format covering health, economics, education, housing, and social justice disparities. Sourced from ACS, BLS, CDC BRFSS, HUD CHAS, and FBI UCR.`,
   url: 'https://neequityatlas.com/downloads',
   keywords: [
     'Nebraska equity dataset download',
@@ -89,7 +82,7 @@ const downloadsDatasetLd = datasetJsonLd({
 
 export default function DownloadsPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={downloadsDatasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Downloads' }]} />
@@ -97,12 +90,32 @@ export default function DownloadsPage() {
         <div className="page-header__inner">
           <h1>Nebraska Equity Data Downloads</h1>
           <p className="page-header__lead">
-            Export Nebraska equity data in CSV or JSON format. Filter by domain and download the full
+            Export Nebraska Equity Atlas data in CSV or JSON format. Filter by domain and download the full
             dataset or a targeted subset for research, policy analysis, or community use.
           </p>
         </div>
       </header>
       <DownloadsClient />
+      <SeoIntro
+        heading="About these downloads"
+        links={[
+          { href: '/methodology', label: 'Methodology and sources' },
+          { href: '/help#policies', label: 'Terms of use and required attribution' },
+          { href: '/search', label: 'Search before you download' },
+        ]}
+      >
+        <p>
+          Nebraska Equity Atlas publishes its race and ethnicity equity indicators as free CSV and JSON downloads.
+          The catalog holds about {indicatorCountApprox} indicators in {domainCount} domains:{' '}
+          {subjectDomains.map((d) => d.label).join(', ')}.
+        </p>
+        <p style={{ marginTop: '0.75rem' }}>
+          Data come from public sources, including the U.S. Census Bureau American Community Survey, the CDC,
+          the Bureau of Labor Statistics, HUD, and the FBI. Each indicator lists its source and data vintage. Use of the
+          data is governed by the terms of use, which allow non-commercial public-interest use with attribution to
+          Nebraska Equity Atlas, PPRP Innovations.
+        </p>
+      </SeoIntro>
     </main>
   );
 }

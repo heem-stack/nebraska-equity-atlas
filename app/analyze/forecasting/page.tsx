@@ -66,7 +66,7 @@ const datasetLd = datasetJsonLd({
 
 export default function AnalyzeForecastingPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={datasetLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Analyze', href: '/analyze' }, { label: 'Forecasting' }]} />

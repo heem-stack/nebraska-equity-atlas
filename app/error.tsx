@@ -23,7 +23,7 @@ export default function Error({
   }
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <div className="page-header">
         <div className="page-header__inner">
           <h1>Something went wrong</h1>

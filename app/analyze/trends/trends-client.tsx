@@ -8,10 +8,12 @@
  * Marks: 2px lines, ≥8px circle markers, hover crosshair+tooltip.
  */
 
-import { useState, useMemo, useId } from 'react';
+import { useState, useMemo, useId, useEffect } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
-import { DOMAIN_LABELS } from '@/lib/domain-constants';
+import RaceBasisNote from '@/components/race-basis-note';
+import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
+import { publishedValue, canonicalDomain, domainLabel as guardDomainLabel } from '@/lib/data-guards';
 import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
 
 const IND_TO_HP2030_KEY: Record<string, string> = {
@@ -36,32 +38,7 @@ const RACE_LABELS: Record<string, string> = {
   asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
 };
 
-const DOMAIN_DISPLAY_OVERRIDES: Record<string, string> = {
-  civic: 'Civic Engagement',
-  civic_engagement: 'Civic Engagement',
-  criminal_justice: 'Criminal Justice',
-  demographics: 'Demographics',
-  Demographics: 'Demographics',
-  economics: 'Economics',
-  education: 'Education',
-  environmental_health: 'Environmental Health',
-  health: 'Health',
-  health_insurance: 'Health Insurance',
-  housing: 'Housing',
-  housing_infrastructure: 'Housing & Infrastructure',
-  infrastructure: 'Infrastructure',
-  population: 'Population',
-  social_justice: 'Social Justice',
-  social_services: 'Social Services',
-  workforce: 'Workforce',
-  workforce_development: 'Workforce Development',
-};
-
-function domainLabel(d: string): string {
-  return DOMAIN_DISPLAY_OVERRIDES[d]
-    ?? DOMAIN_LABELS[d]
-    ?? d.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}
+const domainLabel = guardDomainLabel;
 
 function idToLabel(id: string): string {
   const segment = id.includes('.') ? id.split('.').slice(1).join('.') : id;
@@ -96,6 +73,13 @@ export default function TrendsClient({ data }: Props) {
   const [indicatorId, setIndicatorId] = useState('');
   const [tooltip, setTooltip] = useState<{ x: number; y: number; year: number; series: Array<{ race: string; value: number }> } | null>(null);
   const clipId = useId();
+  // The registry names superseded ids (their cells live under the replacement id): keep them out of the picker.
+  const [registry, setRegistry] = useState<Registry | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadIndicatorRegistry().then(r => { if (live) setRegistry(r); }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
 
   // Only list domains that have at least one indicator with 2+ vintage years — same reasoning
   // as the `indicators` filter below: a domain whose every indicator is single-year would
@@ -105,7 +89,8 @@ export default function TrendsClient({ data }: Props) {
     const domainByIndicator = new Map<string, string>();
     for (const r of data) {
       if (!r.domain) continue;
-      if (!domainByIndicator.has(r.indicator_id)) domainByIndicator.set(r.indicator_id, r.domain);
+      if (registry?.get(r.indicator_id)?.supersededBy) continue;
+      if (!domainByIndicator.has(r.indicator_id)) domainByIndicator.set(r.indicator_id, canonicalDomain(r.domain));
       if (r.vintage_year == null) continue;
       if (!yearsByIndicator.has(r.indicator_id)) yearsByIndicator.set(r.indicator_id, new Set());
       yearsByIndicator.get(r.indicator_id)!.add(r.vintage_year);
@@ -115,7 +100,7 @@ export default function TrendsClient({ data }: Props) {
       if (years.size >= 2) s.add(domainByIndicator.get(id)!);
     }
     return Array.from(s).sort((a, b) => domainLabel(a).localeCompare(domainLabel(b)));
-  }, [data]);
+  }, [data, registry]);
 
   // Only list indicators that can actually render a trend (2+ distinct vintage years) —
   // the unfiltered data this page receives also carries ~90 single-vintage-year indicators
@@ -127,7 +112,8 @@ export default function TrendsClient({ data }: Props) {
     const yearsByIndicator = new Map<string, Set<number>>();
     const labelByIndicator = new Map<string, string>();
     for (const r of data) {
-      if (domain && r.domain !== domain) continue;
+      if (domain && canonicalDomain(r.domain) !== domain) continue;
+      if (registry?.get(r.indicator_id)?.supersededBy) continue;
       if (!labelByIndicator.has(r.indicator_id)) labelByIndicator.set(r.indicator_id, r.label || idToLabel(r.indicator_id));
       if (r.vintage_year == null) continue;
       if (!yearsByIndicator.has(r.indicator_id)) yearsByIndicator.set(r.indicator_id, new Set());
@@ -138,7 +124,7 @@ export default function TrendsClient({ data }: Props) {
       if (years.size >= 2) result.push({ value: id, label: labelByIndicator.get(id) ?? idToLabel(id) });
     }
     return result;
-  }, [data, domain]);
+  }, [data, domain, registry]);
 
   const indicatorUnit = useMemo(() => {
     if (!indicatorId) return '';
@@ -148,14 +134,15 @@ export default function TrendsClient({ data }: Props) {
   // Build series: race → { year → value }
   const series = useMemo(() => {
     if (!indicatorId) return new Map<string, Map<number, number>>();
-    const rows = data.filter((r) => r.indicator_id === indicatorId && r.vintage_year != null && r.value != null);
+    // a suppressed or unreliable cell keeps its raw value in the data but is never plotted
+    const rows = data.filter((r) => r.indicator_id === indicatorId && r.vintage_year != null && publishedValue(r, r.unit) != null);
     const map = new Map<string, Map<number, number>>();
     for (const r of rows) {
       const race = normalizeRace((r as unknown as { race_code?: string }).race_code ?? r.race_group ?? '');
       if (!RACE_ORDER.includes(race)) continue;
       if (!map.has(race)) map.set(race, new Map());
       const yr = r.vintage_year!;
-      const val = r.value as number;
+      const val = publishedValue(r, r.unit) as number;
       if (!map.get(race)!.has(yr)) map.get(race)!.set(yr, val);
     }
     return map;
@@ -231,8 +218,9 @@ export default function TrendsClient({ data }: Props) {
     <div className="container" style={{ padding: 'var(--space-6) var(--space-4)' }}>
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem', alignItems: 'flex-end' }}>
         <div>
-          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Domain</label>
+          <label htmlFor="trd-domain" style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Domain</label>
           <select
+            id="trd-domain"
             value={domain}
             onChange={(e) => { setDomain(e.target.value); setIndicatorId(''); }}
             style={{ fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
@@ -242,8 +230,9 @@ export default function TrendsClient({ data }: Props) {
           </select>
         </div>
         <div style={{ flex: 1, minWidth: 200 }}>
-          <label style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Indicator</label>
+          <label htmlFor="trd-indicator" style={{ display: 'block', fontSize: 12, color: '#71767a', marginBottom: 4 }}>Indicator</label>
           <select
+            id="trd-indicator"
             value={indicatorId}
             onChange={(e) => setIndicatorId(e.target.value)}
             style={{ width: '100%', fontSize: 13, padding: '4px 8px', border: '1px solid #c9d2dc', borderRadius: 4 }}
@@ -253,6 +242,8 @@ export default function TrendsClient({ data }: Props) {
           </select>
         </div>
       </div>
+
+      {indicatorId && <RaceBasisNote ids={[indicatorId]} registry={registry} />}
 
       {!indicatorId ? (
         <p style={{ color: '#71767a', fontSize: 13 }}>Select an indicator to view its trend over time.</p>

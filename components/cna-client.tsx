@@ -1,14 +1,29 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
-import { getRaceLabel, RACE_LABELS } from '@/lib/canonical/race';
-import { resolveDomainAlias, getDomainLabel, getDomainCatalog } from '@/lib/canonical/domains';
+import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
+import RaceBasisNote from '@/components/race-basis-note';
+import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
+import { canonicalDomain, domainLabel, indicatorCount, raceBasisCaption } from '@/lib/data-guards';
+import {
+  buildIndicatorList,
+  domainFilterFromSearch,
+  domainIndicatorCounts,
+  formatRate,
+  formatRatio,
+  pairSummary,
+  problemStatement,
+  supplementSummary,
+  NOT_AVAILABLE,
+  type BPRSIndicator,
+  type RaceSuppressionFlags,
+} from '@/components/cna-guards';
 
 // ============= Exported types (used by page.tsx server component) =============
 
-export interface HeadlineIndicator {
+export interface HeadlineIndicator extends RaceSuppressionFlags {
   indicator_id: string;
   domain: string;
   label: string;
@@ -19,7 +34,7 @@ export interface HeadlineIndicator {
   vintage: string;
 }
 
-export interface EquityGapItem {
+export interface EquityGapItem extends RaceSuppressionFlags {
   indicator_id: string;
   label: string;
   domain: string;
@@ -38,6 +53,8 @@ export interface HomeStats {
   totalDataRows?: number;
   headline_indicators: HeadlineIndicator[];
   topEquityGaps: EquityGapItem[];
+  /** per-domain counts written by the build from the indicator registry */
+  domains?: { domain: string; url_slug?: string; display_label?: string; indicator_count: number }[];
 }
 
 export interface HP2030Benchmark {
@@ -76,7 +93,7 @@ export interface DomainMeta {
 // supports: it is not always a Black-vs-White pair, because the source data itself isn't always
 // a Black-vs-White pair. See public/data/cna_hp2030_statewide_supplement.json's own _meta entry
 // for the full rationale.
-export interface StatewideSupplement {
+export interface StatewideSupplement extends RaceSuppressionFlags {
   displayMode: 'black_white' | 'black_vs_national' | 'overall' | 'ratio_only' | 'geographic';
   black?: number;
   white?: number;
@@ -105,41 +122,6 @@ export interface CNAPageProps {
 
 type StepKey = 'setup' | 'prioritize' | 'pearl' | 'logic' | 'export';
 
-interface BPRSIndicator {
-  id: string;
-  label: string;
-  domain: string;
-  hp2030ObjectiveId: string;
-  hp2030Target: number;
-  hp2030Year: number;
-  hp2030Description: string;
-  // Set only for an indicator whose data isn't a Black-vs-White rate pair (see
-  // StatewideSupplement above) -- currentBlackRate/currentWhiteRate/rateRatio stay undefined for
-  // these, and the card/export/logic-model rendering branches on this field instead.
-  supplement?: StatewideSupplement;
-  currentBlackRate?: number;
-  currentWhiteRate?: number;
-  rateRatio?: number;
-  unit?: string;
-  vintage?: string;
-}
-
-// home_stats.json's indicator_ids use a different naming scheme than
-// hp2030_benchmarks.json's keys for the same underlying metrics (e.g.
-// "acs_poverty_rate" vs "economics.acs_ne_poverty_rate_black_vs_white_2023").
-// Without this map the lookup in buildIndicatorList() matches nothing at
-// all — confirmed 0/20 hp2030 keys match a home_stats.json id directly as
-// of 2026-12-16 — so every indicator shows "no data" and autoFillLogic()
-// asserts unsupported disparity claims for all of them. Extend this
-// whenever a new HP2030 key's underlying metric already has a
-// home_stats.json id.
-const HP2030_TO_HOMESTATS_ID: Record<string, string> = {
-  'economics.acs_ne_poverty_rate_black_vs_white_2023': 'acs_poverty_rate',
-  'health.acs_ne_uninsured_black_vs_white_nh_2023': 'health.uninsured',
-  'economics.homeownership_2023': 'acs_homeownership_rate',
-  'economics.median_household_income_2023': 'acs_median_household_income',
-};
-
 // Each criterion is boolean|null: null means "not yet answered," distinct from an
 // explicit "No" — previously getPEARL() defaulted every unscreened priority to all-true,
 // which pearlPasses() read as a genuine "✓ PROCEED" determination indistinguishable from
@@ -152,132 +134,21 @@ interface PEARLRow {
   L: boolean | null;
 }
 
-// ============= HP2030 indicator catalog from benchmarks json =================
-
-function buildIndicatorList(
-  hp2030: HP2030Benchmarks,
-  homeStats: HomeStats,
-  domainsMeta: DomainMeta[],
-  statewideSupplement: StatewideSupplements,
-): BPRSIndicator[] {
-  const rateMap = new Map<string, HeadlineIndicator>();
-  for (const h of homeStats.headline_indicators ?? []) {
-    rateMap.set(h.indicator_id, h);
-  }
-  for (const g of homeStats.topEquityGaps ?? []) {
-    if (!rateMap.has(g.indicator_id)) {
-      rateMap.set(g.indicator_id, { ...g, vintage: g.vintage ?? '' });
-    }
-  }
-
-  // Build a readable label from key
-  function labelFromKey(k: string): string {
-    const parts = k.split('.');
-    const tail = parts[parts.length - 1]
-      .replace(/_/g, ' ')
-      .replace(/\b\w/g, (c) => c.toUpperCase())
-      .replace(/\bNe\b/, 'NE')
-      .replace(/\bAcs\b/, 'ACS')
-      .replace(/\bHud\b/, 'HUD')
-      .replace(/\bPit\b/, 'PIT')
-      .replace(/\bUsda\b/, 'USDA')
-      .replace(/\bLila\b/, 'LILA')
-      .replace(/\bNde\b/, 'NDE')
-      .replace(/\bHmda\b/, 'HMDA')
-      .replace(/\b2023\b|\b2024\b|\b2025\b/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    return tail;
-  }
-
-  // Resolves an HP2030 key's prefix to a domain display label via the shared
-  // canonical alias table and the domainsMeta prop's own curated display_label
-  // (e.g. "workforce" -> "workforce_development" -> "Workforce Development"),
-  // instead of a hand-maintained copy of the domain taxonomy that can drift —
-  // this file previously had its own 7-entry map that would silently leak a
-  // raw, non-title-cased prefix for any HP2030 key whose prefix it didn't list.
-  function domainFromKey(k: string): string {
-    const prefix = k.split('.')[0];
-    const resolved = resolveDomainAlias(prefix);
-    return domainsMeta.find((d) => d.domain === resolved)?.display_label ?? getDomainLabel(resolved);
-  }
-
-  const indicators: BPRSIndicator[] = [];
-  for (const [key, bm] of Object.entries(hp2030)) {
-    if (key === '_meta') continue;
-    const headline = rateMap.get(key) ?? rateMap.get(HP2030_TO_HOMESTATS_ID[key] ?? '');
-    // home_stats.json only curates 5 indicators; for the other 15, fall back to the hand-curated
-    // statewide supplement (see StatewideSupplement's own doc comment). Only a 'black_white' entry
-    // populates currentBlackRate/currentWhiteRate/rateRatio directly, reusing the exact same
-    // rendering the 5 home_stats-backed indicators already use -- the other 4 displayModes carry
-    // no true Black/White pair, so they're exposed via `supplement` instead and rendered by their
-    // own branch, rather than forced into a comparison the data doesn't support.
-    const supplement = !headline ? statewideSupplement[key] : undefined;
-    const supplementIsBlackWhite = supplement?.displayMode === 'black_white';
-    indicators.push({
-      id: key,
-      label: headline?.label ?? labelFromKey(key),
-      domain: domainFromKey(key),
-      hp2030ObjectiveId: bm.objective_id,
-      hp2030Target: bm.target,
-      hp2030Year: bm.year,
-      hp2030Description: bm.description,
-      currentBlackRate: headline?.black ?? (supplementIsBlackWhite ? supplement.black : undefined),
-      currentWhiteRate: headline?.white ?? (supplementIsBlackWhite ? supplement.white : undefined),
-      rateRatio:
-        headline?.rate_ratio ??
-        (supplementIsBlackWhite && supplement.black != null && supplement.white
-          ? supplement.black / supplement.white
-          : undefined),
-      unit: headline?.unit ?? supplement?.unit,
-      vintage: headline?.vintage ?? supplement?.vintage,
-      supplement: !supplementIsBlackWhite ? supplement : undefined,
-    });
-  }
-  return indicators.sort((a, b) => a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label));
-}
-
 // ============= Helpers ========================================================
 
+// keyed by canonical domain slug (lib/data-guards.ts canonicalDomain), not by display label
 const DOMAIN_COLORS: Record<string, string> = {
-  Economics: '#005EA2',
-  Health: '#4CAF50',
-  Education: '#FF9800',
-  'Workforce Development': '#9C27B0',
-  Infrastructure: '#607D8B',
-  'Social Justice': '#D54309',
-  'Civic Engagement': '#1976D2',
+  economics: '#005EA2',
+  health: '#4CAF50',
+  education: '#FF9800',
+  workforce_development: '#9C27B0',
+  infrastructure: '#607D8B',
+  social_justice: '#D54309',
+  civic: '#1976D2',
 };
 
-function domainColor(domain: string) {
-  return DOMAIN_COLORS[domain] ?? '#3D4551';
-}
-
-function formatRate(v: number | undefined, unit?: string): string {
-  if (v == null) return '—';
-  if (unit === 'percent_0_100' || (!unit && v <= 100)) return `${v.toFixed(1)}%`;
-  if (unit === 'per_100k') return `${v.toFixed(0)} per 100k`;
-  if (unit === 'years') return `${v.toFixed(1)} years`;
-  if (v > 1000) return `$${(v / 1000).toFixed(0)}K`;
-  return v.toFixed(1);
-}
-
-// Plain-text summary of a non-Black/White-pair indicator's statewide value, for the BPRS card,
-// the export report, and the Logic Model auto-fill -- one function so all three say the same
-// thing about the same indicator, instead of three independent renderings drifting apart.
-function supplementSummary(s: StatewideSupplement, fLabel: string): string {
-  switch (s.displayMode) {
-    case 'black_vs_national':
-      return `${fLabel} (NE): ${formatRate(s.black, s.unit)} · National benchmark: ${formatRate(s.nationalBenchmark, s.unit)}`;
-    case 'overall':
-      return `Nebraska overall (no race breakdown available): ${formatRate(s.overall, s.unit)}`;
-    case 'ratio_only':
-      return `${fLabel} share of jail population: ${s.blackJailShare}% vs ${s.blackPopulationShare}% of state population — ${s.overRepresentationRatio}× over-representation`;
-    case 'geographic':
-      return `Nebraska minimum-tract value (geographic variation, not a race comparison): ${formatRate(s.value, s.unit)}`;
-    default:
-      return '';
-  }
+function domainColor(slug: string) {
+  return DOMAIN_COLORS[canonicalDomain(slug)] ?? '#3D4551';
 }
 
 const STEPS: { key: StepKey; label: string; short: string }[] = [
@@ -339,58 +210,59 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   const [logicOutcomes, setLogicOutcomes] = useState('');
   const [logicLongTerm, setLogicLongTerm] = useState('');
 
+  // The indicator registry says which indicators may be compared across races and what race/ethnicity basis
+  // each series uses. Until it has loaded, no rate ratio is shown (it would be a guess); if it cannot be
+  // loaded, ratios still go through the other guards (suppression, zero reference, mixed units).
+  const [registry, setRegistry] = useState<Registry | null>(null);
+  const [registryFailed, setRegistryFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    loadIndicatorRegistry()
+      .then((r) => { if (live) setRegistry(r); })
+      .catch(() => { if (live) setRegistryFailed(true); });
+    return () => { live = false; };
+  }, []);
+
   const indicators = useMemo(
-    () => buildIndicatorList(hp2030, homeStats, domainsMeta, statewideSupplement),
-    [hp2030, homeStats, domainsMeta, statewideSupplement],
+    () => buildIndicatorList(hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed),
+    [hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed],
   );
+
+  // Legacy / alternate domain slugs in the URL (?domain=justice, ?domains=workforce) resolve through canonicalDomain.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const slugs = Array.from(new Set(indicators.map((i) => i.domainSlug)));
+    const wanted = domainFilterFromSearch(window.location.search, slugs);
+    if (wanted) setDomainFilter(wanted);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const selectedGeo = useMemo(
     () => geoOptions.find((g) => g.geography_id === selectedGeoId),
     [geoOptions, selectedGeoId],
   );
 
-  // 'active' alone under-reports what BPRS Prioritization already shows: e.g. economics is
-  // status 'partial' with 19 real indicators, 8 of which already appear in the BPRS list below,
-  // yet the old filter hid "Economics" from this very summary. Exclude only domains with
-  // genuinely zero data ('coming_soon'), not domains mid-rollout that already have real indicators.
-  //
-  // indicator_count is read live from getDomainCatalog() (downloads_meta.json's real,
-  // actively-maintained catalog — already the source home-stats.tsx/topic-pills.tsx use for this
-  // same number), not domainsMeta's own `indicator_count` field, which was found stale across 10
-  // of 14 domains (e.g. health: domainsMeta said 9, the real catalog has 177; social_justice:
-  // domainsMeta said 5, real catalog has 114) -- domainsMeta's field appears to have been set once
-  // and never kept in sync as downloads_meta.json's catalog grew. display_label/status/url_slug
-  // still come from domainsMeta, since getDomainCatalog()'s own label is a cruder auto-title-cased
-  // fallback (e.g. "Child Family Welfare" without the "&", "Civic" without "Engagement").
-  const domainCatalog = useMemo(() => {
-    const byslug = new Map(getDomainCatalog().map((c) => [c.slug, c.indicatorCount]));
-    return byslug;
-  }, []);
-
+  // Exclude only domains with genuinely zero data ('coming_soon'); domains mid-rollout ('partial') already have
+  // real indicators. Per-domain counts come from home_stats.json `domains` (written by the build from the
+  // indicator registry), keyed by canonical domain, not from domainsMeta's own stale `indicator_count`.
+  const domainCounts = useMemo(() => domainIndicatorCounts(homeStats), [homeStats]);
   const activeDomains = useMemo(
     () =>
       domainsMeta
         .filter((d) => d.status !== 'coming_soon')
-        .map((d) => ({ ...d, indicator_count: domainCatalog.get(d.domain) ?? d.indicator_count })),
-    [domainsMeta, domainCatalog],
+        .map((d) => ({ ...d, indicator_count: domainCounts.get(canonicalDomain(d.domain)) ?? d.indicator_count })),
+    [domainsMeta, domainCounts],
   );
 
-  // Live total for the Export footer, replacing home_stats.json's static `totalIndicators` (112)
-  // -- the same stale-static-count pattern home-stats.tsx was already fixed to stop using
-  // site-wide. Uses the FULL getDomainCatalog() output and excludes only 'zcta' -- the exact
-  // NON_SUBJECT_DOMAIN_SLUGS filter home-stats.tsx applies -- so this matches Home/Search's own
-  // stated indicator count instead of silently being a different, stricter one. (This fix's first
-  // version summed only over domainsMeta's named domains, which also dropped the
-  // population/other/geographic buckets -- 24 indicators home-stats.tsx does count -- for no
-  // CNA-specific reason; caught and corrected per home-audit's root-cause trace, 2026-12-17: 603
-  // live vs. the 579 that version produced, gap = population(4) + other(19) + geographic(1).)
-  const totalIndicatorsLive = useMemo(
-    () =>
-      getDomainCatalog()
-        .filter((d) => d.indicatorCount > 0 && d.slug !== 'zcta')
-        .reduce((sum, d) => sum + d.indicatorCount, 0),
-    [],
+  // Site-wide totals for copy: the registry count once loaded (lib/data-guards.ts indicatorCount), else the
+  // build-time figure in home_stats.json. Never a typed-in number.
+  const totalIndicators = registry ? indicatorCount(registry) : homeStats.totalIndicators;
+  const totalRaceGroups = homeStats.totalRaceGroups;
+  const visibleIndicators = useMemo(
+    () => indicators.filter((ind) => !domainFilter || ind.domainSlug === domainFilter),
+    [indicators, domainFilter],
   );
+  const bprsDomainLabels = useMemo(() => Array.from(new Set(indicators.map((i) => i.domain))), [indicators]);
 
   // Fixed Black/White comparison. NOTE: the premise the Tier-1 fix (commit 9788d32) was written
   // under is false and was corrected 2026-12-17 -- home_stats.json's headline_indicators rows
@@ -455,38 +327,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     return pearl[id] ?? { P: null, E: null, A: null, R: null, L: null };
   }
 
-  // Maps a rate ratio to a strength adjective using the same tier boundaries as
-  // lib/equity-gap.ts's interpretEquityGapScore() (minimal/moderate/substantial/
-  // severe/extreme), expressed here in symmetric rate-ratio terms since that's
-  // what this tool has on hand — so the auto-drafted claim's wording actually
-  // scales with the evidence instead of always asserting the same "significant"
-  // regardless of whether the ratio is 1.05× or 5×.
-  function disparityStrength(rateRatio: number): string {
-    const r = rateRatio > 0 ? Math.max(rateRatio, 1 / rateRatio) : Infinity;
-    if (r < 1.2) return 'a modest';
-    if (r < 1.5) return 'a moderate';
-    if (r < 2.0) return 'a substantial';
-    if (r < 3.0) return 'a severe';
-    return 'an extreme';
-  }
-
   // Auto-fill logic model from top priority
   function autoFillLogic() {
     const topId = selectedPriorities[0] ?? scoredIndicators[0]?.id;
     const ind = indicators.find((x) => x.id === topId);
     if (!ind) return;
     const geo = selectedGeo?.name ?? 'Nebraska';
-    setLogicProblem(
-      (ind.rateRatio != null
-        ? `${ind.label} in ${geo} shows ${disparityStrength(ind.rateRatio)} racial disparity affecting ${fLabel} residents. ` +
-          `The rate ratio between ${fLabel} and ${cLabel} residents is ${ind.rateRatio.toFixed(2)}×. `
-        : ind.supplement
-          ? `${ind.label} in ${geo} is a locally identified priority for ${fLabel} residents. ` +
-            `${supplementSummary(ind.supplement, fLabel)}. `
-          : `${ind.label} in ${geo} is a locally identified priority for ${fLabel} residents. ` +
-            `[Black/White comparison data is not yet available for this indicator in the Atlas — cite local data or another source for this claim before submission.] `) +
-        `HP2030 objective ${ind.hp2030ObjectiveId}: ${ind.hp2030Description.slice(0, 120)}…`,
-    );
+    setLogicProblem(problemStatement(ind, geo, fLabel, cLabel));
     // Name the domains of the indicators actually scored, not an arbitrary fixed slice of
     // the statewide "Available Data" catalog -- that always named the same 3 domains
     // (Civic Engagement / Economics / Education, domains_meta.json's own file order)
@@ -511,6 +358,15 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     );
   }
 
+  // The race and ethnicity basis captions for the indicators in the export (same text as <RaceBasisNote />).
+  function raceBasisLines(): string[] {
+    if (!registry) return [];
+    const ids = scoredIndicators.slice(0, 5).map((i) => i.raceId).filter((x): x is string => !!x);
+    const caps = raceBasisCaption(ids, registry);
+    if (caps.length === 0) return [];
+    return ['RACE AND ETHNICITY BASIS', ...caps.map((c) => c.caption), 'Rate ratios are Black ÷ White; "n/a" means the value was suppressed, unreliable or not comparable.', ''];
+  }
+
   // Export report as plain text
   function exportReport() {
     const geo = selectedGeo?.name ?? 'Nebraska';
@@ -526,6 +382,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
         'Equity Atlas data and HP2030 benchmarks. Verify all claims, rates, and ratios before ' +
         'submitting this assessment to a funder or regulator.',
       '',
+      ...raceBasisLines(),
       '═══════════════════════════════════════',
       'SECTION 1 — BPRS PRIORITY INDICATORS',
       '═══════════════════════════════════════',
@@ -535,8 +392,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
       lines.push(
         `${i + 1}. ${ind.label} [${ind.domain}]`,
         `   BPRS Score: ${score} (Magnitude × Community Concern)`,
-        ind.currentBlackRate != null
-          ? `   ${fLabel} rate: ${formatRate(ind.currentBlackRate, ind.unit)} | ${cLabel} rate: ${formatRate(ind.currentWhiteRate, ind.unit)}`
+        ind.pair
+          ? `   ${pairSummary(ind.pair, ind.unit, fLabel, cLabel)}`
           : ind.supplement
             ? `   ${supplementSummary(ind.supplement, fLabel)}`
             : '',
@@ -605,10 +462,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
       'NOTE: The Problem Statement and Logic Model text below was auto-drafted from Nebraska ' +
         'Equity Atlas data and HP2030 benchmarks. Verify all claims, rates, and ratios before ' +
         'submitting this assessment to a funder or regulator.\n',
+      ...raceBasisLines(),
       'SECTION 1 — BPRS PRIORITY INDICATORS',
       ...scoredIndicators.slice(0, 5).map((ind, i) => {
         const score = getBPRS(ind);
-        return `${i + 1}. ${ind.label} [${ind.domain}]\n   BPRS Score: ${score}\n   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`;
+        const rates = ind.pair ? `\n   ${pairSummary(ind.pair, ind.unit, fLabel, cLabel)}` : ind.supplement ? `\n   ${supplementSummary(ind.supplement, fLabel)}` : '';
+        return `${i + 1}. ${ind.label} [${ind.domain}]\n   BPRS Score: ${score}${rates}\n   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`;
       }),
       '\nSECTION 2 — PEARL SCREENING',
       ...selectedPriorities.map((id) => {
@@ -748,7 +607,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                   </option>
                 ))}
               </optgroup>
-              <optgroup label="Counties (93)">
+              <optgroup label={`Counties (${counties.length})`}>
                 {counties.map((g) => (
                   <option key={g.geography_id} value={g.geography_id}>
                     {g.name}
@@ -758,7 +617,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             </select>
             <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
               Sets the geography named in your exported report, but doesn&apos;t change any BPRS
-              indicator value below — all 20 are Nebraska statewide figures. Their sources (HMDA,
+              indicator value below — all {indicators.length} are Nebraska statewide figures. Their sources (HMDA,
               Vera Institute, CPS, Eviction Lab, HUD, USDA, NDE, and state-level ACS tables) never
               published a county- or place-level race breakdown for these specific measures.
             </p>
@@ -779,7 +638,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             </select>
             <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
               <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization currently scores
-              Black and White rates only, even though the Atlas tracks all seven race/ethnicity
+              Black and White rates only, even though the Atlas tracks{' '}
+              {totalRaceGroups != null ? `${totalRaceGroups} ` : 'more '}race/ethnicity
               groups — that fuller comparison just isn&apos;t wired in here yet.
             </p>
           </div>
@@ -809,10 +669,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             geography you picked above — smaller places often have less data than the state or
             county level does. The next step,{' '}
             <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization, draws from a fixed
-            set of 20 Healthy People 2030-aligned indicators spanning only 7 of these domains —
-            Economics, Health, Education, Workforce Development, Infrastructure, Social Justice,
-            and Civic Engagement — so indicators in the remaining domains shown above aren&apos;t
-            scored there.
+            set of {indicators.length} Healthy People 2030-aligned indicators spanning only{' '}
+            {bprsDomainLabels.length} of these {activeDomains.length} domains — {bprsDomainLabels.join(', ')} — so
+            indicators in the remaining domains shown above aren&apos;t scored there.
           </p>
           <div
             style={{
@@ -835,7 +694,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                   {d.display_label}
                 </div>
                 <div style={{ fontSize: '11px', color: '#71767A' }}>
-                  {d.indicator_count} indicators
+                  {d.indicator_count.toLocaleString('en-US')} indicators
                 </div>
               </div>
             ))}
@@ -889,7 +748,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             </button>
           )}
           {Object.keys(DOMAIN_COLORS).map((dom) => {
-            const count = indicators.filter((i) => i.domain === dom).length;
+            const count = indicators.filter((i) => i.domainSlug === dom).length;
             if (count === 0) return null;
             const active = domainFilter === dom;
             return (
@@ -909,25 +768,33 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                   cursor: 'pointer',
                 }}
               >
-                {dom} ({count})
+                {domainsMeta.find((d) => d.domain === dom)?.display_label ?? domainLabel(dom)} ({count})
               </button>
             );
           })}
         </div>
 
+        <div style={{ marginBottom: '12px' }}>
+          <RaceBasisNote registry={registry} ids={visibleIndicators.map((i) => i.raceId).filter((x): x is string => !!x)} />
+          <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#71767A' }}>
+            Rate ratios are {fLabel} ÷ {cLabel}. &ldquo;{NOT_AVAILABLE}&rdquo; means the value was suppressed, unreliable or not
+            comparable across race groups.
+          </p>
+        </div>
+
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {indicators.filter((ind) => !domainFilter || ind.domain === domainFilter).map((ind) => {
+          {visibleIndicators.map((ind) => {
             const scores = bprs[ind.id] ?? { magnitude: 0, concern: 0 };
             const bprsScore = scores.magnitude * scores.concern;
-            const hasData = ind.currentBlackRate != null;
+            const pair = ind.pair;
             return (
               <div
                 key={ind.id}
                 style={{
-                  border: `1px solid ${bprsScore > 0 ? domainColor(ind.domain) : '#DFE1E2'}`,
+                  border: `1px solid ${bprsScore > 0 ? domainColor(ind.domainSlug) : '#DFE1E2'}`,
                   borderRadius: '6px',
                   padding: '14px 16px',
-                  background: bprsScore >= 50 ? `${domainColor(ind.domain)}08` : '#fff',
+                  background: bprsScore >= 50 ? `${domainColor(ind.domainSlug)}08` : '#fff',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
@@ -937,8 +804,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                         style={{
                           fontSize: '11px',
                           fontWeight: 700,
-                          color: domainColor(ind.domain),
-                          background: `${domainColor(ind.domain)}18`,
+                          color: domainColor(ind.domainSlug),
+                          background: `${domainColor(ind.domainSlug)}18`,
                           padding: '2px 8px',
                           borderRadius: '10px',
                         }}
@@ -952,21 +819,30 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     <div style={{ fontSize: '14px', fontWeight: 700, color: '#1B1B1B', marginTop: '4px' }}>
                       {ind.label}
                     </div>
-                    {hasData && (
+                    {pair && (
                       <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
-                        {fLabel}: <strong>{formatRate(ind.currentBlackRate, ind.unit)}</strong> · {cLabel}:{' '}
-                        {formatRate(ind.currentWhiteRate, ind.unit)} ·{' '}
-                        {ind.rateRatio != null && (
-                          <span
-                            style={{ color: ind.rateRatio > 2 ? '#D54309' : '#3D4551', fontWeight: 700 }}
-                          >
-                            {ind.rateRatio.toFixed(2)}× ratio
-                          </span>
-                        )}{' '}
-                        · HP2030 target: {ind.hp2030Target} by {ind.hp2030Year}
+                        {fLabel}: <strong>{formatRate(pair.black, ind.unit)}</strong> · {cLabel}:{' '}
+                        {formatRate(pair.white, ind.unit)}
+                        {pair.ratio !== undefined && (
+                          <>
+                            {' '}·{' '}
+                            <span
+                              data-testid="cna-ratio"
+                              style={{ color: pair.ratio != null && pair.ratio > 2 ? '#D54309' : '#3D4551', fontWeight: 700 }}
+                            >
+                              {pair.ratio != null ? `${formatRatio(pair.ratio)} ratio` : `ratio ${NOT_AVAILABLE}`}
+                            </span>
+                          </>
+                        )}
+                        {' '}· HP2030 target: {ind.hp2030Target} by {ind.hp2030Year}
+                        {pair.withheld && (
+                          <div style={{ fontSize: '11px', color: '#71767A', fontStyle: 'italic', marginTop: '2px' }}>
+                            A value for this indicator is withheld because the estimate is suppressed or unreliable.
+                          </div>
+                        )}
                       </div>
                     )}
-                    {!hasData && ind.supplement && (
+                    {!pair && ind.supplement && (
                       <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
                         <strong>{supplementSummary(ind.supplement, fLabel)}</strong> · HP2030 target:{' '}
                         {ind.hp2030Target} by {ind.hp2030Year}
@@ -977,7 +853,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                         )}
                       </div>
                     )}
-                    {!hasData && !ind.supplement && (
+                    {!pair && !ind.supplement && (
                       <div style={{ fontSize: '12px', color: '#71767A', marginTop: '2px', fontStyle: 'italic' }}>
                         {ind.hp2030Description.slice(0, 100)}…
                       </div>
@@ -1018,7 +894,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                       step={1}
                       value={scores.magnitude}
                       onChange={(e) => updateBPRS(ind.id, 'magnitude', +e.target.value)}
-                      style={{ width: '100%', accentColor: domainColor(ind.domain) }}
+                      style={{ width: '100%', accentColor: domainColor(ind.domainSlug) }}
                     />
                   </div>
                   <div>
@@ -1032,7 +908,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                       step={1}
                       value={scores.concern}
                       onChange={(e) => updateBPRS(ind.id, 'concern', +e.target.value)}
-                      style={{ width: '100%', accentColor: domainColor(ind.domain) }}
+                      style={{ width: '100%', accentColor: domainColor(ind.domainSlug) }}
                     />
                   </div>
                 </div>
@@ -1062,7 +938,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                 <span>
                   {i + 1}. {ind.label}
                 </span>
-                <strong style={{ color: domainColor(ind.domain) }}>{getBPRS(ind)}</strong>
+                <strong style={{ color: domainColor(ind.domainSlug) }}>{getBPRS(ind)}</strong>
               </div>
             ))}
           </div>
@@ -1229,7 +1105,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           {topInd ? (
             <>
               :{' '}
-              <strong style={{ color: domainColor(topInd.domain) }}>
+              <strong style={{ color: domainColor(topInd.domainSlug) }}>
                 {topInd.label}
               </strong>
             </>
@@ -1352,6 +1228,10 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           )}
         </div>
 
+        <div style={{ marginBottom: '16px' }}>
+          <RaceBasisNote registry={registry} ids={topPriorities.map((i) => i.raceId).filter((x): x is string => !!x)} />
+        </div>
+
         <div
           className="cna-2col-grid"
           style={{
@@ -1381,7 +1261,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                   <span>
                     {i + 1}. {ind.label}
                   </span>
-                  <strong style={{ color: domainColor(ind.domain) }}>{getBPRS(ind)}</strong>
+                  <strong style={{ color: domainColor(ind.domainSlug) }}>{getBPRS(ind)}</strong>
                 </div>
               ))
             )}
@@ -1488,8 +1368,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           }}
         >
           Data powered by the Nebraska Equity Atlas · neequityatlas.com ·{' '}
-          {totalIndicatorsLive}+ indicators ·{' '}
-          {Object.keys(RACE_LABELS).filter((r) => r !== 'all').length} race groups
+          {totalIndicators != null ? `${totalIndicators.toLocaleString('en-US')} indicators` : 'indicators'}
+          {totalRaceGroups != null ? ` · ${totalRaceGroups} race groups` : ''}
         </div>
       </div>
     );

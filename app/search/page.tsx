@@ -1,9 +1,12 @@
 ﻿import { Suspense } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Breadcrumb from '@/components/breadcrumb';
 import SearchSidebar from '@/components/search-sidebar';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
-import { getDomainCatalog } from '@/lib/canonical/domains';
+import SeoIntro from '@/components/seo-intro';
+import { indicatorCountApprox, subjectDomains, totalIndicators, domainCount } from '@/lib/seo-site';
+import { domainChips } from '@/lib/domain-chips';
 
 const NebraskaMap = dynamic(() => import('@/components/nebraska-map'), { ssr: false });
 
@@ -12,9 +15,9 @@ import type { Metadata } from 'next';
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Search Nebraska Equity Data — County, City, ZIP Code & State Level',
+  title: 'Search Nebraska Equity Data by Place',
   description:
-    'Search 100+ racial equity indicators for any Nebraska ZIP code, city, or county. Find state, county, city, and ZIP code level data for all 93 Nebraska counties and 35+ cities. Filter by race, domain, and geography.',
+    `Search about ${indicatorCountApprox} racial equity indicators for any Nebraska ZIP code, city, or county. Filter by race and subject area to compare gaps across places.`,
   keywords: [
     'Nebraska equity data search',
     'Nebraska ZIP code race data',
@@ -69,7 +72,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Search Nebraska Equity Data by ZIP, City & County',
     description:
-      'Search 100+ racial equity indicators for any Nebraska ZIP code, city, or county. Filter by race and domain.',
+      `Search about ${indicatorCountApprox} racial equity indicators for any Nebraska ZIP code, city, or county. Filter by race and domain.`,
     type: 'website',
     url: 'https://neequityatlas.com/search',
     siteName: 'Nebraska Equity Atlas',
@@ -85,38 +88,10 @@ export const metadata: Metadata = {
   },
 };
 
-// 'zcta' excluded: its indicators are the same bachelors/homeownership/MHI rows already
-// counted under their real subject domain, just mistagged by geography level — same
-// exclusion home-stats.tsx's live-derived totals already apply, kept consistent here.
-const NON_SUBJECT_DOMAIN_SLUGS = ['zcta'];
-const DOMAIN_DISPLAY: Record<string, string> = {
-  civic: 'Civic Engagement',
-  economics: 'Economics',
-  education: 'Education',
-  health: 'Health',
-  housing: 'Housing',
-  population: 'Population',
-  social_justice: 'Social Justice',
-  workforce: 'Workforce',
-  demographics: 'Demographics',
-  social_services: 'Social Services',
-  criminal_justice: 'Criminal Justice',
-  child_family_welfare: 'Child & Family Welfare',
-  health_insurance: 'Health Insurance',
-  policy_legislation: 'Policy & Legislation',
-  infrastructure: 'Infrastructure',
-  environmental_health: 'Environmental Health',
-  workforce_development: 'Workforce Development',
-  housing_infrastructure: 'Housing & Infrastructure',
-};
-// 2026-12-17: this used to read domains_meta.json's own indicator_count fields directly —
-// a separately-maintained snapshot that drifted badly out of sync with the real wired
-// catalog (128 vs. 613+ real indicators at last check). getDomainCatalog() derives live
-// from downloads_meta.json's actual indicators[], the same source home-stats.tsx's
-// coverage tiles already use — same live-derive treatment, applied here too.
-const domainBrowseList = getDomainCatalog().filter(
-  d => d.indicatorCount > 0 && !NON_SUBJECT_DOMAIN_SLUGS.includes(d.slug),
-);
+// Counts come from lib/seo-site.ts: the 14 canonical domains with registry-derived indicator counts (the same
+// numbers as Home's tiles and chips), never the legacy downloads_meta tags that counted non-subject buckets as domains.
+const domainBrowseList = subjectDomains;
+const domainFilterChips = domainChips();
 
 const searchBreadcrumbLd = breadcrumbJsonLd([
   { name: 'Home', url: 'https://neequityatlas.com' },
@@ -125,13 +100,13 @@ const searchBreadcrumbLd = breadcrumbJsonLd([
 
 export default function SearchPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={searchBreadcrumbLd} />
       <header className="page-header">
         <div className="page-header__inner">
           <h1>Search Equity Data</h1>
           <p className="page-header__lead">
-            Filter by geography, race, and category to find the indicators you need.
+            Search Nebraska Equity Atlas by place, race, and subject area to find the indicators you need.
           </p>
         </div>
       </header>
@@ -148,7 +123,7 @@ export default function SearchPage() {
                 Browse by Domain
               </h2>
               <p style={{ fontSize: '0.875rem', color: '#565c65', marginBottom: '1rem' }}>
-                {domainBrowseList.reduce((s, d) => s + d.indicatorCount, 0)} indicators across {domainBrowseList.length} domains. Select a geography on the left to explore data.
+                {totalIndicators.toLocaleString()} indicators across {domainCount} domains. Select a geography on the left to explore data.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {domainBrowseList.map(d => (
@@ -163,7 +138,7 @@ export default function SearchPage() {
                       fontSize: '0.875rem',
                     }}
                   >
-                    <span>{DOMAIN_DISPLAY[d.slug] ?? d.label}</span>
+                    <span>{d.label}</span>
                     <span style={{
                       color: '#005ea2',
                       fontWeight: 600,
@@ -181,6 +156,29 @@ export default function SearchPage() {
           </section>
         </div>
       </div>
+
+      <SeoIntro
+        heading="How to search Nebraska equity data"
+        links={domainFilterChips.map((d) => ({
+          href: `/search?domains=${encodeURIComponent(d.slug)}`,
+          label: `${d.label} indicators`,
+        }))}
+        linksLabel="Browse indicators by subject area"
+      >
+        <p>
+          Use Search to find race and ethnicity equity indicators for Nebraska as a whole, any of its 93 counties,
+          cities and towns, or a ZIP code. Pick a place on the map or in the filters, choose one or more race and
+          ethnicity groups and subject areas, and open the results to compare each group with the place&rsquo;s overall
+          rate (for Nebraska as a whole, the Nebraska state average).
+        </p>
+        <p style={{ marginTop: '0.75rem' }}>
+          The catalog holds {totalIndicators.toLocaleString()} indicators across{' '}
+          {domainCount} domains (an indicator is one distinct statistic, such as the poverty rate; housing and
+          infrastructure share one filter), from public sources including the U.S. Census Bureau, the CDC,
+          the Bureau of Labor Statistics, HUD, and the FBI. See the <Link href="/methodology">methodology</Link> for how each
+          comparison is calculated.
+        </p>
+      </SeoIntro>
     </main>
   );
 }

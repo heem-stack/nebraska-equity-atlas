@@ -8,7 +8,9 @@ import {
 import MapLegend, { type MapLegendStop } from '@/components/map-legend';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { getRaceLabel } from '@/lib/canonical/race';
-import { getDomainLabel } from '@/lib/canonical/domains';
+import { safeRateRatio, canonicalDomain, domainLabel as guardDomainLabel } from '@/lib/data-guards';
+import { publishedPerCapita, guardedRatio } from '@/lib/budget-guards';
+import RaceBasisNote from '@/components/race-basis-note';
 import { fetchData } from '@/lib/fetch-data';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -40,6 +42,10 @@ interface EquityEstimate {
   domain: string;
   fiscal_year: number;
   per_capita_usd: number;
+  /** shared suppression flags (lib/data-guards.ts): a flagged estimate keeps its raw value but is never shown or compared */
+  suppressed?: boolean | number | string | null;
+  suppression_reason?: string | null;
+  moe?: number | null;
 }
 
 interface StateData {
@@ -87,21 +93,10 @@ const RACE_GROUPS = [
 
 type RaceValue = typeof RACE_GROUPS[number]['value'];
 
-// Labels come from lib/canonical/domains.ts's getDomainLabel() (the same
-// source Downloads uses) rather than a second hand-typed copy, except for two
-// confirmed mismatches: getDomainLabel('workforce') resolves through that
-// module's indicator-coverage alias ('workforce' -> 'workforce_development')
-// to "Workforce Development", not Budget's established "Workforce"; and
-// getDomainLabel('child_family_welfare') title-cases to "Child Family
-// Welfare" with no ampersand. Both are confirmed here, not guessed, so a
-// blind repoint doesn't silently change either visible label.
-const DOMAIN_LABEL_OVERRIDES: Record<string, string> = {
-  workforce: 'Workforce',
-  child_family_welfare: 'Child & Family Welfare',
-};
-
+// Domain labels come from the shared guard (lib/data-guards.ts domainLabel): one list for the whole site, with
+// 'workforce' resolving to the canonical workforce_development slug (label "Workforce").
 function resolveDomainLabel(d: string): string {
-  return DOMAIN_LABEL_OVERRIDES[d] ?? getDomainLabel(d);
+  return guardDomainLabel(d);
 }
 
 const DOMAINS = [
@@ -111,7 +106,7 @@ const DOMAINS = [
   { value: 'criminal_justice',    label: resolveDomainLabel('criminal_justice') },
   { value: 'social_services',     label: resolveDomainLabel('social_services') },
   { value: 'child_family_welfare',label: resolveDomainLabel('child_family_welfare') },
-  { value: 'workforce',           label: resolveDomainLabel('workforce') },
+  { value: 'workforce_development', label: resolveDomainLabel('workforce_development') },
   { value: 'housing',             label: resolveDomainLabel('housing') },
   { value: 'other',               label: resolveDomainLabel('other') },
 ];
@@ -123,7 +118,7 @@ const DOMAIN_COLORS: Record<string, string> = {
   criminal_justice:     '#c0392b',
   social_services:      '#e67e22',
   child_family_welfare: '#8e44ad',
-  workforce:            '#27ae60',
+  workforce_development: '#27ae60',
   housing:              '#16a085',
   other:                '#7f8c8d',
 };
@@ -207,6 +202,10 @@ function fmt(n: number): string {
   return `${sign}$${abs.toFixed(0)}`;
 }
 
+// The page's race-group comparisons (modeled per-capita estimates, contract shares by vendor ownership race) are not registry
+// indicators, so the shared race-basis note reports their basis as unverified rather than guessing.
+const BUDGET_RACE_BASIS_IDS = ['budget.equity_estimates.per_capita_usd', 'budget.contracting.owner_race_share'];
+
 // Domains where a HIGHER focal/reference ratio reflects worse system contact
 // or cost, not greater benefit — the page's own text already says so (see the
 // "About equity estimates" disclaimer and inline captions). A ratio BELOW 1.0
@@ -270,6 +269,9 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('maplibre-gl').Map | null>(null);
   const geojsonRef = useRef<CountyGeoJSON | null>(null);
+  // The ramp is fixed for the life of a map instance (each choropleth passes a constant). Holding it in a ref keeps
+  // applySpending's identity stable; listing the prop instead would re-run the map effect on every parent render.
+  const colorsRef = useRef(colorsProp);
   const [legendStops, setLegendStops] = useState<MapLegendStop[]>([]);
   const [mapReady, setMapReady] = useState(false);
   // 2026-12-19 (user-requested feature, root-caused via systematic-debugging): this map had no
@@ -304,7 +306,7 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
     const q = (pct: number) =>
       vals.length === 0 ? 0 : vals[Math.min(Math.floor(vals.length * pct), vals.length - 1)];
 
-    const colors = colorsProp ?? ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8'];
+    const colors = colorsRef.current ?? ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8'];
     const stepExpr: unknown[] = ['step', ['to-number', ['get', 'spend'], 0], '#e5e7eb'];
     let prev = -Infinity;
     const breaks: number[] = [];
@@ -677,6 +679,16 @@ export default function BudgetClient() {
   // USASpending.gov regardless of where the numbers actually came from.
   const [federalIsSynthetic, setFederalIsSynthetic] = useState(false);
 
+  // ?domains=... / ?domain=... (old slugs such as justice or workforce included) pre-selects the matching spending domains
+  useEffect(() => {
+    const qs = new URLSearchParams(window.location.search);
+    const raw = qs.get('domains') ?? qs.get('domain');
+    if (!raw) return;
+    const wanted = raw.split(',').map(x => canonicalDomain(x));
+    const picked = DOMAINS.filter(d => wanted.includes(d.value)).map(d => d.value);
+    if (picked.length > 0) setSelectedDomains(picked);
+  }, []);
+
   // Fetch data
   useEffect(() => {
     setLoading(true);
@@ -694,7 +706,7 @@ export default function BudgetClient() {
           | BudgetRecord[];
         const fedRecords: BudgetRecord[] = Array.isArray(fedPayload) ? fedPayload : (fedPayload.records ?? []);
         const fedMeta = Array.isArray(fedPayload) ? undefined : fedPayload.metadata;
-        setFederal(fedRecords);
+        setFederal(fedRecords.map(r => ({ ...r, domain: canonicalDomain(r.domain) })));
         setFederalIsSynthetic(Boolean(fedMeta?.is_synthetic));
         // Normalize the data files' 'multi' race code to the canonical
         // 'multiracial' slug RACE_GROUPS now uses, so `e.race === focalRace`
@@ -707,11 +719,11 @@ export default function BudgetClient() {
         const normState = state as StateData;
         setStateData({
           ...normState,
-          equity_estimates: normState.equity_estimates.map(e => ({ ...e, race: toCanonicalRace(e.race) })),
+          equity_estimates: normState.equity_estimates.map(e => ({ ...e, race: toCanonicalRace(e.race), domain: canonicalDomain(e.domain) })),
         });
         const normCtg = ctg as { contracts: ContractRecord[] };
         setContracting({
-          contracts: normCtg.contracts.map(c => ({ ...c, owner_race: toCanonicalRace(c.owner_race) })),
+          contracts: normCtg.contracts.map(c => ({ ...c, owner_race: toCanonicalRace(c.owner_race), domain: canonicalDomain(c.domain) })),
         });
         setLoading(false);
       })
@@ -818,9 +830,9 @@ export default function BudgetClient() {
       const refEst = stateData.equity_estimates.find(
         e => e.race === referenceRace && e.domain === domainDef.value && e.fiscal_year === latestYear
       );
-      const focalPc = focalEst?.per_capita_usd ?? null;
-      const refPc   = refEst?.per_capita_usd ?? null;
-      const rr = (focalPc && refPc && refPc > 0) ? +(focalPc / refPc).toFixed(2) : null;
+      const focalPc = publishedPerCapita(focalEst);
+      const refPc   = publishedPerCapita(refEst);
+      const rr = guardedRatio(focalPc, refPc, 'usd', 2);
       return { ...domainDef, focalPc, refPc, rr };
     });
   }, [stateData, selectedDomains, focalRace, referenceRace, yearMax]);
@@ -834,12 +846,12 @@ export default function BudgetClient() {
         const est = stateData.equity_estimates.find(
           e => e.race === rg.value && e.domain === domainDef.value && e.fiscal_year === latestYear
         );
-        return { race: rg.value, label: rg.label, perCapita: est?.per_capita_usd ?? null };
+        return { race: rg.value, label: rg.label, perCapita: publishedPerCapita(est) };
       });
       const vals = raceData.map(r => r.perCapita).filter((v): v is number => v !== null);
       const maxPc = vals.length ? Math.max(...vals) : 0;
       const minPc = vals.length ? Math.min(...vals) : 0;
-      return { ...domainDef, raceData, maxPc, minPc, gapRatio: minPc > 0 ? +(maxPc / minPc).toFixed(2) : null };
+      return { ...domainDef, raceData, maxPc, minPc, gapRatio: guardedRatio(maxPc, minPc, 'usd', 2) };
     });
   }, [stateData, selectedDomains, yearMax]);
 
@@ -1026,8 +1038,9 @@ export default function BudgetClient() {
       // group showed as "SEVERE DEFICIT" (red) instead of a favorable disparity.
       const refRaceData = raceBreakdown.find(r => r.race === referenceRace);
       const focalRaceData = raceBreakdown.find(r => r.race === focalRace);
-      const disparity = refRaceData && focalRaceData && refRaceData.share > 0
-        ? +(focalRaceData.share / refRaceData.share).toFixed(2) : null;
+      const disparity = refRaceData && focalRaceData
+        ? (() => { const r = safeRateRatio({ value: focalRaceData.share, unit: 'proportion' }, { value: refRaceData.share, unit: 'proportion' }); return r == null ? null : +r.toFixed(2); })()
+        : null;
       return { ...domainDef, domainTotal, raceBreakdown, refRaceData, focalRaceData, disparity };
       // Drop domains with no actual contract records for latestYear (e.g. a year
       // range entirely before contracting data's FY2015 start) instead of
@@ -1080,9 +1093,8 @@ export default function BudgetClient() {
         const refEst = stateData.equity_estimates.find(
           e => e.race === referenceRace && e.domain === domainDef.value && e.fiscal_year === year
         );
-        if (focalEst && refEst && refEst.per_capita_usd > 0) {
-          row[domainDef.value] = +(focalEst.per_capita_usd / refEst.per_capita_usd).toFixed(3);
-        }
+        const trendRatio = guardedRatio(publishedPerCapita(focalEst), publishedPerCapita(refEst), 'usd', 3);
+        if (trendRatio != null) row[domainDef.value] = trendRatio;
       }
       return row;
     });
@@ -1586,6 +1598,7 @@ export default function BudgetClient() {
               Estimated state per-capita spending in FY{Math.min(yearMax, STATE_DATA_MAX_YEAR)}: <strong>{focalLabel}</strong> vs. <strong>{referenceLabel}</strong>.
               Rate Ratio (RR) = focal ÷ reference. For positive domains, RR &lt; 1.0 indicates under-investment.
             </p>
+            <RaceBasisNote ids={BUDGET_RACE_BASIS_IDS} />
             {focalRace === referenceRace ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>Select different focal and reference races to compare.</p>
             ) : (
@@ -1772,6 +1785,7 @@ export default function BudgetClient() {
               Per-domain breakdown of contract dollars by vendor ownership race (FY{Math.min(yearMax, STATE_DATA_MAX_YEAR)}).
               Disparity ratio = {focalLabel} share ÷ {referenceLabel} share. Lower ratio = greater contracting gap for {focalLabel}.
             </p>
+            <RaceBasisNote ids={BUDGET_RACE_BASIS_IDS} />
             {contractingEquity.length === 0 ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
             ) : (

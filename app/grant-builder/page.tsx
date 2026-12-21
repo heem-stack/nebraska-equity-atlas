@@ -93,7 +93,7 @@ export default function GrantBuilderPage() {
   // supplied, confirmed during the completeness audit.
   const GEO_DATA = getGeoCrosswalk();
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Grant Needs Statement Builder' }]} />
       <header className="page-header">
         <div className="page-header__inner">

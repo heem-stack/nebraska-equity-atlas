@@ -6,6 +6,9 @@ import countiesGeoJson from '@/public/data/nebraska-counties.geojson';
 import countyEquityIndexJson from '@/public/data/county_equity_index.json';
 import JsonLd, { breadcrumbJsonLd } from '@/components/json-ld';
 import { GlossaryTerm } from '@/components/glossary-term';
+import LegislationRaceBasis from '@/components/legislation-race-basis';
+import { CANONICAL_DOMAINS } from '@/lib/data-guards';
+import { gapCovers, gapPanelSubtitle } from '@/lib/legislation-domains';
 import type { Metadata } from 'next';
 
 // 2026-12-18: this page used to statically import legislation_bills_v2.json (7.9 MB),
@@ -27,9 +30,9 @@ import type { Metadata } from 'next';
 export const runtime = 'edge';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Racial Equity Legislation Tracker — Nebraska Equity Atlas',
+  title: 'Nebraska Equity Legislation Tracker',
   description:
-    'Track U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic equity. Filter by domain, chamber, or status.',
+    'Track U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic equity. Filter by subject area, chamber, or bill status.',
   keywords: [
     'Nebraska racial equity legislation',
     'Nebraska equity bills tracker',
@@ -121,7 +124,7 @@ const legislationBreadcrumbLd = breadcrumbJsonLd([
 
 export default function LegislationPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={legislationBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Legislation' }]} />
       <header className="page-header">
@@ -130,6 +133,7 @@ export default function LegislationPage() {
           <p className="page-header__lead">
             Track U.S. Congress federal bills and Nebraska state legislation affecting racial and ethnic
             equity. Filter by domain, chamber, or status to find legislation relevant to your work.
+            Domain filters follow the Atlas&rsquo;s {CANONICAL_DOMAINS.length} data domains.
           </p>
         </div>
       </header>
@@ -140,7 +144,7 @@ export default function LegislationPage() {
         <aside className="legislation-panel legislation-panel--left">
           <div className="leg-panel-head">
             <div className="leg-panel-label">Equity Gap Index</div>
-            <div className="leg-panel-sub">Nebraska statewide · 13 domains</div>
+            <div className="leg-panel-sub">{gapPanelSubtitle(equityGaps)}</div>
           </div>
           <div className="leg-gap-bars">
             {equityGaps.map((g) => (
@@ -164,6 +168,9 @@ export default function LegislationPage() {
             ))}
           </div>
           <div className="leg-panel-note">Score 0–100 · higher = wider gap</div>
+          <div className="leg-panel-note" style={{ marginTop: '0.5rem' }}>
+            <LegislationRaceBasis domains={equityGaps.flatMap((g) => gapCovers(g.domain))} />
+          </div>
         </aside>
 
         {/* Center: bills list with filters */}

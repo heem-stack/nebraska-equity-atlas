@@ -84,6 +84,8 @@ export interface BenchmarkResult {
  */
 const COMPARABLE_UNIT_DIMS = new Set([
   'percent_0_100',
+  'rate',            // registry 'rate' (per N people): comparable between race groups
+  'proportion',      // 0-1 share (IPUMS p*_ipums, pCRDC_*): a ratio of two proportions is a valid rate ratio
   'percent_of_ami',
   'rate_per_100k',
   'rate_per_1k',

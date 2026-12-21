@@ -3,11 +3,13 @@
 import { useEffect, useState } from 'react';
 import { fetchData } from '@/lib/fetch-data';
 import { GlossaryTerm } from '@/components/glossary-term';
+import { reiColor, reiTier } from '@/lib/rei-tier';
 
 interface ReiEntry {
   geo_id: string;
   geo_type: string;
   rei: number;
+  domain_scores?: Record<string, number>;
 }
 
 interface Props {
@@ -19,20 +21,6 @@ interface Props {
 function normalizeGeo(id: string): string {
   if (id.length > 10) return id.slice(-5);
   return id.replace(/^0+/, '').trim();
-}
-
-function reiColor(rei: number): string {
-  if (rei >= 70) return '#00A91C';
-  if (rei >= 50) return '#FDB81E';
-  if (rei >= 30) return '#C05600';
-  return '#D54309';
-}
-
-function reiTier(rei: number): string {
-  if (rei >= 70) return 'Strong equity';
-  if (rei >= 50) return 'Moderate equity';
-  if (rei >= 30) return 'Significant disparity';
-  return 'Severe disparity';
 }
 
 /**
@@ -69,8 +57,8 @@ export default function ReiScoreBadge({ geo, hideIfNoMatch = true }: Props) {
   if (!entry) return null;
 
   const { rei } = entry;
-  const color = reiColor(rei);
-  const tier = reiTier(rei);
+  const color = reiColor(rei, entry.domain_scores);
+  const tier = reiTier(rei, entry.domain_scores);
 
   return (
     <GlossaryTerm glossaryKey="rei">

@@ -1,8 +1,6 @@
-﻿import type { IndicatorRow } from '@/lib/types';
-import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
-import trendsData from '@/public/data/canonical_trends_allrace.json';
-import Breadcrumb from '@/components/breadcrumb';
-import TrendsClient from './trends-client';
+﻿import Breadcrumb from '@/components/breadcrumb';
+import TrendsDataLoader from './trends-data-loader';
+import SeoIntro from '@/components/seo-intro';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
@@ -53,12 +51,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Merge base data with dedicated multi-year trends data (2019-2023)
-const TRENDS_ROWS: IndicatorRow[] = [
-  ...(canonicalAllrace as unknown as IndicatorRow[]),
-  ...(trendsData as unknown as IndicatorRow[]),
-];
-
 const trendsDatasetLd = datasetJsonLd({
   name: 'Nebraska Racial Equity Trends — Historical Race Indicator Data',
   description:
@@ -81,7 +73,7 @@ const trendsBreadcrumbLd = breadcrumbJsonLd([
 
 export default function TrendsPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={trendsDatasetLd} />
       <JsonLd data={trendsBreadcrumbLd} />
       <Breadcrumb
@@ -95,11 +87,28 @@ export default function TrendsPage() {
         <div className="page-header__inner">
           <h1>Nebraska Racial Equity Trends</h1>
           <p className="page-header__lead">
-            Explore how race equity indicators have changed over time for Nebraska.
+            See whether racial equity gaps in Nebraska are growing or shrinking. Pick an indicator to chart how each race and ethnic group has changed over time.
           </p>
         </div>
       </header>
-      <TrendsClient data={TRENDS_ROWS} />
+      <TrendsDataLoader />
+      <SeoIntro
+        heading="About these trends"
+        linksLabel="Analyze Nebraska equity by topic"
+        links={[
+          { href: '/analyze/health', label: 'Health disparities' },
+          { href: '/analyze/education', label: 'Education equity' },
+          { href: '/analyze/economics', label: 'Economic disparities' },
+          { href: '/analyze/housing', label: 'Housing disparities' },
+          { href: '/analyze/compare', label: 'Compare two places' },
+        ]}
+      >
+        <p>
+          Each chart follows one Nebraska indicator across the years that have published data, with a line for every race and ethnic group and
+          the state average for reference. Topics include health, economics, education and housing, drawn from public sources such as the
+          American Community Survey (ACS), BLS, CDC and HUD. Where a year is missing, no data was published for that group.
+        </p>
+      </SeoIntro>
     </main>
   );
 }

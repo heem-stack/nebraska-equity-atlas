@@ -83,7 +83,7 @@ export default function CNAPage() {
   };
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Breadcrumb
         crumbs={[
           { label: 'Home', href: '/' },

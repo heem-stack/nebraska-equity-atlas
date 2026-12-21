@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import Link from 'next/link';
 import './globals.css';
 import GovBanner from '@/components/gov-banner';
 import GovNav from '@/components/gov-nav';
+import { indicatorCountApprox } from '@/lib/seo-site';
+import { buildSiteGraph } from '@/lib/seo-schema';
 
 const publicSans = localFont({
   src: [
@@ -35,11 +38,11 @@ const publicSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://neequityatlas.com'),
   title: {
-    default: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
+    default: 'Nebraska Equity Atlas: Race & Equity Data for Nebraska',
     template: '%s | Nebraska Equity Atlas',
   },
   description:
-    'Nebraska Equity Atlas: free public race and disparity data for Nebraska ZIP codes, cities, and counties. 100+ equity indicators on health, economics, education, housing, and social justice — sourced from ACS, CDC, BLS, HUD, and FBI UCR.',
+    `Nebraska Equity Atlas: free public race and disparity data for Nebraska ZIP codes, cities, and counties from ACS, CDC, BLS, HUD, and FBI UCR.`,
   keywords: [
     'Nebraska equity atlas',
     'Nebraska equity data',
@@ -101,7 +104,7 @@ export const metadata: Metadata = {
     siteName: 'Nebraska Equity Atlas',
     title: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
     description:
-      'Free public race and disparity data for Nebraska. 100+ indicators across health, economics, education, housing, and social justice — by ZIP code, city, and county. ACS, CDC, BLS, HUD sources.',
+      `Free public race and disparity data for Nebraska. About ${indicatorCountApprox} indicators across health, economics, education, housing, and social justice — by ZIP code, city, and county. ACS, CDC, BLS, HUD sources.`,
     images: [
       {
         url: 'https://neequityatlas.com/og-image.png',
@@ -115,7 +118,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Nebraska Equity Atlas — Racial Equity & Disparity Data for Nebraska',
     description:
-      'Free public race and disparity data for Nebraska. 100+ indicators across health, economics, education, housing, and social justice.',
+      `Free public race and disparity data for Nebraska. About ${indicatorCountApprox} indicators across health, economics, education, housing, and social justice.`,
   },
   manifest: '/manifest.json',
   robots: {
@@ -129,122 +132,23 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
+  // Owner action: set these in Cloudflare Pages build env vars with the tokens from Google Search
+  // Console and Bing Webmaster Tools. No tag is emitted while they are unset.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: '#005EA2',
 };
 
-const websiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': 'https://neequityatlas.com/#website',
-      name: 'Nebraska Equity Atlas',
-      url: 'https://neequityatlas.com',
-      description:
-        'Race and ethnicity equity data for Nebraska ZIP codes, cities, and counties. Public data on health, economics, education, housing, and social justice disparities.',
-      inLanguage: 'en-US',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: 'https://neequityatlas.com/results?geo={search_term_string}',
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    },
-    {
-      '@type': 'Organization',
-      '@id': 'https://neequityatlas.com/#organization',
-      name: 'PPRP Innovations',
-      url: 'https://neequityatlas.com',
-      description:
-        'Public policy research and practice organization specializing in racial equity data and analysis for Nebraska communities.',
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'research',
-        email: 'info@pprpinnovations.com',
-        areaServed: 'Nebraska',
-      },
-    },
-    {
-      '@type': 'DataCatalog',
-      '@id': 'https://neequityatlas.com/#datacatalog',
-      name: 'Nebraska Equity Atlas Data Catalog',
-      description:
-        'Comprehensive catalog of race-disaggregated equity data for Nebraska — covering health, economics, education, housing, and social justice disparities across ZIP codes, cities, and counties. Sources include U.S. Census ACS, CDC BRFSS, BLS, HUD CHAS, and FBI UCR.',
-      url: 'https://neequityatlas.com',
-      creator: { '@id': 'https://neequityatlas.com/#organization' },
-      spatialCoverage: 'Nebraska, United States',
-      temporalCoverage: '2015/2024',
-      isAccessibleForFree: true,
-      license: 'https://creativecommons.org/licenses/by/4.0/',
-      keywords: [
-        'Nebraska racial equity',
-        'racial disparities Nebraska',
-        'Nebraska disparity data',
-        'Nebraska race statistics',
-        'health disparities Nebraska',
-        'economic disparities Nebraska',
-        'Nebraska equity indicators',
-        'Black Nebraska data',
-        'Nebraska poverty by race',
-        'Nebraska health equity',
-      ],
-      dataset: [{ '@id': 'https://neequityatlas.com/#dataset' }],
-    },
-    {
-      '@type': 'Dataset',
-      '@id': 'https://neequityatlas.com/#dataset',
-      name: 'Nebraska Equity Atlas Dataset',
-      description:
-        'Race-disaggregated equity indicators for Nebraska ZIP codes, cities, and counties covering health disparities, economic disparities, education outcomes, housing access, and social justice.',
-      url: 'https://neequityatlas.com/downloads',
-      keywords: [
-        'Nebraska racial equity',
-        'racial disparities Nebraska',
-        'Black Nebraska health data',
-        'Nebraska race statistics',
-        'health disparities Nebraska',
-        'economic disparities Nebraska',
-        'Nebraska equity indicators',
-        'Nebraska poverty by race',
-        'Nebraska graduation rate by race',
-        'Nebraska unemployment by race',
-      ],
-      creator: { '@id': 'https://neequityatlas.com/#organization' },
-      includedInDataCatalog: { '@id': 'https://neequityatlas.com/#datacatalog' },
-      spatialCoverage: 'Nebraska, United States',
-      temporalCoverage: '2015/2024',
-      isAccessibleForFree: true,
-      license: 'https://creativecommons.org/licenses/by/4.0/',
-      measurementTechnique: 'U.S. Census American Community Survey, CDC BRFSS, Bureau of Labor Statistics, HUD CHAS, FBI UCR',
-      variableMeasured: [
-        'Poverty rate by race',
-        'Unemployment rate by race',
-        'Uninsured rate by race',
-        'Graduation rate by race',
-        'Infant mortality by race',
-        'Median household income by race',
-        'Housing cost burden by race',
-      ],
-      distribution: [
-        {
-          '@type': 'DataDownload',
-          encodingFormat: 'text/csv',
-          contentUrl: 'https://neequityatlas.com/downloads',
-        },
-        {
-          '@type': 'DataDownload',
-          encodingFormat: 'application/json',
-          contentUrl: 'https://neequityatlas.com/downloads',
-        },
-      ],
-    },
-  ],
-};
+const websiteJsonLd = buildSiteGraph();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -254,12 +158,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://pub-0127d4ad48f24685b22ebb63aa869484.r2.dev" crossOrigin="anonymous" />
       </head>
       <body>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <GovBanner />
         <GovNav />
         {children}
         <footer>
           <div className="container">
-            <span>Nebraska Equity Atlas · <a href="https://www.pprpinnovations.com/" target="_blank" rel="noopener noreferrer">PPRP Innovations</a> · Data: ACS, BLS, FBI UCR, HUD, CDC</span>
+            <span>Nebraska Equity Atlas · <a href="https://www.pprpinnovations.com/" target="_blank" rel="noopener noreferrer">PPRP Innovations</a> · Data: ACS, BLS, FBI UCR, HUD, CDC · <Link href="/nebraska">Browse by place</Link> · <Link href="/methodology">Methodology</Link></span>
             <span>neequityatlas.com</span>
           </div>
         </footer>
