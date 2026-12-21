@@ -7,6 +7,13 @@ import { SITE_NAME, SITE_URL, getCities, getCounties, getSiteCounts, getZips } f
 export const dynamic = 'force-static';
 
 const title = 'Nebraska Race & Equity Data by County, City and ZIP Code';
+// The <title> is the one text a search result cuts, at about 60 characters, and the layout's " | Nebraska Equity Atlas"
+// suffix would push the long heading to 80. Shorter and absolute (no suffix), with the brand and the keywords kept; the h1 and
+// the structured data keep the full wording.
+const shortTitle = 'Nebraska Equity Atlas: Race Data by County, City, ZIP';
+
+// 24 px minimum target size (WCAG 2.2 AA 2.5.8) for the plain link lists.
+const LIST_CSS = '.geo-links a { display: inline-block; min-height: 24px; padding: 0.15rem 0; line-height: 1.5; }';
 
 export function generateMetadata(): Metadata {
   const counties = getCounties().length;
@@ -14,11 +21,11 @@ export function generateMetadata(): Metadata {
   const zips = getZips().length;
   const description = `Browse race and equity data for all ${counties} Nebraska counties, ${cities} cities and ${zips} ZIP codes: poverty, income, housing and education by race. Free ${SITE_NAME} data.`;
   return {
-    title,
+    title: { absolute: shortTitle },
     description,
     alternates: { canonical: '/nebraska' },
-    openGraph: { title, description, url: `${SITE_URL}/nebraska`, type: 'website', siteName: SITE_NAME, locale: 'en_US' },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title: shortTitle, description, url: `${SITE_URL}/nebraska`, type: 'website', siteName: SITE_NAME, locale: 'en_US' },
+    twitter: { card: 'summary_large_image', title: shortTitle, description },
   };
 }
 
@@ -46,6 +53,7 @@ export default function NebraskaDirectoryPage() {
   };
   return (
     <main id="main-content" tabIndex={-1}>
+      <style dangerouslySetInnerHTML={{ __html: LIST_CSS }} />
       <JsonLd data={collection} />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', url: SITE_URL }, { name: 'Nebraska', url: `${SITE_URL}/nebraska` }])} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Nebraska' }]} />
@@ -68,7 +76,7 @@ export default function NebraskaDirectoryPage() {
 
         <section aria-label="Nebraska counties" style={{ marginTop: '1.5rem' }}>
           <h2>All {counties.length} Nebraska counties</h2>
-          <ul style={{ columnWidth: '13rem', columnGap: '1.5rem', listStyle: 'none', padding: 0, lineHeight: 1.9 }}>
+          <ul className="geo-links" style={{ columnWidth: '13rem', columnGap: '1.5rem', listStyle: 'none', padding: 0, lineHeight: 1.9 }}>
             {counties.map((c) => (
               <li key={c.slug}><Link href={c.path}>{c.name}</Link></li>
             ))}
@@ -77,7 +85,7 @@ export default function NebraskaDirectoryPage() {
 
         <section aria-label="Nebraska cities" style={{ marginTop: '1.5rem' }}>
           <h2>{cities.length} Nebraska cities and towns</h2>
-          <ul style={{ columnWidth: '13rem', columnGap: '1.5rem', listStyle: 'none', padding: 0, lineHeight: 1.9 }}>
+          <ul className="geo-links" style={{ columnWidth: '13rem', columnGap: '1.5rem', listStyle: 'none', padding: 0, lineHeight: 1.9 }}>
             {cities.map((c) => (
               <li key={c.slug}><Link href={c.path}>{c.name}</Link></li>
             ))}
@@ -85,7 +93,7 @@ export default function NebraskaDirectoryPage() {
         </section>
         <section aria-label="Nebraska ZIP codes" style={{ marginTop: '1.5rem' }}>
           <h2>{zips.length} ZIP codes with race-level data</h2>
-          <ul style={{ columnWidth: '8rem', columnGap: '1.5rem', listStyle: 'none', padding: 0, lineHeight: 1.9 }}>
+          <ul className="geo-links" style={{ columnWidth: '8rem', columnGap: '1.5rem', listStyle: 'none', padding: 0, lineHeight: 1.9 }}>
             {zips.map((z) => (
               <li key={z.slug}><Link href={z.path}>{z.zip}</Link></li>
             ))}

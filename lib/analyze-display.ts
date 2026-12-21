@@ -1,0 +1,187 @@
+/**
+ * Pure display and statistics rules for the /analyze tool cards (components/analyze-client.tsx).
+ * Everything here is deterministic and unit-tested (__tests__/analyze-display.test.ts); the component only renders.
+ */
+
+/** A ratio within +/-5% of 1.0 is "near parity". Nothing outside that band may be labelled so. */
+export const NEAR_PARITY_TOLERANCE = 0.05;
+
+export type RatioBand =
+  | 'high' | 'moderate' | 'elevated' | 'slight' | 'near_parity'
+  | 'lower_than_comparison' | 'higher_than_comparison' | 'not_computed';
+
+export interface RatioClass {
+  band: RatioBand;
+  /** plain-text label (the component adds colour) */
+  label: string;
+  /** true for the four adverse bands */
+  adverse: boolean;
+}
+
+/**
+ * Classify focus / comparison ratio `rr`.
+ * `lowerWorse` = the indicator is better when higher (graduation, income): a LOW ratio is the adverse direction.
+ * Otherwise (poverty, mortality, shares of placements) a HIGH ratio is adverse.
+ * Only the +/-NEAR_PARITY_TOLERANCE band is "near parity"; a ratio on the favourable side beyond it is reported as
+ * lower / higher than the comparison group, never as parity (a 0.27x ratio is not near parity).
+ */
+export function classifyRatio(rr: number | null | undefined, lowerWorse: boolean): RatioClass {
+  if (rr == null || !Number.isFinite(rr) || rr <= 0) return { band: 'not_computed', label: 'NOT COMPUTED', adverse: false };
+  const lo = 1 - NEAR_PARITY_TOLERANCE;
+  const hi = 1 + NEAR_PARITY_TOLERANCE;
+  if (rr >= lo && rr <= hi) return { band: 'near_parity', label: 'NEAR PARITY', adverse: false };
+  if (lowerWorse) {
+    if (rr > hi) return { band: 'higher_than_comparison', label: 'HIGHER THAN COMPARISON GROUP', adverse: false };
+    if (rr < 0.5) return { band: 'high', label: 'HIGH DISPARITY', adverse: true };
+    if (rr < 0.67) return { band: 'moderate', label: 'MODERATE', adverse: true };
+    if (rr < 0.83) return { band: 'elevated', label: 'ELEVATED', adverse: true };
+    return { band: 'slight', label: 'SLIGHTLY ELEVATED', adverse: true };
+  }
+  if (rr < lo) return { band: 'lower_than_comparison', label: 'LOWER THAN COMPARISON GROUP', adverse: false };
+  if (rr > 2) return { band: 'high', label: 'HIGH DISPARITY', adverse: true };
+  if (rr > 1.5) return { band: 'moderate', label: 'MODERATE', adverse: true };
+  if (rr > 1.2) return { band: 'elevated', label: 'ELEVATED', adverse: true };
+  return { band: 'slight', label: 'SLIGHTLY ELEVATED', adverse: true };
+}
+
+// ─── four-fifths (80%) rule ─────────────────────────────────────────────────────
+
+export interface SelectionGroup { selected: number; applicants: number }
+
+export interface FourFifthsResult {
+  focusRate: number | null;
+  referenceRate: number | null;
+  /** lower selection rate / higher selection rate, null when it cannot be computed */
+  ratio: number | null;
+  /** which group has the lower selection rate */
+  lowerGroup: 'focus' | 'reference' | null;
+  /** ratio below 0.80: the EEOC rule-of-thumb indicator of adverse impact (not a legal finding) */
+  adverseImpactIndicated: boolean;
+  /** fewer than 30 applicants or fewer than 5 selections in either group */
+  smallSample: boolean;
+}
+
+const validGroup = (g: SelectionGroup) =>
+  Number.isInteger(g.selected) && Number.isInteger(g.applicants) && g.applicants > 0 && g.selected >= 0 && g.selected <= g.applicants;
+
+/**
+ * EEOC Uniform Guidelines (29 CFR 1607.4D): a selection rate for a group below four-fifths (80%) of the rate for the
+ * group with the highest rate is regarded as evidence of adverse impact. The inputs MUST be selection rates
+ * (selected / applicants per group); workforce or population shares do not qualify.
+ */
+export function fourFifths(focus: SelectionGroup, reference: SelectionGroup): FourFifthsResult {
+  const none: FourFifthsResult = { focusRate: null, referenceRate: null, ratio: null, lowerGroup: null, adverseImpactIndicated: false, smallSample: false };
+  if (!validGroup(focus) || !validGroup(reference)) return none;
+  const focusRate = focus.selected / focus.applicants;
+  const referenceRate = reference.selected / reference.applicants;
+  const smallSample = [focus, reference].some((g) => g.applicants < 30 || g.selected < 5);
+  const high = Math.max(focusRate, referenceRate);
+  if (high === 0) return { ...none, focusRate, referenceRate, smallSample };
+  const low = Math.min(focusRate, referenceRate);
+  const ratio = low / high;
+  return {
+    focusRate, referenceRate, ratio,
+    lowerGroup: focusRate === referenceRate ? null : focusRate < referenceRate ? 'focus' : 'reference',
+    adverseImpactIndicated: ratio < 0.8 - 1e-12,
+    smallSample,
+  };
+}
+
+// ─── representation ─────────────────────────────────────────────────────────────
+
+/** share of an outcome (placements, bookings) / share of the population; 1.0 = proportionate. */
+export function representationIndex(outcomePct: number | null | undefined, popPct: number | null | undefined): number | null {
+  if (outcomePct == null || popPct == null || !Number.isFinite(outcomePct) || !Number.isFinite(popPct) || popPct <= 0) return null;
+  return outcomePct / popPct;
+}
+
+export interface ShareBasis { outcomePct: number | null | undefined; popPct: number | null | undefined }
+
+/**
+ * Relative rate index from shares: (focus outcome share / focus population share) / (reference outcome share / reference
+ * population share). It removes the size of each group, which a plain ratio of two outcome shares does not.
+ */
+export function relativeRepresentationIndex(focus: ShareBasis, reference: ShareBasis): number | null {
+  const f = representationIndex(focus.outcomePct, focus.popPct);
+  const r = representationIndex(reference.outcomePct, reference.popPct);
+  if (f == null || r == null || r <= 0) return null;
+  return f / r;
+}
+
+/**
+ * Jail rate ratio from average daily jail POPULATION counts (Vera Incarceration Trends) and population shares:
+ * (focusCount / referenceCount) / (focusPopPct / referencePopPct). An estimate: the denominators are all-ages
+ * population shares, not the 15-64 population Vera uses. The raw counts themselves are never a ratio.
+ */
+export function estimateJailRateRatio(a: { focusCount: number | null; referenceCount: number | null; focusPopPct: number | null; referencePopPct: number | null }): { ratio: number } | null {
+  const { focusCount, referenceCount, focusPopPct, referencePopPct } = a;
+  const ok = (v: number | null) => v != null && Number.isFinite(v) && v > 0;
+  if (!ok(focusCount) || !ok(referenceCount) || !ok(focusPopPct) || !ok(referencePopPct)) return null;
+  return { ratio: (focusCount! / referenceCount!) / (focusPopPct! / referencePopPct!) };
+}
+
+// ─── number formatting ──────────────────────────────────────────────────────────
+
+export function formatNumber(n: number, dp = 0): string {
+  return Number(n).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+
+/** "-$31,766", never "$-31,766" */
+export function formatDollars(n: number): string {
+  const v = Math.round(Number(n));
+  return `${v < 0 ? '-' : ''}$${Math.abs(v).toLocaleString('en-US')}`;
+}
+
+/**
+ * Format a value by its unit. Accepts the short units the tools use ('%', '/100K', '$', 'x') and the registry units
+ * (percent_0_100, rate_per_100k, usd, count). A per-100K rate or a count is never given a percent sign.
+ */
+export function formatByUnit(value: number | null | undefined, unit: string, dp = 1): string {
+  if (value == null || !Number.isFinite(value)) return 'N/A';
+  switch (unit) {
+    case '%': case 'percent': case 'percent_0_100': return `${formatNumber(value, dp)}%`;
+    case '/100K': case 'rate_per_100k': case 'per_100k': return `${formatNumber(value, dp)} per 100,000`;
+    case '$': case 'usd': return formatDollars(value);
+    case 'x': return `${formatNumber(value, 2)}x`;
+    case 'count': case 'persons': return formatNumber(value, 0);
+    default: return formatNumber(value, dp);
+  }
+}
+
+// ─── population shares ──────────────────────────────────────────────────────────
+
+/**
+ * Race groups (alone) and Hispanic origin overlap, and Multiracial / Other overlap the single-race groups, so a list of
+ * "population share by race" can sum above 100%. Returns a basis note when it does, else null.
+ */
+export function overlapNote(sharesPct: Array<number | null | undefined>): string | null {
+  const total = sharesPct.reduce<number>((s, v) => s + (typeof v === 'number' && Number.isFinite(v) ? v : 0), 0);
+  if (total <= 100.5) return null;
+  return 'Basis: these groups overlap (Hispanic origin is counted alongside race, and Multiracial and Other overlap the single-race groups), so the shares do not add to 100%. Do not add them together.';
+}
+
+// ─── geography ──────────────────────────────────────────────────────────────────
+
+export interface GeographyScope {
+  /** selected county or city name, null for Nebraska statewide */
+  selectedName: string | null;
+  /** indicators in the card resolved from county / city rows */
+  localCount: number;
+  /** indicators in the card resolved from statewide rows */
+  stateCount: number;
+  /** the card was re-run on statewide data for every figure because only some indicators had local data */
+  forcedState: boolean;
+  /** labels of the indicators that had no local data */
+  stateLabels: string[];
+}
+
+/** One sentence naming the single geography every figure in the card describes. */
+export function geographyNote(s: GeographyScope): string {
+  if (!s.selectedName) return 'Geography: Nebraska statewide.';
+  if (s.localCount > 0 && s.stateCount === 0 && !s.forcedState) return `Geography: ${s.selectedName} (local estimates).`;
+  if (s.forcedState) {
+    const miss = s.stateLabels.length ? ` (no ${s.selectedName} data for: ${s.stateLabels.join(', ')})` : '';
+    return `Geography: Nebraska statewide. ${s.selectedName} data exist for only some indicators in this tool${miss}, so every figure here is statewide, not ${s.selectedName}.`;
+  }
+  return `Geography: Nebraska statewide. This tool has no ${s.selectedName} data, so the figures describe Nebraska, not ${s.selectedName}.`;
+}

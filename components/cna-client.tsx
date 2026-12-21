@@ -3,6 +3,13 @@
 import { useState, useMemo, useEffect } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { cleanHp2030Label, fullLabel, isKeyDerivedLabel } from '@/lib/indicator-display';
+import {
+  NEBRASKA_STATEWIDE_ID,
+  formatHp2030Target,
+  geoScopePhrase,
+  hp2030ObjectiveText,
+  isStatewideGeo,
+} from '@/lib/cna-display';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
 import RaceBasisNote from '@/components/race-basis-note';
@@ -176,6 +183,21 @@ function pearlStatus(row: PEARLRow): PearlStatus {
   return values.every((v) => v === true) ? 'proceed' : 'review';
 }
 
+/** An indicator's HP2030 / benchmark target with its unit ("7.5%", "$229,300", "83.7 years"). */
+function targetText(ind: BPRSIndicator): string {
+  const unit = ind.unit ?? (ind.supplement?.displayMode === 'ratio_only' ? 'ratio_only' : undefined);
+  return formatHp2030Target(ind.hp2030Target, unit);
+}
+
+/** The statewide option added to the geography list: every figure on this page is statewide, so it is always valid. */
+const STATEWIDE_GEO: GeoEntry = {
+  geography_id: NEBRASKA_STATEWIDE_ID,
+  geography_type: 'state',
+  name: 'Nebraska',
+  parent_county: '',
+  parent_cbsa: '',
+};
+
 // ============= Main component =================================================
 
 export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, statewideSupplement }: CNAPageProps) {
@@ -244,7 +266,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   }, []);
 
   const selectedGeo = useMemo(
-    () => geoOptions.find((g) => g.geography_id === selectedGeoId),
+    () => (isStatewideGeo(selectedGeoId) ? STATEWIDE_GEO : geoOptions.find((g) => g.geography_id === selectedGeoId)),
     [geoOptions, selectedGeoId],
   );
 
@@ -386,7 +408,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
       '',
       'NOTE: The Problem Statement and Logic Model text below was auto-drafted from Nebraska ' +
         'Equity Atlas data and HP2030 benchmarks. Verify all claims, rates, and ratios before ' +
-        'submitting this assessment to a funder or regulator.',
+        'submitting this assessment to a funder or regulator. ' + geoScopePhrase(geo) + '.',
       '',
       ...raceBasisLines(),
       '═══════════════════════════════════════',
@@ -403,7 +425,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           : ind.supplement
             ? `   ${supplementSummary(ind.supplement, fLabel)}`
             : '',
-        `   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`,
+        `   HP2030 Target (${ind.hp2030ObjectiveId}): ${targetText(ind)} by ${ind.hp2030Year}`,
         '',
       );
     });
@@ -467,13 +489,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
       orgMission ? `Mission: ${orgMission}\n` : '',
       'NOTE: The Problem Statement and Logic Model text below was auto-drafted from Nebraska ' +
         'Equity Atlas data and HP2030 benchmarks. Verify all claims, rates, and ratios before ' +
-        'submitting this assessment to a funder or regulator.\n',
+        'submitting this assessment to a funder or regulator. ' + geoScopePhrase(geo) + '.\n',
       ...raceBasisLines(),
       'SECTION 1 — BPRS PRIORITY INDICATORS',
       ...scoredIndicators.slice(0, 5).map((ind, i) => {
         const score = getBPRS(ind);
         const rates = ind.pair ? `\n   ${pairSummary(ind.pair, ind.unit, fLabel, cLabel)}` : ind.supplement ? `\n   ${supplementSummary(ind.supplement, fLabel)}` : '';
-        return `${i + 1}. ${ind.label} [${ind.domain}]\n   BPRS Score: ${score}${rates}\n   HP2030 Target (${ind.hp2030ObjectiveId}): ${ind.hp2030Target} by ${ind.hp2030Year}`;
+        return `${i + 1}. ${ind.label} [${ind.domain}]\n   BPRS Score: ${score}${rates}\n   HP2030 Target (${ind.hp2030ObjectiveId}): ${targetText(ind)} by ${ind.hp2030Year}`;
       }),
       '\nSECTION 2 — PEARL SCREENING',
       ...selectedPriorities.map((id) => {
@@ -572,8 +594,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
         </h2>
         <div className="cna-2col-grid" style={{ display: 'grid', gap: '16px' }}>
           <div>
-            <label style={labelStyle}>Organization Name *</label>
+            <label htmlFor="cna-org-name" style={labelStyle}>Organization Name *</label>
             <input
+              id="cna-org-name"
               style={inputStyle}
               value={orgName}
               onChange={(e) => setOrgName(e.target.value)}
@@ -581,8 +604,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             />
           </div>
           <div>
-            <label style={labelStyle}>Prepared by (optional)</label>
+            <label htmlFor="cna-prepared-by" style={labelStyle}>Prepared by (optional)</label>
             <input
+              id="cna-prepared-by"
               style={inputStyle}
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
@@ -590,8 +614,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             />
           </div>
           <div style={{ gridColumn: '1 / -1' }}>
-            <label style={labelStyle}>Organization Mission Statement</label>
+            <label htmlFor="cna-mission" style={labelStyle}>Organization Mission Statement</label>
             <textarea
+              id="cna-mission"
               style={textareaStyle}
               value={orgMission}
               onChange={(e) => setOrgMission(e.target.value)}
@@ -599,13 +624,16 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             />
           </div>
           <div>
-            <label style={labelStyle}>Assessment Geography *</label>
+            <label htmlFor="cna-geography" style={labelStyle}>Assessment Geography *</label>
             <select
+              id="cna-geography"
+              aria-describedby="cna-geography-note"
               style={inputStyle}
               value={selectedGeoId}
               onChange={(e) => setSelectedGeoId(e.target.value)}
             >
               <option value="">— Select geography —</option>
+              <option value={NEBRASKA_STATEWIDE_ID}>Nebraska (statewide)</option>
               <optgroup label="Cities / Places">
                 {places.map((g) => (
                   <option key={g.geography_id} value={g.geography_id}>
@@ -621,16 +649,17 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                 ))}
               </optgroup>
             </select>
-            <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
-              Sets the geography named in your exported report, but doesn&apos;t change any BPRS
-              indicator value below — all {indicators.length} are Nebraska statewide figures. Their sources (HMDA,
-              Vera Institute, CPS, Eviction Lab, HUD, USDA, NDE, and state-level ACS tables) never
-              published a county- or place-level race breakdown for these specific measures.
+            <p id="cna-geography-note" style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
+              The place you pick is named in your exported report, but it does not change any value below: all{' '}
+              {indicators.length} are Nebraska statewide figures, so a county, city or ZIP code gets the same
+              numbers as the state. Their sources (HMDA, Vera Institute, CPS, Eviction Lab, HUD, USDA, NDE, and
+              state-level ACS tables) never published a county-, city- or ZIP-level race breakdown for these specific
+              measures. For local figures, use <a href="/nebraska">Browse by place</a>.
             </p>
           </div>
           <div>
-            <label style={labelStyle}>Assessment Year</label>
-            <input style={{ ...inputStyle, background: '#F0F0F0' }} value={assessmentYear} readOnly />
+            <label htmlFor="cna-assessment-year" style={labelStyle}>Assessment Year</label>
+            <input id="cna-assessment-year" style={{ ...inputStyle, background: '#F0F0F0' }} value={assessmentYear} readOnly />
           </div>
         </div>
 
@@ -638,20 +667,20 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             data actually supports (see note at fLabel/cLabel above). */}
         <div className="cna-2col-grid" style={{ marginTop: '16px', display: 'grid', gap: '12px' }}>
           <div>
-            <label style={labelStyle}>Focal Population</label>
-            <select style={inputStyle} value="black" disabled>
+            <label htmlFor="cna-focal" style={labelStyle}>Focal Population</label>
+            <select id="cna-focal" style={inputStyle} value="black" disabled>
               <option value="black">{fLabel}</option>
             </select>
             <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
               <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization currently scores
               Black and White rates only, even though the Atlas tracks{' '}
               {totalRaceGroups != null ? `${totalRaceGroups} ` : 'more '}race/ethnicity
-              groups — that fuller comparison just isn&apos;t wired in here yet.
+              groups. Comparing other groups is not available in this builder yet.
             </p>
           </div>
           <div>
-            <label style={labelStyle}>Reference Population</label>
-            <select style={inputStyle} value="white" disabled>
+            <label htmlFor="cna-reference" style={labelStyle}>Reference Population</label>
+            <select id="cna-reference" style={inputStyle} value="white" disabled>
               <option value="white">{cLabel}</option>
             </select>
           </div>
@@ -840,7 +869,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                             </span>
                           </>
                         )}
-                        {' '}· HP2030 target: {ind.hp2030Target} by {ind.hp2030Year}
+                        {' '}· HP2030 target: {targetText(ind)} by {ind.hp2030Year}
                         {pair.withheld && (
                           <div style={{ fontSize: '11px', color: '#71767A', fontStyle: 'italic', marginTop: '2px' }}>
                             A value for this indicator is withheld because the estimate is suppressed or unreliable.
@@ -851,7 +880,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     {!pair && ind.supplement && (
                       <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
                         <strong>{supplementSummary(ind.supplement, fLabel)}</strong> · HP2030 target:{' '}
-                        {ind.hp2030Target} by {ind.hp2030Year}
+                        {targetText(ind)} by {ind.hp2030Year}
                         {ind.supplement.note && (
                           <div style={{ fontSize: '11px', color: '#71767A', fontStyle: 'italic', marginTop: '2px' }}>
                             {ind.supplement.note}
@@ -861,7 +890,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     )}
                     {!pair && !ind.supplement && (
                       <div style={{ fontSize: '12px', color: '#71767A', marginTop: '2px', fontStyle: 'italic' }}>
-                        {ind.hp2030Description}
+                        {hp2030ObjectiveText(ind.hp2030Description)}
                       </div>
                     )}
                   </div>
@@ -890,10 +919,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                   }}
                 >
                   <div>
-                    <label style={{ ...labelStyle, fontSize: '12px' }}>
+                    <label htmlFor={`cna-mag-${ind.id}`} style={{ ...labelStyle, fontSize: '12px' }}>
                       Magnitude: {scores.magnitude || '—'}/10
                     </label>
                     <input
+                      id={`cna-mag-${ind.id}`}
+                      aria-label={`Magnitude for ${ind.label}`}
+                      aria-valuetext={scores.magnitude ? `${scores.magnitude} of 10` : 'not rated yet'}
                       type="range"
                       min={0}
                       max={10}
@@ -904,10 +936,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     />
                   </div>
                   <div>
-                    <label style={{ ...labelStyle, fontSize: '12px' }}>
+                    <label htmlFor={`cna-concern-${ind.id}`} style={{ ...labelStyle, fontSize: '12px' }}>
                       Community Concern: {scores.concern || '—'}/10
                     </label>
                     <input
+                      id={`cna-concern-${ind.id}`}
+                      aria-label={`Community concern for ${ind.label}`}
+                      aria-valuetext={scores.concern ? `${scores.concern} of 10` : 'not rated yet'}
                       type="range"
                       min={0}
                       max={10}
@@ -1035,6 +1070,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                 {PEARL_LABELS.map(({ key, label, desc }) => (
                   <div
                     key={key}
+                    role="group"
+                    aria-label={`${label}: ${desc}`}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -1060,6 +1097,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                       <input
                         type="radio"
                         name={`${ind.id}-${key}`}
+                        aria-label={`${label} for ${ind.label}: Yes`}
                         value="yes"
                         checked={row[key] === true}
                         onChange={() => updatePEARL(ind.id, key, true)}
@@ -1070,6 +1108,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                       <input
                         type="radio"
                         name={`${ind.id}-${key}`}
+                        aria-label={`${label} for ${ind.label}: No`}
                         value="no"
                         checked={row[key] === false}
                         onChange={() => updatePEARL(ind.id, key, false)}
@@ -1167,10 +1206,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             { label: 'Long-Term Outcomes / Impact', help: 'Systemic change and equity goals', value: logicLongTerm, set: setLogicLongTerm },
           ].map(({ label, help, value, set }) => (
             <div key={label}>
-              <label style={labelStyle}>
+              <label htmlFor={`cna-logic-${label.replace(/[^a-z]+/gi, '-').toLowerCase()}`} style={labelStyle}>
                 {label} <span style={{ fontSize: '11px', color: '#71767A', fontWeight: 400 }}>— {help}</span>
               </label>
               <textarea
+                id={`cna-logic-${label.replace(/[^a-z]+/gi, '-').toLowerCase()}`}
+                // tall enough for the whole text: an auto-filled statement used to sit behind a 80px scroll box
+                rows={Math.min(18, Math.max(3, Math.ceil(value.length / 32)))}
                 style={textareaStyle}
                 value={value}
                 onChange={(e) => set(e.target.value)}
@@ -1389,11 +1431,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 16px 48px' }}>
       {/* Step navigation */}
       <div
+        role="tablist"
+        aria-label="Community needs assessment steps"
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
           borderBottom: '2px solid #DFE1E2',
           marginTop: '8px',
-          overflowX: 'auto',
         }}
       >
         {STEPS.map((s, i) => {
@@ -1402,7 +1446,20 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           return (
             <button
               key={s.key}
+              id={`cna-tab-${s.key}`}
+              role="tab"
+              aria-selected={active}
+              aria-controls="cna-step-panel"
+              tabIndex={active ? 0 : -1}
               onClick={() => setStep(s.key)}
+              onKeyDown={(e) => {
+                const move = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : e.key === 'Home' ? -STEPS.length : e.key === 'End' ? STEPS.length : 0;
+                if (!move) return;
+                e.preventDefault();
+                const next = STEPS[Math.min(STEPS.length - 1, Math.max(0, i + move))];
+                setStep(next.key);
+                setTimeout(() => document.getElementById(`cna-tab-${next.key}`)?.focus(), 0);
+              }}
               style={{
                 padding: '10px 16px',
                 fontSize: '13px',
@@ -1412,7 +1469,6 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                 border: 'none',
                 borderBottom: active ? '3px solid #005EA2' : '3px solid transparent',
                 cursor: 'pointer',
-                whiteSpace: 'nowrap',
                 flexShrink: 0,
               }}
             >
@@ -1422,11 +1478,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
         })}
       </div>
 
-      {step === 'setup' && renderSetup()}
-      {step === 'prioritize' && renderPrioritize()}
-      {step === 'pearl' && renderPEARL()}
-      {step === 'logic' && renderLogic()}
-      {step === 'export' && renderExport()}
+      <div id="cna-step-panel" role="tabpanel" aria-labelledby={`cna-tab-${step}`}>
+        {step === 'setup' && renderSetup()}
+        {step === 'prioritize' && renderPrioritize()}
+        {step === 'pearl' && renderPEARL()}
+        {step === 'logic' && renderLogic()}
+        {step === 'export' && renderExport()}
+      </div>
     </div>
   );
 }

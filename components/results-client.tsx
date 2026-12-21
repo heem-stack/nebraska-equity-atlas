@@ -53,11 +53,11 @@ import { ADDITIONAL_DATA_FILES } from '@/lib/data-registry';
 import { loadIndicatorRegistry, type Registry, type IndicatorMeta } from '@/lib/indicator-registry';
 import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, type SuppressionCategory } from '@/lib/results-format';
 import { RACE_BASIS_CAPTION, type RaceBasis } from '@/lib/indicator-registry';
-import { indicatorsWithData } from '@/lib/data-guards';
+import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, indicatorsWithData } from '@/lib/data-guards';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
-const DOMAIN_LABELS: Record<string, string> = {
+const LEGACY_DOMAIN_LABELS: Record<string, string> = {
   health: 'Health',
   economics: 'Economics',
   economic: 'Economic',
@@ -84,6 +84,16 @@ const DOMAIN_LABELS: Record<string, string> = {
   // food-access/LILA share) — added alongside wiring the file into ALL_DATA_FILES.
   geographic: 'Food Access',
 };
+
+/** Every slug that stands for one of the 14 canonical domains (or the Housing & Infrastructure merge) takes its label from the
+ *  shared domainLabel(), so /results reads exactly like Search, Home and the geography pages ("Workforce Development", not
+ *  "Workforce"). Only the non-domain buckets (All Domains, ZIP Code, Other, Food Access, 'economic') keep their own text above. */
+export const DOMAIN_LABELS: Record<string, string> = Object.fromEntries(
+  Object.entries(LEGACY_DOMAIN_LABELS).map(([slug, label]) => [
+    slug,
+    CANONICAL_DOMAINS.includes(canonicalDomain(slug)) || slug === 'housing_infrastructure' ? domainLabel(slug) : label,
+  ]),
+);
 
 /** 2026-12-18 (urban-planning-informed feature): indicators from different domains are often
  *  genuinely interdependent in the Hopkins "Four I's" sense -- a housing decision depends on
@@ -3085,7 +3095,7 @@ function ResultsTable({
             a user who filters down to one grouped indicator still sees that it covers N years. */}
         <span>
           {sorted.length} measure{sorted.length !== 1 ? 's' : ''}
-          {visible.length > sorted.length ? ` (${visible.length} data points across years)` : ''}
+          {dataPointsNote(visible.length, sorted.length, visible.map(r => r.year))}
         </span>
         {/* LOC-4: footnote for suppressed values */}
         {suppressionKinds.length > 0 && (
@@ -3389,6 +3399,15 @@ export function qualifyDuplicateLabels<T extends { label: string; qualifier: str
   const count = new Map<string, number>();
   for (const it of items) { const k = it.label.toLowerCase(); count.set(k, (count.get(k) ?? 0) + 1); }
   return items.map(it => ((count.get(it.label.toLowerCase()) ?? 0) > 1 && it.qualifier ? { ...it, label: `${it.label} (${it.qualifier})` } : it));
+}
+
+/** Footnote for rows that were grouped: "(N data points)", plus "across years" only when those rows really span more than one
+ *  year. An indicator reported as several measures in one year (eviction filings, rate, renting households, threats: all 2018)
+ *  has several data points but no years to count across. Empty when nothing was grouped. */
+export function dataPointsNote(points: number, groups: number, years: Array<number | string | null | undefined>): string {
+  if (points <= groups) return '';
+  const spans = new Set(years.filter(y => y != null && y !== '').map(String)).size > 1;
+  return ` (${points} data point${points !== 1 ? 's' : ''}${spans ? ' across years' : ''})`;
 }
 
 /** Why a row shows no rate ratio between race groups, in plain words (RES-6): counts and totals are sums over
@@ -3910,7 +3929,7 @@ function DisparityMetricsPanel({
           <span style={{ fontSize: '0.75rem', fontWeight: 400, opacity: 0.9 }}>
             {sigCount > 0 ? `${sigCount} BH-FDR significant (q=0.05) · ` : ''}
             {collapsedMetrics.length} race × indicator pair{collapsedMetrics.length !== 1 ? 's' : ''}
-            {allMetrics.length > collapsedMetrics.length ? ` (${allMetrics.length} data points across years)` : ''}
+            {dataPointsNote(allMetrics.length, collapsedMetrics.length, allMetrics.map(m => m.row.year))}
           </span>
           <button
             type="button"

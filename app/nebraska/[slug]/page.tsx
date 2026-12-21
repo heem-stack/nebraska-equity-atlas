@@ -29,12 +29,16 @@ import {
   getStatewideTable,
   getZipTable,
   getZipsInCounty,
+  isSmallGroup,
+  mergedTopics,
+  smallGroupFloor,
   visibleRows,
   POPULATION_MEASURE,
   type CityGeo,
   type CountyGeo,
   type RaceTable,
   type ShardTable,
+  type TableRace,
   type ZipGeo,
 } from '@/lib/seo-geo';
 
@@ -70,36 +74,80 @@ export function generateMetadata({ params }: Props): Metadata {
 const th: React.CSSProperties = { textAlign: 'left', padding: '0.5rem 0.75rem', borderBottom: '2px solid #1b1b1b', fontWeight: 700, whiteSpace: 'normal', overflowWrap: 'break-word', verticalAlign: 'bottom', minWidth: '6.5rem' };
 const td: React.CSSProperties = { padding: '0.5rem 0.75rem', borderBottom: '1px solid #dfe1e2', textAlign: 'right', whiteSpace: 'nowrap' };
 const tdLabel: React.CSSProperties = { ...td, textAlign: 'left', fontWeight: 600, whiteSpace: 'normal' };
-const tableWrap: React.CSSProperties = { overflowX: 'auto', margin: '0.75rem 0 1.5rem' };
+const tableWrap: React.CSSProperties = { overflowX: 'auto', margin: '0.25rem 0 1.5rem' };
 const tableStyle: React.CSSProperties = { borderCollapse: 'collapse', width: '100%', fontSize: '0.92rem' };
+const tableTitle: React.CSSProperties = { fontWeight: 700, margin: '0.75rem 0 0.25rem' };
 const noteStyle: React.CSSProperties = { color: '#3d4551', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '60rem' };
-const listStyle: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.5rem', listStyle: 'none', padding: 0 };
+const listStyle: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: '0.25rem 1.5rem', listStyle: 'none', padding: 0 };
 
-function RaceDataTable({ caption, table }: { caption: string; table: RaceTable }) {
+type Level = 'county' | 'place' | 'zip';
+
+// Page-level CSS for the race tables and link lists (a server component, so a plain <style>, no client JS).
+//  .rd-hint   : a visible "swipe sideways" cue, only where the 825 px table can overflow (hidden on wide screens).
+//  .rd-scroll : the scroll region is a keyboard stop with a visible focus ring; the Race group column stays in view.
+//  .geo-links : link targets of at least 24 px (WCAG 2.5.8) in the link lists.
+const PAGE_CSS = [
+  '.rd-hint { display: none; margin: 0 0 0.25rem; font-size: 0.85rem; color: #3d4551; }',
+  '@media (max-width: 880px) { .rd-hint { display: block; } }',
+  '.rd-scroll:focus-visible { outline: 3px solid #005EA2; outline-offset: 2px; }',
+  '.rd-scroll th:first-child { position: sticky; left: 0; z-index: 1; background: #ffffff; box-shadow: 1px 0 0 #dfe1e2; }',
+  '.geo-links a { display: inline-block; min-height: 24px; padding: 0.15rem 0; line-height: 1.5; }',
+].join('\n');
+
+const DAGGER_LABEL = 'small group, interpret with caution';
+
+// The title is a paragraph OUTSIDE the scrolling table and names it (aria-labelledby): inside an 825 px-wide <caption> it
+// scrolled away and was clipped at 375 px.
+function RaceDataTable({ id, caption, table, level }: { id: string; caption: string; table: RaceTable; level: Level }) {
+  const titleId = `${id}-title`;
   return (
-    <div style={tableWrap}>
-      <table style={tableStyle}>
-        <caption style={{ textAlign: 'left', fontWeight: 700, marginBottom: '0.5rem' }}>{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col" style={th}>Race group</th>
-            {MEASURES.map((m) => (
-              <th key={m.id} scope="col" style={{ ...th, textAlign: 'right' }}>{m.label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {visibleRows(table).map((race) => (
-            <tr key={race}>
-              <th scope="row" style={tdLabel}>{RACE_LABELS[race]}</th>
+    <div>
+      <p id={titleId} style={tableTitle}>{caption}</p>
+      <p className="rd-hint">Swipe or scroll sideways to see every column.</p>
+      <div className="rd-scroll" role="region" tabIndex={0} aria-labelledby={titleId} style={tableWrap}>
+        <table style={tableStyle} aria-labelledby={titleId}>
+          <thead>
+            <tr>
+              <th scope="col" style={th}>Race group</th>
               {MEASURES.map((m) => (
-                <td key={m.id} style={td}>{formatMeasure(m, getCell(table, m, race))}</td>
+                <th key={m.id} scope="col" style={{ ...th, textAlign: 'right' }}>{m.label}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {visibleRows(table).map((race) => (
+              <tr key={race}>
+                <th scope="row" style={tdLabel}>{RACE_LABELS[race]}</th>
+                {MEASURES.map((m) => {
+                  const shown = formatMeasure(m, getCell(table, m, race));
+                  const flag = m.id !== POPULATION_MEASURE.id && shown !== '—' && isSmallGroup(table, race, level);
+                  return (
+                    <td key={m.id} style={td}>
+                      {shown}
+                      {flag && <sup aria-label={DAGGER_LABEL} title={DAGGER_LABEL}>†</sup>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
+  );
+}
+
+function hasSmallGroup(table: RaceTable, level: Level): boolean {
+  return visibleRows(table).some((race: TableRace) => isSmallGroup(table, race, level));
+}
+
+// Only printed when a dagger appears in a table above it.
+function SmallGroupNote({ level }: { level: Level }) {
+  return (
+    <p style={noteStyle}>
+      † This group has fewer than {smallGroupFloor(level).toLocaleString('en-US')} residents here, so its estimates have a wide margin
+      of error. Read them as a rough guide, not a precise figure.
+    </p>
   );
 }
 
@@ -113,10 +161,22 @@ const basisStyle: React.CSSProperties = {
   maxWidth: '60rem',
 };
 
-// Every written comparison between race groups carries the registry's race-and-ethnicity basis caption.
+// The registry's race-and-ethnicity basis, printed ONCE per page wherever a race table or a written race comparison is shown:
+// directly under the findings when there are any, otherwise directly above the first race table.
+function RaceBasisNote() {
+  return (
+    <>
+      {getRaceBasisCaptions().map((c) => (
+        <p key={c.code} style={basisStyle}>
+          <strong>Race and ethnicity basis:</strong> {c.caption}
+        </p>
+      ))}
+    </>
+  );
+}
+
 function FindingsList({ findings }: { findings: { text: string }[] }) {
   if (findings.length === 0) return null;
-  const captions = getRaceBasisCaptions();
   return (
     <>
       <ul style={{ ...noteStyle, paddingLeft: '1.25rem' }}>
@@ -124,11 +184,7 @@ function FindingsList({ findings }: { findings: { text: string }[] }) {
           <li key={f.text}>{f.text}</li>
         ))}
       </ul>
-      {captions.map((c) => (
-        <p key={c.code} style={basisStyle}>
-          <strong>Race and ethnicity basis:</strong> {c.caption}
-        </p>
-      ))}
+      <RaceBasisNote />
     </>
   );
 }
@@ -146,21 +202,25 @@ function SourceNote({ placeNoun, span, zip }: { placeNoun: string; span: string;
   );
 }
 
-// What the Atlas holds for this place, counted from its own data (published values only) and the registry.
+// What the Atlas holds for this place, counted from its own race-level shard (published values only) and the registry.
+// /results also merges older source files that have no per-place race shard, so its total is higher: this block says so
+// instead of presenting the shard count as the whole inventory, and lists topics the way /results does (Housing and
+// Infrastructure together).
 function DataAvailability({ name, st, resultsHref }: { name: string; st: ShardTable; resultsHref: string }) {
   if (st.indicatorCount === 0) return null;
   const site = getSiteCounts();
   const n = (v: number) => v.toLocaleString('en-US');
+  const topics = mergedTopics(st.domains);
   return (
     <section aria-label={`Data available for ${name}`} style={{ marginTop: '1.5rem' }}>
       <h2>Data available for {name}</h2>
       <p style={noteStyle}>
-        The {SITE_NAME} has {n(st.indicatorCount)} indicators with published values for {name} ({n(st.dataPoints)} data points)
-        across {st.domains.length} of its {site.topics} topics, out of {n(site.indicators)} indicators statewide.{' '}
-        <Link href={resultsHref}>See every indicator for {name}</Link>.
+        The {SITE_NAME} has {n(st.indicatorCount)} indicators with race-level values for {name} ({n(st.dataPoints)} data points)
+        across {topics.length} topics, out of {n(site.indicators)} indicators statewide. The results page also draws on additional
+        data sources, so <Link href={resultsHref}>it lists more indicators for {name}</Link> than the topics below count.
       </p>
-      <ul style={listStyle}>
-        {st.domains.map((d) => {
+      <ul className="geo-links" style={listStyle}>
+        {topics.map((d) => {
           const href = analyzeHrefForDomain(d.slug);
           return (
             <li key={d.slug}>
@@ -187,7 +247,7 @@ function ExploreLinks({ resultsHref, place }: { resultsHref: string; place: stri
   return (
     <section aria-label="Explore more data" style={{ marginTop: '2rem' }}>
       <h2>Explore more for {place}</h2>
-      <ul style={{ lineHeight: 1.9, paddingLeft: '1.25rem' }}>
+      <ul className="geo-links" style={{ lineHeight: 1.9, paddingLeft: '1.25rem' }}>
         {links.map((l) => (
           <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
         ))}
@@ -273,16 +333,18 @@ function CountyView({ geo }: { geo: CountyGeo }) {
 
         <section aria-label={`${geo.name} indicators by race`} style={{ marginTop: '1.5rem' }}>
           <h2>{geo.name} by race and ethnicity</h2>
-          <RaceDataTable caption={`${geo.fullName}, ACS 5-year estimates ${span}`} table={table} />
+          {findings.length === 0 && <RaceBasisNote />}
+          <RaceDataTable id="geo-table" caption={`${geo.fullName}, ACS 5-year estimates ${span}`} table={table} level="county" />
           <h2>Nebraska statewide, for comparison</h2>
-          <RaceDataTable caption={`Nebraska statewide, ACS 5-year estimates ${span}`} table={statewide} />
+          <RaceDataTable id="statewide-table" caption={`Nebraska statewide, ACS 5-year estimates ${span}`} table={statewide} level="county" />
+          {(hasSmallGroup(table, 'county') || hasSmallGroup(statewide, 'county')) && <SmallGroupNote level="county" />}
           <SourceNote placeNoun="county" span={span} />
         </section>
 
         {cities.length > 0 && (
           <section aria-label={`Cities in ${geo.fullName}`} style={{ marginTop: '1.5rem' }}>
             <h2>Cities and towns in {geo.name}</h2>
-            <ul style={listStyle}>
+            <ul className="geo-links" style={listStyle}>
               {cities.map((c) => (
                 <li key={c.slug}><Link href={c.path}>{c.name}</Link></li>
               ))}
@@ -293,7 +355,7 @@ function CountyView({ geo }: { geo: CountyGeo }) {
         {zips.length > 0 && (
           <section aria-label={`ZIP codes in ${geo.fullName}`} style={{ marginTop: '1.5rem' }}>
             <h2>ZIP codes in {geo.name} with race data</h2>
-            <ul style={listStyle}>
+            <ul className="geo-links" style={listStyle}>
               {zips.map((z) => (
                 <li key={z.slug}><Link href={z.path}>{z.zip}</Link></li>
               ))}
@@ -305,7 +367,7 @@ function CountyView({ geo }: { geo: CountyGeo }) {
 
         <ExploreLinks resultsHref={`/results?geo=${geo.fips}&geoType=county`} place={geo.fullName} />
 
-        <nav aria-label="Other Nebraska counties" style={{ marginTop: '2rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+        <nav aria-label="Other Nebraska counties" className="geo-links" style={{ marginTop: '2rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
           {prev && <Link href={prev.path}>&larr; {prev.name}</Link>}
           <Link href="/nebraska">All Nebraska counties, cities and ZIP codes</Link>
           {next && <Link href={next.path}>{next.name} &rarr;</Link>}
@@ -354,14 +416,16 @@ function CityView({ geo }: { geo: CityGeo }) {
 
         <section aria-label={`${geo.name} indicators by race`} style={{ marginTop: '1.5rem' }}>
           <h2>{geo.name} by race and ethnicity</h2>
-          <RaceDataTable caption={`${geo.fullName}, ACS 5-year estimates ${span}`} table={table} />
+          {findings.length === 0 && <RaceBasisNote />}
+          <RaceDataTable id="geo-table" caption={`${geo.fullName}, ACS 5-year estimates ${span}`} table={table} level="place" />
+          {hasSmallGroup(table, 'place') && <SmallGroupNote level="place" />}
           <SourceNote placeNoun="place" span={span} />
         </section>
 
         {siblings.length > 0 && geo.parentCountyName && (
           <section aria-label={`Other places in ${geo.parentCountyName}`} style={{ marginTop: '1.5rem' }}>
             <h2>Other places in {geo.parentCountyName}</h2>
-            <ul style={listStyle}>
+            <ul className="geo-links" style={listStyle}>
               {siblings.map((c) => (
                 <li key={c.slug}><Link href={c.path}>{c.name}</Link></li>
               ))}
@@ -372,7 +436,7 @@ function CityView({ geo }: { geo: CityGeo }) {
         {countyZips.length > 0 && geo.parentCountyName && (
           <section aria-label={`ZIP codes in ${geo.parentCountyName}`} style={{ marginTop: '1.5rem' }}>
             <h2>ZIP codes in {geo.parentCountyName} with race data</h2>
-            <ul style={listStyle}>
+            <ul className="geo-links" style={listStyle}>
               {countyZips.map((z) => (
                 <li key={z.slug}><Link href={z.path}>{z.zip}</Link></li>
               ))}
@@ -384,7 +448,7 @@ function CityView({ geo }: { geo: CityGeo }) {
 
         <ExploreLinks resultsHref={`/results?geo=${geo.resultsGeoId}&geoType=city`} place={geo.fullName} />
 
-        <nav aria-label="Other Nebraska places" style={{ marginTop: '2rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+        <nav aria-label="Other Nebraska places" className="geo-links" style={{ marginTop: '2rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
           {geo.parentCountySlug && geo.parentCountyName && (
             <Link href={`/nebraska/${geo.parentCountySlug}`}>{geo.parentCountyName}, Nebraska</Link>
           )}
@@ -432,14 +496,16 @@ function ZipView({ geo }: { geo: ZipGeo }) {
 
         <section aria-label={`${geo.name} indicators by race`} style={{ marginTop: '1.5rem' }}>
           <h2>{geo.name} by race and ethnicity</h2>
-          <RaceDataTable caption={`${geo.fullName}, ACS 5-year estimates ${span}`} table={table} />
+          {findings.length === 0 && <RaceBasisNote />}
+          <RaceDataTable id="geo-table" caption={`${geo.fullName}, ACS 5-year estimates ${span}`} table={table} level="zip" />
+          {hasSmallGroup(table, 'zip') && <SmallGroupNote level="zip" />}
           <SourceNote placeNoun="ZIP area" span={span} zip />
         </section>
 
         {siblings.length > 0 && geo.countyName && (
           <section aria-label={`Other ZIP codes in ${geo.countyName}`} style={{ marginTop: '1.5rem' }}>
             <h2>Other ZIP codes in {geo.countyName}</h2>
-            <ul style={listStyle}>
+            <ul className="geo-links" style={listStyle}>
               {siblings.map((z) => (
                 <li key={z.slug}><Link href={z.path}>{z.zip}</Link></li>
               ))}
@@ -450,7 +516,7 @@ function ZipView({ geo }: { geo: ZipGeo }) {
         {cities.length > 0 && geo.countyName && (
           <section aria-label={`Places in ${geo.countyName}`} style={{ marginTop: '1.5rem' }}>
             <h2>Cities and towns in {geo.countyName}</h2>
-            <ul style={listStyle}>
+            <ul className="geo-links" style={listStyle}>
               {cities.map((c) => (
                 <li key={c.slug}><Link href={c.path}>{c.name}</Link></li>
               ))}
@@ -462,7 +528,7 @@ function ZipView({ geo }: { geo: ZipGeo }) {
 
         <ExploreLinks resultsHref={`/results?geo=${geo.zip}`} place={geo.fullName} />
 
-        <nav aria-label="Other Nebraska places" style={{ marginTop: '2rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+        <nav aria-label="Other Nebraska places" className="geo-links" style={{ marginTop: '2rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
           {geo.countySlug && geo.countyName && <Link href={`/nebraska/${geo.countySlug}`}>{geo.countyName}, Nebraska</Link>}
           <Link href="/nebraska">All Nebraska counties, cities and ZIP codes</Link>
         </nav>
@@ -478,6 +544,7 @@ export default function NebraskaGeoPage({ params }: Props) {
   const crumbs = trail.map((c) => ({ name: c.name, url: `${SITE_URL}${c.path}` }));
   return (
     <main id="main-content" tabIndex={-1}>
+      <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
       {geoJsonLd(geo).map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}

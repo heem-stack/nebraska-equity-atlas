@@ -5,9 +5,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Construction & Infrastructure Equity by Race — DBE, Contracting & Workforce Data',
+  title: 'Nebraska Infrastructure Equity by Race — Broadband & Public Transit Access Data',
   description:
-    'Free data on racial equity in Nebraska construction contracting: DBE participation goals, minority contractor representation, prevailing wages, Section 3 workforce requirements, and community benefit metrics by race.',
+    'Free data on racial equity in Nebraska infrastructure access: broadband subscription and public transit commuting by race, with the construction-contracting tools (DBE goals, prevailing wage, Section 3) in the Construction & Contracting domain group.',
   keywords: [
     'Nebraska construction equity by race',
     'Nebraska DBE participation data',
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     'Nebraska infrastructure equity state county city ZIP',
   ],
   openGraph: {
-    title: 'Nebraska Construction & Infrastructure Equity by Race — DBE, Contracting & Workforce Data',
+    title: 'Nebraska Infrastructure Equity by Race — Broadband & Public Transit Access Data',
     description:
-      'Free data: racial equity in Nebraska construction contracting — DBE participation, minority contractor representation, and workforce requirements by race.',
+      'Free data: racial equity in Nebraska infrastructure access — broadband subscription and public transit commuting by race.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/infrastructure',
     siteName: 'Nebraska Equity Atlas',
@@ -77,7 +77,7 @@ export default function AnalyzeInfrastructurePage() {
         <div className="page-header__inner">
           <h1>Infrastructure Equity Analysis</h1>
           <p className="page-header__lead">
-            Analyze racial equity gaps in construction contracting, DBE participation, prevailing wages, Section 3 workforce requirements, and community benefit metrics across Nebraska.
+            Analyze racial equity gaps in infrastructure access across Nebraska: broadband subscription and public transit commuting by race. The construction-contracting tools (DBE goal calculator, prevailing wage checker, Section 3 workforce requirements) are in the <strong>Construction &amp; Contracting</strong> group of the Domains list below.
           </p>
         </div>
       </header>

@@ -16,6 +16,7 @@ import {
   safeRateRatio,
   type GuardRow,
 } from '@/lib/data-guards';
+import { geoScopePhrase, hp2030ObjectiveText } from '@/lib/cna-display';
 import type { IndicatorMeta, Registry } from '@/lib/indicator-registry';
 import type {
   DomainMeta,
@@ -310,25 +311,31 @@ export function disparityStrength(rateRatio: number): string {
  * withheld or non-comparable pair says so instead of asserting a ratio.
  */
 export function problemStatement(ind: BPRSIndicator, geo: string, fLabel: string, cLabel: string): string {
-  const tail = `HP2030 objective ${ind.hp2030ObjectiveId}: ${ind.hp2030Description.slice(0, 120)}…`;
+  // Every figure on the CNA page is a Nebraska statewide value, so a statement about a smaller place is scoped
+  // to the state and says it is not a local measurement (lib/cna-display.ts geoScopePhrase). The HP2030
+  // description is kept whole: it is never cut to a character count.
+  const statewide = !geo || geo === 'Nebraska';
+  const subject = statewide ? `${ind.label} in Nebraska` : `${ind.label} for Nebraska statewide`;
+  const scope = statewide ? '' : ` ${geoScopePhrase(geo)}.`;
+  const tail = `HP2030 objective ${ind.hp2030ObjectiveId}: ${hp2030ObjectiveText(ind.hp2030Description)}`;
   if (ind.pair) {
     const r = ind.pair.ratio;
     if (typeof r === 'number') {
       return (
-        `${ind.label} in ${geo} shows ${disparityStrength(r)} racial disparity affecting ${fLabel} residents. ` +
-        `The rate ratio between ${fLabel} and ${cLabel} residents is ${formatRatio(r)}. ${tail}`
+        `${subject} shows ${disparityStrength(r)} racial disparity affecting ${fLabel} residents. ` +
+        `The rate ratio between ${fLabel} and ${cLabel} residents is ${formatRatio(r)}.${scope} ${tail}`
       );
     }
     return (
-      `${ind.label} in ${geo} is a locally identified priority for ${fLabel} residents. ` +
+      `${subject} is a locally identified priority for ${fLabel} residents.${scope} ` +
       `[A ${fLabel}/${cLabel} rate ratio is not available for this indicator (suppressed, unreliable or not comparable) — cite local data or another source for any disparity claim before submission.] ${tail}`
     );
   }
   if (ind.supplement) {
-    return `${ind.label} in ${geo} is a locally identified priority for ${fLabel} residents. ${supplementSummary(ind.supplement, fLabel)}. ${tail}`;
+    return `${subject} is a locally identified priority for ${fLabel} residents. ${supplementSummary(ind.supplement, fLabel)}.${scope} ${tail}`;
   }
   return (
-    `${ind.label} in ${geo} is a locally identified priority for ${fLabel} residents. ` +
+    `${subject} is a locally identified priority for ${fLabel} residents.${scope} ` +
     `[Black/White comparison data is not yet available for this indicator in the Atlas — cite local data or another source for this claim before submission.] ${tail}`
   );
 }

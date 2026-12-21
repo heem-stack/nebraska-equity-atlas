@@ -22,16 +22,24 @@ export function loadCountyShardRows(fips: string): Promise<IndicatorRow[]> {
     p = fetch(shardUrl('county', fips))
       .then((r) => { if (!r.ok) throw new Error(`county shard ${fips}: HTTP ${r.status}`); return r.json() as Promise<GeoShard>; })
       .then((shard) => {
-        // newest non-suppressed value per (indicator, race), one row each, like the legacy county file
-        const best = new Map<string, IndicatorRow & { yr: number }>();
+        // One row per (indicator, race), all from the SAME year: the newest year in which any race group has a published value.
+        // A group that is suppressed (or unreliable) in that year gets no row rather than an older year's value: the
+        // pre-2013 Howard County AIAN income of $4,318 (margin of error $59,223) was being shown next to 2024 White income.
+        // The margin of error is carried so buildCanMap's CV > 0.40 rule (publishedValue) still applies.
+        const published: Array<{ legacyId: string; race: string; value: number; yr: number; moe: number | null; unit?: string; domain?: string }> = [];
+        const newest = new Map<string, number>();
         for (const r of decodeShard(shard)) {
           const legacyId = COUNTY_SHARD_ID_MAP[r.indicator_id];
           if (!legacyId || !COUNTY_SHARD_RACES.has(r.race_group) || r.value == null || r.suppressed) continue;
           const yr = Number(r.year) || 0;
-          const key = `${legacyId}|${r.race_group}`;
-          const prev = best.get(key);
-          if (prev && prev.yr >= yr) continue;
-          best.set(key, { indicator_id: legacyId, domain: r.domain ?? 'economics', geography_id: fips, geography_level: 'county', race_group: r.race_group, value: r.value, year: yr, yr } as unknown as IndicatorRow & { yr: number });
+          const moe = typeof r.moe === 'number' && Number.isFinite(r.moe) ? r.moe : null;
+          published.push({ legacyId, race: r.race_group, value: r.value, yr, moe, unit: r.unit, domain: r.domain });
+          if (yr > (newest.get(legacyId) ?? 0)) newest.set(legacyId, yr);
+        }
+        const best = new Map<string, IndicatorRow & { yr: number }>();
+        for (const p of published) {
+          if (p.yr !== newest.get(p.legacyId)) continue;
+          best.set(`${p.legacyId}|${p.race}`, { indicator_id: p.legacyId, domain: p.domain ?? 'economics', geography_id: fips, geography_level: 'county', race_group: p.race, value: p.value, year: p.yr, moe: p.moe ?? undefined, unit: p.unit, yr: p.yr } as unknown as IndicatorRow & { yr: number });
         }
         return Array.from(best.values()).map(({ yr: _yr, ...row }) => row as IndicatorRow);
       });

@@ -12,6 +12,7 @@ import { safeRateRatio, canonicalDomain, domainLabel as guardDomainLabel } from 
 import { publishedPerCapita, guardedRatio } from '@/lib/budget-guards';
 import RaceBasisNote from '@/components/race-basis-note';
 import { fetchData } from '@/lib/fetch-data';
+import { BURDEN_DOMAINS, formatDisparity, groupToHighlight, isPlaceholderData } from '@/lib/budget-display';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -212,7 +213,7 @@ const BUDGET_RACE_BASIS_IDS = ['budget.equity_estimates.per_capita_usd', 'budget
 // in these domains means LESS system contact, which is a good outcome, not a
 // "deficit" — the generic investment-domain label set below would say the
 // opposite if reused here unmodified.
-const REVERSED_RR_DOMAINS = new Set(['criminal_justice']);
+const REVERSED_RR_DOMAINS = BURDEN_DOMAINS;
 
 /**
  * Classifies a focal/reference-style ratio (rr > 1 = more for the focal group
@@ -245,6 +246,21 @@ function classifyRR(rr: number, domain?: string): { label: string; color: string
 
 function domainLabel(d: string): string {
   return resolveDomainLabel(d);
+}
+
+/**
+ * A table that may be wider than its card. It is a named, keyboard-focusable region (so arrow keys can
+ * scroll it without a mouse) and, on narrow screens, says so out loud instead of silently hiding columns.
+ */
+function ScrollRegion({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <>
+      <p className="budget-scroll-hint" aria-hidden="true">Scroll sideways to see all columns →</p>
+      <div className="budget-scroll" role="region" aria-label={label} tabIndex={0} style={{ overflowX: 'auto' }}>
+        {children}
+      </div>
+    </>
+  );
 }
 
 // ─── Choropleth Sub-Component ─────────────────────────────────────────────────
@@ -518,7 +534,14 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
         </button>
       )}
       {legendStops.length > 0 && (
-        <MapLegend title={legendTitle ?? 'Spending'} unit="usd" stops={legendStops} />
+        // Below the map, not over it: the default legend is absolutely positioned on the map, where it hid the
+        // south-east counties on desktop and most of the state at 375 px.
+        <MapLegend
+          title={legendTitle ?? 'Spending'}
+          unit="usd"
+          stops={legendStops}
+          style={{ position: 'static', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: '1rem', marginTop: '0.5rem', boxShadow: 'none', background: '#f8fafc' }}
+        />
       )}
       {/* Hover tooltip -- quick glance, dismissed on mouseleave. Hidden while the click panel
           for the SAME county is open, so the two don't visually collide. */}
@@ -658,7 +681,7 @@ export default function BudgetClient() {
   // Data state
   const [federal, setFederal] = useState<BudgetRecord[] | null>(null);
   const [stateData, setStateData] = useState<StateData | null>(null);
-  const [contracting, setContracting] = useState<{ contracts: ContractRecord[] } | null>(null);
+  const [contracting, setContracting] = useState<{ contracts: ContractRecord[]; metadata?: { is_synthetic?: boolean; source?: string } } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -721,8 +744,9 @@ export default function BudgetClient() {
           ...normState,
           equity_estimates: normState.equity_estimates.map(e => ({ ...e, race: toCanonicalRace(e.race), domain: canonicalDomain(e.domain) })),
         });
-        const normCtg = ctg as { contracts: ContractRecord[] };
+        const normCtg = ctg as { contracts: ContractRecord[]; metadata?: { is_synthetic?: boolean; source?: string } };
         setContracting({
+          metadata: normCtg.metadata,
           contracts: normCtg.contracts.map(c => ({ ...c, owner_race: toCanonicalRace(c.owner_race), domain: canonicalDomain(c.domain) })),
         });
         setLoading(false);
@@ -903,7 +927,8 @@ export default function BudgetClient() {
       const totalSpending = domainTotals.find(d => d.domain === domainDef.value)?.amount ?? 0;
 
       return { ...domainDef, totalSpending, spendShare: totalSpending / totalBudget,
-               equityGapRatio, highestRace, lowestRace };
+               equityGapRatio, highestRace, lowestRace,
+               highlight: groupToHighlight(domainDef.value, raceEstimates) };
       // Ranked by equityGapRatio alone (below), not by totalSpending × equityGapRatio.
       // That composite multiplied a dollar figure spanning ~45x across domains by a
       // ratio spanning ~4x, so it was really just ranking by budget size: Health/
@@ -1039,7 +1064,7 @@ export default function BudgetClient() {
       const refRaceData = raceBreakdown.find(r => r.race === referenceRace);
       const focalRaceData = raceBreakdown.find(r => r.race === focalRace);
       const disparity = refRaceData && focalRaceData
-        ? (() => { const r = safeRateRatio({ value: focalRaceData.share, unit: 'proportion' }, { value: refRaceData.share, unit: 'proportion' }); return r == null ? null : +r.toFixed(2); })()
+        ? (() => { const r = safeRateRatio({ value: focalRaceData.share, unit: 'proportion' }, { value: refRaceData.share, unit: 'proportion' }); return r == null ? null : +r.toFixed(4); })()
         : null;
       return { ...domainDef, domainTotal, raceBreakdown, refRaceData, focalRaceData, disparity };
       // Drop domains with no actual contract records for latestYear (e.g. a year
@@ -1168,18 +1193,23 @@ export default function BudgetClient() {
           wider than the viewport) or gets compressed to a near-zero-width column,
           breaking its chart. Stacking to one column below 640px fixes both without
           touching the desktop layout. */}
-      <style>{`@media (max-width: 640px) { .budget-stack-mobile { grid-template-columns: 1fr !important; } }`}</style>
+      <style>{`@media (max-width: 640px) { .budget-stack-mobile { grid-template-columns: 1fr !important; } }
+.budget-scroll-hint { display: none; margin: 0 0 4px; font-size: 11px; color: #4b5563; }
+@media (max-width: 760px) { .budget-scroll-hint { display: block; } }
+.budget-scroll:focus-visible { outline: 2px solid #1a4971; outline-offset: 2px; }`}</style>
 
       {/* ── Controls ── */}
       <section className="budget-controls" style={{ background: '#f8fafc', borderRadius: 10, padding: '1rem 1.25rem', marginBottom: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
 
         {/* Year range */}
         <div style={{ minWidth: 200 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Year Range: FY{yearMin}–FY{yearMax}</label>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span id="budget-year-range-label" style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Year Range: FY{yearMin}–FY{yearMax}</span>
+          <div role="group" aria-labelledby="budget-year-range-label" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <input type="range" min={MIN_YEAR} max={MAX_YEAR} value={yearMin}
+              aria-label="First fiscal year" aria-valuetext={`FY${yearMin}`}
               onChange={e => setYearMin(Math.min(+e.target.value, yearMax))} style={{ width: 90 }} />
             <input type="range" min={MIN_YEAR} max={MAX_YEAR} value={yearMax}
+              aria-label="Last fiscal year" aria-valuetext={`FY${yearMax}`}
               onChange={e => setYearMax(Math.max(+e.target.value, yearMin))} style={{ width: 90 }} />
           </div>
           {yearMax > STATE_DATA_MAX_YEAR && (
@@ -1190,9 +1220,9 @@ export default function BudgetClient() {
         </div>
 
         {/* Domain filter */}
-        <div style={{ position: 'relative' }}>
-          <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Domains ({selectedDomains.length}/{DOMAINS.length})</label>
-          <button onClick={() => setDomainOpen(o => !o)}
+        <div style={{ position: 'relative' }} onKeyDown={e => { if (e.key === 'Escape' && domainOpen) setDomainOpen(false); }}>
+          <span style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Domains ({selectedDomains.length}/{DOMAINS.length})</span>
+          <button onClick={() => setDomainOpen(o => !o)} aria-expanded={domainOpen} aria-label={`Filter domains, ${selectedDomains.length} of ${DOMAINS.length} selected`}
             style={{ padding: '4px 10px', border: '1px solid #d1d5db', borderRadius: 6, background: '#fff', cursor: 'pointer', fontSize: 13 }}>
             {domainOpen ? 'Close ▲' : 'Filter ▼'}
           </button>
@@ -1232,15 +1262,15 @@ export default function BudgetClient() {
           <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Race Equity Overlay</label>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <div>
-              <span style={{ fontSize: 11, color: '#6b7280' }}>Focal</span>
-              <select value={focalRace} onChange={e => setFocalRace(e.target.value as RaceValue)}
+              <label htmlFor="budget-focal-race" style={{ fontSize: 11, color: '#6b7280' }}>Focal</label>
+              <select id="budget-focal-race" aria-label="Focal group" value={focalRace} onChange={e => setFocalRace(e.target.value as RaceValue)}
                 style={{ marginLeft: 4, padding: '3px 6px', fontSize: 12, border: '1px solid #d1d5db', borderRadius: 4 }}>
                 {RACE_GROUPS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
               </select>
             </div>
             <div>
-              <span style={{ fontSize: 11, color: '#6b7280' }}>vs.</span>
-              <select value={referenceRace} onChange={e => setReferenceRace(e.target.value as RaceValue)}
+              <label htmlFor="budget-reference-race" style={{ fontSize: 11, color: '#6b7280' }}>Compared with</label>
+              <select id="budget-reference-race" aria-label="Compared with (reference group)" value={referenceRace} onChange={e => setReferenceRace(e.target.value as RaceValue)}
                 style={{ marginLeft: 4, padding: '3px 6px', fontSize: 12, border: '1px solid #d1d5db', borderRadius: 4 }}>
                 {RACE_GROUPS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
               </select>
@@ -1326,7 +1356,7 @@ export default function BudgetClient() {
               // to the data rows so columns stay aligned) scopes the scroll to this
               // section only, the same pattern the All-Race Matrix and Spending
               // Equity tables already use correctly below.
-              <div style={{ overflowX: 'auto' }}>
+              <ScrollRegion label="Domains ranked by equity gap">
                 <div style={{ minWidth: 560 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr 90px 60px 150px', gap: '0 10px', borderBottom: '2px solid #e5e7eb', paddingBottom: 6, marginBottom: 6 }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>DOMAIN</span>
@@ -1338,7 +1368,8 @@ export default function BudgetClient() {
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>MOST UNDERSERVED</span>
                 </div>
                 {domainImpactScores.map((row, i) => {
-                  const maxSpend = domainImpactScores[0]?.totalSpending ?? 1;
+                  // the bar scale is the largest domain, not whichever domain happens to rank first by equity gap
+                  const maxSpend = Math.max(1, ...domainImpactScores.map(d => d.totalSpending));
                   const barPct = maxSpend > 0 ? (row.totalSpending / maxSpend) * 100 : 0;
                   const gapCls = classifyRR(row.equityGapRatio, row.value);
                   return (
@@ -1361,13 +1392,19 @@ export default function BudgetClient() {
                       </div>
                       <div style={{ textAlign: 'right' as const, fontWeight: 800, fontSize: 15, color: i < 3 ? '#c0392b' : i < 6 ? '#e67e22' : '#374151' }}>#{i + 1}</div>
                       <div style={{ fontSize: 11, color: '#6b7280', lineHeight: 1.3 }}>
-                        {row.lowestRace ? <span title={`$${row.lowestRace.perCapita.toFixed(2)}/capita`}>{row.lowestRace.label}</span> : '—'}
+                        {row.highlight
+                          ? row.highlight.kind === 'underserved'
+                            ? <span title={`$${row.highlight.perCapita.toFixed(2)}/capita`}>{row.highlight.label}</span>
+                            // criminal justice: a higher per-capita figure is more system contact, so the lowest-cost
+                            // group is not "underserved"; show who carries the highest system cost instead
+                            : <span title={`$${row.highlight.perCapita.toFixed(2)}/capita`}>Highest system cost: {row.highlight.label}</span>
+                          : '—'}
                       </div>
                     </div>
                   );
                 })}
                 </div>
-              </div>
+              </ScrollRegion>
             )}
             <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
               Equity gap = highest ÷ lowest per-capita spending across all 9 racial groups. Rank is by equity gap only; total investment is shown for context, not factored into rank.
@@ -1430,17 +1467,17 @@ export default function BudgetClient() {
                 Estimated state per-capita spending by domain and all 9 racial groups (FY{Math.min(yearMax, STATE_DATA_MAX_YEAR)}).
                 Cell shading reflects relative per-capita within each domain row.
               </p>
-              <div style={{ overflowX: 'auto' }}>
+              <ScrollRegion label="Per-capita spending by domain and racial group">
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
-                      <th style={{ textAlign: 'left', padding: '6px 10px', fontWeight: 700, fontSize: 12 }}>Domain</th>
+                      <th scope="col" style={{ textAlign: 'left', padding: '6px 10px', fontWeight: 700, fontSize: 12 }}>Domain</th>
                       {RACE_GROUPS.map(rg => (
                         <th key={rg.value} scope="col" style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10, whiteSpace: 'normal', overflowWrap: 'break-word', verticalAlign: 'bottom', minWidth: 84 }}>
                           {rg.label}
                         </th>
                       ))}
-                      <th style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10 }}>
+                      <th scope="col" style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10 }}>
                         <GlossaryTerm glossaryKey="equity-gap-ratio">Gap</GlossaryTerm>
                       </th>
                     </tr>
@@ -1475,7 +1512,7 @@ export default function BudgetClient() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
               <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 8 }}>
                 Darker = higher per-capita allocation. Gap = max ÷ min per-capita across all 9 groups per domain.
                 Population denominator: 2020 Decennial Census. Per-race relative estimates are internally modeled, not from a specific published source — see Glossary &amp; methodology. Criminal Justice reflects system costs, not benefit.
@@ -1520,10 +1557,10 @@ export default function BudgetClient() {
                   <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #e5e7eb', background: '#f0fdf4' }}>
-                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>#</th>
-                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>County</th>
-                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>$/Person</th>
-                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>Total</th>
+                        <th scope="col" style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>#</th>
+                        <th scope="col" style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>County</th>
+                        <th scope="col" style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>$/Person</th>
+                        <th scope="col" style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>Total</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1543,10 +1580,10 @@ export default function BudgetClient() {
                   <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #e5e7eb', background: '#fff5f5' }}>
-                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>#</th>
-                        <th style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>County</th>
-                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>$/Person</th>
-                        <th style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>Total</th>
+                        <th scope="col" style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>#</th>
+                        <th scope="col" style={{ textAlign: 'left', padding: '5px 8px', fontWeight: 600 }}>County</th>
+                        <th scope="col" style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>$/Person</th>
+                        <th scope="col" style={{ textAlign: 'right', padding: '5px 8px', fontWeight: 600 }}>Total</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1602,17 +1639,17 @@ export default function BudgetClient() {
             {focalRace === referenceRace ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>Select different focal and reference races to compare.</p>
             ) : (
-              <div style={{ overflowX: 'auto' }}>
+              <ScrollRegion label="Spending equity by domain, focal group compared with reference group">
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
-                      <th style={{ textAlign: 'left', padding: '8px 12px', fontWeight: 700 }}>Domain</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{focalLabel} ($/cap)</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{referenceLabel} ($/cap)</th>
-                      <th style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>
+                      <th scope="col" style={{ textAlign: 'left', padding: '8px 12px', fontWeight: 700 }}>Domain</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{focalLabel} ($/cap)</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>{referenceLabel} ($/cap)</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 12px', fontWeight: 700 }}>
                         <GlossaryTerm glossaryKey="rr">Rate Ratio</GlossaryTerm>
                       </th>
-                      <th style={{ textAlign: 'center', padding: '8px 12px', fontWeight: 700 }}>Disparity</th>
+                      <th scope="col" style={{ textAlign: 'center', padding: '8px 12px', fontWeight: 700 }}>Disparity</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1645,7 +1682,7 @@ export default function BudgetClient() {
                     })}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
             )}
           </section>
 
@@ -1691,13 +1728,26 @@ export default function BudgetClient() {
             const mbeShare = ctgTotal > 0 ? (ctgMbe / ctgTotal * 100).toFixed(1) : '—';
             const topDomain = contractingByDomain[0]?.label ?? '—';
             const topMinorityRace = contractingByRace.filter(r => r.race !== 'white')[0]?.label ?? '—';
+            // The contracting file's own metadata says it is illustrative, not real NDAS award records. The
+            // label of each headline figure says so, so no tile can be read (or screenshotted) as real data.
+            const ph = isPlaceholderData(contracting?.metadata);
+            const tag = ph ? ' · illustrative' : '';
             return (
+              <>
+              {ph && (
+                <div data-testid="contracting-placeholder-banner" role="note"
+                  style={{ background: '#fffbeb', border: '1px solid #f59e0b', borderRadius: 8, padding: '0.75rem 1rem', marginBottom: '1rem', fontSize: 13, color: '#78350f', lineHeight: 1.45 }}>
+                  <strong>Illustrative placeholder data — not actual contract awards.</strong>{' '}
+                  No verified Nebraska Department of Administrative Services procurement data was available, so every contracting
+                  figure on this view is a model-based estimate. Do not cite it as a record of real contracts.
+                </div>
+              )}
               <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 {[
-                  { label: 'Total Contracts (filtered)', value: fmt(ctgTotal), sub: `FY${yearMin}–FY${yearMax}` },
-                  { label: 'MBE / Non-White Share', value: `${mbeShare}%`, sub: 'of contract dollars', glossaryKey: 'mbe' as const },
-                  { label: 'Top Domain', value: topDomain, sub: 'by contract value' },
-                  { label: 'Top Minority Vendor Group', value: topMinorityRace, sub: 'by contract dollars' },
+                  { label: ph ? 'Total Contracts (illustrative)' : 'Total Contracts (filtered)', value: fmt(ctgTotal), sub: `FY${yearMin}–FY${yearMax}${ph ? ' · placeholder, not actual awards' : ''}` },
+                  { label: ph ? 'MBE / Non-White Share (illustrative)' : 'MBE / Non-White Share', value: `${mbeShare}%`, sub: `of contract dollars${tag}`, glossaryKey: 'mbe' as const },
+                  { label: 'Top Domain', value: topDomain, sub: `by contract value${tag}` },
+                  { label: 'Top Minority Vendor Group', value: topMinorityRace, sub: `by contract dollars${tag}` },
                 ].map(tile => (
                   <div key={tile.label} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1rem 1.25rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
                     <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 600, marginBottom: 4 }}>
@@ -1708,6 +1758,7 @@ export default function BudgetClient() {
                   </div>
                 ))}
               </section>
+              </>
             );
           })()}
 
@@ -1789,16 +1840,16 @@ export default function BudgetClient() {
             {contractingEquity.length === 0 ? (
               <p style={{ color: '#6b7280', fontSize: 14 }}>No data for selected filters.</p>
             ) : (
-              <div style={{ overflowX: 'auto' }}>
+              <ScrollRegion label="Contracting equity by domain, focal group compared with reference group">
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
-                      <th style={{ textAlign: 'left', padding: '8px 10px', fontWeight: 700 }}>Domain</th>
-                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Total</th>
-                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{referenceLabel} %</th>
-                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{focalLabel}</th>
-                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Their %</th>
-                      <th style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>
+                      <th scope="col" style={{ textAlign: 'left', padding: '8px 10px', fontWeight: 700 }}>Domain</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Total</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{referenceLabel} %</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>{focalLabel} contract $</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>Their %</th>
+                      <th scope="col" style={{ textAlign: 'right', padding: '8px 10px', fontWeight: 700 }}>
                         <GlossaryTerm glossaryKey="contracting-disparity">Disparity</GlossaryTerm>
                       </th>
                     </tr>
@@ -1814,23 +1865,23 @@ export default function BudgetClient() {
                           </td>
                           <td style={{ padding: '7px 10px', textAlign: 'right', color: '#374151' }}>{fmt(row.domainTotal)}</td>
                           <td style={{ padding: '7px 10px', textAlign: 'right', color: '#6b7280' }}>{row.refRaceData ? `${(row.refRaceData.share * 100).toFixed(1)}%` : '—'}</td>
-                          <td style={{ padding: '7px 10px', textAlign: 'right', fontWeight: 600, color: '#1a4971' }}>{row.focalRaceData?.label ?? '—'}</td>
+                          <td style={{ padding: '7px 10px', textAlign: 'right', fontWeight: 600, color: '#1a4971' }}>{row.focalRaceData ? fmt(row.focalRaceData.amount) : '—'}</td>
                           <td style={{ padding: '7px 10px', textAlign: 'right', color: '#1a4971' }}>
                             {row.focalRaceData ? `${(row.focalRaceData.share * 100).toFixed(1)}%` : '—'}
                           </td>
                           <td style={{ padding: '7px 10px', textAlign: 'right' }}>
                             {cls ? (
                               <span style={{ background: cls.color + '22', color: cls.color, border: `1px solid ${cls.color}44`, borderRadius: 4, padding: '2px 7px', fontSize: 11, fontWeight: 700 }}>
-                                {row.disparity?.toFixed(1)}× — {cls.label}
+                                {formatDisparity(row.disparity)} — {cls.label}
                               </span>
-                            ) : '—'}
+                            ) : formatDisparity(null)}
                           </td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
             )}
             <p style={{ fontSize: 11, color: '#92400e', fontWeight: 600, marginTop: 10 }}>
               Source: illustrative / model-based estimates — no verified Nebraska Department of Administrative Services

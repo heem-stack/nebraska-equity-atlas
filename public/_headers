@@ -8,17 +8,19 @@
 /
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 
-# Static data JSON files — these are NOT content-hashed and are served at the same URL on
-# every deploy, so a long max-age + immutable (the prior setting) told every visiting browser to
-# never check for updates for a full year, even on an ordinary reload — meaning a data-accuracy
-# fix shipped here could be invisible to a returning user for up to a year. Found live on
-# production (Cache-Control: public, max-age=31536000, immutable on downloads_meta.json,
-# geo_city_data.json, geo_indicators_health.json) while verifying an unrelated catalog fix.
-# Short browser TTL + longer edge TTL + stale-while-revalidate, same pattern already used for
-# HTML above: a browser reload picks up a new deploy within the hour, while Cloudflare's edge
-# still serves cached responses fast and keeps serving (briefly stale) data while it refetches.
+# Static data JSON files: NOT content-hashed, served at the same URL on every deploy. History:
+#  1. max-age=31536000, immutable told browsers never to re-check for a year (fixed in ba57056).
+#  2. max-age=0 + s-maxage + stale-while-revalidate=86400 still served OLD data after a deploy (D-06):
+#     browsers honour stale-while-revalidate too, so with max-age=0 Chrome showed its cached copy
+#     (canonical_extended_allrace.json 3.4 MB stale vs 723 KB fresh) and only refreshed it in the
+#     background, i.e. the user saw old data on the first load after every release.
+# Now: max-age=0 + must-revalidate and NO stale-while-revalidate. The browser must ask before reusing a
+# copy; Pages sends an ETag, so an unchanged file costs a 304 with no body and a changed file is
+# downloaded at once. Pages already serves these files without a Cloudflare edge-cache entry
+# (cf-cache-status DYNAMIC), so dropping s-maxage loses nothing. Do not add immutable or
+# stale-while-revalidate here; hashed files get their own rule below.
 /data/*
-  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 
 # JS/CSS bundles — Next.js content-hashes filenames, safe to cache forever
 /_next/static/*
@@ -47,7 +49,7 @@
 /robots.txt
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /llms.txt
-  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 
 # R3 / ADR-006: content-hashed v2 shards (/data/geo_shards_v2/s/<level>/<id>.<hash8>.json). The name IS the SHA-256 of the bytes, so a
 # changed shard gets a new URL and these can be cached for a year. Placed AFTER /data/* on purpose: Pages applies rules in file order and

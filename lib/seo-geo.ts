@@ -367,7 +367,28 @@ export function getRaceBasisCaptions(): RaceBasisCaption[] {
   return raceBasisCaption(
     MEASURES.filter((m) => m.id !== POPULATION_MEASURE.id).map((m) => m.shardId),
     getRegistry(),
-  );
+  ).map((c) => ({ ...c, caption: withoutUnshownGroups(c.caption) }));
+}
+
+/**
+ * The registry's basis caption names every group the source can report, including "Other". These pages only ever
+ * show the seven groups of RACE_LABELS (never an Other row), so naming "Other" would leave a reader asking where it went.
+ * Only the exact registry wording ", Other and " is rewritten; any other caption passes through unchanged.
+ */
+export function withoutUnshownGroups(caption: string): string {
+  return caption.replace(', Other and ', ' and ');
+}
+
+/** A group smaller than this is shown but flagged: estimates for few residents carry wide margins of error. */
+export function smallGroupFloor(level: keyof typeof FINDING_POPULATION): number {
+  return FINDING_POPULATION[level];
+}
+
+/** True for a race group that has a shown estimate but fewer residents than the written-finding floor for this level. */
+export function isSmallGroup(table: RaceTable, race: TableRace, level: keyof typeof FINDING_POPULATION): boolean {
+  if (race === 'all') return false;
+  const pop = table[POPULATION_MEASURE.id]?.[race];
+  return pop != null && pop >= MIN_DISPLAY_POPULATION && pop < FINDING_POPULATION[level];
 }
 
 /** Site-wide counts for copy, from the registry (never hardcoded): indicators and canonical topics. */
@@ -390,6 +411,22 @@ const ANALYZE_ROUTE_OF_DOMAIN: Record<string, string> = {
   environmental_health: 'environmental-health',
   workforce_development: 'workforce-development',
 };
+
+/**
+ * The topic list as /results shows it: its Topic menu merges Housing and Infrastructure into "Housing & Infrastructure"
+ * (lib/domain-chips.ts, lib/canonical/domains.ts UI_FILTER_ALIASES), so the counts of the two are summed. Distinct ids belong to
+ * exactly one domain, so the merged count is a plain sum and the list still adds up to the headline number.
+ */
+export function mergedTopics(domains: DomainTally[]): DomainTally[] {
+  const merged = new Map<string, DomainTally>();
+  for (const d of domains) {
+    const slug = d.slug === 'housing' || d.slug === 'infrastructure' ? 'housing' : d.slug;
+    const cur = merged.get(slug);
+    if (cur) cur.indicators += d.indicators;
+    else merged.set(slug, { slug, label: slug === 'housing' ? domainLabel('housing_infrastructure') : d.label, indicators: d.indicators });
+  }
+  return Array.from(merged.values()).sort((a, b) => b.indicators - a.indicators || a.label.localeCompare(b.label));
+}
 
 /** The /analyze page for a canonical domain, or null when that domain has no analyze page. */
 export function analyzeHrefForDomain(slug: string): string | null {
