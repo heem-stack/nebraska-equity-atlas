@@ -308,7 +308,10 @@ describe('LegislationClient render', () => {
     expect(hrefs.some((h) => (h ?? '').includes('/analyze?domain='))).toBe(false);
     await act(async () => click(chip(container, 'Infrastructure')));
     expect(container.textContent).toContain('Housing & Infrastructure');
-    expect(container.textContent).not.toContain('Workforce Development');
+    // only the equity-score cards, not the Domain filter chips (which list every domain, Workforce Development included)
+    const scoreCards = (container.textContent ?? '').split('Equity Disparity Impact')[1] ?? '';
+    expect(scoreCards).toContain('Housing & Infrastructure');
+    expect(scoreCards).not.toContain('Workforce Development');
   });
 
   test('race basis note appears under the equity scores (registry-backed)', async () => {

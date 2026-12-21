@@ -45,7 +45,7 @@ describe('Downloads indicator table paging', () => {
     await mount();
     expect(bodyRows()).toBeGreaterThan(0);
     expect(bodyRows()).toBeLessThanOrEqual(CATALOG_PAGE_SIZE);
-    expect(status()).toMatch(/Showing 1–\d+ of [\d,]+ listed series \(page 1 of \d+\)/);
+    expect(status()).toMatch(/Showing 1–\d+ of [\d,]+ listed indicators \([\d,]+ series; page 1 of \d+\)/);
   });
 
   test('next page shows other rows; previous returns', async () => {

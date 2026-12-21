@@ -1,0 +1,75 @@
+/**
+ * RES-1: /results?geo=3137000&geoType=place rendered the raw FIPS "3137000" in the h1, breadcrumb and the
+ * server-rendered <title>. resolveGeoName had no branch for a 7-digit Nebraska place FIPS (the id the data layer
+ * uses; public/data/geo_place_bridge.json is the authority). Worse, 97 of the 593 place FIPS start with five digits
+ * that happen to be a county FIPS (3100380 = Agnew starts 31003 = Antelope County), so the IPUMS-truncation branch
+ * would have named them as a county.
+ */
+import fs from 'fs';
+import path from 'path';
+
+jest.mock('@/components/results-client', () => ({ __esModule: true, default: () => null }));
+
+import { resolveGeoName } from '@/lib/geo-name';
+import { generateMetadata } from '../app/results/page';
+
+interface BridgeRow { place_fips: string; name: string; city_id: string; crosswalk_id: string; in_crosswalk: boolean }
+const bridge: BridgeRow[] = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'geo_place_bridge.json'), 'utf8').replace(/^\uFEFF/, ''),
+);
+
+describe('resolveGeoName: Nebraska place FIPS', () => {
+  test('3137000 with geoType=place is Omaha', () => {
+    expect(resolveGeoName('3137000', 'place')).toBe('Omaha, Nebraska');
+  });
+
+  test('also resolves with no geoType, geoType=city, and geoType=cdp', () => {
+    expect(resolveGeoName('3137000')).toBe('Omaha, Nebraska');
+    expect(resolveGeoName('3137000', 'city')).toBe('Omaha, Nebraska');
+    expect(resolveGeoName('3137000', 'cdp')).toBe('Omaha, Nebraska');
+  });
+
+  test('matches the in-app city_omaha / City:Omaha forms exactly (one name per place)', () => {
+    expect(resolveGeoName('3137000', 'place')).toBe(resolveGeoName('city_omaha', 'place'));
+    expect(resolveGeoName('3137000', 'place')).toBe(resolveGeoName('City:Omaha', 'place'));
+  });
+
+  test('every place in geo_place_bridge.json resolves to "<name>, Nebraska" (no raw FIPS left)', () => {
+    expect(bridge.length).toBeGreaterThan(500);
+    const wrong = bridge
+      .filter((b) => resolveGeoName(b.place_fips, 'place') !== `${b.name}, Nebraska`)
+      .map((b) => `${b.place_fips} -> ${resolveGeoName(b.place_fips, 'place')} (want ${b.name}, Nebraska)`);
+    expect(wrong).toEqual([]);
+  });
+
+  test('place FIPS whose first five digits are a county FIPS are not renamed as that county', () => {
+    // Agnew 3100380 starts 31003 (Antelope County)
+    expect(resolveGeoName('3100380', 'place')).toBe('Agnew, Nebraska');
+    expect(resolveGeoName('3100380')).toBe('Agnew, Nebraska');
+    const collide = bridge.filter((b) => /^31(0[0-9][13579]|1[0-7][13579]|18[135])$/.test(b.place_fips.slice(0, 5)));
+    expect(collide.length).toBeGreaterThan(50);
+    for (const b of collide) expect(resolveGeoName(b.place_fips, 'place')).not.toMatch(/County/);
+  });
+
+  test('an unknown 7-digit id is not given a made-up name', () => {
+    expect(resolveGeoName('3199999', 'place')).toBe('3199999');
+    expect(resolveGeoName('3199999')).toBe('3199999');
+  });
+
+  test('existing forms are unchanged', () => {
+    expect(resolveGeoName('31055')).toBe('Douglas County, Nebraska');
+    expect(resolveGeoName('68102')).toBe('ZIP Code 68102, Nebraska');
+    expect(resolveGeoName('31055000200', 'tract')).toMatch(/^Census Tract 2, Douglas County/);
+    expect(resolveGeoName('NE')).toBe('Nebraska (Statewide)');
+    expect(resolveGeoName('city_omaha')).toBe('Omaha, Nebraska');
+  });
+});
+
+describe('server-rendered <title> for a place-FIPS URL', () => {
+  test('generateMetadata names the place, not the raw FIPS', async () => {
+    const md = await generateMetadata({ searchParams: { geo: '3137000', geoType: 'place' } });
+    expect(md.title).toBe('Omaha, Nebraska Equity Data');
+    expect(String(md.description)).toContain('Omaha, Nebraska');
+    expect(String(md.title)).not.toContain('3137000');
+  });
+});

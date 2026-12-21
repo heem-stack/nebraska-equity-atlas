@@ -54,7 +54,7 @@ describe('contract-share ratio (proportions)', () => {
 describe('domains', () => {
   it('workforce resolves to the canonical slug and the site-wide label', () => {
     expect(canonicalDomain('workforce')).toBe('workforce_development');
-    expect(domainLabel('workforce_development')).toBe('Workforce');
+    expect(domainLabel('workforce_development')).toBe('Workforce Development');
     expect(canonicalDomain('justice')).toBe('criminal_justice');
   });
   it('every spending domain the page offers is a canonical domain (or the budget-only "other" bucket)', () => {
