@@ -1,0 +1,1615 @@
+{
+ "_doc": "Hand-reviewed decisions that win over the derived registry (build-registry.mjs merges these, marks the entry reviewed:true and clears its open `review` items). Each entry says WHY. Add `unit`/`per`/`signed`/`direction`/`label`/`definition`/`source` as needed; `measures` overrides one measure only.",
+ "indicators": {
+  "nea_health_chr_firearm_fatalities_rate": {
+   "unit": "rate_per_100k",
+   "why": "County Health Rankings: firearm deaths per 100,000 population (values 0-100 look like percents but are not)"
+  },
+  "nea_health_chr_homicide_rate": {
+   "unit": "rate_per_100k",
+   "why": "CHR homicides per 100,000 population"
+  },
+  "nea_health_chr_injury_death_rate": {
+   "unit": "rate_per_100k",
+   "why": "CHR injury deaths per 100,000 population"
+  },
+  "nea_health_chr_suicide_rate": {
+   "unit": "rate_per_100k",
+   "why": "CHR suicides per 100,000 population (age-adjusted)"
+  },
+  "nea_health_chr_ypll_rate": {
+   "unit": "rate_per_100k",
+   "why": "CHR years of potential life lost per 100,000 population (max 14,676 -> cannot be a percent)"
+  },
+  "nea_health_chr_preventable_hosp_rate": {
+   "unit": "rate",
+   "per": "per 100,000 Medicare enrollees",
+   "why": "CHR preventable hospital stays per 100,000 Medicare enrollees (max 5,632)"
+  },
+  "nea_health_chr_teen_birth_rate": {
+   "unit": "rate",
+   "per": "per 1,000 females ages 15-19",
+   "why": "CHR teen births per 1,000 females 15-19 (not a percent)"
+  },
+  "jail_rate": {
+   "unit": "rate_per_100k",
+   "why": "2026-12-21: values equal the BJS Prisoners rows of justice.jail, not Vera; justice's answer had named Vera as the source",
+   "source": "Bureau of Justice Statistics, Prisoners in 2023 statistical tables (Nebraska)",
+   "definition": "Legacy 2023 state values (Black 1,810.99, White 190.73, Latino 387.24 per 100,000) that equal justice.jail, which is sourced to BJS Prisoners in 2023 (state prison custody). Not a jail rate: the Vera Institute jail series is jail_rate_vera (Black 1,255.2, White 204.23)."
+  },
+  "jail_rate_vera": {
+   "unit": "rate_per_100k",
+   "why": "Vera jail incarceration rate per 100,000 residents"
+  },
+  "justice.jail": {
+   "unit": "rate_per_100k",
+   "why": "jail incarceration rate per 100,000 (state White 190.7) source supplied by owner relabelled 2026-12-21: rows are BJS Prisoners (prison) rates, not jail",
+   "source": "Bureau of Justice Statistics, Prisoners in 2023 statistical tables (Nebraska)",
+   "definition": "State prisoners per 100,000 residents of the same race, Nebraska 2023 (BJS Prisoners in 2023 statistical tables). These are people in state PRISON custody, not county jails; the id name 'jail' was a misnomer. For jails see jail_rate_vera (Vera Institute Incarceration Trends) and the ICPSR county jail series."
+  },
+  "juvenile_placement_rate_ojjdp": {
+   "unit": "rate_per_100k",
+   "why": "OJJDP juvenile placement rate per 100,000 youth (max 1,029) source supplied by owner",
+   "source": "Office of Juvenile Justice and Delinquency Prevention (OJJDP), juvenile placement rate per 100,000 youth"
+  },
+  "juvenile_placement_rate": {
+   "unit": "rate_per_100k",
+   "why": "alias of OJJDP juvenile placement rate per 100,000 youth source supplied by owner",
+   "source": "Office of Juvenile Justice and Delinquency Prevention (OJJDP), juvenile placement rate per 100,000 youth"
+  },
+  "justice.juvenile_placement_rate": {
+   "unit": "rate_per_100k",
+   "why": "alias of OJJDP juvenile placement rate per 100,000 youth source supplied by owner",
+   "source": "Office of Juvenile Justice and Delinquency Prevention (OJJDP), juvenile placement rate per 100,000 youth"
+  },
+  "justice.arrests": {
+   "unit": "count",
+   "comparableAcrossRaces": false,
+   "why": "raw NIBRS arrest counts (45-21,535) mislabeled measure 'proportion'"
+  },
+  "nea_sj_pit_homelessness_rate_per10k": {
+   "unit": "rate",
+   "per": "per 10,000 people",
+   "why": "HUD PIT homelessness rate per 10,000 source supplied by owner",
+   "source": "U.S. Department of Housing and Urban Development, Point-in-Time (PIT) homeless counts"
+  },
+  "nea_housing_homeless_pit": {
+   "measures": {
+    "homeless_rate_per_10k": {
+     "unit": "rate",
+     "per": "per 10,000 people"
+    }
+   },
+   "why": "per-10k rate measure (the id also carries counts and a ratio)"
+  },
+  "nea_housing_eviction_filings": {
+   "measures": {
+    "filing_rate_per_100_renter_hh": {
+     "unit": "percent_0_100",
+     "comparableAcrossRaces": true
+    }
+   },
+   "why": "filings per 100 renter households = percent of renter households"
+  },
+  "DEM002": {
+   "unit": "percent_change",
+   "signed": true,
+   "why": "population growth 2010-2020 in percent: signed and unbounded (a small group can more than double) suppressed F113: not credible",
+   "definition": "Under review: some values are not credible (Hispanic -82% to -86%; range -100 to 2600). Suppressed (data_quality_review) until re-derived."
+  },
+  "nea_economics_income_growth": {
+   "unit": "proportion",
+   "signed": true,
+   "why": "IPUMS earnings-growth rates are signed fractions (min -0.084) source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income growth\" indicator for Nebraska geographies"
+  },
+  "nea_income_growth_20230405": {
+   "unit": "proportion",
+   "signed": true,
+   "why": "same IPUMS earnings-growth fractions (alias of nea_economics_income_growth) source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income growth\" indicator for Nebraska geographies"
+  },
+  "nea_demographics_school_mobility_2024": {
+   "unit": "percent_0_100",
+   "why": "school mobility rate percent; one source row (1500) is an entry error removed by fix F42"
+  },
+  "nea_population_growth_20230523": {
+   "signed": true,
+   "measures": {
+    "dif_pop_comb": {
+     "unit": "count",
+     "signed": true,
+     "comparableAcrossRaces": false
+    },
+    "pdif_pop_comb": {
+     "unit": "proportion",
+     "signed": true
+    }
+   },
+   "why": "population change since the base year: signed headcount (dif_pop_comb) and signed fraction (pdif_pop_comb)"
+  },
+  "nea.income_growth_p20_2000_2022": {
+   "unit": "proportion",
+   "signed": true,
+   "why": "2000-2022 earnings growth at a percentile: signed fraction source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income growth at the 20th percentile, 2000–2022\" indicator for Nebraska geographies"
+  },
+  "nea.income_growth_p50_2000_2022": {
+   "unit": "proportion",
+   "signed": true,
+   "why": "2000-2022 earnings growth at a percentile: signed fraction source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income growth at the median, 2000–2022\" indicator for Nebraska geographies"
+  },
+  "nea.income_growth_p80_2000_2022": {
+   "unit": "proportion",
+   "signed": true,
+   "why": "2000-2022 earnings growth at a percentile: signed fraction source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income growth at the 80th percentile, 2000–2022\" indicator for Nebraska geographies"
+  },
+  "nea_economics_snap_takeup": {
+   "measures": {
+    "snap_takeup_ratio": {
+     "unit": "ratio",
+     "comparableAcrossRaces": false
+    }
+   },
+   "why": "snap_takeup_ratio is a ratio (0.75), not a share source supplied by owner",
+   "source": "U.S. Census Bureau, American Community Survey 5-Year Estimates (2024): SNAP receipt by race of householder (Table B22005) and poverty status by race (Table B17001); take-up ratio is derived (SNAP share divided by poverty share)"
+  },
+  "nea_housing_omaha_homeownership": {
+   "measures": {
+    "black_white_ratio": {
+     "unit": "ratio",
+     "comparableAcrossRaces": false
+    }
+   },
+   "why": "black_white_ratio is a ratio of two rates"
+  },
+  "nea_homeownership_20230207": {
+   "mixedUnitsOk": true,
+   "why": "IPUMS pHHOWN_ipums is a 0-1 proportion (housing_expanded) while geo_indicators_staging_housing carries the ACS rate in percent under measure '' -- different measures/files, no shared row"
+  },
+  "nea_economics_school_poverty": {
+   "unit": "proportion",
+   "measures": {},
+   "why": "all 16 tier x school-level measures are 0-1 proportions (verified over every row)"
+  },
+  "nea_school_poverty_20230103": {
+   "unit": "proportion",
+   "measures": {},
+   "why": "same 16 School Poverty measures: 0-1 proportions"
+  },
+  "justice.arrest_given_stop": {
+   "unit": "percent_0_100",
+   "direction": "lower_better",
+   "why": "Percent of traffic stops that ended in an arrest (row-level source: Lincoln Police Department, 'arrest given stop rate'; values 0.98-7.7 are percents, not disparity ratios; the row measure 'proportion' was a mislabel, renamed percent_of_stops by fix F84) source supplied by owner",
+   "source": "Lincoln Police Department, traffic stop arrest-given-stop rate by race"
+  },
+  "justice.search_rate": {
+   "unit": "percent_0_100",
+   "direction": "lower_better",
+   "why": "Stanford Open Policing Project: percent of traffic stops that ended in a search / an arrest (values 0.98-7.7 are percents, not disparity ratios; the row measure 'proportion' was a mislabel, renamed percent_of_stops by fix F84) source supplied by owner",
+   "source": "Stanford Open Policing Project, Nebraska traffic stop data (search rate by race)"
+  },
+  "arrest_given_stop": {
+   "unit": "percent_0_100",
+   "direction": "lower_better",
+   "why": "Stanford Open Policing Project: percent of traffic stops that ended in a search / an arrest (values 0.98-7.7 are percents, not disparity ratios; the row measure 'proportion' was a mislabel, renamed percent_of_stops by fix F84) source supplied by owner",
+   "source": "Stanford Open Policing Project, Nebraska traffic stop data"
+  },
+  "arrest_given_stop_jailed": {
+   "unit": "percent_0_100",
+   "direction": "lower_better",
+   "why": "Stanford Open Policing Project: percent of traffic stops that ended in a search / an arrest (values 0.98-7.7 are percents, not disparity ratios; the row measure 'proportion' was a mislabel, renamed percent_of_stops by fix F84) source supplied by owner",
+   "source": "Stanford Open Policing Project, Nebraska traffic stop data"
+  },
+  "search_rate": {
+   "unit": "percent_0_100",
+   "direction": "lower_better",
+   "why": "Stanford Open Policing Project: percent of traffic stops that ended in a search / an arrest (values 0.98-7.7 are percents, not disparity ratios; the row measure 'proportion' was a mislabel, renamed percent_of_stops by fix F84) source supplied by owner",
+   "source": "Stanford Open Policing Project, Nebraska traffic stop data"
+  },
+  "economics.eeo1_share_all_employees": {
+   "label": "Share of employees by race (EEO-1, all employees)",
+   "comparableAcrossRaces": false,
+   "composition": true,
+   "why": "each race's share of a total (14.3% = 100/7 under parity of count), not a rate: a Black/NHPI ratio of shares measures population size",
+   "domain": "economics"
+  },
+  "economics.eeo1_share_executives": {
+   "label": "Share of executives by race (EEO-1)",
+   "comparableAcrossRaces": false,
+   "composition": true,
+   "why": "each race's share of a total (14.3% = 100/7 under parity of count), not a rate: a Black/NHPI ratio of shares measures population size",
+   "domain": "economics"
+  },
+  "education.ipeds_bachelors_share": {
+   "label": "Share of bachelor's degrees by race (IPEDS)",
+   "comparableAcrossRaces": false,
+   "composition": true,
+   "why": "each race's share of a total (14.3% = 100/7 under parity of count), not a rate: a Black/NHPI ratio of shares measures population size",
+   "domain": "education"
+  },
+  "acs5_b25047_lacking_plumbing_pct": {
+   "direction": "lower_better",
+   "why": "clearly adverse condition (lacking facilities / no computer / poverty among SNAP households / very long commute)"
+  },
+  "acs5_b25051_lacking_kitchen_pct": {
+   "direction": "lower_better",
+   "why": "clearly adverse condition (lacking facilities / no computer / poverty among SNAP households / very long commute)"
+  },
+  "acs5_b25040_heat_no_fuel_pct": {
+   "direction": "lower_better",
+   "why": "clearly adverse condition (lacking facilities / no computer / poverty among SNAP households / very long commute)"
+  },
+  "acs5_b28003_households_no_computer_pct": {
+   "direction": "lower_better",
+   "why": "clearly adverse condition (lacking facilities / no computer / poverty among SNAP households / very long commute)"
+  },
+  "acs5_b28009_persons_no_computer_pct": {
+   "direction": "lower_better",
+   "why": "clearly adverse condition (lacking facilities / no computer / poverty among SNAP households / very long commute)"
+  },
+  "acs5_b08303_commute_60plus_min_pct": {
+   "direction": "lower_better",
+   "why": "clearly adverse condition (lacking facilities / no computer / poverty among SNAP households / very long commute)"
+  },
+  "acs5_b08303_commute_45plus_min_pct": {
+   "direction": "lower_better",
+   "why": "clearly adverse condition (lacking facilities / no computer / poverty among SNAP households / very long commute)"
+  },
+  "acs5_b27002_private_coverage_pct": {
+   "direction": "higher_better",
+   "why": "coverage / enrollment: higher is the favorable outcome"
+  },
+  "acs5_b14007_enrolled_rate": {
+   "direction": "higher_better",
+   "why": "coverage / enrollment: higher is the favorable outcome"
+  },
+  "nea_economics_income_inequality": {
+   "measureType": "index",
+   "comparableAcrossRaces": false,
+   "why": "income-inequality measures (Gini / percentile ratios) are indices: a ratio between race groups is not a disparity source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income inequality\" indicator for Nebraska geographies"
+  },
+  "nea_income_inequality_20221118": {
+   "measureType": "index",
+   "comparableAcrossRaces": false,
+   "why": "income-inequality measures (Gini / percentile ratios) are indices: a ratio between race groups is not a disparity source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income inequality\" indicator for Nebraska geographies"
+  },
+  "nea_economics_racial_equity_in_income": {
+   "measureType": "gap",
+   "comparableAcrossRaces": false,
+   "why": "\"racial equity in income\" is already a gap/equity measure between groups: never compared again source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Racial equity in income\" indicator for Nebraska geographies"
+  },
+  "nea_racial_equity_in_income_20230418": {
+   "measureType": "gap",
+   "comparableAcrossRaces": false,
+   "why": "\"racial equity in income\" is already a gap/equity measure between groups: never compared again source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Racial equity in income\" indicator for Nebraska geographies"
+  },
+  "nea_job_and_wage_growth_20230316": {
+   "measureType": "gap",
+   "comparableAcrossRaces": false,
+   "why": "signed growth fractions: ratios of growth rates are meaningless source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Job and wage growth\" indicator for Nebraska geographies"
+  },
+  "nea_eliminate_rent_burden_20221027": {
+   "measureType": "total",
+   "comparableAcrossRaces": false,
+   "why": "dollar amount needed to eliminate rent burden: a total that tracks group size"
+  },
+  "heart_disease": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "health.heart_disease": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "stroke": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "health.stroke": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "suicide": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "health.suicide": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "homicide": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "health.homicide": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "unintentional_injury": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "health.unintentional_injury": {
+   "unit": "rate_per_100k",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+  },
+  "infant_mortality": {
+   "unit": "rate",
+   "per": "per 1,000 live births",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "infant deaths per 1,000 live births (values 2.1-12.8; denominator 82,692 births); stored as rate_per_100k by inference, which would display 5.2 per 100k (1,000x wrong)"
+  },
+  "health.infant_mortality": {
+   "unit": "rate",
+   "per": "per 1,000 live births",
+   "direction": "lower_better",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "why": "infant deaths per 1,000 live births (values 2.1-12.8; denominator 82,692 births); stored as rate_per_100k by inference, which would display 5.2 per 100k (1,000x wrong)"
+  },
+  "nea_health_chr_screened": {
+   "unit": "percent_0_100",
+   "measureType": "share",
+   "comparableAcrossRaces": true,
+   "why": "CHR 2025 county estimate of percent screened / vaccinated (values 35-64, label says %); inferred as count"
+  },
+  "nea_health_chr_vaccinated": {
+   "unit": "percent_0_100",
+   "measureType": "share",
+   "comparableAcrossRaces": true,
+   "why": "CHR 2025 county estimate of percent screened / vaccinated (values 35-64, label says %); inferred as count"
+  },
+  "DEM003": {
+   "unit": "years",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral",
+   "why": "Median age by race (Census ACS B01002A-I): verified 399/399 county x race cells for 2023 within 1 year of the API; stored as percent_0_100 by inference. Age has no better/worse end so it is descriptive, never ranked. source supplied by owner",
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates, table B01002 (median age, race and Hispanic-origin iterations A-I), 2011-2024"
+  },
+  "nea_median_age_20221117": {
+   "unit": "years",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral",
+   "why": "median age in years (values 14-44), not a percent; no better/worse end"
+  },
+  "nea_health_chr_life_expectancy": {
+   "unit": "years",
+   "measureType": "mean",
+   "comparableAcrossRaces": true,
+   "direction": "higher_better",
+   "why": "CHR life expectancy in years (values 70.8-82.2), not a percent"
+  },
+  "WF004": {
+   "unit": "usd",
+   "measureType": "median",
+   "comparableAcrossRaces": true,
+   "direction": "higher_better",
+   "why": "median full-time earnings in dollars (0-250,001 top-coded), not a count; ACS B20017 median earnings by race source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Median Earnings (Full-Time Workers)"
+  },
+  "nea_unemployment_20230110": {
+   "unit": "proportion",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "measures": {
+    "nUNEMP_ipums": {
+     "unit": "count"
+    }
+   },
+   "why": "IPUMS-based unemployment: pUNEMP is the rate (proportion, 0.5%-22.7%), nUNEMP is the headcount of unemployed; base unit follows the headline rate measure the label names source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Unemployment rate\" indicator for Nebraska geographies"
+  },
+  "nea_employment_20220725": {
+   "unit": "proportion",
+   "measureType": "rate",
+   "comparableAcrossRaces": true,
+   "measures": {
+    "nEMP_ipums__emp_meas01_1": {
+     "unit": "count"
+    },
+    "nEMP_ipums__emp_meas01_2": {
+     "unit": "count"
+    },
+    "nEMP_ipums__emp_meas01_3": {
+     "unit": "count"
+    },
+    "nEMP_ipums__emp_meas01_4": {
+     "unit": "count"
+    }
+   },
+   "why": "IPUMS-based employment: pEMP measures are proportions, nEMP measures are headcounts; base unit follows the headline rate measure the label names source supplied by owner",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Employment rate\" indicator for Nebraska geographies"
+  },
+  "acs5_2023_b25002_vacancy_rate": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "acs5_2023_b25003_renter_rate": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "acs5_2023_b25024_units_in_structure": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "acs5_b01002_median_age": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "acs5_b25064_median_gross_rent": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "brfss_pooled.14_activitylimitation_days_hrqol4_all_adults_skip_0_days": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.14_mentally_unhealthy_days_frequent_mental_distress_hrqol4": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.14_physically_unhealthy_days_hrqol4": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.blind_or_serious_difficulty_seeing": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.could_not_pay_bills_sdh_module": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.could_not_see_a_doctor_because_of_cost_12_months": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.current_cigarette_smoker": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.deaf_or_serious_difficulty_hearing": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.dissatisfied_or_very_dissatisfied_with_life": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.ever_told_depressive_disorder": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.ever_told_high_blood_pressure": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.fair_or_poor_general_health_hrqol4": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.feels_socially_isolatedlonely_usually_or_always": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.insufficient_sleep_7_hours": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.lack_of_reliable_transportation_sdh_module": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.no_dental_visit_within_the_past_year": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.no_health_insurance_adults_1864": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.no_leisuretime_physical_activity": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.rarely_or_never_gets_emotional_support": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.received_food_stampssnap_past_12_months": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.serious_difficulty_concentratingrememberingdeciding": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss_pooled.serious_difficulty_walking_or_climbing_stairs": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.14_days_mental_health_not_good_past_30": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.14_days_physical_health_not_good_past_30": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.binge_drinking_past_30_days": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.blind_or_serious_difficulty_seeing": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.could_not_see_a_doctor_because_of_cost_past_12_months": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.current_cigarette_smoker": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.deaf_or_serious_difficulty_hearing": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.did_not_graduate_high_school": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.ever_told_arthritis": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.ever_told_copdemphysemachronic_bronchitis": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.ever_told_depressive_disorder": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.ever_told_high_blood_pressure": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.ever_told_high_cholesterol": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.ever_told_kidney_disease": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.fair_or_poor_general_health": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.heavy_drinking": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.no_health_insurance_adults_1864": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.no_leisuretime_physical_activity_past_30_days": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.no_routine_checkup_within_the_past_year": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.out_of_work": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.overweight_or_obese_bmi_25": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "brfss.unable_to_work": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_alcohol_consumption": {
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "cdc_brfss_all_teeth_removed": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_arthritis": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_binge_drinking": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_cardiovascular": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_copd": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_dental_visit": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_depression": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_disability": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_flu_vaccine": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_health_care_cost": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_health_care_coverage": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_hearing": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_heavy_drinking": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_high_cholesterol": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_hiv_test": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_hypertension": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_internet": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_kidney_disease": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_mammogram": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_pap_test": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_physical_inactivity": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_pneumonia_vaccination": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_seatbelt_use": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_teeth_removed": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_under_65_coverage": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "cdc_brfss_veteran_status": {
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "cdc_brfss_vision": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "civic.elected_officials": {
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "civic.representation": {
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "coi30_health_environment_rank_zcta": {
+   "why": "rule D08: COI percentile ranks are ranks (0-100), not rates: a rank difference between race groups is not a rate gap, never compared",
+   "direction": "neutral",
+   "unit": "percentile",
+   "measureType": "index",
+   "comparableAcrossRaces": false
+  },
+  "coi30_health_socioeconomic_rank_zcta": {
+   "why": "rule D08: COI percentile ranks are ranks (0-100), not rates: a rank difference between race groups is not a rate gap, never compared",
+   "direction": "neutral",
+   "unit": "percentile",
+   "measureType": "index",
+   "comparableAcrossRaces": false
+  },
+  "DEM004": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap suppressed F113: not credible",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral",
+   "definition": "Under review: values are about 0.50 for every race group (Douglas County White 0.506, Hispanic 0.488, Asian 0.512), so they do not behave like a foreign-born rate. Suppressed (data_quality_review) until re-derived."
+  },
+  "demographics.nativity_foreign_born_share": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "demographics.pep_pct_65plus_by_race": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "demographics.pep_pct_under18_by_race": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "economics.acs_ne_housing_pre1940_share_2023": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "economics.occupational_representation": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "education.school_discipline_rate_race": {
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "gifted_talented": {
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction source supplied by owner",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral",
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)"
+  },
+  "harassment_reported_race": {
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse source supplied by owner",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true,
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2021-22 school-level data (Nebraska schools)"
+  },
+  "health.any_alcohol_30d": {
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction source supplied by owner",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral",
+   "source": "CDC Behavioral Risk Factor Surveillance System (BRFSS) prevalence data, Nebraska by race/ethnicity: adults who had at least one alcoholic drink in the past 30 days (data.cdc.gov dttw-5yxu, variable DRNKANY5)"
+  },
+  "health.binge_drinking": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "health.depression_diagnosis": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "health.hypertension": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "health.no_dental_visit": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "health.no_flu_vaccination": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "health.no_routine_checkup": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "health.poor_mental_health": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "health.uninsured_rate": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "INF003": {
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better relabelled: values are B28009 computer ownership (data-gap-housing-edu) source supplied by owner",
+   "direction": "higher_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true,
+   "definition": "Share of households with a computer (ACS table B28009, by race of householder). The earlier label 'With Internet subscription' was wrong: the value is computer ownership (Douglas County White 407,443 / 419,306 = 0.9717; households with an internet subscription would be 0.9376).",
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B28009 (presence of a computer and type of internet subscription in household, by race of householder)"
+  },
+  "INF006": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral"
+  },
+  "nea_displacement_risk_elevated_20250606": {
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_displacement_risk_high_20250606": {
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_cardiovascular_disease__ever_told_you_had_a_heart": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_cardiovascular_disease__ever_told_you_had_angina_or": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_cardiovascular_disease__respondents_that_have_ever_reported_having": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_disability_status__are_you_blind_or_do_you": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_disability_status__do_you_have_difficulty_doing_errands": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_disability_status__do_you_have_difficulty_dressing_or": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_disability_status__do_you_have_serious_difficulty_concentrating": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_health_brfss_disability_status__do_you_have_serious_difficulty_walking": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_test": {
+   "why": "rule D01: stray test indicator (id nea_test): hidden, not a published measure",
+   "hidden": true
+  },
+  "nea.joblessness_rate": {
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse source supplied by owner",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true,
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Joblessness rate\" indicator for Nebraska geographies"
+  },
+  "no_leisure_physical_activity": {
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "poor_mental_health": {
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "poor_sleep_prevalence": {
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "restraint_seclusion": {
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "school_arrest": {
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "SS003": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules source supplied by owner",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true,
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates, tables B22005A-I (receipt of food stamps/SNAP in the past 12 months by race of householder): households receiving SNAP / total households (2015-2024)"
+  },
+  "SS005": {
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap source supplied by owner",
+   "measureType": "descriptive",
+   "comparableAcrossRaces": false,
+   "direction": "neutral",
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates, tables B25003A-I (tenure by race of householder): renter-occupied housing units / occupied housing units (2015-2024)"
+  },
+  "uninsured_rate": {
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "direction": "lower_better",
+   "measureType": "share",
+   "comparableAcrossRaces": true
+  },
+  "nea_edu_crdc_retention_pct": {
+   "definition": "Students retained in grade as a share of enrolled students of the same race. Schools that offered the grade and reported no retention (CRDC codes the count questions -9, skipped) count as zero retained and stay in the denominator. Documented by OCR's skip-code definition and reconciled with OCR's calculated totals and the 2011-12 collection; no published OCR state-level retention rate was found for an external comparison, so the rule is documented, not externally matched. Not comparable with versions published before 2026-12-21. Source: ED Civil Rights Data Collection school-level files; counts are students in schools located in the unit (NCES CCD school directory).",
+   "why": "Coordinator-approved correction (housing-edu, 2026-12-21). State Black/White registered -> corrected: 2018 3.05/1.73 -> 1.59/0.72; 2021 2.98/1.55 -> 1.87/0.80; 2022 3.28/1.29 -> 1.89/0.59. Evidence: housing_crdc_extension_approach.md in the session notes; justice rebuilt the same numbers independently."
+  },
+  "nea_edu_crdc_retention_count": {
+   "definition": "Students retained in grade, by race. Schools that offered the grade and reported no retention (CRDC codes the count questions -9, skipped) count as zero retained and stay in the denominator. Documented by OCR's skip-code definition and reconciled with OCR's calculated totals and the 2011-12 collection; no published OCR state-level retention rate was found for an external comparison, so the rule is documented, not externally matched. Not comparable with versions published before 2026-12-21. Source: ED Civil Rights Data Collection school-level files; counts are students in schools located in the unit (NCES CCD school directory).",
+   "why": "Coordinator-approved correction (housing-edu, 2026-12-21). State Black/White registered -> corrected: 2018 3.05/1.73 -> 1.59/0.72; 2021 2.98/1.55 -> 1.87/0.80; 2022 3.28/1.29 -> 1.89/0.59. Evidence: housing_crdc_extension_approach.md in the session notes; justice rebuilt the same numbers independently."
+  },
+  "nea_health_chr_household_income": {
+   "domain": "economics",
+   "label": "Median household income (County Health Rankings)",
+   "why": "County Health Rankings median household income is an economic measure shown under Health at Douglas and its label collided with the ACS series; relabelled with its source and moved to economics."
+  },
+  "acs_mhi_zcta": {
+   "supersededBy": "acs_mhi_allrace_zcta",
+   "why": "supersession-pair 2026-12-21: all 605 cells of acs_mhi_zcta are in acs_mhi_allrace_zcta with identical values (0.01 tolerance); 0 cells only in the old id"
+  },
+  "bachelors_degree_rate": {
+   "supersededBy": "acs5_c15002_bachelors_or_higher_rate",
+   "why": "supersession-pair 2026-12-21: all 548 cells of bachelors_degree_rate are in acs5_c15002_bachelors_or_higher_rate with identical values; 0 only in the old id"
+  },
+  "acs1spp_s0201_homeownership_rate": {
+   "supersededBy": "acs1_b25003_homeownership_rate",
+   "why": "supersession-pair 2026-12-21: all 93 state/county cells of the S0201 profile id are in the B25003 id (agree within 0.6 point: the profile table rounds differently); 0 only in the profile id; the B25003 id also carries place cells"
+  },
+  "acs1spp_s0201_bachelors_or_higher_rate": {
+   "supersededBy": "acs1_c15002_bachelors_or_higher_rate",
+   "why": "supersession-pair 2026-12-21: all 93 state/county cells of the S0201 profile id are in the C15002 id (agree within 0.6 point); 0 only in the profile id; the C15002 id also carries place cells"
+  },
+  "nea_economics_quarterly_employment_qwi": {
+   "supersededBy": "qwi_employment_count_2024",
+   "why": "supersession-pair 2026-12-21: all 263 cells of this id match qwi_employment_count_2024 (Employment count by race (QWI)) within 1 job; that id carries 693 county cells; same QWI quantity (average employment by race, 2024)"
+  },
+  "nea_automation_risk_20230705": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Automation risk\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_business_ownership_20230111": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Business ownership rate\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_commmute_time_20221117": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Average commute time\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_disconnected_youth_20230120": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Disconnected youth rate\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_future_ready_jobs_20230814": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Future-ready jobs\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_neighborhood_poverty_20230105": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Neighborhood poverty\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_occupation_segregation_20220718": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Occupational segregation\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_wages_15hr_20221122": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Wages: $15/hr\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_wages_median_20221021": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Median wages\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_workforce_20220729": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Workforce age distribution\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea_working_poor_20221207": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Working poor\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.business_ownership_per_100lf": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Business ownership per 100 labor force members\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.business_revenue_per_firm": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Average revenue per firm\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.employment_population_ratio": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Employment-to-population ratio\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.future_ready_jobs_pct": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Workers in future-ready jobs\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.gdp_racial_equity_gap_usd": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Racial equity GDP gap\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.household_income_p20": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Household income at the 20th percentile\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.household_income_p95": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Household income at the 95th percentile\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.labor_force_participation_rate": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Labor force participation rate\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.median_hourly_wages_25_64": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Median hourly wage, ages 25–64\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.neighborhood_poverty_exposure": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Residents in high-poverty neighborhoods\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.occupational_employment_share": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Share of employment by occupation group\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.poverty_200pct": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Population below 200% of the poverty level\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.poverty_children_5to17": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Poverty rate, children ages 5–17\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.poverty_children_lt5": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Poverty rate, children under 5\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.poverty_deep_150pct": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Population below 150% of the poverty level\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.poverty_seniors": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Poverty rate, ages 65 and older\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.poverty_working_age": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Poverty rate, ages 18–64\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.poverty_young_adults": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Poverty rate, young adults\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.workers_earning_above_15hr": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Workers earning more than $15 an hour\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.working_poor_rate": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Working poor rate\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "nea.working_poor_rate_150pct": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Working poor rate (below 150% of the poverty level)\" indicator for Nebraska geographies",
+   "why": "source supplied by owner"
+  },
+  "WF005": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Poverty rate",
+   "why": "source supplied by owner"
+  },
+  "WF006": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Occupation segregation index",
+   "why": "source supplied by owner"
+  },
+  "WF007": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Blue-Collar occupation concentration",
+   "why": "source supplied by owner"
+  },
+  "WF008": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Wage Gap (Relative to White Median)",
+   "why": "source supplied by owner"
+  },
+  "SS002": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Child poverty rate",
+   "why": "source supplied by owner"
+  },
+  "WF001": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S2301 (unemployment rate)",
+   "why": "source supplied by owner"
+  },
+  "WF002": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S2301 (employment-population ratio)",
+   "why": "source supplied by owner"
+  },
+  "WF003": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S2301 (labor force participation)",
+   "why": "source supplied by owner"
+  },
+  "SS001": {
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S1701 (poverty rate)",
+   "why": "source supplied by owner"
+  },
+  "per_capita_income": {
+   "source": "U.S. Census Bureau, American Community Survey 5-Year Estimates (2022), Table B19301 (per capita income) race iterations B-I",
+   "why": "source supplied by owner"
+  },
+  "SS006": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates, tables B18101A-I (age by disability status by race): population with a disability / total civilian noninstitutionalized population (2015-2024)",
+   "why": "source supplied by owner"
+  },
+  "fair_poor_health": {
+   "source": "CDC Behavioral Risk Factor Surveillance System (BRFSS) prevalence data, Nebraska by race/ethnicity: fair or poor health status (data.cdc.gov dttw-5yxu, variable RFHLTH)",
+   "why": "source supplied by owner"
+  },
+  "obesity_prevalence": {
+   "source": "CDC Behavioral Risk Factor Surveillance System (BRFSS) prevalence data, Nebraska by race/ethnicity: adults with BMI 30 or higher (data.cdc.gov dttw-5yxu, calculated variable BMI5CAT)",
+   "why": "source supplied by owner"
+  },
+  "stop_count": {
+   "source": "Stanford Open Policing Project, Nebraska traffic stop data",
+   "why": "source supplied by owner"
+  },
+  "nea_voter_turnout_cps": {
+   "source": "U.S. Census Bureau, Current Population Survey, Voting and Registration Supplement (November of election years)",
+   "why": "source supplied by owner"
+  },
+  "civic.voter_turnout_rate": {
+   "source": "U.S. Census Bureau, Current Population Survey, Voting and Registration Supplement (November of election years)",
+   "why": "source supplied by owner supersession (value comparison 2026-12-21): same CPS voter-turnout concept; White 2024 0.723 = 72.32 percent; Black 2024 unsupported (flagged F118); the keeper carries 2008-2024 for all groups",
+   "supersededBy": "nea_civ_cps_voter_turnout_pct"
+  },
+  "civic.voter_registration_rate": {
+   "source": "U.S. Census Bureau, Current Population Survey, Voting and Registration Supplement (November of election years)",
+   "why": "source supplied by owner supersession (value comparison 2026-12-21): same CPS voter-registration concept; White 2024 0.785 = 78.53 percent; Black 2024 unsupported (flagged F118); the keeper carries 2008-2024",
+   "supersededBy": "nea_civ_cps_voter_registered_pct"
+  },
+  "nea_sj_pit_homelessness_count": {
+   "source": "U.S. Department of Housing and Urban Development, Point-in-Time (PIT) homeless counts",
+   "why": "source supplied by owner"
+  },
+  "nea_sj_alice_pct_below_threshold": {
+   "source": "United For ALICE, ALICE Research (Nebraska 2024, ALICE households by race and ethnicity)",
+   "why": "source supplied by owner"
+  },
+  "acs5_b05003_foreign_born_rate": {
+   "supersededBy": "nea_civ_foreign_born_share_pct",
+   "why": "supersession-pair: 0 old-only cells; all 61,790 valued cells of the old id exist in the keeper and agree within 0.06 (keeper has 68,314)"
+  },
+  "acs5_b05003_noncitizen_rate": {
+   "supersededBy": "nea_civ_noncitizen_share_pct",
+   "why": "supersession-pair: 0 old-only cells; all 58,407 valued cells of the old id exist in the keeper and agree within 0.06 (keeper has 65,423)"
+  },
+  "cost_barrier_care": {
+   "definition": "Adults who could not see a doctor because of cost. Under review: the values in the r1 health file are not comparable with BRFSS and are hidden (suppressed, data_quality_review) until re-pulled.",
+   "why": "F108: r1 values outside a plausible BRFSS band; flagged data_quality_review"
+  },
+  "current_smoking": {
+   "definition": "Current smoking. Under review: the values in the r1 health file are not comparable with BRFSS and are hidden (suppressed, data_quality_review) until re-pulled.",
+   "why": "F108: r1 values outside a plausible BRFSS band; flagged data_quality_review"
+  },
+  "no_personal_doctor": {
+   "definition": "No personal doctor. Under review: the values in the r1 health file are not comparable with BRFSS and are hidden (suppressed, data_quality_review) until re-pulled.",
+   "why": "F108: r1 values outside a plausible BRFSS band; flagged data_quality_review"
+  },
+  "no_physical_activity": {
+   "definition": "No physical activity. Under review: the values in the r1 health file are not comparable with BRFSS and are hidden (suppressed, data_quality_review) until re-pulled.",
+   "why": "F108: r1 values outside a plausible BRFSS band; flagged data_quality_review"
+  },
+  "education.oss_suspension": {
+   "definition": "Share of enrolled students of the same race who are students WITHOUT disabilities with exactly ONE out-of-school suspension (CRDC SCH_DISCWODIS_SINGOOS). It is not the share of all students with an out-of-school suspension: students with disabilities and students suspended more than once are not counted.",
+   "why": "relabelled: CRDC definition is students without disabilities, single OOS (data-gap-housing-edu) source supplied by owner",
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)"
+  },
+  "oos_suspension_1": {
+   "definition": "Share of enrolled students of the same race who are students WITHOUT disabilities with exactly ONE out-of-school suspension (CRDC SCH_DISCWODIS_SINGOOS). It is not the share of all students with an out-of-school suspension: students with disabilities and students suspended more than once are not counted.",
+   "why": "relabelled: CRDC definition is students without disabilities, single OOS (data-gap-housing-edu)"
+  },
+  "algebra1_enrollment": {
+   "definition": "Algebra I enrollment in grades 7-8 only (CRDC SCH_ALGENR_G0708) as a share of all enrolled students of the race; Algebra I taken in grades 9-12 is not included, so it understates Algebra I access.",
+   "why": "caveat: grades 7-8 only (data-gap-housing-edu) source supplied by owner",
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)"
+  },
+  "algebra2_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "ap_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "biology_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "calculus_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "chemistry_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "computer_science_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "dual_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "geometry_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "physics_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "advanced_math_enrollment": {
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2021-22 school-level data (Nebraska schools)",
+   "why": "source supplied by owner"
+  },
+  "DEM001": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2019-2023), table B03002 (Hispanic or Latino origin by race)",
+   "why": "source supplied by owner"
+  },
+  "bachelors_plus_rate": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B15003 (educational attainment, population 25 years and over), ZIP code tabulation areas",
+   "why": "source supplied by owner"
+  },
+  "racial_composition": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 race and Hispanic-origin iterations (B01001B, B01001I), ZIP code tabulation areas",
+   "why": "source supplied by owner"
+  },
+  "population_white": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 iteration A (White alone), census tracts",
+   "why": "source supplied by owner"
+  },
+  "population_black": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 iteration B (Black alone), census tracts",
+   "why": "source supplied by owner supersession-pair (abs 0.6): all 548 tract cells of the old id exist in the keeper and agree (oldOnly 0); old values equal ACS 2022 B01001 race iterations (verified in all 553 tracts)",
+   "supersededBy": "acs5_b01001_population"
+  },
+  "population_aian": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 iteration C (American Indian and Alaska Native alone), census tracts",
+   "why": "source supplied by owner supersession-pair (abs 0.6): all 548 tract cells of the old id exist in the keeper and agree (oldOnly 0); old values equal ACS 2022 B01001 race iterations (verified in all 553 tracts)",
+   "supersededBy": "acs5_b01001_population"
+  },
+  "population_asian": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 iteration D (Asian alone), census tracts",
+   "why": "source supplied by owner supersession-pair (abs 0.6): all 548 tract cells of the old id exist in the keeper and agree (oldOnly 0); old values equal ACS 2022 B01001 race iterations (verified in all 553 tracts)",
+   "supersededBy": "acs5_b01001_population"
+  },
+  "population_nhpi": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 iteration E (Native Hawaiian and Pacific Islander alone), census tracts",
+   "why": "source supplied by owner supersession-pair (abs 0.6): all 548 tract cells of the old id exist in the keeper and agree (oldOnly 0); old values equal ACS 2022 B01001 race iterations (verified in all 553 tracts)",
+   "supersededBy": "acs5_b01001_population"
+  },
+  "population_multiracial": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 iteration G (Two or more races), census tracts",
+   "why": "source supplied by owner supersession-pair (abs 0.6): all 548 tract cells of the old id exist in the keeper and agree (oldOnly 0); old values equal ACS 2022 B01001 race iterations (verified in all 553 tracts)",
+   "supersededBy": "acs5_b01001_population"
+  },
+  "mortgage_denial_rate": {
+   "source": "Consumer Financial Protection Bureau, Home Mortgage Disclosure Act (HMDA) Data Browser, 2022 (Nebraska)",
+   "why": "source supplied by owner"
+  },
+  "population.nebraska_total_2023": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2019-2023), table B01003 (total population)",
+   "why": "source supplied by owner"
+  },
+  "population.race_share_2023": {
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2019-2023), tables B02001 (race alone) and B03003 (Hispanic or Latino origin)",
+   "why": "source supplied by owner"
+  },
+  "nea_edu_crdc_corporal_punishment_count": {
+   "definition": "Students receiving corporal punishment - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_corporal_punishment_pct": {
+   "definition": "Students receiving corporal punishment as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_law_enforcement_referral_count": {
+   "definition": "Students referred to law enforcement - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_law_enforcement_referral_pct": {
+   "definition": "Students referred to law enforcement as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_oos_multiple_count": {
+   "definition": "Students with multiple out-of-school suspensions - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_oos_multiple_pct": {
+   "definition": "Students with multiple out-of-school suspensions as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_oos_single_count": {
+   "definition": "Students with one out-of-school suspension - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_oos_single_pct": {
+   "definition": "Students with one out-of-school suspension as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_school_arrest_count": {
+   "definition": "Students arrested for a school-related incident - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded. 2023-24: about 20-23 schools reported arrests without race detail and are excluded, so the count is a lower bound.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "nea_edu_crdc_school_arrest_pct": {
+   "definition": "Students arrested for a school-related incident as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded. 2023-24: about 20-23 schools reported arrests without race detail and are excluded, so the count is a lower bound.",
+   "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  }
+ },
+ "filesGlob": {
+  "_doc": "id prefix -> glob of data files that carry the whole id family. build-registry unions the matching files in public/data into each id's `files` (producer manifests list only the first file of a family that is extended by additive files).",
+  "nea_edu_crdc_": "geo_indicators_education_crdc_discipline_*.json"
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "generatedAt": "reset",
+ "note": "ceiling per violation key; only ratchets down. Empty = strict. Do NOT --update-baseline while errors are present.",
+ "violations": {}
+}

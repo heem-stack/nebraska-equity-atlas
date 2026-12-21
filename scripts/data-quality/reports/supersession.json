@@ -1,0 +1,52 @@
+{
+ "acs_poverty_rate": {
+  "newId": "acs_poverty_rate_v2",
+  "oldCells": 21376,
+  "overlap": 7833,
+  "agree": 7833,
+  "oldOnly": 13543,
+  "newCells": 16446,
+  "samples": []
+ },
+ "acs_median_household_income": {
+  "newId": "acs_median_household_income_v2",
+  "oldCells": 9705,
+  "overlap": 9699,
+  "agree": 9699,
+  "oldOnly": 6,
+  "newCells": 19491,
+  "samples": []
+ },
+ "acs_homeownership_rate": {
+  "newId": "acs5_b25003_homeownership_rate",
+  "oldCells": 10909,
+  "overlap": 7250,
+  "agree": 7250,
+  "oldOnly": 3659,
+  "newCells": 15362,
+  "samples": []
+ },
+ "acs_bachelors_or_higher": {
+  "newId": "acs5_c15002_bachelors_or_higher_rate",
+  "oldCells": 20157,
+  "overlap": 8405,
+  "agree": 8405,
+  "oldOnly": 11752,
+  "newCells": 17471,
+  "samples": []
+ },
+ "acs_total_population": {
+  "newId": "acs5_b01001_population",
+  "oldCells": 41426,
+  "overlap": 41419,
+  "agree": 39258,
+  "oldOnly": 7,
+  "newCells": 61677,
+  "samples": [
+   "zcta:68005|2015|white old 20953 new 18707",
+   "zcta:68008|2015|white old 11937 new 11668",
+   "zcta:68010|2015|white old 699 new 681",
+   "zcta:68023|2015|white old 2186 new 2137"
+  ]
+ }
+}

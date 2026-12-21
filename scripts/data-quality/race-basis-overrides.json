@@ -1,0 +1,1289 @@
+{
+ "_doc": "Hand/evidence-based race_basis decisions; win over the rule classifier. verified:true = backed by Census API concept strings or the source parameter list.",
+ "ids": {
+  "acs5_b25008_population_owner_occupied_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25008"
+  },
+  "acs1_b25008_population_owner_occupied_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25008"
+  },
+  "acs5_b25008_population_renter_occupied_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25008"
+  },
+  "acs1_b25008_population_renter_occupied_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25008"
+  },
+  "acs5_b25008_population_in_households": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25008"
+  },
+  "acs1_b25008_population_in_households": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25008"
+  },
+  "acs5_c15010_stem_major_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs1_c15010_stem_major_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs5_c15010_business_major_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs1_c15010_business_major_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs5_c15010_education_major_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs1_c15010_education_major_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs5_c15010_bachelors_holders": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs1_c15010_bachelors_holders": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15010"
+  },
+  "acs5_b25003_homeownership_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25003"
+  },
+  "acs1_b25003_homeownership_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25003"
+  },
+  "acs5_b25003_renter_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25003"
+  },
+  "acs1_b25003_renter_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25003"
+  },
+  "acs5_b25003_households": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25003"
+  },
+  "acs1_b25003_households": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25003"
+  },
+  "acs5_b25014_overcrowded_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25014"
+  },
+  "acs1_b25014_overcrowded_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25014"
+  },
+  "acs5_b25140_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs1_b25140_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs5_b25140_severe_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs1_b25140_severe_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs5_b25140_renter_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs1_b25140_renter_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs5_b25140_renter_severe_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs1_b25140_renter_severe_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs5_b25140_owner_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs1_b25140_owner_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs5_b25140_owner_severe_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs1_b25140_owner_severe_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25140"
+  },
+  "acs5_b25032_single_family_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25032"
+  },
+  "acs1_b25032_single_family_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25032"
+  },
+  "acs5_b25032_multifamily_5plus_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25032"
+  },
+  "acs1_b25032_multifamily_5plus_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25032"
+  },
+  "acs5_b25032_mobile_home_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25032"
+  },
+  "acs1_b25032_mobile_home_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25032"
+  },
+  "acs5_b25010_avg_household_size": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25010"
+  },
+  "acs1_b25010_avg_household_size": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25010"
+  },
+  "acs5_b25077_median_home_value": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25077"
+  },
+  "acs1_b25077_median_home_value": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B25077"
+  },
+  "acs5_b25064_median_gross_rent": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25064"
+  },
+  "acs1_b25064_median_gross_rent": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25064"
+  },
+  "acs5_b25002_vacancy_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25002"
+  },
+  "acs1_b25002_vacancy_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25002"
+  },
+  "acs5_b25034_built_before_1980_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25034"
+  },
+  "acs1_b25034_built_before_1980_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25034"
+  },
+  "acs5_b25034_built_before_1960_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25034"
+  },
+  "acs1_b25034_built_before_1960_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25034"
+  },
+  "acs5_b25070_rent_burdened_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25070"
+  },
+  "acs1_b25070_rent_burdened_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25070"
+  },
+  "acs5_b25070_severe_rent_burdened_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25070"
+  },
+  "acs1_b25070_severe_rent_burdened_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25070"
+  },
+  "acs5_b25024_single_family_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25024"
+  },
+  "acs1_b25024_single_family_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25024"
+  },
+  "acs5_b25024_multifamily_5plus_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25024"
+  },
+  "acs1_b25024_multifamily_5plus_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25024"
+  },
+  "acs5_b25024_mobile_home_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25024"
+  },
+  "acs1_b25024_mobile_home_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25024"
+  },
+  "acs5_b25071_median_rent_burden": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25071"
+  },
+  "acs1_b25071_median_rent_burden": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B25071"
+  },
+  "acs5_b01001_population": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01001"
+  },
+  "acs1_b01001_population": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01001"
+  },
+  "acs5_b01001_pct_under18": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01001"
+  },
+  "acs1_b01001_pct_under18": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01001"
+  },
+  "acs5_b01001_pct_65plus": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01001"
+  },
+  "acs1_b01001_pct_65plus": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01001"
+  },
+  "acs5_b01002_median_age": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01002"
+  },
+  "acs1_b01002_median_age": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B01002"
+  },
+  "acs5_b05003_foreign_born_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B05003"
+  },
+  "acs1_b05003_foreign_born_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B05003"
+  },
+  "acs5_b05003_noncitizen_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B05003"
+  },
+  "acs1_b05003_noncitizen_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B05003"
+  },
+  "acs5_b16005_other_language_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B16005"
+  },
+  "acs1_b16005_other_language_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B16005"
+  },
+  "acs5_b16005_limited_english_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B16005"
+  },
+  "acs1_b16005_limited_english_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B16005"
+  },
+  "acs5_c21001_veteran_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C21001"
+  },
+  "acs1_c21001_veteran_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C21001"
+  },
+  "acs5_c15002_less_than_hs_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs1_c15002_less_than_hs_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs5_c15002_hs_or_higher_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs1_c15002_hs_or_higher_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs5_c15002_bachelors_or_higher_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs1_c15002_bachelors_or_higher_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs5_c15002_population_25plus": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs1_c15002_population_25plus": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "C15002"
+  },
+  "acs5_b14007_enrolled_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs1_b14007_enrolled_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs5_b14007_enrolled_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs1_b14007_enrolled_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs5_b14007_preschool_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs1_b14007_preschool_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs5_b14007_k12_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs1_b14007_k12_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs5_b14007_college_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs1_b14007_college_students": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: white = iteration H concept \"White Alone, Not Hispanic or Latino\"; hispanic = I \"Hispanic or Latino\"; black/aian/asian/nhpi/other/",
+   "table": "B14007"
+  },
+  "acs5_b15003_graduate_degree_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B15003"
+  },
+  "acs1_b15003_graduate_degree_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B15003"
+  },
+  "acs5_b15003_associates_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B15003"
+  },
+  "acs1_b15003_associates_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B15003"
+  },
+  "acs5_b14003_preschool_enrollment_rate_3to4": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B14003"
+  },
+  "acs1_b14003_preschool_enrollment_rate_3to4": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B14003"
+  },
+  "acs5_b14005_not_enrolled_no_diploma_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B14005"
+  },
+  "acs1_b14005_not_enrolled_no_diploma_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B14005"
+  },
+  "acs5_b28005_children_no_broadband_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B28005"
+  },
+  "acs1_b28005_children_no_broadband_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B28005"
+  },
+  "acs5_b28005_children_no_computer_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B28005"
+  },
+  "acs1_b28005_children_no_computer_rate": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: NO RACE SPLIT: all-race table only (race_group = all)",
+   "table": "B28005"
+  },
+  "dec_dhc2020_households": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: every group is NON-Hispanic race alone (H4I..H4O concepts \"..., Not Hispanic or Latino Householder\"); hispanic = H4H \"Hispanic or ",
+   "table": "DHC H4, H4H-H4O"
+  },
+  "dec_dhc2020_homeownership_rate": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED: every group is NON-Hispanic race alone (H4I..H4O concepts \"..., Not Hispanic or Latino Householder\"); hispanic = H4H \"Hispanic or ",
+   "table": "DHC H4, H4H-H4O"
+  },
+  "acs1spp_s0201_homeownership_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_median_home_value": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_median_gross_rent": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_rent_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_owner_cost_burdened_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_bachelors_or_higher_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_hs_or_higher_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_graduate_degree_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "acs1spp_s0201_less_than_hs_rate": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED via POPGROUP labels: white = 451 \"White alone, not Hispanic or Latino\"; black 004, aian 006, asian 012, nhpi 050, other 070, multir",
+   "table": "S0201 (ACS 1-year Selected Population Profile)"
+  },
+  "hmda_loan_decisions": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED against the API parameter values: races = applicant race 1 (\"White\", \"Black or African American\", \"Asian\", \"American Indian or Alas",
+   "table": "CFPB/FFIEC HMDA Data Browser API"
+  },
+  "hmda_originations": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED against the API parameter values: races = applicant race 1 (\"White\", \"Black or African American\", \"Asian\", \"American Indian or Alas",
+   "table": "CFPB/FFIEC HMDA Data Browser API"
+  },
+  "hmda_denial_rate": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED against the API parameter values: races = applicant race 1 (\"White\", \"Black or African American\", \"Asian\", \"American Indian or Alas",
+   "table": "CFPB/FFIEC HMDA Data Browser API"
+  },
+  "hmda_avg_loan_amount": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: VERIFIED against the API parameter values: races = applicant race 1 (\"White\", \"Black or African American\", \"Asian\", \"American Indian or Alas",
+   "table": "CFPB/FFIEC HMDA Data Browser API"
+  },
+  "dec_pl94171_population": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: see claimed_race_basis (decennial: non-Hispanic race alone + hispanic any race; PEP charv: white = White alone not Hispanic, others race alo",
+   "table": "Decennial PL 94-171 (P002 2010 / P2 2020)"
+  },
+  "dec_pl94171_population_share": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: see claimed_race_basis (decennial: non-Hispanic race alone + hispanic any race; PEP charv: white = White alone not Hispanic, others race alo",
+   "table": "Decennial PL 94-171 (P002 2010 / P2 2020)"
+  },
+  "dec_pl94171_population_change_2010_2020_pct": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: see claimed_race_basis (decennial: non-Hispanic race alone + hispanic any race; PEP charv: white = White alone not Hispanic, others race alo",
+   "table": "Decennial PL 94-171 (P002 2010 / P2 2020)"
+  },
+  "pep_v2025_population": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: see claimed_race_basis (decennial: non-Hispanic race alone + hispanic any race; PEP charv: white = White alone not Hispanic, others race alo",
+   "table": "PEP charv 2025"
+  },
+  "pep_v2025_population_share": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu_race_basis_evidence.json: see claimed_race_basis (decennial: non-Hispanic race alone + hispanic any race; PEP charv: white = White alone not Hispanic, others race alo",
+   "table": "PEP charv 2025"
+  },
+  "nea_cj_fbi_hate_crime_incidents_count_pooled5yr": {
+   "code": "mixed",
+   "verified": false,
+   "why": "data-gap-justice 2026-12-20: race_group is the TARGETED bias category (anti-White/Black/AIAN/Asian/NHPI race biases; anti-Hispanic or Latino is its own ethnicity bias, not an overlay); an incident with several biases is counted in each category. Provider statement, not independently verified."
+  },
+  "nea_cj_fbi_hate_crime_incidents_rate_per100k_pooled5yr": {
+   "code": "mixed",
+   "verified": false,
+   "why": "data-gap-justice 2026-12-20: race_group is the TARGETED bias category (anti-White/Black/AIAN/Asian/NHPI race biases; anti-Hispanic or Latino is its own ethnicity bias, not an overlay); an incident with several biases is counted in each category. Provider statement, not independently verified."
+  },
+  "nea_cj_fbi_hate_crime_offenders_count_pooled5yr": {
+   "code": "alone_any_origin",
+   "verified": false,
+   "why": "data-gap-justice 2026-12-20: offender race alone (FBI CDE); Hispanic is an overlapping ethnicity series"
+  },
+  "ccd_enrollment_students": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "NCES CCD race categories are mutually exclusive: white/black/asian/aian/nhpi = non-Hispanic alone, hispanic = any race, multiracial = two or more (non-Hispanic); housing-edu verified per school that sum(races+unknown)==total enrollment for all 14 years (0 mismatches). Counts are by school location, not student residence.",
+   "table": "NCES CCD schools/ccd/enrollment (grade 99, race)"
+  },
+  "ccd_enrollment_share": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "NCES CCD race categories are mutually exclusive: white/black/asian/aian/nhpi = non-Hispanic alone, hispanic = any race, multiracial = two or more (non-Hispanic); housing-edu verified per school that sum(races+unknown)==total enrollment for all 14 years (0 mismatches). Counts are by school location, not student residence.",
+   "table": "NCES CCD schools/ccd/enrollment (grade 99, race)"
+  },
+  "health.heart_disease": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Row labels in geo_indicators_health_mortality_allrace.json are 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic', 'Asian, non-Hispanic', 'American Indian or Alaskan Native, non-Hispanic', 'Multiracial, non-Hispanic': mutually exclusive categories, Hispanic any race (source labels, checked 2026-12-21).",
+   "table": "row labels"
+  },
+  "health.stroke": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Row labels in geo_indicators_health_mortality_allrace.json are 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic', 'Asian, non-Hispanic', 'American Indian or Alaskan Native, non-Hispanic', 'Multiracial, non-Hispanic': mutually exclusive categories, Hispanic any race (source labels, checked 2026-12-21).",
+   "table": "row labels"
+  },
+  "health.suicide": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Row labels in geo_indicators_health_mortality_allrace.json are 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic', 'Asian, non-Hispanic', 'American Indian or Alaskan Native, non-Hispanic', 'Multiracial, non-Hispanic': mutually exclusive categories, Hispanic any race (source labels, checked 2026-12-21).",
+   "table": "row labels"
+  },
+  "health.unintentional_injury": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Row labels in geo_indicators_health_mortality_allrace.json are 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic', 'Asian, non-Hispanic', 'American Indian or Alaskan Native, non-Hispanic', 'Multiracial, non-Hispanic': mutually exclusive categories, Hispanic any race (source labels, checked 2026-12-21).",
+   "table": "row labels"
+  },
+  "health.homicide": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Row labels in geo_indicators_health_mortality_allrace.json are 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic', 'Asian, non-Hispanic', 'American Indian or Alaskan Native, non-Hispanic', 'Multiracial, non-Hispanic': mutually exclusive categories, Hispanic any race (source labels, checked 2026-12-21).",
+   "table": "row labels"
+  },
+  "health.heart_disease_mortality": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "CDC data.cdc.gov Heart Disease / Stroke Mortality (NCHS NVSS; Interactive Atlas of Heart Disease and Stroke) datasets mri7-5jtw, jiwm-ppbh, 55yu-xksw, 48mw-5apu, kgsi-35re, y5ii-knwc carry the categories Hispanic, White, Black, American Indian or Alaska Native, Asian (or Asian and Pacific Islander in 2014-2020 vintages), Native Hawaiian or Other Pacific Islander, More than one race, Overall (282 NE state/county rows each; mutually exclusive). The dataset metadata does not say 'non-Hispanic'; a CDC Preventing Chronic Disease paper on the same Atlas data lists non-Hispanic AI/AN, A/PI, Black, White and Hispanic. Basis therefore nonhispanic_all, NOT marked verified until the Atlas methodology page confirms it.",
+   "table": "NCHS/CDC Atlas"
+  },
+  "health.heart_disease_mortality_female": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "CDC data.cdc.gov Heart Disease / Stroke Mortality (NCHS NVSS; Interactive Atlas of Heart Disease and Stroke) datasets mri7-5jtw, jiwm-ppbh, 55yu-xksw, 48mw-5apu, kgsi-35re, y5ii-knwc carry the categories Hispanic, White, Black, American Indian or Alaska Native, Asian (or Asian and Pacific Islander in 2014-2020 vintages), Native Hawaiian or Other Pacific Islander, More than one race, Overall (282 NE state/county rows each; mutually exclusive). The dataset metadata does not say 'non-Hispanic'; a CDC Preventing Chronic Disease paper on the same Atlas data lists non-Hispanic AI/AN, A/PI, Black, White and Hispanic. Basis therefore nonhispanic_all, NOT marked verified until the Atlas methodology page confirms it.",
+   "table": "NCHS/CDC Atlas"
+  },
+  "health.heart_disease_mortality_male": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "CDC data.cdc.gov Heart Disease / Stroke Mortality (NCHS NVSS; Interactive Atlas of Heart Disease and Stroke) datasets mri7-5jtw, jiwm-ppbh, 55yu-xksw, 48mw-5apu, kgsi-35re, y5ii-knwc carry the categories Hispanic, White, Black, American Indian or Alaska Native, Asian (or Asian and Pacific Islander in 2014-2020 vintages), Native Hawaiian or Other Pacific Islander, More than one race, Overall (282 NE state/county rows each; mutually exclusive). The dataset metadata does not say 'non-Hispanic'; a CDC Preventing Chronic Disease paper on the same Atlas data lists non-Hispanic AI/AN, A/PI, Black, White and Hispanic. Basis therefore nonhispanic_all, NOT marked verified until the Atlas methodology page confirms it.",
+   "table": "NCHS/CDC Atlas"
+  },
+  "health.stroke_mortality": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "CDC data.cdc.gov Heart Disease / Stroke Mortality (NCHS NVSS; Interactive Atlas of Heart Disease and Stroke) datasets mri7-5jtw, jiwm-ppbh, 55yu-xksw, 48mw-5apu, kgsi-35re, y5ii-knwc carry the categories Hispanic, White, Black, American Indian or Alaska Native, Asian (or Asian and Pacific Islander in 2014-2020 vintages), Native Hawaiian or Other Pacific Islander, More than one race, Overall (282 NE state/county rows each; mutually exclusive). The dataset metadata does not say 'non-Hispanic'; a CDC Preventing Chronic Disease paper on the same Atlas data lists non-Hispanic AI/AN, A/PI, Black, White and Hispanic. Basis therefore nonhispanic_all, NOT marked verified until the Atlas methodology page confirms it.",
+   "table": "NCHS/CDC Atlas"
+  },
+  "health.stroke_mortality_female": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "CDC data.cdc.gov Heart Disease / Stroke Mortality (NCHS NVSS; Interactive Atlas of Heart Disease and Stroke) datasets mri7-5jtw, jiwm-ppbh, 55yu-xksw, 48mw-5apu, kgsi-35re, y5ii-knwc carry the categories Hispanic, White, Black, American Indian or Alaska Native, Asian (or Asian and Pacific Islander in 2014-2020 vintages), Native Hawaiian or Other Pacific Islander, More than one race, Overall (282 NE state/county rows each; mutually exclusive). The dataset metadata does not say 'non-Hispanic'; a CDC Preventing Chronic Disease paper on the same Atlas data lists non-Hispanic AI/AN, A/PI, Black, White and Hispanic. Basis therefore nonhispanic_all, NOT marked verified until the Atlas methodology page confirms it.",
+   "table": "NCHS/CDC Atlas"
+  },
+  "health.stroke_mortality_male": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "CDC data.cdc.gov Heart Disease / Stroke Mortality (NCHS NVSS; Interactive Atlas of Heart Disease and Stroke) datasets mri7-5jtw, jiwm-ppbh, 55yu-xksw, 48mw-5apu, kgsi-35re, y5ii-knwc carry the categories Hispanic, White, Black, American Indian or Alaska Native, Asian (or Asian and Pacific Islander in 2014-2020 vintages), Native Hawaiian or Other Pacific Islander, More than one race, Overall (282 NE state/county rows each; mutually exclusive). The dataset metadata does not say 'non-Hispanic'; a CDC Preventing Chronic Disease paper on the same Atlas data lists non-Hispanic AI/AN, A/PI, Black, White and Hispanic. Basis therefore nonhispanic_all, NOT marked verified until the Atlas methodology page confirms it.",
+   "table": "NCHS/CDC Atlas"
+  },
+  "per_capita_income": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov/data/2022/acs/acs5/groups/B19301{B..I}: concepts \"...(White Alone, Not Hispanic or Latino)\" = iteration H, \"...(Hispanic or Latino)\" = I, B-G \"<race> Alone\" / \"Two or More Races\" with no ethnicity restriction. Value check: all 424 county cells of per_capita_income (2022) equal B19301_001E of the matching iteration within $1 (White=H, Black=B, Hispanic=I, Asian=D, AIAN=C, NHPI=E, Multiracial=G).",
+   "table": "B19301"
+  },
+  "nea_economics_snap_takeup": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov ACS 5-year 2024 groups: B22005B \"Receipt of Food Stamps/SNAP ... by Race of Householder (Black or African American Alone)\", B22005H \"(White Alone, Not Hispanic or Latino)\", B22005I \"(Hispanic or Latino)\"; B17001H concept \"Poverty Status ... (White Alone, Not Hispanic or Latino)\". State 2024 values reproduce the rows: SNAP share B 24.455 / H 6.339 / I 13.821 and poverty share B 26.6259 / H 8.3546 / I 16.4277 (exact to 4 decimals); ratio = SNAP share / poverty share.",
+   "table": "B22005"
+  },
+  "bls_laus_labor_force": {
+   "code": "not_applicable",
+   "verified": true,
+   "why": "BLS Local Area Unemployment Statistics are published by geographic area only (https://www.bls.gov/lau/); the pull (scripts/data-pull/economics/bls_laus.py, measure 006) keeps only the all-groups series and the file carries only an \"All\" row.",
+   "table": "LAUS"
+  },
+  "economics.occupational_representation": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Category list of the rows themselves: \"White, non-Hispanic\", \"Black, non-Hispanic\", \"Asian, non-Hispanic\", \"American Indian or Alaskan Native, non-Hispanic\", \"Native Hawaiian or Pacific Islander, non-Hispanic\", \"Multiracial, non-Hispanic\" and \"Hispanic\". Source table not identifiable, so the basis rests on the labels only."
+  },
+  "nea_economics_poverty": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Believed: National Equity Atlas groups White / Black / Latino / Asian American / Pacific Islander / Native American / Mixed-other with Latino as its own category (row labels). Not verified: nationalequityatlas.org methodology pages refused automated fetch (HTTP 403), so no quotable definition."
+  },
+  "nea_economics_neighborhood_poverty": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Believed: National Equity Atlas groups White / Black / Latino / Asian American / Pacific Islander / Native American / Mixed-other with Latino as its own category (row labels). Not verified: nationalequityatlas.org methodology pages refused automated fetch (HTTP 403), so no quotable definition."
+  },
+  "SS003": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "Value-level check against api.census.gov/data/{2018,2023}/acs/acs5, state 31: file value = B22005{x}_002E / B22005{x}_001E to 6 decimals for every group tested (2023: Black 0.228874 = B22005B, White NH 0.063862 = B22005H, Hispanic 0.130606 = B22005I, Asian 0.080857 = B22005D, AIAN 0.220138 = B22005C; 2018: Black 0.276733, White NH 0.064623, Hispanic 0.173073). Census concept for B22005H: \"Receipt of Food Stamps/SNAP in the Past 12 Months by Race of Householder (White Alone, Not Hispanic or Latino)\"; B22005B: \"(Black or African American Alone)\"; B22005I Hispanic. White = iteration H (non-Hispanic), Hispanic = I, all other groups race alone any origin (the row labels 'Asian NH'/'AIAN NH' are really iterations D/C = alone, any origin).",
+   "table": "B22005"
+  },
+  "SS005": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "Value-level check against api.census.gov/data/{2018,2023}/acs/acs5, state 31: file value = B25003{x}_003E / B25003{x}_001E (renter-occupied / total occupied) to 6 decimals (2023: Black 0.696107 = B25003B, White NH 0.293661 = B25003H, Hispanic 0.464479 = B25003I, Asian 0.449925 = B25003D, AIAN 0.535284 = B25003C; 2018: Black 0.69857, White NH 0.296056, Hispanic 0.517511). Census concept for B25003H: \"Tenure (White Alone, Not Hispanic or Latino Householder)\"; B25003I \"(Hispanic or Latino Householder)\". Race is the race of the householder; White = H (non-Hispanic), Hispanic = I, other groups alone any origin (row labels 'Asian NH'/'AIAN NH' are really iterations D/C).",
+   "table": "B25003"
+  },
+  "SS006": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "Value-level check against api.census.gov/data/{2018,2023}/acs/acs5, state 31: file value = (B18101{x}_003E + _006E + _009E) / B18101{x}_001E to 6 decimals for all 7 groups in 2023 (White NH 0.128558 = B18101H, Black 0.124128 = B18101B, Hispanic 0.084873 = B18101I, Asian 0.065763 = D, AIAN 0.129767 = C, NHPI 0.132212 = E, Multiracial 0.100874 = G) and for Black/White/Hispanic in 2018. Census concept for B18101H: \"Age by Disability Status (White Alone, Not Hispanic or Latino)\"; B18101I \"(Hispanic or Latino)\"; B18101B \"(Black or African American Alone)\". Other groups race alone any origin; Multiracial = G (two or more races, any origin).",
+   "table": "B18101"
+  },
+  "fair_poor_health": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Value-level match to the CDC BRFSS Prevalence Data pull (data.cdc.gov dttw-5yxu, Nebraska, break_out_category Race/Ethnicity): 26 of the 39 state cells equal brfss_q.rfhlth.fair_or_poor_health to 0.1 (White 12, Latino 12, Black 2) and 7 more equal it after integer rounding, same year and race; the remainder are cells the BRFSS pull does not publish (suppressed) or one Native American cell. The source's own break_out labels are 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic' (pull_brfss.py RACE map; scripts/data-pull/manifests/health_cdc_brfss.json), i.e. single races non-Hispanic, Hispanic separate.",
+   "table": "BRFSS RFHLTH"
+  },
+  "obesity_prevalence": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Value-level match to the CDC BRFSS Prevalence Data pull (data.cdc.gov dttw-5yxu, Nebraska): 41 of 74 state cells equal brfss_q.bmi5cat.obese_bmi_30_0_99_8 to 0.1 in the same year and race (White 15/15, Latino 15/15, Black 11/15); the unmatched cells are Native American, Other and 'People of color' (derived/overlapping rows the BRFSS pull does not publish) and 4 Black cells. Source break_out labels: 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic' (pull_brfss.py RACE map). 'People of color' is a derived overlapping group, not a source category.",
+   "table": "BRFSS BMI5CAT"
+  },
+  "health.any_alcohol_30d": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Value-level match to the CDC BRFSS Prevalence Data pull (data.cdc.gov dttw-5yxu, Nebraska): 4 of 5 cells (All, White, Black, Latino) equal brfss_q.drnkany5 to 0.1 in the same year and race; the 5th is the derived 'People of color' row. Source break_out labels 'White, non-Hispanic', 'Black, non-Hispanic', 'Hispanic' (pull_brfss.py RACE map).",
+   "table": "BRFSS DRNKANY5"
+  },
+  "nea_cj_gq_adult_correctional_count": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov concept strings: 2010 SF1 PCT20A \"GROUP QUARTERS POPULATION BY GROUP QUARTERS TYPE (WHITE ALONE)\", PCT20B \"(BLACK OR AFRICAN AMERICAN ALONE)\", PCT20H \"(HISPANIC OR LATINO)\", PCT20I \"(WHITE ALONE, NOT HISPANIC OR LATINO)\"; 2020 DHC PCT18A/H/I carry the same concepts. Pull script 04_census_decennial_gq.py resolves each letter from the table's own description (White = iteration I non-Hispanic, Hispanic = H, other groups alone any origin), so groups overlap and must not be summed.",
+   "table": "PCT20A-I (2010 SF1); PCT18A-I (2020 DHC)"
+  },
+  "nea_cj_gq_adult_correctional_per100k": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov concept strings: 2010 SF1 PCT20A \"GROUP QUARTERS POPULATION BY GROUP QUARTERS TYPE (WHITE ALONE)\", PCT20B \"(BLACK OR AFRICAN AMERICAN ALONE)\", PCT20H \"(HISPANIC OR LATINO)\", PCT20I \"(WHITE ALONE, NOT HISPANIC OR LATINO)\"; 2020 DHC PCT18A/H/I carry the same concepts. Pull script 04_census_decennial_gq.py resolves each letter from the table's own description (White = iteration I non-Hispanic, Hispanic = H, other groups alone any origin), so groups overlap and must not be summed.",
+   "table": "PCT20A-I (2010 SF1); PCT18A-I (2020 DHC)"
+  },
+  "nea_cj_gq_institutionalized_count": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov concept strings: 2010 SF1 PCT20A \"GROUP QUARTERS POPULATION BY GROUP QUARTERS TYPE (WHITE ALONE)\", PCT20B \"(BLACK OR AFRICAN AMERICAN ALONE)\", PCT20H \"(HISPANIC OR LATINO)\", PCT20I \"(WHITE ALONE, NOT HISPANIC OR LATINO)\"; 2020 DHC PCT18A/H/I carry the same concepts. Pull script 04_census_decennial_gq.py resolves each letter from the table's own description (White = iteration I non-Hispanic, Hispanic = H, other groups alone any origin), so groups overlap and must not be summed.",
+   "table": "PCT20A-I (2010 SF1); PCT18A-I (2020 DHC)"
+  },
+  "nea_cj_gq_institutionalized_per100k": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov concept strings: 2010 SF1 PCT20A \"GROUP QUARTERS POPULATION BY GROUP QUARTERS TYPE (WHITE ALONE)\", PCT20B \"(BLACK OR AFRICAN AMERICAN ALONE)\", PCT20H \"(HISPANIC OR LATINO)\", PCT20I \"(WHITE ALONE, NOT HISPANIC OR LATINO)\"; 2020 DHC PCT18A/H/I carry the same concepts. Pull script 04_census_decennial_gq.py resolves each letter from the table's own description (White = iteration I non-Hispanic, Hispanic = H, other groups alone any origin), so groups overlap and must not be summed.",
+   "table": "PCT20A-I (2010 SF1); PCT18A-I (2020 DHC)"
+  },
+  "nea_cj_gq_juvenile_facility_count": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov concept strings: 2010 SF1 PCT20A \"GROUP QUARTERS POPULATION BY GROUP QUARTERS TYPE (WHITE ALONE)\", PCT20B \"(BLACK OR AFRICAN AMERICAN ALONE)\", PCT20H \"(HISPANIC OR LATINO)\", PCT20I \"(WHITE ALONE, NOT HISPANIC OR LATINO)\"; 2020 DHC PCT18A/H/I carry the same concepts. Pull script 04_census_decennial_gq.py resolves each letter from the table's own description (White = iteration I non-Hispanic, Hispanic = H, other groups alone any origin), so groups overlap and must not be summed.",
+   "table": "PCT20A-I (2010 SF1); PCT18A-I (2020 DHC)"
+  },
+  "nea_cj_gq_juvenile_facility_per100k": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "api.census.gov concept strings: 2010 SF1 PCT20A \"GROUP QUARTERS POPULATION BY GROUP QUARTERS TYPE (WHITE ALONE)\", PCT20B \"(BLACK OR AFRICAN AMERICAN ALONE)\", PCT20H \"(HISPANIC OR LATINO)\", PCT20I \"(WHITE ALONE, NOT HISPANIC OR LATINO)\"; 2020 DHC PCT18A/H/I carry the same concepts. Pull script 04_census_decennial_gq.py resolves each letter from the table's own description (White = iteration I non-Hispanic, Hispanic = H, other groups alone any origin), so groups overlap and must not be summed.",
+   "table": "PCT20A-I (2010 SF1); PCT18A-I (2020 DHC)"
+  },
+  "nea_voter_turnout_cps": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "All 16 White/Black state turnout values for 2008-2024 equal (to 0.01) nea_civ_cps_voter_turnout_pct, which 06_census_cps_voting.py computes from CPS microdata with Hispanic (PEHSPNON=1) assigned first, White = White-only non-Hispanic, Black = single race; so the rows are mutually exclusive non-Hispanic groups. 1994-2006 rows are assumed to follow the same convention (not re-derived)."
+  },
+  "justice.jail": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Row source is BJS Prisoners 2023 statistical tables (Nebraska); BJS race table convention (documented in 18_bjs_state.py) is White/Black/Asian/AIAN/NHPI/2+ races non-Hispanic and Hispanic any race. The rows mix two label sets and were not re-read against the BJS table, so unverified."
+  },
+  "DEM001": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "Value check against api.census.gov ACS 5-year 2023, Douglas County (31055): DEM001 Asian NH 0.04175 = B03002_006E/B03002_001E = 24443/585461 (non-Hispanic Asian alone; B02001_005E/_001E would be 0.04207); AIAN NH 0.002434 = 1425/585461 = B03002_005E; NHPI NH 0.000352 = 206/585461 = B03002_007E; Multiracial NH 0.04168 = 24404/585461 = B03002_009E; Black 0.10316 = 60395/585461 = B03002_004E (non-Hispanic Black). The labels in geo_indicators_demographics_canonical.json mean what they say (mutually exclusive non-Hispanic groups + Hispanic).",
+   "table": "B03002"
+  },
+  "DEM002": {
+   "code": "unverified",
+   "verified": false,
+   "why": "Not value-checked; DEM002/DEM004 are suppressed (data_quality_review) and DEM005 was not verified. The NH labels on these rows may or may not mean non-Hispanic (DEM001 does; DEM003 does not)."
+  },
+  "DEM003": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "data-gap-housing-edu: DEM003 values reproduce ACS B01002 (median age) race iterations: White NH = H, Hispanic = I, the other groups race alone any origin; ACS publishes no non-Hispanic median age for those groups. Labels corrected by F112.",
+   "table": "B01002"
+  },
+  "DEM004": {
+   "code": "unverified",
+   "verified": false,
+   "why": "Not value-checked; DEM002/DEM004 are suppressed (data_quality_review) and DEM005 was not verified. The NH labels on these rows may or may not mean non-Hispanic (DEM001 does; DEM003 does not)."
+  },
+  "DEM005": {
+   "code": "unverified",
+   "verified": false,
+   "why": "Not value-checked; DEM002/DEM004 are suppressed (data_quality_review) and DEM005 was not verified. The NH labels on these rows may or may not mean non-Hispanic (DEM001 does; DEM003 does not)."
+  },
+  "algebra1_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "algebra2_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "ap_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "biology_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "calculus_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "chemistry_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "computer_science_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "dual_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "geometry_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "gifted_talented": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "physics_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "education.oss_suspension": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly (difference 0.0 for all race groups) from the 2023-24 CRDC school file using the Hispanic column for Latino and the six race columns for the others.",
+   "table": "CRDC 2023-24 SCH files"
+  },
+  "advanced_math_enrollment": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly from the 2021-22 CRDC school file (e.g. harassment: Black 106/20,654 = 0.5132, White 90/205,062 = 0.0439).",
+   "table": "CRDC 2021-22 SCH files"
+  },
+  "harassment_reported_race": {
+   "code": "nonhispanic_all",
+   "verified": true,
+   "why": "CRDC school files report seven categories in one list: Hispanic (SCH_*_HI_*) plus six race columns (AM, AS, HP, BL, WH, TR), and OCR's own calculated totals equal the sum of the seven cells (NE 2017-18 retention: TOT_RET sum 2,830 = sum of the seven race cells 2,830), i.e. the categories partition the students: Hispanic of any race, the six races non-Hispanic. Legacy state values for this id reproduce exactly from the 2021-22 CRDC school file (e.g. harassment: Black 106/20,654 = 0.5132, White 90/205,062 = 0.0439).",
+   "table": "CRDC 2021-22 SCH files"
+  },
+  "population_white": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2022 B01001A_001E (White alone) equals the legacy value in all 553 Nebraska tracts; the non-Hispanic iteration B01001H differs (equal in only 26 tracts). Hispanic origin is not separated.",
+   "table": "B01001A"
+  },
+  "population_black": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2022 B01001B_001E (race alone, any Hispanic origin) equals the legacy value in all 553 Nebraska tracts.",
+   "table": "B01001B"
+  },
+  "population_aian": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2022 B01001C_001E (race alone, any Hispanic origin) equals the legacy value in all 553 Nebraska tracts.",
+   "table": "B01001C"
+  },
+  "population_asian": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2022 B01001D_001E (race alone, any Hispanic origin) equals the legacy value in all 553 Nebraska tracts.",
+   "table": "B01001D"
+  },
+  "population_nhpi": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2022 B01001E_001E (race alone, any Hispanic origin) equals the legacy value in all 553 Nebraska tracts.",
+   "table": "B01001E"
+  },
+  "population_multiracial": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2022 B01001G_001E (race alone, any Hispanic origin) equals the legacy value in all 553 Nebraska tracts.",
+   "table": "B01001G"
+  },
+  "racial_composition": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "ZCTA 68104 (2022): Black 24.18% = B01001B_001E / B01001_001E (Black alone, any origin) and Hispanic 7.85% = B01001I_001E / B01001_001E (Hispanic any race): overlapping groups, ACS iteration layout.",
+   "table": "B01001B, B01001I"
+  },
+  "population.race_share_2023": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2023 Nebraska: White alone 79.88% (B02001_002), Black alone 4.76%, AIAN 1.00%, Asian 2.50%, NHPI 0.05%, Some other race 4.23%, Two or more 7.59% equal the legacy rows; Hispanic or Latino (any race) 12.32% = B03003_003 overlaps the race rows.",
+   "table": "B02001, B03003"
+  },
+  "nea_test": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Atlas-style file family (geo_indicators_other.json etc.): in nea_race_ethnicity_20230308 the groups White, Black, Latino, Other, Native American, Mixed/other sum to 1.0000-1.0001 in every geography checked (2020), so the family uses mutually exclusive groups with Latino separate; not checked for this id itself."
+  },
+  "nea_economics_school_poverty": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Atlas-style file family (geo_indicators_other.json etc.): in nea_race_ethnicity_20230308 the groups White, Black, Latino, Other, Native American, Mixed/other sum to 1.0000-1.0001 in every geography checked (2020), so the family uses mutually exclusive groups with Latino separate; not checked for this id itself. This id also has People of color aggregate rows."
+  },
+  "demographics.nativity_foreign_born_share": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows come from the nativity-and-ancestry staging file (groups Asian American, Black, Latino, Mixed/other, Pacific Islander, White) of the same family as nea_test: Atlas-style file family (geo_indicators_other.json etc.): in nea_race_ethnicity_20230308 the groups White, Black, Latino, Other, Native American, Mixed/other sum to 1.0000-1.0001 in every geography checked (2020), so the family uses mutually exclusive groups with Latino separate; not checked for this id itself."
+  },
+  "severe_housing_burden": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Groups White, Black, Latino, Other, Native American, Mixed/other follow the same Atlas-style grouping as nea_*; underlying table not identified (not reproduced from ACS B25140/B25070, see unknown)."
+  },
+  "education.school_discipline_rate_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Staging rows built from CRDC 2018 (source field names policing_schools_nea_school_discipline); CRDC categories partition students (see the CRDC ids), but this id was not reproduced from the raw file."
+  },
+  "education.specialed_oss_suspension": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "CRDC suspension data (same race columns as the CRDC ids) but the legacy formula could not be reproduced from the 2023-24 file (4 numerator/denominator combinations tried)."
+  },
+  "education.preschool_enrollment_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Source field dl_pums_ne_preschool_by_race_r9 (ACS PUMS race recode, groups White, Black, Latino, Asian American); recode definition not available in the repo."
+  },
+  "education.absent_over_20_days_pct_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, Asian, AIAN, NHPI, Multiracial and All (Nebraska Department of Education reporting groups, Hispanic as its own category); NDE documentation not retrieved, not verified."
+  },
+  "education.graduation_4yr_cohort_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, Asian, AIAN, NHPI, Multiracial and All (Nebraska Department of Education reporting groups, Hispanic as its own category); NDE documentation not retrieved, not verified."
+  },
+  "education.students_disciplined_pct_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, Asian, AIAN, NHPI, Multiracial and All (Nebraska Department of Education reporting groups, Hispanic as its own category); NDE documentation not retrieved, not verified."
+  },
+  "education.nscas_ela_proficient_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, Asian, AIAN, NHPI, Multiracial and All (Nebraska Department of Education reporting groups, Hispanic as its own category); NDE documentation not retrieved, not verified."
+  },
+  "education.nscas_math_proficient_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, Asian, AIAN, NHPI, Multiracial and All (Nebraska Department of Education reporting groups, Hispanic as its own category); NDE documentation not retrieved, not verified."
+  },
+  "education.nscas_science_proficient_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, Asian, AIAN, NHPI, Multiracial and All (Nebraska Department of Education reporting groups, Hispanic as its own category); NDE documentation not retrieved, not verified."
+  },
+  "education.naep_grade4_math_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, American Indian/Alaska Native, Two or more races, All races; NAEP reporting categories treat Hispanic as its own category (NAEP documentation not retrieved this session), not verified."
+  },
+  "education.naep_grade4_reading_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, American Indian/Alaska Native, Two or more races, All races; NAEP reporting categories treat Hispanic as its own category (NAEP documentation not retrieved this session), not verified."
+  },
+  "education.naep_grade8_math_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, American Indian/Alaska Native, Two or more races, All races; NAEP reporting categories treat Hispanic as its own category (NAEP documentation not retrieved this session), not verified."
+  },
+  "education.naep_grade8_reading_race": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Rows carry White, Black, Hispanic, American Indian/Alaska Native, Two or more races, All races; NAEP reporting categories treat Hispanic as its own category (NAEP documentation not retrieved this session), not verified."
+  },
+  "education.ipeds_bachelors_share": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "IPEDS completions use Hispanic of any race plus non-Hispanic races (docs/data-standard.md lists IPEDS under nonhispanic_all); rows carry White, Black, Hispanic, Asian, AIAN, NHPI, Multiracial; not verified against the raw file."
+  },
+  "education.teens_not_in_school_not_grad_race": {
+   "code": "acs_iteration",
+   "verified": false,
+   "why": "Row labels are \"White alone, non-Hispanic\", \"Hispanic or Latino\", \"Two or more races\", \"All races\", which is the ACS iteration layout (White = H, Hispanic = I); the source table was not identified."
+  },
+  "nea_demographics_enrollment_2025": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Nebraska school enrollment by race and gender (White/Black/Hispanic/Asian/AIAN/NHPI x Female/Male), federal school reporting categories with Hispanic as its own category; not verified against the raw file."
+  },
+  "nea_housing_chas_cost_burden": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Row labels match the HUD CHAS race categories (\"Hispanic, any race\", \"other (including multiple races, non-Hispanic)\"), i.e. single races non-Hispanic; HUD data not retrievable without the HUD token, not verified numerically."
+  },
+  "nea_housing_homeless_pit": {
+   "code": "mixed",
+   "verified": false,
+   "why": "Row labels are the HUD Point-in-Time race categories (e.g. \"Hispanic/Latina/e/o Only\", \"Non-Hispanic and Multiple Race\", \"Black, African American, or African\"); whether single-race groups exclude Hispanic could not be established from the labels alone."
+  },
+  "nea_housing_omaha_homeownership": {
+   "code": "acs_iteration",
+   "verified": false,
+   "why": "Rows are Black, \"White Non-Hispanic\", All: the ACS iteration layout (White = H, Black alone); not verified against B25003 for Omaha."
+  },
+  "nea_housing_psh_occupancy": {
+   "code": "nonhispanic_all",
+   "verified": false,
+   "why": "Labels \"Black NH\", \"White NH\", \"Hispanic\", \"Minority\" (HUD permanent supportive housing data); mutually exclusive NH groups plus Hispanic implied by the labels, not verified."
+  },
+  "housing.pit_overall_homeless_representation_ratio": {
+   "code": "mixed",
+   "verified": false,
+   "why": "Rows carry Black, AIAN, Asian, NHPI, Multiracial, White and All; HUD PIT race categories (see nea_housing_homeless_pit); basis not established."
+  }
+ }
+}

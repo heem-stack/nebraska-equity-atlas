@@ -1,0 +1,14 @@
+{
+ "source": "api.census.gov/data/2023/acs/acs5/groups/B25003A..I.json (variable B25003x_001E concept)",
+ "concepts": {
+  "B25003A": "Tenure (White Alone Householder)",
+  "B25003B": "Tenure (Black or African American Alone Householder)",
+  "B25003C": "Tenure (American Indian and Alaska Native Alone Householder)",
+  "B25003D": "Tenure (Asian Alone Householder)",
+  "B25003E": "Tenure (Native Hawaiian and Other Pacific Islander Alone Householder)",
+  "B25003F": "Tenure (Some Other Race Alone Householder)",
+  "B25003G": "Tenure (Two or More Races Householder)",
+  "B25003H": "Tenure (White Alone, Not Hispanic or Latino Householder)",
+  "B25003I": "Tenure (Hispanic or Latino Householder)"
+ }
+}

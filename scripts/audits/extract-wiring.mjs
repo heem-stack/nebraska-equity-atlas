@@ -84,6 +84,45 @@ export function extractWiring() {
       hasExcludeRow,
     });
   }
+  // lib/data-registry.ts's ADDITIONAL_DATA_FILES (same object-literal shape; spread into
+  // ALL_DATA_FILES by results-client.tsx) -- read here so duplicate/contamination audits cover it.
+  const regPath = path.join(REPO_ROOT, 'lib', 'data-registry.ts');
+  if (fs.existsSync(regPath)) {
+    const rtext = fs.readFileSync(regPath, 'utf8');
+    const rs = rtext.indexOf('export const ADDITIONAL_DATA_FILES');
+    if (rs !== -1) {
+      const bodyStart = rtext.indexOf('= [', rs) + 3;
+      let rbuf = '';
+      for (const line of rtext.slice(bodyStart).split('\n')) {
+        const t = line.trim();
+        if (/^\];\s*$/.test(t)) break;
+        if (t.startsWith('//')) continue;
+        rbuf += line + '\n';
+      }
+      let d = 0, c = '';
+      for (const ch of rbuf) {
+        if (ch === '{') { d++; c += ch; }
+        else if (ch === '}') {
+          d--; c += ch;
+          if (d === 0 && c.trim()) {
+            const u = c.match(/url:\s*'([^']+)'/);
+            if (u) {
+              const dm = c.match(/domain:\s*'([^']+)'/);
+              const em = c.match(/excludeIndicatorIds:\s*new Set\(\[([^\]]*)\]\)/);
+              results.push({
+                url: u[1],
+                domain: dm ? dm[1] : null,
+                excludeIndicatorIds: em ? em[1].split(',').map((s) => s.trim().replace(/^'(.*)'$/, '$1')).filter(Boolean) : [],
+                hasDomainFn: /domainFn:/.test(c),
+                hasExcludeRow: /excludeRow:/.test(c),
+              });
+            }
+            c = '';
+          }
+        } else if (d > 0) c += ch;
+      }
+    }
+  }
   return results;
 }
 

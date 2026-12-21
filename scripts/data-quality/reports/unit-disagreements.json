@@ -1,0 +1,5297 @@
+{
+ "count": 882,
+ "rows": [
+  {
+   "indicator_id": "abs_employer_firm_payroll",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "abs_employer_firm_receipts",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "abs_employer_firm_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "abs_nonemployer_firm_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "abs_nonemployer_receipts",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_bachelors_or_higher",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_child_poverty_rate_2024",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_child_poverty_rate_v2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_child_poverty_rate_v2_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_commute_share_carpooled",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_commute_share_drove_alone",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_commute_share_public_transit",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_commute_share_walked",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_commute_share_worked_from_home",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_earnings_ratio_female_to_male_ftyr",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "acs_earnings_ratio_female_to_male_ftyr_1yr",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "acs_edu_bachelors_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_employment_population_ratio",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_employment_population_ratio_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_homeownership_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_households_income_100k_plus_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "acs_households_income_100k_plus_share_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "acs_households_income_under_25k_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "acs_households_income_under_25k_share_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "acs_labor_force_participation_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_labor_force_participation_rate_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_no_internet_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_management_business_science_arts",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_management_business_science_arts_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_natural_resources_construction_maintenance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_natural_resources_construction_maintenance_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_production_transportation",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_production_transportation_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_sales_office",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_sales_office_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_service",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_occupation_share_service_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_poverty_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_poverty_rate_2023",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_poverty_rate_2024",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_poverty_rate_v2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_poverty_rate_v2_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_poverty_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_racial_composition_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_renter_rate_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_snap_receipt_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_snap_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_unemployment_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_unemployment_rate_v2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs_unemployment_rate_v2_1yr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b01002_median_age",
+   "measure": "",
+   "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b05003_foreign_born_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b05003_noncitizen_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b14003_preschool_enrollment_rate_3to4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b14005_not_enrolled_no_diploma_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b14007_enrolled_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b15003_associates_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b15003_graduate_degree_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b16005_limited_english_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b16005_other_language_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25002_vacancy_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25003_homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25003_renter_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25008_population_owner_occupied_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25008_population_renter_occupied_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25010_avg_household_size",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25014_overcrowded_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25024_mobile_home_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25024_multifamily_5plus_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25024_single_family_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25032_mobile_home_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25032_multifamily_5plus_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25032_single_family_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25034_built_before_1960_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25034_built_before_1980_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25064_median_gross_rent",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25070_rent_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25070_severe_rent_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25071_median_rent_burden",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25077_median_home_value",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25140_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25140_owner_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25140_owner_severe_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25140_renter_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25140_renter_severe_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b25140_severe_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b28005_children_no_broadband_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_b28005_children_no_computer_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_c15002_bachelors_or_higher_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_c15002_hs_or_higher_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_c15002_less_than_hs_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_c15010_business_major_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_c15010_education_major_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_c15010_stem_major_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1_c21001_veteran_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_bachelors_or_higher_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_graduate_degree_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_hs_or_higher_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_less_than_hs_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_median_gross_rent",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_median_home_value",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_owner_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs1spp_s0201_rent_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2022.bachelors_or_higher",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2022.homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2022.poverty_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2022.unemployment_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2023_b25002_vacancy_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2023_b25003_homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2023_b25003_renter_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2023_b25024_units_in_structure",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2023_b25077_median_home_value_county",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2024.broadband_subscription",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_2024.moved_in_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b01002_median_age",
+   "measure": "",
+   "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b05003_foreign_born_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b05003_noncitizen_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b14003_preschool_enrollment_rate_3to4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b14005_not_enrolled_no_diploma_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b14007_enrolled_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b15003_associates_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b15003_graduate_degree_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b16005_limited_english_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b16005_other_language_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b19057_public_assistance_income_pct",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "acs5_b25002_vacancy_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25003_homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25003_renter_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25008_population_owner_occupied_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25008_population_renter_occupied_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25010_avg_household_size",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25014_overcrowded_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25024_mobile_home_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25024_multifamily_5plus_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25024_single_family_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25032_mobile_home_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25032_multifamily_5plus_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25032_single_family_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25034_built_before_1960_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25034_built_before_1980_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25064_median_gross_rent",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25070_rent_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25070_severe_rent_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25071_median_rent_burden",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25077_median_home_value",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25140_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25140_owner_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25140_owner_severe_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25140_renter_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25140_renter_severe_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b25140_severe_cost_burdened_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b28005_children_no_broadband_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_b28005_children_no_computer_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_c15002_bachelors_or_higher_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_c15002_hs_or_higher_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_c15002_less_than_hs_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_c15010_business_major_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_c15010_education_major_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_c15010_stem_major_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "acs5_c21001_veteran_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "advanced_math_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "algebra1_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "algebra2_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "ap_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "arrest_given_stop",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "arrest_given_stop_jailed",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "asthma_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "bachelor_degree_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "bachelors_degree_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "bachelors_plus_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "biology_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "bls_laus_unemployment_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.14_activitylimitation_days_hrqol4_all_adults_skip_0_days",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.14_mentally_unhealthy_days_frequent_mental_distress_hrqol4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.14_physically_unhealthy_days_hrqol4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.blind_or_serious_difficulty_seeing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.could_not_pay_bills_sdh_module",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.could_not_see_a_doctor_because_of_cost_12_months",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.current_cigarette_smoker",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.deaf_or_serious_difficulty_hearing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.dissatisfied_or_very_dissatisfied_with_life",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.ever_told_depressive_disorder",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.ever_told_diabetes_excl_gestational",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.ever_told_high_blood_pressure",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.fair_or_poor_general_health_hrqol4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.feels_socially_isolatedlonely_usually_or_always",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.food_insecurity_food_bought_did_not_last_sdh_module",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.insufficient_sleep_7_hours",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.lack_of_reliable_transportation_sdh_module",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.no_dental_visit_within_the_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.no_health_insurance_adults_1864",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.no_leisuretime_physical_activity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.no_personal_doctor_or_healthcare_provider",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.obesity_bmi_30",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.rarely_or_never_gets_emotional_support",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.received_food_stampssnap_past_12_months",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.serious_difficulty_concentratingrememberingdeciding",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_pooled.serious_difficulty_walking_or_climbing_stairs",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.addepev2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.addepev3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.alteth2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.alteth3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.blind",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.bloodcho",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.bmi5cat.obese_bmi_30_0_99_8",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.casthm1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chccopd",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chccopd1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chccopd2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chccopd3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chckdny1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chckdny2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chckidny",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chcocnc1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chcocncr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chcscnc1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chcscncr",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chcvisn1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.chcvison",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.checkup1.within_the_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cholch1.checked_in_past_5_years",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cholch2.checked_in_past_5_years",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cholch3.checked_in_past_5_years",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cholchk.checked_in_past_5_years",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.col10yr.received_a_colonoscopy",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.crcrec.met_uspstf_recommendations_for_testing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.crcrec1.received_one_or_more_of_the_recommended_",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.crcrec2.received_one_or_more_of_the_recommended_",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.crcrec3.received_one_or_more_of_the_recommended_",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cureci1.current_e_cigarette_user",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cureci2.current_e_cigarette_user",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cureci3.current_e_cigarette_user",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.curecig.current_e_cigarette_user",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cvdcrhd4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cvdinfr4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.cvdstrk3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.deaf",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.decide",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.denvst2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.denvst3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.diabete3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.diabete4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.diffalon",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.diffdres",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.diffwalk",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.drdxar1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.drdxar2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.drdxar3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.drnkany5",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.drnkany6",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.drnkdrv.have_driven_after_having_too_much_to_dri",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.exteth2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.exteth3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.flshot5",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.flshot6",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.flshot7",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.fobtfs.received_a_home_fobt",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.frtlt1.less_than_one_time_per_day",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.frtlt1a.less_than_one_time_per_day",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.fs5yr.received_a_sigmoidoscopy",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hcvu651",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hcvu652.have_some_form_of_health_insurance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hcvu653.have_some_form_of_health_insurance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hcvu654.have_some_form_of_health_insurance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hivtst6",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hivtst7",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hlthpl1.have_some_form_of_health_insurance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hlthpl2.have_some_form_of_health_insurance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hlthpln.have_some_form_of_health_insurance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.hlthpln1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.internet",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.lcspstf.eligible_respondent_meets_uspstf_recomme",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.lcsrec.did_have_cat_ct_chest_scan_in_last_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.ltasth1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.mam402y.received_a_mammogram_within_the_past_2_y",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.mam5021.received_a_mammogram_within_the_past_2_y",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.mam5022.received_a_mammogram_within_the_past_2_y",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.mam5023.received_a_mammogram_within_the_past_2_y",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.mam502y",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.medcost",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.medcost1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.ment14d.14_days_when_mental_health_not_good",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.michd.reported_having_mi_or_chd",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.paindex",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "index"
+  },
+  {
+   "indicator_id": "brfss_q.paindx1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.paindx2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.paindx3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.pastae1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.pastae2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.pastae3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.pastaer",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.pastrng",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.persdoc2.yes_only_one",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.persdoc3.yes_only_one",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.phys14d.14_days_when_physical_health_not_good",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.pneumo2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.pneumo3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.qlactlm2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfbing5",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfbing6",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfblds2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfblds3.had_a_blood_stool_test_in_the_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfblds4.had_a_blood_stool_test_in_the_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfblds5.had_a_blood_stool_test_in_the_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfblds6.had_a_blood_stool_test_in_the_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfchol",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfchol1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfchol2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfchol3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfdrhv4",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfdrhv5.meet_criteria_for_heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfdrhv6.meet_criteria_for_heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfdrhv7.meet_criteria_for_heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfdrhv8.meet_criteria_for_heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfdrhv9.meet_criteria_for_heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfhlth.fair_or_poor_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfhype5",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfhype6",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfmam21",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfmam22",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfmam23",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfmam2y",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfpap32",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfpap33.received_a_pap_test_within_the_past_3_ye",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfpap34.received_a_pap_test_within_the_past_3_ye",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfpap35.received_a_pap_test_within_the_past_3_ye",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfpsa21",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfpsa22",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfpsa23",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfseat2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfseat3.always_wears_a_seatbelt",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfsigm2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.rfsmok3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.shingle2",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.tetanus.yes_tdap",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.tetanus1.yes_tdap",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.totinda",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.useequip",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.veglt1.less_than_one_time_per_day",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.veglt1a.less_than_one_time_per_day",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss_q.veteran3",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.14_days_mental_health_not_good_past_30",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.14_days_physical_health_not_good_past_30",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.binge_drinking_past_30_days",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.blind_or_serious_difficulty_seeing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.college_graduate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.could_not_see_a_doctor_because_of_cost_past_12_months",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.current_asthma",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.current_cigarette_smoker",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.deaf_or_serious_difficulty_hearing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.did_not_graduate_high_school",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_arthritis",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_cancer_any_type",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_copdemphysemachronic_bronchitis",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_coronary_heart_disease_or_heart_attack",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_depressive_disorder",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_diabetes_excl_gestational",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_high_blood_pressure",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_high_cholesterol",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_kidney_disease",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.ever_told_stroke",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.fair_or_poor_general_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.flu_shot_or_spray_past_12_months",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.no_health_insurance_adults_1864",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.no_leisuretime_physical_activity_past_30_days",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.no_routine_checkup_within_the_past_year",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.out_of_work",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.overweight_or_obese_bmi_25",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "brfss.unable_to_work",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "calculus_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cancer_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cbp_annual_payroll",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "ccd_enrollment_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_alcohol_consumption",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_all_teeth_removed",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_arthritis",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_asthma",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_binge_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_cancer",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_cardiovascular",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_copd",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_dental_visit",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_depression",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_diabetes",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_disability",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_flu_vaccine",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_health_care_cost",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_health_care_coverage",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_hearing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_high_cholesterol",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_hiv_test",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_hypertension",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_internet",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_kidney_disease",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_mammogram",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_pap_test",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_physical_inactivity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_pneumonia_vaccination",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_seatbelt_use",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_smoking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_teeth_removed",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_under_65_coverage",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_veteran_status",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_brfss_vision",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_all_causes_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_alzheimer's_disease_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_cancer_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_clrd_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_diabetes_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_heart_disease_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_influenza_and_pneumonia_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_kidney_disease_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_stroke_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_suicide_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cdc_mort_unintentional_injuries_aadr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "cfpb_hmda_mortgage_denial_rate_ne_2024",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "chemistry_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "childcare_black_share_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "civic.elected_officials",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "civic.representation",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "civic.volunteering_rate",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "civic.voter_registration_rate",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "civic.voter_turnout_rate",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_employment_opp_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_employment_rate_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_he_env_quality",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_he_food_access",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_he_health_access",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_he_housing_quality",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_he_overall",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_health_environment_quintile_zcta",
+   "measure": "",
+   "registry": "quintile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_health_environment_rank_zcta",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_health_environment_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_health_resources_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_health_socioeconomic_quintile_zcta",
+   "measure": "",
+   "registry": "quintile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_health_socioeconomic_rank_zcta",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_health_socioeconomic_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_housing_quality_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_housing_quintile_zcta",
+   "measure": "",
+   "registry": "quintile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_income_level_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "coi30_income_quintile_zcta",
+   "measure": "",
+   "registry": "quintile",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "coi30_lead_exposure_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_school_proficiency_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_se_employment",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_se_hq_jobs",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_se_income",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "coi30_se_low_poverty",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_se_overall",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_se_wealth",
+   "measure": "",
+   "registry": "percentile",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coi30_wealth_level_zcta",
+   "measure": "",
+   "registry": "zscore",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "computer_science_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "copd_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "coronary_heart_disease_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.arrest_representation_ratio_black",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.arrest_share_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.jail_disparity_ratio_black_white",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.jail_rate_per100k_race",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.juvenile_probation_revocation_rate_race",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.juvenile_probation_share_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.prison_disparity_ratio_black_white",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "criminal_justice.prison_rate_per100k_race",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "current_smoking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "current_smoking_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "dec_dhc2020_homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "dec_pl94171_population_change_2010_2020_pct",
+   "measure": "",
+   "registry": "percent_change",
+   "guesser": "percent_0_100"
+  },
+  {
+   "indicator_id": "dec_pl94171_population_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "DEM001",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "DEM002",
+   "measure": "",
+   "registry": "percent_change",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "DEM003",
+   "measure": "",
+   "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "DEM004",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "DEM005",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "demographics.nativity_foreign_born_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "demographics.pep_population_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "demographics.sahie_uninsured_by_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "diabetes_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "dual_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.abs_employer_firms_share_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.acs_ne_housing_pre1940_share_2023",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.eeo1_share_all_employees",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.eeo1_share_executives",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.hmda_home_purchase_denial_race_2024",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.hmda_home_purchase_denial_race_2025",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.occupational_representation",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "economics.unemployment_race_epi",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.children_poverty_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.graduation_4yr_cohort_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.ipeds_bachelors_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.nscas_ela_proficient_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.nscas_math_proficient_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.nscas_science_proficient_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.oss_suspension",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.preschool_enrollment_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.school_discipline_rate_race",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "education.specialed_oss_suspension",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "expulsion_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "fair_poor_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "geometry_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "gifted_talented",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "grade_retention",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "harassment_reported_race",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.aecf_low_birthweight_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.any_alcohol_30d",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.binge_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.cost_barrier_care",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.current_asthma",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.current_smoking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.depression_diagnosis",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.diabetes",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.diabetes_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.fair_poor_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.heart_disease",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.homicide",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.hypertension",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.infant_mortality",
+   "measure": "",
+   "registry": "rate",
+   "guesser": "rate_per_100k"
+  },
+  {
+   "indicator_id": "health.low_birth_weight_allrace",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.medicaid_enrollee_race_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.no_dental_visit",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.no_flu_vaccination",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.no_personal_doctor",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.no_physical_activity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.no_routine_checkup",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.obesity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.poor_mental_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.sahie_uninsured_allrace",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.sahie_uninsured_allrace_2024",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.sahie_uninsured_allrace_r7",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.stroke",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.suicide",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.unintentional_injury",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "health.usda_lila_black_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "heart_disease",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "high_blood_pressure_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "hmda_avg_loan_amount",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "hmda_denial_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "homeownership_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "homicide",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "housing.pit_overall_homeless_representation_ratio",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "hs_graduation_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "INF003",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "INF006",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "infant_mortality",
+   "measure": "",
+   "registry": "rate",
+   "guesser": "rate_per_100k"
+  },
+  {
+   "indicator_id": "iss_suspension",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "jail_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "jail_rate_vera",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "justice.arrest_given_stop",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "justice.jail",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "justice.juvenile_placement_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "justice.search_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "juvenile_placement_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "juvenile_placement_rate_ojjdp",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "kidscount_103",
+   "measure": "103__data_format_percent",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "law_referral",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "legislative_representation_ratio",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "median_gross_rent",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "mortgage_denial_rate",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_air_pollution_20230309",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_automation_risk_20230705",
+   "measure": "automation_risk_lc",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_broadband_access",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_business_ownership_20230111",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_car_access_20230113",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_bjs_parole_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_bjs_prisoners_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_bjs_probation_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrest_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrest_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_aggravated_assault_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_aggravated_assault_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_all_other_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_arson_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_burglary_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_burglary_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_all_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_all_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_possession_other_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_possession_other_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_dui_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_dui_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_embezzlement_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_family_offenses_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_forgery_counterfeiting_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_fraud_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_homicide_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_homicide_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_human_trafficking_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_larceny_theft_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_larceny_theft_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_liquor_law_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_rape_legacy_definition_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_robbery_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_robbery_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_sex_offenses_nonforcible_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_simple_assault_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_simple_assault_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_stolen_property_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_vagrancy_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_vandalism_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_vandalism_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_weapons_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_arrests_weapons_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_hate_crime_incident_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_hate_crime_incidents_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_shr_homicide_victim_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_fbi_shr_homicide_victims_rate_per100k_pooled5yr",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_gq_adult_correctional_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_gq_institutionalized_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_gq_juvenile_facility_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_jail_rate_per100k",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_cj_oa_incarceration_rate_p25_pct",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "rate_per_100k"
+  },
+  {
+   "indicator_id": "nea_demographics_sahie_2023",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_demographics_school_mobility_2024",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_disconnected_youth_20230120",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_displacement_risk_elevated_20250606",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_displacement_risk_high_20250606",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_economics_income_growth",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "nea_economics_neighborhood_poverty",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_economics_school_poverty",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_economics_snap_takeup",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_economics_snap_takeup",
+   "measure": "snap_takeup_ratio",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_economics_unbanked_households",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_eliminate_rent_burden_20221027",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_eviction_risk_elevated_20250606",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_eviction_risk_high_20250606",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_age",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_alcohol_consumption",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_arthritis",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_asthma__adults_who_have_been_told_they",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_asthma__adults_who_have_ever_been_told",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_binge_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_bmi_categories",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_cardiovascular_disease__ever_told_you_had_a_heart",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_cardiovascular_disease__ever_told_you_had_a_stroke",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_cardiovascular_disease__ever_told_you_had_angina_or",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_cardiovascular_disease__respondents_that_have_ever_reported_having",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_cholesterol_checked",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_cholesterol_high",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_copd",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_current_smoker_status",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_depression",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_diabetes",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_disability_status__are_you_blind_or_do_you",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_disability_status__do_you_have_difficulty_doing_errands",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_disability_status__do_you_have_difficulty_dressing_or",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_disability_status__do_you_have_serious_difficulty_concentrating",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_disability_status__do_you_have_serious_difficulty_walking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_e-cigarette_use",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_e-cigarette_use",
+   "measure": "Never used E-cigarettes",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_e-cigarette_use",
+   "measure": "Former E-cigarette user",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_e-cigarette_use",
+   "measure": "Current E-cigarette user - every day",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_e-cigarette_use",
+   "measure": "Current E-cigarette user - some days",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_education",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_employment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_exercise",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_fair_or_poor_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_flu_shot",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_fruit_consumption",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_health_care_cost",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_health_care_coverage",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_healthy_days",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_healthy_days",
+   "measure": "1-13 days when physical health not good",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_healthy_days",
+   "measure": "Zero days when physical health not good",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_healthy_days",
+   "measure": "14+ days when physical health not good",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_hearing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_heavy_drinking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_high_blood_pressure",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_hiv_test",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_kidney",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_last_checkup",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_marital_status",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_number_of_children",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_other_cancer",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_overall_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_personal_care_provider",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_pneumonia_vaccination",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_sex",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_skin_cancer",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_smokeless_tobacco",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_smoker_status",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_under_65_coverage",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_vegetable_consumption",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_brfss_veteran_status",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_average_grade_performance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_children_in_poverty",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_drive_alone",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_firearm_fatalities_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_homicide_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_injury_death_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_lbw",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_life_expectancy",
+   "measure": "",
+   "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_screened",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_suicide_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_vaccinated",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_ypll_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_cost_barrier_care",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_current_smoking",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_diabetes",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_fair_poor_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_low_birth_weight",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_no_personal_doctor",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_no_physical_activity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_obesity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_poor_mental_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_preterm_birth",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_uninsured",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_unintentional_injury",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_homeownership_20230207",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_homeownership_20230207",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_burden_renters_20230113",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_chas_cost_burden",
+   "measure": "cost_burdened_30pct",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_chas_cost_burden",
+   "measure": "severely_burdened_50pct",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_chas_cost_burden",
+   "measure": "ratio_to_white",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_eviction_filings",
+   "measure": "filing_rate_per_100_renter_hh",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_homeless_pit",
+   "measure": "black_white_rate_ratio",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_omaha_homeownership",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_omaha_homeownership",
+   "measure": "black_white_ratio",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_precarity_20250606",
+   "measure": "race_p_hrnt",
+   "registry": "percent_0_100",
+   "guesser": "proportion"
+  },
+  {
+   "indicator_id": "nea_housing_psh_occupancy",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_housing_severe_burden_renters_20230113",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_income_growth_20230405",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "nea_jj_adult_court_2025",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_jj_counsel_2025",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_jj_petitions_2025",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_jj_probation_activity_2025",
+   "measure": "motions_to_revoke_per_100_placed",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_lead_exposure_20251209",
+   "measure": "P_builtyr_cat1",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_lead_exposure_20251209",
+   "measure": "P_builtyr_cat2",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_lead_exposure_20251209",
+   "measure": "P_builtyr_cat3",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_lead_exposure_20251209",
+   "measure": "P_builtyr_cat4",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_life_expectancy_20221216",
+   "measure": "",
+   "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_median_age_20221117",
+   "measure": "",
+   "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_neighborhood_poverty_20230105",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_occupation_segregation_20220718",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_people_of_color_20230621",
+   "measure": "ppop_ogatlas",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_population_growth_20230523",
+   "measure": "pdif_pop_comb",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_race_ethnicity_20230308",
+   "measure": "ppop_ogatlas",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_racial_generation_gap_20230302",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_school_poverty_20230103",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_affh_tenants_all_programs",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_affh_tenants_other_multifamily",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_affh_tenants_project_based_section_8",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_affh_tenants_public_housing",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_food_access",
+   "measure": "share of Black residents beyond ½ mile (%)",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_food_access",
+   "measure": "share of White residents beyond ½ mile (%)",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_food_access",
+   "measure": "share of Black residents in low-income low-access tracts (%)",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_food_access",
+   "measure": "share of White residents in low-income low-access tracts (%)",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_jj_motions_revoke_per100",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_jj_placed_out_home_per100",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_jj_probation_length_months",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_jj_probation_revoked_per100",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_jj_recidivism_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_jj_satisfactory_release_per100",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_all_other_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_animal_cruelty",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_arson",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_assault_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_bribery",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_burglary_breaking_&_entering",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_counterfeiting_forgery",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_curfew_loitering_vagrancy_viol",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_destruction_damage_vandalism_o",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_disorderly_conduct",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_driving_under_the_influence",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_drug_narcotic_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_embezzlement",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_extortion_blackmail",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_family_offenses,_nonviolent",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_fraud_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_homicide_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_human_trafficking",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_kidnapping_abduction",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_larceny_theft_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_liquor_law_violations",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_motor_vehicle_theft",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_pornography_obscene_material",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_prostitution_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_robbery",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_sex_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_sex_offenses,_non-forcible",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_stolen_property_offenses",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_trespass_of_real_property",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_nibrs_arrests_black_rr_weapon_law_violations",
+   "measure": "",
+   "registry": "ratio",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_parole_revocation_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_parole_revocation_rate_pooled",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_snap_takeup_proxy",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_sj_snap_takeup_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_test",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_tree_canopy_20250730",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_unemployment_20230110",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_voter_turnout_cps",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_wages_15hr_20221122",
+   "measure": "",
+   "registry": "count",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "nea_wages_median_20221021",
+   "measure": "U_MEDWAGE_ipums__agecat01_3",
+   "registry": "count",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "nea_wages_median_20221021",
+   "measure": "U_MEDWAGE_ipums__agecat01_4",
+   "registry": "count",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "nea_wages_median_20221021",
+   "measure": "U_MEDWAGE_ipums__agecat01_5",
+   "registry": "count",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "nea_working_poor_20221207",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.business_ownership_per_100lf",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.employment_population_ratio",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.future_ready_jobs_pct",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "percent_0_100"
+  },
+  {
+   "indicator_id": "nea.gdp_racial_equity_gap_usd",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.joblessness_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.labor_force_participation_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.neighborhood_poverty_exposure",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.occupational_employment_share",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_200pct",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_children_5to17",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_children_lt5",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_deep_150pct",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_rate",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_seniors",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_working_age",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.poverty_young_adults",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.school_poverty_high",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.unemployment_rate",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.workers_earning_above_15hr",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "usd"
+  },
+  {
+   "indicator_id": "nea.working_poor_rate",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea.working_poor_rate_150pct",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "no_leisure_physical_activity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "no_personal_doctor",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "no_physical_activity",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nonemployer_receipts",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "obesity_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "occupational_representation",
+   "measure": "occupational_representation",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "omaha_code_violations_per_10k_zcta",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "oos_suspension_1",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "oos_suspension_multiple",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "owner_occupancy_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "pep_v2025_population_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "physics_enrollment",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "poor_mental_health",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "poor_sleep_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "population.race_share_2023",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "poverty_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "qwi_employment_share_2024",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "qwi_turnover_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "racial_composition",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "restraint_seclusion",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "saipe_child_poverty_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "saipe_poverty_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "sat_act",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "school_arrest",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "search_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "severe_housing_burden",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "social_justice.jail_booking_race_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "social_justice.juvenile_placement_race_share",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "social_justice.nibrs_arrestees_share_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "social_justice.nibrs_offenders_share_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "social_justice.nibrs_victims_share_race",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "specialed_oos_suspension",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "SS001",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "SS002",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "SS003",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "SS005",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "SS006",
+   "measure": "",
+   "registry": "proportion",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "stroke",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "stroke_prevalence",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "suicide",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "unemployment_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "unemployment_rate",
+   "measure": "unemployment_rate",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "uninsured_rate",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "unintentional_injury",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "WF001",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "WF002",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "WF003",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "WF004",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "WF005",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "WF006",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "WF007",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_edu_scorecard_avg_net_price_usd",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "index"
+  },
+  {
+   "indicator_id": "nea_edu_scorecard_median_debt_completers_usd",
+   "measure": "",
+   "registry": "usd",
+   "guesser": "index"
+  }
+ ]
+}

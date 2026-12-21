@@ -1,0 +1,1460 @@
+{
+ "_doc": "Data fixes applied reversibly by scripts/data-quality/apply-fixes.mjs (see CHANGELOG.md for before/after counts). Every rule carries its class, reason and evidence. Evidence tags: CENSUS = verified against api.census.gov (reports/census-verification.json), SRC = traced to the source row/definition, POLICY = standard rule (docs/data-standard.md) when no recoverable truth exists: conflicting rows are excluded, never guessed.",
+ "rules": [
+  {
+   "id": "F01",
+   "file": "geo_indicators_acs_allrace_county.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs_unemployment_rate"
+   },
+   "class": "IMPOSSIBLE",
+   "reason": "county-level acs_unemployment_rate is wrong: values up to 1150% and e.g. Douglas White 24.15% (true ~3%).",
+   "evidence": "CENSUS: ACS5 2023 S2301_C04 by race, 448 county x race cells compared, only 29.7% within 1.5 pts, median abs diff 8.5 pts. ZCTA copy of the same indicator PASSES (100%), WF001 PASSES (481/481) -> only this county file is defective. Replacement: acs_unemployment_rate_v2 from data-gap-econ."
+  },
+  {
+   "id": "F02",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "poverty_rate",
+    "measure": "poverty_rate"
+   },
+   "class": "SCALE_MIX",
+   "reason": "stored as 0-1 fraction while the same indicator_id is 0-100 percent in city/tract/ZCTA files (displayed as 0.1%).",
+   "evidence": "CENSUS: x100 matches S1701 C03 by race for 2022 (529/535 within 1.5 pts, median diff 0.02)."
+  },
+  {
+   "id": "F03",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "homeownership_rate",
+    "measure": "homeownership_rate"
+   },
+   "class": "SCALE_MIX",
+   "reason": "stored as 0-1 fraction; zcta_comprehensive stores the same metric 0-100.",
+   "evidence": "CENSUS: x100 matches ACS B25003A-I owner/total for 2022 (287/291 within 2 pts, median diff 0.00)."
+  },
+  {
+   "id": "F04",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "poverty_rate"
+   },
+   "class": "SCALE_MIX",
+   "reason": "0-1 fraction vs 0-100 elsewhere for the same indicator_id.",
+   "evidence": "CENSUS: x100 vs S1701 (2022) median diff 0.03; 81% within 1.5 pts (residual = 'Other'/'Mixed' group definitions differ)."
+  },
+  {
+   "id": "F05",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "economics.poverty"
+   },
+   "class": "SCALE_MIX",
+   "reason": "alias of poverty_rate (identical values), same fraction scale.",
+   "evidence": "SRC: 418 identical cells with poverty_rate in the same file (profile contamination scan)."
+  },
+  {
+   "id": "F06",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "homeownership_rate"
+   },
+   "class": "SCALE_MIX",
+   "reason": "0-1 fraction vs 0-100 elsewhere.",
+   "evidence": "CENSUS: x100 vs ACS B25003A-I (2022): median diff 0.00, 83% within 2 pts."
+  },
+  {
+   "id": "F07",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "economics.homeownership"
+   },
+   "class": "SCALE_MIX",
+   "reason": "alias of homeownership_rate, same fraction scale.",
+   "evidence": "SRC: 361 identical cells with homeownership_rate."
+  },
+  {
+   "id": "F08",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "where": "geo_orphan",
+   "class": "ORPHAN_GEO",
+   "reason": "geography_id '310' (truncated county FIPS) cannot be resolved to any county.",
+   "evidence": "SRC: 6 rows, ids not in geo_crosswalk.json; no recoverable FIPS."
+  },
+  {
+   "id": "F09",
+   "file": "geo_indicators_education_r1_allrace.json",
+   "action": "remove",
+   "where": "geo_orphan",
+   "class": "ORPHAN_GEO",
+   "reason": "geography_id '310' (truncated county FIPS).",
+   "evidence": "SRC: 6 rows, unresolvable."
+  },
+  {
+   "id": "F10",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "remove",
+   "where": "geo_orphan",
+   "class": "ORPHAN_GEO",
+   "reason": "geography_id '310' (truncated county FIPS).",
+   "evidence": "SRC: 24 rows, unresolvable."
+  },
+  {
+   "id": "F11",
+   "file": "geo_indicators_education_expanded.json",
+   "action": "remove",
+   "match": {
+    "nullValue": true
+   },
+   "where": "year_bad",
+   "class": "NULLS",
+   "reason": "empty placeholder stubs: null value, no year, no geography id, no race.",
+   "evidence": "SRC: 333 rows, every one has value null and year null/'undefined'."
+  },
+  {
+   "id": "F12",
+   "file": "geo_indicators_education_expanded.json",
+   "action": "remove",
+   "where": "race_unmapped",
+   "class": "RACE_UNMAPPED",
+   "reason": "race code NE/NP is not a race group (no definition in source).",
+   "evidence": "SRC: 88 rows."
+  },
+  {
+   "id": "F13",
+   "file": "geo_indicators_health_allrace_county.json",
+   "action": "remove",
+   "where": "geo_orphan",
+   "class": "NULLS",
+   "reason": "blank placeholder rows (empty indicator_id, geography, race, value).",
+   "evidence": "SRC: 20 rows with every field empty (19 with a year, 1 without)."
+  },
+  {
+   "id": "F14",
+   "file": "geo_indicators_justice_allrace_v2.json",
+   "action": "remove",
+   "where": "year_bad",
+   "class": "YEAR_BAD",
+   "reason": "rows have no year at all; cannot be placed in time.",
+   "evidence": "SRC: 8 rows (justice.jail x6, justice.juvenile_placement_rate x2); canonical copy with year exists in geo_indicators_justice_canonical.json.",
+   "fileDeletedAfter": "the file was deleted by another session after this rule emptied/obsoleted it (2026-12-20); rule kept as the evidence record"
+  },
+  {
+   "id": "F15",
+   "file": "geo_indicators_social_justice.json",
+   "action": "remove",
+   "where": "race_unmapped",
+   "class": "RACE_UNMAPPED",
+   "reason": "raceth '99' with a numeric raceth_label '07': not a real race label or code.",
+   "evidence": "SRC: 80 rows."
+  },
+  {
+   "id": "F16",
+   "file": "geo_indicators_city_supplemental.json",
+   "action": "set",
+   "field": "geo_type",
+   "value": "city",
+   "match": {
+    "geoRawType": "county",
+    "fieldStartsWith": {
+     "field": "geo_code_long",
+     "prefix": "City:"
+    }
+   },
+   "class": "ORPHAN_GEO",
+   "reason": "geo_type says county but geo_code_long is a City:<name> place id.",
+   "evidence": "SRC: 422 rows, GEO_NAME e.g. 'Douglas County, NE' but geography_id 'City:Omaha', geography_level 'City'."
+  },
+  {
+   "id": "F17",
+   "file": "geo_indicators_economics_commute_disability.json",
+   "action": "prefix_field",
+   "field": "geo_code_long",
+   "prefix": "31",
+   "match": {
+    "geoRawType": "07",
+    "fieldLength": {
+     "field": "geo_code_long",
+     "length": 5
+    }
+   },
+   "class": "ORPHAN_GEO",
+   "reason": "place FIPS stored without the state prefix ('28000' = Lincoln city; real Place FIPS is 3128000).",
+   "evidence": "SRC: GEO_NAME 'Lincoln City, NE' for code 28000; the 17-char composite form used by the other 11 wired files for Lincoln ends in 3128000."
+  },
+  {
+   "id": "F18",
+   "file": "geo_indicators_demographics_part1.json",
+   "action": "set",
+   "field": "geo_code_long",
+   "value": "31",
+   "match": {
+    "field": "geo_code_long",
+    "fieldEq": "00-0000-000"
+   },
+   "class": "ORPHAN_GEO",
+   "reason": "state-level school-system code '00-0000-000' is not a FIPS; the row is the Nebraska statewide total.",
+   "evidence": "SRC: GEO_NAME 'STATE OF NEBRASKA', geo_type state, 156 rows."
+  },
+  {
+   "id": "F19",
+   "file": "canonical_extended_allrace.json",
+   "action": "prefer_nh",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "'White alone' (includes Hispanic) and 'White alone, not Hispanic' both normalize to 'white' and collide; Hispanic is its own group so the non-Hispanic variant is the mutually-exclusive one.",
+   "evidence": "CENSUS: B02001_002E White alone 2024 = 1,540,812 (the dropped row), so both rows were individually correct, only the group definitions collide. 16 keys."
+  },
+  {
+   "id": "F20",
+   "file": "geo_indicators_demographics_part1.json",
+   "action": "prefer_nh",
+   "match": {
+    "indicator_id": "nea_demographics_pep_population"
+   },
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "same White alone vs White alone NH collision in Census PEP population by race.",
+   "evidence": "SRC: 17 keys, values 1,692,411 (alone) vs 1,503,090 (NH)."
+  },
+  {
+   "id": "F21",
+   "file": "geo_indicators_economics__snap_takeup.json",
+   "action": "prefer_nh",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "'White' and 'White NH' collide.",
+   "evidence": "SRC: 3 keys."
+  },
+  {
+   "id": "F22",
+   "file": "geo_indicators_economics_commute_disability.json",
+   "action": "prefer_nh",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "'White' and 'White NH' collide (disability pct).",
+   "evidence": "SRC: 3 keys."
+  },
+  {
+   "id": "F23",
+   "file": "geo_indicators_economics__poverty_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs_poverty_rate_2024",
+    "race": "white",
+    "geoLevel": "state",
+    "valueEq": 8.63
+   },
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "two 'White (Non-Hispanic)' rows: 8.35 and 8.63; 8.63 is the White-alone (incl. Hispanic) rate mislabeled.",
+   "evidence": "CENSUS: ACS 2024 B17001H (White NH) = 8.35%, B17001A (White alone) = 8.63%."
+  },
+  {
+   "id": "F24",
+   "file": "geo_indicators_economics__poverty_allrace.json",
+   "action": "drop_null_dupes",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "null duplicate beside a valued row for the same key.",
+   "evidence": "SRC: school/neighborhood poverty keys with [value, null]."
+  },
+  {
+   "id": "F25",
+   "file": "geo_indicators_economics__poverty_allrace.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: same natural key with different values and no source to arbitrate -> exclude both, never guess.",
+   "evidence": "SRC: remaining conflicts after F23/F24 (school poverty tiers, child poverty 6.99 vs 7.86)."
+  },
+  {
+   "id": "F26",
+   "file": "geo_indicators_education_allrace_v2.json",
+   "action": "remove",
+   "match": {
+    "fieldIn": {
+     "field": "raceth",
+     "values": [
+      "08",
+      "09"
+     ]
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "raceth 08/09 ('Asian American'/'Pacific Islander') rows are a different, headcount-bearing coding (iss_suspension Asian = 8,964, gifted_talented = 1,603) stored under rate indicator ids with years 2018/2023; the real rows use raceth 04/06 and year 2023-24.",
+   "evidence": "SRC: 102 rows; the identical 1603/203 counts repeat across gifted_talented and grade_retention for the same race."
+  },
+  {
+   "id": "F28",
+   "file": "geo_indicators_health_nchs_mortality.json",
+   "action": "remove",
+   "match": {
+    "rawRaceRe": "- (Female|Male)$"
+   },
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "sex-split rows ('Black - Female') are mapped to the race only (lib/data.ts) and collide with the race total on the same key; totals for every race are present, the sex dimension is not displayable.",
+   "evidence": "SRC: 1,116 sex-split rows removed (Black/White/All Races x Female/Male), 558 race totals kept. Sex dimension loss documented in CHANGELOG."
+  },
+  {
+   "id": "F29",
+   "file": "geo_indicators_social_justice_jj2025.json",
+   "action": "remove",
+   "match": {
+    "rawRace": "Unknown"
+   },
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "'Unknown' race is not 'Other' but is mapped to it and collides with the real 'Other' rows.",
+   "evidence": "SRC: 3 keys, e.g. petitions_filed Other=1 vs Unknown=987."
+  },
+  {
+   "id": "F30",
+   "file": "geo_indicators_health_brfss.json",
+   "action": "split_indicator_by_label",
+   "match": {
+    "indicator_id": "nea_health_brfss_asthma"
+   },
+   "class": "LABEL_CONFLICT",
+   "reason": "two different survey questions ('currently have asthma', 'ever told asthma') share one indicator_id+measure and collide.",
+   "evidence": "SRC: row `indicator` text differs; values Black Yes 21.87 vs 24.32. Split into one indicator_id per question, no value touched."
+  },
+  {
+   "id": "F31",
+   "file": "geo_indicators_health_brfss.json",
+   "action": "split_indicator_by_label",
+   "match": {
+    "indicator_id": "nea_health_brfss_cardiovascular_disease"
+   },
+   "class": "LABEL_CONFLICT",
+   "reason": "heart attack / stroke / angina questions share one id+measure.",
+   "evidence": "SRC: 3 distinct question labels."
+  },
+  {
+   "id": "F32",
+   "file": "geo_indicators_health_brfss.json",
+   "action": "split_indicator_by_label",
+   "match": {
+    "indicator_id": "nea_health_brfss_disability_status"
+   },
+   "class": "LABEL_CONFLICT",
+   "reason": "six disability questions share one id+measure.",
+   "evidence": "SRC: 'Are you blind...' vs 'difficulty doing errands alone' etc."
+  },
+  {
+   "id": "F33",
+   "file": "geo_city_data.json",
+   "action": "drop_conflicting_keys",
+   "match": {
+    "indicator_id": "nea_economics_quarterly_earnings_qwi"
+   },
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: two values ~10.2x apart for the same city/race/year (known ~10.2x split); no source to arbitrate.",
+   "evidence": "SRC: Bellevue White 2024 55369.8 vs 5411.75, 30 keys."
+  },
+  {
+   "id": "F34",
+   "file": "geo_indicators_education_kidscount.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: a KIDS COUNT id carries both the 'Number' and the 'Percent' data type under one id+measure; cannot tell which row is which.",
+   "evidence": "SRC: kidscount_10449 5733 vs 1.107, kidscount_107 20 vs 64000; 641 keys."
+  },
+  {
+   "id": "F35",
+   "file": "geo_indicators_health_cdc_expanded.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: same indicator/geo/race/year with different values (e.g. cdc_brfss_cancer White 9.5 vs 6.2) and no distinguishing field.",
+   "evidence": "SRC: 133 keys."
+  },
+  {
+   "id": "F36",
+   "file": "geo_indicators_housing.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: nea_housing_precarity national/state/place rows repeat with 2-3 different values per key.",
+   "evidence": "SRC: 114 keys."
+  },
+  {
+   "id": "F37",
+   "file": "geo_indicators_other.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: GDP/job growth keys repeat with different values (0.0224 vs -0.0213).",
+   "evidence": "SRC: 12 keys."
+  },
+  {
+   "id": "F38",
+   "file": "geo_indicators_social_justice.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: neighborhood poverty/ALICE/eviction/NEOC keys repeat with different values.",
+   "evidence": "SRC: 38 keys."
+  },
+  {
+   "id": "F39",
+   "file": "geo_indicators_infrastructure_allrace.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: INF003/INF006 Asian 2022 repeat with different values (0.1284 vs 0.6003).",
+   "evidence": "SRC: 9 keys."
+  },
+  {
+   "id": "F40",
+   "file": "geo_indicators_civic.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: broadband internet_any national Asian = 99.56 and 0.04 (two scales in one key).",
+   "evidence": "SRC: 3 keys."
+  },
+  {
+   "id": "F41",
+   "file": "geo_indicators_demographics_allrace_v2.json",
+   "action": "drop_conflicting_keys",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "POLICY: DEM001/DEM004 repeat per county/race/year with different values.",
+   "evidence": "SRC: 148 keys."
+  },
+  {
+   "id": "F42",
+   "file": "geo_indicators_demographics_part3.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "nea_demographics_school_mobility_2024",
+    "measure": "mobility_pct",
+    "valueGt": 100
+   },
+   "class": "IMPOSSIBLE",
+   "reason": "school mobility rate of 1500% is impossible (data-entry error, ' 0000000000001500.00' at PATHWAYS BEYOND school, 2020).",
+   "evidence": "SRC: 1 row; median mobility 6.7%, p90 13.6%, next largest value <=100."
+  },
+  {
+   "id": "F43",
+   "file": "geo_indicators_demographics_part3.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "nea_demographics_internet_access",
+    "nonNumeric": true
+   },
+   "class": "VALUE_TYPE",
+   "reason": "categorical answers ('Yes'/'No'/'-9') stored in the numeric value field; not a quantity.",
+   "evidence": "SRC: 3,138 rows (has_fiber, has_wifi, school_devices, student_devices ...)."
+  },
+  {
+   "id": "F44",
+   "file": "health_zcta.json",
+   "action": "map_value",
+   "match": {
+    "nonNumeric": true
+   },
+   "map": {
+    "Very Low": 1,
+    "Low": 2,
+    "Moderate": 3,
+    "High": 4,
+    "Very High": 5
+   },
+   "class": "VALUE_TYPE",
+   "reason": "COI 3.0 quintile LEVEL names stored as text in the numeric value field; the documented level order is Very Low..Very High = quintile 1..5.",
+   "evidence": "SRC: Child Opportunity Index 3.0 technical documentation (5 levels, lowest to highest opportunity)."
+  },
+  {
+   "id": "F45",
+   "file": "geo_indicators_education_expanded.json",
+   "action": "remove",
+   "where": "geo_orphan",
+   "class": "ORPHAN_GEO",
+   "reason": "remaining 11 'sector' rows have no geography id and no race.",
+   "evidence": "SRC: college-continuation-by-sector stubs, value null."
+  },
+  {
+   "id": "F46",
+   "file": "geo_indicators_social_justice_r1_allrace.json",
+   "action": "set",
+   "field": "geography_level",
+   "value": "state",
+   "match": {
+    "geoRawType": "local",
+    "field": "geography_id",
+    "fieldEq": "31"
+   },
+   "class": "ORPHAN_GEO",
+   "reason": "geography_level 'local' with id '31' is the Nebraska statewide row (the 'local' rows with 5-digit ids are counties).",
+   "evidence": "SRC: 10 rows, id 31 = Nebraska state FIPS."
+  },
+  {
+   "id": "F47",
+   "file": "pipeline_staging/fork4_qwi_county_rows.json",
+   "action": "remove",
+   "where": "geo_orphan",
+   "class": "ORPHAN_GEO",
+   "reason": "county ids like 04000000000310055 are malformed (county FIPS digits shifted); the true county cannot be recovered with certainty.",
+   "evidence": "SRC: 21 rows; ids 310055/311090/311530 do not decode to a NE county FIPS."
+  },
+  {
+   "id": "F48",
+   "file": "geo_indicators_staging_housing.json",
+   "action": "prefer_nh",
+   "class": "DUP_KEY_CONFLICT",
+   "reason": "'White' (B25003A, incl. Hispanic) and 'white_nh' collide on one race key.",
+   "evidence": "SRC: 2 keys: homeownership 70.05 (White alone) vs 70.63 (White NH)."
+  },
+  {
+   "id": "F49",
+   "file": "geo_indicators_social_justice_jj2025.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Juvenile Justice Petitions (JJ 2025)",
+   "match": {
+    "indicator_id": "nea_jj_petitions_2025"
+   },
+   "class": "LABEL_CONFLICT",
+   "reason": "two spellings of one indicator label ('Juvenile Petitions' / 'Juvenile Justice Petitions').",
+   "evidence": "SRC: 2 label variants for one indicator_id."
+  },
+  {
+   "id": "F51",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "unemployment_rate"
+   },
+   "class": "SCALE_MIX",
+   "reason": "0-1 fraction; every other unemployment source is 0-100.",
+   "evidence": "CENSUS: Douglas 2022 White 0.0294->2.94 vs S2301 2.9, Black 8.85 vs 8.9, Latino 4.08 vs 4.1."
+  },
+  {
+   "id": "F52",
+   "file": "geo_indicators_health_chronic_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "uninsured_rate",
+    "year": "2019-2023"
+   },
+   "class": "SCALE_MIX",
+   "reason": "the 2019-2023 period rows (Asian American, Pacific Islander, Mixed/other; raceth 08/09/07) are 0-1 fractions while every other year of the same indicator is 0-100 percent; parseInt('2019-2023') also collides them with year 2019.",
+   "evidence": "CENSUS: ACS 2023 5-yr C27001D Asian uninsured = 7.02% vs row 0.070198 x100 = 7.02; C27001E NHPI 15.63% vs 0.156 x100."
+  },
+  {
+   "id": "F53",
+   "file": "geo_indicators_health_insurance_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "health.uninsured_rate",
+    "year": "2019-2023"
+   },
+   "class": "SCALE_MIX",
+   "reason": "same fraction-vs-percent mix on the 2019-2023 Asian American / Pacific Islander rows.",
+   "evidence": "CENSUS: state Asian row 0.070198 x100 = 7.02 = C27001D.",
+   "fileDeletedAfter": "the file was deleted by another session after this rule emptied/obsoleted it (2026-12-20); rule kept as the evidence record"
+  },
+  {
+   "id": "F54",
+   "file": "geo_indicators_health_allrace_county.json",
+   "action": "remove",
+   "match": {
+    "field": "indicator_id",
+    "fieldEq": ""
+   },
+   "class": "NULLS",
+   "reason": "blank rows with an empty indicator_id (US-level placeholders).",
+   "evidence": "SRC: rows with indicator_id '' and value ''."
+  },
+  {
+   "id": "F55",
+   "file": "geo_indicators_demographics_part3.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "nea_demographics_internet_access",
+    "measure": "student_devices"
+   },
+   "class": "VALUE_TYPE",
+   "reason": "student_devices is Yes/No/-9 categorical (-9 = missing sentinel), no numeric content.",
+   "evidence": "SRC: 1,046 rows."
+  },
+  {
+   "id": "F56",
+   "file": "geo_indicators_social_justice_r1_allrace.json",
+   "action": "remove",
+   "where": "geo_orphan",
+   "class": "ORPHAN_GEO",
+   "reason": "geography_id '310' (truncated county FIPS).",
+   "evidence": "SRC: 2 rows."
+  },
+  {
+   "id": "F57",
+   "file": "geo_indicators_demographics_part1.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "nea_demographics_pep_population",
+    "year": "2020 base"
+   },
+   "class": "YEAR_BAD",
+   "reason": "year '2020 base' (Census April-2020 base estimate) parses to 2020 and collides with the 2020 vintage estimate (AIAN 34,245 vs 34,533).",
+   "evidence": "SRC: 7 rows; the 2020 estimate series is kept."
+  },
+  {
+   "id": "F58",
+   "file": "*",
+   "action": "flag_small_cells",
+   "class": "BOUNDARY",
+   "reason": "POLICY (data-standard 6): an exact 0% or 100% rate in a small geography or small group is a small-cell artifact (cf. results-client isExactBoundaryRate); rows are KEPT but flagged suppressed:true so no consumer shows them; rows with a shipped denominator < 100 are flagged the same way.",
+   "evidence": "SRC: owner_occupancy_rate Black = 0 in Alliance/Beatrice/Blair, 100 in Broken Bow while Omaha Black 28.82 matches ACS B25003B (6634/23016)."
+  },
+  {
+   "id": "F59",
+   "file": "*",
+   "action": "keep_total_strata",
+   "totals": {
+    "pov_escat01": "0",
+    "firm_type01": "0",
+    "industry": "00",
+    "occsoc_eri": "0",
+    "occsoc_gen": "0",
+    "tranmode01": "0",
+    "immig": "0",
+    "sex": "0",
+    "ed_acs03": "0"
+   },
+   "class": "STRATA_COLLAPSE",
+   "reason": "IPUMS/OG-Atlas files carry stratified slices (poverty status 1/2, firm type 1/2, industry, occupation group, transport mode, immigrant, sex) that share (indicator, measure, geography, year, race) with the total row; the display key ignores those fields so up to 37 different values compete for one cell (e.g. nea_educational_attainment, nea_school_discipline). Only the total stratum ('0' / industry '00') is kept.",
+   "evidence": "SRC: profile 'strata' scan: pov_escat01 non-total in 9 wired files (education 2,100 rows, workforce 5,892, housing 2,442 ...); app excludeRow already did this for geo_indicators_other.json only."
+  },
+  {
+   "id": "F60",
+   "file": "*",
+   "action": "split_by_field",
+   "field": "agecat01",
+   "labelAs": "age group",
+   "class": "STRATA_COLLAPSE",
+   "reason": "wages/workforce slices exist only per age bracket (agecat01 3/4/5, no all-ages total row), so three different wages shared one cell. The bracket is folded into `measure` (indicator_id unchanged so the wiring-level excludes keep working); no value changed, no guess at the bracket meaning.",
+   "evidence": "SRC: geo_indicators_economics__wages_median.json agecat01 {3:876,4:876,5:876}; workforce {3:1752,4:1752,5:1752}."
+  },
+  {
+   "id": "F61",
+   "file": "*",
+   "action": "split_collapsing_dims",
+   "class": "STRATA_COLLAPSE",
+   "reason": "rows that differ only in extra dimension fields the display key ignores (school grade, educational-attainment level, employment measure type, rent/own status, survey question, KIDS COUNT data_format Number vs Percent ...) collapsed onto one cell. Whatever fields actually vary inside such collisions are folded into `measure` (lossless; unique keys; indicator_id unchanged).",
+   "evidence": "SRC: validator STRATA_COLLAPSE: demographics enrollment by grade_code (33k rows), education ed_acs05 (8.5k), employment emp_meas01 (1.1k), housing rentown01/houseburd01 (0.7k), cdc_expanded question (344), kidscount data_format Number/Percent (418), environmental_health flood-risk strata (64)."
+  },
+  {
+   "id": "F62",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "flag_small_universe",
+   "universe": "poverty",
+   "useCv": true,
+   "match": {
+    "indicator_id": "poverty_rate",
+    "measure": "poverty_rate"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units or CV>0.40 are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F63",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "flag_small_universe",
+   "universe": "poverty",
+   "useCv": true,
+   "match": {
+    "indicator_id": "poverty_rate"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units or CV>0.40 are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F64",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "flag_small_universe",
+   "universe": "poverty",
+   "useCv": true,
+   "match": {
+    "indicator_id": "economics.poverty"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units or CV>0.40 are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F65",
+   "file": "geo_indicators_acs_allrace_county.json",
+   "action": "flag_small_universe",
+   "universe": "poverty",
+   "useCv": true,
+   "match": {
+    "indicator_id": "acs_poverty_rate"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units or CV>0.40 are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F66",
+   "file": "geo_indicators_social_services_allrace.json",
+   "action": "flag_small_universe",
+   "universe": "poverty",
+   "useCv": true,
+   "match": {
+    "indicator_id": "SS001",
+    "measure": "SS001"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units or CV>0.40 are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F67",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "flag_small_universe",
+   "universe": "tenure",
+   "useCv": false,
+   "match": {
+    "indicator_id": "homeownership_rate",
+    "measure": "homeownership_rate"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F68",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "flag_small_universe",
+   "universe": "tenure",
+   "useCv": false,
+   "match": {
+    "indicator_id": "homeownership_rate"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F69",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "flag_small_universe",
+   "universe": "tenure",
+   "useCv": false,
+   "match": {
+    "indicator_id": "economics.homeownership"
+   },
+   "class": "SMALL_N",
+   "reason": "POLICY (data-standard 6): a rate whose sample universe is below 100 (or, for poverty, whose ACS count has CV > 0.40) is not reliable; e.g. Lancaster NHPI poverty 80.5%.",
+   "evidence": "CENSUS: county x race universe (B17001A-I/B25003A-I _001E, MOE _002M) pulled by pull-universes.mjs; rows whose universe < 100 persons/units are flagged suppressed:true (values kept)."
+  },
+  {
+   "id": "F70",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "scale",
+   "factor": 100,
+   "match": {
+    "indicator_id": "unemployment_rate",
+    "measure": "unemployment_rate"
+   },
+   "class": "SCALE_MIX",
+   "reason": "0-1 fraction while the same indicator_id is 0-100 elsewhere (r1_allrace) -- /results groups them into one row.",
+   "evidence": "CENSUS: x100 vs S2301 C04 by race, 2022 county: 487/487 within 1.5 pts, median diff 0.00."
+  },
+  {
+   "id": "F71",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "economics.unemployment"
+   },
+   "class": "CONTAMINATION",
+   "reason": "alias 'economics.unemployment' is NOT an alias of unemployment_rate (its values ~0.63 differ from unemployment_rate ~0.03 in 601 of 638 cells) and matches neither the Census employment-population ratio nor labor-force participation: a mislabeled measure with no recoverable definition.",
+   "evidence": "CENSUS: x100 vs S2301 C03 (EPR) 17.7% within 1.5 pts, vs C02 (LFPR) 17.2% (median diff 8.6-9.0 pts); every other economics.* alias in the file is 100% identical to its bare sibling."
+  },
+  {
+   "id": "F72",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicatorIn": [
+     "economics.homeownership",
+     "economics.median_household_income",
+     "economics.per_capita_income",
+     "economics.poverty",
+     "economics.occupational_representation",
+     "economics.mortgage_denial",
+     "economics.severe_housing_burden"
+    ]
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "dotted alias ids hold exactly the same cells as the bare ids (100% identical, 540/289/431/641/490/7/6); two ids for one measure double-count in disparity ranking, critical-gap counts and the REI.",
+   "evidence": "SRC: identity scan of every dotted id vs its bare sibling in the r1 files."
+  },
+  {
+   "id": "F73",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicatorIn": [
+     "health.no_personal_doctor",
+     "health.diabetes",
+     "health.current_smoking",
+     "health.poor_mental_health",
+     "health.no_physical_activity",
+     "health.fair_poor_health",
+     "health.obesity",
+     "health.uninsured",
+     "health.cost_barrier_care"
+    ]
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "dotted alias ids identical (100%) to the bare ids (no_personal_doctor 64/64, diabetes_prevalence 46/46, current_smoking 40/40, ...).",
+   "evidence": "SRC: identity scan."
+  },
+  {
+   "id": "F74",
+   "file": "geo_indicators_education_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "education.expulsion"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "identical to expulsion_rate in 324/324 cells.",
+   "evidence": "SRC: identity scan."
+  },
+  {
+   "id": "F75",
+   "file": "geo_indicators_social_justice_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "justice.juvenile_placement_rate"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "identical to juvenile_placement_rate in 3/3 cells.",
+   "evidence": "SRC: identity scan."
+  },
+  {
+   "id": "F76",
+   "file": "geo_indicators_city_supplemental.json",
+   "action": "set_template",
+   "field": "indicator",
+   "template": "${indicator} — county estimate",
+   "match": {
+    "isProxy": true
+   },
+   "class": "PROXY_UNLABELED",
+   "reason": "every one of the 422 rows is a COUNTY estimate (is_proxy:true, proxy_source county_<fips>) stored under a city id, so /results for Omaha shows Douglas County's numbers (poverty 11.0%, income $76,083) with no disclosure. The label now says county estimate; values untouched; the row still carries GEO_NAME + proxy_source for the county.",
+   "evidence": "SRC: Omaha poverty 11.01 = acs5_2022 Douglas County Total (proxy_source county_31055); results-client.tsx never reads is_proxy/proxy_source."
+  },
+  {
+   "id": "F77",
+   "file": "canonical_extended_allrace.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Population Share by Race",
+   "match": {
+    "indicator_id": "DEM001"
+   },
+   "class": "LABEL_RAW",
+   "reason": "rows carry no `indicator` label; this file is wired before geo_indicators_demographics_allrace_v2.json so first-seen-wins rendered the raw code DEM001.",
+   "evidence": "SRC: label identical to demographics_allrace_v2 indicator_label (data-gap-wiring request)."
+  },
+  {
+   "id": "F78",
+   "file": "canonical_extended_allrace.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Population Growth 2010-2020",
+   "match": {
+    "indicator_id": "DEM002"
+   },
+   "class": "LABEL_RAW",
+   "reason": "rows carry no `indicator` label; this file is wired before geo_indicators_demographics_allrace_v2.json so first-seen-wins rendered the raw code DEM002.",
+   "evidence": "SRC: label identical to demographics_allrace_v2 indicator_label (data-gap-wiring request)."
+  },
+  {
+   "id": "F79",
+   "file": "canonical_extended_allrace.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Median Age by Race",
+   "match": {
+    "indicator_id": "DEM003"
+   },
+   "class": "LABEL_RAW",
+   "reason": "rows carry no `indicator` label; this file is wired before geo_indicators_demographics_allrace_v2.json so first-seen-wins rendered the raw code DEM003.",
+   "evidence": "SRC: label identical to demographics_allrace_v2 indicator_label (data-gap-wiring request)."
+  },
+  {
+   "id": "F80",
+   "file": "canonical_extended_allrace.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Foreign-Born Rate by Race",
+   "match": {
+    "indicator_id": "DEM004"
+   },
+   "class": "LABEL_RAW",
+   "reason": "rows carry no `indicator` label; this file is wired before geo_indicators_demographics_allrace_v2.json so first-seen-wins rendered the raw code DEM004.",
+   "evidence": "SRC: label identical to demographics_allrace_v2 indicator_label (data-gap-wiring request)."
+  },
+  {
+   "id": "F81",
+   "file": "canonical_extended_allrace.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Linguistic Isolation by Race",
+   "match": {
+    "indicator_id": "DEM005"
+   },
+   "class": "LABEL_RAW",
+   "reason": "rows carry no `indicator` label; this file is wired before geo_indicators_demographics_allrace_v2.json so first-seen-wins rendered the raw code DEM005.",
+   "evidence": "SRC: label identical to demographics_allrace_v2 indicator_label (data-gap-wiring request)."
+  },
+  {
+   "id": "F82",
+   "file": "geo_indicators_civic.json",
+   "action": "suppress_rows",
+   "reasonText": "CPS sample n < 30",
+   "match": {
+    "indicator_id": "nea_voter_turnout_cps",
+    "race": "black",
+    "year": "2022"
+   },
+   "class": "SMALL_N",
+   "reason": "CPS Black voter turnout 2022 rests on n=26 respondents (< 30): unreliable.",
+   "evidence": "SRC: data-gap-justice CPS audit (new series nea_civ_cps_voter_turnout_pct agrees with the old one for every year with n>=30)."
+  },
+  {
+   "id": "F83",
+   "file": "geo_indicators_civic.json",
+   "action": "suppress_rows",
+   "reasonText": "CPS sample n < 30",
+   "match": {
+    "indicator_id": "nea_voter_turnout_cps",
+    "race": "black",
+    "year": "2024"
+   },
+   "class": "SMALL_N",
+   "reason": "CPS Black voter turnout 2024 rests on n=27 respondents (< 30): unreliable.",
+   "evidence": "SRC: data-gap-justice CPS audit (new series nea_civ_cps_voter_turnout_pct agrees with the old one for every year with n>=30)."
+  },
+  {
+   "id": "F84",
+   "file": "*",
+   "action": "set",
+   "field": "measure",
+   "value": "percent_of_stops",
+   "match": {
+    "indicator_id": "justice.arrest_given_stop"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "measure 'proportion' is wrong: values are percents of traffic stops (traffic stops), e.g. search rate White 2.34 / Black 4.52.",
+   "evidence": "SRC: source label 'search rate by race' (search-rate rows: Stanford Open Policing Project Nebraska; justice.arrest_given_stop rows: Lincoln Police Department); 0.98-5.61 cannot be 0-1 proportions or ratios of anything else in the file."
+  },
+  {
+   "id": "F85",
+   "file": "*",
+   "action": "set",
+   "field": "measure",
+   "value": "percent_of_stops",
+   "match": {
+    "indicator_id": "justice.search_rate"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "measure 'proportion' is wrong: values are percents of traffic stops (Stanford Open Policing), e.g. search rate White 2.34 / Black 4.52.",
+   "evidence": "SRC: source label 'search rate by race' (Stanford Open Policing Project Nebraska); 0.98-5.61 cannot be 0-1 proportions or ratios of anything else in the file."
+  },
+  {
+   "id": "F86",
+   "file": "*",
+   "action": "normalize_types",
+   "class": "STRING_NUMBERS",
+   "reason": "numeric values and 4-digit years stored as JSON strings ('0.1234', '2023') become numbers (standard: value is a JSON number); non-numeric markers like '*' are left as they are (they are real suppression markers).",
+   "evidence": "SRC: validator STRING_NUMBERS 144k rows in 18 wired files; app mapRaw already parseFloat/parseInt, so display is unchanged."
+  },
+  {
+   "id": "F87",
+   "file": "*",
+   "action": "flag_small_universe",
+   "universe": "poverty",
+   "useCv": true,
+   "match": {
+    "indicatorIn": [
+     "poverty_rate",
+     "acs_poverty_rate",
+     "acs5_2022.poverty_rate",
+     "acs5_2023.poverty_rate",
+     "acs5_2024.poverty_rate",
+     "acs_poverty_rate_2023",
+     "acs_poverty_rate_2024",
+     "SS001"
+    ]
+   },
+   "class": "SMALL_N",
+   "reason": "same small-sample rule as F62-F66 for every wired copy of the poverty rate (including city rows that are county proxies), because the page can read any of them.",
+   "evidence": "CENSUS: county x race universe/MOE (B17001A-I / B25003A-I) per vintage; universe < 100 or (poverty) ACS CV > 0.40 -> suppressed:true, value kept. Example: Lancaster NHPI poverty 80.5% (n=195, CV 0.47)."
+  },
+  {
+   "id": "F88",
+   "file": "*",
+   "action": "flag_small_universe",
+   "universe": "tenure",
+   "useCv": false,
+   "match": {
+    "indicatorIn": [
+     "homeownership_rate",
+     "acs_homeownership_rate",
+     "acs5_2022.homeownership_rate",
+     "acs5_2023.homeownership_rate",
+     "acs5_2024.homeownership"
+    ]
+   },
+   "class": "SMALL_N",
+   "reason": "universe < 100 occupied units for every wired copy of the homeownership rate.",
+   "evidence": "CENSUS: county x race universe/MOE (B17001A-I / B25003A-I) per vintage; universe < 100 or (poverty) ACS CV > 0.40 -> suppressed:true, value kept. Example: Lancaster NHPI poverty 80.5% (n=195, CV 0.47)."
+  },
+  {
+   "id": "F89",
+   "file": "*",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs_unemployment_rate",
+    "geoLevel": "zcta"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "superseded by acs_unemployment_rate_v2 (geo_indicators_economics_acs5_labor_zcta_<yr>.json, all 586 ZCTAs x 9 races x 2015-2024, now wired): two ids for one measure double-count in gaps and the REI. The old values were not wrong for ZCTA (2023: 2056/2056 cells within 1.5 pts of Census S2301, 785/791 equal to v2).",
+   "evidence": "CENSUS+SRC: S2301 check in reports/census-verification.json; overlap with v2 computed 2026-12-20."
+  },
+  {
+   "id": "F90",
+   "file": "*",
+   "action": "remove",
+   "match": {
+    "indicatorIn": [
+     "acs_poverty_rate",
+     "acs_median_household_income",
+     "acs_homeownership_rate",
+     "acs_bachelors_or_higher",
+     "acs_total_population"
+    ],
+    "geoLevel": "zcta"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "ZCTA copies in the legacy acs_allrace_zcta_<yr>.json files are superseded by the race-complete acs_poverty_rate_v2, acs_median_household_income_v2, acs5_b25003_homeownership_rate, acs5_c15002_bachelors_or_higher_rate, acs5_b01001_population (now wired, with explicit suppression rows); two ids for one measure double-count in gaps and the REI.",
+   "evidence": "SRC: reports/supersession.json (check-supersession.mjs): every overlapping cell agrees (poverty 7833/7833, income 9699/9699, homeownership 7250/7250, bachelors 8405/8405); old-only cells all exist in the new id as explicit suppressed rows (small_denominator / unreliable_small_sample / high_moe), i.e. cells the standard suppresses; population differs only by race basis (old White alone incl. Hispanic vs new White NH)."
+  },
+  {
+   "id": "F91",
+   "file": "*",
+   "action": "remove",
+   "match": {
+    "indicatorIn": [
+     "acs_poverty_rate",
+     "acs_median_household_income",
+     "acs_homeownership_rate",
+     "acs_bachelors_or_higher",
+     "acs_total_population"
+    ],
+    "geoLevel": "county"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "same supersession for the legacy county copy (geo_indicators_acs_allrace_county.json).",
+   "evidence": "SRC: reports/supersession.json (check-supersession.mjs): every overlapping cell agrees (poverty 7833/7833, income 9699/9699, homeownership 7250/7250, bachelors 8405/8405); old-only cells all exist in the new id as explicit suppressed rows (small_denominator / unreliable_small_sample / high_moe), i.e. cells the standard suppresses; population differs only by race basis (old White alone incl. Hispanic vs new White NH)."
+  },
+  {
+   "id": "F92",
+   "file": "geo_indicators_zcta_comprehensive.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "homeownership_rate",
+    "geoLevel": "zcta"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "superseded by acs5_b25003_homeownership_rate (ZCTA, all vintages).",
+   "evidence": "SRC: reports/supersession.json (check-supersession.mjs): every overlapping cell agrees (poverty 7833/7833, income 9699/9699, homeownership 7250/7250, bachelors 8405/8405); old-only cells all exist in the new id as explicit suppressed rows (small_denominator / unreliable_small_sample / high_moe), i.e. cells the standard suppresses; population differs only by race basis (old White alone incl. Hispanic vs new White NH)."
+  },
+  {
+   "id": "F93",
+   "file": "geo_indicators_city_supplemental.json",
+   "action": "remove",
+   "match": {
+    "indicatorIn": [
+     "acs5_2022.median_household_income",
+     "acs5_2022.poverty_rate",
+     "acs5_2022.unemployment_rate",
+     "acs5_2022.homeownership_rate",
+     "acs5_2022.total_population",
+     "acs5_2022.bachelors_or_higher"
+    ]
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "these 'county estimate' rows (Douglas County values stored under Omaha etc.) are superseded by real place-level ACS rows for ALL Nebraska places (acs5_* place files, 2015-2024); showing both put a county proxy beside the true city value (Omaha poverty 11.0% county estimate vs 13.5% city). CHR health proxies (no place equivalent) stay, labelled 'county estimate'.",
+   "evidence": "SRC: Chrome 2026-12-20 Omaha page showed 'Poverty Rate — county estimate 11.0%' and 'Poverty rate 13.5%' as separate top gaps."
+  },
+  {
+   "id": "F94",
+   "file": "geo_indicators_health_mortality_allrace.json",
+   "action": "remove",
+   "match": {
+    "measure": "life_exp_at_birth"
+   },
+   "class": "CONTAMINATION",
+   "reason": "12 rows (Asian American and NHPI x 6 mortality ids) carry measure=life_exp_at_birth: life expectancy years (83.3948, 74.3209) filed under heart disease, stroke, suicide, homicide, unintentional injury and infant mortality. Identical value across 6 different indicators is impossible for 6 mortality measures.",
+   "evidence": "SRC: file inspection 2026-12-20: every other row in the file is a mortality rate (heart disease 27-225/100k, infant mortality 2.1-12.8/1,000); the 12 rows share one value per race group across all 6 ids and measure field says life_exp_at_birth. Life expectancy is published separately as nea_life_expectancy_20221216."
+  },
+  {
+   "id": "F95",
+   "file": "geo_indicators_zcta_health_insurance_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "health_insurance.pct_uninsured_zcta"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "superseded by acs5_c27001_uninsured_pct (health session, ZCTA 2015-2024 incl. race iterations): same ACS C27001 measure under a second id double-counts in gaps and the REI.",
+   "evidence": "SUPERSESSION (supersession-pair.mjs): 6,089/6,089 overlapping ZCTA x year x race cells agree within 1.5 pts. The 451 old-only cells were checked against the live Census API (B27001/C27001A-I _001E): 328 have universe < 100 and 123 are not published, i.e. cells the standard suppresses (docs section 6); 0 have a publishable universe.",
+   "fileDeletedAfter": "the file was deleted by another session after this rule emptied/obsoleted it (2026-12-20); rule kept as the evidence record"
+  },
+  {
+   "id": "F96",
+   "file": "geo_indicators_health_insurance_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "health.uninsured_rate"
+   },
+   "class": "DUPLICATE_ALIAS",
+   "reason": "superseded by acs5_c27001_uninsured_pct, which matches the Census API in every year while this county copy does not: second id for the same ACS C27001 county uninsured measure.",
+   "evidence": "CENSUS: live API C27001A-I county x race (universe >= 100), all-ages uninsured = (<19 + 19-64 + 65+ with no coverage)/total: acs5_c27001_uninsured_pct 100% within 1.5 pts in every year 2015-2024 (268-336 cells/yr); health.uninsured_rate only 75% (2015-2022: 175/234 ... 207/268) and 99.3% in 2023. Not a cell-for-cell replica, so the less accurate duplicate is retired rather than kept beside the correct one.",
+   "fileDeletedAfter": "the file was deleted by another session after this rule emptied/obsoleted it (2026-12-20); rule kept as the evidence record"
+  },
+  {
+   "id": "F97",
+   "file": "*",
+   "action": "flag_zero_pct_high_moe",
+   "class": "ZERO_PCT_HIGH_MOE",
+   "reason": "POLICY (data-standard 6, coordinator decision 2026-12-21): a percent-type estimate of exactly 0 whose MOE exceeds STATS.ZERO_PCT_MAX_MOE_PTS (9) percentage points is suppressed with reason high_moe. CV is undefined at 0 and the published ACS zero-count MOE (~9-15 people) over a universe of MIN_DENOMINATOR 100 is 9-15 points, i.e. the cell rests on a universe < 100. Rows are KEPT (value stays) and flagged suppressed:true so pages, downloads and gap ratios agree; zeros with MOE <= 9 points stay published.",
+   "evidence": "SRC: Census API ACS 5-year zero-count MOE = 9 (2017, max 13) and 10 (2022, max 15) people for B25003_003 and B01001B_001 across NE tracts; econ example tract 31055000600 white 2017: 0% MOE 16.98 points.",
+   "includeRegistered": true
+  },
+  {
+   "id": "F98",
+   "file": "geo_indicators_economics_acs5_per_capita_income_tract_2009.json",
+   "action": "suppress_rows",
+   "reasonText": "invalid_negative",
+   "match": {
+    "indicator_id": "acs_per_capita_income_v2",
+    "valueLt": 0
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "A per capita income below zero is not a meaningful statistic (usd must be >= 0). The Census API publishes -2580 (MOE 2105; B19301G, tract 31031955900, multiracial) and -4177 (MOE 5246; B19301I, tract 31081989100, Hispanic) for ACS 2005-2009 on 2000 boundaries: tiny-sample artifacts with an MOE as large as the estimate. The two rows are suppressed (value null, reason invalid_negative); the published numbers are kept in the saved original.",
+   "evidence": "SRC: api.census.gov/data/2009/acs/acs5 B19301G_001E tract 31-031-955900 = -2580 (M 2105); B19301I_001E tract 31-081-989100 = -4177 (M 5246), checked 2026-12-21."
+  },
+  {
+   "id": "F100",
+   "file": "geo_indicators_economics__quarterly_earnings_qwi.json",
+   "action": "set",
+   "field": "indicator_id",
+   "value": "nea_economics_quarterly_employment_qwi",
+   "match": {
+    "indicator_id": "nea_economics_quarterly_earnings_qwi",
+    "measure": "mean_employment"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "The QWI file carries two quantities under one id: mean_quarterly_earnings_usd (dollars) and mean_employment (job counts). The results table keeps one value per (id, place, race, year), so employment counts showed as dollars (Arthur County: White $34, Black $0 = 34.2 and 0 jobs). The employment rows move to their own id so each id has one unit.",
+   "evidence": "SRC: geo_indicators_economics__quarterly_earnings_qwi.json 263 mean_employment rows + geo_indicators_city_supplemental.json 30; Arthur County 31005 White mean_employment 34.2 vs mean_quarterly_earnings_usd 1749, Black employment 0."
+  },
+  {
+   "id": "F101",
+   "file": "geo_indicators_economics__quarterly_earnings_qwi.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Average Quarterly Employment",
+   "match": {
+    "indicator_id": "nea_economics_quarterly_earnings_qwi",
+    "measure": "mean_employment"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "label for the split-off employment id (see previous rule)",
+   "evidence": "SRC: geo_indicators_economics__quarterly_earnings_qwi.json 263 mean_employment rows + geo_indicators_city_supplemental.json 30; Arthur County 31005 White mean_employment 34.2 vs mean_quarterly_earnings_usd 1749, Black employment 0."
+  },
+  {
+   "id": "F102",
+   "file": "geo_indicators_city_supplemental.json",
+   "action": "set",
+   "field": "indicator_id",
+   "value": "nea_economics_quarterly_employment_qwi",
+   "match": {
+    "indicator_id": "nea_economics_quarterly_earnings_qwi",
+    "measure": "mean_employment"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "The QWI file carries two quantities under one id: mean_quarterly_earnings_usd (dollars) and mean_employment (job counts). The results table keeps one value per (id, place, race, year), so employment counts showed as dollars (Arthur County: White $34, Black $0 = 34.2 and 0 jobs). The employment rows move to their own id so each id has one unit.",
+   "evidence": "SRC: geo_indicators_economics__quarterly_earnings_qwi.json 263 mean_employment rows + geo_indicators_city_supplemental.json 30; Arthur County 31005 White mean_employment 34.2 vs mean_quarterly_earnings_usd 1749, Black employment 0."
+  },
+  {
+   "id": "F103",
+   "file": "geo_indicators_city_supplemental.json",
+   "action": "set",
+   "field": "indicator",
+   "value": "Average Quarterly Employment — county estimate",
+   "match": {
+    "indicator_id": "nea_economics_quarterly_earnings_qwi",
+    "measure": "mean_employment"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "label for the split-off employment id (see previous rule)",
+   "evidence": "SRC: geo_indicators_economics__quarterly_earnings_qwi.json 263 mean_employment rows + geo_indicators_city_supplemental.json 30; Arthur County 31005 White mean_employment 34.2 vs mean_quarterly_earnings_usd 1749, Black employment 0."
+  },
+  {
+   "id": "F104",
+   "file": "geo_indicators_housing_expanded.json",
+   "action": "fix_geo_level",
+   "match": {
+    "indicator_id": "nea_housing_eviction_filings"
+   },
+   "class": "GEO_LEVEL_MISMATCH",
+   "reason": "372 eviction-filing rows are named '<X> County' and carry a county GEOID but declare geo_type '5' (county subdivision) with a '05...' code; the level of a county row is geo_type '04' with a '04...' code (as every other legacy file). Corrected: geo_type '04', code '04' + the same county FIPS.",
+   "evidence": "SRC: geo-level-scan.mjs 2026-12-21: 372 rows, nea_housing_eviction_filings only, e.g. Adams County 05000000000031001, Douglas County 05000000000031055 (4 rows for Douglas in the sample ask)."
+  },
+  {
+   "id": "F105",
+   "file": "geo_indicators_social_services_allrace.json",
+   "action": "map_field",
+   "field": "raceth_label",
+   "map": {
+    "Asian NH": "Asian alone",
+    "AIAN NH": "American Indian / Alaska Native alone",
+    "NHPI NH": "Native Hawaiian / Pacific Islander alone",
+    "Multiracial NH": "Two or more races"
+   },
+   "match": {},
+   "class": "RACE_LABEL_BASIS",
+   "reason": "The labels 'Asian NH', 'AIAN NH', 'NHPI NH' and 'Multiracial NH' claim non-Hispanic, but the values are ACS iterations D, C, E and G (race alone / two or more races, ANY origin); only 'White NH' (iteration H) and 'Hispanic' (I) are what they say. Relabelled to race-alone labels the atlas already maps to the same groups; 'White NH' and 'Hispanic' are untouched.",
+   "evidence": "SRC: data-gap-health value check against api.census.gov ACS 5-year 2018 and 2023, state 31: file value = B22005x_002E/_001E, B25003x_003E/_001E, (B18101x_003E+_006E+_009E)/_001E to 6 decimals for iteration letters D/C/E/G (owner-answers-data-gap-health-notes.md)."
+  },
+  {
+   "id": "F106",
+   "file": "geo_indicators_social_services_allrace.json",
+   "action": "remove",
+   "match": {
+    "field": "raceth",
+    "fieldEq": "08"
+   },
+   "class": "STRATA_COLLAPSE",
+   "reason": "stray rows of another vintage/schema filed under the SS ids (see evidence); they sit beside the 2015-2024 ACS rows with a retired race code and, for SS006 2019-2023, no geo_code_long.",
+   "evidence": "SRC: 124 rows in geo_indicators_social_services_allrace.json carry raceth '08' (a retired NEA race code: Asian American / Pacific Islander) next to the ACS rows that use 04-07: years 1980, 2000, 2022, 2023 (IPUMS-era vintages) and 99 SS006 rows with year '2019-2023' that use geography_id/geography_level instead of the file's geo_code_long/geo_type. Dropped by (raceth:indicator:year=count): 08:SS001:1980=2; 08:SS001:2000=1; 08:SS001:2022=1; 08:SS002:2000=4; 08:SS003:1980=2; 08:SS003:2000=1; 08:SS003:2022=1; 08:SS005:2023=4; 08:SS006:1980=2; 08:SS006:2000=1; 08:SS006:2022=1; 08:SS006:2019-2023=72; 09:SS002:2000=4; 09:SS005:2023=1; 09:SS006:2019-2023=27. Original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F107",
+   "file": "geo_indicators_social_services_allrace.json",
+   "action": "remove",
+   "match": {
+    "field": "raceth",
+    "fieldEq": "09"
+   },
+   "class": "STRATA_COLLAPSE",
+   "reason": "stray rows of another vintage/schema filed under the SS ids (see evidence); they sit beside the 2015-2024 ACS rows with a retired race code and, for SS006 2019-2023, no geo_code_long.",
+   "evidence": "SRC: 124 rows in geo_indicators_social_services_allrace.json carry raceth '09' (a retired NEA race code: Asian American / Pacific Islander) next to the ACS rows that use 04-07: years 1980, 2000, 2022, 2023 (IPUMS-era vintages) and 99 SS006 rows with year '2019-2023' that use geography_id/geography_level instead of the file's geo_code_long/geo_type. Dropped by (raceth:indicator:year=count): 08:SS001:1980=2; 08:SS001:2000=1; 08:SS001:2022=1; 08:SS002:2000=4; 08:SS003:1980=2; 08:SS003:2000=1; 08:SS003:2022=1; 08:SS005:2023=4; 08:SS006:1980=2; 08:SS006:2000=1; 08:SS006:2022=1; 08:SS006:2019-2023=72; 09:SS002:2000=4; 09:SS005:2023=1; 09:SS006:2019-2023=27. Original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F108",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "flag_rows",
+   "reasonText": "data_quality_review",
+   "match": {
+    "indicatorIn": [
+     "cost_barrier_care",
+     "current_smoking",
+     "no_personal_doctor",
+     "no_physical_activity"
+    ]
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "The r1 health file's values for these four ids do not match their BRFSS definitions: cost_barrier_care Native American 84.2% / Other 92.3% (2022-2023); current_smoking White 4.4% in 2023 vs BRFSS 12.1% (and 77.8% in 2016, 16.7% in 2015); no_personal_doctor White 78.2% (61 of 64 rows outside a 8-30% band); no_physical_activity White 62.8% (22 of 24 rows outside 12-38%). Rows are KEPT and flagged suppressed:true, reason data_quality_review, until the owner re-pulls them.",
+   "evidence": "SRC: data-gap-health notes (cost_barrier_care, current_smoking vs BRFSS RFSMOK3 12.1%) + data-integrity band check 2026-12-21 over every id of geo_indicators_health_r1_allrace.json (bands: no_personal_doctor 8-30, diabetes 5-22, current_smoking 7-28, poor_mental_health 8-28, no_physical_activity 12-38, fair_poor_health 8-32, obesity 22-48, uninsured 2-30, cost_barrier_care 4-22)."
+  },
+  {
+   "id": "F109",
+   "file": "geo_indicators_workforce_allrace.json",
+   "action": "remove",
+   "match": {
+    "field": "raceth",
+    "fieldEq": "08"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "stray IPUMS-era rows of another measure/unit filed under the WF rate ids (see evidence)",
+   "evidence": "SRC: 38 rows in geo_indicators_workforce_allrace.json carry raceth '08'/'09' (Asian American / Pacific Islander of the retired NEA scheme) with IPUMS-era measures that are not the id's own (nUNEMP_ipums, nEMP_ipums, nAge_ipums, pAge_ipums, MEDWAGE_CURRdlrs_ipums, pPOV_100_ipums, Nemp_civ_16pls_ipums): counts and dollars filed under rate ids (WF001 Asian American Douglas 2010 = 113 'percent', WF002 1990 = 4146, WF006/WF007 2022 = 25767). value-sanity-scan.mjs RANGE finding 2026-12-21."
+  },
+  {
+   "id": "F110",
+   "file": "geo_indicators_workforce_allrace.json",
+   "action": "remove",
+   "match": {
+    "field": "raceth",
+    "fieldEq": "09"
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "stray IPUMS-era rows of another measure/unit filed under the WF rate ids (see evidence)",
+   "evidence": "SRC: 38 rows in geo_indicators_workforce_allrace.json carry raceth '08'/'09' (Asian American / Pacific Islander of the retired NEA scheme) with IPUMS-era measures that are not the id's own (nUNEMP_ipums, nEMP_ipums, nAge_ipums, pAge_ipums, MEDWAGE_CURRdlrs_ipums, pPOV_100_ipums, Nemp_civ_16pls_ipums): counts and dollars filed under rate ids (WF001 Asian American Douglas 2010 = 113 'percent', WF002 1990 = 4146, WF006/WF007 2022 = 25767). value-sanity-scan.mjs RANGE finding 2026-12-21."
+  },
+  {
+   "id": "F111",
+   "file": "canonical_extended_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicatorIn": [
+     "health.medicaid_enrollee_race_share",
+     "social_justice.jail_booking_race_share",
+     "social_justice.nibrs_arrestees_share_race",
+     "social_justice.nibrs_offenders_share_race",
+     "social_justice.nibrs_victims_share_race",
+     "social_justice.juvenile_placement_race_share",
+     "education.ipeds_bachelors_share",
+     "population.race_share_2023",
+     "economics.abs_employer_firms_share_race",
+     "economics.eeo1_share_all_employees",
+     "economics.eeo1_share_executives"
+    ],
+    "race": "all"
+   },
+   "class": "CONTAMINATION",
+   "reason": "The 'All races' row of a composition (share of a total across groups) id holds the MEAN of the group shares (16.67 = 100/6, 20 = 100/5, 14.29 = 100/7, 14.04, 13.50, 30.65), not 100: the share of all groups is trivially 100 and the stored number is wrong. Dropped (11 rows, one per id, Nebraska).",
+   "evidence": "SRC: value-sanity-scan.mjs ALL_SHARE 2026-12-21; population.race_share_2023 'All races' 14.040152 vs groups summing to 100 (White 79.88 ... Two or more 7.59; Hispanic 12.32 is an overlapping ethnicity row)."
+  },
+  {
+   "id": "F112",
+   "file": "geo_indicators_demographics_canonical.json",
+   "action": "map_field",
+   "field": "raceth_label",
+   "map": {
+    "Asian NH": "Asian alone",
+    "AIAN NH": "American Indian / Alaska Native alone",
+    "NHPI NH": "Native Hawaiian / Pacific Islander alone",
+    "Multiracial NH": "Two or more races"
+   },
+   "match": {
+    "indicator_id": "DEM003"
+   },
+   "class": "RACE_LABEL_BASIS",
+   "reason": "DEM003 (median age) is ACS B01002 by race iteration: White NH = iteration H, Hispanic = I, the other groups are race alone / two or more races, ANY origin. The 'NH' labels on those four groups were wrong. (DEM001 is B03002 non-Hispanic and keeps its labels.)",
+   "evidence": "SRC: data-gap-housing-edu notes_for_data_integrity: values reproduce B01002 iterations; ACS publishes no median age for non-Hispanic Asian/AIAN/NHPI/multiracial."
+  },
+  {
+   "id": "F113",
+   "file": "geo_indicators_demographics_canonical.json",
+   "action": "suppress_rows",
+   "reasonText": "data_quality_review",
+   "match": {
+    "indicatorIn": [
+     "DEM002",
+     "DEM004"
+    ]
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "DEM004 'Foreign-Born rate' is about 0.50 for every race group in Douglas County (White NH 0.506, Hispanic 0.488, Asian NH 0.512): it does not depend on race and is not a foreign-born rate. DEM002 'Population growth 2010-2020' shows Hispanic -82.4% in Douglas County and -85.85% elsewhere (min -100, max 2600): not credible. Suppressed (value null, reason data_quality_review) until the owner re-derives them.",
+   "evidence": "SRC: data-gap-housing-edu notes (not credible); data-integrity check 2026-12-21: DEM004 Douglas White NH .5058 Black .5126 Hispanic .4882 Asian NH .5120 AIAN NH .5150 Multiracial NH .4988."
+  },
+  {
+   "id": "F114",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "flag_rows",
+   "reasonText": "data_quality_review",
+   "match": {
+    "indicator_id": "obesity_prevalence",
+    "fieldIn": {
+     "field": "raceth_label",
+     "values": [
+      "Native American",
+      "Other",
+      "People of color"
+     ]
+    }
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "Native American (50-53%), Other (14-18%) and People of color rows are not BRFSS categories and fall outside the plausible band; White, Latino and Black cells match BRFSS exactly and are kept.",
+   "evidence": "SRC: data-gap-health re-check of geo_indicators_health_r1_allrace.json against its CDC BRFSS pull and ACS state rows (2026-12-21) + data-integrity band check."
+  },
+  {
+   "id": "F115",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "flag_rows",
+   "reasonText": "data_quality_review",
+   "match": {
+    "indicator_id": "uninsured_rate",
+    "fieldIn": {
+     "field": "raceth_label",
+     "values": [
+      "Latino",
+      "Native American"
+     ]
+    }
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "Latino 41-51% (2011-2016) conflicts with ACS state rows for the same group (24.9% in 2016, 21.5% in 2019); the Native American 30% row is implausible. White rows roughly agree and are kept.",
+   "evidence": "SRC: data-gap-health re-check of geo_indicators_health_r1_allrace.json against its CDC BRFSS pull and ACS state rows (2026-12-21) + data-integrity band check."
+  },
+  {
+   "id": "F116",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "flag_rows",
+   "reasonText": "data_quality_review",
+   "match": {
+    "indicator_id": "poor_mental_health",
+    "fieldIn": {
+     "field": "raceth_label",
+     "values": [
+      "Other",
+      "People of color"
+     ]
+    }
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "Other 63-67% and People of color 39-44% are not plausible poor-mental-health prevalence.",
+   "evidence": "SRC: data-gap-health re-check of geo_indicators_health_r1_allrace.json against its CDC BRFSS pull and ACS state rows (2026-12-21) + data-integrity band check."
+  },
+  {
+   "id": "F117",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "flag_rows",
+   "reasonText": "data_quality_review",
+   "match": {
+    "indicator_id": "diabetes_prevalence",
+    "fieldIn": {
+     "field": "raceth_label",
+     "values": [
+      "Other",
+      "People of color",
+      "Native American"
+     ]
+    }
+   },
+   "class": "UNIT_MISMATCH",
+   "reason": "Other 78-95%, People of color 79-96% and Native American 22-24% are not plausible diabetes prevalence.",
+   "evidence": "SRC: data-gap-health re-check of geo_indicators_health_r1_allrace.json against its CDC BRFSS pull and ACS state rows (2026-12-21) + data-integrity band check."
+  },
+  {
+   "id": "F118",
+   "file": "geo_indicators_civic_allrace.json",
+   "action": "flag_rows",
+   "reasonText": "data_quality_review",
+   "match": {
+    "indicatorIn": [
+     "civic.voter_turnout_rate",
+     "civic.voter_registration_rate"
+    ],
+    "race": "black"
+   },
+   "class": "CONTAMINATION",
+   "reason": "The 2024 Black values of civic.voter_turnout_rate (0.478) and civic.voter_registration_rate (0.537) have no support: the Current Population Survey recomputation (nea_voter_turnout_cps, nea_civ_cps_voter_turnout_pct / _registered_pct) suppresses Black 2024 (and 2022) for small sample size, while the White 2024 values (0.723, 0.785) equal CPS 72.32 / 78.53 exactly. Flagged suppressed:true, reason data_quality_review (value kept; reversible).",
+   "evidence": "SRC: data-integrity comparison of every voter id at state level 2026-12-21; justice's CPS recomputation (all 16 White and Black values of nea_voter_turnout_cps for 2008-2024 equal nea_civ_cps_voter_turnout_pct)."
+  }
+ ]
+}

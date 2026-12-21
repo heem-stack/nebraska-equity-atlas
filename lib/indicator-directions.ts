@@ -714,6 +714,7 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
 // 'median_household_income' in geo_indicators_county_allrace.json on this branch — confirmed
 // both spellings carry identical values for every race group, just under two different ids).
 import { metricKey } from './canonical/indicator-id';
+import { GENERATED_DIRECTIONS } from './indicator-directions.generated';
 
 let _metricDirectionMap: Record<string, IndicatorDirection> | null = null;
 
@@ -741,7 +742,8 @@ export function getIndicatorDirection(indicatorId: string): IndicatorDirection {
   const direct = INDICATOR_DIRECTION_MAP[indicatorId];
   if (direct != null) return direct;
   const viaMetric = getMetricDirectionMap()[metricKey(indicatorId)];
-  return viaMetric ?? 'neutral';
+  // registry-derived fallback (scripts/data-quality/build-registry.mjs): every registered id gets its direction without a hand-kept list
+  return viaMetric ?? GENERATED_DIRECTIONS[indicatorId] ?? 'neutral';
 }
 
 /**

@@ -1,0 +1,4 @@
+{
+ "_doc": "Single source for statistics constants shared by the data pipeline (scripts/data-quality/standard.mjs) and the app (import this JSON). ZERO_PCT_MAX_MOE_PTS: a percent estimate of exactly 0 whose margin of error exceeds this many percentage points is suppressed (reason high_moe). 9 points = the published ACS zero-count MOE (~9-15 people) over the MIN_DENOMINATOR universe of 100 (data-standard section 6).",
+ "ZERO_PCT_MAX_MOE_PTS": 9
+}

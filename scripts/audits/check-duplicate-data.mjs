@@ -85,37 +85,69 @@ function matchesKnown(cluster) {
   return KNOWN_CONFLICTS.find((k) => cluster.distinctFiles.every((f) => k.files.includes(f)));
 }
 
-function main() {
-  const wiring = extractWiring();
-  const groups = new Map();
-  let driftFailure = false;
+/**
+ * STREAMING implementation (2026-12-20, data-integrity): the previous version kept EVERY live row object in one Map, so heap grew with every
+ * wave (4 GB at 5.8M rows, 12 GB at 12.7M). Now:
+ *   pass 1: one file at a time; each row's identity key is reduced to a 96-bit digest and the Map stores only digest -> first file index
+ *           (a second DISTINCT file for the same digest marks it as a duplicate-key candidate; the row itself is dropped immediately);
+ *   pass 2: re-read the files and keep only the rows whose digest is a candidate (a few thousand) to build the clusters exactly as before.
+ * Same clusters, same KNOWN_CONFLICTS logic and output; memory is bounded by the largest single file plus ~100 bytes per distinct key.
+ */
+import crypto from 'node:crypto';
+const digest = (key) => crypto.createHash('sha1').update(key).digest('base64').slice(0, 16); // 96 bits
 
+function* liveRows(wiring, state) {
   for (const entry of wiring) {
     const full = path.join(PUBLIC_DIR, entry.url.replace(/^\//, ''));
     if (!fs.existsSync(full)) continue; // reported separately by other tooling; not this gate's job
     let data;
-    try {
-      data = JSON.parse(fs.readFileSync(full, 'utf8'));
-    } catch {
-      continue;
-    }
+    try { data = JSON.parse(fs.readFileSync(full, 'utf8')); } catch { continue; }
     if (!Array.isArray(data)) continue;
     const excludeSet = new Set(entry.excludeIndicatorIds);
     const rowLevel = ROW_LEVEL_EXCLUDES.get(entry.url);
-    if (entry.hasExcludeRow && !rowLevel) {
-      console.error(`FAIL: ${entry.url} has excludeRow in results-client.tsx with no matching entry in scripts/audits/row-level-excludes.mjs -- add one (copy the predicate verbatim) before this gate can trust its results for that file.`);
-      driftFailure = true;
+    if (entry.hasExcludeRow && !rowLevel && state && !state.reported.has(entry.url)) {
+      state.reported.add(entry.url);
+      console.error(`FAIL: ${entry.url} has excludeRow in results-client.tsx with no matching entry in scripts/audits/row-level-excludes.mjs -- add one (copy the predicate verbatim) before this gate can be trusted for that file.`);
+      state.drift = true;
     }
     for (const row of data) {
       if (row == null || typeof row !== 'object') continue;
       if (excludeSet.has(row.indicator_id ?? '')) continue;
       if (rowLevel?.excludeRow(row)) continue;
       if (row.indicator_id == null && row.indicator == null) continue;
-      const key = identityKey(row);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push({ file: entry.url, row });
+      yield { file: entry.url, row };
     }
   }
+}
+
+function main() {
+  const wiring = extractWiring();
+  const state = { drift: false, reported: new Set() };
+
+  // pass 1: digest -> first file index; -1 once a second distinct file is seen
+  const fileIdx = new Map(wiring.map((w, i) => [w.url, i]));
+  const seen = new Map();
+  const candidates = new Set();
+  for (const { file, row } of liveRows(wiring, state)) {
+    const d = digest(identityKey(row));
+    const fi = fileIdx.get(file);
+    const prev = seen.get(d);
+    if (prev === undefined) seen.set(d, fi);
+    else if (prev !== fi && prev !== -1) { seen.set(d, -1); candidates.add(d); }
+  }
+  seen.clear();
+
+  // pass 2: only the candidate keys keep their rows
+  const groups = new Map();
+  if (candidates.size) {
+    for (const { file, row } of liveRows(wiring, null)) {
+      const key = identityKey(row);
+      if (!candidates.has(digest(key))) continue;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ file, row });
+    }
+  }
+  let driftFailure = state.drift;
 
   const clusters = [];
   for (const [key, entries] of groups) {

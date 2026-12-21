@@ -1,0 +1,320 @@
+{
+ "_doc": "Acknowledged open coverage gaps (COVERAGE_COMPLETE gate). Fix = wire the cells (then lower maxOpen by re-running build-coverage-matrix.mjs) or set `reason` to the evidence the SOURCE does not publish them. Never raise maxOpen by hand.",
+ "allow": {
+  "acs_child_poverty_rate_v2|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "nhpi|2016": 1,
+    "nhpi|2017": 1,
+    "multiracial|2018": 3
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_child_poverty_rate_v2|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "hispanic|2015": 1,
+    "nhpi|2016": 1,
+    "hispanic|2016": 7,
+    "nhpi|2017": 1,
+    "hispanic|2017": 1,
+    "hispanic|2018": 8,
+    "hispanic|2019": 2,
+    "asian|2020": 2,
+    "multiracial|2020": 4,
+    "hispanic|2020": 3,
+    "aian|2021": 1,
+    "multiracial|2021": 3,
+    "aian|2022": 1,
+    "multiracial|2022": 7,
+    "hispanic|2022": 1,
+    "hispanic|2023": 6,
+    "multiracial|2024": 5,
+    "hispanic|2024": 2
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_households_income_100k_plus_share|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "nhpi|2018": 1
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_households_income_100k_plus_share|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "aian|2017": 1,
+    "all|2022": 3,
+    "white|2022": 4,
+    "all|2023": 11,
+    "white|2023": 18,
+    "all|2024": 9,
+    "white|2024": 19
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_households_income_under_25k_share|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "all|2015": 8,
+    "white|2015": 9,
+    "all|2016": 7,
+    "white|2016": 6,
+    "white|2017": 2
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_management_business_science_arts|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "other|2021": 2,
+    "other|2022": 2,
+    "other|2023": 1,
+    "multiracial|2023": 1,
+    "other|2024": 3,
+    "multiracial|2024": 6
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_natural_resources_construction_maintenance|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "asian|2019": 1,
+    "multiracial|2019": 2,
+    "asian|2020": 1,
+    "asian|2021": 1,
+    "other|2021": 2,
+    "asian|2022": 3,
+    "asian|2023": 1,
+    "asian|2024": 2
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_production_transportation|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "hispanic|2019": 2,
+    "hispanic|2020": 2,
+    "other|2023": 1,
+    "other|2024": 2
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_sales_office|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "other|2021": 1,
+    "asian|2024": 1,
+    "other|2024": 3,
+    "multiracial|2024": 1
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_service|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "hispanic|2019": 3,
+    "black|2020": 3,
+    "black|2021": 2,
+    "asian|2022": 2,
+    "black|2023": 1,
+    "asian|2024": 2,
+    "other|2024": 3
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_management_business_science_arts|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "all|2019": 33,
+    "white|2019": 37,
+    "hispanic|2019": 3,
+    "all|2020": 24,
+    "white|2020": 29,
+    "hispanic|2020": 3,
+    "all|2021": 25,
+    "white|2021": 29,
+    "hispanic|2021": 2,
+    "all|2022": 14,
+    "white|2022": 16,
+    "hispanic|2022": 8,
+    "all|2023": 21,
+    "white|2023": 28,
+    "all|2024": 24,
+    "white|2024": 33,
+    "other|2024": 7,
+    "multiracial|2024": 5,
+    "hispanic|2024": 5
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_natural_resources_construction_maintenance|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "black|2019": 1,
+    "asian|2019": 2,
+    "black|2020": 2,
+    "asian|2020": 5,
+    "black|2021": 2,
+    "asian|2021": 3,
+    "multiracial|2021": 2,
+    "hispanic|2022": 9,
+    "black|2023": 2,
+    "asian|2023": 2,
+    "multiracial|2023": 2,
+    "asian|2024": 2,
+    "other|2024": 1,
+    "multiracial|2024": 4
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_production_transportation|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "all|2019": 2,
+    "white|2019": 8,
+    "asian|2020": 3,
+    "hispanic|2022": 5,
+    "other|2024": 3,
+    "multiracial|2024": 4
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_sales_office|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "all|2019": 16,
+    "white|2019": 23,
+    "white|2020": 4,
+    "hispanic|2022": 5,
+    "other|2023": 1,
+    "other|2024": 8,
+    "multiracial|2024": 1,
+    "hispanic|2024": 2
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_occupation_share_service|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "all|2019": 5,
+    "white|2019": 4,
+    "hispanic|2022": 4,
+    "multiracial|2023": 6,
+    "other|2024": 3,
+    "multiracial|2024": 5,
+    "hispanic|2024": 6
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_poverty_rate_v2|county": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "multiracial|2015": 1,
+    "multiracial|2016": 2,
+    "asian|2017": 7,
+    "multiracial|2017": 1,
+    "asian|2018": 3,
+    "asian|2019": 5,
+    "other|2019": 4,
+    "asian|2020": 6,
+    "asian|2021": 7,
+    "other|2021": 4,
+    "black|2022": 1,
+    "asian|2022": 2,
+    "nhpi|2022": 1,
+    "asian|2023": 5,
+    "aian|2024": 1,
+    "asian|2024": 6
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  },
+  "acs_poverty_rate_v2|zcta": {
+   "maxOpen": 0,
+   "owner": "data-gap-econ",
+   "status": "OPEN: source publishes these cells (universe >= 100); owner must wire them or document a source-level reason",
+   "reason": null,
+   "explained": {
+    "nhpi|2015": 1,
+    "hispanic|2015": 1,
+    "nhpi|2016": 2,
+    "hispanic|2016": 4,
+    "nhpi|2017": 2,
+    "multiracial|2017": 3,
+    "asian|2018": 2,
+    "multiracial|2018": 2,
+    "hispanic|2018": 2,
+    "nhpi|2019": 1,
+    "hispanic|2019": 4,
+    "multiracial|2020": 6,
+    "hispanic|2020": 16,
+    "asian|2021": 7,
+    "nhpi|2021": 2,
+    "multiracial|2021": 14,
+    "hispanic|2021": 21,
+    "asian|2022": 8,
+    "nhpi|2022": 1,
+    "multiracial|2022": 14,
+    "asian|2023": 9,
+    "nhpi|2023": 2,
+    "other|2023": 8,
+    "multiracial|2023": 11,
+    "hispanic|2023": 2,
+    "asian|2024": 7,
+    "nhpi|2024": 2,
+    "other|2024": 10,
+    "multiracial|2024": 10
+   },
+   "explainedEvidence": "explain-drops.mjs 2026-12-20: the cell is still served as an explicit suppressed row (value null, suppression_reason) whose own denominator field is below 100 (standard section 6)"
+  }
+ }
+}

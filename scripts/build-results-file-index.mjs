@@ -1,0 +1,103 @@
+// Builds public/data/results_file_geo_index.json, the per-file geography index the Results page uses to
+// skip data files that cannot contain the selected place (a county or ZIP, Nebraska statewide, or a
+// city by name), instead of downloading and scanning every file for every page view.
+//
+//   node scripts/build-results-file-index.mjs           rebuild the index
+//   node scripts/build-results-file-index.mjs --check   exit 1 when the committed index is stale
+//
+// INPUT: every `url: '/data/<name>.json'` entry in components/results-client.tsx (ALL_DATA_FILES) and in
+// lib/data-registry.ts (ADDITIONAL_DATA_FILES). New files are classified automatically from their rows;
+// nothing needs to be declared by hand. A file that is missing from the index, or too large to index
+// (more than MAX_IDS distinct ids), is always fetched, so a stale index can only cost speed, never rows.
+//
+// OUTPUT per file: { ids, state, names }
+//   ids    5-character id suffixes (plus the FIPS embedded in 16-char IPUMS county codes): county/ZIP pages
+//   state  true when any row could match the Nebraska-statewide search ("NE")
+//   names  lower-cased name tokens (geography_name, City:<name> ids and their tails): city/name pages
+// The matching rules mirror the per-row geography test in components/results-client.tsx; the equivalence
+// tests in __tests__/results-client.render.test.tsx prove a page is identical with and without the index.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+const root = path.resolve(import.meta.dirname, '..');
+
+// classifyGeoLevel() is the app's own function, so state detection agrees with the page by construction.
+const geoSrc = fs.readFileSync(path.join(root, 'lib/canonical/geography.ts'), 'utf8');
+const geoJs = ts.transpileModule(geoSrc, { compilerOptions: { module: 'CommonJS', target: 'ES2020' } }).outputText;
+const geoMod = { exports: {} };
+new Function('module', 'exports', 'require', geoJs)(geoMod, geoMod.exports, require);
+const { classifyGeoLevel } = geoMod.exports;
+
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const urlRe = /url:\s*'(\/data\/[^']+\.json)'/g;
+// Entries flagged `shard: true` are served from per-geography shards (public/data/geo_shards, lib/geo-shard.ts), never
+// fetched as files, so they are not indexed (their source files are the huge ones). The flag sits within the entry,
+// i.e. between its url and the next entry's url.
+const unsharded = (src) => {
+  const ms = [...src.matchAll(urlRe)];
+  return ms.filter((m, i) => !/shard:\s*true/.test(src.slice(m.index, i + 1 < ms.length ? ms[i + 1].index : src.length)));
+};
+const urls = [...new Set([...unsharded(read('components/results-client.tsx'))].concat(
+  fs.existsSync(path.join(root, 'lib/data-registry.ts')) ? unsharded(read('lib/data-registry.ts')) : [],
+).map(m => m[1]))].sort();
+
+const MAX_IDS = 3000;
+const files = {};
+let skipped = 0;
+for (const url of urls) {
+  const file = path.join(root, 'public', url);
+  if (!fs.existsSync(file)) continue;
+  let data;
+  try { data = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); } catch { skipped++; continue; }
+  const rows = Array.isArray(data) ? data : Object.values(data).find(v => Array.isArray(v)) ?? [];
+  const ids = new Set();
+  const names = new Set();
+  let state = false;
+  const seen = new Set();
+  for (const r of rows) {
+    if (!r || typeof r !== 'object') continue;
+    const gcl = String(r.geo_code_long ?? '');
+    const gid = String(r.geography_id ?? r.geo_id ?? '');
+    const gname = String(r.geography_name ?? '').toLowerCase();
+    const level = classifyGeoLevel(String(r.geo_type ?? r.geography_level ?? ''));
+    // rows repeat one geography many times, so do the work once per distinct geography
+    const key = `${gcl}|${gid}|${gname}|${level}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    for (const s of [gcl, gid]) {
+      if (!s) continue;
+      ids.add(s.length < 5 ? s : s.slice(-5));
+      // 16-char IPUMS county codes ("4000000031055000") carry the FIPS at [-8,-3], where
+      // lib/canonical/geography.ts normalizeGeoId() reads it for county-level rows.
+      if (s.length === 16) ids.add(s.slice(-8, -3));
+      if (/[A-Za-z]/.test(s)) {
+        const low = s.toLowerCase();
+        names.add(low);
+        names.add(low.replace(/[\s:]+/g, '_'));
+        const tail = low.split(':').pop();
+        if (tail) names.add(tail);
+      }
+    }
+    if (gname) { names.add(gname); names.add(gname.split(',')[0]); }
+    if (level === 'state' || gcl.endsWith('NE') || gid.endsWith('NE') || gname === 'ne' || gname.startsWith('ne,') ||
+        gid.replace(/[\s:]+/g, '_').toLowerCase() === 'ne') state = true;
+  }
+  if (ids.size > MAX_IDS) { skipped++; continue; }
+  files[url] = { ids: [...ids].sort(), state, names: [...names].filter(Boolean).sort() };
+}
+
+const out = JSON.stringify({ note: 'generated by scripts/build-results-file-index.mjs; do not edit', files });
+const target = path.join(root, 'public/data/results_file_geo_index.json');
+if (process.argv.includes('--check')) {
+  const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
+  if (current === out) { console.log(`results_file_geo_index.json is current (${Object.keys(files).length} files)`); process.exit(0); }
+  const have = current ? Object.keys(JSON.parse(current).files ?? {}) : [];
+  const missing = Object.keys(files).filter(u => !have.includes(u));
+  console.error(`results_file_geo_index.json is STALE (${missing.length} unindexed file(s): ${missing.slice(0, 5).join(', ')}). Run: node scripts/build-results-file-index.mjs`);
+  process.exit(1);
+}
+fs.writeFileSync(target, out);
+console.log(`indexed ${Object.keys(files).length} of ${urls.length} files (${skipped} always-fetched), ${fs.statSync(target).size} bytes`);

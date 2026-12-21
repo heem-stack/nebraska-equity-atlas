@@ -1,0 +1,6 @@
+# generated, regenerate with scripts/data-quality/refresh.sh / intake.mjs
+profile.json
+profile.md
+intake.json
+ext-id-domains.json
+.intake-*

@@ -1,0 +1,683 @@
+{
+ "year": 2023,
+ "generatedAt": "2026-12-20T03:34:57.343Z",
+ "source": "Census ACS 5-year subject tables S2301/S1701/S1903 (api.census.gov)",
+ "results": [
+  {
+   "label": "unemployment rate (S2301 C04)",
+   "file": "geo_indicators_acs_allrace_county.json",
+   "indicator": "acs_unemployment_rate",
+   "measure": null,
+   "level": "county",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "NO_OVERLAP",
+   "compared": 0,
+   "withinTol": 0,
+   "passRate": null,
+   "medianAbsDiff": null,
+   "worst": []
+  },
+  {
+   "label": "unemployment rate (S2301 C04)",
+   "file": "geo_indicators_workforce_allrace.json",
+   "indicator": "WF001",
+   "measure": "WF001",
+   "level": "county",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 481,
+   "withinTol": 481,
+   "passRate": 1,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "31019",
+     "race": "asian",
+     "file": 5.2525,
+     "census": 5.7,
+     "absDiff": 0.45
+    },
+    {
+     "id": "31153",
+     "race": "asian",
+     "file": 6.254,
+     "census": 6.7,
+     "absDiff": 0.45
+    },
+    {
+     "id": "31051",
+     "race": "hispanic",
+     "file": 6.0827,
+     "census": 6.3,
+     "absDiff": 0.22
+    }
+   ]
+  },
+  {
+   "label": "unemployment rate (S2301 C04)",
+   "file": "geo_indicators_county_allrace.json",
+   "indicator": "unemployment_rate",
+   "measure": "unemployment_rate",
+   "level": "county",
+   "year": 2022,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 487,
+   "withinTol": 487,
+   "passRate": 1,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "31041",
+     "race": "hispanic",
+     "file": 2.454,
+     "census": 2.5,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31043",
+     "race": "asian",
+     "file": 10.7477,
+     "census": 10.7,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31047",
+     "race": "hispanic",
+     "file": 3.1523,
+     "census": 3.2,
+     "absDiff": 0.05
+    }
+   ]
+  },
+  {
+   "label": "unemployment rate (S2301 C04)",
+   "file": "geo_indicators_county_allrace.json",
+   "indicator": "acs5_2022.unemployment_rate",
+   "measure": "unemployment_rate_percent",
+   "level": "county",
+   "year": 2022,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "NO_OVERLAP",
+   "compared": 0,
+   "withinTol": 0,
+   "passRate": null,
+   "medianAbsDiff": null,
+   "worst": []
+  },
+  {
+   "label": "unemployment rate (S2301 C04)",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "indicator": "unemployment_rate",
+   "measure": null,
+   "level": "county",
+   "year": 2022,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 406,
+   "withinTol": 406,
+   "passRate": 1,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "31079",
+     "race": "white",
+     "file": 1.9549,
+     "census": 2,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31085",
+     "race": "white",
+     "file": 0.2506,
+     "census": 0.3,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31089",
+     "race": "white",
+     "file": 1.3453,
+     "census": 1.3,
+     "absDiff": 0.05
+    }
+   ]
+  },
+  {
+   "label": "employment-population ratio (S2301 C03)",
+   "file": "geo_indicators_workforce_allrace.json",
+   "indicator": "WF002",
+   "measure": "WF002",
+   "level": "county",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 533,
+   "withinTol": 533,
+   "passRate": 1,
+   "medianAbsDiff": 0.02,
+   "worst": [
+    {
+     "id": "31001",
+     "race": "black",
+     "file": 59.751,
+     "census": 59.8,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31015",
+     "race": "aian",
+     "file": 54.5455,
+     "census": 54.5,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31017",
+     "race": "multiracial",
+     "file": 78.4483,
+     "census": 78.4,
+     "absDiff": 0.05
+    }
+   ]
+  },
+  {
+   "label": "employment-population ratio (S2301 C03)",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "indicator": "economics.unemployment",
+   "measure": null,
+   "level": "county",
+   "year": 2022,
+   "scale": 100,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "FAIL",
+   "compared": 441,
+   "withinTol": 78,
+   "passRate": 0.177,
+   "medianAbsDiff": 8.55,
+   "worst": [
+    {
+     "id": "31007",
+     "race": "hispanic",
+     "file": 377.78000000000003,
+     "census": 97.1,
+     "absDiff": 280.68
+    },
+    {
+     "id": "31015",
+     "race": "hispanic",
+     "file": 220.82999999999998,
+     "census": 94.6,
+     "absDiff": 126.23
+    },
+    {
+     "id": "31065",
+     "race": "black",
+     "file": 100,
+     "census": 0,
+     "absDiff": 100
+    }
+   ]
+  },
+  {
+   "label": "labor force participation (S2301 C02)",
+   "file": "geo_indicators_workforce_allrace.json",
+   "indicator": "WF003",
+   "measure": "WF003",
+   "level": "county",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 533,
+   "withinTol": 533,
+   "passRate": 1,
+   "medianAbsDiff": 0.02,
+   "worst": [
+    {
+     "id": "31001",
+     "race": "black",
+     "file": 59.751,
+     "census": 59.8,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31011",
+     "race": "hispanic",
+     "file": 70.5521,
+     "census": 70.6,
+     "absDiff": 0.05
+    },
+    {
+     "id": "31015",
+     "race": "aian",
+     "file": 54.5455,
+     "census": 54.5,
+     "absDiff": 0.05
+    }
+   ]
+  },
+  {
+   "label": "labor force participation (S2301 C02)",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "indicator": "economics.unemployment",
+   "measure": null,
+   "level": "county",
+   "year": 2022,
+   "scale": 100,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "FAIL",
+   "compared": 441,
+   "withinTol": 76,
+   "passRate": 0.172,
+   "medianAbsDiff": 8.97,
+   "worst": [
+    {
+     "id": "31007",
+     "race": "hispanic",
+     "file": 377.78000000000003,
+     "census": 97.1,
+     "absDiff": 280.68
+    },
+    {
+     "id": "31015",
+     "race": "hispanic",
+     "file": 220.82999999999998,
+     "census": 94.6,
+     "absDiff": 126.23
+    },
+    {
+     "id": "31065",
+     "race": "black",
+     "file": 100,
+     "census": 0,
+     "absDiff": 100
+    }
+   ]
+  },
+  {
+   "label": "poverty rate (S1701 C03)",
+   "file": "geo_indicators_acs_allrace_county.json",
+   "indicator": "acs_poverty_rate",
+   "measure": null,
+   "level": "county",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 530,
+   "withinTol": 525,
+   "passRate": 0.991,
+   "medianAbsDiff": 0.02,
+   "worst": [
+    {
+     "id": "31141",
+     "race": "white",
+     "file": 5.17,
+     "census": 7.3,
+     "absDiff": 2.13
+    },
+    {
+     "id": "31181",
+     "race": "white",
+     "file": 8.46,
+     "census": 10.5,
+     "absDiff": 2.04
+    },
+    {
+     "id": "31079",
+     "race": "white",
+     "file": 7.6,
+     "census": 9.4,
+     "absDiff": 1.8
+    }
+   ]
+  },
+  {
+   "label": "poverty rate (S1701 C03)",
+   "file": "geo_indicators_county_allrace.json",
+   "indicator": "poverty_rate",
+   "measure": "poverty_rate",
+   "level": "county",
+   "year": 2022,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 535,
+   "withinTol": 529,
+   "passRate": 0.989,
+   "medianAbsDiff": 0.02,
+   "worst": [
+    {
+     "id": "31151",
+     "race": "white",
+     "file": 7.5658,
+     "census": 12.9,
+     "absDiff": 5.33
+    },
+    {
+     "id": "31037",
+     "race": "white",
+     "file": 8.5609,
+     "census": 13.7,
+     "absDiff": 5.14
+    },
+    {
+     "id": "31079",
+     "race": "white",
+     "file": 7.3715,
+     "census": 10.1,
+     "absDiff": 2.73
+    }
+   ]
+  },
+  {
+   "label": "poverty rate (S1701 C03)",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "indicator": "poverty_rate",
+   "measure": null,
+   "level": "county",
+   "year": 2022,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "FAIL",
+   "compared": 442,
+   "withinTol": 360,
+   "passRate": 0.814,
+   "medianAbsDiff": 0.03,
+   "worst": [
+    {
+     "id": "31125",
+     "race": "other",
+     "file": 0,
+     "census": 100,
+     "absDiff": 100
+    },
+    {
+     "id": "31139",
+     "race": "other",
+     "file": 0,
+     "census": 100,
+     "absDiff": 100
+    },
+    {
+     "id": "31177",
+     "race": "multiracial",
+     "file": 100,
+     "census": 16.8,
+     "absDiff": 83.2
+    }
+   ]
+  },
+  {
+   "label": "poverty rate (S1701 C03)",
+   "file": "geo_indicators_social_services_allrace.json",
+   "indicator": "SS001",
+   "measure": "SS001",
+   "level": "county",
+   "year": 2023,
+   "scale": 100,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 530,
+   "withinTol": 525,
+   "passRate": 0.991,
+   "medianAbsDiff": 0.02,
+   "worst": [
+    {
+     "id": "31141",
+     "race": "white",
+     "file": 5.1654,
+     "census": 7.3,
+     "absDiff": 2.13
+    },
+    {
+     "id": "31181",
+     "race": "white",
+     "file": 8.4636,
+     "census": 10.5,
+     "absDiff": 2.04
+    },
+    {
+     "id": "31079",
+     "race": "white",
+     "file": 7.602,
+     "census": 9.4,
+     "absDiff": 1.8
+    }
+   ]
+  },
+  {
+   "label": "median household income (S1903 C03)",
+   "file": "geo_indicators_acs_allrace_county.json",
+   "indicator": "acs_median_household_income",
+   "measure": null,
+   "level": "county",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "rel": 0.02
+   },
+   "verdict": "PASS",
+   "compared": 178,
+   "withinTol": 178,
+   "passRate": 1,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "31019",
+     "race": "black",
+     "file": 60875,
+     "census": 60875,
+     "absDiff": 0
+    },
+    {
+     "id": "31037",
+     "race": "black",
+     "file": 54411,
+     "census": 54411,
+     "absDiff": 0
+    },
+    {
+     "id": "31041",
+     "race": "black",
+     "file": 38802,
+     "census": 38802,
+     "absDiff": 0
+    }
+   ]
+  },
+  {
+   "label": "median household income (S1903 C03)",
+   "file": "geo_indicators_county_allrace.json",
+   "indicator": "median_household_income",
+   "measure": "median_household_income",
+   "level": "county",
+   "year": 2022,
+   "scale": 1,
+   "tolerance": {
+    "rel": 0.02
+   },
+   "verdict": "PASS",
+   "compared": 176,
+   "withinTol": 176,
+   "passRate": 1,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "31001",
+     "race": "hispanic",
+     "file": 44098,
+     "census": 44098,
+     "absDiff": 0
+    },
+    {
+     "id": "31001",
+     "race": "aian",
+     "file": 11806,
+     "census": 11806,
+     "absDiff": 0
+    },
+    {
+     "id": "31001",
+     "race": "multiracial",
+     "file": 43679,
+     "census": 43679,
+     "absDiff": 0
+    }
+   ]
+  },
+  {
+   "label": "unemployment rate, ZCTA (S2301 C04)",
+   "file": "geo_indicators_acs_allrace_zcta_2023.json",
+   "indicator": "acs_unemployment_rate",
+   "measure": null,
+   "level": "zcta",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 2056,
+   "withinTol": 2056,
+   "passRate": 1,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "68025",
+     "race": "black",
+     "file": 16.55,
+     "census": 16.5,
+     "absDiff": 0.05
+    },
+    {
+     "id": "68504",
+     "race": "black",
+     "file": 16.25,
+     "census": 16.2,
+     "absDiff": 0.05
+    },
+    {
+     "id": "68787",
+     "race": "aian",
+     "file": 46.15,
+     "census": 46.2,
+     "absDiff": 0.05
+    }
+   ]
+  },
+  {
+   "label": "poverty rate, ZCTA (S1701 C03)",
+   "file": "geo_indicators_acs_allrace_zcta_2023.json",
+   "indicator": "acs_poverty_rate",
+   "measure": null,
+   "level": "zcta",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "abs": 1.5
+   },
+   "verdict": "PASS",
+   "compared": 2300,
+   "withinTol": 2263,
+   "passRate": 0.984,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "68448",
+     "race": "white",
+     "file": 14.49,
+     "census": 29.1,
+     "absDiff": 14.61
+    },
+    {
+     "id": "68942",
+     "race": "white",
+     "file": 3.56,
+     "census": 11.9,
+     "absDiff": 8.34
+    },
+    {
+     "id": "69128",
+     "race": "white",
+     "file": 7.74,
+     "census": 15.9,
+     "absDiff": 8.16
+    }
+   ]
+  },
+  {
+   "label": "median household income, ZCTA (S1903 C03)",
+   "file": "geo_indicators_acs_allrace_zcta_2023.json",
+   "indicator": "acs_median_household_income",
+   "measure": null,
+   "level": "zcta",
+   "year": 2023,
+   "scale": 1,
+   "tolerance": {
+    "rel": 0.02
+   },
+   "verdict": "PASS",
+   "compared": 472,
+   "withinTol": 472,
+   "passRate": 1,
+   "medianAbsDiff": 0,
+   "worst": [
+    {
+     "id": "68005",
+     "race": "black",
+     "file": 53034,
+     "census": 53034,
+     "absDiff": 0
+    },
+    {
+     "id": "68007",
+     "race": "black",
+     "file": 141667,
+     "census": 141667,
+     "absDiff": 0
+    },
+    {
+     "id": "68022",
+     "race": "black",
+     "file": 161447,
+     "census": 161447,
+     "absDiff": 0
+    }
+   ]
+  }
+ ]
+}
