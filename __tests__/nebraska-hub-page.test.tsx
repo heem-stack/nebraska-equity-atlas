@@ -32,3 +32,11 @@ describe('/nebraska hub', () => {
     expect((html.match(/class="geo-links"/g) ?? []).length).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('N-topic: the hub counts topics the way the /results Topic menu lists them', () => {
+  test('the number of topics is the merged topic list (Housing and Infrastructure together), not the 14 raw domains', () => {
+    const { domainChips } = require('../lib/domain-chips') as typeof import('../lib/domain-chips');
+    const html = renderToStaticMarkup(<hub.default />);
+    expect(html.replace(/<!-- -->/g, '')).toContain(` indicators across ${domainChips().length} topics`);
+  });
+});

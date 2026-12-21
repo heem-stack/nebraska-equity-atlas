@@ -98,7 +98,53 @@ describe('/budget live re-test fixes', () => {
     await setSelect(focal, 'nhpi');
     const text = container.textContent ?? '';
     expect(text).not.toMatch(/\b0\.0×/);
-    expect(text).toMatch(/<0\.01×/);
+    expect(text).not.toMatch(/<0\.01×/);
+  });
+
+  it('(R3-1) NHPI contracting ratios are distinguishable across the 9 domains, with no stray quote or < before the number', async () => {
+    await mount();
+    await click(button('State Contracting'));
+    const selects = Array.from(container.querySelectorAll('select')) as HTMLSelectElement[];
+    await setSelect(selects.find((s) => /focal/i.test(accessibleName(s)))!, 'nhpi');
+    const table = Array.from(container.querySelectorAll('table')).find((t) => /contract \$/.test(t.textContent ?? ''))!;
+    const badges = Array.from(table.querySelectorAll('tbody tr')).map((tr) => (tr.lastElementChild!.textContent ?? '').trim());
+    expect(badges.length).toBe(9);
+    const values = badges.map((b) => b.split('—')[0].trim());
+    for (const v of values) expect(v).toMatch(/^0\.\d{3,4}×$/);
+    // the column can rank the domains: not every row shows the same number
+    expect(new Set(values).size).toBeGreaterThanOrEqual(5);
+    // underlying shares are shown to two decimals when under 1%
+    const shares = Array.from(table.querySelectorAll('tbody tr')).map((tr) => (tr.children[4].textContent ?? '').trim());
+    for (const s of shares) expect(s).toMatch(/^\d\.\d{2}%$/);
+  });
+
+  it('(R3-3) the State Contracting view leads with the contracting KPIs, not the federal ones', async () => {
+    await mount();
+    await click(button('State Contracting'));
+    const text = container.textContent ?? '';
+    expect(text).not.toMatch(/Total Federal \(filtered\)/);
+    const total = text.indexOf('Total Contracts');
+    expect(total).toBeGreaterThan(-1);
+    // the federal tiles are still there on the Spending view
+    await click(button('Spending'));
+    expect(container.textContent).toMatch(/Total Federal \(filtered\)/);
+  });
+
+  it('(R3-2) the ranked-gap column header is direction-neutral', async () => {
+    await mount();
+    const head = Array.from(container.querySelectorAll('span')).find((s) => /MOST UNDERSERVED/i.test(s.textContent ?? '') && s.children.length === 0);
+    expect(head).toBeDefined();
+    expect(head!.textContent).toMatch(/underserved/i);
+    expect(head!.textContent).toMatch(/highest system cost/i);
+  });
+
+  it('(R3-4) dollar amounts in the per-capita matrix use thousands separators', async () => {
+    await mount();
+    // per cell (a page-wide text match would run neighbouring cells together): any 4+ digit dollar figure is grouped
+    const cells = Array.from(container.querySelectorAll('td')).map((td) => (td.textContent ?? '').trim()).filter((t) => /^\$/.test(t));
+    expect(cells.length).toBeGreaterThan(20);
+    for (const c of cells) expect(c).not.toMatch(/^\$\d{4,}/);
+    expect(cells.some((c) => /^\$\d{1,3},\d{3}$/.test(c))).toBe(true);
   });
 
   it('(2b) the focal group name is not repeated in every cell of the contracting table', async () => {

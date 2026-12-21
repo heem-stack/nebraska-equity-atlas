@@ -11,10 +11,12 @@ import {
   getFindings,
   getRaceBasisCaptions,
   getSiteCounts,
+  mergedTopics,
   geoDescription,
   geoTitle,
   type RaceTable,
 } from '../lib/seo-geo';
+import { domainChips } from '../lib/domain-chips';
 
 const bigGroups = { white: 50000, black: 20000 };
 
@@ -66,12 +68,12 @@ describe('seo-geo race basis and counts', () => {
   it('counts indicators as distinct registry ids: a county never has more than the statewide total', () => {
     const site = getSiteCounts();
     expect(site.indicators).toBeGreaterThan(500);
-    expect(site.topics).toBe(14);
+    expect(site.topics).toBe(domainChips().length); // the /results Topic menu list (Housing + Infrastructure together)
     for (const c of getCounties().slice(0, 12)) {
       const t = getCountyTable(c.fips);
       expect(t.indicatorCount).toBeLessThanOrEqual(site.indicators);
       expect(t.domains.reduce((n, d) => n + d.indicators, 0)).toBeLessThanOrEqual(t.indicatorCount);
-      expect(t.domains.length).toBeLessThanOrEqual(site.topics);
+      expect(mergedTopics(t.domains).length).toBeLessThanOrEqual(site.topics);
       expect(t.dataPoints).toBeGreaterThanOrEqual(t.indicatorCount);
     }
   });

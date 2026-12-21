@@ -220,8 +220,8 @@ describe('D-09 formatting', () => {
   it('the HP2030 benchmark has thousands separators', async () => {
     await mount();
     const text = await run('EC-1');
-    expect(text).toContain('↑ 77,418 by 2030'); // was "↑ 77418 by 2030"
-    expect(text).not.toMatch(/↑ \d{5,}/);
+    expect(text).toContain('↑ $77,418 by 2030'); // was "↑ 77418 by 2030", then "↑ 77,418" without a unit (re-test B-05)
+    expect(text).not.toMatch(/↑ \$?\d{5,}/);
   });
 });
 

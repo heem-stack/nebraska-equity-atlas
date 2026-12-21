@@ -123,7 +123,8 @@ describe('/cna live re-test fixes', () => {
   it('(9) every Setup control has an accessible name, and the steps are tabs', async () => {
     await mount();
     const controls = Array.from(container.querySelectorAll('input, select, textarea')) as HTMLElement[];
-    expect(controls.length).toBeGreaterThanOrEqual(7);
+    // org name, geography, assessment year and the other editable fields; Focal/Reference are read-only text now
+    expect(controls.length).toBeGreaterThanOrEqual(4);
     for (const c of controls) expect(accessibleName(c)).not.toBe('');
     const tablist = container.querySelector('[role="tablist"]');
     expect(tablist).not.toBeNull();
@@ -170,5 +171,53 @@ describe('/cna live re-test fixes', () => {
     const text = container.textContent ?? '';
     // the poverty description in hp2030_benchmarks.json ends with "Nebraska Black rate 24.1%; gap ..." — that is not shown as a description
     expect(text).not.toMatch(/gap from target = \+/);
+  });
+
+  it('(R3-5) BPRS sliders run 1 to 10 like the text says, and an unrated slider is not silently rated', async () => {
+    await mount();
+    await fillSetup();
+    await toStep(/Next: Prioritize/);
+    const sliders = () => Array.from(container.querySelectorAll('input[type="range"]')) as HTMLInputElement[];
+    expect(sliders().length).toBe(40);
+    for (const s of sliders()) {
+      expect(s.min).toBe('1');
+      expect(s.max).toBe('10');
+      expect(s.step).toBe('1');
+    }
+    const labelOf = (s: HTMLInputElement) => container.querySelector(`label[for="${s.id}"]`)!.textContent ?? '';
+    expect(labelOf(sliders()[0])).toMatch(/not rated/i);
+    expect(sliders()[0].getAttribute('aria-valuetext')).toMatch(/not rated/i);
+    // rating magnitude does NOT quietly rate concern as 5
+    await act(async () => { setValue(sliders()[0], '9', HTMLInputElement.prototype); });
+    expect(labelOf(sliders()[0])).toMatch(/9\/10/);
+    expect(labelOf(sliders()[1])).toMatch(/not rated/i);
+    // a person who wants "1" can say so without moving the thumb: releasing the pointer on it commits 1
+    await act(async () => { sliders()[1].dispatchEvent(new Event('pointerup', { bubbles: true })); });
+    expect(labelOf(sliders()[1])).toMatch(/1\/10/);
+    expect(sliders()[1].getAttribute('aria-valuetext')).toBe('1 of 10');
+    // and so does pressing the low-end keys on the unrated thumb from the keyboard
+    await act(async () => { sliders()[2].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); });
+    expect(labelOf(sliders()[2])).toMatch(/1\/10/);
+  });
+
+  it('(R3-6) the fixed Black/White comparison is read-only text, not two disabled one-option selects', async () => {
+    await mount();
+    expect(container.querySelector('select[disabled]')).toBeNull();
+    const focal = container.querySelector('#cna-focal')!;
+    const ref = container.querySelector('#cna-reference')!;
+    expect(focal.tagName).not.toBe('SELECT');
+    expect(ref.tagName).not.toBe('SELECT');
+    expect(focal.textContent).toMatch(/Black/);
+    expect(ref.textContent).toMatch(/White/);
+    // each is named by its visible label and is not presented as an editable control
+    expect(accessibleName(focal) + accessibleName(ref)).toMatch(/Focal/i);
+    expect(focal.getAttribute('role')).not.toBe('combobox');
+  });
+
+  it('(R3-7) the step tabs are at least 44px tall', async () => {
+    await mount();
+    const tabs = Array.from(container.querySelectorAll('[role="tab"]')) as HTMLElement[];
+    expect(tabs.length).toBe(5);
+    for (const t of tabs) expect(parseFloat(t.style.minHeight)).toBeGreaterThanOrEqual(44);
   });
 });

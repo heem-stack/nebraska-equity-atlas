@@ -147,3 +147,67 @@ describe('D7: small groups are flagged', () => {
     expect(text(none!.html)).not.toMatch(/† /);
   });
 });
+
+// ── Release 1 live re-test (581a4db): N-topic, N1, N3 ────────────────────────────────────────────────────────────────
+import { domainChips } from '../lib/domain-chips';
+
+const topicLabels = (html: string) =>
+  Array.from(html.replace(/&amp;/g, '&').matchAll(/<li[^>]*>(?:<a[^>]*>)?([^<(]+?)(?:<\/a>)? \((?:<!-- -->)?[\d,]+(?:<!-- -->)?\)<\/li>/g))
+    .map((m) => m[1].trim())
+    .filter((l) => domainChips().some((c) => c.label === l));
+
+describe('N-topic: geography pages and the /results Topic menu use one topic list', () => {
+  const allowed = new Set(domainChips().map((c) => c.label));
+
+  test('every topic a page lists is a /results Topic-menu topic, never more than the menu has', () => {
+    const offenders: string[] = [];
+    for (const { slug, html } of pages) {
+      const labels = topicLabels(html);
+      if (labels.length > allowed.size) offenders.push(`${slug}: ${labels.length} topics`);
+      if (new Set(labels).size !== labels.length) offenders.push(`${slug}: duplicate topic`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  test('Environmental Health, which /results shows from its own source file, is listed for the places that have it', () => {
+    for (const slug of ['douglas-county', 'lancaster-county', 'sarpy-county', 'omaha', 'lincoln']) {
+      if (!getGeoBySlug(slug)) continue;
+      expect(topicLabels(render(slug))).toContain('Environmental Health');
+    }
+  });
+
+  test('a place without Environmental Health data does not claim it', () => {
+    expect(topicLabels(render('arthur-county'))).not.toContain('Environmental Health');
+  });
+
+  test('the topic count in the sentence is the length of the list under it', () => {
+    for (const slug of ['douglas-county', 'omaha', 'arthur-county']) {
+      const html = render(slug);
+      if (!getGeoBySlug(slug)) continue;
+      const m = text(html).match(/across (\d+) topics/);
+      expect(m).not.toBeNull();
+      expect(Number(m![1])).toBe(topicLabels(html).length);
+    }
+  });
+});
+
+describe('N1: column headers wrap at word boundaries only', () => {
+  test('header cells do not break inside a word ("Homeownershi / p rate")', () => {
+    const html = render('douglas-county');
+    const ths = html.match(/<th scope="col"[^>]*style="[^"]*"/g) ?? [];
+    expect(ths.length).toBeGreaterThan(3);
+    for (const t of ths) {
+      expect(t).not.toMatch(/overflow-wrap:\s*(break-word|anywhere)/);
+      expect(t).not.toMatch(/word-break:\s*(break-all|break-word)/);
+    }
+  });
+});
+
+describe('N3: the small-population flag is applied to every row, All residents included', () => {
+  test('Arthur County (484 residents): All residents carries the dagger like White (450)', () => {
+    const html = render('arthur-county');
+    const row = (label: string) => html.match(new RegExp(`<th scope="row"[^>]*>${label}</th>([\\s\\S]*?)</tr>`));
+    expect(row('White')![1]).toMatch(/†/);
+    expect(row('All residents')![1]).toMatch(/†/);
+  });
+});
