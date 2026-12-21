@@ -1,4 +1,4 @@
-﻿{
+{
   "_meta": {
     "description": "Healthy People 2030 objective targets and evidence-based benchmarks for Nebraska Equity Atlas indicators. Keyed by indicator_id. Fields: target (numeric, same unit as the indicator), year (target achievement year), objective_id (HP2030 code or evidence-based source), description (plain-language objective), direction ('decrease'=lower is better, 'increase'=higher is better), benchmark_type ('hp2030'=direct HP2030 objective, 'evidence_based'=authoritative non-HP2030 benchmark), applies_to ('black'=gap computed on the Black rate, 'rate_ratio'=gap on the ratio).",
     "primary_source": "HHS Office of Disease Prevention and Health Promotion, Healthy People 2030. https://health.gov/healthypeople",
