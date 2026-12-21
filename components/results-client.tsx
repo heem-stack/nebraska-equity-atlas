@@ -54,6 +54,8 @@ import { loadIndicatorRegistry, type Registry, type IndicatorMeta } from '@/lib/
 import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, type SuppressionCategory } from '@/lib/results-format';
 import { RACE_BASIS_CAPTION, type RaceBasis } from '@/lib/indicator-registry';
 import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, indicatorsWithData } from '@/lib/data-guards';
+import { knownMeasureLabel } from '@/lib/measure-labels';
+import { chooseFocalGroup, focalAfterChips, gapCardGroups, resolveFocalGroup, shownGroups } from '@/lib/results-groups';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
@@ -1727,7 +1729,7 @@ const yieldToMain = (): Promise<void> => new Promise(resolve => setTimeout(resol
 
 const humanizeMeasureCache = new Map<string, string>();
 /** humanizeMeasure is a pure function of the measure code and runs once per row group, so memoize it. */
-function humanizeMeasure(measure: string | undefined): string {
+export function humanizeMeasure(measure: string | undefined): string {
   const key = measure ?? '';
   let out = humanizeMeasureCache.get(key);
   if (out === undefined) { out = humanizeMeasureUncached(measure); humanizeMeasureCache.set(key, out); }
@@ -1741,6 +1743,9 @@ const STRATA_FIELD_LABELS: Record<string, string> = {
 
 function humanizeMeasureUncached(measure: string | undefined): string {
   if (!measure) return 'Overall';
+  // field abbreviations with no pattern to humanize (Environmental Health): lib/measure-labels.ts
+  const known = knownMeasureLabel(measure);
+  if (known) return known;
 
   // Strata folded into the measure name by the data pipeline: `<base>__<field><nn>_<value>`
   // (e.g. pWAGE.._ipums__agecat01_3 = one age bracket of that wage measure). Humanize the base and
@@ -2085,14 +2090,20 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
   return dedupedResult;
 }
 
-/** UI-BUG-6: Export pivot rows to CSV and trigger browser download */
-export function exportToCSV(rows: PivotRow[], geo: string): void {
-  const raceKeys = CANONICAL_RACE_ORDER as readonly string[];
+/** What the CSV holds, matching what the page shows: `races` are the group columns on show (default: every group),
+ *  `raceA` / `raceB` the focal and reference groups the Rate Ratio and Gap Tier columns compare. */
+export interface CsvOptions { races?: readonly string[]; raceA?: string; raceB?: string }
+
+/** UI-BUG-6: pivot rows as CSV text. The columns and the ratio column's name follow the reader's selection: the file
+ *  used to hard-code a "Black/State Rate Ratio" header over whichever group the Compare menu had chosen. */
+export function buildCsv(rows: PivotRow[], opts: CsvOptions = {}): string {
+  const { raceA = 'black', raceB = 'all' } = opts;
+  const raceKeys = (opts.races ?? (CANONICAL_RACE_ORDER as readonly string[])) as readonly string[];
   const headers = [
     'Indicator',
     'Domain',
     ...raceKeys.map(r => getRaceLabel(r)),
-    'Black/State Rate Ratio',
+    `${getRaceLabel(raceA)}/${getRaceLabel(raceB)} Rate Ratio`,
     'Equity Gap Tier',
     'Year',
   ];
@@ -2114,7 +2125,12 @@ export function exportToCSV(rows: PivotRow[], geo: string): void {
       r.year > 0 ? r.year : '',
     ].join(',')),
   ];
-  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  return lines.join('\n');
+}
+
+/** UI-BUG-6: Export pivot rows to CSV and trigger browser download */
+export function exportToCSV(rows: PivotRow[], geo: string, opts: CsvOptions = {}): void {
+  const blob = new Blob([buildCsv(rows, opts)], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -3158,9 +3174,10 @@ function ResultsTable({
 }
 
 /** UI-BUG-7: Forest plot — rate ratios on log₂ scale with diamond markers, all 7 races vs NE State Avg */
-function ForestPlot({ rows }: { rows: PivotRow[] }) {
+function ForestPlot({ rows, races }: { rows: PivotRow[]; races?: readonly string[] }) {
   const REF_RACE = 'all';
-  const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF_RACE);
+  // the groups the reader has selected (the same ones the table shows as columns); with no list, every group
+  const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF_RACE && (!races || races.includes(r)));
   const RACE_SHORT: Record<string, string> = {
     black: 'Black', white: 'White', hispanic: 'Hispanic',
     asian: 'Asian', aian: 'AI/AN', nhpi: 'NH/PI', multiracial: 'Multi.',
@@ -3227,7 +3244,9 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
           borderRadius: '4px',
         }}
       >
-        Not enough data for forest plot (requires race values paired with NE State Average).
+        {races
+          ? `Not enough data for the forest plot for ${compareRaces.map(r => RACE_SHORT[r] ?? r).join(', ') || 'the selected groups'} (it needs values for the group paired with the NE State Avg).`
+          : 'Not enough data for forest plot (requires race values paired with NE State Average).'}
       </div>
     );
   }
@@ -3285,7 +3304,7 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
         width={svgW}
         height={svgH}
         style={{ fontFamily: "'Public Sans', sans-serif", display: 'block' }}
-        aria-label="Forest plot of equity rate ratios across all race groups"
+        aria-label={races ? `Forest plot of equity rate ratios for ${compareRaces.map(r => RACE_SHORT[r] ?? r).join(', ')}` : 'Forest plot of equity rate ratios across all race groups'}
         role="img"
       >
         {/* Grid tick lines */}
@@ -3503,7 +3522,21 @@ function TopGapsPanel({ pivotRows: pRows, races, baselineLong, baselineShort }: 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pRows, raceKey]);
 
-  if (top5.length === 0) return null;
+  if (top5.length === 0) {
+    // Say so when the selected group(s) have nothing to rank (e.g. every value suppressed here) instead of dropping the
+    // section: the reader chose a group and should see why no card follows it, never another group's cards.
+    if (!races || races.length === 0 || pRows.length === 0) return null;
+    return (
+      <section aria-labelledby="biggest-gaps-heading" style={{ marginBottom: '1.5rem' }}>
+        <h2 id="biggest-gaps-heading" style={{ margin: '0 0 0.5rem', fontSize: '1.0625rem', color: '#162E51' }}>
+          Biggest gaps compared with {baselineLong}
+        </h2>
+        <p style={{ margin: 0, fontSize: '0.875rem', color: '#565C65' }}>
+          No gap data is available for {races.map(r => getRaceLabel(r)).join(', ')} here. Try another group in the Compare menu.
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section aria-labelledby="biggest-gaps-heading" style={{ marginBottom: '1.5rem' }}>
@@ -4810,19 +4843,7 @@ export default function ResultsClient({
   const raceB = activeRaces.includes('all') ? 'all'
     : activeRaces.includes('white') ? 'white'
     : (activeRaces.find(r => r !== activeRaces[0]) ?? 'white');
-  const raceA = compareRace !== 'all' && compareRace !== 'white' && activeRaces.includes(compareRace)
-    ? compareRace
-    : (activeRaces.find(r => r !== raceB && r !== 'all' && r !== 'white') ?? 'black');
-
-  const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data, raceA, raceB), [allGeoRows, hp2030Data, raceA, raceB]);
-
-  // Real population-share-by-race for this geography, for Levin's PAR% formula — null when
-  // no such data exists for this geography level, in which case PAR% is omitted rather than
-  // shown with the wrong (Excess Fraction) formula. See computePopulationShareByRace() above.
-  const populationShareByRace = useMemo(() => computePopulationShareByRace(allGeoRows), [allGeoRows]);
-
-  // R4: REI-NE Score derived from local gapScore (static JSON — no external API)
-
+  // The groups this place has a value for (R3: 'all' = NE State Avg first, then alphabetical).
   const availableRaces = useMemo(() => {
     const seen = new Set<string>();
     for (const r of rows) {
@@ -4834,12 +4855,26 @@ export default function ResultsClient({
         seen.add(r.race_group);
       }
     }
-    // R3: sort 'all' (NE State Avg) first, then alphabetical
     const arr = [...seen].sort();
     const allIdx = arr.indexOf('all');
     if (allIdx > 0) { arr.splice(allIdx, 1); arr.unshift('all'); }
     return arr;
   }, [rows]);
+
+  // The Compare menu's group, always one this place has data for (the pick can be a group a different place had: the
+  // menu then showed its first option while every panel still used the stale pick).
+  const raceA = resolveFocalGroup(compareRace, availableRaces);
+  // What every panel draws: the ticked chips with data here, plus the Compare group (lib/results-groups.ts).
+  const shownRaces = shownGroups(visibleRaces, raceA, availableRaces);
+
+  const gapScore = useMemo(() => computeEquityGapScoreFromRows(allGeoRows, 'neutral', hp2030Data, raceA, raceB), [allGeoRows, hp2030Data, raceA, raceB]);
+
+  // Real population-share-by-race for this geography, for Levin's PAR% formula — null when
+  // no such data exists for this geography level, in which case PAR% is omitted rather than
+  // shown with the wrong (Excess Fraction) formula. See computePopulationShareByRace() above.
+  const populationShareByRace = useMemo(() => computePopulationShareByRace(allGeoRows), [allGeoRows]);
+
+  // R4: REI-NE Score derived from local gapScore (static JSON — no external API)
 
   // FINDING-COV-1: detect race groups that have data rows but all values are suppressed/null.
   // Excludes 'all' (NE State Avg) and aggregate slugs that should never appear as a suppressed chip.
@@ -5232,7 +5267,7 @@ export default function ResultsClient({
 
   // Columns shown in the main table: canonical order, only groups that exist here (falls back to all available).
   const tableRaces = (() => {
-    const shown = CANONICAL_RACE_ORDER.filter(r => visibleRaces.includes(r) && availableRaces.includes(r));
+    const shown = CANONICAL_RACE_ORDER.filter(r => shownRaces.includes(r) && availableRaces.includes(r));
     return shown.length > 0 ? [...shown] : availableRaces;
   })();
 
@@ -5286,7 +5321,7 @@ export default function ResultsClient({
           {headlineText}
         </h2>
         <p style={{ margin: '0.375rem 0 0', fontSize: '0.875rem', color: '#565C65' }}>
-          {indicatorsWithDataCount.toLocaleString('en-US')} indicators with data across {availableDomains.length} topics. Gaps are measured against {baselineLong}.
+          {indicatorsWithDataCount.toLocaleString('en-US')} indicators with data across {availableDomains.length} topic{availableDomains.length !== 1 ? 's' : ''}. Gaps are measured against {baselineLong}.
         </p>
         <p style={{ margin: '0.25rem 0 0', fontSize: '0.8125rem', color: '#565C65' }}>
           Colors: <span style={{ color: '#D54309', fontWeight: 700 }}>Large gap</span> (2× or more) · <span style={{ color: '#8A5A00', fontWeight: 700 }}>Moderate gap</span> (1.5–2×) · <span style={{ color: '#007A14', fontWeight: 700 }}>Small gap</span> (under 1.5×) · <span style={{ color: '#1A4480', fontWeight: 700 }}>Better than avg</span> (under 0.9×). A “~” before a number is an estimated state average.
@@ -5295,7 +5330,7 @@ export default function ResultsClient({
 
       <TopGapsPanel
         pivotRows={pivotedAll}
-        races={Array.from(new Set([compareRace, ...visibleRaces.filter(r => r !== 'all' && r !== 'white')]))}
+        races={gapCardGroups(shownRaces)}
         baselineLong={baselineLong}
         baselineShort={baselineShort}
       />
@@ -5317,9 +5352,11 @@ export default function ResultsClient({
             <select
               value={raceA}
               onChange={e => {
+                // The pick takes the previous Compare group's place: the old one used to stay on (Black, by default),
+                // so the cards, columns and chips kept showing it beside the new group.
                 const v = e.target.value;
                 setCompareRace(v);
-                setVisibleRaces(prev => (prev.includes(v) ? prev : [...prev, v]));
+                setVisibleRaces(prev => chooseFocalGroup(prev.filter(r => r !== compareRace), raceA, v));
               }}
               style={{ minHeight: '44px', padding: '0.375rem 0.75rem', border: '2px solid #005EA2', borderRadius: '2px', fontSize: '0.875rem', backgroundColor: '#FFF', color: '#1B1B1B' }}
             >
@@ -5335,9 +5372,14 @@ export default function ResultsClient({
             </summary>
             <RaceGroupSelector
               available={availableRaces}
-              active={visibleRaces}
+              active={shownRaces}
               suppressedRaces={suppressedRaces}
-              onChange={setVisibleRaces}
+              onChange={next => {
+                // always compare at least one group, and keep the Compare menu on a group that is still on show
+                if (gapCardGroups(next).length === 0) return;
+                setVisibleRaces(next);
+                setCompareRace(focalAfterChips(next, raceA));
+              }}
             />
           </details>
         </div>
@@ -5374,7 +5416,7 @@ export default function ResultsClient({
           {/* UI-BUG-6: Download CSV */}
           <button
             type="button"
-            onClick={() => exportToCSV(pivotFiltered, geo)}
+            onClick={() => exportToCSV(pivotFiltered, geo, { races: tableRaces, raceA, raceB })}
             style={{
               padding: '0.375rem 0.875rem',
               minHeight: '44px',
@@ -5479,7 +5521,7 @@ export default function ResultsClient({
               })()}
             </>
           ) : (
-            <ForestPlot rows={pivotFiltered} />
+            <ForestPlot rows={pivotFiltered} races={tableRaces} />
           )}
         </div>
       </div>

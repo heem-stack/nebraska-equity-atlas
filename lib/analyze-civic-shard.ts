@@ -8,9 +8,17 @@ export const CPS_TURNOUT = 'nea_civ_cps_voter_turnout_pct';
 
 export interface CpsRow { indicator_id: string; race_group: string; year: number; value: number | null; moe: number | null; suppressed: boolean }
 
+/**
+ * One reliability rule for every published CPS estimate: a 90% margin of error wider than this many percentage points is shown
+ * with a "low reliability" flag (live re-test B-10: Black 2020 registration, +/-22.7 pts, was published as plain fact while the
+ * 2022 and 2024 estimates were withheld). Estimates the source suppresses, or whose coefficient of variation exceeds 0.40,
+ * are not shown at all.
+ */
+export const LOW_RELIABILITY_MOE_PTS = 10;
+
 export type CpsFigure =
-  | { status: 'published'; value: number; moe: number | null }
-  | { status: 'suppressed' | 'unreliable' | 'none'; value?: undefined; moe?: undefined };
+  | { status: 'published'; value: number; moe: number | null; lowReliability: boolean }
+  | { status: 'suppressed' | 'unreliable' | 'none'; value?: undefined; moe?: undefined; lowReliability?: undefined };
 
 let cpsPromise: Promise<CpsRow[]> | null = null;
 
@@ -55,5 +63,18 @@ export function cpsFigure(rows: CpsRow[], indicatorId: string, raceKey: string |
   if (r.suppressed || r.value == null) return { status: 'suppressed' };
   const v = publishedValue({ value: r.value, moe: r.moe, suppressed: false, unit: 'percent_0_100' });
   if (v == null) return { status: 'unreliable' };
-  return { status: 'published', value: v, moe: r.moe };
+  return { status: 'published', value: v, moe: r.moe, lowReliability: r.moe != null && r.moe > LOW_RELIABILITY_MOE_PTS };
+}
+
+type PublishedFigure = Extract<CpsFigure, { status: 'published' }>;
+
+/**
+ * Is the difference between two published estimates larger than its margin of error? The 90% margin of error of a difference of
+ * two independent estimates is sqrt(moe1^2 + moe2^2). null when either margin of error is unknown.
+ */
+export function differenceWithinMargin(a: PublishedFigure, b: PublishedFigure): { diff: number; moe: number; within: boolean } | null {
+  if (a.moe == null || b.moe == null) return null;
+  const diff = a.value - b.value;
+  const moe = Math.sqrt(a.moe * a.moe + b.moe * b.moe);
+  return { diff, moe, within: Math.abs(diff) <= moe };
 }

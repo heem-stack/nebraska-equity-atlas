@@ -10,6 +10,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createRegistry, type IndicatorRegistry, type Registry } from './indicator-registry';
+import { domainChips } from './domain-chips';
 import {
   CANONICAL_DOMAINS,
   canonicalDomain,
@@ -161,6 +162,8 @@ function progressDir(): string {
     path.join(ROOT, 'lib', 'indicator-registry.ts'),
     path.join(DATA_DIR, 'indicator_registry.json'),
     path.join(DATA_DIR, 'domains_meta.json'),
+    path.join(DATA_DIR, ENV_HEALTH_FILE),
+    path.join(ROOT, 'lib', 'domain-chips.ts'),
   ]) {
     h.update(fileStamp(p));
   }
@@ -200,6 +203,46 @@ function readShardTableFromDisk(level: ShardLevel, id: string): ShardTable | nul
   return out;
 }
 
+// ─── Indicators that live outside the race-level shards ─────────────────────────────────────────────────────────────
+// /results also reads source files with no per-place shard. Environmental Health is the one topic that exists only there,
+// in one small file (about 400 KB: five indicators for the state, three counties and two cities), so it is read here and
+// counted with the shard's own indicators; otherwise the page's topic list and /results' Topic menu disagree for those
+// places. Larger legacy files stay out (too big to parse per build); the page says /results lists more.
+const ENV_HEALTH_FILE = 'geo_indicators_environmental_health.json';
+interface LegacyCounts { ids: Set<string>; points: number }
+let envHealthCache: Map<string, LegacyCounts> | null = null;
+
+/** "Omaha City, NE" and the shard's "Omaha" name the same place: lower-case, drop the state and a trailing "city". */
+function placeKey(name: string): string {
+  return name.toLowerCase().replace(/,\s*(ne|nebraska)$/, '').replace(/\s+(city|cdp)$/, '').trim();
+}
+
+function envHealthCounts(): Map<string, LegacyCounts> {
+  if (envHealthCache) return envHealthCache;
+  const out = new Map<string, LegacyCounts>();
+  const file = path.join(DATA_DIR, ENV_HEALTH_FILE);
+  if (fs.existsSync(file)) {
+    const rows = readJsonFile<{ indicator_id?: string; value?: number | null; geo_type?: string | number; geo_code_long?: string | number; GEO_NAME?: string }[]>(file);
+    for (const r of rows) {
+      if (!r.indicator_id || r.value == null) continue;
+      const type = String(r.geo_type ?? '').replace(/^0+/, '');
+      const key = type === '4' ? `county/${String(r.geo_code_long ?? '').slice(-5)}` : type === '2' ? 'state/31' : type === '7' ? `place/${placeKey(r.GEO_NAME ?? '')}` : '';
+      if (!key) continue;
+      const cur = out.get(key) ?? { ids: new Set<string>(), points: 0 };
+      cur.ids.add(r.indicator_id);
+      cur.points++;
+      out.set(key, cur);
+    }
+  }
+  envHealthCache = out;
+  return out;
+}
+
+function envHealthFor(level: ShardLevel, id: string, name: string | null): LegacyCounts | null {
+  const key = level === 'place' ? `place/${placeKey(placeDisplayName(name, id))}` : `${level}/${id}`;
+  return envHealthCounts().get(key) ?? null;
+}
+
 function decodeShard(level: ShardLevel, id: string, file: string): ShardTable {
   const key = `${level}/${id}`;
   const shard = readJsonFile<RawShard>(file);
@@ -235,6 +278,16 @@ function decodeShard(level: ShardLevel, id: string, file: string): ShardTable {
     const cur = best.get(k);
     if (!cur || yr > cur.year) best.set(k, { year: yr, value: pv });
     if (yr > year) year = yr;
+  }
+  // indicators that /results reads from a source file with no shard (see envHealthCounts); never double-counted
+  const extra = envHealthFor(level, id, shard.gn ?? null);
+  if (extra) {
+    extra.ids.forEach((indId) => {
+      const meta = registry.get(indId);
+      if (!meta || meta.hidden || meta.supersededBy || publishedInds.has(indId)) return;
+      publishedInds.add(indId);
+    });
+    dataPoints += extra.points;
   }
   const domainSets = new Map<string, number>();
   Array.from(publishedInds).forEach((id) => {
@@ -386,14 +439,15 @@ export function smallGroupFloor(level: keyof typeof FINDING_POPULATION): number 
 
 /** True for a race group that has a shown estimate but fewer residents than the written-finding floor for this level. */
 export function isSmallGroup(table: RaceTable, race: TableRace, level: keyof typeof FINDING_POPULATION): boolean {
-  if (race === 'all') return false;
   const pop = table[POPULATION_MEASURE.id]?.[race];
   return pop != null && pop >= MIN_DISPLAY_POPULATION && pop < FINDING_POPULATION[level];
 }
 
-/** Site-wide counts for copy, from the registry (never hardcoded): indicators and canonical topics. */
+/** Site-wide counts for copy, from the registry (never hardcoded): indicators and topics. Topics are counted the way the
+ *  /results Topic menu and the Home chips list them (Housing and Infrastructure together: lib/domain-chips.ts), so no page
+ *  says 14 where a reader finds 13 to choose from. */
 export function getSiteCounts(): { indicators: number; topics: number } {
-  return { indicators: indicatorCount(getRegistry()), topics: CANONICAL_DOMAINS.length };
+  return { indicators: indicatorCount(getRegistry()), topics: domainChips().length };
 }
 
 const ANALYZE_ROUTE_OF_DOMAIN: Record<string, string> = {
@@ -801,10 +855,10 @@ function fileStamp(abs: string): string {
 function indexFingerprint(): string {
   const parts: string[] = [`v${INDEX_VERSION}`, process.env.SEO_ZIP_PAGES ?? ''];
   for (const lvl of ['state', 'county', 'place', 'zcta']) parts.push(dirStamp(path.join(SHARD_DIR, lvl)));
-  for (const f of ['indicator_registry.json', 'geo_crosswalk.json', 'county_equity_index.json', 'nebraska-counties.geojson', 'nebraska-zips.geojson', 'domains_meta.json']) {
+  for (const f of ['indicator_registry.json', 'geo_crosswalk.json', 'county_equity_index.json', 'nebraska-counties.geojson', 'nebraska-zips.geojson', 'domains_meta.json', ENV_HEALTH_FILE]) {
     parts.push(fileStamp(path.join(DATA_DIR, f)));
   }
-  for (const f of ['seo-geo.ts', 'data-guards.ts', 'indicator-registry.ts', 'data-standard-constants.json']) parts.push(fileStamp(path.join(ROOT, 'lib', f)));
+  for (const f of ['seo-geo.ts', 'data-guards.ts', 'indicator-registry.ts', 'data-standard-constants.json', 'domain-chips.ts']) parts.push(fileStamp(path.join(ROOT, 'lib', f)));
   return parts.join('|');
 }
 

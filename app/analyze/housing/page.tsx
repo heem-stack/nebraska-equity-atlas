@@ -5,9 +5,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Housing Disparities by Race — Homeownership & Affordability Data',
+  title: 'Nebraska Housing Equity Tools by Race — Segregation, Transit & Displacement Risk',
   description:
-    'Free data on racial housing disparities in Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk. Compare Black, White, Hispanic, and Native American housing outcomes across Nebraska geographies.',
+    'Free tools on racial housing equity in Nebraska: residential segregation and redlining, transit dependency, housing instability and environmental burden, displacement risk by ZIP code, and infrastructure investment gaps.',
   keywords: [
     'Nebraska housing disparities by race',
     'Nebraska homeownership rate by race',
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     'housing equity Nebraska state county city ZIP',
   ],
   openGraph: {
-    title: 'Nebraska Housing Disparities by Race — Homeownership & Affordability Data',
+    title: 'Nebraska Housing Equity Tools by Race — Segregation, Transit & Displacement Risk',
     description:
-      'Free data: racial housing disparities in Nebraska — homeownership, cost burden, eviction, and displacement risk by race group.',
+      'Free tools: racial housing equity in Nebraska — segregation, transit dependency, housing instability, displacement risk, and infrastructure gaps by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/housing',
     siteName: 'Nebraska Equity Atlas',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Housing Disparities by Race',
-    description: 'Free housing disparity data for Nebraska: homeownership, cost burden, eviction, and displacement risk by race.',
+    description: 'Free housing equity tools for Nebraska: segregation, transit, displacement risk, and infrastructure gaps by race.',
   },
   alternates: {
     canonical: 'https://neequityatlas.com/analyze/housing',
@@ -78,7 +78,7 @@ export default function AnalyzeHousingPage() {
         <div className="page-header__inner">
           <h1>Housing Equity Analysis</h1>
           <p className="page-header__lead">
-            Explore racial equity gaps in homeownership, housing affordability, eviction rates, and displacement risk across Nebraska.
+            Explore racial equity gaps in residential segregation and redlining, transit dependency, housing instability and environmental burden, displacement risk by ZIP code, and infrastructure investment across Nebraska. Homeownership, cost-burden and mortgage-denial indicators are in the Economics and Geographic &amp; Spatial tool groups.
           </p>
         </div>
       </header>

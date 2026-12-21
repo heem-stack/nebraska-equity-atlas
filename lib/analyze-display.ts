@@ -32,10 +32,12 @@ export function classifyRatio(rr: number | null | undefined, lowerWorse: boolean
   if (rr >= lo && rr <= hi) return { band: 'near_parity', label: 'NEAR PARITY', adverse: false };
   if (lowerWorse) {
     if (rr > hi) return { band: 'higher_than_comparison', label: 'HIGHER THAN COMPARISON GROUP', adverse: false };
+    // a good-when-high indicator (graduation, income, coverage): the adverse reading is a LOWER rate, so the words say "below",
+    // never "elevated" (live re-test B-04: a 0.84x graduation rate was labelled "SLIGHTLY ELEVATED")
     if (rr < 0.5) return { band: 'high', label: 'HIGH DISPARITY', adverse: true };
-    if (rr < 0.67) return { band: 'moderate', label: 'MODERATE', adverse: true };
-    if (rr < 0.83) return { band: 'elevated', label: 'ELEVATED', adverse: true };
-    return { band: 'slight', label: 'SLIGHTLY ELEVATED', adverse: true };
+    if (rr < 0.67) return { band: 'moderate', label: 'MODERATE — WELL BELOW COMPARISON GROUP', adverse: true };
+    if (rr < 0.83) return { band: 'elevated', label: 'BELOW COMPARISON GROUP', adverse: true };
+    return { band: 'slight', label: 'SLIGHTLY BELOW COMPARISON GROUP', adverse: true };
   }
   if (rr < lo) return { band: 'lower_than_comparison', label: 'LOWER THAN COMPARISON GROUP', adverse: false };
   if (rr > 2) return { band: 'high', label: 'HIGH DISPARITY', adverse: true };

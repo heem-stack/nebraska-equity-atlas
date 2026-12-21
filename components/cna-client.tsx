@@ -333,9 +333,16 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
 
   function updateBPRS(id: string, field: 'magnitude' | 'concern', val: number) {
     setBprs((prev) => {
-      const existing = prev[id] ?? { magnitude: 5, concern: 5 };
+      // an unrated slider stays unrated (0) until the person rates it; rating one never rates the other
+      const existing = prev[id] ?? { magnitude: 0, concern: 0 };
       return { ...prev, [id]: { ...existing, [field]: val } };
     });
+  }
+
+  // The slider thumb rests at 1 (the bottom of the 1-10 scale) while a score is unrated. A person who means "1"
+  // does not move the thumb, so releasing the pointer on it, or pressing a low-end key, records the 1.
+  function commitIfUnrated(id: string, field: 'magnitude' | 'concern', current: number) {
+    if (!(bprs[id]?.[field])) updateBPRS(id, field, current);
   }
 
   function togglePriority(id: string) {
@@ -551,6 +558,16 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     color: '#1B1B1B',
     background: '#fff',
     boxSizing: 'border-box',
+    minHeight: '44px',
+  };
+
+  // fixed values shown as plain text (not a disabled one-option select): nothing here can be changed
+  const readOnlyStyle: React.CSSProperties = {
+    padding: '10px 0',
+    fontSize: '14px',
+    fontWeight: 600,
+    color: '#1B1B1B',
+    borderBottom: '1px solid #DFE1E2',
   };
 
   const textareaStyle: React.CSSProperties = {
@@ -566,6 +583,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     border: 'none',
     borderRadius: '4px',
     padding: '10px 20px',
+    minHeight: '44px',
     fontSize: '14px',
     fontWeight: 700,
     cursor: 'pointer',
@@ -577,6 +595,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     border: '1px solid #005EA2',
     borderRadius: '4px',
     padding: '8px 16px',
+    minHeight: '44px',
     fontSize: '13px',
     fontWeight: 600,
     cursor: 'pointer',
@@ -667,10 +686,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             data actually supports (see note at fLabel/cLabel above). */}
         <div className="cna-2col-grid" style={{ marginTop: '16px', display: 'grid', gap: '12px' }}>
           <div>
-            <label htmlFor="cna-focal" style={labelStyle}>Focal Population</label>
-            <select id="cna-focal" style={inputStyle} value="black" disabled>
-              <option value="black">{fLabel}</option>
-            </select>
+            <div id="cna-focal-label" style={labelStyle}>Focal Population</div>
+            <div id="cna-focal" role="group" aria-labelledby="cna-focal-label" style={readOnlyStyle}>{fLabel}</div>
             <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
               <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization currently scores
               Black and White rates only, even though the Atlas tracks{' '}
@@ -679,10 +696,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             </p>
           </div>
           <div>
-            <label htmlFor="cna-reference" style={labelStyle}>Reference Population</label>
-            <select id="cna-reference" style={inputStyle} value="white" disabled>
-              <option value="white">{cLabel}</option>
-            </select>
+            <div id="cna-reference-label" style={labelStyle}>Reference Population</div>
+            <div id="cna-reference" role="group" aria-labelledby="cna-reference-label" style={readOnlyStyle}>{cLabel}</div>
           </div>
         </div>
 
@@ -920,36 +935,40 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                 >
                   <div>
                     <label htmlFor={`cna-mag-${ind.id}`} style={{ ...labelStyle, fontSize: '12px' }}>
-                      Magnitude: {scores.magnitude || '—'}/10
+                      Magnitude: {scores.magnitude ? `${scores.magnitude}/10` : 'not rated'}
                     </label>
                     <input
                       id={`cna-mag-${ind.id}`}
                       aria-label={`Magnitude for ${ind.label}`}
                       aria-valuetext={scores.magnitude ? `${scores.magnitude} of 10` : 'not rated yet'}
                       type="range"
-                      min={0}
+                      min={1}
                       max={10}
                       step={1}
-                      value={scores.magnitude}
+                      value={scores.magnitude || 1}
                       onChange={(e) => updateBPRS(ind.id, 'magnitude', +e.target.value)}
-                      style={{ width: '100%', accentColor: domainColor(ind.domainSlug) }}
+                      onPointerUp={(e) => commitIfUnrated(ind.id, 'magnitude', +e.currentTarget.value)}
+                      onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'Home') commitIfUnrated(ind.id, 'magnitude', 1); }}
+                      style={{ width: '100%', height: '44px', accentColor: domainColor(ind.domainSlug) }}
                     />
                   </div>
                   <div>
                     <label htmlFor={`cna-concern-${ind.id}`} style={{ ...labelStyle, fontSize: '12px' }}>
-                      Community Concern: {scores.concern || '—'}/10
+                      Community Concern: {scores.concern ? `${scores.concern}/10` : 'not rated'}
                     </label>
                     <input
                       id={`cna-concern-${ind.id}`}
                       aria-label={`Community concern for ${ind.label}`}
                       aria-valuetext={scores.concern ? `${scores.concern} of 10` : 'not rated yet'}
                       type="range"
-                      min={0}
+                      min={1}
                       max={10}
                       step={1}
-                      value={scores.concern}
+                      value={scores.concern || 1}
                       onChange={(e) => updateBPRS(ind.id, 'concern', +e.target.value)}
-                      style={{ width: '100%', accentColor: domainColor(ind.domainSlug) }}
+                      onPointerUp={(e) => commitIfUnrated(ind.id, 'concern', +e.currentTarget.value)}
+                      onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'Home') commitIfUnrated(ind.id, 'concern', 1); }}
+                      style={{ width: '100%', height: '44px', accentColor: domainColor(ind.domainSlug) }}
                     />
                   </div>
                 </div>
@@ -1462,6 +1481,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
               }}
               style={{
                 padding: '10px 16px',
+                minHeight: '44px',
                 fontSize: '13px',
                 fontWeight: active ? 800 : 600,
                 color: active ? '#005EA2' : done ? '#1B6B2B' : '#71767A',

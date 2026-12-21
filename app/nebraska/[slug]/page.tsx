@@ -71,7 +71,7 @@ export function generateMetadata({ params }: Props): Metadata {
 }
 
 // R1: measure headings wrap (never one long line that forces sideways scrolling); only the numbers stay on one line.
-const th: React.CSSProperties = { textAlign: 'left', padding: '0.5rem 0.75rem', borderBottom: '2px solid #1b1b1b', fontWeight: 700, whiteSpace: 'normal', overflowWrap: 'break-word', verticalAlign: 'bottom', minWidth: '6.5rem' };
+const th: React.CSSProperties = { textAlign: 'left', padding: '0.5rem 0.75rem', borderBottom: '2px solid #1b1b1b', fontWeight: 700, whiteSpace: 'normal', overflowWrap: 'normal', wordBreak: 'normal', verticalAlign: 'bottom', minWidth: '6.5rem' };
 const td: React.CSSProperties = { padding: '0.5rem 0.75rem', borderBottom: '1px solid #dfe1e2', textAlign: 'right', whiteSpace: 'nowrap' };
 const tdLabel: React.CSSProperties = { ...td, textAlign: 'left', fontWeight: 600, whiteSpace: 'normal' };
 const tableWrap: React.CSSProperties = { overflowX: 'auto', margin: '0.25rem 0 1.5rem' };

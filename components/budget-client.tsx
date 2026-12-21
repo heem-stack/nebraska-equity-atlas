@@ -12,7 +12,7 @@ import { safeRateRatio, canonicalDomain, domainLabel as guardDomainLabel } from 
 import { publishedPerCapita, guardedRatio } from '@/lib/budget-guards';
 import RaceBasisNote from '@/components/race-basis-note';
 import { fetchData } from '@/lib/fetch-data';
-import { BURDEN_DOMAINS, formatDisparity, groupToHighlight, isPlaceholderData } from '@/lib/budget-display';
+import { BURDEN_DOMAINS, formatDisparity, formatShare, formatUsd, groupToHighlight, isPlaceholderData } from '@/lib/budget-display';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -1064,7 +1064,7 @@ export default function BudgetClient() {
       const refRaceData = raceBreakdown.find(r => r.race === referenceRace);
       const focalRaceData = raceBreakdown.find(r => r.race === focalRace);
       const disparity = refRaceData && focalRaceData
-        ? (() => { const r = safeRateRatio({ value: focalRaceData.share, unit: 'proportion' }, { value: refRaceData.share, unit: 'proportion' }); return r == null ? null : +r.toFixed(4); })()
+        ? (() => { const r = safeRateRatio({ value: focalRaceData.share, unit: 'proportion' }, { value: refRaceData.share, unit: 'proportion' }); return r == null ? null : r; })()
         : null;
       return { ...domainDef, domainTotal, raceBreakdown, refRaceData, focalRaceData, disparity };
       // Drop domains with no actual contract records for latestYear (e.g. a year
@@ -1196,7 +1196,11 @@ export default function BudgetClient() {
       <style>{`@media (max-width: 640px) { .budget-stack-mobile { grid-template-columns: 1fr !important; } }
 .budget-scroll-hint { display: none; margin: 0 0 4px; font-size: 11px; color: #4b5563; }
 @media (max-width: 760px) { .budget-scroll-hint { display: block; } }
-.budget-scroll:focus-visible { outline: 2px solid #1a4971; outline-offset: 2px; }`}</style>
+.budget-scroll:focus-visible { outline: 2px solid #1a4971; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .budget-controls button, .budget-controls select, .budget-controls input[type="range"] { min-height: 44px; }
+  .budget-controls button { min-width: 44px; }
+}`}</style>
 
       {/* ── Controls ── */}
       <section className="budget-controls" style={{ background: '#f8fafc', borderRadius: 10, padding: '1rem 1.25rem', marginBottom: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-start' }}>
@@ -1296,7 +1300,8 @@ export default function BudgetClient() {
         <a href="/help#glossary">Glossary &amp; methodology →</a>
       </p>
 
-      {/* ── Stat Tiles ── */}
+      {/* ── Stat Tiles (federal spending). The State Contracting view has its own tiles and leads with them. ── */}
+      {viewMode === 'spending' && (
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
         {[
           { label: 'Total Federal (filtered)', value: fmt(stats.fedTotal), sub: `FY${yearMin}–FY${yearMax}` },
@@ -1312,6 +1317,7 @@ export default function BudgetClient() {
           </div>
         ))}
       </section>
+      )}
 
       {viewMode === 'spending' ? (
         <>
@@ -1365,7 +1371,7 @@ export default function BudgetClient() {
                     <GlossaryTerm glossaryKey="equity-gap-ratio">EQUITY GAP</GlossaryTerm>
                   </span>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', textAlign: 'right' as const }}>RANK</span>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>MOST UNDERSERVED</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#6b7280' }}>MOST UNDERSERVED / HIGHEST SYSTEM COST</span>
                 </div>
                 {domainImpactScores.map((row, i) => {
                   // the bar scale is the largest domain, not whichever domain happens to rank first by equity gap
@@ -1394,10 +1400,10 @@ export default function BudgetClient() {
                       <div style={{ fontSize: 11, color: '#6b7280', lineHeight: 1.3 }}>
                         {row.highlight
                           ? row.highlight.kind === 'underserved'
-                            ? <span title={`$${row.highlight.perCapita.toFixed(2)}/capita`}>{row.highlight.label}</span>
+                            ? <span title={`${formatUsd(row.highlight.perCapita, 2)}/capita`}>{row.highlight.label}</span>
                             // criminal justice: a higher per-capita figure is more system contact, so the lowest-cost
                             // group is not "underserved"; show who carries the highest system cost instead
-                            : <span title={`$${row.highlight.perCapita.toFixed(2)}/capita`}>Highest system cost: {row.highlight.label}</span>
+                            : <span title={`${formatUsd(row.highlight.perCapita, 2)}/capita`}>Highest system cost: {row.highlight.label}</span>
                           : '—'}
                       </div>
                     </div>
@@ -1494,7 +1500,7 @@ export default function BudgetClient() {
                           const bg = `rgba(26,73,113,${(intensity * 0.6 + 0.05).toFixed(2)})`;
                           return (
                             <td key={rd.race} style={{ padding: '6px 8px', textAlign: 'right', background: bg, color: intensity > 0.5 ? '#fff' : '#374151', fontWeight: rd.perCapita !== null ? 500 : 400 }}>
-                              {rd.perCapita !== null ? `$${rd.perCapita.toFixed(0)}` : '—'}
+                              {rd.perCapita !== null ? formatUsd(rd.perCapita) : '—'}
                             </td>
                           );
                         })}
@@ -1662,10 +1668,10 @@ export default function BudgetClient() {
                             {row.label}
                           </td>
                           <td style={{ padding: '8px 12px', textAlign: 'right' }}>
-                            {row.focalPc !== null ? `$${row.focalPc.toFixed(2)}` : '—'}
+                            {row.focalPc !== null ? formatUsd(row.focalPc, 2) : '—'}
                           </td>
                           <td style={{ padding: '8px 12px', textAlign: 'right' }}>
-                            {row.refPc !== null ? `$${row.refPc.toFixed(2)}` : '—'}
+                            {row.refPc !== null ? formatUsd(row.refPc, 2) : '—'}
                           </td>
                           <td style={{ padding: '8px 12px', textAlign: 'right', fontWeight: 700 }}>
                             {row.rr !== null ? row.rr.toFixed(2) : '—'}
@@ -1864,10 +1870,10 @@ export default function BudgetClient() {
                             {row.label}
                           </td>
                           <td style={{ padding: '7px 10px', textAlign: 'right', color: '#374151' }}>{fmt(row.domainTotal)}</td>
-                          <td style={{ padding: '7px 10px', textAlign: 'right', color: '#6b7280' }}>{row.refRaceData ? `${(row.refRaceData.share * 100).toFixed(1)}%` : '—'}</td>
+                          <td style={{ padding: '7px 10px', textAlign: 'right', color: '#6b7280' }}>{row.refRaceData ? formatShare(row.refRaceData.share) : '—'}</td>
                           <td style={{ padding: '7px 10px', textAlign: 'right', fontWeight: 600, color: '#1a4971' }}>{row.focalRaceData ? fmt(row.focalRaceData.amount) : '—'}</td>
                           <td style={{ padding: '7px 10px', textAlign: 'right', color: '#1a4971' }}>
-                            {row.focalRaceData ? `${(row.focalRaceData.share * 100).toFixed(1)}%` : '—'}
+                            {row.focalRaceData ? formatShare(row.focalRaceData.share) : '—'}
                           </td>
                           <td style={{ padding: '7px 10px', textAlign: 'right' }}>
                             {cls ? (

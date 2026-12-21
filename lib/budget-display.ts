@@ -15,9 +15,25 @@ export const BURDEN_DOMAINS: ReadonlySet<string> = new Set(['criminal_justice'])
 export function formatDisparity(r: number | null | undefined): string {
   if (r == null || !Number.isFinite(r)) return 'No data';
   if (r === 0) return '0×';
-  if (r < 0.01) return '<0.01×';
-  if (r < 0.1) return `${r.toFixed(2)}×`;
+  // Real ratios this small are not noise: a 0.37% share against a 90% share is 0.0041. Two significant digits keep
+  // the rows of a table distinguishable (0.0041, 0.0058, ...). "<0.01" printed the same value in every row, and a
+  // leading "<" is fragile for text extractors, so a bound is spelled out and only used below 0.0001.
+  if (r < 0.0001) return 'under 0.0001×';
+  if (r < 0.1) return `${Number(r.toPrecision(2))}×`;
+  if (r < 1) return `${r.toFixed(2)}×`;
   return `${r.toFixed(1)}×`;
+}
+
+/** A share (0-1) as a percent. Under 1% it keeps a second decimal so 0.37% and 0.51% do not read "0.4%" and "0.5%". */
+export function formatShare(share: number): string {
+  const pct = share * 100;
+  return pct < 1 ? `${pct.toFixed(2)}%` : `${pct.toFixed(1)}%`;
+}
+
+/** Dollars with thousands separators ($2,191), never $2191. `digits` is the number of decimals. */
+export function formatUsd(n: number, digits = 0): string {
+  const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return `${n < 0 ? '-' : ''}$${abs}`;
 }
 
 export interface GroupEstimate {
