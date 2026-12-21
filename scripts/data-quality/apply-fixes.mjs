@@ -61,7 +61,14 @@ const SUPP = new Set(['*', 'n/a', 'na', 's', 'd', '-', '--', 'x', 'null', '(x)',
 const PERIOD = /^(FY)?\d{4}[-–]\d{2,4}$/;
 const yearOk = (n) => (/^\d{4}$/.test(String(n.yearRaw ?? '').trim()) && n.year >= YEAR_MIN && n.year <= YEAR_MAX) || PERIOD.test(String(n.yearRaw ?? ''));
 
+const CELL_KEYS = new Map(); // keysFile -> { indicator_id: Set('level:geo|year|race') }
+function cellKeySet(file, ind) {
+  if (!CELL_KEYS.has(file)) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')); CELL_KEYS.set(file, Object.fromEntries(Object.entries(j).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k, new Set(v)]))); }
+  return CELL_KEYS.get(file)[ind] ?? new Set();
+}
 function matches(raw, n, m = {}, where) {
+  // cellKeys: remove/flag only the listed cells ("level:geo|year|race", same key as label-dup-groups.mjs / supersession-pair.mjs: place rows by place_fips when present)
+  if (m.cellKeys != null) { const k = `${n.geo.level}:${n.geo.level === 'place' && raw.place_fips ? raw.place_fips : n.geo.id}|${n.year}|${n.race.race}`; if (!cellKeySet(m.cellKeys.file, n.ind).has(k)) return false; }
   if (m.indicator_id != null && n.ind !== m.indicator_id) return false;
   if (m.indicatorIn != null && !m.indicatorIn.includes(n.ind)) return false;
   if (m.indicator_prefix != null && !n.ind.startsWith(m.indicator_prefix)) return false;
@@ -244,6 +251,14 @@ function applyRules(rowsIn, fileRules) {
       for (const idx of groupByKey(r).values()) {
         if (idx.length < 2 || !idx.some((i) => norm[i].value !== null) || !idx.some((i) => norm[i].value === null)) continue;
         for (const i of idx) if (norm[i].value === null) { drop[i] = true; counts[r.id]++; }
+      }
+    } else if (r.action === 'drop_identical_rows') {
+      // exact duplicates: same key (indicator, measure, geography, year, race, extra dimensions) AND byte-identical row content -> keep the first, drop the rest
+      for (const idx of groupByKey(r).values()) {
+        if (idx.length < 2) continue;
+        // r.byKeyValue: duplicates are rows whose NORMALIZED key and value are equal even when the spelling differs (raceth 'total' vs '00', geo_type '02' vs '2'); default: byte-identical rows only
+        const seenRow = new Set();
+        for (const i of idx) { const sig = r.byKeyValue ? JSON.stringify(norm[i].value) : JSON.stringify(rows[i]); if (seenRow.has(sig)) { drop[i] = true; counts[r.id]++; } else seenRow.add(sig); }
       }
     } else if (r.action === 'drop_conflicting_keys') {
       for (const idx of groupByKey(r).values()) {

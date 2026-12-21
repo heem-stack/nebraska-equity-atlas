@@ -151,7 +151,13 @@ for (const g of report.groups) {
     }
   }
 }
+// CONTAMINATION: two DIFFERENT visible indicators that carry the same numbers. Superseded/hidden ids are not shown to readers (a superseded twin is the fix),
+// and pairs listed in contamination-explained.json are related measures whose values legitimately coincide (each entry carries its reason and evidence).
+const CONTAM_EXPLAINED = (() => { try { return new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'contamination-explained.json'), 'utf8')).pairs.map((p) => [p.a, p.b].sort().join(' ~ '))); } catch { return new Set(); } })();
 for (const c of report.contamination) {
+  const ra = registry[c.a.ind], rb = registry[c.b.ind];
+  if ((ra && (ra.hidden || ra.supersededBy)) || (rb && (rb.hidden || rb.supersededBy))) continue;
+  if (CONTAM_EXPLAINED.has([c.a.ind, c.b.ind].sort().join(' ~ '))) continue;
   if (c.fractionOfSmaller >= 0.9 && c.shared >= 20) add('CONTAMINATION', c.a.file, c.a.ind, c.a.measure, c.shared, `shares ${c.shared} identical cells with ${c.b.ind}/${c.b.measure} [${c.b.file}]`);
 }
 
@@ -176,6 +182,7 @@ for (const [id, e] of Object.entries(registry)) {
     if (!e.unitLabel || e.unitLabel !== unitLabel(e)) add('UNITLABEL_MISSING', '', id, '', 1, `unitLabel '${e.unitLabel}' should be '${unitLabel(e)}'`);
     const f = FORMAT_BY_UNIT[e.unit];
     if (f && (!Number.isInteger(e.decimals) || e.decimals < f.min || e.decimals > f.max)) add('FORMAT_DECIMALS', '', id, '', 1, `decimals ${e.decimals} outside ${f.min}-${f.max} for ${e.unit}`);
+    if (e.hidden || e.supersededBy) continue; // hidden and superseded twins are not shown to readers: only visible ids can make a label ambiguous
     const k = String(e.label).toLowerCase();
     if (!byLabel.has(k)) byLabel.set(k, []);
     byLabel.get(k).push(id);
@@ -184,10 +191,13 @@ for (const [id, e] of Object.entries(registry)) {
   for (const [k, ids] of byLabel) { const doms = new Set(ids.map((i) => registry[i]?.domain)); if (ids.length > 1 && doms.size > 1) add('LABEL_DOMAIN_SPLIT', '', ids[0], '', doms.size, `'${k}' sits in ${[...doms].join(' + ')} (${ids.join(', ')}): one measure, one domain`); }
 }
 // ── VALUE_TWIN: ids that carry the same numbers under different ids/labels (not seen by LABEL_DUP or the row-level duplicate check) ──
+const TWIN_EXPLAINED = (() => { try { return new Set((JSON.parse(fs.readFileSync(path.join(__dirname, 'contamination-explained.json'), 'utf8')).valueTwins ?? []).map((p) => [p.a, p.b].sort().join(' ~ '))); } catch { return new Set(); } })();
 if (!fileArgs.length) {
   const { findTwins } = await import('./value-twins.mjs');
   for (const t of findTwins()) {
     if (registry[t.a]?.supersededBy === t.b || registry[t.b]?.supersededBy === t.a) continue; // already resolved in the registry
+    if ((registry[t.a] && (registry[t.a].hidden || registry[t.a].supersededBy)) || (registry[t.b] && (registry[t.b].hidden || registry[t.b].supersededBy))) continue; // a superseded/hidden twin is not shown to readers
+    if (TWIN_EXPLAINED.has([t.a, t.b].sort().join(' ~ '))) continue; // documented in contamination-explained.json (valueTwins)
     add('VALUE_TWIN', '', t.a, '', t.shared, `${t.a} and ${t.b}: ${(t.fractionOfSmaller * 100).toFixed(0)}% of the smaller id's sampled cells are identical`);
   }
 }

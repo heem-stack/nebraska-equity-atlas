@@ -1160,11 +1160,6 @@
    "why": "api.census.gov acs/acs5 2023 Nebraska: White alone 79.88% (B02001_002), Black alone 4.76%, AIAN 1.00%, Asian 2.50%, NHPI 0.05%, Some other race 4.23%, Two or more 7.59% equal the legacy rows; Hispanic or Latino (any race) 12.32% = B03003_003 overlaps the race rows.",
    "table": "B02001, B03003"
   },
-  "nea_test": {
-   "code": "nonhispanic_all",
-   "verified": false,
-   "why": "Atlas-style file family (geo_indicators_other.json etc.): in nea_race_ethnicity_20230308 the groups White, Black, Latino, Other, Native American, Mixed/other sum to 1.0000-1.0001 in every geography checked (2020), so the family uses mutually exclusive groups with Latino separate; not checked for this id itself."
-  },
   "nea_economics_school_poverty": {
    "code": "nonhispanic_all",
    "verified": false,
@@ -1284,6 +1279,26 @@
    "code": "mixed",
    "verified": false,
    "why": "Rows carry Black, AIAN, Asian, NHPI, Multiracial, White and All; HUD PIT race categories (see nea_housing_homeless_pit); basis not established."
+  },
+  "WF005": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5 2023 Douglas-area check: county 31001 White poverty rate 11.1881% = B17001A (White alone, any origin) while the non-Hispanic White iteration B17001H gives 10.528% (the acs_poverty_rate_v2 value); 6 of 6 sampled WF005 White county cells equal B17001A. Black, Asian, AIAN, NHPI and Hispanic cells equal the B17001 B/D/C/E/I iterations."
+  },
+  "median_household_income": {
+   "code": "alone_any_origin",
+   "verified": true,
+   "why": "api.census.gov acs/acs5: 6 of 6 sampled White cells (county and tract) equal B19013A (White alone, any origin), not B19013H (non-Hispanic White, the acs_median_household_income_v2 value); other groups equal the alone iterations."
+  },
+  "WF001": {
+   "code": "alone_any_origin",
+   "verified": false,
+   "why": "White differs from acs_unemployment_rate_v2 (non-Hispanic White) in 90 of 1,910 shared cells, the same pattern as WF005 (White alone, any origin, verified there); not recomputed for this id."
+  },
+  "WF003": {
+   "code": "alone_any_origin",
+   "verified": false,
+   "why": "White differs from acs_labor_force_participation_rate (non-Hispanic White) in 56 of 2,572 shared cells, the same pattern as WF005 (White alone, any origin, verified there); not recomputed for this id."
   }
  }
 }

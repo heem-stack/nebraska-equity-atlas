@@ -140,22 +140,22 @@ export const SEVERITY = {
   RACE_BASIS_COPY: 'error', // page/doc copy claims all race groups are non-Hispanic (or equivalent overclaim)
   RACE_BASIS_UNVERIFIED: 'warn', // race_basis 'unverified': the owner must state the source basis
   RETIRED_REFERENCED: 'error', // code/test/catalog names a data file that is retired (legacy_file_decisions.json / fileDeletedAfter) or missing from public/data
-  LABEL_DUP: 'warn',        // the same reader label under 2+ ids (ambiguous in lists; usually vintage/duplicate ids)
+  LABEL_DUP: 'error',        // the same reader label under 2+ ids (ambiguous in lists; usually vintage/duplicate ids)
   UNIT_MISMATCH: 'error',   // data contradicts declared unit (range evidence)
   VALUE_TYPE: 'error',      // non-numeric text (Yes/No/-9) in a numeric value field
   STRING_NUMBERS: 'warn',   // numeric stored as a JSON string
   BOM: 'warn',
-  DUP_KEY_IDENTICAL: 'warn',
+  DUP_KEY_IDENTICAL: 'error',
   SMALL_N: 'warn',
   BOUNDARY: 'warn',
   LABEL_DOMAIN_SPLIT: 'error', // the same reader label under two domains (results show it twice); fix with FORCE rules in domain-rules.mjs
   GEO_LEVEL_MISMATCH: 'error', // a row's declared level (geo_type / geography_level), its name ("X County", "Census Tract ...") and its code (17-digit legacy code prefix) disagree
   RACE_LABEL_BASIS: 'error', // a race label says NH / non-Hispanic on a group whose registry race_basis (acs_iteration, alone_any_origin) is race alone, any origin
   GEO_MISSING: 'error',      // a row with no geography id
-  VALUE_TWIN: 'warn',        // two ids carry the same numbers (>= 90% of sampled cells identical): one is redundant -> supersededBy in the registry
+  VALUE_TWIN: 'error',        // two ids carry the same numbers (>= 90% of sampled cells identical): one is redundant -> supersededBy in the registry
   SOURCE_MISSING: 'warn',    // registry entry without a real source string (warn while owners backfill; becomes an error at zero)
   ZERO_PCT_HIGH_MOE: 'error', // an unsuppressed percent of exactly 0 with MOE > STATS.ZERO_PCT_MAX_MOE_PTS points (fix F97 flags existing files; new files must arrive suppressed)
   NULLS: 'warn',
-  CONTAMINATION: 'warn',
+  CONTAMINATION: 'error',
   UNWIRED: 'warn',
 };

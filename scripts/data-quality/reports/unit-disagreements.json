@@ -1,5 +1,5 @@
 {
- "count": 882,
+ "count": 880,
  "rows": [
   {
    "indicator_id": "abs_employer_firm_payroll",
@@ -4418,12 +4418,6 @@
    "guesser": "count"
   },
   {
-   "indicator_id": "nea_jj_petitions_2025",
-   "measure": "",
-   "registry": "percent_0_100",
-   "guesser": "count"
-  },
-  {
    "indicator_id": "nea_jj_probation_activity_2025",
    "measure": "motions_to_revoke_per_100_placed",
    "registry": "percent_0_100",
@@ -4793,12 +4787,6 @@
    "indicator_id": "nea_sj_snap_takeup_rate",
    "measure": "",
    "registry": "percent_0_100",
-   "guesser": "count"
-  },
-  {
-   "indicator_id": "nea_test",
-   "measure": "",
-   "registry": "proportion",
    "guesser": "count"
   },
   {

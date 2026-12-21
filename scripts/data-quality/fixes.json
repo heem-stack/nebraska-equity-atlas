@@ -1455,6 +1455,629 @@
    "class": "CONTAMINATION",
    "reason": "The 2024 Black values of civic.voter_turnout_rate (0.478) and civic.voter_registration_rate (0.537) have no support: the Current Population Survey recomputation (nea_voter_turnout_cps, nea_civ_cps_voter_turnout_pct / _registered_pct) suppresses Black 2024 (and 2022) for small sample size, while the White 2024 values (0.723, 0.785) equal CPS 72.32 / 78.53 exactly. Flagged suppressed:true, reason data_quality_review (value kept; reversible).",
    "evidence": "SRC: data-integrity comparison of every voter id at state level 2026-12-21; justice's CPS recomputation (all 16 White and Black values of nea_voter_turnout_cps for 2008-2024 equal nea_civ_cps_voter_turnout_pct)."
+  },
+  {
+   "id": "F119",
+   "file": "geo_indicators_other.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "nea_test"
+   },
+   "class": "CONTAMINATION",
+   "reason": "orphaned single-group fragment under a leftover test id (nea_test, 'Nativity and Ancestry'): only the Native American group, no other group to compare with, values are IPUMS sample estimates that do not match the published Census counts, no source/race basis; retired so the Downloads, home and registry totals agree",
+   "evidence": "CENSUS: Nebraska non-Hispanic AIAN alone, published vs nea_test NMALL_ipums: 2010 SF1 P005005 14,797 vs 13,541 (-8.5%); 2000 SF1 P008005 13,460 vs 13,622 (+1.2%); 2022 ACS5 B03002_005 12,132 vs 12,292 (+1.3%). SRC: 58 rows, all raceth 0500 'Native American', immig 0 (all), measures pNMALL_ipums/NMALL_ipums, years 1990/2000/2010/2022, 8 geographies (US, NE, Omaha-Council Bluffs MSA, Douglas/Lancaster/Sarpy, Lincoln, Omaha), null values for Lancaster 1990/2010 and Sarpy 2022; the other six groups of the same nativity-and-ancestry file live under demographics.nativity_foreign_born_share (a different measure); registry had it hidden since rule D01; no id/label/source/vintage/race basis. Rows stay in the saved original (apply-fixes --revert restores them)."
+  },
+  {
+   "id": "F120",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.homeownership_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.homeownership_rate that disagree with its keeper acs5_b25003_homeownership_rate and are NOT the Census value: removed so no wrong duplicate is served (42 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F121",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.homeownership_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.homeownership_rate that disagree with its keeper acs5_b25003_homeownership_rate and are NOT the Census value: removed so no wrong duplicate is served (42 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F122",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "homeownership_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id homeownership_rate that disagree with its keeper acs5_b25003_homeownership_rate and are NOT the Census value: removed so no wrong duplicate is served (20 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F123",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "homeownership_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id homeownership_rate that disagree with its keeper acs5_b25003_homeownership_rate and are NOT the Census value: removed so no wrong duplicate is served (20 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F124",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (37 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F125",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (37 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F126",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (29 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F127",
+   "file": "geo_indicators_city.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (29 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F128",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (29 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F129",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (29 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F130",
+   "file": "geo_indicators_tract.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (29 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F131",
+   "file": "geo_indicators_zcta_comprehensive.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "median_household_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id median_household_income that disagree with its keeper acs_median_household_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (29 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F132",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "per_capita_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id per_capita_income that disagree with its keeper acs_per_capita_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (51 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F133",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "per_capita_income",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id per_capita_income that disagree with its keeper acs_per_capita_income_v2 and are NOT the Census value: removed so no wrong duplicate is served (51 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F134",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (49 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F135",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (49 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F136",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (36 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F137",
+   "file": "geo_indicators_city.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (36 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F138",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (36 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F139",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (36 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F140",
+   "file": "geo_indicators_tract.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (36 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F141",
+   "file": "geo_indicators_zcta_comprehensive.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "poverty_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id poverty_rate that disagree with its keeper acs_poverty_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (36 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F142",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.unemployment_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.unemployment_rate that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (3 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F143",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.unemployment_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs5_2022.unemployment_rate that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (3 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F144",
+   "file": "canonical_extended_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs_unemployment_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id acs_unemployment_rate that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (1 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F145",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "unemployment_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id unemployment_rate that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (27 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F146",
+   "file": "geo_indicators_city.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "unemployment_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id unemployment_rate that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (27 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F147",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "unemployment_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id unemployment_rate that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (27 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F148",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "unemployment_rate",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id unemployment_rate that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (27 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F149",
+   "file": "geo_indicators_workforce_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "WF001",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "cells of the legacy twin id WF001 that disagree with its keeper acs_unemployment_rate_v2 and are NOT the Census value: removed so no wrong duplicate is served (16 cells listed in fix-keys/F120-twin-cells.json)",
+   "evidence": "CENSUS: for every listed cell the keeper value equals the value recomputed from the published ACS 5-year table (api.census.gov, same year/geography/race) and the legacy value does not. Race = White cells of White-alone-any-origin legacy series are NOT listed (definition difference, see race basis), except acs5_2022.* place cells whose legacy value equals neither White alone nor White non-Hispanic. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F150",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 1630 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F151",
+   "file": "geo_indicators_demographics_allrace_v2.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 10 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F152",
+   "file": "geo_indicators_economics__poverty_allrace.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 78 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F153",
+   "file": "geo_indicators_education_kidscount.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 349 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F154",
+   "file": "geo_indicators_health_allrace_county.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 42 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F155",
+   "file": "geo_indicators_health_cdc_expanded.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 2 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F156",
+   "file": "geo_indicators_housing.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 154 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F157",
+   "file": "geo_indicators_social_justice.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 12 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F158",
+   "file": "geo_indicators_social_justice_jj2025.json",
+   "action": "drop_identical_rows",
+   "byKeyValue": true,
+   "match": {},
+   "class": "DUP_KEY_IDENTICAL",
+   "reason": "the same record stored twice (same indicator, measure, geography, year, race and extra dimensions, same value): the later copy is dropped so no cell is published twice",
+   "evidence": "SRC: profile DUP_KEY_IDENTICAL = 13 rows in this file; in the county/demographics/poverty/health files the copies differ only in how a code is spelled (raceth total vs 00/All, multiracial vs two_or_more, geo_type 02 vs 2, geo_id 310 vs 31); the rest are byte-identical. First occurrence kept; original rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F159",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.total_population",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "place cells of the legacy id acs5_2022.total_population whose value is not the Census value (e.g. City:Bellevue holds the Sarpy County figure): removed so no wrong value is published (10 cells)",
+   "evidence": "CENSUS/SRC: the keeper acs5_b01001_population (ACS pipeline) differs from these cells and equals the published ACS value (Bellevue city ACS 2022 total population 63,336 vs the legacy 191,272 = Sarpy County); all other shared cells agree. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F160",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.total_population",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "place cells of the legacy id acs5_2022.total_population whose value is not the Census value (e.g. City:Bellevue holds the Sarpy County figure): removed so no wrong value is published (10 cells)",
+   "evidence": "CENSUS/SRC: the keeper acs5_b01001_population (ACS pipeline) differs from these cells and equals the published ACS value (Bellevue city ACS 2022 total population 63,336 vs the legacy 191,272 = Sarpy County); all other shared cells agree. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F161",
+   "file": "geo_city_data.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.bachelors_or_higher",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "place cells of the legacy id acs5_2022.bachelors_or_higher whose value is not the Census value (e.g. City:Bellevue holds the Sarpy County figure): removed so no wrong value is published (7 cells)",
+   "evidence": "CENSUS/SRC: the keeper acs5_c15002_bachelors_or_higher_rate (ACS pipeline) differs from these cells and equals the published ACS value (Bellevue city ACS 2022 total population 63,336 vs the legacy 191,272 = Sarpy County); all other shared cells agree. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F162",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "acs5_2022.bachelors_or_higher",
+    "cellKeys": {
+     "file": "fix-keys/F120-twin-cells.json"
+    }
+   },
+   "class": "CONTAMINATION",
+   "reason": "place cells of the legacy id acs5_2022.bachelors_or_higher whose value is not the Census value (e.g. City:Bellevue holds the Sarpy County figure): removed so no wrong value is published (7 cells)",
+   "evidence": "CENSUS/SRC: the keeper acs5_c15002_bachelors_or_higher_rate (ACS pipeline) differs from these cells and equals the published ACS value (Bellevue city ACS 2022 total population 63,336 vs the legacy 191,272 = Sarpy County); all other shared cells agree. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F163",
+   "file": "geo_indicators_county_allrace.json",
+   "action": "remove",
+   "match": {
+    "indicatorIn": [
+     "algebra1_enrollment",
+     "algebra2_enrollment",
+     "ap_enrollment",
+     "biology_enrollment",
+     "calculus_enrollment",
+     "chemistry_enrollment",
+     "computer_science_enrollment",
+     "dual_enrollment",
+     "expulsion_no_ed",
+     "expulsion_rate",
+     "geometry_enrollment",
+     "gifted_talented",
+     "grade_retention",
+     "iss_suspension",
+     "law_referral",
+     "oos_suspension_1",
+     "oos_suspension_multiple",
+     "physics_enrollment",
+     "restraint_seclusion",
+     "sat_act",
+     "school_arrest",
+     "specialed_oos_suspension",
+     "specialed_removal_events"
+    ]
+   },
+   "class": "CONTAMINATION",
+   "reason": "the same legacy CRDC series stored twice: every row of these 23 ids in geo_indicators_county_allrace.json also exists, with the same value, in geo_indicators_education_allrace_v2.json (which holds 7 more state cells); the duplicate copy is removed so no cell is published twice",
+   "evidence": "SRC: cell-by-cell comparison (level, geography, year, race) of county_allrace vs education_allrace_v2 for each id: 8,685 of 8,685 county_allrace cells present in v2 with equal values (|d|<=0.01), 0 differences; profile CONTAMINATION flagged 19 id pairs at 99% shared. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F164",
+   "file": "geo_indicators_economics__full_coverage.json",
+   "action": "remove",
+   "match": {
+    "indicator_id": "nea_economics_working_poor"
+   },
+   "class": "VALUE_TWIN",
+   "reason": "byte-for-byte copy of nea_working_poor_20221207 (geo_indicators_workforce.json) that no page serves (components/results-client.tsx excludeIndicatorIds) and that the registry does not know; removed so the data is not stored twice",
+   "evidence": "SRC: cell-by-cell (geography, year, race, measure, extra dimensions): 1,625 of 1,629 keys equal, 0 values differ, 4 keys differ only in their extra-dimension spelling; value-twins 196/196 sampled cells identical. Rows stay in the saved original (apply-fixes --revert)."
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
-  "totalIndicators": 1256,
+  "totalIndicators": 1170,
   "totalDomains": 14,
   "totalRaceGroups": 9,
   "totalGeoUnits": 1985,
-  "totalDataRows": 14796627,
+  "totalDataRows": 14793117,
   "headline_indicators": [
     {
       "indicator_id": "acs_poverty_rate",
@@ -318,31 +318,31 @@
       "domain": "civic",
       "url_slug": "civic_engagement",
       "display_label": "Civic Engagement",
-      "indicator_count": 24
+      "indicator_count": 21
     },
     {
       "domain": "economics",
       "url_slug": "economics",
       "display_label": "Economics",
-      "indicator_count": 136
+      "indicator_count": 108
     },
     {
       "domain": "education",
       "url_slug": "education",
       "display_label": "Education",
-      "indicator_count": 119
+      "indicator_count": 117
     },
     {
       "domain": "health",
       "url_slug": "health",
       "display_label": "Health",
-      "indicator_count": 445
+      "indicator_count": 414
     },
     {
       "domain": "housing",
       "url_slug": "housing",
       "display_label": "Housing",
-      "indicator_count": 113
+      "indicator_count": 105
     },
     {
       "domain": "infrastructure",
@@ -360,7 +360,7 @@
       "domain": "demographics",
       "url_slug": "demographics",
       "display_label": "Demographics",
-      "indicator_count": 51
+      "indicator_count": 45
     },
     {
       "domain": "social_services",
@@ -372,7 +372,7 @@
       "domain": "criminal_justice",
       "url_slug": "justice",
       "display_label": "Criminal Justice",
-      "indicator_count": 145
+      "indicator_count": 144
     },
     {
       "domain": "child_family_welfare",
@@ -384,7 +384,7 @@
       "domain": "health_insurance",
       "url_slug": "health",
       "display_label": "Health Insurance",
-      "indicator_count": 16
+      "indicator_count": 14
     },
     {
       "domain": "environmental_health",
@@ -396,7 +396,7 @@
       "domain": "workforce_development",
       "url_slug": "employment",
       "display_label": "Workforce Development",
-      "indicator_count": 54
+      "indicator_count": 49
     }
   ]
 }

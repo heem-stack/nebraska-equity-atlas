@@ -106,8 +106,9 @@
   "nea_income_growth_20230405": {
    "unit": "proportion",
    "signed": true,
-   "why": "same IPUMS earnings-growth fractions (alias of nea_economics_income_growth) source supplied by owner",
-   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income growth\" indicator for Nebraska geographies"
+   "why": "same IPUMS earnings-growth fractions (alias of nea_economics_income_growth) source supplied by owner | same measure as nea_economics_income_growth (label-dup-groups.mjs 2026-12-21): 28/28 cells equal",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income growth\" indicator for Nebraska geographies",
+   "supersededBy": "nea_economics_income_growth"
   },
   "nea_demographics_school_mobility_2024": {
    "unit": "percent_0_100",
@@ -177,7 +178,8 @@
   "nea_school_poverty_20230103": {
    "unit": "proportion",
    "measures": {},
-   "why": "same 16 School Poverty measures: 0-1 proportions"
+   "why": "same 16 School Poverty measures: 0-1 proportions | same measure as nea_economics_school_poverty (label-dup-groups.mjs 2026-12-21): 136/139 shared cells equal",
+   "supersededBy": "nea_economics_school_poverty"
   },
   "justice.arrest_given_stop": {
    "unit": "percent_0_100",
@@ -188,8 +190,9 @@
   "justice.search_rate": {
    "unit": "percent_0_100",
    "direction": "lower_better",
-   "why": "Stanford Open Policing Project: percent of traffic stops that ended in a search / an arrest (values 0.98-7.7 are percents, not disparity ratios; the row measure 'proportion' was a mislabel, renamed percent_of_stops by fix F84) source supplied by owner",
-   "source": "Stanford Open Policing Project, Nebraska traffic stop data (search rate by race)"
+   "why": "Stanford Open Policing Project: percent of traffic stops that ended in a search / an arrest (values 0.98-7.7 are percents, not disparity ratios; the row measure 'proportion' was a mislabel, renamed percent_of_stops by fix F84) source supplied by owner | same measure as search_rate (label-dup-groups.mjs 2026-12-21): 3/3 shared cells equal",
+   "source": "Stanford Open Policing Project, Nebraska traffic stop data (search rate by race)",
+   "supersededBy": "search_rate"
   },
   "arrest_given_stop": {
    "unit": "percent_0_100",
@@ -275,8 +278,9 @@
   "nea_income_inequality_20221118": {
    "measureType": "index",
    "comparableAcrossRaces": false,
-   "why": "income-inequality measures (Gini / percentile ratios) are indices: a ratio between race groups is not a disparity source supplied by owner",
-   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income inequality\" indicator for Nebraska geographies"
+   "why": "income-inequality measures (Gini / percentile ratios) are indices: a ratio between race groups is not a disparity source supplied by owner | same measure as nea_economics_income_inequality (label-dup-groups.mjs 2026-12-21): 72/72 cells equal (per measure)",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Income inequality\" indicator for Nebraska geographies",
+   "supersededBy": "nea_economics_income_inequality"
   },
   "nea_economics_racial_equity_in_income": {
    "measureType": "gap",
@@ -287,8 +291,9 @@
   "nea_racial_equity_in_income_20230418": {
    "measureType": "gap",
    "comparableAcrossRaces": false,
-   "why": "\"racial equity in income\" is already a gap/equity measure between groups: never compared again source supplied by owner",
-   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Racial equity in income\" indicator for Nebraska geographies"
+   "why": "\"racial equity in income\" is already a gap/equity measure between groups: never compared again source supplied by owner | same measure as nea_economics_racial_equity_in_income (label-dup-groups.mjs 2026-12-21): 33/33 cells equal (per measure)",
+   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Racial equity in income\" indicator for Nebraska geographies",
+   "supersededBy": "nea_economics_racial_equity_in_income"
   },
   "nea_job_and_wage_growth_20230316": {
    "measureType": "gap",
@@ -306,7 +311,8 @@
    "direction": "lower_better",
    "measureType": "rate",
    "comparableAcrossRaces": true,
-   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count | same measure as health.heart_disease (label-dup-groups.mjs 2026-12-21): 4/4 shared cells equal",
+   "supersededBy": "health.heart_disease"
   },
   "health.heart_disease": {
    "unit": "rate_per_100k",
@@ -320,7 +326,8 @@
    "direction": "lower_better",
    "measureType": "rate",
    "comparableAcrossRaces": true,
-   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count | same measure as health.stroke (label-dup-groups.mjs 2026-12-21): 4/4 shared cells equal",
+   "supersededBy": "health.stroke"
   },
   "health.stroke": {
    "unit": "rate_per_100k",
@@ -334,7 +341,8 @@
    "direction": "lower_better",
    "measureType": "rate",
    "comparableAcrossRaces": true,
-   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count | same measure as health.suicide (label-dup-groups.mjs 2026-12-21): 4/4 shared cells equal",
+   "supersededBy": "health.suicide"
   },
   "health.suicide": {
    "unit": "rate_per_100k",
@@ -348,7 +356,8 @@
    "direction": "lower_better",
    "measureType": "rate",
    "comparableAcrossRaces": true,
-   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count | same measure as health.homicide (label-dup-groups.mjs 2026-12-21): 3/3 shared cells equal",
+   "supersededBy": "health.homicide"
   },
   "health.homicide": {
    "unit": "rate_per_100k",
@@ -362,7 +371,8 @@
    "direction": "lower_better",
    "measureType": "rate",
    "comparableAcrossRaces": true,
-   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count"
+   "why": "death rate per 100,000 population (pooled 2018-2022): values 5-225 with person-year denominators of 7.5M (e.g. heart disease 224.7 x 7.51M / 100k = 16.9k deaths = NE White 5-year total); NOT a percent (stroke 49.5%) or a count | same measure as health.unintentional_injury (label-dup-groups.mjs 2026-12-21): 4/4 shared cells equal",
+   "supersededBy": "health.unintentional_injury"
   },
   "health.unintentional_injury": {
    "unit": "rate_per_100k",
@@ -377,7 +387,8 @@
    "direction": "lower_better",
    "measureType": "rate",
    "comparableAcrossRaces": true,
-   "why": "infant deaths per 1,000 live births (values 2.1-12.8; denominator 82,692 births); stored as rate_per_100k by inference, which would display 5.2 per 100k (1,000x wrong)"
+   "why": "infant deaths per 1,000 live births (values 2.1-12.8; denominator 82,692 births); stored as rate_per_100k by inference, which would display 5.2 per 100k (1,000x wrong) | same measure as health.infant_mortality (label-dup-groups.mjs 2026-12-21): 4/4 shared cells equal",
+   "supersededBy": "health.infant_mortality"
   },
   "health.infant_mortality": {
    "unit": "rate",
@@ -404,8 +415,9 @@
    "measureType": "descriptive",
    "comparableAcrossRaces": false,
    "direction": "neutral",
-   "why": "Median age by race (Census ACS B01002A-I): verified 399/399 county x race cells for 2023 within 1 year of the API; stored as percent_0_100 by inference. Age has no better/worse end so it is descriptive, never ranked. source supplied by owner",
-   "source": "U.S. Census Bureau, American Community Survey 5-year estimates, table B01002 (median age, race and Hispanic-origin iterations A-I), 2011-2024"
+   "why": "Median age by race (Census ACS B01002A-I): verified 399/399 county x race cells for 2023 within 1 year of the API; stored as percent_0_100 by inference. Age has no better/worse end so it is descriptive, never ranked. source supplied by owner | same measure as acs5_b01002_median_age (twin/contamination review 2026-12-21): pair-agree: 4,888/4,888 shared cells equal (ACS B01002); 1,560 county cells the keeper lacks stay visible",
+   "source": "U.S. Census Bureau, American Community Survey 5-year estimates, table B01002 (median age, race and Hispanic-origin iterations A-I), 2011-2024",
+   "supersededBy": "acs5_b01002_median_age"
   },
   "nea_median_age_20221117": {
    "unit": "years",
@@ -463,10 +475,11 @@
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Employment rate\" indicator for Nebraska geographies"
   },
   "acs5_2023_b25002_vacancy_rate": {
-   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap | same measure as acs5_b25002_vacancy_rate (twin/contamination review 2026-12-21): pair-agree (measure-blind): 94/94 cells equal",
    "measureType": "descriptive",
    "comparableAcrossRaces": false,
-   "direction": "neutral"
+   "direction": "neutral",
+   "supersededBy": "acs5_b25002_vacancy_rate"
   },
   "acs5_2023_b25003_renter_rate": {
    "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
@@ -757,10 +770,11 @@
    "comparableAcrossRaces": true
   },
   "cdc_brfss_alcohol_consumption": {
-   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction",
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction | same measure as brfss_q.drnkany5 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "measureType": "descriptive",
    "comparableAcrossRaces": false,
-   "direction": "neutral"
+   "direction": "neutral",
+   "supersededBy": "brfss_q.drnkany5"
   },
   "cdc_brfss_all_teeth_removed": {
    "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
@@ -769,16 +783,18 @@
    "comparableAcrossRaces": true
   },
   "cdc_brfss_arthritis": {
-   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse | same measure as brfss_q.drdxar1 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.drdxar1"
   },
   "cdc_brfss_binge_drinking": {
-   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse | same measure as brfss_q.rfbing5 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.rfbing5"
   },
   "cdc_brfss_cardiovascular": {
    "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
@@ -787,22 +803,25 @@
    "comparableAcrossRaces": true
   },
   "cdc_brfss_copd": {
-   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse | same measure as brfss_q.chccopd1 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.chccopd1"
   },
   "cdc_brfss_dental_visit": {
-   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better | same measure as brfss_q.denvst2 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "higher_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.denvst2"
   },
   "cdc_brfss_depression": {
-   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse | same measure as brfss_q.addepev2 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.addepev2"
   },
   "cdc_brfss_disability": {
    "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
@@ -811,28 +830,32 @@
    "comparableAcrossRaces": true
   },
   "cdc_brfss_flu_vaccine": {
-   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better | same measure as brfss_q.flshot7 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "higher_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.flshot7"
   },
   "cdc_brfss_health_care_cost": {
-   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group | same measure as brfss_q.medcost (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.medcost"
   },
   "cdc_brfss_health_care_coverage": {
-   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better | same measure as brfss_q.hlthpln1 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "higher_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.hlthpln1"
   },
   "cdc_brfss_hearing": {
-   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
+   "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group | same measure as brfss_q.deaf (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.deaf"
   },
   "cdc_brfss_heavy_drinking": {
    "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
@@ -847,28 +870,32 @@
    "comparableAcrossRaces": true
   },
   "cdc_brfss_hiv_test": {
-   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better | same measure as brfss_q.hivtst6 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "higher_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.hivtst6"
   },
   "cdc_brfss_hypertension": {
-   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse | same measure as brfss_q.rfhype5 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.rfhype5"
   },
   "cdc_brfss_internet": {
-   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better | same measure as brfss_q.internet (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "higher_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.internet"
   },
   "cdc_brfss_kidney_disease": {
-   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse | same measure as brfss_q.chckidny (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.chckidny"
   },
   "cdc_brfss_mammogram": {
    "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
@@ -883,40 +910,46 @@
    "comparableAcrossRaces": true
   },
   "cdc_brfss_physical_inactivity": {
-   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse",
+   "why": "rule D03: a health-risk behaviour (CDC risk factor): a higher share is worse | same measure as brfss_q.totinda (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.totinda"
   },
   "cdc_brfss_pneumonia_vaccination": {
-   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better | same measure as brfss_q.pneumo3 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "higher_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.pneumo3"
   },
   "cdc_brfss_seatbelt_use": {
-   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better",
+   "why": "rule D06: preventive care, coverage, safety behaviour or connectivity: a higher share is better | same measure as brfss_q.rfseat2 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "higher_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.rfseat2"
   },
   "cdc_brfss_teeth_removed": {
-   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse | same measure as brfss_q.exteth2 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.exteth2"
   },
   "cdc_brfss_under_65_coverage": {
-   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules",
+   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules | same measure as brfss_q.hcvu651 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.hcvu651"
   },
   "cdc_brfss_veteran_status": {
-   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction",
+   "why": "rule D10: participation / representation shares, alcohol use of any amount or veteran status have no unambiguous better/worse end in the data as filed (semantics not verified): held out of gap ranking until a provider states a direction | same measure as brfss_q.veteran3 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
    "measureType": "descriptive",
    "comparableAcrossRaces": false,
-   "direction": "neutral"
+   "direction": "neutral",
+   "supersededBy": "brfss_q.veteran3"
   },
   "cdc_brfss_vision": {
    "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
@@ -982,10 +1015,11 @@
    "direction": "neutral"
   },
   "economics.occupational_representation": {
-   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap",
+   "why": "rule D09: a description of the housing stock, age or nativity mix, rent level or occupation mix: no better/worse end, so never ranked as a gap | same measure as occupational_representation (value-twin review 2026-12-21): value-twins: 43/44 sampled cells equal (97.7%); the keeper carries 853 cells vs 365",
    "measureType": "descriptive",
    "comparableAcrossRaces": false,
-   "direction": "neutral"
+   "direction": "neutral",
+   "supersededBy": "occupational_representation"
   },
   "education.school_discipline_rate_race": {
    "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
@@ -1136,10 +1170,6 @@
    "measureType": "share",
    "comparableAcrossRaces": true
   },
-  "nea_test": {
-   "why": "rule D01: stray test indicator (id nea_test): hidden, not a published measure",
-   "hidden": true
-  },
   "nea.joblessness_rate": {
    "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse source supplied by owner",
    "direction": "lower_better",
@@ -1154,10 +1184,11 @@
    "comparableAcrossRaces": true
   },
   "poor_mental_health": {
-   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse",
+   "why": "rule D04: prevalence of a chronic condition or poor health status (CDC BRFSS): a higher share is worse | same measure as brfss_q.ment14d.14_days_when_mental_health_not_good (twin/contamination review 2026-12-21): pair-agree: 11/11 shared cells equal",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "supersededBy": "brfss_q.ment14d.14_days_when_mental_health_not_good"
   },
   "poor_sleep_prevalence": {
    "why": "rule D02: a hardship, barrier or functional limitation: a higher share is worse for the group",
@@ -1216,7 +1247,7 @@
   },
   "bachelors_degree_rate": {
    "supersededBy": "acs5_c15002_bachelors_or_higher_rate",
-   "why": "supersession-pair 2026-12-21: all 548 cells of bachelors_degree_rate are in acs5_c15002_bachelors_or_higher_rate with identical values; 0 only in the old id"
+   "why": "supersession-pair 2026-12-21: all 548 cells of bachelors_degree_rate are in acs5_c15002_bachelors_or_higher_rate with identical values; 0 only in the old id | same measure as acs5_c15002_bachelors_or_higher_rate (value-twin review 2026-12-21): pair-agree: 548/548 cells equal"
   },
   "acs1spp_s0201_homeownership_rate": {
    "supersededBy": "acs1_b25003_homeownership_rate",
@@ -1228,7 +1259,7 @@
   },
   "nea_economics_quarterly_employment_qwi": {
    "supersededBy": "qwi_employment_count_2024",
-   "why": "supersession-pair 2026-12-21: all 263 cells of this id match qwi_employment_count_2024 (Employment count by race (QWI)) within 1 job; that id carries 693 county cells; same QWI quantity (average employment by race, 2024)"
+   "why": "supersession-pair 2026-12-21: all 263 cells of this id match qwi_employment_count_2024 (Employment count by race (QWI)) within 1 job; that id carries 693 county cells; same QWI quantity (average employment by race, 2024) | same measure as qwi_employment_count_2024 (value-twin review 2026-12-21): value-twins: 32/34 sampled cells equal (94%): the same QWI series (id built from the QWI rows by F100-F103)"
   },
   "nea_automation_risk_20230705": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Automation risk\" indicator for Nebraska geographies",
@@ -1252,7 +1283,8 @@
   },
   "nea_neighborhood_poverty_20230105": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Neighborhood poverty\" indicator for Nebraska geographies",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as nea_economics_neighborhood_poverty (label-dup-groups.mjs 2026-12-21): 124/124 shared cells equal",
+   "supersededBy": "nea_economics_neighborhood_poverty"
   },
   "nea_occupation_segregation_20220718": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Occupational segregation\" indicator for Nebraska geographies",
@@ -1352,15 +1384,18 @@
   },
   "nea.working_poor_rate": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Working poor rate\" indicator for Nebraska geographies",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as nea_working_poor_20221207 (twin/contamination review 2026-12-21): contamination check: 22 identical cells; the measure-split copy of the same Atlas indicator",
+   "supersededBy": "nea_working_poor_20221207"
   },
   "nea.working_poor_rate_150pct": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Working poor rate (below 150% of the poverty level)\" indicator for Nebraska geographies",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as nea_working_poor_20221207 (twin/contamination review 2026-12-21): contamination check: 22 identical cells; the measure-split copy of the same Atlas indicator",
+   "supersededBy": "nea_working_poor_20221207"
   },
   "WF005": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Poverty rate",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as acs_poverty_rate_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except White (WF005 White = White alone any origin B17001A, keeper non-Hispanic White B17001H; verified against the Census API)",
+   "supersededBy": "acs_poverty_rate_v2"
   },
   "WF006": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Occupation segregation index",
@@ -1380,7 +1415,8 @@
   },
   "WF001": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S2301 (unemployment rate)",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as acs_unemployment_rate_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 16 cells removed by F149; White differs by definition (A vs H); legacy denominator includes Armed Forces",
+   "supersededBy": "acs_unemployment_rate_v2"
   },
   "WF002": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S2301 (employment-population ratio)",
@@ -1388,15 +1424,18 @@
   },
   "WF003": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S2301 (labor force participation)",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as acs_labor_force_participation_rate (label-dup-groups.mjs 2026-12-21): shared cells equal except White (White alone any origin vs non-Hispanic White)",
+   "supersededBy": "acs_labor_force_participation_rate"
   },
   "SS001": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA ACS microdata; values match U.S. Census Bureau ACS 5-Year subject table S1701 (poverty rate)",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as acs_poverty_rate_v2 (label-dup-groups.mjs 2026-12-21): same measure stored as a proportion; shared cells equal after x100 (2,321 shared cells)",
+   "supersededBy": "acs_poverty_rate_v2"
   },
   "per_capita_income": {
    "source": "U.S. Census Bureau, American Community Survey 5-Year Estimates (2022), Table B19301 (per capita income) race iterations B-I",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as acs_per_capita_income_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 51 cells the Census API disagrees with (F132, F133)",
+   "supersededBy": "acs_per_capita_income_v2"
   },
   "SS006": {
    "source": "U.S. Census Bureau, American Community Survey 5-year estimates, tables B18101A-I (age by disability status by race): population with a disability / total civilian noninstitutionalized population (2015-2024)",
@@ -1404,11 +1443,13 @@
   },
   "fair_poor_health": {
    "source": "CDC Behavioral Risk Factor Surveillance System (BRFSS) prevalence data, Nebraska by race/ethnicity: fair or poor health status (data.cdc.gov dttw-5yxu, variable RFHLTH)",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as brfss_q.rfhlth.fair_or_poor_health (twin/contamination review 2026-12-21): pair-agree: 33/33 shared cells equal",
+   "supersededBy": "brfss_q.rfhlth.fair_or_poor_health"
   },
   "obesity_prevalence": {
    "source": "CDC Behavioral Risk Factor Surveillance System (BRFSS) prevalence data, Nebraska by race/ethnicity: adults with BMI 30 or higher (data.cdc.gov dttw-5yxu, calculated variable BMI5CAT)",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as brfss_q.bmi5cat.obese_bmi_30_0_99_8 (twin/contamination review 2026-12-21): pair-agree: 41/41 shared cells equal; place cells stay visible",
+   "supersededBy": "brfss_q.bmi5cat.obese_bmi_30_0_99_8"
   },
   "stop_count": {
    "source": "Stanford Open Policing Project, Nebraska traffic stop data",
@@ -1462,8 +1503,9 @@
   },
   "education.oss_suspension": {
    "definition": "Share of enrolled students of the same race who are students WITHOUT disabilities with exactly ONE out-of-school suspension (CRDC SCH_DISCWODIS_SINGOOS). It is not the share of all students with an out-of-school suspension: students with disabilities and students suspended more than once are not counted.",
-   "why": "relabelled: CRDC definition is students without disabilities, single OOS (data-gap-housing-edu) source supplied by owner",
-   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)"
+   "why": "relabelled: CRDC definition is students without disabilities, single OOS (data-gap-housing-edu) source supplied by owner | same measure as oos_suspension_1 (label-dup-groups.mjs 2026-12-21): 137/138 shared cells equal",
+   "source": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC), 2023-24 school-level data (Nebraska schools)",
+   "supersededBy": "oos_suspension_1"
   },
   "oos_suspension_1": {
    "definition": "Share of enrolled students of the same race who are students WITHOUT disabilities with exactly ONE out-of-school suspension (CRDC SCH_DISCWODIS_SINGOOS). It is not the share of all students with an out-of-school suspension: students with disabilities and students suspended more than once are not counted.",
@@ -1520,7 +1562,8 @@
   },
   "bachelors_plus_rate": {
    "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B15003 (educational attainment, population 25 years and over), ZIP code tabulation areas",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner | same measure as acs5_c15002_bachelors_or_higher_rate (value-twin review 2026-12-21): value-twins: 73/76 sampled cells equal (96%); measure names differ so pair-agree has no overlap",
+   "supersededBy": "acs5_c15002_bachelors_or_higher_rate"
   },
   "racial_composition": {
    "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 race and Hispanic-origin iterations (B01001B, B01001I), ZIP code tabulation areas",
@@ -1606,6 +1649,162 @@
   "nea_edu_crdc_school_arrest_pct": {
    "definition": "Students arrested for a school-related incident as a share of enrolled students of the same race. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded. 2023-24: about 20-23 schools reported arrests without race detail and are excluded, so the count is a lower bound.",
    "why": "CRDC 2023-24 caveat supplied by data-gap-housing-edu"
+  },
+  "acs_homeownership_rate": {
+   "supersededBy": "acs5_b25003_homeownership_rate",
+   "why": "same measure as acs5_b25003_homeownership_rate (label-dup-groups.mjs 2026-12-21): 8/8 shared cells equal"
+  },
+  "acs5_2023_b25003_homeownership_rate": {
+   "supersededBy": "acs5_b25003_homeownership_rate",
+   "why": "same measure as acs5_b25003_homeownership_rate (label-dup-groups.mjs 2026-12-21): 2/2 shared cells equal"
+  },
+  "acs5_2022.homeownership_rate": {
+   "supersededBy": "acs5_b25003_homeownership_rate",
+   "why": "same measure as acs5_b25003_homeownership_rate (label-dup-groups.mjs 2026-12-21): shared cells equal except 42 place cells that the Census API disagrees with (removed by F120, F121)"
+  },
+  "homeownership_rate": {
+   "supersededBy": "acs5_b25003_homeownership_rate",
+   "why": "same measure as acs5_b25003_homeownership_rate (label-dup-groups.mjs 2026-12-21): shared cells equal except 20 cells that the Census API disagrees with (removed by F122, F123)"
+  },
+  "acs_homeownership_zcta": {
+   "supersededBy": "acs5_b25003_homeownership_rate",
+   "why": "same measure as acs5_b25003_homeownership_rate (label-dup-groups.mjs 2026-12-21): 505/505 shared ZCTA cells equal; the remaining cells are race groups below the keeper's 100-person universe"
+  },
+  "acs_median_household_income": {
+   "supersededBy": "acs_median_household_income_v2",
+   "why": "same measure as acs_median_household_income_v2 (label-dup-groups.mjs 2026-12-21): 7/7 shared cells equal"
+  },
+  "acs5_2022.median_household_income": {
+   "supersededBy": "acs_median_household_income_v2",
+   "why": "same measure as acs_median_household_income_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 37 place cells the Census API disagrees with (F124, F125)"
+  },
+  "median_household_income": {
+   "supersededBy": "acs_median_household_income_v2",
+   "why": "same measure as acs_median_household_income_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 29 cells the Census API disagrees with (F126-F131); legacy White = White alone any origin (B19013A), keeper White = non-Hispanic (B19013H)"
+  },
+  "acs_mhi_allrace_zcta": {
+   "supersededBy": "acs_median_household_income_v2",
+   "why": "same measure as acs_median_household_income_v2 (label-dup-groups.mjs 2026-12-21): 13,177/13,947 shared ZCTA cells equal; the 770 White cells differ by definition (legacy White alone, keeper non-Hispanic White)"
+  },
+  "acs_per_capita_income_2023": {
+   "supersededBy": "acs_per_capita_income_v2",
+   "why": "same measure as acs_per_capita_income_v2 (label-dup-groups.mjs 2026-12-21): 7/7 shared cells equal"
+  },
+  "acs_poverty_rate": {
+   "supersededBy": "acs_poverty_rate_v2",
+   "why": "same measure as acs_poverty_rate_v2 (label-dup-groups.mjs 2026-12-21): 8/8 shared cells equal"
+  },
+  "acs_poverty_rate_2023": {
+   "supersededBy": "acs_poverty_rate_v2",
+   "why": "same measure as acs_poverty_rate_v2 (label-dup-groups.mjs 2026-12-21): 2/2 shared cells equal"
+  },
+  "acs_poverty_rate_2024": {
+   "supersededBy": "acs_poverty_rate_v2",
+   "why": "same measure as acs_poverty_rate_v2 (label-dup-groups.mjs 2026-12-21): 4/4 shared cells equal"
+  },
+  "acs5_2022.poverty_rate": {
+   "supersededBy": "acs_poverty_rate_v2",
+   "why": "same measure as acs_poverty_rate_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 49 place cells the Census API disagrees with (F134, F135)"
+  },
+  "poverty_rate": {
+   "supersededBy": "acs_poverty_rate_v2",
+   "why": "same measure as acs_poverty_rate_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 36 cells the Census API disagrees with (F136-F141)"
+  },
+  "acs_unemployment_rate": {
+   "supersededBy": "acs_unemployment_rate_v2",
+   "why": "same measure as acs_unemployment_rate_v2 (label-dup-groups.mjs 2026-12-21): legacy rate includes Armed Forces in the denominator (NHPI 2023: 4.66 vs civilian 5.69, the latter equals ACS C23002E); 1 cell removed by F144"
+  },
+  "acs5_2022.unemployment_rate": {
+   "supersededBy": "acs_unemployment_rate_v2",
+   "why": "same measure as acs_unemployment_rate_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 3 place cells the Census API disagrees with (F142, F143)"
+  },
+  "unemployment_rate": {
+   "supersededBy": "acs_unemployment_rate_v2",
+   "why": "same measure as acs_unemployment_rate_v2 (label-dup-groups.mjs 2026-12-21): shared cells equal except 27 cells the Census API disagrees with (F145-F148); White differs by definition"
+  },
+  "acs1spp_s0201_hs_or_higher_rate": {
+   "supersededBy": "acs1_c15002_hs_or_higher_rate",
+   "why": "same measure as acs1_c15002_hs_or_higher_rate (label-dup-groups.mjs 2026-12-21): 93/93 shared cells equal"
+  },
+  "economics.abs_employer_firms_share_race": {
+   "supersededBy": "abs_employer_firm_share",
+   "why": "same measure as abs_employer_firm_share (label-dup-groups.mjs 2026-12-21): 3/3 shared cells equal"
+  },
+  "acs_child_poverty_rate_2024": {
+   "supersededBy": "SS002",
+   "why": "same measure as SS002 (label-dup-groups.mjs 2026-12-21): 3/3 shared cells equal after x100"
+  },
+  "health.sahie_uninsured_allrace": {
+   "supersededBy": "health.sahie_uninsured_allrace_r7",
+   "why": "same measure as health.sahie_uninsured_allrace_r7 (label-dup-groups.mjs 2026-12-21): 4/4 cells equal"
+  },
+  "health.sahie_uninsured_allrace_2024": {
+   "supersededBy": "demographics.sahie_uninsured_by_race",
+   "why": "same measure as demographics.sahie_uninsured_by_race (label-dup-groups.mjs 2026-12-21): 5/5 shared cells equal"
+  },
+  "nea_civ_foreign_born_share_pct": {
+   "supersededBy": "acs5_b05003_foreign_born_rate",
+   "why": "same measure as acs5_b05003_foreign_born_rate (value-twin review 2026-12-21): pair-agree: 61,790/61,790 shared cells equal (ACS B05003); the old id also carries 6,524 ZIP/place cells the keeper lacks, they stay visible"
+  },
+  "nea_civ_veteran_share_pct": {
+   "supersededBy": "acs5_c21001_veteran_rate",
+   "why": "same measure as acs5_c21001_veteran_rate (value-twin review 2026-12-21): pair-agree: 55,683/55,683 shared cells equal (ACS C21001); 5,259 extra ZIP cells stay visible"
+  },
+  "nea_civ_lep_share_pct": {
+   "supersededBy": "acs5_b16005_limited_english_rate",
+   "why": "same measure as acs5_b16005_limited_english_rate (value-twin review 2026-12-21): pair-agree: 59,853/59,853 shared cells equal (ACS B16005); 4,878 extra ZIP cells stay visible"
+  },
+  "nea_civ_noncitizen_share_pct": {
+   "supersededBy": "acs5_b05003_noncitizen_rate",
+   "why": "same measure as acs5_b05003_noncitizen_rate (value-twin review 2026-12-21): pair-agree: 58,407/58,407 shared cells equal (ACS B05003); 7,016 extra place/ZIP cells stay visible"
+  },
+  "total_population": {
+   "supersededBy": "acs5_b01001_population",
+   "why": "same measure as acs5_b01001_population (value-twin review 2026-12-21): pair-agree: 660/660 shared cells equal"
+  },
+  "median_gross_rent": {
+   "supersededBy": "acs5_b25064_median_gross_rent",
+   "why": "same measure as acs5_b25064_median_gross_rent (value-twin review 2026-12-21): pair-agree: 640/640 shared cells equal"
+  },
+  "nea_economics_quarterly_earnings_qwi": {
+   "supersededBy": "qwi_monthly_earnings_2024",
+   "why": "same measure as qwi_monthly_earnings_2024 (value-twin review 2026-12-21): value-twins: 37/41 sampled cells equal (90%): the same QWI series (id built from the QWI rows by F100-F103)"
+  },
+  "cdc_brfss_smoking": {
+   "supersededBy": "brfss_q.rfsmok3",
+   "why": "same measure as brfss_q.rfsmok3 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id"
+  },
+  "cdc_brfss_diabetes": {
+   "supersededBy": "brfss_q.diabete3",
+   "why": "same measure as brfss_q.diabete3 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id"
+  },
+  "acs5_2023_b25077_median_home_value_county": {
+   "supersededBy": "acs5_b25077_median_home_value",
+   "why": "same measure as acs5_b25077_median_home_value (twin/contamination review 2026-12-21): pair-agree (measure-blind): 322/333 shared cells equal; the 11 others are White (White alone any origin vs non-Hispanic White)"
+  },
+  "acs_total_population": {
+   "supersededBy": "acs5_b01001_population",
+   "why": "same measure as acs5_b01001_population (twin/contamination review 2026-12-21): pair-agree: 8/8 cells equal"
+  },
+  "acs_bachelors_or_higher": {
+   "supersededBy": "acs5_c15002_bachelors_or_higher_rate",
+   "why": "same measure as acs5_c15002_bachelors_or_higher_rate (twin/contamination review 2026-12-21): pair-agree: 8/8 cells equal"
+  },
+  "acs5_2022.total_population": {
+   "supersededBy": "acs5_b01001_population",
+   "why": "same measure as acs5_b01001_population (twin/contamination review 2026-12-21): pair-agree: 93/103 shared cells equal; the 10 place cells that are not the Census value were removed (rules F159+)"
+  },
+  "acs5_2022.bachelors_or_higher": {
+   "supersededBy": "acs5_c15002_bachelors_or_higher_rate",
+   "why": "same measure as acs5_c15002_bachelors_or_higher_rate (twin/contamination review 2026-12-21): pair-agree: shared county cells equal; the 7 wrong place cells were removed"
+  },
+  "specialed_oos_suspension": {
+   "supersededBy": "education.specialed_oss_suspension",
+   "why": "same measure as education.specialed_oss_suspension (twin/contamination review 2026-12-21): pair-agree: 77/77 shared cells equal"
+  },
+  "nea_demographics_pep_population": {
+   "supersededBy": "demographics.pep_population_total",
+   "why": "same measure as demographics.pep_population_total (twin/contamination review 2026-12-21): contamination check: the same 42 state cells (PEP population by race) under two ids"
   }
  },
  "filesGlob": {

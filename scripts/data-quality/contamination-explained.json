@@ -1,0 +1,43 @@
+{
+ "_doc": "CONTAMINATION pairs (two visible indicators sharing >= 90% identical cells) that are NOT copies of each other. validate.mjs skips a pair listed here. Every entry needs the reason and the evidence; a pair that is really a copy is fixed by supersededBy in registry-overrides.json instead.",
+ "pairs": [
+  {
+   "a": "acs5_2023_b25024_units_in_structure",
+   "b": "acs5_b25024_single_family_rate",
+   "reason": "acs5_2023_b25024_units_in_structure is a multi-measure county id (ACS B25024, 2023); its single-family share measure is the same quantity as acs5_b25024_single_family_rate, but its other measures (mobile home, multifamily 5+) have no counterpart in the keeper, so the id is kept and the overlap is documented.",
+   "evidence": "value-twins/analyze 2026-12-21: 94 shared cells (all county 2023); the id also shares 64 and 60 cells with acs5_b25024_mobile_home_rate / multifamily_5plus_rate (different measures of the same table)."
+  }
+ ],
+ "valueTwins": [
+  {
+   "a": "nea_economics_unemployment",
+   "b": "nea_unemployment_20230110",
+   "reason": "the economics copy (geo_indicators_economics__full_coverage.json) restores the extra IPUMS dimension strata (491 vs 181 cells per measure) and every cell the wired id has is identical; it is excluded from every page by results-client excludeIndicatorIds, so it is not served twice",
+   "evidence": "value-twins 46/46 sampled cells; row counts per measure 491 vs 181"
+  },
+  {
+   "a": "nea_economics_workforce",
+   "b": "nea_workforce_20220729",
+   "reason": "same: the economics copy keeps the extra dimension strata (495 vs 56 cells per measure) and is excluded from the pages",
+   "evidence": "value-twins 31/31; row counts per measure"
+  },
+  {
+   "a": "nea_economics_disconnected_youth",
+   "b": "nea_disconnected_youth_20230120",
+   "reason": "same: extra dimension strata (406 vs 154 cells per measure), excluded from the pages",
+   "evidence": "value-twins 34/34; row counts per measure"
+  },
+  {
+   "a": "nea_economics_business_ownership",
+   "b": "nea_business_ownership_20230111",
+   "reason": "same: extra dimension strata (939 vs 313 cells), excluded from the pages",
+   "evidence": "value-twins 28/28; row counts"
+  },
+  {
+   "a": "nea_employment_20220725",
+   "b": "nea_unemployment_20230110",
+   "reason": "the Atlas employment indicator carries the unemployment count as one of its measures by source design (data-gap-econ answer 2026-12-20); the unemployment id publishes the same measure as its own indicator",
+   "evidence": "value-twins 46/46 sampled cells; owner answer"
+  }
+ ]
+}
