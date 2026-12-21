@@ -41,6 +41,8 @@ const AnalyzeBarChart = dynamic(() => import('@/components/analyze-bar-chart'), 
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { DOMAIN_LABELS as CANONICAL_DOMAIN_LABELS } from '@/lib/domain-constants';
 import { GlossaryTerm } from '@/components/glossary-term';
+import IndicatorVariantPicker from '@/components/indicator-variant-picker';
+import { fullLabel, groupRankedRows, groupedRowsHtml } from '@/lib/indicator-display';
 
 
 function fmt(n: number | null | undefined, d = 1): string {
@@ -287,6 +289,12 @@ const TOOL_PRIMARY: Record<string, ToolPrimaryCfg> = {
 
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type ToolDataMap = Record<string, { allrace: AllraceItem[] }>;
+
+/** Full reader label of an indicator id, with its source / year (the picker's variant), never shortened. */
+function optionLabel(id: string): string {
+  const opt = INDICATOR_OPTIONS.indicators.find(i => i.id === id);
+  return fullLabel(opt?.label ?? INDICATOR_LABELS[id], id);
+}
 
 interface Props { data: IndicatorRow[]; countyData?: IndicatorRow[]; toolData: ToolDataMap; zctaGaps: Record<string, number>; defaultDomain?: string }
 
@@ -803,7 +811,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (c.aian != null && focusRace !== 'aian' && compareRace !== 'aian') others2.push(`${fmt(c.aian)} AIAN`);
     if (c.nhpi != null && focusRace !== 'nhpi' && compareRace !== 'nhpi') others2.push(`${fmt(c.nhpi)} NHPI`);
     out('ph2', wrap(
-      row('', 'Indicator', INDICATOR_LABELS[indId] ?? indId.replace(/_/g, ' ').replace(/\b\w/g, x => x.toUpperCase())),
+      row('', 'Indicator', optionLabel(indId)),
       row(cls, fLabel, `${fmt(getGroupValue(c, focusRace) ?? 0)}`),
       getGroupValue(c, compareRace) != null ? row('', cLabel, `${fmt(getGroupValue(c, compareRace)!)}`) : '',
       others2.length ? row('', 'Other Races', others2.join(' — ')) : '',
@@ -916,7 +924,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const lw = (c.rr ?? 1) < 1;
     const cls = rrClass(c.rr ?? 1, lw);
     out('hi2', wrap(
-      row('', 'Indicator', INDICATOR_LABELS[indId] ?? indId.replace(/_/g, ' ')),
+      row('', 'Indicator', optionLabel(indId)),
       row(cls, fLabel, `${fmt(getGroupValue(c, focusRace) ?? 0)}`),
       getGroupValue(c, compareRace) != null ? row('', cLabel, `${fmt(getGroupValue(c, compareRace)!)}`) : '',
       row(cls, `Rate Ratio (${fLabel}/${cLabel})`, (c.rr ?? 0).toFixed(3)),
@@ -1507,17 +1515,18 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     // equally-real 2.5x gap in the opposite direction, since 0.4 = 1/2.5) and would
     // systematically under-rank indicators where the focal group's rate is far BELOW the
     // comparison rate vs. equally-extreme indicators where it's far above.
-    .sort((a, b) => (b.rr >= 1 ? b.rr : 1 / b.rr) - (a.rr >= 1 ? a.rr : 1 / a.rr))
-    .slice(0, 8);
+    .sort((a, b) => (b.rr >= 1 ? b.rr : 1 / b.rr) - (a.rr >= 1 ? a.rr : 1 / a.rr));
+    // R2: the same indicator published for several sources / years is ONE entry; the top 8 are indicators, not rows.
+    const grouped = groupRankedRows(rows, r => (r.rr >= 1 ? r.rr : 1 / r.rr), 8);
 
     if (!rows.length) {
       out('gw2', wrap(row('flag-gold', 'Cross-Domain Equity Analysis', `No race-disaggregated indicator data found for the selected domain — try selecting a different domain or switching to Nebraska (Statewide) geography`), cite('Source: Nebraska Equity Atlas canonical indicators database.')));
       return;
     }
     const headerCols = CANON_ORDER.map(k => `<th style="text-align:center;min-width:46px">${DISPLAY_SHORT[k]}</th>`).join('');
-    const tableRows = rows.map(({ id, label, byKey }) => {
+    const rowCells = ({ byKey }: { byKey: Map<string, number> }) => {
       const ref = byKey.get('ne_state_avg');
-      const cols = CANON_ORDER.map(key => {
+      return CANON_ORDER.map(key => {
         const val = byKey.get(key);
         if (val == null) return '<td style="text-align:center;color:#9ca3af">?</td>';
         const rr = ref && ref > 0 && key !== 'ne_state_avg' ? val / ref : null;
@@ -1525,8 +1534,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         const bold = key === focusRace ? 'font-weight:800;' : '';
         return `<td style="${bold}color:${color};text-align:center">${fmt(val)}</td>`;
       }).join('');
-      return `<tr><td style="font-size:11px;max-width:150px;padding-right:8px">${(label || id).replace(/_/g, ' ').substring(0, 45)}</td>${cols}</tr>`;
-    }).join('');
+    };
+    const tableRows = groupedRowsHtml(grouped, CANON_ORDER.length, rowCells);
     out('gw2', `<div style="overflow-x:auto"><table class="az-data-table" style="font-size:11px"><thead><tr><th style="text-align:left">Indicator</th>${headerCols}</tr></thead><tbody>${tableRows}</tbody></table></div><div class="az-cite" style="margin-top:4px;font-size:10px">All 8 racial/ethnic groups. Orange = disparity vs NE Avg. Source: Nebraska Equity Atlas (${domainKey}).</div>`);
   }
 
@@ -2660,14 +2669,14 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'ph1', domain:'health', badge:'PH-1', color:'ph', title:'Premature Death Gap Calculator', desc:'Compute years of potential life lost (YPLL) by race from CHR 2025 vs HP2030 benchmark.', onRun:runPH1,
       inputs: <AzField label="County"><select value={inp('ph1-county','Douglas')} onChange={e=>{setInp('ph1-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></AzField> },
     { id:'ph2', domain:'health', badge:'PH-2', color:'ph', title:'Health Disparity Screener', desc:'Compare rates across racial and ethnic groups for any health indicator.', onRun:runPH2,
-      inputs: <AzField label="Indicator"><input type="text" aria-label="Search health indicators" placeholder="Search health indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('ph2-ind','acs5_2024.uninsured')} onChange={e=>setInp('ph2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>ind.domain==='health'&&(!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase()))).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></AzField> },
+      inputs: <IndicatorVariantPicker label="Indicator" items={INDICATOR_OPTIONS.indicators.filter(ind=>ind.domain==='health'&&(!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase())))} value={inp('ph2-ind','acs5_2024.uninsured')} onChange={id=>setInp('ph2-ind',id)} search={{value:indSearch,onChange:setIndSearch,ariaLabel:'Search health indicators',placeholder:'Search health indicators…'}} /> },
     { id:'ph3', domain:'health', badge:'PH-3', color:'ph', title:'Uninsured Rate Access Panel', desc:'Statewide uninsurance and Medicaid enrollment analysis by race and ethnicity.', onRun:() => runPH3(), inputs:null },
     { id:'ph4', domain:'health', badge:'PH-4', color:'ph', title:'Mental Health Resource Gap', desc:'HPSA shortage areas combined with uninsurance as access barriers.', onRun:runPH4,
       inputs: <AzField label="County"><select value={inp('ph4-county','Douglas')} onChange={e=>{setInp('ph4-county',e.target.value);const c=ALL_COUNTIES.find(x=>x.name.replace(' County','')===e.target.value);setSelectedGeoId(c?c.id:'NE');}}>{ALL_COUNTIES.map(c=>{const v=c.name.replace(' County','');return <option key={v} value={v}>{c.display}</option>;})}</select></AzField> },
     { id:'ph5', domain:'health', badge:'PH-5', color:'ph', title:'Environmental Burden Index', desc:'Food access desert exposure and poverty concentration by race.', onRun:() => runPH5(), inputs:null },
     { id:'hi1', domain:'health_insurance', badge:'HI-1', color:'ph', title:'Uninsured Rate Gap Analyzer', desc:'Uninsured rate by race with disparity ratio, absolute gap, and HP2030 benchmark comparison.', onRun:runHI1, inputs:null },
     { id:'hi2', domain:'health_insurance', badge:'HI-2', color:'ph', title:'Insurance Disparity Screener', desc:'Compare health insurance coverage indicators across racial and ethnic groups.', onRun:runHI2,
-      inputs: <AzField label="Indicator"><input type="text" aria-label="Search indicators" placeholder="Search indicators…" value={indSearch} onChange={e=>setIndSearch(e.target.value)} style={{width:'100%',marginBottom:'4px',fontSize:'0.8rem',padding:'3px 6px',border:'1px solid var(--g-border)',borderRadius:'4px'}} /><select value={inp('hi2-ind','acs5_2024.uninsured')} onChange={e=>setInp('hi2-ind',e.target.value)} style={{width:'100%'}}>{INDICATOR_OPTIONS.indicators.filter(ind=>!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase())).map(ind=><option key={ind.id} value={ind.id}>{ind.label}</option>)}</select></AzField> },
+      inputs: <IndicatorVariantPicker label="Indicator" items={INDICATOR_OPTIONS.indicators.filter(ind=>!indSearch||ind.label.toLowerCase().includes(indSearch.toLowerCase())||ind.id.toLowerCase().includes(indSearch.toLowerCase()))} value={inp('hi2-ind','acs5_2024.uninsured')} onChange={id=>setInp('hi2-ind',id)} search={{value:indSearch,onChange:setIndSearch,ariaLabel:'Search indicators',placeholder:'Search indicators…'}} /> },
     { id:'hi3', domain:'health_insurance', badge:'HI-3', color:'ph', title:'Medicaid/CHIP Enrollment Profile', desc:'KFF Medicaid enrollment data by race with HP2030 benchmark comparison.', onRun:runHI3, inputs:null },
     { id:'hi4', domain:'health_insurance', badge:'HI-4', color:'ph', title:'Insurance Coverage Barriers', desc:'Combined uninsured rate and cost-barrier-to-care analysis by race.', onRun:runHI4, inputs:null },
     { id:'hi5', domain:'health_insurance', badge:'HI-5', color:'ph', title:'Health Insurance Needs Statement', desc:'Auto-generate a data-driven health insurance needs statement for grant applications.', onRun:runHI5, inputs:null },

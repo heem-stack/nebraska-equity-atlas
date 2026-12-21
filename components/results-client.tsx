@@ -5,6 +5,7 @@ import {
   useMemo,
   useCallback,
   useEffect,
+  useRef,
   Fragment,
   type CSSProperties,
 } from 'react';
@@ -47,6 +48,7 @@ import { resolveGeo, classifyGeoLevel, normalizeGeoId as canonicalNormalizeGeoId
 import ReiScoreCard from '@/components/rei-score-card';
 import DisparityMetricsTable from '@/components/disparity-metrics-table';
 import { resolveGeoName } from '@/lib/geo-name';
+import { WRAP_LABEL_STYLE } from '@/lib/indicator-display';
 import { ADDITIONAL_DATA_FILES } from '@/lib/data-registry';
 import { loadIndicatorRegistry, type Registry, type IndicatorMeta } from '@/lib/indicator-registry';
 import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, type SuppressionCategory } from '@/lib/results-format';
@@ -527,9 +529,7 @@ const ALL_DATA_FILES: FileEntry[] = [
   // geo_indicators_health.json. This file has no per-row domain field of its own -- every row
   // gets this entry's blanket domain:'other' tag -- so without excluding them, these 8 indicators'
   // real data was being served a second time, mislabeled 'other', same bug class as
-  // nea_neighborhood_poverty_20230105 above. nea_test is NOT excluded: it's a real, standalone,
-  // uncatalogued indicator (Nativity and Ancestry, 104 genuine NE statewide rows) with no
-  // duplicate anywhere else -- confirmed and added to downloads_meta.json's catalog instead.
+  // nea_neighborhood_poverty_20230105 above.
   // 2026-12-19 (duplicate-data audit, scale-jump triage): excludeRow below picks ONE canonical
   // slice for 4 ids whose rows carry a real `pov_escat01`/`firm_type01` dimension this app never
   // reads -- without it, every cell silently rendered whichever of 2-3 legitimate-but-different
@@ -2399,6 +2399,37 @@ function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {
   );
 }
 
+/** The table page the address asks for: `?page=N` with N a whole number >= 1; anything else (0, negative, 2.5, abc, empty) is page 1.
+ *  The upper bound is the table's own clamp (pageClamped), since the page count is only known once rows exist. */
+function readPageParam(): number {
+  if (typeof window === 'undefined') return 1;
+  try {
+    const raw = new URLSearchParams(window.location.search).get('page')?.trim() ?? '';
+    // a number too large to be a safe integer still means "the last page": cap it, the table clamps to the real count
+    const n = /^\d+$/.test(raw) ? Math.min(parseInt(raw, 10), 1_000_000_000) : 1;
+    return n >= 1 ? n : 1;
+  } catch { return 1; }
+}
+
+/** Mirror the table page into the address bar without adding a history entry. Only the `page` pair is touched: every other
+ *  param keeps its exact spelling (no re-encoding) and the hash survives; an address that already says the right thing is
+ *  left alone (a needless replaceState would be a navigation as far as Next's router is concerned). */
+function writePageParam(page: number): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const { pathname, search, hash } = window.location;
+    let placed = false;
+    const parts = (search.startsWith('?') ? search.slice(1) : search).split('&').filter(Boolean).flatMap(part => {
+      if (!/^page(=|$)/.test(part)) return [part];
+      if (page > 1 && !placed) { placed = true; return [`page=${page}`]; }
+      return [];
+    });
+    if (page > 1 && !placed) parts.push(`page=${page}`);
+    const next = pathname + (parts.length ? `?${parts.join('&')}` : '') + hash;
+    if (next !== pathname + search + hash) window.history.replaceState(window.history.state, '', next);
+  } catch { /* no address bar (tests, SSR) */ }
+}
+
 /** UI-BUG-1: Pivot table — race-disaggregated comparison, sortable columns */
 function ResultsTable({
   rows,
@@ -2460,7 +2491,11 @@ function ResultsTable({
 
   // R1: pagination state (20 per page)
   const PAGE_SIZE = 20;
-  const [currentPage, setCurrentPage] = useState(1);
+  // RES-3: the page starts from the address (?page=N) and the address follows the page; see readPageParam.
+  const [initialPage] = useState(readPageParam);
+  const [currentPage, setCurrentPage] = useState(initialPage);
+  // true while a ?page= above 1 is waiting for the rows it points into to arrive
+  const urlPagePending = useRef(initialPage > 1);
 
   const visible = useMemo(() => {
     if (!searchText.trim()) return rows;
@@ -2472,9 +2507,18 @@ function ResultsTable({
     );
   }, [rows, searchText]);
 
-  // Reset to page 1 when filter changes
+  // Reset to page 1 when filter changes. Not on mount (nothing changed yet; StrictMode runs the effect twice), and
+  // not for the first rows arriving into an empty table when the address asked for a page: that is the load, not a filter.
   const prevVisibleLen = visible.length;
-  useEffect(() => { setCurrentPage(1); }, [prevVisibleLen]);
+  const lastVisibleLen = useRef(prevVisibleLen);
+  useEffect(() => {
+    if (lastVisibleLen.current === prevVisibleLen) return;
+    const wasEmpty = lastVisibleLen.current === 0;
+    lastVisibleLen.current = prevVisibleLen;
+    if (urlPagePending.current && wasEmpty) { urlPagePending.current = false; return; }
+    urlPagePending.current = false;
+    setCurrentPage(1);
+  }, [prevVisibleLen]);
 
   // 2026-12-19 (user-requested redesign, same pattern as DisparityMetricsPanel's own
   // indicator-grouping below): this table used to show one row per (indicator, measure, YEAR) --
@@ -2590,24 +2634,37 @@ function ResultsTable({
   // variant's own year trend once it's visible.
   const [expandedVariantsKey, setExpandedVariantsKey] = useState<string | null>(null);
 
-  const Th = ({
-    k,
-    label,
-    align = 'left',
-  }: {
-    k: SortKey;
-    label: string;
-    align?: 'left' | 'right';
-  }) => (
+  // A plain render function, NOT a component declared in here: a component created inside ResultsTable gets a new
+  // identity on every render, so React would re-create the header (and drop keyboard focus) each time a sort is applied.
+  // The sort control is a real <button> (focusable, Enter/Space work natively); aria-sort stays on the <th scope="col">.
+  const sortHeader = (k: SortKey, label: string, align: 'left' | 'right' = 'left') => (
     <th
-      style={{ ...thBase, textAlign: align }}
-      onClick={() => onSort(k)}
+      scope="col"
+      style={{ ...thBase, padding: 0, textAlign: align }}
       aria-sort={
         sortKey === k ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'
       }
     >
-      {label}
-      <SortIcon active={sortKey === k} dir={sortDir} />
+      <button
+        type="button"
+        className="rc-sort"
+        onClick={() => onSort(k)}
+        style={{
+          display: 'block',
+          width: '100%',
+          minHeight: '44px',
+          padding: thBase.padding,
+          border: 0,
+          background: 'transparent',
+          font: 'inherit',
+          color: 'inherit',
+          textAlign: align,
+          cursor: 'pointer',
+        }}
+      >
+        {label}
+        <SortIcon active={sortKey === k} dir={sortDir} />
+      </button>
     </th>
   );
 
@@ -2615,6 +2672,12 @@ function ResultsTable({
   const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const pageClamped = Math.min(currentPage, totalPages);
   const paged = sorted.slice((pageClamped - 1) * PAGE_SIZE, pageClamped * PAGE_SIZE);
+  // Keep the address on the page that is showing (page 1 carries no param). Held back while a ?page= from the
+  // address is still waiting for rows, so the empty table cannot rewrite it to page 1.
+  useEffect(() => {
+    if (urlPagePending.current && sorted.length === 0) return;
+    writePageParam(pageClamped);
+  }, [pageClamped, sorted.length]);
 
   // Footnotes describe only what is on the current page: which suppression kinds appear, which race bases
   // apply (registry caption per basis), and whether any jail-based rate is shown.
@@ -2690,6 +2753,7 @@ function ResultsTable({
       <style>{`
         @media (max-width: 640px) {
           .rc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+          .rc-table thead:focus-within { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
           .rc-table, .rc-table tbody { display: block !important; width: 100%; }
           .rc-table tr.rc-row { display: block !important; margin: 0 0 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid #DFE1E2 !important; border-radius: 4px; }
           .rc-table tr.rc-detail { display: block !important; }
@@ -2698,6 +2762,7 @@ function ResultsTable({
           .rc-table tr.rc-row td.rc-indicator { display: block !important; text-align: left !important; font-size: 1rem; }
           .rc-table tr.rc-row td.rc-indicator::before { content: none; }
         }
+        .rc-table th button.rc-sort:focus-visible { outline: 3px solid #005EA2; outline-offset: -3px; }
       `}</style>
       <table
         className="rc-table"
@@ -2706,22 +2771,22 @@ function ResultsTable({
       >
         <thead>
           <tr>
-            <Th k="displayLabel" label="Indicator" />
-            <Th k="domain" label="Domain" />
+            {sortHeader('displayLabel', 'Indicator')}
+            {sortHeader('domain', 'Domain')}
             {activeRaces.map(race => (
-              <th key={race} style={{ ...thBase, textAlign: 'right' }}>
+              <th scope="col" key={race} style={{ ...thBase, textAlign: 'right' }}>
                 <span style={{ color: RACE_COLORS[race] ?? '#1b1b1b' }}>
                   {race === 'all' && baselineLabel ? baselineLabel : getRaceLabel(race)}
                 </span>
               </th>
             ))}
-            <Th k="rateRatio" label="Rate Ratio" align="right" />
-            {showStats && <Th k="rateDiff" label="Rate Diff" align="right" />}
-            {showStats && <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="par">PAR%</GlossaryTerm></th>}
-            {showStats && <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="index-of-disparity">Overall IoD</GlossaryTerm></th>}
-            {showStats && <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="bgv">BGV</GlossaryTerm></th>}
-            {showStats && <th style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="ln-rr">ln(RR)</GlossaryTerm></th>}
-            <th style={thBase}>How big is the gap?</th>
+            {sortHeader('rateRatio', 'Rate Ratio', 'right')}
+            {showStats && sortHeader('rateDiff', 'Rate Diff', 'right')}
+            {showStats && <th scope="col" style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="par">PAR%</GlossaryTerm></th>}
+            {showStats && <th scope="col" style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="index-of-disparity">Overall IoD</GlossaryTerm></th>}
+            {showStats && <th scope="col" style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="bgv">BGV</GlossaryTerm></th>}
+            {showStats && <th scope="col" style={{ ...thBase, textAlign: 'right' }}><GlossaryTerm glossaryKey="ln-rr">ln(RR)</GlossaryTerm></th>}
+            <th scope="col" style={thBase}>How big is the gap?</th>
           </tr>
         </thead>
         <tbody>
@@ -2743,7 +2808,7 @@ function ResultsTable({
               }}
             >
               <td style={td} data-label="Indicator" className="rc-indicator">
-                <span style={{ fontWeight: 500 }}>{row.displayLabel}</span>
+                <span style={{ fontWeight: 500, ...WRAP_LABEL_STYLE }}>{row.displayLabel}</span>
                 {duplicateLabelKeys.has(group.key) && (() => {
                   const q = sourceQualifier(row);
                   // vintage alone is not a source: say "Data years" so a bare "2015-2024" never reads as the source's name
@@ -2757,6 +2822,10 @@ function ResultsTable({
                     {row.year}
                   </span>
                 )}
+                {(() => {
+                  const note = comparabilityNote(row);
+                  return note ? <span style={{ display: 'block', fontSize: '0.75rem', color: '#565C65' }}>{note}</span> : null;
+                })()}
                 {history.length > 1 && (
                   <button
                     type="button"
@@ -3041,14 +3110,14 @@ function ResultsTable({
             <button
               type="button"
               disabled={pageClamped <= 1}
-              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              onClick={() => setCurrentPage(Math.max(1, pageClamped - 1))}
               style={{ padding: '0.125rem 0.5rem', cursor: pageClamped <= 1 ? 'default' : 'pointer', opacity: pageClamped <= 1 ? 0.4 : 1 }}
             >‹ Prev</button>
             <span>Page {pageClamped} of {totalPages}</span>
             <button
               type="button"
               disabled={pageClamped >= totalPages}
-              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+              onClick={() => setCurrentPage(Math.min(totalPages, pageClamped + 1))}
               style={{ padding: '0.125rem 0.5rem', cursor: pageClamped >= totalPages ? 'default' : 'pointer', opacity: pageClamped >= totalPages ? 0.4 : 1 }}
             >Next ›</button>
           </span>
@@ -3088,9 +3157,20 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
     people_of_color: 'PoC', other: 'Other',
   };
 
-  type PlotItem = { key: string; race: string; label: string; ratio: number; gapMag: number; gapTier: PivotRow['gapTier'] };
-  const allItems: PlotItem[] = [];
+  type PlotItem = { key: string; race: string; label: string; qualifier: string; ratio: number; gapMag: number; gapTier: PivotRow['gapTier'] };
+  // One entry per indicator and group (R2). `rows` holds one row per indicator, measure AND year, so plotting them all
+  // would list the same indicator once per vintage: keep only the latest year that has data for each (indicator,
+  // measure) -- the same rule the Biggest gaps cards use -- and, of an indicator's measures, only its widest gap.
+  const metricOf = (r: PivotRow) => `${metricKey(r.indicator_id)}|||${normalizeMeasureForKey(r.measure || r.indicator_id)}`;
+  const latestYear = new Map<string, number>();
   for (const row of rows) {
+    if (!hasAnyValue(row)) continue;
+    const k = metricOf(row);
+    if (row.year > (latestYear.get(k) ?? -Infinity)) latestYear.set(k, row.year);
+  }
+  const widest = new Map<string, PlotItem>();
+  for (const row of rows) {
+    if (row.year !== latestYear.get(metricOf(row))) continue;
     // 2026-12-17: same fresh-from-groupValues RR computation, same absolute-count blind spot
     // as DisparityMetricsPanel/TopGapsPanel — see isAbsoluteCountMeasure() above. Also excludes
     // growth-rate measures (pdif_pop_comb) — see isGrowthRateMeasure() above.
@@ -3110,12 +3190,15 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
       else if (classRatio >= 0.9) gapTier = 'low';
       else gapTier = 'inverse';
       const shortRace = RACE_SHORT[race] ?? race;
-      const shortInd = row.displayLabel.length > 22 ? row.displayLabel.slice(0, 20) + '…' : row.displayLabel;
-      allItems.push({ key: `${row.key}|||${race}`, race, label: `${shortRace} — ${shortInd}`, ratio, gapMag: classRatio, gapTier });
+      const item: PlotItem = { key: `${row.key}|||${race}`, race, label: `${shortRace} — ${row.displayLabel}`, qualifier: sourceQualifier(row), ratio, gapMag: classRatio, gapTier };
+      const slot = `${metricKey(row.indicator_id)}|||${row.domain}|||${race}`;
+      const prev = widest.get(slot);
+      if (!prev || item.gapMag > prev.gapMag) widest.set(slot, item);
     }
   }
+  const allItems: PlotItem[] = [...widest.values()];
   allItems.sort((a, b) => b.gapMag - a.gapMag);
-  const plotItems = allItems.slice(0, 30);
+  const plotItems = qualifyDuplicateLabels(allItems.slice(0, 30));
 
   // Detect races that have suppressed data in rows but produced no plot items
   const plotRaces = new Set(allItems.map(i => i.race));
@@ -3139,14 +3222,28 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
     );
   }
 
-  const rowH = 34;
-  const labelW = 230;
+  // Labels wrap onto as many lines as they need (R1): a cut-off label cannot be read, and a title attribute is no help.
+  const labelW = 320;
+  const wrapAt = 42;
+  const lineH = 13;
+  const minRowH = 34;
   const plotW = 360;
   const valueW = 70;
   const marginTop = 36;
   const marginBottom = 44;
   const svgW = labelW + plotW + valueW;
-  const svgH = marginTop + plotItems.length * rowH + marginBottom;
+  const layout = (() => {
+    let y = marginTop;
+    return plotItems.map(item => {
+      const lines = wrapLabel(item.label, wrapAt);
+      const h = Math.max(minRowH, lines.length * lineH + 12);
+      const entry = { lines, y, h };
+      y += h;
+      return entry;
+    });
+  })();
+  const rowsBottom = layout.length ? layout[layout.length - 1].y + layout[layout.length - 1].h : marginTop;
+  const svgH = rowsBottom + marginBottom;
 
   const logMin = Math.log2(0.25);
   const logMax = Math.log2(4.0);
@@ -3188,7 +3285,7 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
             x1={xScale(t)}
             y1={marginTop - 12}
             x2={xScale(t)}
-            y2={marginTop + plotItems.length * rowH}
+            y2={rowsBottom}
             stroke={t === 1.0 ? '#005EA2' : '#DFE1E2'}
             strokeWidth={t === 1.0 ? 1.5 : 1}
             strokeDasharray={t === 1.0 ? '4 2' : undefined}
@@ -3199,7 +3296,7 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
           <text
             key={t}
             x={xScale(t)}
-            y={marginTop + plotItems.length * rowH + 20}
+            y={rowsBottom + 20}
             textAnchor="middle"
             fill="#565C65"
             fontSize={11}
@@ -3227,15 +3324,18 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
 
         {/* Data rows */}
         {plotItems.map((item, i) => {
-          const y = marginTop + i * rowH + rowH / 2;
+          const { lines, y: top, h } = layout[i];
+          const y = top + h / 2;
           const rx = xScale(item.ratio);
           const color = tierColor(item.gapTier);
-          const label = item.label.length > 30 ? item.label.slice(0, 28) + '…' : item.label;
+          const firstLineY = y - ((lines.length - 1) * lineH) / 2 + 4;
           return (
             <g key={item.key}>
-              <rect x={0} y={marginTop + i * rowH} width={svgW} height={rowH} fill={i % 2 === 0 ? '#FFFFFF' : '#F9F9F9'} />
-              <text x={labelW - 8} y={y + 4} textAnchor="end" fill="#162E51" fontSize={11}>
-                {label}
+              <rect x={0} y={top} width={svgW} height={h} fill={i % 2 === 0 ? '#FFFFFF' : '#F9F9F9'} />
+              <text x={labelW - 8} y={firstLineY} textAnchor="end" fill="#162E51" fontSize={11}>
+                {lines.map((line, li) => (
+                  <tspan key={li} x={labelW - 8} dy={li === 0 ? 0 : lineH}>{line}</tspan>
+                ))}
               </text>
               <line
                 x1={Math.min(rx, parityX)} y1={y} x2={Math.max(rx, parityX)} y2={y}
@@ -3263,6 +3363,44 @@ function ForestPlot({ rows }: { rows: PivotRow[] }) {
   );
 }
 
+
+/** Word-wraps a label into lines of at most `maxChars` characters; an over-long single word is split, never cut off.
+ *  Indicator labels are never shortened with an ellipsis anywhere on /results: they wrap. */
+export function wrapLabel(text: string, maxChars: number): string[] {
+  const lines: string[] = [];
+  let cur = '';
+  for (let word of text.trim().split(/\s+/).filter(Boolean)) {
+    while (word.length > maxChars) {
+      if (cur) { lines.push(cur); cur = ''; }
+      lines.push(word.slice(0, maxChars));
+      word = word.slice(maxChars);
+    }
+    if (!cur) cur = word;
+    else if (cur.length + 1 + word.length <= maxChars) cur += ` ${word}`;
+    else { lines.push(cur); cur = word; }
+  }
+  if (cur) lines.push(cur);
+  return lines.length ? lines : [''];
+}
+
+/** Two different indicators can share one reader label (several "Unemployment rate" sources). Like the table, tell the
+ *  displayed ones apart by their source and vintage; a label that is unique, or has no source to add, is left as it is. */
+export function qualifyDuplicateLabels<T extends { label: string; qualifier: string }>(items: T[]): T[] {
+  const count = new Map<string, number>();
+  for (const it of items) { const k = it.label.toLowerCase(); count.set(k, (count.get(k) ?? 0) + 1); }
+  return items.map(it => ((count.get(it.label.toLowerCase()) ?? 0) > 1 && it.qualifier ? { ...it, label: `${it.label} (${it.qualifier})` } : it));
+}
+
+/** Why a row shows no rate ratio between race groups, in plain words (RES-6): counts and totals are sums over
+ *  differently sized groups, so a ratio of them would only reflect population size. Null when the ratio is meaningful.
+ *  A share-of-total composition is explained by its own "n/a" cell, so it gets no second note. */
+export function comparabilityNote(row: { measure?: string; indicator_id?: string; notComparable?: boolean; isComposition?: boolean }): string | null {
+  if (row.isComposition) return null;
+  if (row.notComparable || isAbsoluteCountMeasure(row.measure, row.indicator_id)) {
+    return 'Counts and totals are not comparable across races, so no rate ratio is shown.';
+  }
+  return null;
+}
 
 /** True when at least one group has a real (non-null, non-suppressed) value for this row's year. A year where every
  *  cell is null (e.g. BLS LAUS 2025, which BLS had not published) must never be picked as an indicator's "latest". */
@@ -3462,8 +3600,8 @@ function MetricTrend({ history }: { history: Array<{ row: { year: number }; rr: 
         <table style={{ fontSize: '0.75rem', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
-              <th style={{ textAlign: 'left', padding: '0.125rem 0.75rem 0.125rem 0', color: '#565C65', fontWeight: 600 }}>Year</th>
-              <th style={{ textAlign: 'right', padding: '0.125rem 0', color: '#565C65', fontWeight: 600 }}>Rate Ratio</th>
+              <th scope="col" style={{ textAlign: 'left', padding: '0.125rem 0.75rem 0.125rem 0', color: '#565C65', fontWeight: 600 }}>Year</th>
+              <th scope="col" style={{ textAlign: 'right', padding: '0.125rem 0', color: '#565C65', fontWeight: 600 }}>Rate Ratio</th>
             </tr>
           </thead>
           <tbody>
@@ -3800,17 +3938,17 @@ function DisparityMetricsPanel({
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8125rem' }}>
           <thead>
             <tr style={{ backgroundColor: '#DFE1E2' }}>
-              <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Indicator</th>
-              <th style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Race Group</th>
+              <th scope="col" style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Indicator</th>
+              <th scope="col" style={{ padding: '0.5rem 1rem', textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>Race Group</th>
               {/* 2026-12-17: this table never had GlossaryTerm tooltips, unlike the main pivot
                   table below — user-reported gap (terse one-line footnote only, no per-column
                   help). Reuses the same glossary keys/wiring the main table already uses. */}
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="rr">Rate Ratio</GlossaryTerm></th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="rate-diff">Rate Diff</GlossaryTerm></th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="par">PAR%</GlossaryTerm></th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="index-of-disparity">IoD</GlossaryTerm></th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="ln-rr">95% CI</GlossaryTerm></th>
-              <th style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="bh-fdr">Sig.</GlossaryTerm></th>
+              <th scope="col" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="rr">Rate Ratio</GlossaryTerm></th>
+              <th scope="col" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="rate-diff">Rate Diff</GlossaryTerm></th>
+              <th scope="col" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="par">PAR%</GlossaryTerm></th>
+              <th scope="col" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="index-of-disparity">IoD</GlossaryTerm></th>
+              <th scope="col" style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="ln-rr">95% CI</GlossaryTerm></th>
+              <th scope="col" style={{ padding: '0.5rem 0.75rem', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}><GlossaryTerm glossaryKey="bh-fdr">Sig.</GlossaryTerm></th>
             </tr>
           </thead>
           <tbody>
@@ -3856,7 +3994,7 @@ function DisparityMetricsPanel({
                   }}
                 >
                   <td style={{ padding: '0.5rem 1rem' }}>
-                    <span style={{ fontWeight: 500 }}>{row.displayLabel}</span>
+                    <span style={{ fontWeight: 500, ...WRAP_LABEL_STYLE }}>{row.displayLabel}</span>
                     {/* 2026-12-17: year added — this panel showed near-identical-looking rows
                         for two genuinely distinct indicators (different ACS vintage/source) with
                         no way to tell them apart here, unlike the main pivot table below, which
@@ -4114,13 +4252,6 @@ export default function ResultsClient({
     domainFilter.length === 1 ? resolveUiFilterSlug(domainFilter[0]) : 'all',
   );
 
-  // UI-BUG-2: interactive race selector — initialized from URL param, toggleable
-  // R2/R3: default to all 8 canonical race groups when no races param supplied
-  const [activeRaces, setActiveRaces] = useState<string[]>(() => {
-    const fromUrl = races.map(r => RACE_ALIASES[r] ?? r).filter(Boolean);
-    return fromUrl.length > 0 ? fromUrl : [...CANONICAL_RACE_ORDER];
-  });
-
   // Simple default view: the table shows NE average, White and ONE comparison group. Computation
   // (IoD, domain scores, disparity panel) still uses every race in activeRaces, so those numbers
   // do not change when the display narrows.
@@ -4132,6 +4263,19 @@ export default function ResultsClient({
     const fromUrl = races.map(r => RACE_ALIASES[r] ?? r).filter(r => r && r !== 'all' && r !== 'white');
     return fromUrl[0] ?? 'black';
   });
+  // The race groups the pivot and the comparison pair are computed from. Derived, not stored (RES-2): it used to be a
+  // useState seeded once from the URL's races with no setter call anywhere, so a `races=black,white` link left the
+  // NE State Avg ('all') rows out of the pivot for good, and the race chips and the Compare menu (which write
+  // visibleRaces / compareRace) never reached the data. Now: no races param -> every canonical group (R2/R3);
+  // with one -> the URL's groups plus the NE State Avg reference ('all'), the focal group the Compare menu shows, and any
+  // group the reader turns on.
+  const racesKey = races.join(',');
+  const activeRaces = useMemo<string[]>(() => {
+    const fromUrl = races.map(r => RACE_ALIASES[r] ?? r).filter(Boolean);
+    if (fromUrl.length === 0) return [...CANONICAL_RACE_ORDER];
+    return Array.from(new Set(['all', ...fromUrl, ...visibleRaces, compareRace]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [racesKey, visibleRaces, compareRace]);
   const [disparityOpen, setDisparityOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>('rateRatio');
@@ -5179,16 +5323,18 @@ export default function ResultsClient({
           </details>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {/* UI-BUG-7: Forest plot toggle — BUG-3 fix: disabled when NE State Avg not selected */}
+          {/* UI-BUG-7: Forest plot toggle — disabled only when this place has no NE State Avg figures to plot against */}
           {(() => {
-            const needsAvg = viewMode === 'table' && !activeRaces.includes('all');
+            // The plot is every group's rate ratio against the NE State Avg ('all') value in the same row, so it
+            // needs only that data to exist; it does not depend on which race chips are lit (RES-2).
+            const needsAvg = viewMode === 'table' && !availableRaces.includes('all');
             return (
               <button
                 type="button"
-                onClick={() => setViewMode(v => (v === 'table' ? 'forest' : 'table'))}
+                onClick={() => { if (viewMode === 'table') writePageParam(1); setViewMode(v => (v === 'table' ? 'forest' : 'table')); }}
                 aria-pressed={viewMode === 'forest'}
                 disabled={needsAvg}
-                title={needsAvg ? 'Select "NE State Average" to enable Forest Plot' : undefined}
+                title={needsAvg ? 'The Forest Plot compares each group with the NE State Avg, and no NE State Avg figures are available for this place' : undefined}
                 style={{
                   padding: '0.375rem 0.875rem',
                   minHeight: '44px',
@@ -5451,7 +5597,7 @@ export default function ResultsClient({
                     transition: 'border-color 0.15s',
                   }}
                 >
-                  <div style={{ fontSize: '0.75rem', color: '#565C65', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#565C65', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.25rem', overflowWrap: 'anywhere' }}>
                     {DOMAIN_LABELS[domain] ?? domain}
                   </div>
                   <div style={{ fontSize: '1.375rem', fontWeight: 700, color: iodColor, lineHeight: 1.1 }}>

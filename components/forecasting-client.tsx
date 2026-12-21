@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { trendYearRange, formatYearRange } from '@/app/analyze/forecasting/year-range';
 
 interface TrendRow {
   indicator_id: string;
@@ -113,6 +114,7 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
   // Group trend data by indicator
   const indicators = Array.from(new Set(trendsData.map((r) => r.indicator_id)));
   const years = Array.from(new Set(trendsData.map((r) => r.year))).sort();
+  const yearRange = formatYearRange(trendYearRange(trendsData));
 
   function buildChartData(indicatorId: string) {
     return years.map((year) => {
@@ -176,7 +178,7 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
               marginBottom: '-2px',
             }}
           >
-            {tab === 'trends' ? '5-Year Trends (2015–2024)' : 'HP2030 Target Scorecard'}
+            {tab === 'trends' ? <>Trends <span style={{ whiteSpace: 'nowrap' }}>({yearRange})</span></> : 'HP2030 Target Scorecard'}
           </button>
         ))}
       </div>
@@ -207,13 +209,13 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(560px, 1fr))', gap: '2.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 560px), 1fr))', gap: '2.5rem' }}>
             {indicators.map((indId) => {
               const chartData = buildChartData(indId);
               const label = INDICATOR_LABELS[indId] ?? indId;
               const unit = trendsData.find((r) => r.indicator_id === indId)?.unit ?? 'percent';
               return (
-                <div key={indId} style={{ background: '#f8fafc', borderRadius: 8, padding: '1.25rem', border: '1px solid #dfe1e2' }}>
+                <div key={indId} style={{ background: '#f8fafc', borderRadius: 8, padding: '1.25rem', border: '1px solid #dfe1e2', minWidth: 0 }}>
                   <h3 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '1rem', color: '#1a1a1a' }}>{label}</h3>
                   <ResponsiveContainer width="100%" height={260}>
                     <LineChart data={chartData} margin={{ top: 4, right: 16, left: 0, bottom: 4 }}>
@@ -245,7 +247,7 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
                     </LineChart>
                   </ResponsiveContainer>
                   <p style={{ fontSize: 11, color: '#71767a', marginTop: '0.5rem' }}>
-                    Source: ACS 5-Year Estimates, 2015–2024. Nebraska state-level data by race/ethnicity.
+                    Source: ACS 5-Year Estimates, {yearRange}. Nebraska state-level data by race/ethnicity.
                   </p>
                 </div>
               );

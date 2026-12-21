@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
+import { cleanHp2030Label, fullLabel, isKeyDerivedLabel } from '@/lib/indicator-display';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
 import RaceBasisNote from '@/components/race-basis-note';
@@ -223,8 +224,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     return () => { live = false; };
   }, []);
 
+  // R1: every indicator shows a clean, complete title (no raw keys such as "Acs Ne Poverty Rate Black Vs White").
   const indicators = useMemo(
-    () => buildIndicatorList(hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed),
+    () => buildIndicatorList(hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed).map((ind) => ({
+      ...ind,
+      // a curated registry / home-stats label is kept; a label that is only the raw key gets the clean title
+      label: isKeyDerivedLabel(ind.label, ind.id) ? (cleanHp2030Label(ind.id) ?? fullLabel(ind.label, ind.id)) : fullLabel(ind.label, ind.id),
+    })),
     [hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed],
   );
 
@@ -855,7 +861,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     )}
                     {!pair && !ind.supplement && (
                       <div style={{ fontSize: '12px', color: '#71767A', marginTop: '2px', fontStyle: 'italic' }}>
-                        {ind.hp2030Description.slice(0, 100)}…
+                        {ind.hp2030Description}
                       </div>
                     )}
                   </div>
@@ -1286,7 +1292,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     key={ind.id}
                     style={{ fontSize: '13px', padding: '4px 0', borderBottom: '1px solid #F0F0F0', display: 'flex', justifyContent: 'space-between' }}
                   >
-                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginRight: 8 }}>{ind.label}</span>
+                    <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere', marginRight: 8 }}>{ind.label}</span>
                     <span
                       style={{
                         fontWeight: 700,
@@ -1322,12 +1328,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             </div>
             {logicProblem && (
               <div style={{ fontSize: '13px', color: '#3D4551', marginBottom: '6px' }}>
-                <strong>Problem:</strong> {logicProblem.slice(0, 200)}{logicProblem.length > 200 ? '…' : ''}
+                <strong>Problem:</strong> {logicProblem}
               </div>
             )}
             {logicLongTerm && (
               <div style={{ fontSize: '13px', color: '#3D4551' }}>
-                <strong>Long-Term Impact:</strong> {logicLongTerm.slice(0, 200)}{logicLongTerm.length > 200 ? '…' : ''}
+                <strong>Long-Term Impact:</strong> {logicLongTerm}
               </div>
             )}
           </div>

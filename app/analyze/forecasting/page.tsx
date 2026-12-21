@@ -4,6 +4,7 @@ import hp2030Raw from '@/public/data/hp2030_benchmarks.json';
 import Breadcrumb from '@/components/breadcrumb';
 import ForecastingClient from '@/components/forecasting-client';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
+import { trendYearRange, formatYearRange } from './year-range';
 
 
 export const metadata: Metadata = {
@@ -64,6 +65,9 @@ const datasetLd = datasetJsonLd({
   domain: 'Forecasting',
 });
 
+// The subtitle's year range is whatever the trend file holds, so it cannot go stale when the data is refreshed.
+const trendRange = formatYearRange(trendYearRange(trendsRaw as unknown as { year: number }[]));
+
 export default function AnalyzeForecastingPage() {
   return (
     <main id="main-content" tabIndex={-1}>
@@ -74,7 +78,7 @@ export default function AnalyzeForecastingPage() {
         <div className="page-header__inner">
           <h1>Equity Forecasting</h1>
           <p className="page-header__lead">
-            Five-year racial equity trends (2019–2023) and Healthy People 2030 target progress for Nebraska across all racial and ethnic groups.
+            Racial equity trends ({trendRange}) and Healthy People 2030 target progress for Nebraska across all racial and ethnic groups.
           </p>
         </div>
       </header>

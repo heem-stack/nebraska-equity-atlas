@@ -636,7 +636,7 @@ function BudgetChoropleth({ spendingByFips, breakdownByFips, colors: colorsProp,
                       <div key={domain} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem', color: '#1B1B1B', minWidth: 0 }}>
                           <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: DOMAIN_COLORS[domain] ?? '#7f8c8d', flexShrink: 0 }} />
-                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{domainLabel(domain)}</span>
+                          <span style={{ overflowWrap: 'anywhere', minWidth: 0 }}>{domainLabel(domain)}</span>
                         </span>
                         <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#1B1B1B', flexShrink: 0 }}>{fmt(amount)}</span>
                       </div>
@@ -1436,8 +1436,8 @@ export default function BudgetClient() {
                     <tr style={{ borderBottom: '2px solid #e5e7eb', background: '#f9fafb' }}>
                       <th style={{ textAlign: 'left', padding: '6px 10px', fontWeight: 700, fontSize: 12 }}>Domain</th>
                       {RACE_GROUPS.map(rg => (
-                        <th key={rg.value} style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10, whiteSpace: 'nowrap' }}>
-                          {rg.label.split(' ')[0]}
+                        <th key={rg.value} scope="col" style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10, whiteSpace: 'normal', overflowWrap: 'break-word', verticalAlign: 'bottom', minWidth: 84 }}>
+                          {rg.label}
                         </th>
                       ))}
                       <th style={{ textAlign: 'right', padding: '6px 8px', fontWeight: 700, fontSize: 10 }}>

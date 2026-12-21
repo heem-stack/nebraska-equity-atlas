@@ -10,6 +10,7 @@ import LegislationRaceBasis from '@/components/legislation-race-basis';
 import { CANONICAL_DOMAINS } from '@/lib/data-guards';
 import { gapCovers, gapPanelSubtitle } from '@/lib/legislation-domains';
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 
 // 2026-12-18: this page used to statically import legislation_bills_v2.json (7.9 MB),
 // legislation_federal_bills.json (4.5 MB) and legislation_state_bills_current.json (8.0 MB) --
@@ -114,6 +115,12 @@ const COUNTY_SVG_DATA: CountySvgFeature[] = buildCountySvgData();
 // L4: Equity gap scores from geo_indicators_*_allrace JSON files (max disparity across all 7 race groups vs NE State Average)
 const equityGaps = equityGapsJson as EquityGapEntry[];
 
+// Visually hidden, still announced: gives each bare "(est.)" glossary button the domain it belongs to (LEG-3).
+const SR_ONLY: CSSProperties = {
+  position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0,
+};
+
 // L5: Representation Gap — NCSL 2020 legislator data + ACS 2023 population estimates
 const demographics = demographicsJson as DemographicsEntry[];
 
@@ -153,7 +160,10 @@ export default function LegislationPage() {
                   {g.label}
                   {g.methodology === 'evidence_based_estimate' && (
                     <GlossaryTerm glossaryKey="evidence-based-estimate" style={{ marginLeft: '0.3rem', pointerEvents: 'auto' }}>
-                      <span style={{ fontSize: '0.72em', opacity: 0.7 }}>(est.)</span>
+                      <span style={{ fontSize: '0.72em', opacity: 0.7 }}>
+                        (est.)
+                        <span style={SR_ONLY}>{` ${g.label}: evidence-based estimate, not computed from Atlas data. Open definition.`}</span>
+                      </span>
                     </GlossaryTerm>
                   )}
                 </div>

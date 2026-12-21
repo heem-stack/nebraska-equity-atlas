@@ -4,15 +4,34 @@ import { useState, useEffect } from 'react';
 import React from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
-import { buildGrantDoc } from '@/lib/grant-doc';
-import { classifyStrength, strongestRateRatio, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
+import { buildNeedsStatementDoc } from '@/lib/grant-builder-docx';
+import { classifyStrength, STRENGTH_ADJECTIVE } from '@/lib/canonical/narrative-strength';
 import { fetchData } from '@/lib/fetch-data';
-import { decodeShard, shardUrl, type GeoShard } from '@/lib/geo-shard';
+import { decodeShard, shardUrl, type DecodedRow, type GeoShard } from '@/lib/geo-shard';
 import { resolveDomainAlias, resolveUiFilterSlug } from '@/lib/canonical/domains';
 import { raceSlug } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
-import RaceBasisNote from '@/components/race-basis-note';
 import { domainLabel, publishedValue, safeRateRatio } from '@/lib/data-guards';
+import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
+import {
+  RACE_KEY_TO_LABEL,
+  RACE_LABEL_TO_KEY,
+  buildShardGaps,
+  citationFor,
+  fillMissingDomains,
+  homeownershipClauseFromGaps,
+  homeownershipGapFigure,
+  deriveRaceKeys,
+  describeGap,
+  formatGapLine,
+  rankedUniqueGaps,
+  resolvePlaceName,
+  resolveTractInput,
+  raceBasisFootnotes,
+  strongestWorseOffGap,
+  type GapBase,
+  type GapScope,
+} from '@/lib/grant-builder-gaps';
 
 // ============= Exported types (used by page.tsx server component) =============
 
@@ -35,58 +54,31 @@ export interface ZctaStats {
   bachelors: ZctaRacePair;
 }
 
-export interface EquityGapItem {
-  indicator_id: string;
-  label: string;
-  domain: string;
-  // Generic "target race" / "comparison race" slots, not literally Black and
-  // White — getZctaGaps() already populates these from whichever two race
-  // groups the user selected; getDomainStats() does the same below.
-  black: number;
-  white: number;
-  rate_ratio: number;
-  unit: string;
-  vintage?: string;
+// indicator_id, label, domain, black/white (the generic target/reference slots: whichever two groups the user selected, not
+// literally Black and White), rate_ratio, unit, vintage, scope, source, registry_id and direction come from GapBase
+// (lib/grant-builder-gaps.ts), the one definition shared with the pure gap helpers and their tests.
+export interface EquityGapItem extends GapBase {
   // Present on home_stats.json's headline_indicators only — per-race rate for
   // every canonical race group, keyed the same way RACE_GROUP_KEY_MAP values
   // are. Lets getDomainStats() compute the gap for whichever race the user
   // actually selected instead of always returning the item's own fixed
   // black-vs-white fields mislabeled with the selected race.
   rates_by_race?: Record<string, { label: string; rate: number; rr: number }>;
-  // Which geography the numbers above actually came from -- set by whichever
-  // of getDomainStats()/getZctaGaps()/getCountyGaps() produced this item.
-  // Added so handleBuild() can tell the user when a ZIP/County/City view is
-  // actually showing the statewide fallback instead of real local data
-  // (see Bug A's comment on derivePrimaryComparisonRaceKeys() and
-  // handleBuild()'s geographyScopeNotice below) -- previously nothing
-  // distinguished the two cases, so a user had no way to know.
-  scope?: 'zip' | 'county' | 'city' | 'statewide';
 }
 
-// Ranks a merged Statewide/County/City/ZIP-fallback gap list by actual
-// disparity magnitude, same convention getZctaGaps() already uses for its own
-// list. Previously handleBuild()'s merges always put home_stats.json's 3-5
-// generic indicators (Poverty/Unemployment/Homeownership/Uninsured/Income)
-// first in array order, ahead of any canonical domain-specific indicator --
-// combined with a display/.docx slice(0,3), this meant none of the 29
-// canonical indicators wired in over two rounds could ever appear on screen
-// or in the Word export for any domain/program (confirmed live, Round C:
-// Statewide + DOE Education showed only the 3 generic economics indicators,
-// zero education figures, even with education canonical indicators present
-// and correctly computed). Sorting by magnitude lets whichever indicator has
-// the largest real disparity surface first, regardless of which function
-// produced it, instead of favoring one source by construction order.
-// Symmetric-around-1.0 magnitude (max(r,1/r)): abs(r-1) is NOT symmetric under r -> 1/r
-// (e.g. abs(0.4-1)=0.6 vs abs(1.8-1)=0.8 would rank a 1.8x gap above an equally-real 2.5x
-// gap in the opposite direction, since 0.4 = 1/2.5), which would silently favor whichever
-// direction the comparison happens to be computed in.
+// Symmetric-around-1.0 magnitude (max(r,1/r)): abs(r-1) is NOT symmetric under r -> 1/r (0.4 = 1/2.5), so it would favor
+// whichever direction a comparison happens to be computed in.
 function gapMagnitude(rateRatio: number): number {
   return rateRatio >= 1 ? rateRatio : 1 / rateRatio;
 }
 
-function sortGapsByMagnitude(gaps: EquityGapItem[]): EquityGapItem[] {
-  return [...gaps].sort((a, b) => gapMagnitude(b.rate_ratio) - gapMagnitude(a.rate_ratio));
-}
+const MAX_TOP_GAPS = 8;
+
+// Every merged gap list goes through rankedUniqueGaps() (lib/grant-builder-gaps.ts) before it is shown or exported:
+//  1. an indicator appears once (the local, then the most recent vintage, wins): the live-test UI-01 defect was Poverty Rate and
+//     Homeownership Rate listed twice (ACS 2019-2023 from home_stats.json, ACS 2020-2024 from the canonical file);
+//  2. gaps where the selected group fares worse come first, ranked by magnitude, then the rest.
+// The page shows the first MAX_TOP_GAPS; the narrative reads the whole ranked list (see publishGaps in handleBuild).
 
 export interface DomainSummaryItem {
   domain: string;
@@ -414,7 +406,7 @@ const CANONICAL_SAFE_INDICATORS: Record<
   string,
   { label: string; domain: string; vintage: string; unit: 'percent_0_100' | 'rate_per_100k' | 'usd' }
 > = {
-  acs_bachelors_or_higher: { label: "Bachelor's Degree or Higher", domain: 'education', vintage: 'ACS 2019–2023', unit: 'percent_0_100' },
+  // acs_bachelors_or_higher retired here: the registry superseded it by acs5_c15002_bachelors_or_higher_rate, which the state shard carries (newer vintage)
   'economics.hmda_home_purchase_denial_race_2024': { label: 'Home Purchase Loan Denial Rate', domain: 'economics', vintage: 'HMDA 2024', unit: 'percent_0_100' },
   'economics.hmda_home_purchase_denial_race_2025': { label: 'Home Purchase Loan Denial Rate', domain: 'economics', vintage: 'HMDA 2025', unit: 'percent_0_100' },
   'economics.unemployment_race_epi': { label: 'Unemployment Rate (EPI)', domain: 'economics', vintage: 'EPI 2026', unit: 'percent_0_100' },
@@ -425,10 +417,8 @@ const CANONICAL_SAFE_INDICATORS: Record<
   'education.nscas_math_proficient_race': { label: 'NSCAS Math Proficiency Rate', domain: 'education', vintage: 'NSCAS 2024', unit: 'percent_0_100' },
   'education.nscas_science_proficient_race': { label: 'NSCAS Science Proficiency Rate', domain: 'education', vintage: 'NSCAS 2024', unit: 'percent_0_100' },
   'education.students_disciplined_pct_race': { label: 'Students Disciplined Rate', domain: 'education', vintage: 'NDE 2024', unit: 'percent_0_100' },
-  'education.teens_not_in_school_not_grad_race': { label: 'Teens Not in School, Not Graduated', domain: 'education', vintage: '2023', unit: 'percent_0_100' },
   'health.aecf_low_birthweight_race': { label: 'Low Birthweight Rate', domain: 'health', vintage: 'AECF 2015', unit: 'percent_0_100' },
   'health.low_birth_weight_allrace': { label: 'Low Birthweight Rate', domain: 'health', vintage: '2024', unit: 'percent_0_100' },
-  'health.sahie_uninsured_allrace_2024': { label: 'Uninsured Rate', domain: 'health', vintage: 'SAHIE 2024', unit: 'percent_0_100' },
   'health.allcause_mortality_age_adjusted': {
     label: 'All-Cause Mortality Rate (Age-Adjusted, per 100,000)',
     domain: 'health',
@@ -530,44 +520,16 @@ function getCanonicalDomainStats(
   return results;
 }
 
-// Shared primary/comparison race-key derivation — previously duplicated at
-// every getDomainStats()/getZctaGaps() call site; factored out so fixing the
-// race-mislabeling bug above didn't mean copying this logic three more times.
+// Target and reference group for every ratio ("target / reference"): lib/grant-builder-gaps.ts deriveRaceKeys().
+// null primary = no Target Population box ticked; null comparison = nothing to compare (only the Nebraska State Average ticked),
+// so getDomainStats()/getCountyGaps()/... return [] and the "no comparison group" message fires instead of a fake 1.00x gap.
+// The Nebraska State Average is always the reference when ticked, whatever order the boxes were ticked in (it is ticked by default,
+// so a user adding Black/African American afterwards used to get the State Average as the target of the ratio).
 function derivePrimaryComparisonRaceKeys(selectedRaces: readonly string[]): {
-  // null means no Target Population checkbox is selected at all -- found
-  // live: unchecking every race (including the default "Nebraska State
-  // Average") left the old logic's primaryRaceKey silently defaulting to
-  // 'black' via its `?? 'black'` fallback, so Top Equity Gaps kept showing
-  // full, confident-looking Black-vs-NE-State-Average rate ratios while the
-  // panel's own "Source:" line showed the literal placeholder
-  // "[Target Population]" -- a direct, user-visible contradiction between
-  // "no population selected" and "here is a specific population's gap data"
-  // (confirmed live on neequityatlas.com/grant-builder, statewide mode).
-  // getDomainStats()/getZctaGaps()/getCountyGaps() already return [] on a
-  // null comparisonRaceKey (see below); extended to do the same here so an
-  // empty selection honestly produces no gaps instead of an undisclosed one.
   primaryRaceKey: string | null;
-  // null means no valid, distinct comparison race exists for this selection
-  // -- found live: when the user's only selected race IS the reference
-  // group itself ("Nebraska State Average", key 'ne_state_avg'), the old
-  // logic's only fallback value was ALSO 'ne_state_avg', so primaryRaceKey
-  // and comparisonRaceKey ended up identical. getDomainStats()/getZctaGaps()
-  // then computed target === comparison for every indicator, producing a
-  // fake 1.00x "gap" on Poverty/Unemployment/Homeownership simultaneously
-  // (confirmed live on neequityatlas.com/grant-builder) -- not a real
-  // zero-disparity result, just the reference group compared to itself.
-  // getDomainStats()/getZctaGaps() both return [] when this is null, so
-  // generateNarrative()'s existing insufficient_data path (topGaps.length
-  // === 0) fires honestly instead of presenting a fabricated-looking gap.
   comparisonRaceKey: string | null;
 } {
-  if (selectedRaces.length === 0) return { primaryRaceKey: null, comparisonRaceKey: null };
-  const primaryRaceKey = RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
-  const secondRaceKey =
-    selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
-  const fallback = primaryRaceKey === 'ne_state_avg' ? null : 'ne_state_avg';
-  const comparisonRaceKey = secondRaceKey !== primaryRaceKey ? secondRaceKey : fallback;
-  return { primaryRaceKey, comparisonRaceKey };
+  return deriveRaceKeys(selectedRaces);
 }
 
 // ============= Legislative context by program =================================
@@ -600,65 +562,76 @@ const PROGRAM_NARRATIVE_TEMPLATES: Record<ProgramKey, string> = {
 // ============= GB-15: Program-type narrative templates =======================
 
 const PROGRAM_TYPE_TEMPLATES: Record<string, string> = {
-  'HUD CDBG': `SECTION A — COMMUNITY NEED & LMI DOCUMENTATION
-{orgName} serves {serviceArea}, where {lmiPct} of residents qualify as low-to-moderate income per HUD CHAS data. This LMI concentration meets CDBG National Objective requirements. The Nebraska Equity Atlas documents a {strengthAdjective} disparity: {primaryRace} residents face a homeownership gap of {homeownershipGapPts} and a {strengthAdjective} housing cost burden compared to the Nebraska state average. Mission: {orgMission}.
+  'HUD CDBG': `NARRATIVE PART A — COMMUNITY NEED & LMI DOCUMENTATION
+{orgName} serves {serviceArea}, where {lmiPct} of residents qualify as low-to-moderate income per HUD CHAS data. This LMI concentration meets CDBG National Objective requirements. The Nebraska Equity Atlas documents a {strengthAdjective} disparity. {homeownershipClause} Mission: {orgMission}.
 
-SECTION B — COMMUNITY DEVELOPMENT NEED
+NARRATIVE PART B — COMMUNITY DEVELOPMENT NEED
 Target population: {targetPopulation}. Key documented needs include affordable housing, neighborhood revitalization, and public services for LMI households in {serviceArea}.
 
-SECTION C — PROJECT DESCRIPTION & SCOPE
+NARRATIVE PART C — PROJECT DESCRIPTION & SCOPE
 {orgName} proposes to deploy CDBG funds through the following activities: {currentPrograms}. These activities directly benefit LMI persons and households in {serviceArea}, consistent with CDBG National Objectives and the HUD Consolidated Plan.
 
-SECTION D — IMPACT METRICS
+NARRATIVE PART D — IMPACT METRICS
 Projected outputs: number of LMI households served, housing units improved or created, public facilities upgraded. Performance tracked using HUD required reporting metrics aligned with CDBG consolidated plan goals.`,
 
-  'DOL WIOA': `SECTION A — WORKFORCE NEED DOCUMENTATION
+  'DOL WIOA': `NARRATIVE PART A — WORKFORCE NEED DOCUMENTATION
 Nebraska Equity Atlas data documents {primaryRace} unemployment at a {strengthAdjective} rate compared to the Nebraska state average, with a documented annual wage gap. In {serviceArea}, {targetPopulation} face {strengthAdjective} barriers to employment and career advancement that WIOA funds are designed to address. LMI context: {lmiPct}.
 
-SECTION B — TRAINING & SERVICES PLAN
+NARRATIVE PART B — TRAINING & SERVICES PLAN
 {orgName} (mission: {orgMission}) will deploy WIOA funds to provide career readiness training, occupational skills training, supportive services, and job placement assistance for {targetPopulation}. Current programs: {currentPrograms}.
 
-SECTION C — EMPLOYER PARTNERSHIPS
+NARRATIVE PART C — EMPLOYER PARTNERSHIPS
 {orgName} has established relationships with regional employers to place program graduates. Sector focus includes healthcare, construction, technology, and manufacturing — industries with documented workforce demand in {serviceArea}.
 
-SECTION D — PERFORMANCE TARGETS
+NARRATIVE PART D — PERFORMANCE TARGETS
 Outcomes aligned with WIOA common performance measures: entered employment rate, employment retention (2nd quarter), median earnings, credential attainment, and measurable skills gains for {targetPopulation}.`,
 
-  'USDA RCDI': `SECTION A — RURAL CAPACITY NEED
+  'USDA RCDI': `NARRATIVE PART A — RURAL CAPACITY NEED
 {serviceArea} faces capacity gaps limiting economic and community development. The Nebraska Equity Atlas documents {strengthAdjective} inequities in income, employment, and housing disproportionately affecting {primaryRace} residents and {targetPopulation}. LMI context: {lmiPct}.
 
-SECTION B — ORGANIZATIONAL CAPACITY
+NARRATIVE PART B — ORGANIZATIONAL CAPACITY
 {orgName} (mission: {orgMission}) is positioned to serve as a technical assistance intermediary for community-based organizations and local governments in {serviceArea}. Current programs: {currentPrograms}.
 
-SECTION C — PROJECT SCOPE & DELIVERABLES
+NARRATIVE PART C — PROJECT SCOPE & DELIVERABLES
 RCDI funds will support organizational assessments, strategic planning, financial management capacity building, and program development for rural CDFIs and CBOs serving {targetPopulation} in {serviceArea}.
 
-SECTION D — SUSTAINABILITY
+NARRATIVE PART D — SUSTAINABILITY
 Capacity-building activities will strengthen grantees' long-term ability to access federal and private funding, building a sustainable rural development ecosystem in {serviceArea}.`,
 
-  'ARP': `SECTION A — COVID-19 IMPACT DOCUMENTATION
+  'ARP': `NARRATIVE PART A — COVID-19 IMPACT DOCUMENTATION
 The American Rescue Plan targets communities disproportionately impacted by COVID-19. Nebraska Equity Atlas data documents that {primaryRace} residents and {targetPopulation} in {serviceArea} experienced {strengthAdjective} pandemic impacts including job loss, housing instability, and health disparities. LMI context: {lmiPct}.
 
-SECTION B — RECOVERY METRICS & EQUITY FOCUS
+NARRATIVE PART B — RECOVERY METRICS & EQUITY FOCUS
 {orgName} (mission: {orgMission}) will deploy ARP funds to address documented recovery gaps through: {currentPrograms}. Focus: economic recovery for {primaryRace} and low-income households in {serviceArea}.
 
-SECTION C — USE OF FUNDS
+NARRATIVE PART C — USE OF FUNDS
 ARP-eligible expenditure categories: public health, negative economic impacts, services to disproportionately impacted communities, premium pay, and infrastructure. All activities target {targetPopulation} in {serviceArea}.
 
-SECTION D — REPORTING & ACCOUNTABILITY
+NARRATIVE PART D — REPORTING & ACCOUNTABILITY
 Performance tracked using Treasury ARP reporting requirements: households assisted, jobs created or retained, amounts obligated by expenditure category, and equity outcomes disaggregated by race and income.`,
 
-  'Title I': `SECTION A — STUDENT DEMOGRAPHICS & ACHIEVEMENT GAP
+  'Title I': `NARRATIVE PART A — STUDENT DEMOGRAPHICS & ACHIEVEMENT GAP
 Nebraska Equity Atlas education data documents a {strengthAdjective} graduation rate gap and academic achievement disparities for {primaryRace} students compared to the Nebraska state average. In {serviceArea}, {targetPopulation} include Title I-eligible students facing documented barriers to educational equity. LMI context: {lmiPct}.
 
-SECTION B — EVIDENCE-BASED PROGRAM INTERVENTIONS
+NARRATIVE PART B — EVIDENCE-BASED PROGRAM INTERVENTIONS
 {orgName} (mission: {orgMission}) will implement Title I-funded evidence-based interventions: {currentPrograms}. These programs target the documented achievement gap using strategies with proven efficacy for high-need student populations.
 
-SECTION C — SCHOOL IMPROVEMENT STRATEGY
+NARRATIVE PART C — SCHOOL IMPROVEMENT STRATEGY
 Activities include extended learning time, early literacy intervention, family engagement, educator professional development, and wraparound student support services for {targetPopulation} in {serviceArea}.
 
-SECTION D — PERFORMANCE TARGETS
+NARRATIVE PART D — PERFORMANCE TARGETS
 Goals aligned with ESSA accountability requirements: proficiency rates in reading and mathematics, chronic absenteeism reduction, graduation rate improvement, and growth scores for historically underserved student subgroups including {primaryRace} students.`,
+};
+
+// The subject area each program type's narrative template makes claims about (housing cost burden for CDBG, graduation for Title I, ...).
+// The strength words ("severe", "substantial") and the key figure cited come only from gaps in these domains, so a template never
+// asserts a housing disparity on the strength of an education gap. null = no single subject (ARP, any ticked domain).
+const PROGRAM_TYPE_SUBJECT_DOMAINS: Record<string, readonly string[] | null> = {
+  'HUD CDBG': ['housing_infrastructure', 'economics'],
+  'DOL WIOA': ['workforce_development', 'economics'],
+  'USDA RCDI': ['economics', 'housing_infrastructure', 'workforce_development'],
+  ARP: null,
+  'Title I': ['education'],
 };
 
 // ============= All 13 canonical domains ======================================
@@ -696,11 +669,20 @@ type DomainKey = (typeof ALL_DOMAINS)[number];
 // ALL_DOMAINS keeps the two display merges (housing_infrastructure, civic_engagement); domainLabel() resolves both.
 const DOMAIN_LABELS = Object.fromEntries(ALL_DOMAINS.map((d) => [d, domainLabel(d)])) as Record<DomainKey, string>;
 
-// All 5 selectable geography types
+// Export Format checkbox labels: the visible text and the checkbox's accessible name are this one string
+const EXPORT_FORMAT_LABELS = {
+  docx: 'Word Document (.docx)',
+  xlsx: 'Excel Data Table (.xlsx)',
+  pdf: 'Print View (browser Print to PDF)',
+  geojson: 'GeoJSON (mapping)',
+} as const;
+
+// All selectable geography types
 const GEO_MODES = [
   { key: 'zip', label: 'ZIP / ZCTA' },
   { key: 'city', label: 'City or Place' },
   { key: 'county', label: 'County' },
+  { key: 'tract', label: 'Census Tract' },
   { key: 'statewide', label: 'Statewide (Nebraska)' },
   { key: 'qct', label: 'QCT Area' },
 ] as const;
@@ -709,18 +691,8 @@ type GeoMode = (typeof GEO_MODES)[number]['key'];
 
 // ============= Race group key mapping (display label → data key) ==============
 
-const RACE_GROUP_KEY_MAP: Partial<Record<RaceGroup, string>> = {
-  'Nebraska State Average': 'ne_state_avg',
-  White: 'white',
-  'Black/African American': 'black',
-  'Hispanic/Latino': 'hispanic',
-  Asian: 'asian',
-  'American Indian/Alaska Native': 'aian',
-  'Native Hawaiian/Pacific Islander': 'nhpi',
-  Multiracial: 'multiracial',
-  'People of Color': 'people_of_color',
-  Other: 'other',
-};
+const RACE_GROUP_KEY_MAP: Partial<Record<RaceGroup, string>> = RACE_LABEL_TO_KEY;
+
 
 // ============= Module-level data caches =======================================
 
@@ -745,13 +717,113 @@ const ZCTA_SHARD_ID_ALIASES: Record<string, string> = {
   acs5_c27001_uninsured_pct: 'health_insurance.pct_uninsured_zcta',
 };
 
+// ============= Geo shards: one loader for every geography level ================
+//
+// public/data/geo_shards/<level>/<id>.json holds every published indicator of one geography (state, county, place, zcta, tract;
+// format and decoder in lib/geo-shard.ts). Section A's ZIP lookups, Top Equity Gaps at every level, and the Nebraska State
+// Average (the state shard's all-races row) all read the same decoded rows through this one cached fetch.
+
+type ShardLevel = 'state' | 'county' | 'place' | 'zcta' | 'tract';
+const _shardCache = new Map<string, Promise<DecodedRow[]>>();
+
+function fetchShardRows(level: ShardLevel, id: string): Promise<DecodedRow[]> {
+  const key = `${level}:${id}`;
+  let pending = _shardCache.get(key);
+  if (!pending) {
+    pending = (async () => {
+      try {
+        const res = await fetchData(shardUrl(level, id), { signal: AbortSignal.timeout(20000) });
+        if (!res.ok) return [] as DecodedRow[];
+        return decodeShard((await res.json()) as GeoShard);
+      } catch {
+        return [] as DecodedRow[];
+      }
+    })();
+    _shardCache.set(key, pending);
+    // an empty result (404 or a network failure) is not cached: the next Build retries it
+    void pending.then((rows) => {
+      if (rows.length === 0) _shardCache.delete(key);
+    });
+  }
+  return pending;
+}
+
+let _registryPromise: Promise<Registry | null> | null = null;
+/** the indicator registry (labels, sources, vintages, race basis, direction, comparability); null when it cannot be loaded */
+function loadRegistryOnce(): Promise<Registry | null> {
+  if (!_registryPromise) {
+    _registryPromise = loadIndicatorRegistry().catch(() => {
+      _registryPromise = null;
+      return null;
+    });
+  }
+  return _registryPromise;
+}
+
+interface LocalGeo {
+  level: ShardLevel;
+  id: string;
+  scope: GapScope;
+}
+
+/** Gaps for one geography straight from its shard (ranked later by rankedUniqueGaps). When the registry or the shard cannot be loaded the reason is pushed to `issues`. */
+async function getShardGaps(
+  geo: LocalGeo,
+  domains: string[],
+  primaryRaceKey: string | null,
+  comparisonRaceKey: string | null,
+  issues?: string[],
+): Promise<EquityGapItem[]> {
+  if (primaryRaceKey == null || comparisonRaceKey == null) return [];
+  const registry = await loadRegistryOnce();
+  if (!registry) {
+    issues?.push('the indicator registry could not be loaded');
+    return [];
+  }
+  const [rows, stateRows] = await Promise.all([
+    fetchShardRows(geo.level, geo.id),
+    geo.level === 'state' ? Promise.resolve([] as DecodedRow[]) : fetchShardRows('state', '31'),
+  ]);
+  if (rows.length === 0) issues?.push(`no ${geo.scope === 'statewide' ? 'statewide' : geo.scope} figures file could be loaded`);
+  else if (geo.level !== 'state' && stateRows.length === 0) issues?.push('the Nebraska State Average file could not be loaded');
+  return buildShardGaps({
+    rows,
+    referenceRows: stateRows,
+    domains,
+    domainOf: normalizeDataDomain,
+    primaryRaceKey,
+    comparisonRaceKey,
+    registry,
+    scope: geo.scope,
+  });
+}
+
+/** Statewide figures: the state shard first (registry labels, newest vintages), then the legacy statewide sources for what the shard lacks. */
+async function getStatewideGaps(
+  homeStats: HomeStats | undefined,
+  data: IndicatorRow[],
+  domains: string[],
+  primaryRaceKey: string | null,
+  comparisonRaceKey: string | null,
+  issues?: string[],
+): Promise<EquityGapItem[]> {
+  const fromShard = await getShardGaps({ level: 'state', id: '31', scope: 'statewide' }, domains, primaryRaceKey, comparisonRaceKey, issues);
+  const fromHomeStats = homeStats ? getDomainStats(homeStats, domains, primaryRaceKey, comparisonRaceKey) : [];
+  const fromCanonical = getCanonicalDomainStats(data, domains, primaryRaceKey, comparisonRaceKey);
+  const fromJustice = getJusticeGaps(await fetchJusticeData(), domains, primaryRaceKey, comparisonRaceKey);
+  return [...fromShard, ...fromHomeStats, ...fromCanonical, ...fromJustice];
+}
+
+/** Local figures, plus statewide ones only for the domains where the geography has none (so a mix is never hidden: see geoScopeNotice). */
+function withStatewideFallback(local: EquityGapItem[], statewide: EquityGapItem[]): EquityGapItem[] {
+  return fillMissingDomains(local, statewide, normalizeDataDomain);
+}
+
 async function fetchAllRace(zip: string): Promise<AllRaceZctaRow[]> {
   const cached = _allRaceByZip.get(zip);
   if (cached) return cached;
   try {
-    const res = await fetchData(shardUrl('zcta', zip), { signal: AbortSignal.timeout(10000) });
-    if (!res.ok) return [];
-    const decoded = decodeShard((await res.json()) as GeoShard);
+    const decoded = await fetchShardRows('zcta', zip);
     const rows: AllRaceZctaRow[] = [];
     for (const r of decoded) {
       // the one number a page may show: null for a suppressed cell (any reason), a 0 share with a wide margin, or CV > 0.40
@@ -936,6 +1008,8 @@ function inferZctaUnit(indicatorId: string): string {
   return 'percent_0_100'; // poverty_rate, unemployment_rate, homeownership_rate, bachelors_or_higher
 }
 
+// Retained (exported, covered by __tests__/grant-builder-guards.test.ts) as the legacy single-file ZIP calculation; handleBuild() now
+// builds ZIP gaps with getShardGaps() (registry-driven, every domain, State Average from the state shard).
 export function getZctaGaps(
   rows: AllRaceZctaRow[],
   zip: string,
@@ -1205,9 +1279,6 @@ const COUNTY_CITY_SAFE_INDICATORS: {
   domain: string;
   unit: 'usd' | 'percent_0_100' | 'percent_0_100_fraction';
 }[] = [
-  { id: 'acs5_2022.median_household_income', file: 'geo_indicators_county_allrace.json', label: 'Median Household Income', domain: 'economics', unit: 'usd' },
-  { id: 'acs5_2022.poverty_rate', file: 'geo_indicators_county_allrace.json', label: 'Poverty Rate', domain: 'economics', unit: 'percent_0_100' },
-  { id: 'acs5_2022.homeownership_rate', file: 'geo_indicators_county_allrace.json', label: 'Homeownership Rate', domain: 'housing', unit: 'percent_0_100' },
   { id: 'algebra1_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra I Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'algebra2_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Algebra II Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'ap_enrollment', file: 'geo_indicators_county_allrace.json', label: 'AP Enrollment', domain: 'education', unit: 'percent_0_100' },
@@ -1216,39 +1287,29 @@ const COUNTY_CITY_SAFE_INDICATORS: {
   { id: 'chemistry_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Chemistry Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'computer_science_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Computer Science Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'dual_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Dual Enrollment', domain: 'education', unit: 'percent_0_100' },
-  { id: 'expulsion_no_ed', file: 'geo_indicators_county_allrace.json', label: 'Expulsion No Ed', domain: 'education', unit: 'percent_0_100' },
   { id: 'expulsion_rate', file: 'geo_indicators_county_allrace.json', label: 'Expulsion Rate', domain: 'education', unit: 'percent_0_100' },
   { id: 'geometry_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Geometry Enrollment', domain: 'education', unit: 'percent_0_100' },
-  { id: 'gifted_talented', file: 'geo_indicators_county_allrace.json', label: 'Gifted Talented', domain: 'education', unit: 'percent_0_100' },
   { id: 'grade_retention', file: 'geo_indicators_county_allrace.json', label: 'Grade Retention', domain: 'education', unit: 'percent_0_100' },
   { id: 'iss_suspension', file: 'geo_indicators_county_allrace.json', label: 'In-School Suspension', domain: 'education', unit: 'percent_0_100' },
   { id: 'law_referral', file: 'geo_indicators_county_allrace.json', label: 'Law Referral', domain: 'education', unit: 'percent_0_100' },
-  { id: 'occupational_representation', file: 'geo_indicators_county_allrace.json', label: 'Occupational Representation', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'oos_suspension_1', file: 'geo_indicators_county_allrace.json', label: 'Out-of-School Suspension (Single)', domain: 'education', unit: 'percent_0_100' },
   { id: 'oos_suspension_multiple', file: 'geo_indicators_county_allrace.json', label: 'Out-of-School Suspension (Multiple)', domain: 'education', unit: 'percent_0_100' },
-  { id: 'per_capita_income', file: 'geo_indicators_county_allrace.json', label: 'Per Capita Income', domain: 'economics', unit: 'usd' },
   { id: 'physics_enrollment', file: 'geo_indicators_county_allrace.json', label: 'Physics Enrollment', domain: 'education', unit: 'percent_0_100' },
   { id: 'restraint_seclusion', file: 'geo_indicators_county_allrace.json', label: 'Restraint Seclusion', domain: 'education', unit: 'percent_0_100_fraction' },
   { id: 'sat_act', file: 'geo_indicators_county_allrace.json', label: 'SAT/ACT', domain: 'education', unit: 'percent_0_100' },
   { id: 'school_arrest', file: 'geo_indicators_county_allrace.json', label: 'School Arrest', domain: 'education', unit: 'percent_0_100' },
-  { id: 'specialed_oos_suspension', file: 'geo_indicators_county_allrace.json', label: 'Special Ed Out-of-School Suspension', domain: 'education', unit: 'percent_0_100' },
-  { id: 'specialed_removal_events', file: 'geo_indicators_county_allrace.json', label: 'Special Ed Removal Events', domain: 'education', unit: 'percent_0_100' },
-  { id: 'unemployment_rate', file: 'geo_indicators_county_allrace.json', label: 'Unemployment Rate', domain: 'economics', unit: 'percent_0_100_fraction' },
-  { id: 'DEM003', file: 'geo_indicators_demographics_canonical.json', label: 'Median Age', domain: 'demographics', unit: 'percent_0_100' },
-  { id: 'nea_commmute_time_20221117', file: 'geo_indicators_economics_commute_disability.json', label: 'Commute Time', domain: 'economics', unit: 'percent_0_100' },
+  // specialed_oos_suspension retired: the registry superseded it by education.specialed_oss_suspension, and the legacy county file no longer carries the old id.
+  // The keeper lives only in geo_indicators_education_r1_allrace.json (raceth codes, no geo shard), so it is not wired here yet: see the Release 1 gate note.
   { id: 'nea_economics_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'nea_economics_neighborhood_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Neighborhood Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'nea_economics_school_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'School Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'qwi_monthly_earnings_2024', file: 'geo_indicators_economics__income_allrace.json', label: 'Monthly Earnings by Race (QWI)', domain: 'economics', unit: 'usd' },
-  { id: 'nea_wages_15hr_20221122', file: 'geo_indicators_economics__wages_$15_hr.json', label: 'Wages: $15/hr', domain: 'workforce', unit: 'usd' },
   { id: 'nea_air_pollution_20230309', file: 'geo_indicators_environmental_health.json', label: 'Air Pollution', domain: 'environmental_health', unit: 'percent_0_100' },
   { id: 'nea_tree_canopy_20250730', file: 'geo_indicators_environmental_health.json', label: 'Urban Tree Canopy', domain: 'environmental_health', unit: 'percent_0_100_fraction' },
   { id: 'uninsured_rate', file: 'geo_indicators_health_chronic_allrace.json', label: 'Uninsured Rate (Chronic Disease Survey)', domain: 'health', unit: 'percent_0_100_fraction' },
   // health.uninsured_rate (geo_indicators_health_insurance_allrace.json) retired: superseded by the registry's acs5_c27001_uninsured_* ids
-  { id: 'SS001', file: 'geo_indicators_social_services_allrace.json', label: 'Poverty Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
   { id: 'SS002', file: 'geo_indicators_social_services_allrace.json', label: 'Child Poverty Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
   { id: 'SS003', file: 'geo_indicators_social_services_allrace.json', label: 'SNAP Participation Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
-  { id: 'SS005', file: 'geo_indicators_social_services_allrace.json', label: 'Housing Instability (Renter Share)', domain: 'social_services', unit: 'percent_0_100_fraction' },
   { id: 'SS006', file: 'geo_indicators_social_services_allrace.json', label: 'Disability Rate', domain: 'social_services', unit: 'percent_0_100_fraction' },
   { id: 'WF004', file: 'geo_indicators_workforce_allrace.json', label: 'Median Earnings (Full-Time Workers)', domain: 'workforce', unit: 'usd' },
   // Dropped after live verification (a standalone script computing real
@@ -1664,6 +1725,7 @@ interface JusticeSourceRow {
 const JUSTICE_SOURCE_FILES = [
   'geo_indicators_criminal_justice_allrace.json',
   'geo_indicators_social_justice.json',
+  'geo_indicators_social_justice_r1_allrace.json',
 ] as const;
 
 const JUSTICE_SAFE_INDICATORS: {
@@ -1675,10 +1737,11 @@ const JUSTICE_SAFE_INDICATORS: {
 }[] = [
   { id: 'criminal_justice.prison_rate_per100k_race', file: 'geo_indicators_criminal_justice_allrace.json', label: 'Prison Incarceration Rate', unit: 'per_100k', source: 'BJS' },
   { id: 'criminal_justice.jail_rate_per100k_race', file: 'geo_indicators_criminal_justice_allrace.json', label: 'Jail Incarceration Rate', unit: 'per_100k', source: 'Vera Institute' },
-  { id: 'justice.search_rate', file: 'geo_indicators_criminal_justice_allrace.json', label: 'Traffic Stop Search Rate', unit: 'percent_0_100', source: 'Stanford Open Policing Project' },
   { id: 'nea_sj_parole_revocation_rate', file: 'geo_indicators_social_justice.json', label: 'Adult Parole Revocation Rate (per 100 Clients)', unit: 'per_100', source: 'NE DCS' },
   { id: 'nea_sj_jj_recidivism_rate', file: 'geo_indicators_social_justice.json', label: 'Juvenile Recidivism Rate', unit: 'percent_0_100', source: 'NE JJ' },
   { id: 'nea_sj_jj_probation_revoked_per100', file: 'geo_indicators_social_justice.json', label: 'Juvenile Probation Revocation Rate (per 100 Placed)', unit: 'per_100', source: 'NE JJ' },
+  // 'justice.search_rate' is superseded by 'search_rate' in the registry (the keeper's rows live in the r1 file, state level)
+  { id: 'search_rate', file: 'geo_indicators_social_justice_r1_allrace.json', label: 'Traffic Stop Search Rate', unit: 'percent_0_100', source: 'Stanford Open Policing Project' },
 ];
 
 interface JusticeNormalizedRow {
@@ -1795,6 +1858,102 @@ function getJusticeGaps(
   return results;
 }
 
+/** every indicator id the legacy hand-wired sources read (tested against the registry: none may be superseded or not comparable across races) */
+export function legacyIndicatorIds(): string[] {
+  return [
+    ...Object.keys(CANONICAL_SAFE_INDICATORS),
+    ...COUNTY_CITY_SAFE_INDICATORS.map((i) => i.id),
+    ...JUSTICE_SAFE_INDICATORS.map((i) => i.id),
+    'DEM005',
+  ];
+}
+
+// ============= Shared presentation helpers ====================================
+
+/** reader wording of a gap's geography scope (a statewide figure inside a ZIP view must say so) */
+const SCOPE_LABEL: Record<GapScope, string> = {
+  tract: 'Census tract',
+  zip: 'ZIP code',
+  city: 'City',
+  county: 'County',
+  statewide: 'Nebraska (statewide)',
+};
+
+/** "Omaha, NE (ZIP 68104)", "Douglas County, NE", "ZIP 68104", or "Nebraska" */
+function locationLabel(city: string, zip: string): string {
+  if (city && zip && city !== zip && city !== `ZIP ${zip}`) return `${city} (ZIP ${zip})`;
+  if (zip) return `ZIP ${zip}`;
+  return city || 'Nebraska';
+}
+
+/** target and reference group names of the last Build, for every sentence that explains a ratio */
+function roleLabels(races: readonly string[]): { target: string; reference: string } {
+  const { primaryRaceKey, comparisonRaceKey } = deriveRaceKeys(races);
+  return {
+    target: primaryRaceKey ? (RACE_KEY_TO_LABEL[primaryRaceKey] ?? primaryRaceKey) : 'Target group',
+    reference: comparisonRaceKey ? (RACE_KEY_TO_LABEL[comparisonRaceKey] ?? comparisonRaceKey) : 'Reference group',
+  };
+}
+
+export interface SectionAFigure {
+  label: string;
+  value: string;
+  flag?: 'red' | 'gold';
+  vintage: string;
+  source: string;
+  raceBasis: string;
+}
+
+/**
+ * The figures of Section A (service-area demographics), one list for the page and the Word document so the two always agree
+ * (the Word file used to read only zctaStats, which the server never fills, and so printed none of them). Every figure carries the
+ * year it came from, its source and its race basis.
+ */
+export function getSectionAFigures(args: {
+  stats: ZctaStats | undefined;
+  rows: AllRaceZctaRow[];
+  selectedRaces: readonly string[];
+  registry: Registry | null;
+}): SectionAFigure[] {
+  const { stats, rows, selectedRaces, registry } = args;
+  const targetKey = deriveRaceKeys(selectedRaces).primaryRaceKey ?? 'ne_state_avg';
+  const targetLabel = targetKey === 'ne_state_avg' ? 'NE State Avg' : (RACE_KEY_TO_LABEL[targetKey] ?? targetKey);
+  const out: SectionAFigure[] = [];
+  const cite = (id: string, row: AllRaceZctaRow | undefined, label: string) => {
+    const c = citationFor(
+      {
+        indicator_id: id, registry_id: row?.registry_id, label, domain: '', black: 0, white: 0, rate_ratio: 1, unit: '',
+        vintage: row ? `ACS ${row.year - 4}–${row.year}` : undefined,
+      },
+      registry,
+    );
+    return { vintage: c.vintage, source: c.source, raceBasis: c.raceBasis };
+  };
+  const find = (id: string, raceKey: string) => findLatestByYear(rows, (r) => r.indicator_id === id && r.race_group === raceKey && r.value != null);
+  const add = (id: string, label: string, raceKey: string, fromStats: number | null | undefined, fmt: (v: number) => string, flagOf?: (v: number) => 'red' | 'gold' | undefined) => {
+    const row = find(id, raceKey);
+    const v = fromStats ?? row?.value ?? null;
+    if (v == null) return;
+    out.push({ label, value: fmt(v), flag: flagOf?.(v), ...cite(id, fromStats != null ? undefined : row, label) });
+  };
+  const usd = (v: number) => `$${Math.round(v).toLocaleString()}`;
+  const pct = (v: number) => `${v.toFixed(1)}%`;
+  const povFlag = (v: number) => (v > 20 ? 'red' : v > 15 ? 'gold' : undefined);
+  add('acs_median_household_income', `Median Household Income (${targetLabel})`, targetKey, stats?.mhi?.[targetKey], usd);
+  if (stats?.mhi?.ne_state_avg != null && targetKey !== 'ne_state_avg') {
+    add('acs_median_household_income', 'Median Household Income (NE State Avg)', 'ne_state_avg', stats.mhi.ne_state_avg, usd);
+  }
+  add('acs_poverty_rate', `Poverty Rate (${targetLabel})`, targetKey, stats?.poverty?.[targetKey], pct, povFlag);
+  add('acs_homeownership_rate', `Homeownership Rate (${targetLabel})`, targetKey, stats?.homeownership?.[targetKey], pct);
+  add('acs_bachelors_or_higher', `Bachelor's Degree+ (${targetLabel})`, targetKey, stats?.bachelors?.[targetKey], pct);
+  for (const race of selectedRaces) {
+    const key = RACE_LABEL_TO_KEY[race];
+    if (!key || key === targetKey || key === 'ne_state_avg') continue;
+    add('acs_poverty_rate', `Poverty Rate (${race})`, key, null, pct, povFlag);
+  }
+  return out;
+}
+
 // ============= Component props ================================================
 
 interface GrantBuilderClientProps {
@@ -1846,6 +2005,10 @@ export default function GrantBuilderClient({
   const [lmiPct, setLmiPct] = useState<number | null>(null);
   const [lmiManual, setLmiManual] = useState(''); // GB-06: manual LMI% from HUD CHAS
   const [topGaps, setTopGaps] = useState<EquityGapItem[]>([]);
+  // every unique gap, ranked (topGaps is its first MAX_TOP_GAPS): the narrative picks its key figure from all of them
+  const [narrativeGaps, setNarrativeGaps] = useState<EquityGapItem[]>([]);
+  // set when a local figures file or the registry could not be loaded: the page must say so rather than call it "no data"
+  const [loadNotice, setLoadNotice] = useState<string | null>(null);
   // Snapshot of selectedRaces as of the last successful Build -- see
   // handleBuild()'s comment for why this exists separately from the live
   // selectedRaces state.
@@ -1862,6 +2025,17 @@ export default function GrantBuilderClient({
   const [allRaceRows, setAllRaceRows] = useState<AllRaceZctaRow[]>([]);
   const [zctaEquityScore, setZctaEquityScore] = useState<number | null>(null);
   const [hp2030Matches, setHp2030Matches] = useState<Hp2030Match[]>([]);
+  // indicator registry: sources, vintages and race basis printed next to every figure (null until loaded; citations then say so)
+  const [registry, setRegistry] = useState<Registry | null>(null);
+  useEffect(() => {
+    let live = true;
+    void loadRegistryOnce().then((r) => {
+      if (live) setRegistry(r);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const NARRATIVE_VERIFY_NOTICE =
     '⚠ Auto-generated from Nebraska Equity Atlas data. Every statistical claim and the rate ratio cited above must be independently verified against source data before this language is submitted in any funding application.';
@@ -1869,30 +2043,28 @@ export default function GrantBuilderClient({
   function generateNarrative(): string {
     const effectiveServiceArea =
       orgServiceArea || resolvedCity || (resolvedZip ? `ZIP ${resolvedZip}` : '');
-    // Reads builtRaces (the snapshot taken when topGaps was last computed),
-    // not the live selectedRaces -- see handleBuild()'s comment. Confirmed
-    // live: toggling Target Population checkboxes after Build, without
-    // clicking Build again, used to relabel the still-displayed rate-ratio
-    // numbers as describing a population they were never computed from (a
-    // narrative asserting "Asian residents face a severe disparity" while
-    // topGaps still held Black-vs-White numbers from the last real Build).
-    const primaryRaceLabel =
-      builtRaces.length > 0
-        ? builtRaces[0]
-        : 'the target population';
+    // Roles come from builtRaces (the snapshot taken when topGaps was last computed), never the live selectedRaces. Confirmed live:
+    // toggling Target Population checkboxes after Build, without clicking Build again, used to relabel the still-displayed
+    // rate ratios as describing a population they were never computed from. The Nebraska State Average is always the
+    // reference group (deriveRaceKeys), so the target is never "Nebraska State Average" when a specific group was ticked.
+    const { primaryRaceKey: builtPrimaryKey, comparisonRaceKey: builtReferenceKey } = deriveRaceKeys(builtRaces);
+    const primaryRaceLabel = builtPrimaryKey ? (RACE_KEY_TO_LABEL[builtPrimaryKey] ?? 'the target population') : 'the target population';
+    const referenceRaceLabel = builtReferenceKey ? (RACE_KEY_TO_LABEL[builtReferenceKey] ?? 'the reference group') : 'the reference group';
 
-    // Magnitude/confidence gate (root fix for the self-contradiction bug):
-    // pick the gap with the largest actual rate-ratio magnitude, not just
-    // topGaps[0], and classify strength from it. When no reliable gap data
-    // exists for this location/program at all, return an explicit notice
-    // instead of running a template that would otherwise assert a specific
-    // disparity the tool's own Section C already says it didn't find.
-    const strongestGap = strongestRateRatio(topGaps);
-    const tier = classifyStrength(strongestGap?.rate_ratio ?? null, topGaps.length > 0);
+    // Magnitude/confidence gate: the strength of the language comes from the largest ratio among the gaps where the target
+    // group actually fares worse (a ratio where it fares better is not a disparity), never from a gap where it fares better.
+    // When there is no such gap, return an explicit notice instead of running a template that would assert a disparity
+    // the tool's own Section C does not show.
+    const subjectDomains = programType ? (PROGRAM_TYPE_SUBJECT_DOMAINS[programType] ?? null) : null;
+    const strongestGap = strongestWorseOffGap(
+      narrativeGaps,
+      subjectDomains ? (g) => subjectDomains.includes(normalizeDataDomain(g.domain)) : undefined,
+    );
+    const tier = classifyStrength(strongestGap?.rate_ratio ?? null, strongestGap != null);
     if (tier === 'insufficient_data') {
       return (
         `[INSUFFICIENT DATA FOR THIS SELECTION — DO NOT CITE A SPECIFIC DISPARITY] ` +
-        `The Nebraska Equity Atlas does not currently have a reliable computed equity gap for ` +
+        `The Nebraska Equity Atlas does not currently have a reliable computed equity gap, where ${primaryRaceLabel} fares worse than ${referenceRaceLabel}, for ` +
         `${effectiveServiceArea || '[Service Area]'} under the selected program and race group. ` +
         `${orgName || '[Organization Name]'} should document local need using additional sources ` +
         `(e.g., HUD CHAS, County Health Rankings, direct community data collection, or a broader ` +
@@ -1909,46 +2081,38 @@ export default function GrantBuilderClient({
     // always defined and always won the old `??` order.
     const template = ptTemplate ?? PROGRAM_NARRATIVE_TEMPLATES[program] ?? 'No narrative template available for this program.';
     const stats = resolvedZip ? zctaStats[resolvedZip] : undefined;
-    const primaryRaceKey = RACE_GROUP_KEY_MAP[primaryRaceLabel as RaceGroup] ?? 'ne_state_avg';
-    const _secondRaceKey = selectedRaces.length > 1 ? (RACE_GROUP_KEY_MAP[selectedRaces[1] as RaceGroup] ?? 'ne_state_avg') : 'ne_state_avg';
-    const compKey = _secondRaceKey !== primaryRaceKey ? _secondRaceKey : 'ne_state_avg';
+    const primaryRaceKey = builtPrimaryKey ?? 'ne_state_avg';
+    const compKey = builtReferenceKey ?? 'ne_state_avg';
     const povertyRatio =
       stats?.poverty?.[primaryRaceKey] != null &&
       stats?.poverty?.[compKey] != null &&
       (stats.poverty[compKey] ?? 0) > 0
         ? ((stats.poverty[primaryRaceKey] ?? 0) / (stats.poverty[compKey] ?? 1)).toFixed(1)
         : null;
-    // Real computed homeownership gap for {homeownershipGapPts} — replaces a
-    // previously-hardcoded, never-computed "30+ percentage points" constant
-    // that the HUD CDBG template asserted for every ZIP regardless of data.
-    const homeownershipPrimary = findLatestByYear(
-      allRaceRows,
-      (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === primaryRaceKey,
-    )?.value;
-    const homeownershipWhite = findLatestByYear(
-      allRaceRows,
-      (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === 'white',
-    )?.value;
-    const homeownershipGapPts =
-      homeownershipPrimary != null && homeownershipWhite != null
-        ? `${Math.abs(homeownershipWhite - homeownershipPrimary).toFixed(1)} percentage points`
-        : '(homeownership-gap data not available at this geography — verify before use)';
+    // Real computed homeownership gap for {homeownershipClause} (replaces a hardcoded "30+ percentage points"): the target group
+    // against White residents, in the most recent year both are published, as a sentence with its source, vintage and race basis.
+    const homeownershipClause =
+      homeownershipClauseFromGaps(narrativeGaps, primaryRaceLabel, referenceRaceLabel, registry) ??
+      homeownershipGapFigure(allRaceRows, primaryRaceKey, registry).clause;
+    const evidence = strongestGap
+      ? `\n\nKey figure: ${formatGapLine(strongestGap, null, primaryRaceLabel, referenceRaceLabel, registry)}`
+      : '';
     return (
       template
         .replace(/\{orgName\}/g, orgName || '[Organization Name]')
         .replace(/\{orgMission\}/g, orgMission || '[Mission Statement]')
-        .replace(
-          /\{targetPopulation\}/g,
-          targetPopulation ||
-            (builtRaces.length > 0 ? builtRaces.join(', ') : '[Target Population]'),
-        )
+        .replace(/\{targetPopulation\}/g, targetPopulation || (builtPrimaryKey ? primaryRaceLabel : '[Target Population]'))
         .replace(/\{serviceArea\}/g, effectiveServiceArea || '[Service Area]')
         .replace(/\{currentPrograms\}/g, currentPrograms || '[Current Programs]')
-        .replace(/\{lmiPct\}/g, lmiPct != null ? `${lmiPct.toFixed(1)}%` : '(LMI data unavailable)')
+        .replace(
+          /\{lmiPct\}/g,
+          lmiPct != null ? `${lmiPct.toFixed(1)}% (HUD CHAS, as entered by the applicant)` : '(LMI data unavailable)',
+        )
         .replace(/\{povertyRatio\}/g, povertyRatio ?? '(insufficient data)')
         .replace(/\{primaryRace\}/g, primaryRaceLabel)
         .replace(/\{strengthAdjective\}/g, strengthAdjective)
-        .replace(/\{homeownershipGapPts\}/g, homeownershipGapPts) +
+        .replace(/\{homeownershipClause\}/g, homeownershipClause) +
+      evidence +
       `\n\n${NARRATIVE_VERIFY_NOTICE}`
     );
   }
@@ -2012,6 +2176,25 @@ export default function GrantBuilderClient({
     return undefined;
   }
 
+  // Resolve a typed city/place name ("Omaha", "Omaha, NE", "City of Omaha"; a prefix only when exactly one place starts with it) to the
+  // crosswalk's place entry, whose geography_id ("city_omaha") is also its shard id.
+  function resolvePlace(input: string): { id: string; name: string } | undefined {
+    const hit = resolvePlaceName(
+      geoData.filter((g) => g.geography_type === 'place'),
+      input,
+    );
+    return hit ? { id: hit.geography_id, name: hit.name } : undefined;
+  }
+
+  // Resolve a typed Census tract (11-digit GEOID, or a name fragment that matches exactly one tract) to its shard id.
+  function resolveTract(input: string): { id: string; name: string } | undefined {
+    const hit = resolveTractInput(
+      geoData.filter((g) => g.geography_type === 'tract'),
+      input,
+    );
+    return hit ? { id: hit.geography_id, name: hit.name } : undefined;
+  }
+
   async function handleBuild() {
     const trimmed = location.trim();
 
@@ -2036,6 +2219,8 @@ export default function GrantBuilderClient({
     setQctEligible(null);
     setLmiPct(null);
     setTopGaps([]);
+    setNarrativeGaps([]);
+    setLoadNotice(null);
     setAllRaceRows([]);
     setZctaEquityScore(null);
     setHp2030Matches([]);
@@ -2044,37 +2229,46 @@ export default function GrantBuilderClient({
     // since-changed) selectedRaces state -- see those two call sites.
     setBuiltRaces(selectedRaces);
 
-    // Statewide geography: skip ZIP resolution, use Nebraska-wide homeStats data
-    if (geoMode === 'statewide') {
-      setResolvedZip('');
-      setResolvedCity('Nebraska (Statewide)');
-      const prog = GRANT_PROGRAMS.find((p) => p.key === program);
-      const progDomain = prog?.domain ?? 'economics';
-      const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [progDomain];
-      const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
-      const homeStatsGaps = homeStats ? getDomainStats(homeStats, domainsToQuery, primaryRaceKey, comparisonRaceKey) : [];
-      const canonicalGaps = getCanonicalDomainStats(data, domainsToQuery, primaryRaceKey, comparisonRaceKey);
-      const justiceGaps = getJusticeGaps(await fetchJusticeData(), domainsToQuery, primaryRaceKey, comparisonRaceKey);
-      setTopGaps(sortGapsByMagnitude([...homeStatsGaps, ...canonicalGaps, ...justiceGaps]).slice(0, 8));
+    // Every level builds its Top Equity Gaps the same way: the gaps of that geography's own shard (state, county, place, zcta, tract),
+    // read against the Nebraska State Average from the state shard, plus the legacy hand-wired sources for the domains the shards do
+    // not carry; statewide figures fill in only the domains the geography has no figure for (flagged by geoScopeNotice); the
+    // merged list goes through rankedUniqueGaps() (one entry per indicator, worse-off groups first).
+    const buildProgram = GRANT_PROGRAMS.find((p) => p.key === program);
+    const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [buildProgram?.domain ?? 'economics'];
+    const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
+    const loadIssues: string[] = [];
+    const fetchStatewide = () => getStatewideGaps(homeStats, data, domainsToQuery, primaryRaceKey, comparisonRaceKey, loadIssues);
+    // the page shows the first MAX_TOP_GAPS of the ranked list; the narrative reads all of it
+    const publishGaps = (gaps: EquityGapItem[]) => {
+      const all = rankedUniqueGaps(gaps);
+      setNarrativeGaps(all);
+      setTopGaps(all.slice(0, MAX_TOP_GAPS));
+      setLoadNotice(
+        loadIssues.length > 0
+          ? `Some figures could not be loaded (${[...new Set(loadIssues)].join('; ')}), so statewide figures may stand in for local ones. Try Build again.`
+          : null,
+      );
+    };
+    const finishBuild = (message: string) => {
       setQctEligible(null);
       setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
       setBuilt(true);
       setLoading(false);
-      showToast('Needs statement generated from Nebraska statewide equity data.');
+      showToast(message);
+    };
+
+    // Statewide geography: no location to resolve; the state shard and the legacy statewide sources
+    if (geoMode === 'statewide') {
+      setResolvedZip('');
+      setResolvedCity('Nebraska (Statewide)');
+      publishGaps(await fetchStatewide());
+      finishBuild('Needs statement generated from Nebraska statewide equity data.');
       return;
     }
 
-    // County geography: resolves the typed name to a real, validated county
-    // (geoData's crosswalk entries) instead of accepting any text — a
-    // genuine improvement on its own. Top Equity Gaps combines two sources:
-    // real county-level data (getCountyGaps(), DEM005 only — see that
-    // function's comment for the full history of why DEM001-004 stay out)
-    // plus the existing statewide getDomainStats() fallback for every other
-    // domain, since canonical_extended_allrace.json has no county-level rows
-    // outside 'demographics' (every other domain in that file is state-level
-    // only, geography_id='NE' exclusively, confirmed by counting rows per
-    // domain). County-level real data is listed first so it isn't crowded
-    // out by the statewide fallback before the 8-item slice.
+    // County geography: the typed name is resolved to a real, validated county (geoData's crosswalk entries) instead of
+    // accepting any text. County-level figures come from the county shard (all registry indicators) plus the legacy county
+    // files for the domains the shards do not carry (DEM005 linguistic isolation, environmental health, ...).
     if (geoMode === 'county') {
       const resolvedCounty = resolveCounty(trimmed);
       if (!resolvedCounty) {
@@ -2084,100 +2278,59 @@ export default function GrantBuilderClient({
       }
       setResolvedZip('');
       setResolvedCity(resolvedCounty.name);
-      const progCounty = GRANT_PROGRAMS.find((p) => p.key === program);
-      const progDomainCounty = progCounty?.domain ?? 'economics';
-      const domainsCounty = selectedDomains.length > 0 ? selectedDomains : [progDomainCounty];
-      const { primaryRaceKey: primaryRaceKeyCounty, comparisonRaceKey: comparisonRaceKeyCounty } =
-        derivePrimaryComparisonRaceKeys(selectedRaces);
-      const countyGaps = getCountyGaps(
-        data,
-        resolvedCounty.fips,
-        domainsCounty,
-        primaryRaceKeyCounty,
-        comparisonRaceKeyCounty,
-      );
-      // "Wire all data for use": 48 additional real county-level indicators
-      // across 13 source files (see getCountyCityGaps()'s comment) --
-      // several cover all 93 NE counties, not just Douglas/Lancaster/Sarpy.
-      const countyCityRows = await fetchCountyCityData();
-      const wiredCountyGaps = getCountyCityGaps(
-        countyCityRows,
-        'county',
-        resolvedCounty.fips,
-        domainsCounty,
-        primaryRaceKeyCounty,
-        comparisonRaceKeyCounty,
-      );
-      const statewideFallbackCounty = homeStats
-        ? getDomainStats(homeStats, domainsCounty, primaryRaceKeyCounty, comparisonRaceKeyCounty)
-        : [];
-      const canonicalFallbackCounty = getCanonicalDomainStats(
-        data,
-        domainsCounty,
-        primaryRaceKeyCounty,
-        comparisonRaceKeyCounty,
-      );
-      const justiceFallbackCounty = getJusticeGaps(
-        await fetchJusticeData(),
-        domainsCounty,
-        primaryRaceKeyCounty,
-        comparisonRaceKeyCounty,
-      );
-      setTopGaps(
-        sortGapsByMagnitude([
-          ...countyGaps,
-          ...wiredCountyGaps,
-          ...statewideFallbackCounty,
-          ...canonicalFallbackCounty,
-          ...justiceFallbackCounty,
-        ]).slice(0, 8),
-      );
-      setQctEligible(null);
-      setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
-      setBuilt(true);
-      setLoading(false);
-      showToast(`Needs statement generated using Nebraska equity data for ${resolvedCounty.name}.`);
+      const [shardGaps, countyCityRows] = await Promise.all([
+        getShardGaps({ level: 'county', id: resolvedCounty.fips, scope: 'county' }, domainsToQuery, primaryRaceKey, comparisonRaceKey, loadIssues),
+        fetchCountyCityData(),
+      ]);
+      const local = [
+        ...shardGaps,
+        ...getCountyGaps(data, resolvedCounty.fips, domainsToQuery, primaryRaceKey, comparisonRaceKey),
+        ...getCountyCityGaps(countyCityRows, 'county', resolvedCounty.fips, domainsToQuery, primaryRaceKey, comparisonRaceKey),
+      ];
+      publishGaps(withStatewideFallback(local, await fetchStatewide()));
+      finishBuild(`Needs statement generated using Nebraska equity data for ${resolvedCounty.name}.`);
       return;
     }
 
-    // City geography: real per-city data now exists for Lincoln and Omaha
-    // (the only two cities any source file covers -- see
-    // getCountyCityGaps()'s comment) via the same 48-indicator pool as
-    // County mode; every other typed city name still falls back to
-    // statewide data with the typed name as the display label only, same as
-    // before this round.
+    // City geography: every Nebraska place with a shard (the crosswalk's place entries) has its own figures; Lincoln and Omaha
+    // also have the legacy city rows. A typed name that matches no place falls back to statewide figures with the typed name as the label.
     if (geoMode === 'city') {
+      const place = resolvePlace(trimmed);
       setResolvedZip('');
-      setResolvedCity(trimmed);
-      const progCity = GRANT_PROGRAMS.find((p) => p.key === program);
-      const progDomainCity = progCity?.domain ?? 'economics';
-      const domainsCity = selectedDomains.length > 0 ? selectedDomains : [progDomainCity];
-      const { primaryRaceKey: primaryRaceKeyCity, comparisonRaceKey: comparisonRaceKeyCity } =
-        derivePrimaryComparisonRaceKeys(selectedRaces);
-      const cityKey: 'lincoln' | 'omaha' | null = /lincoln/i.test(trimmed)
-        ? 'lincoln'
-        : /omaha/i.test(trimmed)
-          ? 'omaha'
-          : null;
-      const wiredCityGaps = cityKey
-        ? getCountyCityGaps(
-            await fetchCountyCityData(),
-            'city',
-            cityKey,
-            domainsCity,
-            primaryRaceKeyCity,
-            comparisonRaceKeyCity,
-          )
-        : [];
-      const homeStatsGapsCity = homeStats ? getDomainStats(homeStats, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity) : [];
-      const canonicalGapsCity = getCanonicalDomainStats(data, domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity);
-      const justiceGapsCity = getJusticeGaps(await fetchJusticeData(), domainsCity, primaryRaceKeyCity, comparisonRaceKeyCity);
-      setTopGaps(sortGapsByMagnitude([...wiredCityGaps, ...homeStatsGapsCity, ...canonicalGapsCity, ...justiceGapsCity]).slice(0, 8));
-      setQctEligible(null);
-      setLmiPct(lmiManual ? parseFloat(lmiManual) : null);
-      setBuilt(true);
-      setLoading(false);
-      showToast(`Needs statement generated using Nebraska equity data for ${trimmed}.`);
+      setResolvedCity(place?.name ?? trimmed);
+      const cityKey: 'lincoln' | 'omaha' | null = /lincoln/i.test(trimmed) ? 'lincoln' : /omaha/i.test(trimmed) ? 'omaha' : null;
+      const [shardGaps, countyCityRows] = await Promise.all([
+        place
+          ? getShardGaps({ level: 'place', id: place.id, scope: 'city' }, domainsToQuery, primaryRaceKey, comparisonRaceKey, loadIssues)
+          : Promise.resolve([] as EquityGapItem[]),
+        cityKey ? fetchCountyCityData() : Promise.resolve([] as CountyCityNormalizedRow[]),
+      ]);
+      const local = [
+        ...shardGaps,
+        ...(cityKey ? getCountyCityGaps(countyCityRows, 'city', cityKey, domainsToQuery, primaryRaceKey, comparisonRaceKey) : []),
+      ];
+      publishGaps(withStatewideFallback(local, await fetchStatewide()));
+      finishBuild(
+        place
+          ? `Needs statement generated using Nebraska equity data for ${place.name}.`
+          : `No city-level data found for ${trimmed}; showing Nebraska statewide figures.`,
+      );
+      return;
+    }
+
+    // Census tract geography: an 11-digit GEOID (or a tract name from the crosswalk) resolves to the tract's own shard.
+    if (geoMode === 'tract') {
+      const tract = resolveTract(trimmed);
+      if (!tract) {
+        showToast('Census tract not found (or the name matches several). Enter an 11-digit Nebraska tract GEOID, e.g. 31055000200.');
+        setLoading(false);
+        return;
+      }
+      setResolvedZip('');
+      setResolvedCity(tract.name);
+      const local = await getShardGaps({ level: 'tract', id: tract.id, scope: 'tract' }, domainsToQuery, primaryRaceKey, comparisonRaceKey, loadIssues);
+      publishGaps(withStatewideFallback(local, await fetchStatewide()));
+      finishBuild(`Needs statement generated using Nebraska equity data for ${tract.name}.`);
       return;
     }
 
@@ -2193,28 +2346,9 @@ export default function GrantBuilderClient({
     setResolvedZip(zip);
     setResolvedCity(cityName);
 
-    // Get top equity gaps — use selectedDomains across all 13 canonical domains (items 1 & 4)
-    const prog = GRANT_PROGRAMS.find((p) => p.key === program);
-    const progDomain = prog?.domain ?? 'economics';
-    const domainsToQuery = selectedDomains.length > 0 ? selectedDomains : [progDomain];
-    const { primaryRaceKey: statewideFallbackPrimary, comparisonRaceKey: statewideFallbackComparison } =
-      derivePrimaryComparisonRaceKeys(selectedRaces);
-    const gaps = homeStats
-      ? getDomainStats(homeStats, domainsToQuery, statewideFallbackPrimary, statewideFallbackComparison)
-      : [];
-    const canonicalFallbackZip = getCanonicalDomainStats(
-      data,
-      domainsToQuery,
-      statewideFallbackPrimary,
-      statewideFallbackComparison,
-    );
-    const justiceFallbackZip = getJusticeGaps(
-      await fetchJusticeData(),
-      domainsToQuery,
-      statewideFallbackPrimary,
-      statewideFallbackComparison,
-    );
-    setTopGaps(sortGapsByMagnitude([...gaps, ...canonicalFallbackZip, ...justiceFallbackZip]).slice(0, 8));
+    // ZIP (and QCT area): the ZIP's own shard against the Nebraska State Average; statewide only for domains the ZIP has no figure for
+    const zipLocal = await getShardGaps({ level: 'zcta', id: zip, scope: 'zip' }, domainsToQuery, primaryRaceKey, comparisonRaceKey, loadIssues);
+    publishGaps(withStatewideFallback(zipLocal, await fetchStatewide()));
 
     // GB-01, GB-02, GW-01: load supplemental ZIP data
     const [allRace, equityGapMap, hp2030Data, healthInsData] = await Promise.all([
@@ -2232,27 +2366,8 @@ export default function GrantBuilderClient({
     const eqScore = equityGapMap[zip] ?? null;
     setZctaEquityScore(eqScore !== 0 ? eqScore : null);
 
-    if (zipAllRows.length > 0) {
-      // Use selectedDomains and primary race for ZCTA gap lookup (ZCTA data covers: economics, education, demographics, housing, health insurance)
-      //
-      // Passes zipAllRows (allRace + the health-insurance file), not just
-      // allRace -- getZctaGaps() previously only ever saw the allRace rows,
-      // so a real ZIP-level health_insurance.pct_uninsured_zcta row (already
-      // fetched and shown in Section A via zipAllRows) could never reach Top
-      // Equity Gaps: selecting Health Insurance domain silently fell back to
-      // home_stats.json's statewide health.uninsured number instead, with no
-      // disclosure. Confirmed live for ZIP 68104, Asian vs. AIAN: the
-      // statewide fallback showed 0.53x while the real ZIP-specific ratio
-      // (10.69% vs. 63.16%, this file) is 0.17x -- a far more severe, and
-      // real, local disparity the tool was silently hiding.
-      const { primaryRaceKey, comparisonRaceKey } = derivePrimaryComparisonRaceKeys(selectedRaces);
-      const zctaGaps = getZctaGaps(zipAllRows, zip, domainsToQuery, primaryRaceKey, comparisonRaceKey);
-      if (zctaGaps.length > 0) setTopGaps(zctaGaps);
-    }
-
     // HP2030: use primary selected race for value lookup; show benchmarks for the selected race if available
-    const hp2030PrimaryKey =
-      RACE_GROUP_KEY_MAP[selectedRaces[0] as RaceGroup] ?? 'black';
+    const hp2030PrimaryKey = primaryRaceKey ?? 'black';
     const hp2030Arr: Hp2030Match[] = [];
     for (const [key, entry] of Object.entries(hp2030Data)) {
       if (!domainsToQuery.some((d) => key.startsWith(d + '.'))) continue;
@@ -2304,9 +2419,11 @@ export default function GrantBuilderClient({
   // Data Table (.xlsx)" button downloaded a CSV with a renamed extension. This
   // reuses the same hand-built SpreadsheetML XML approach downloads-client.tsx
   // already uses for its own .xlsx export, so the file genuinely opens as Excel.
+  // Every row carries the reading of the ratio (who fares worse), its source, vintage and race basis.
   function handleExportXlsx() {
     const prog = GRANT_PROGRAMS.find((p) => p.key === program)?.label ?? 'Grant';
-    const loc = resolvedCity ? `${resolvedCity} (${resolvedZip})` : resolvedZip || 'Nebraska';
+    const loc = locationLabel(resolvedCity, resolvedZip);
+    const { target, reference } = roleLabels(builtRaces);
     const escXml = (s: string | number) =>
       String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const cell = (val: string | number | null) => {
@@ -2316,24 +2433,33 @@ export default function GrantBuilderClient({
     };
     const titleRow = `<Row>${cell(`${prog} — Equity Gaps — ${loc}`)}</Row>`;
     const sourceRow = `<Row>${cell('Nebraska Equity Atlas (neequityatlas.com) — verify figures against source data before citing in a funding application')}</Row>`;
+    const rolesRow = `<Row>${cell(`Ratios compare ${target} (target group) with ${reference} (reference group): ratio = ${target} value ÷ ${reference} value.`)}</Row>`;
     const scopeNoticeRow = geoScopeNotice ? `<Row>${cell(`Note: ${geoScopeNotice}`)}</Row>` : '';
-    const headerRow = `<Row>${['Indicator', 'Focal Race Value', 'Reference Race Value', 'Rate Ratio', 'Vintage', 'Domain']
+    const headerRow = `<Row>${[
+      'Indicator', `${target} value`, `${reference} value`, 'Rate Ratio', 'Reading', 'Direction', 'Geography', 'Vintage', 'Source', 'Race basis', 'Domain',
+    ]
       .map((h) => cell(h))
       .join('')}</Row>`;
     const dataRows = topGaps
-      .map(
-        (g) =>
-          `<Row>${[
-            cell(g.label),
-            cell(g.black != null ? Number(g.black.toFixed(2)) : null),
-            cell(g.white != null ? Number(g.white.toFixed(2)) : null),
-            cell(g.rate_ratio != null ? Number(g.rate_ratio.toFixed(3)) : null),
-            cell(g.vintage ?? 'ACS 2019–2023'),
-            cell(g.domain ?? ''),
-          ].join('')}</Row>`,
-      )
+      .map((g) => {
+        const c = citationFor(g, registry);
+        const r = describeGap(g, target, reference);
+        return `<Row>${[
+          cell(g.label),
+          cell(Number.isFinite(g.black) ? Number(g.black.toFixed(2)) : null),
+          cell(Number.isFinite(g.white) ? Number(g.white.toFixed(2)) : null),
+          cell(Number.isFinite(g.rate_ratio) ? Number(g.rate_ratio.toFixed(3)) : null),
+          cell(r.sentence),
+          cell(r.directionLabel),
+          cell(SCOPE_LABEL[g.scope ?? 'statewide']),
+          cell(c.vintage),
+          cell(c.source),
+          cell(c.raceBasis),
+          cell(g.domain ?? ''),
+        ].join('')}</Row>`;
+      })
       .join('');
-    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Equity Gaps"><Table>${titleRow}${sourceRow}${scopeNoticeRow}${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
+    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Equity Gaps"><Table>${titleRow}${sourceRow}${rolesRow}${scopeNoticeRow}${headerRow}${dataRows}</Table></Worksheet></Workbook>`;
     const blob = new Blob([xml], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8;',
     });
@@ -2350,55 +2476,48 @@ export default function GrantBuilderClient({
     setExporting(true);
     try {
       const prog = GRANT_PROGRAMS.find((p) => p.key === program)?.label ?? 'Grant';
-      const loc = resolvedCity ? `${resolvedCity} (${resolvedZip})` : resolvedZip || 'Nebraska';
+      const loc = locationLabel(resolvedCity, resolvedZip);
       const stats = resolvedZip ? zctaStats[resolvedZip] : undefined;
+      const { target, reference } = roleLabels(builtRaces);
+      // Section A is built by the same function as the on-screen Section A, so the Word file and the page show the same figures
+      const sectionA = getSectionAFigures({ stats, rows: allRaceRows, selectedRaces: builtRaces, registry });
+      const gapCitations = topGaps.map((g) => citationFor(g, registry));
+      const sources = [...new Set([...sectionA.map((f) => f.source), ...gapCitations.map((c) => c.source)])];
+      const raceBasisNotes = raceBasisFootnotes(topGaps, registry);
       const lines = [
-        `NEEDS STATEMENT — ${prog.toUpperCase()}`,
-        orgName ? `Organization: ${orgName}` : '',
         `Service Area: ${loc} · ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`,
         '',
         ...(orgName || orgMission || targetPopulation || currentPrograms
           ? ['SECTION E — EQUITY NARRATIVE', generateNarrative(), '']
           : []),
         'SECTION A — SERVICE AREA DEMOGRAPHICS',
-        lmiPct != null ? `LMI Percentage: ${lmiPct.toFixed(1)}%` : '',
-        ...((() => {
-          const exportPrimaryLabel = selectedRaces.length > 0 ? selectedRaces[0] : 'Nebraska State Average';
-          const exportPrimaryKey = RACE_GROUP_KEY_MAP[exportPrimaryLabel as RaceGroup] ?? 'ne_state_avg';
-          return [
-            stats?.mhi?.[exportPrimaryKey] != null ? `Median Household Income (${exportPrimaryLabel}): $${Math.round(stats.mhi[exportPrimaryKey] as number).toLocaleString()}` : '',
-            stats?.poverty?.[exportPrimaryKey] != null ? `Poverty Rate (${exportPrimaryLabel}): ${(stats.poverty[exportPrimaryKey] as number).toFixed(1)}%` : '',
-            stats?.homeownership?.[exportPrimaryKey] != null ? `Homeownership Rate (${exportPrimaryLabel}): ${(stats.homeownership[exportPrimaryKey] as number).toFixed(1)}%` : '',
-          ];
-        })()),
+        lmiPct != null ? `LMI Percentage: ${lmiPct.toFixed(1)}% (Source: HUD CHAS, entered by the applicant. Race basis: not applicable.)` : '',
+        ...sectionA.map((f) => `${f.label}: ${f.value} (Source: ${f.source}. Vintage: ${f.vintage}. Race basis: ${f.raceBasis}.)`),
         '',
         'SECTION B — QCT ELIGIBILITY',
         qctEligible === true
           ? `ZIP ${resolvedZip} IS A QUALIFIED CENSUS TRACT (QCT) — 30% LIHTC basis boost applies.`
           : qctEligible === false
             ? `ZIP ${resolvedZip} is NOT a Qualified Census Tract. LMI area determination may still apply.`
-            : 'QCT determination: county not in Nebraska QCT data (verify at huduser.gov).',
+            : resolvedZip
+              ? 'QCT determination: county not in Nebraska QCT data (verify at huduser.gov).'
+              : 'QCT eligibility is determined at the ZIP code level; build a ZIP code to check it (verify at huduser.gov).',
         '',
         'SECTION C — TOP EQUITY GAPS',
-        // Was slice(0, 3) -- with home_stats' generic indicators always
-        // merged in first (see sortGapsByMagnitude()'s comment), this meant
-        // the Word document itself, the actual needs-statement text meant for
-        // a real grant application, could never cite any of the 29 canonical
-        // domain-specific indicators. Now matches the Excel/GeoJSON exports'
-        // existing behavior of using the full (up to 8) topGaps array.
-        ...topGaps.map(
-          (g, i) =>
-            `${i + 1}. ${g.label} — Rate ratio: ${g.rate_ratio.toFixed(2)}× (${g.vintage ?? 'ACS 2019–2023'})`,
-        ),
+        `Each ratio is the ${target} value divided by the ${reference} value. Direction (higher or lower is better) is stated on every line.`,
+        // The full (up to 8) topGaps array, one line per indicator, each with its source, vintage and race basis.
+        ...topGaps.map((g, i) => formatGapLine(g, i + 1, target, reference, registry)),
         geoScopeNotice ? `Note: ${geoScopeNotice}` : '',
+        ...(raceBasisNotes.length > 0
+          ? ['Race and ethnicity basis:', ...raceBasisNotes.map((n) => `- ${n.caption}`)]
+          : []),
         '',
         'SECTION D — LEGISLATIVE CONTEXT',
         LEGISLATIVE_CONTEXT[program],
         '',
         '---',
         'Source: Nebraska Equity Atlas (neequityatlas.com)',
-        'U.S. Census Bureau, American Community Survey 5-Year Estimates (2019–2023)',
-        'HUD CHAS, BLS, NDE, HMDA, Vera Institute, County Health Rankings',
+        ...(sources.length > 0 ? [`Data sources cited above: ${sources.join('; ')}.`] : []),
         '',
         // Unconditional, unlike Section E's copy of this same notice: Sections
         // A-D (demographics, QCT status, equity gaps, legislative context) cite
@@ -2406,15 +2525,12 @@ export default function GrantBuilderClient({
         // field, so this document needs the disclaimer even when Section E
         // (and its own embedded notice) is skipped entirely.
         NARRATIVE_VERIFY_NOTICE,
-      ]
-        .filter((l) => l !== '')
-        .join('\n');
+      ];
 
-      const blob = await buildGrantDoc({
+      const blob = await buildNeedsStatementDoc({
         title: `${prog} Needs Statement — ${loc}`,
         organization: orgName,
-        amount: 0,
-        narrative: lines,
+        lines,
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2441,6 +2557,7 @@ export default function GrantBuilderClient({
       const centroids = resolvedZip ? await fetchZctaCentroids() : {};
       const centroid = resolvedZip ? centroids[resolvedZip] : undefined;
       const geometry = centroid ? { type: 'Point' as const, coordinates: centroid } : null;
+      const { target, reference } = roleLabels(builtRaces);
       const data = {
         type: 'FeatureCollection',
         metadata: {
@@ -2449,24 +2566,38 @@ export default function GrantBuilderClient({
           // unconditional notice — this file also leaves the tool's domain.
           disclaimer: 'Verify figures against source data before citing in a funding application.',
           location: resolvedCity || resolvedZip || 'Nebraska',
+          target_group: target,
+          reference_group: reference,
+          ratio_definition: `rate_ratio = ${target} value divided by ${reference} value`,
           generated: new Date().toISOString(),
           ...(geometry
             ? {}
             : {
-                note: 'No ZIP-level geometry available for this selection (a statewide/city/county view, or a ZIP code not found in the Nebraska ZCTA boundary file) — features below carry no geometry.',
+                note: 'No ZIP-level geometry available for this selection (a statewide/city/county/tract view, or a ZIP code not found in the Nebraska ZCTA boundary file) — features below carry no geometry.',
               }),
         },
-        features: topGaps.map((g) => ({
-          type: 'Feature' as const,
-          properties: {
-            indicator: g.label,
-            black_rate: g.black,
-            white_rate: g.white,
-            rate_ratio: g.rate_ratio,
-            domain: g.domain,
-          },
-          geometry,
-        })),
+        features: topGaps.map((g) => {
+          const c = citationFor(g, registry);
+          const r = describeGap(g, target, reference);
+          return {
+            type: 'Feature' as const,
+            properties: {
+              indicator: g.label,
+              indicator_id: g.indicator_id,
+              target_value: g.black,
+              reference_value: g.white,
+              rate_ratio: g.rate_ratio,
+              direction: r.directionLabel,
+              reading: r.sentence,
+              geography_scope: g.scope ?? 'statewide',
+              vintage: c.vintage,
+              source: c.source,
+              race_basis: c.raceBasis,
+              domain: g.domain,
+            },
+            geometry,
+          };
+        }),
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/geo+json' });
       const url = URL.createObjectURL(blob);
@@ -2524,9 +2655,11 @@ export default function GrantBuilderClient({
   // disclosure (or none, when every figure is genuinely local) instead of a
   // notice that's now sometimes simply wrong.
   let geoScopeNotice: string | null = null;
-  if (topGaps.length > 0 && (geoMode === 'zip' || geoMode === 'qct' || geoMode === 'county' || geoMode === 'city')) {
-    const geoNoun = geoMode === 'county' ? 'this county' : geoMode === 'city' ? 'this city' : 'this ZIP code';
-    const specificAdj = geoMode === 'county' ? 'county-specific' : geoMode === 'city' ? 'city-specific' : 'ZIP-specific';
+  if (topGaps.length > 0 && (geoMode === 'zip' || geoMode === 'qct' || geoMode === 'county' || geoMode === 'city' || geoMode === 'tract')) {
+    const geoNoun =
+      geoMode === 'county' ? 'this county' : geoMode === 'city' ? 'this city' : geoMode === 'tract' ? 'this Census tract' : 'this ZIP code';
+    const specificAdj =
+      geoMode === 'county' ? 'county-specific' : geoMode === 'city' ? 'city-specific' : geoMode === 'tract' ? 'tract-specific' : 'ZIP-specific';
     const allStatewide = topGaps.every((g) => g.scope === 'statewide');
     const anyStatewide = topGaps.some((g) => g.scope === 'statewide');
     geoScopeNotice = allStatewide
@@ -2534,6 +2667,8 @@ export default function GrantBuilderClient({
       : anyStatewide
         ? `Some of the figures below are Nebraska statewide averages, not specific to ${geoNoun}: not every indicator has local data for the population group(s) selected.`
         : null;
+    // a failed load is not "no usable data": say what failed
+    if (loadNotice) geoScopeNotice = loadNotice;
   }
 
   return (
@@ -2676,6 +2811,8 @@ export default function GrantBuilderClient({
                   ? 'County Name'
                   : geoMode === 'city'
                   ? 'City or Place Name'
+                  : geoMode === 'tract'
+                  ? 'Census Tract (11-digit GEOID)'
                   : geoMode === 'qct'
                   ? 'QCT Area (enter ZIP in QCT county)'
                   : 'ZIP Code or City'}
@@ -2695,6 +2832,8 @@ export default function GrantBuilderClient({
                     ? 'e.g. Douglas County'
                     : geoMode === 'city'
                     ? 'e.g. Omaha'
+                    : geoMode === 'tract'
+                    ? 'e.g. 31055000200'
                     : geoMode === 'qct'
                     ? 'e.g. 68104 (North Omaha QCT)'
                     : '68102 (North Omaha)'
@@ -2865,6 +3004,7 @@ export default function GrantBuilderClient({
                 {ALL_DOMAINS.map((domain) => (
                   <label
                     key={domain}
+                    htmlFor={`gb-domain-${domain}`}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -2875,7 +3015,10 @@ export default function GrantBuilderClient({
                     }}
                   >
                     <input
+                      id={`gb-domain-${domain}`}
                       type="checkbox"
+                      value={domain}
+                      aria-label={DOMAIN_LABELS[domain]}
                       checked={selectedDomains.includes(domain)}
                       onChange={(e) =>
                         setSelectedDomains((prev) =>
@@ -2888,7 +3031,7 @@ export default function GrantBuilderClient({
                 ))}
               </div>
               <div style={{ fontSize: '11px', color: '#71767A', marginTop: '3px' }}>
-                ZCTA data covers: Economics, Education, Demographics, Housing.
+                Every ticked domain is read at the level you pick (state, county, city, ZIP or tract); where a level has no race-specific figure for a domain, statewide figures are used and flagged.
               </div>
             </div>
 
@@ -2920,6 +3063,7 @@ export default function GrantBuilderClient({
                 {RACE_GROUPS.map((race) => (
                   <label
                     key={race}
+                    htmlFor={`gb-race-${RACE_GROUP_KEY_MAP[race]}`}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -2930,7 +3074,10 @@ export default function GrantBuilderClient({
                     }}
                   >
                     <input
+                      id={`gb-race-${RACE_GROUP_KEY_MAP[race]}`}
                       type="checkbox"
+                      value={RACE_GROUP_KEY_MAP[race]}
+                      aria-label={race}
                       checked={selectedRaces.includes(race)}
                       onChange={(e) =>
                         setSelectedRaces((prev) =>
@@ -3140,6 +3287,7 @@ export default function GrantBuilderClient({
               {(['docx', 'xlsx', 'pdf', 'geojson'] as const).map((fmt) => (
                 <label
                   key={fmt}
+                  htmlFor={`gb-export-${fmt}`}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -3150,19 +3298,16 @@ export default function GrantBuilderClient({
                   }}
                 >
                   <input
+                    id={`gb-export-${fmt}`}
                     type="checkbox"
+                    value={fmt}
+                    aria-label={EXPORT_FORMAT_LABELS[fmt]}
                     checked={exportFormats[fmt]}
                     onChange={(e) =>
                       setExportFormats((prev) => ({ ...prev, [fmt]: e.target.checked }))
                     }
                   />
-                  {fmt === 'docx'
-                    ? 'Word Document (.docx)'
-                    : fmt === 'xlsx'
-                      ? 'Excel Data Table (.xlsx)'
-                      : fmt === 'pdf'
-                        ? 'Print View (browser Print to PDF)'
-                        : 'GeoJSON (mapping)'}
+                  {EXPORT_FORMAT_LABELS[fmt]}
                 </label>
               ))}
             </div>
@@ -3267,7 +3412,8 @@ export default function GrantBuilderClient({
                     stats={resolvedZip ? zctaStats[resolvedZip] : undefined}
                     lmiPct={lmiPct}
                     allRaceRows={allRaceRows}
-                    selectedRaces={selectedRaces}
+                    selectedRaces={builtRaces}
+                    registry={registry}
                   />
                 </SectionBlock>
 
@@ -3284,8 +3430,8 @@ export default function GrantBuilderClient({
                     compLabel={compLabel}
                     scopeNotice={geoScopeNotice}
                     builtRaces={builtRaces}
+                    registry={registry}
                   />
-                  <RaceBasisNote ids={[...new Set(allRaceRows.map((r) => r.registry_id).filter((x): x is string => !!x))]} />
                 </SectionBlock>
 
                 {/* Section D */}
@@ -3844,10 +3990,15 @@ function GrantReadinessChecklist() {
           {READINESS_ITEMS.map((item) => (
             <label
               key={item.id}
+              htmlFor={`gb-ready-${item.id}`}
               style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', cursor: 'pointer' }}
             >
               <input
+                id={`gb-ready-${item.id}`}
                 type="checkbox"
+                value={item.id}
+                aria-label={item.label}
+                aria-describedby={`gb-ready-${item.id}-help`}
                 checked={!!checked[item.id]}
                 onChange={() => toggle(item.id)}
                 style={{ marginTop: '2px', flexShrink: 0 }}
@@ -3864,7 +4015,7 @@ function GrantReadinessChecklist() {
                 >
                   {item.label}
                 </span>
-                <span style={{ fontSize: '11px', color: '#71767A', lineHeight: 1.4 }}>{item.help}</span>
+                <span id={`gb-ready-${item.id}-help`} style={{ fontSize: '11px', color: '#71767A', lineHeight: 1.4 }}>{item.help}</span>
               </span>
             </label>
           ))}
@@ -3878,35 +4029,38 @@ function StatRow({
   label,
   value,
   flag,
+  cite,
 }: {
   label: React.ReactNode;
   value: string;
   flag?: 'red' | 'gold' | 'green';
+  /** "ACS 2020–2024 · U.S. Census Bureau, ..." under the figure */
+  cite?: string;
 }) {
   const bgMap = { red: '#FEF0EB', gold: '#FFF8E5', green: '#ECFFF1' };
   const colorMap = { red: '#D54309', gold: '#7A5500', green: '#00A91C' };
   return (
     <div
       style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
         padding: '5px 8px',
         borderRadius: '4px',
         marginBottom: '4px',
         background: flag ? bgMap[flag] : '#F9F9F9',
       }}
     >
-      <span style={{ fontSize: '12px', color: '#71767A' }}>{label}</span>
-      <span
-        style={{
-          fontSize: '13px',
-          fontWeight: 700,
-          color: flag ? colorMap[flag] : '#3D4551',
-        }}
-      >
-        {value}
-      </span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <span style={{ fontSize: '12px', color: '#71767A' }}>{label}</span>
+        <span
+          style={{
+            fontSize: '13px',
+            fontWeight: 700,
+            color: flag ? colorMap[flag] : '#3D4551',
+          }}
+        >
+          {value}
+        </span>
+      </div>
+      {cite && <div style={{ fontSize: '10px', color: '#565C65', marginTop: 1 }}>{cite}</div>}
     </div>
   );
 }
@@ -3917,12 +4071,14 @@ function SectionAContent({
   lmiPct,
   allRaceRows,
   selectedRaces,
+  registry,
 }: {
   zip: string;
   stats: ZctaStats | undefined;
   lmiPct: number | null;
   allRaceRows: AllRaceZctaRow[];
   selectedRaces: readonly string[];
+  registry: Registry | null;
 }) {
   if (!stats && lmiPct === null && allRaceRows.length === 0) {
     return (
@@ -3933,6 +4089,9 @@ function SectionAContent({
       </p>
     );
   }
+  // one list for the page and the Word file (getSectionAFigures): each figure with its year, source and race basis
+  const figures = getSectionAFigures({ stats, rows: allRaceRows, selectedRaces, registry });
+  const raceBases = [...new Set(figures.map((f) => f.raceBasis))];
   return (
     <div>
       {lmiPct !== null && (
@@ -3940,6 +4099,7 @@ function SectionAContent({
           label={<GlossaryTerm glossaryKey="lmi">Low-to-Moderate Income (LMI) %</GlossaryTerm>}
           value={`${lmiPct.toFixed(1)}%`}
           flag={lmiPct >= 51 ? 'green' : lmiPct >= 40 ? 'gold' : undefined}
+          cite="HUD CHAS, as entered by the applicant"
         />
       )}
       {lmiPct !== null && (
@@ -3953,84 +4113,14 @@ function SectionAContent({
           Note: ZIP-level demographic data unavailable for this ZCTA — statewide rates shown where available.
         </p>
       )}
-      {(() => {
-        // Show stats for the primary selected race (defaults to NE state average if none selected)
-        const primaryRace = selectedRaces[0] ?? 'Nebraska State Average';
-        const primaryKey =
-          RACE_GROUP_KEY_MAP[primaryRace as RaceGroup] ?? 'ne_state_avg';
-        const primaryLabel = primaryRace === 'Nebraska State Average' ? 'NE State Avg' : primaryRace;
-        const mhiVal = stats?.mhi?.[primaryKey] ??
-          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_median_household_income' && r.race_group === primaryKey)?.value ??
-          null;
-        const povVal = stats?.poverty?.[primaryKey] ??
-          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === primaryKey)?.value ??
-          null;
-        const ownVal = stats?.homeownership?.[primaryKey] ??
-          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_homeownership_rate' && r.race_group === primaryKey)?.value ??
-          null;
-        const bachVal = stats?.bachelors?.[primaryKey] ??
-          findLatestByYear(allRaceRows, (r) => r.indicator_id === 'acs_bachelors_or_higher' && r.race_group === primaryKey)?.value ??
-          null;
-        return (
-          <>
-            {mhiVal != null && (
-              <StatRow
-                label={`Median Household Income (${primaryLabel})`}
-                value={`$${Math.round(mhiVal).toLocaleString()}`}
-              />
-            )}
-            {stats?.mhi?.ne_state_avg != null && primaryKey !== 'ne_state_avg' && (
-              <StatRow
-                label="Median Household Income (NE State Avg)"
-                value={`$${Math.round(stats.mhi.ne_state_avg).toLocaleString()}`}
-              />
-            )}
-            {povVal != null && (
-              <StatRow
-                label={`Poverty Rate (${primaryLabel})`}
-                value={`${povVal.toFixed(1)}%`}
-                flag={povVal > 20 ? 'red' : povVal > 15 ? 'gold' : undefined}
-              />
-            )}
-            {ownVal != null && (
-              <StatRow
-                label={`Homeownership Rate (${primaryLabel})`}
-                value={`${ownVal.toFixed(1)}%`}
-              />
-            )}
-            {bachVal != null && (
-              <StatRow
-                label={`Bachelor's Degree+ (${primaryLabel})`}
-                value={`${bachVal.toFixed(1)}%`}
-              />
-            )}
-          </>
-        );
-      })()}
-      {selectedRaces
-        .filter(
-          (r) => {
-            const primaryRace = selectedRaces[0] ?? '';
-            return r !== primaryRace && r !== 'Nebraska State Average';
-          },
-        )
-        .map((race) => {
-          const raceKey = RACE_GROUP_KEY_MAP[race as RaceGroup];
-          if (!raceKey) return null;
-          const pov = findLatestByYear(
-            allRaceRows,
-            (r) => r.indicator_id === 'acs_poverty_rate' && r.race_group === raceKey,
-          );
-          if (!pov || pov.value == null) return null;
-          return (
-            <StatRow
-              key={race}
-              label={`Poverty Rate (${race})`}
-              value={`${pov.value.toFixed(1)}%`}
-              flag={pov.value > 20 ? 'red' : pov.value > 15 ? 'gold' : undefined}
-            />
-          );
-        })}
+      {figures.map((f) => (
+        <StatRow key={f.label} label={f.label} value={f.value} flag={f.flag} cite={`${f.vintage} · ${f.source}`} />
+      ))}
+      {raceBases.length > 0 && (
+        <p style={{ fontSize: '10px', color: '#565C65', margin: '4px 0 0', lineHeight: 1.4 }}>
+          Race basis: {raceBases.join('; ')}.
+        </p>
+      )}
     </div>
   );
 }
@@ -4103,25 +4193,27 @@ function SectionBContent({
   );
 }
 
-function SectionCContent({
+export function SectionCContent({
   gaps,
   progLabel,
   compLabel,
   scopeNotice,
   builtRaces,
+  registry = null,
 }: {
   gaps: EquityGapItem[];
   progLabel: string;
   compLabel: string;
   scopeNotice?: string | null;
   builtRaces: string[];
+  registry?: Registry | null;
 }) {
   if (gaps.length === 0) {
     // Name the actual cause instead of a one-size-fits-all message -- the most
     // common case (found live, Round C) is the page's own default Target
     // Population state (only "Nebraska State Average" checked), which has no
     // distinct comparison group by definition, so "try a different program
-    // type" can never fix it. derivePrimaryComparisonRaceKeys()'s null cases
+    // type" can never fix it. deriveRaceKeys()'s null cases
     // map directly onto builtRaces.length here: 0 selected -> primaryRaceKey
     // null; exactly 1 selected and it's the reference group itself ->
     // comparisonRaceKey null. Any other builtRaces shape that still yields no
@@ -4139,41 +4231,36 @@ function SectionCContent({
       <p style={{ fontSize: '13px', color: '#71767A', margin: 0 }}>{emptyMessage}</p>
     );
   }
+  const { target, reference } = roleLabels(builtRaces);
+  const basisNotes = raceBasisFootnotes(gaps, registry);
   return (
     <div>
-      {/* Was slice(0, 3) -- see sortGapsByMagnitude()'s comment at this
-          file's top: home_stats' generic indicators were always merged in
-          first, so a 3-item cap meant no canonical domain-specific indicator
-          could ever reach the screen. Now matches the Excel/GeoJSON exports'
-          existing behavior of showing the full (up to 8) topGaps array. */}
+      <p style={{ fontSize: '11px', color: '#565C65', margin: '0 0 8px', lineHeight: 1.5 }}>
+        Each <GlossaryTerm glossaryKey="rr">rate ratio</GlossaryTerm> is the <strong>{target}</strong> value divided by the{' '}
+        <strong>{reference}</strong> value. Whether a higher or a lower value is the better outcome is stated on every line.
+      </p>
+      {/* the full (up to 8) topGaps array, same as the Excel/GeoJSON/Word exports */}
       {gaps.map((gap, i) => {
         const rr = gap.rate_ratio;
-        const isHighDisparity = rr > 2 || rr < 0.5;
+        const reading = describeGap(gap, target, reference);
+        const cite = citationFor(gap, registry);
+        const worse = reading.verdict === 'worse';
         return (
           <div
-            key={gap.indicator_id}
+            key={`${gap.indicator_id}:${gap.scope ?? ''}`}
+            data-gap-direction={reading.direction}
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               padding: '8px 10px',
               borderRadius: '4px',
               marginBottom: '6px',
-              background: isHighDisparity ? '#FEF0EB' : '#F0F0F0',
-              borderLeft: `3px solid ${isHighDisparity ? '#D54309' : '#005EA2'}`,
+              background: worse ? '#FEF0EB' : '#F0F0F0',
+              borderLeft: `3px solid ${worse ? '#D54309' : '#005EA2'}`,
             }}
           >
             <div style={{ flex: 1, minWidth: 0, paddingRight: 12 }}>
-              <div
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  color: '#3D4551',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                }}
-                title={gap.label}
-              >
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#3D4551', overflowWrap: 'anywhere' }}>
                 {i + 1}.{' '}
                 {gap.indicator_id === 'DEM005' ? (
                   <GlossaryTerm glossaryKey="linguistic-isolation">{gap.label}</GlossaryTerm>
@@ -4181,30 +4268,33 @@ function SectionCContent({
                   gap.label
                 )}
               </div>
-              <div style={{ fontSize: '11px', color: '#71767A', marginTop: 2 }}>
-                {gap.vintage ?? 'ACS 2019–2023'}
+              <div style={{ fontSize: '11px', color: '#565C65', marginTop: 2 }}>
+                {cite.vintage} · {SCOPE_LABEL[gap.scope ?? 'statewide']} · {cite.source}
               </div>
+              <div style={{ fontSize: '11px', color: '#3D4551', marginTop: 3, lineHeight: 1.4 }}>{reading.sentence}</div>
             </div>
             <div style={{ textAlign: 'right', flexShrink: 0 }}>
-              <div
-                style={{
-                  fontSize: '15px',
-                  fontWeight: 800,
-                  color: isHighDisparity ? '#D54309' : '#005EA2',
-                }}
-              >
-                {rr.toFixed(2)}×
-              </div>
-              <div style={{ fontSize: '11px', color: '#71767A' }}>
-                <GlossaryTerm glossaryKey="rr">rate ratio</GlossaryTerm>
-              </div>
+              <div style={{ fontSize: '15px', fontWeight: 800, color: worse ? '#D54309' : '#005EA2' }}>{rr.toFixed(2)}×</div>
+              <div style={{ fontSize: '11px', color: '#565C65' }}>{reading.directionLabel}</div>
             </div>
           </div>
         );
       })}
-      <p style={{ fontSize: '11px', color: '#71767A', margin: '8px 0 0' }}>
+      <p style={{ fontSize: '11px', color: '#565C65', margin: '8px 0 0' }}>
         Source: Nebraska Equity Atlas · {compLabel}
       </p>
+      {basisNotes.length > 0 && (
+        <div
+          data-testid="gb-race-basis"
+          style={{ margin: '6px 0 0', padding: '6px 10px', fontSize: '11px', color: '#565C65', backgroundColor: '#F9F9F9', border: '1px solid #DFE1E2', lineHeight: 1.5 }}
+        >
+          {basisNotes.map((n) => (
+            <p key={n.code} style={{ margin: '0 0 4px' }}>
+              <strong>Race and ethnicity basis:</strong> {n.caption}
+            </p>
+          ))}
+        </div>
+      )}
       {scopeNotice && (
         <p style={{ fontSize: '11px', color: '#7A5500', margin: '4px 0 0' }}>
           Note: {scopeNotice}

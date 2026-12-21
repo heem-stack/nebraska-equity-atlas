@@ -457,11 +457,14 @@ export default function SearchSidebar() {
               type="checkbox"
               checked={domains.includes(slug)}
               onChange={e => { e.preventDefault(); toggleDomain(slug); }}
+              // The badge sits inside the label, so the computed name used to fuse label and count ("Health445").
+              aria-label={domainCounts[slug] != null ? `${label}, ${domainCounts[slug]} indicators` : label}
             />
             {label}
             {/* S9: indicator count badge */}
             {domainCounts[slug] != null && (
               <span
+                aria-hidden="true"
                 style={{
                   marginLeft: '0.375rem',
                   fontSize: '0.6875rem',

@@ -19,7 +19,7 @@ export const DOMAIN_SLUGS: string[] = CANONICAL_DOMAINS.map(d => d.value);
 
 /** Label-only entries: display aliases and the non-subject tags analyze tools and older data still carry. */
 const LABEL_ONLY: Record<string, string> = {
-  workforce: 'Workforce',
+  workforce: 'Workforce Development',
   housing_infrastructure: 'Housing & Infrastructure',
   civic_engagement: 'Civic Engagement',
   civic_expansion: 'Civic Expansion',

@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Compare Nebraska Geographies — Side-by-Side Equity Analysis',
   description:
-    'Compare racial equity indicators side-by-side for two Nebraska geographies — counties, cities, or ZIP codes. See health, economic, education, and housing disparities by race.',
+    'Compare racial equity indicators side-by-side for two Nebraska geographies — the state, counties, cities, ZIP codes, or census tracts. See health, economic, education, housing, and other disparities by race.',
   keywords: [
     'Nebraska geography comparison equity',
     'Nebraska county equity comparison',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 const compareDatasetLd = datasetJsonLd({
   name: 'Nebraska Geographic Equity Comparison — Side-by-Side Race Data',
   description:
-    'Side-by-side racial equity comparison for Nebraska counties, cities, and ZIP codes: health, economic, education, and housing disparities by race group.',
+    'Side-by-side racial equity comparison for Nebraska, its counties, cities, ZIP codes, and census tracts: health, economic, education, housing, and other disparities by race group.',
   url: 'https://neequityatlas.com/analyze/compare',
   keywords: [
     'Nebraska geography equity comparison',
@@ -82,16 +82,16 @@ export default function ComparePage() {
         <div className="page-header__inner">
           <h1>Compare Nebraska Geographies</h1>
           <p className="page-header__lead">
-            Compare how race and ethnic groups fare in any two Nebraska counties or cities. Pick an indicator and two places to see the gap side by side.
+            Compare how race and ethnic groups fare in any two Nebraska places: the state, a county, a city or town, a ZIP code or a census tract. Pick an indicator and two places to see the gap side by side.
           </p>
         </div>
       </header>
       <CompareDataLoader />
       <SeoIntro heading="How the comparison works">
         <p>
-          Choose a topic such as health, education, economics, housing or social justice, then an indicator, and two Nebraska places. The tool
-          shows each place&rsquo;s value for every race and ethnic group that has data, next to the Nebraska state average, so you can see where
-          gaps are larger or smaller. Figures come from public sources including the American Community Survey (ACS), CDC, HUD, BLS and FBI UCR.
+          Choose a topic such as health, education, economics or housing, then an indicator, and two Nebraska places: the state, a county, a city or
+          town, a ZIP code or a census tract. The tool shows each place&rsquo;s value for every race and ethnic group that has a published figure for
+          the year you pick, on one shared scale, so you can see where gaps are larger or smaller. Race and ethnicity groups overlap, so they are never added together. Figures come from public sources including the American Community Survey (ACS), CDC, HUD, BLS and FBI UCR.
         </p>
       </SeoIntro>
       <SeoIntro

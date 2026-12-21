@@ -22,6 +22,24 @@ export interface DomainChip {
   count: number;
 }
 
+/**
+ * One short caption explaining why the chip row has fewer chips than the "N domains" figure: the chips that stand for more
+ * than one canonical domain (today Housing + Infrastructure). Derived from the same grouping the chips use, so it can never
+ * disagree with them; null when no chip merges anything.
+ */
+export function mergedChipNote(): string | null {
+  const groups = new Map<string, string[]>();
+  for (const { slug: domain, label } of subjectDomains) {
+    const slug = CHIP_SLUG[domain] ?? domain;
+    groups.set(slug, [...(groups.get(slug) ?? []), label]);
+  }
+  const merged = [...groups.values()].filter((labels) => labels.length > 1);
+  if (!merged.length) return null;
+  const join = (labels: string[]) =>
+    labels.length === 2 ? `${labels[0]} and ${labels[1]}` : `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
+  return `${merged.map(join).join('; ')} are shown together.`;
+}
+
 export function domainChips(): DomainChip[] {
   const totals = new Map<string, number>();
   for (const { slug: domain, indicatorCount: n } of subjectDomains) {

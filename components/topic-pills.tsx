@@ -1,4 +1,4 @@
-import { domainChips } from '@/lib/domain-chips';
+import { domainChips, mergedChipNote } from '@/lib/domain-chips';
 
 // The topic chips link to /search?domains=<slug>, the vocabulary the Results filter already reads. Labels and counts come from
 // lib/domain-chips.ts: the 14 canonical domains with registry-derived indicator counts (housing and infrastructure are one chip
@@ -6,6 +6,7 @@ import { domainChips } from '@/lib/domain-chips';
 // domain by those names exists, and the legacy tags behind them inflated the counts.
 export default function TopicPills() {
   const pills = domainChips();
+  const note = mergedChipNote();
   return (
     <div>
       <p style={{ fontWeight: 600, marginBottom: '0.75rem' }}>Browse by topic</p>
@@ -23,6 +24,7 @@ export default function TopicPills() {
           </a>
         ))}
       </div>
+      {note && <p style={{ color: '#3d4551', fontSize: '0.875rem', marginTop: '0.75rem' }}>{note}</p>}
     </div>
   );
 }

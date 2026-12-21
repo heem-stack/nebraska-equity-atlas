@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, type CSSProperties } from 'react';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm, GlossaryIcon } from '@/components/glossary-term';
 import { fetchData } from '@/lib/fetch-data';
@@ -137,8 +137,10 @@ const RAW_STATUS_MAP: Record<string, string> = {
   '7': 'Override', '8': 'Chaptered', '9': 'Refer',
   '10': 'Report Pass', '11': 'Report DNP', '12': 'Draft',
 };
-function mapRawStatus(code: string): string {
-  return RAW_STATUS_MAP[code] ?? 'Introduced';
+// A code this map does not know is NOT an introduced bill: it goes to the visible "Other" bucket so it
+// is counted, filterable and honestly labelled instead of being silently relabelled "Introduced".
+export function mapRawStatus(code: string): string {
+  return RAW_STATUS_MAP[code] ?? OTHER_STATUS;
 }
 
 function mapRawDomains(equityDomains: string[] | null | undefined, equityDomain: string): string[] {
@@ -235,30 +237,44 @@ const DOMAIN_COLORS: Record<string, string> = {
   other: '#71767a',
 };
 
-const STATUS_COLORS: Record<string, string> = {
-  Introduced: '#71767a',
-  Engrossed: '#c05600',
-  Passed: '#2e8540',
-  'Dead/Failed': '#d83933',
-};
+// One list drives the badge colour, the badge/tab label, the tab order and the tab counts, so a status
+// can never exist in the data yet be missing from the tabs (LEG-1/LEG-2: 32 NE + 1 federal "Enrolled"
+// bills were counted in All but had no tab). Ids are the strings produced by RAW_STATUS_MAP and by the
+// federal feed's own status text; anything else is bucketed as OTHER_STATUS by statusBucket().
+export const OTHER_STATUS = 'Other';
+const STATUS_DEFS: { id: string; label: string; color: string }[] = [
+  { id: 'Introduced', label: 'Introduced', color: '#71767a' },
+  { id: 'Engrossed', label: 'Engrossed', color: '#c05600' },
+  { id: 'Enrolled', label: 'Enrolled', color: '#1a4480' },
+  { id: 'Passed', label: 'Passed', color: '#2e8540' },
+  { id: 'Chaptered', label: 'Chaptered', color: '#2e8540' },
+  { id: 'Vetoed', label: 'Vetoed', color: '#8b4513' },
+  { id: 'Override', label: 'Veto Override', color: '#4d2c91' },
+  { id: 'Refer', label: 'Referred', color: '#71767a' },
+  { id: 'Report Pass', label: 'Reported Do Pass', color: '#1f8b7a' },
+  { id: 'Report DNP', label: 'Reported Do Not Pass', color: '#8b4513' },
+  { id: 'Draft', label: 'Draft', color: '#71767a' },
+  { id: 'Dead/Failed', label: 'Failed', color: '#d83933' },
+  { id: OTHER_STATUS, label: 'Other', color: '#71767a' },
+];
+export const STATUS_ORDER: string[] = STATUS_DEFS.map((d) => d.id);
+const STATUS_COLORS: Record<string, string> = Object.fromEntries(STATUS_DEFS.map((d) => [d.id, d.color]));
+const STATUS_DISPLAY_LABELS: Record<string, string> = Object.fromEntries(STATUS_DEFS.map((d) => [d.id, d.label]));
 
-const STATUS_DISPLAY_LABELS: Record<string, string> = {
-  Introduced: 'Introduced',
-  Engrossed: 'Engrossed',
-  Passed: 'Passed',
-  'Dead/Failed': 'Failed',
-};
+/** The tab/badge bucket a bill's status belongs to: itself when known, otherwise the visible "Other"
+ *  bucket (blank, missing or never-seen statuses). Total over every input, so tab counts sum to All. */
+export function statusBucket(status: string | null | undefined): string {
+  return typeof status === 'string' && STATUS_ORDER.includes(status) ? status : OTHER_STATUS;
+}
 
 // The domain filter is built from CANONICAL_DOMAINS (14 data domains) via FILTER_DOMAINS; legislation-only
 // topic tags that are not data domains (POLICY_TOPICS) are a separate, labelled chip group.
 const ALL_CHAMBERS = ['Nebraska Unicameral', 'U.S. House', 'U.S. Senate'];
-const STATUS_TABS = [
-  { id: '', label: 'All' },
-  { id: 'Introduced', label: 'Introduced' },
-  { id: 'Engrossed', label: 'Engrossed' },
-  { id: 'Passed', label: 'Passed' },
-  { id: 'Dead/Failed', label: 'Failed' },
-];
+// Visually hidden, still in the accessibility tree: gives a bare "(est.)" glossary button the domain it belongs to.
+const SR_ONLY: CSSProperties = {
+  position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden',
+  clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0,
+};
 const PAGE_SIZE = 50;
 
 // County equity disparity index — computed dynamically from geo_indicators_county_allrace.json,
@@ -311,11 +327,6 @@ function countyFillColor(
   if (score >= 40) return '#6baed6';
   if (score >= 25) return '#bdd7e7';
   return '#eff3ff';
-}
-
-function truncate(text: string, maxLen: number): string {
-  if (!text || text.length <= maxLen) return text;
-  return text.slice(0, maxLen).trimEnd() + '…';
 }
 
 export default function LegislationClient({
@@ -451,13 +462,10 @@ export default function LegislationClient({
       if (chamberFilter.length > 0 && !chamberFilter.includes(b.chamber)) return false;
       return true;
     });
-    return {
-      '': base.length,
-      Introduced: base.filter((b) => b.status === 'Introduced').length,
-      Engrossed: base.filter((b) => b.status === 'Engrossed').length,
-      Passed: base.filter((b) => b.status === 'Passed').length,
-      'Dead/Failed': base.filter((b) => b.status === 'Dead/Failed').length,
-    };
+    const counts: Record<string, number> = { '': base.length };
+    for (const id of STATUS_ORDER) counts[id] = 0;
+    for (const bill of base) counts[statusBucket(bill.status)] += 1;
+    return counts;
   }, [bills, equityOnly, search, domainFilter, chamberFilter]);
 
   const filteredBills = useMemo(() => {
@@ -476,7 +484,7 @@ export default function LegislationClient({
         domainFilter.length === 0 || b.domains.some((d) => domainFilter.includes(d));
       const matchesChamber =
         chamberFilter.length === 0 || chamberFilter.includes(b.chamber);
-      const matchesStatus = statusTab === '' || b.status === statusTab;
+      const matchesStatus = statusTab === '' || statusBucket(b.status) === statusTab;
       return matchesSearch && matchesDomain && matchesChamber && matchesStatus;
     });
   }, [bills, search, domainFilter, chamberFilter, statusTab, equityOnly]);
@@ -700,7 +708,9 @@ export default function LegislationClient({
 
         {/* Status tabs */}
         <div className="legislation-status-tabs" role="tablist" aria-label="Filter by status">
-          {STATUS_TABS.filter(tab => tab.id === '' || (statusCounts[tab.id] ?? 0) > 0).map((tab) => (
+          {[{ id: '', label: 'All' }, ...STATUS_DEFS]
+            .filter((tab) => tab.id === '' || tab.id === statusTab || (statusCounts[tab.id] ?? 0) > 0)
+            .map((tab) => (
             <button
               type="button"
               key={tab.id}
@@ -770,9 +780,9 @@ export default function LegislationClient({
                         <span className="legislation-bill-number">{bill.number}</span>
                         <span
                           className="legislation-status-badge"
-                          style={{ background: STATUS_COLORS[bill.status] ?? '#71767a' }}
+                          style={{ background: STATUS_COLORS[statusBucket(bill.status)] }}
                         >
-                          {STATUS_DISPLAY_LABELS[bill.status] ?? bill.status}
+                          {STATUS_DISPLAY_LABELS[statusBucket(bill.status)]}
                         </span>
                         {bill.equity_flagged && (
                           <span className="legislation-equity-badge legislation-equity-badge--flagged">
@@ -791,7 +801,7 @@ export default function LegislationClient({
                       {/* LEG-5: only show description when it differs from the title */}
                       {bill.description && bill.description !== bill.title && (
                         <div className="legislation-bill-description">
-                          {truncate(bill.description, 150)}
+                          {bill.description}
                         </div>
                       )}
                     </div>
@@ -838,7 +848,10 @@ export default function LegislationClient({
                     {/* Expanded detail */}
                     {isSelected && (
                       <div className="legislation-bill-detail">
-                        <p className="legislation-bill-summary">{bill.summary}</p>
+                        {/* the card above already shows the full description; repeat only a summary that adds something */}
+                        {bill.summary && bill.summary !== bill.description && bill.summary !== bill.title && (
+                          <p className="legislation-bill-summary">{bill.summary}</p>
+                        )}
                         <dl className="legislation-bill-dl">
                           {bill.sponsor && (
                             <>
@@ -854,7 +867,7 @@ export default function LegislationClient({
                               after "Last Action: Approved by Governor April 14" -- introduced
                               two days after being signed into law. Label the date for what it
                               actually is instead of pretending it marks introduction. */}
-                          <dt>{STATUS_DISPLAY_LABELS[bill.status] ?? bill.status} Date</dt>
+                          <dt>{STATUS_DISPLAY_LABELS[statusBucket(bill.status)]} Date</dt>
                           <dd>
                             {bill.introduced
                               ? /* bill.introduced is a date-only string (e.g. "2026-04-17") with
@@ -1164,7 +1177,10 @@ export default function LegislationClient({
                         {gap.label}
                         {gap.methodology === 'evidence_based_estimate' && (
                           <GlossaryTerm glossaryKey="evidence-based-estimate" style={{ marginLeft: '0.3rem' }}>
-                            <span style={{ fontSize: '0.72em', fontWeight: 400, opacity: 0.7 }}>(est.)</span>
+                            <span style={{ fontSize: '0.72em', fontWeight: 400, opacity: 0.7 }}>
+                              (est.)
+                              <span style={SR_ONLY}>{` ${gap.label}: evidence-based estimate, not computed from Atlas data. Open definition.`}</span>
+                            </span>
                           </GlossaryTerm>
                         )}
                       </span>

@@ -234,7 +234,7 @@ const DOMAIN_LABEL_TABLE: Record<string, string> = {
   social_services: 'Social Services',
   child_family_welfare: 'Child & Family Welfare',
   environmental_health: 'Environmental Health',
-  workforce_development: 'Workforce',
+  workforce_development: 'Workforce Development',
   // display merges
   housing_infrastructure: 'Housing & Infrastructure',
 };

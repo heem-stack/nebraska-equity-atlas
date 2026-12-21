@@ -910,7 +910,7 @@ footer a { color: rgba(255,255,255,0.8); }
 }
 .leg-gap-bar-item {
   display: grid;
-  grid-template-columns: 86px 1fr 24px;
+  grid-template-columns: minmax(96px, 38%) 1fr 24px;
   align-items: center;
   gap: var(--space-2);
 }
@@ -918,10 +918,11 @@ footer a { color: rgba(255,255,255,0.8); }
   font-size: 0.7rem;
   font-weight: 600;
   color: var(--g-ink-light);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  /* R1: domain names wrap onto several lines, never cut with an ellipsis */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .leg-gap-bar-track {
   height: 10px;
@@ -1211,7 +1212,9 @@ footer a { color: rgba(255,255,255,0.8); }
 .az-tools-header { margin-bottom: 20px; }
 .az-tools-header h2 { font-size: 16px; margin-bottom: 4px; color: var(--g-primary-darker); }
 .az-tools-header p { font-size: 13px; color: var(--g-ink-light); margin: 0; }
-.az-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+/* R1: min(320px,100%) so a card never outgrows a 375 px screen (a fixed 320px minimum clipped the right edge of every tool card) */
+.az-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.az-card { min-width: 0; }
 .az-card { background: #fff; border: 1px solid #dfe1e2; border-radius: 6px; padding: 16px; }
 .az-head h3 { font-size: 14px; font-weight: 700; margin: 4px 0; color: var(--g-primary-darker); }
 .az-head p { font-size: 12px; color: #767676; margin: 0 0 12px; line-height: 1.4; }
@@ -1385,3 +1388,36 @@ footer a { color: rgba(255,255,255,0.8); }
     box-sizing: border-box;
   }
 }
+
+
+/* ---------------------------------------------------------------------------------------------
+   R1 / R2 (2026-12-21): indicator labels are always shown in full and wrap; the same indicator
+   across years or sources is one option with year chips (components/indicator-variant-picker.tsx,
+   lib/indicator-display.ts).
+   --------------------------------------------------------------------------------------------- */
+.label-wrap { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.ivp { flex: 1 1 100%; min-width: 0; }
+.ivp .ivp-search { width: 100%; margin-bottom: 4px; box-sizing: border-box; }
+.ivp .ivp-select { width: 100%; max-width: 100%; box-sizing: border-box; }
+.ivp-selected { font-size: 12px; font-weight: 700; color: #1b1b1b; margin-top: 6px; line-height: 1.35; }
+.ivp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ivp-chip {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 6px 10px;
+  min-height: 32px;
+  border: 1px solid #5c636b;
+  border-radius: 100px;
+  background: #fff;
+  color: #1b1b1b;
+  cursor: pointer;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ivp-chip:hover { background: #f0f4f8; }
+.ivp-chip.is-active { background: #162E51; border-color: #162E51; color: #fff; }
+.ivp-chip:focus-visible { outline: 3px solid #2491ff; outline-offset: 2px; }
+@media (max-width: 768px) { .ivp-chip { min-height: 44px; padding: 10px 14px; } }
