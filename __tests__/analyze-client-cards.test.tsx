@@ -71,7 +71,7 @@ async function run(badge: string): Promise<string> {
 /** the card text without the trailing "Geography: ..." note (which legitimately names the selected county) */
 const bodyOf = (badge: string): string => {
   const out = card(badge).querySelector('.az-output')!.cloneNode(true) as HTMLElement;
-  out.querySelectorAll('[data-geography-note]').forEach((n) => n.remove());
+  out.querySelectorAll('[data-geography-note],[data-scope-counts]').forEach((n) => n.remove()); // the geography statements may name the place
   return out.textContent ?? '';
 };
 const focus = async (race: string) => { await act(async () => { setSelect(banner('az-banner-focus-race'), race); }); };
@@ -174,7 +174,7 @@ describe('D-05 health-insurance HI-3: Black Medicaid figures stay under Black', 
 });
 
 describe('D-07 / D-08 one geography per card (Howard County 31093, AIAN vs White)', () => {
-  it('EC-1 shows no $4,318 county income and no county label on statewide figures', async () => {
+  it('EC-1 for Howard County AIAN: no $4,318 county income, and no Nebraska figure in the place of an unpublished county value', async () => {
     await mount();
     await geography('31093');
     await focus('aian');
@@ -182,17 +182,18 @@ describe('D-07 / D-08 one geography per card (Howard County 31093, AIAN vs White
     expect(text).not.toContain('4,318');
     expect(text).not.toContain('4318');
     expect(text).not.toContain('$-72,936');
-    expect(text).toMatch(/Geography: Nebraska statewide/);
-    expect(text).toMatch(/not Howard County/);
-    // the only county name left is inside that sentence
-    expect(bodyOf('EC-1')).not.toMatch(/Howard/);
+    expect(text).not.toContain('~$67,000'); // typed approximations are gone
+    expect(text).not.toContain('$52,761'); // the statewide AIAN income
+    expect(text).toMatch(/Geography: Howard County, NE/);
+    expect(text).toMatch(/Not published for Howard County, NE: Median Household Income/);
   });
 
-  it('a county with data for every figure says so and keeps the county name', async () => {
+  it('a county with data says so, names the county and the source', async () => {
     await mount();
     await geography('31055');
     const text = await run('EC-1');
-    expect(text).toMatch(/Geography: (Douglas County \(local estimates\)|Nebraska statewide)/);
+    expect(text).toMatch(/Geography: Douglas County, NE \(local estimates\)/);
+    expect(text).toMatch(/Source of the Douglas County, NE figures: ACS 2020–2024/);
   });
 
   it('the statewide selection says Nebraska statewide', async () => {
@@ -206,7 +207,9 @@ describe('D-07 / D-08 one geography per card (Howard County 31093, AIAN vs White
     await geography('31093');
     const text = await run('GS-4');
     expect((text.match(/Geography: /g) ?? []).length).toBeGreaterThanOrEqual(1);
-    expect(bodyOf('GS-4')).not.toMatch(/Howard/);
+    // each input is in one named group: published for the county, not published for it, or statewide-only
+    expect(text).toMatch(/Not published for Howard County, NE: Uninsured Rate/);
+    expect(text).toMatch(/Nebraska statewide \(no county or city series exists for these inputs\)/);
   });
 });
 

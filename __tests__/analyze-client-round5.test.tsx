@@ -17,6 +17,8 @@ jest.mock('@/components/race-basis-note', () => ({ __esModule: true, default: ()
 jest.mock('@/lib/api', () => ({ fetchAvailableYears: async () => [2024, 2023] }));
 
 import AnalyzeClient from '@/components/analyze-client';
+import { buildLocalRows } from '@/lib/analyze-geo-shard';
+import type { GeoShard } from '@/lib/geo-shard';
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -228,9 +230,10 @@ describe('R4-4 GW-2 table: no placeholders, formatted numbers, no empty unit', (
     expect(c).toContain('n/a');
   });
 
-  it('dollar values carry a $ and thousands separators (Howard County income was 48119.0)', async () => {
-    const c = await sweep(HOWARD, 'black', 'economics');
-    expect(c.some((x) => /^\$48,119$/.test(x))).toBe(true);
+  it('dollar values carry a $ and thousands separators (Douglas County Black income, from its own shard)', async () => {
+    const c = await sweep('31055', 'black', 'economics');
+    const inc = Number(buildLocalRows(shardBody('county', '31055') as GeoShard, '31055').find((r) => r.indicator_id === 'acs5_2024.median_household_income' && r.race_group === 'black')!.value);
+    expect(c.some((x) => x === `$${inc.toLocaleString('en-US')}`)).toBe(true);
     expect(c.some((x) => /^\d{4,}\.\d$/.test(x))).toBe(false);
   });
 

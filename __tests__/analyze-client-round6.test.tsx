@@ -127,13 +127,13 @@ describe('A1 literal "?" where a dash, arrow or bullet was meant', () => {
     }
   });
 
-  it('policy GW-4: cost ranges read "$4,200–$7,800", not "$4,200?$7,800"', async () => {
+  it('policy GW-4: no literal "?" in any program type (the typed cost ranges were removed in round 9: see the round 9 tests)', async () => {
     await mount();
     for (const type of ['Workforce Development', 'Housing', 'Health', 'Education']) {
       await pickType('GW-4', type);
       await run('GW-4');
       expect(spaced('GW-4')).not.toMatch(BAD);
-      expect(spaced('GW-4')).toMatch(/\$[\d,]+–\$[\d,]+/);
+      expect(card('GW-4').querySelector('.az-output')!.textContent).not.toContain('?');
     }
   });
 
@@ -229,25 +229,11 @@ describe('A3 GW-2 reads the same White series as the other tools', () => {
     expect(spaced('GW-2')).not.toMatch(/\b8\.6\b/);
   });
 
-  it('GW-2 Howard / AIAN economics: White median household income is $79,885, not $79,447', async () => {
+  it('Nebraska DM-5: the White median income is $79,885 (White alone, not Hispanic), the value GW-2 now reads', async () => {
     await mount();
-    await geography(HOWARD);
-    await focus('aian');
-    await run('GW-2');
-    const incWhite = Number(neRow('acs5_2024.median_household_income', /not Hispanic/)!.value);
-    expect(incWhite).toBe(79885);
-    expect(spaced('GW-2')).toContain('$79,885');
-    expect(spaced('GW-2')).not.toContain('$79,447');
-  });
-
-  it('GW-2 and DM-5 print the same White income for the same scenario', async () => {
-    await mount();
-    await geography(HOWARD);
-    await focus('aian');
-    await run('GW-2');
     await run('DM-5');
     expect(spaced('DM-5')).toContain('$79,885');
-    expect(spaced('GW-2')).toContain('$79,885');
+    expect(Number(neRow('acs5_2024.median_household_income', /not Hispanic/)!.value)).toBe(79885);
   });
 
   it('the source says White means White alone, not Hispanic when a series carries both White rows', () => {

@@ -151,25 +151,34 @@ describe('overlapNote: population shares of overlapping groups are not a partiti
   });
 });
 
-describe('geographyNote: every card says which geography it shows', () => {
+describe('geographyNote: every card says where each input comes from', () => {
+  const none = { local: [] as string[], missing: [] as string[], stateOnly: [] as string[] };
   test('statewide selection', () => {
-    expect(geographyNote({ selectedName: null, localCount: 0, stateCount: 3, forcedState: false, stateLabels: [] })).toMatch(/Nebraska statewide/);
+    expect(geographyNote({ selectedName: null, ...none, stateOnly: ['A', 'B', 'C'] })).toBe('Geography: Nebraska statewide.');
   });
-  test('county data used for every figure', () => {
-    const n = geographyNote({ selectedName: 'Douglas County', localCount: 3, stateCount: 0, forcedState: false, stateLabels: [] });
-    expect(n).toMatch(/Douglas County/);
+  test('every input from the place: the place is named, with its source', () => {
+    const n = geographyNote({ selectedName: 'Douglas County, NE', ...none, local: ['Poverty', 'Uninsured'], localSource: 'ACS 2020–2024, Census' });
+    expect(n).toMatch(/Geography: Douglas County, NE \(local estimates\)\./);
+    expect(n).toMatch(/Source of the Douglas County, NE figures: ACS 2020–2024, Census/);
     expect(n).not.toMatch(/statewide/i);
   });
-  test('no county data: says statewide and that it is not the county', () => {
-    const n = geographyNote({ selectedName: 'Howard County', localCount: 0, stateCount: 2, forcedState: false, stateLabels: [] });
+  test('no county or city series at all: says statewide, names the inputs and that it is not the place', () => {
+    const n = geographyNote({ selectedName: 'Howard County, NE', ...none, stateOnly: ['Jail Booking Share'] });
     expect(n).toMatch(/Nebraska statewide/);
-    expect(n).toMatch(/not Howard County/);
+    expect(n).toMatch(/no county or city series exists for: Jail Booking Share/);
+    expect(n).toMatch(/not Howard County, NE/);
   });
-  test('mixed: one geography only, statewide, naming the indicators that lacked county data', () => {
-    const n = geographyNote({ selectedName: 'Howard County', localCount: 1, stateCount: 2, forcedState: true, stateLabels: ['Poverty Rate'] });
-    expect(n).toMatch(/Nebraska statewide/);
-    expect(n).toMatch(/Poverty Rate/);
-    expect(n).toMatch(/not Howard County/);
+  test('mixed: each input is in exactly one named group, and no figure is re-run on statewide data', () => {
+    const n = geographyNote({ selectedName: 'Howard County, NE', local: ['Poverty Rate'], missing: ['Uninsured Rate'], stateOnly: ['Jail Booking Share'], localSource: 'ACS 2020–2024' });
+    expect(n).toMatch(/\(local estimates\) for: Poverty Rate/);
+    expect(n).toMatch(/Not published for Howard County, NE: Uninsured Rate/);
+    expect(n).toMatch(/Nebraska statewide \(no county or city series exists for these inputs\): Jail Booking Share/);
+    expect(n).not.toMatch(/every figure here is statewide/);
+  });
+  test('the place has the series but nothing published: says so, claims no statewide substitute', () => {
+    const n = geographyNote({ selectedName: 'Arthur County, NE', ...none, missing: ['Uninsured Rate'] });
+    expect(n).toMatch(/Not published for Arthur County, NE: Uninsured Rate/);
+    expect(n).not.toMatch(/describe Nebraska/);
   });
 });
 
