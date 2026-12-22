@@ -187,3 +187,44 @@ export function geographyNote(s: GeographyScope): string {
   }
   return `Geography: Nebraska statewide. This tool has no ${s.selectedName} data, so the figures describe Nebraska, not ${s.selectedName}.`;
 }
+
+// ─── vintage labels, suppressed zeros, table cells (live re-test #4, R4-3 / R4-4 / R4-6 / R4-7) ──────────
+
+/** The years covered by the ACS 5-year series the atlas loads as `acs5_2024.*` ("2024" is the release name, not the estimate's year). */
+export const ACS_VINTAGE = 'ACS 2020–2024';
+
+/** The ACS 5-year series loaded as `acs5_2024.*`: its figures are the 2020–2024 estimates. (State-level `acs_*` rows carry their own vintage.) */
+export function isCurrentAcsSeries(id: string): boolean {
+  return /^acs5_2024\./.test(id);
+}
+
+/**
+ * Reader label of an indicator: the picker data names the ACS series "(ACS 2024)" (the release) or "(ACS)"; every card, chart
+ * and source line says "ACS 2020–2024" (the years the 5-year estimate covers), so the same series has one name everywhere.
+ */
+export function currentVintageLabel(id: string, label: string): string {
+  if (!isCurrentAcsSeries(id)) return label;
+  return label.replace(/\(ACS(?: 2024)?\)/, `(${ACS_VINTAGE})`).replace(/\(ACS 2024, /, `(${ACS_VINTAGE}, `);
+}
+
+/**
+ * A share / rate for one race group that is stored as exactly 0 is not a measurement: the poverty, coverage, attainment,
+ * proficiency and similar rates below are never 0 for a group the source publishes (NSCAS Math AIAN = 0 beside ELA 22.7%;
+ * Howard County Multiracial poverty = 0 with a handful of respondents). The source does not flag these as suppressed, so the
+ * atlas treats them as "not published" instead of printing "0.0%". Series where 0 is a real value (counts, stops, firms,
+ * transit commuting, eviction filings, mortgage denial) are not listed.
+ */
+const ZERO_IS_NOT_PUBLISHED = /(nscas|naep|graduat|poverty|uninsured|unemploy|homeownership|broadband|bachelor|high_school|median_household_income|median_home_value|median_age)/i;
+export function isImplausibleZero(indicatorId: string, value: number | null | undefined): boolean {
+  return value === 0 && ZERO_IS_NOT_PUBLISHED.test(indicatorId);
+}
+
+/** What a missing value reads in a table cell (never "?"). */
+export const NOT_PUBLISHED_CELL = 'n/a';
+
+/** A table cell value: "$48,119", "26.6", or "n/a" when missing, suppressed or an implausible zero. */
+export function tableCellText(indicatorId: string, value: number | null | undefined, unit: '$' | '%' | '' = ''): string {
+  if (value == null || !Number.isFinite(value) || isImplausibleZero(indicatorId, value)) return NOT_PUBLISHED_CELL;
+  if (unit === '$') return formatDollars(value);
+  return formatNumber(value, 1);
+}

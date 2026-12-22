@@ -50,6 +50,7 @@ import DisparityMetricsTable from '@/components/disparity-metrics-table';
 import { resolveGeoName } from '@/lib/geo-name';
 import { WRAP_LABEL_STYLE } from '@/lib/indicator-display';
 import { ADDITIONAL_DATA_FILES } from '@/lib/data-registry';
+import { FOLDED_COPY_IDS } from '@/lib/fold-copies.generated';
 import { loadIndicatorRegistry, type Registry, type IndicatorMeta } from '@/lib/indicator-registry';
 import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, type SuppressionCategory } from '@/lib/results-format';
 import { RACE_BASIS_CAPTION, type RaceBasis } from '@/lib/indicator-registry';
@@ -1168,6 +1169,14 @@ const ALL_DATA_FILES: FileEntry[] = [
   // Files registered by the data-gap-wiring session (lib/data-registry.ts); empty until it adds some.
   ...ADDITIONAL_DATA_FILES,
 ];
+
+// Release 2 (fold): some legacy files still carry COPIES of rows that now live in the per-place shards (the Analyze pages, Grant Builder and the maps read those
+// files directly). /results takes those indicators from the shards only, so a copy never shows twice or turns into a "pick a source" choice.
+// lib/fold-copies.generated.ts is written by scripts/data-quality/fold-legacy.mjs; scripts/audits/extract-wiring.mjs applies the same list for every audit.
+for (const entry of ALL_DATA_FILES) {
+  const copies = FOLDED_COPY_IDS[entry.url];
+  if (copies && !entry.shard) entry.excludeIndicatorIds = new Set([...(entry.excludeIndicatorIds ?? []), ...copies]);
+}
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
 

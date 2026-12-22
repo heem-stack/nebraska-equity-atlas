@@ -307,11 +307,12 @@ function shortSource(src: string | undefined): string {
  *   - ids whose titles differ only by a year range are the versions of one question -> one entry, the years come from the data;
  *   - the ACS 5-year and 1-year twins -> one entry with two named variants;
  *   - different series the registry happens to title alike stay apart and are told apart in words ("pooled midterm").
- *  `legacyOnly` counts the visible registry ids that live only in whole-file legacy sources, so the page can say so. */
+ *  `legacyOnly` counts the visible registry ids that have no state / county / city / ZIP / tract row in any shard (after Release 2: US-only, metro-only, school-level,
+ *  institution-level series, or two sources that disagree), and `unavailable` names them, so the page can say so instead of hiding them. */
 export function buildCatalog(
   registry: Pick<Registry, 'ids' | 'get' | 'label'>,
   downloads: ReadonlyArray<DownloadsIndicatorLike>,
-): { entries: CatalogEntry[]; legacyOnly: number; servableIds: Set<string> } {
+): { entries: CatalogEntry[]; legacyOnly: number; servableIds: Set<string>; unavailable: Array<{ id: string; label: string; domain: string }> } {
   const levelsOf = new Map<string, CompareLevel[]>();
   for (const d of downloads) {
     const lv = COMPARE_LEVELS.map((l) => l.level).filter((l) => (d.levels?.[l] ?? 0) > 0);
@@ -320,12 +321,13 @@ export function buildCatalog(
   type Item = { id: string; domain: string; stem: string; survey: string; hadYear: boolean; levels: CompareLevel[] };
   const families = new Map<string, Item[]>();
   let visible = 0;
+  const unavailable: Array<{ id: string; label: string; domain: string }> = [];
   for (const id of registry.ids()) {
     const m = registry.get(id);
     if (!m || m.supersededBy || m.hidden) continue;
     visible++;
     const levels = levelsOf.get(id);
-    if (!levels) continue;
+    if (!levels) { unavailable.push({ id, label: registry.label(id), domain: canonicalDomain(m.domain) }); continue; }
     const t = splitTitle(registry.label(id));
     const domain = canonicalDomain(m.domain);
     const key = `${domain}|${t.stem.toLowerCase()}`;
@@ -380,7 +382,7 @@ export function buildCatalog(
   }
   entries.sort((a, b) => a.label.localeCompare(b.label));
   const servableIds = new Set(entries.flatMap((e) => e.variants.flatMap((v) => v.ids)));
-  return { entries, legacyOnly: visible - servableIds.size, servableIds };
+  return { entries, legacyOnly: visible - servableIds.size, servableIds, unavailable: unavailable.sort((a, b) => a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label)) };
 }
 
 // ─── number formatting ──────────────────────────────────────────────────────────

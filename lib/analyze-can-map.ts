@@ -1,5 +1,6 @@
 import type { IndicatorRow } from '@/lib/types';
 import { publishedValue, safeRateRatio, type GuardRow } from '@/lib/data-guards';
+import { isImplausibleZero } from '@/lib/analyze-display';
 
 export type CanSummary = {
   indicatorId: string; domain: string; black: number | null; white?: number | null; rr?: number | null; year?: number;
@@ -16,7 +17,8 @@ export function buildCanMap(rows: IndicatorRow[]): Map<string, CanSummary> {
   const map = new Map<string, CanSummary>();
   for (const [id, rawGrp] of groups) {
     // suppressed rows keep their raw value in the data; only published values may be shown or compared
-    const grp = rawGrp.filter(r => publishedValue(r as unknown as GuardRow) != null);
+    // a share stored as exactly 0 for a group (NSCAS Math AIAN, Howard County Multiracial poverty) is not a published value (R4-7)
+    const grp = rawGrp.filter(r => { const pv = publishedValue(r as unknown as GuardRow); return pv != null && !isImplausibleZero(id, pv); });
     if (grp.length === 0) continue;
     const getCode = (r: IndicatorRow): string | undefined =>
       (r as unknown as { race_code?: string }).race_code ?? r.race_group;

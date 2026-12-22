@@ -63,8 +63,9 @@ export function splitVintage(label: string): SplitLabel {
     }
   }
   if (qualifier == null) return { base, qualifier: null, year: null };
-  const y = /\b((?:19|20)\d{2})\b/.exec(qualifier);
-  return { base, qualifier, year: y ? Number(y[1]) : null };
+  // a range ("ACS 2020–2024") is dated by the year it ends
+  const years = qualifier.match(/\b(?:19|20)\d{2}\b/g);
+  return { base, qualifier, year: years ? Number(years[years.length - 1]) : null };
 }
 
 export interface IndicatorVariant<T = unknown> {

@@ -75,6 +75,8 @@ interface Props {
   catalog?: CatalogEntry[];
   /** visible registry indicators that exist only in whole-file legacy sources (not in any shard) */
   legacyOnly?: number;
+  /** the visible indicators behind `legacyOnly`, by name, so nothing is hidden */
+  unavailable?: Array<{ id: string; label: string; domain: string }>;
   /** fetches the rows of one geography (one shard); without it only `data` is used */
   loadGeo?: (geo: CompareGeo) => Promise<CompareRow[]>;
 }
@@ -84,7 +86,7 @@ const selectStyle = { fontSize: 16, padding: '8px 10px', minHeight: 40, border: 
 const fieldStyle = { flex: '1 1 240px', minWidth: 0 } as const;
 const labelStyle = { display: 'block', fontSize: 12, color: '#565c65', marginBottom: 4 } as const;
 
-export default function CompareClient({ data = [], geoNames = {}, geos, catalog, legacyOnly = 0, loadGeo }: Props) {
+export default function CompareClient({ data = [], geoNames = {}, geos, catalog, legacyOnly = 0, unavailable = [], loadGeo }: Props) {
   const [geoA, setGeoA] = useState('');
   const [geoB, setGeoB] = useState('');
   const [domain, setDomain] = useState('');
@@ -134,7 +136,7 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
   // ── domains and indicators ──
   const catalogDomains = useMemo(() => new Set((catalog ?? []).map((e) => e.domain)), [catalog]);
   const availableDomains = useMemo(() => {
-    if (catalog) return DOMAIN_OPTIONS.map((o) => (o.value && !catalogDomains.has(o.value) ? { ...o, label: `${o.label} (Results page only)` } : o));
+    if (catalog) return DOMAIN_OPTIONS.map((o) => (o.value && !catalogDomains.has(o.value) ? { ...o, label: `${o.label} (not available by place)` } : o));
     const domainsInData = new Set(data.map((r) => canonicalDomain(r.domain)).filter(Boolean));
     return DOMAIN_OPTIONS.filter((o) => o.value === '' || domainsInData.has(o.value));
   }, [catalog, catalogDomains, data]);
@@ -339,14 +341,25 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
 
       {catalog && domain && !catalogDomains.has(domain) && (
         <p role="note" style={{ fontSize: 13, color: '#565c65', margin: '0 0 1rem' }}>
-          {domainLabel(domain)} indicators are not yet available in side-by-side compare: their figures are published in whole-state source files that are not split by geography yet.
-          {' '}You can read them on the <a href="/results">Results page</a>.
+          {domainLabel(domain)} indicators cannot be compared side by side: their published figures cover the United States, metro areas, schools or colleges, not a state, county, city, ZIP code or census tract.
+          {' '}Where a file exists you can still download it on the <a href="/downloads">Downloads page</a>.
         </p>
       )}
       {catalog && legacyOnly > 0 && !domain && (
-        <p style={{ fontSize: 12, color: '#565c65', margin: '-0.75rem 0 1rem' }}>
-          {catalog.length.toLocaleString('en-US')} indicators are available here. {legacyOnly.toLocaleString('en-US')} more are published only in whole-state source files and are not yet in side-by-side compare; find them on the <a href="/results">Results page</a>.
-        </p>
+        <div style={{ fontSize: 12, color: '#565c65', margin: '-0.75rem 0 1rem' }}>
+          <p style={{ margin: 0 }}>
+            {catalog.length.toLocaleString('en-US')} indicators are available here. {legacyOnly.toLocaleString('en-US')} more cannot be compared by place: their source covers only the United States, metro areas, schools or colleges, or two source files disagree and no value has been chosen.
+            {' '}Files that exist can be downloaded on the <a href="/downloads">Downloads page</a>.
+          </p>
+          {unavailable.length > 0 && (
+            <details style={{ marginTop: 4 }}>
+              <summary style={{ cursor: 'pointer' }}>Which indicators are these?</summary>
+              <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+                {unavailable.map((u) => <li key={u.id}>{u.label} <span style={{ color: '#71767a' }}>({domainLabel(u.domain)})</span></li>)}
+              </ul>
+            </details>
+          )}
+        </div>
       )}
       {geoA && geoA === geoB && (
         <p role="note" style={{ fontSize: 12, color: '#565c65', margin: '0 0 1rem' }}>Geography A and Geography B are the same place; choose a different one to see a difference.</p>

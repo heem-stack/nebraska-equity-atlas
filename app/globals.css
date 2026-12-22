@@ -1251,6 +1251,13 @@ footer a { color: rgba(255,255,255,0.8); }
 .az-data-table td { padding: 5px 8px; border-bottom: 1px solid #f0f0f0; }
 .az-data-table tr:hover td { background: #f8f9fa; }
 @media (max-width: 768px) { .az-wrap { flex-direction: column; } .az-sidebar { width: 100%; display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; } .az-pill { width: auto; } .az-main { padding: 16px; } }
+/* R4-8 touch targets (live re-test #4): the domain chips, Run Analysis and Export CSV reach 44 px on phones; the glossary links (RD, RR, MAPD, PAR%) in a chart footer reach 24 px at every width */
+@media (max-width: 768px) {
+  .az-pill { min-height: 44px; padding: 12px 14px; }
+  .az-run { min-height: 44px; }
+  .az-export { min-height: 44px !important; padding: 10px 14px !important; }
+}
+.az-chart-panel button:not(.az-export) { min-height: 24px; min-width: 24px; padding: 4px 2px !important; }
 
 /* ── Loading Skeletons ── */
 .skeleton {

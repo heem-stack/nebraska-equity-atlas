@@ -68,6 +68,7 @@ export default function CompareDataLoader() {
         geos={geos}
         catalog={catalog?.entries}
         legacyOnly={catalog?.legacyOnly ?? 0}
+        unavailable={catalog?.unavailable}
         loadGeo={loadGeoRows}
       />
     </>
