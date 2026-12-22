@@ -180,11 +180,15 @@ export interface GeographyScope {
 /** how many names a note shows before "and N more" (the rest stay in the page, behind a disclosure) */
 export const NOTE_LIST_CAP = 6;
 
-/** "A, B, C" and, past the cap, "A, B, C, D, E, F and 21 more" with the remaining names in an expandable <details> (Round 9, F2: the GW-2 note named 26 series) */
+/**
+ * "A, B, C" and, past the cap, "A, B, C, D, E, F and 21 more" with the remaining names in an expandable <details> (Round 9, F2: the GW-2 note named 26 series).
+ * The look lives in app/globals.css (.az-more, .az-more-summary), not in inline styles: a phone needs a 44 px tap target for the summary (Round 12, F2:
+ * it measured 56 x 11 px with 10 px text), and an inline display / font-size would defeat the breakpoint rule.
+ */
 const list = (a: string[]): string => {
   if (a.length <= NOTE_LIST_CAP) return a.join(', ');
   const rest = a.slice(NOTE_LIST_CAP);
-  return `${a.slice(0, NOTE_LIST_CAP).join(', ')} <details class="az-more" style="display:inline"><summary style="display:inline;cursor:pointer;color:#0b4778;text-decoration:underline">and ${rest.length} more</summary>${rest.join(', ')}</details>`;
+  return `${a.slice(0, NOTE_LIST_CAP).join(', ')} <details class="az-more"><summary class="az-more-summary">and ${rest.length} more</summary>${rest.join(', ')}</details>`;
 };
 
 /**
