@@ -716,6 +716,45 @@ function resolveTractName(fips11: string): string {
   return county ? `Census Tract ${tractLabel}, ${county}` : `Census Tract ${tractLabel} (FIPS ${fips11})`;
 }
 
+/** The id the place shards, geo_crosswalk.json and /results use for a place name: "Omaha" -> city_omaha, "St. Libory CDP" -> city_st._libory_cdp
+ *  (runs of whitespace or ':' -> '_', lower-cased; lib/geo-shard.ts placeSlug is the same rule). */
+const placeIdOfName = (name: string): string => `city_${name.replace(/[\s:]+/g, '_').toLowerCase()}`;
+
+/**
+ * Census-designated places and other crosswalk places that have no Census place code in geo_place_bridge.json (28 CDPs and
+ * Boys Town), so PLACE_NAMES cannot name them. Spelled as geo_crosswalk.json spells them (without ", NE").
+ * __tests__/results-place-fips-name.test.ts compares every crosswalk place with resolveGeoName, so a new place that is
+ * missing here fails there instead of showing a title-cased slug.
+ */
+const UNCODED_PLACE_NAMES: string[] = [
+  'Archer CDP', 'Aten CDP', 'Belmar CDP', 'Bow Valley CDP', 'Boys Town', 'Chalco CDP', 'Cheney CDP', 'Fontanelle CDP', 'Glenwood CDP',
+  'Harrisburg CDP', 'Holmesville CDP', 'Inavale CDP', 'Keystone CDP', 'King Lake CDP', 'Lakeview CDP', 'Martell CDP', 'Martin CDP',
+  'Melia CDP', 'Odessa CDP', 'Offutt AFB CDP', 'Overland CDP', 'St. Libory CDP', 'Tryon CDP', 'Venice CDP', 'Walton CDP', 'Wann CDP',
+  'Woodland Hills CDP', 'Woodland Park CDP', 'Yankee Hill CDP',
+];
+
+let placeNameByIdCache: Map<string, string> | null = null;
+/** Place name for a place id ("city_mccook" -> "McCook"), or undefined for an id the tables do not know. */
+function placeNameById(id: string): string | undefined {
+  if (!placeNameByIdCache) {
+    placeNameByIdCache = new Map();
+    for (const name of [...Object.values(PLACE_NAMES), ...UNCODED_PLACE_NAMES]) placeNameByIdCache.set(placeIdOfName(name), name);
+  }
+  return placeNameByIdCache.get(id.toLowerCase());
+}
+
+/**
+ * The place id (public/data/geo_shards/place/<id>.json, geo_crosswalk.json) for a 7-digit Nebraska place code, or null for
+ * anything else, including a 7-digit code that is not a Nebraska place. geo_place_bridge.json (embedded as PLACE_NAMES)
+ * is the authority: Omaha 3137000 -> city_omaha, Lincoln 3128000 -> city_lincoln.
+ */
+export function placeShardIdForFips(fips: string): string | null {
+  const code = (fips ?? '').trim();
+  if (!/^\d{7}$/.test(code)) return null;
+  const name = PLACE_NAMES[code];
+  return name ? placeIdOfName(name) : null;
+}
+
 export function resolveGeoName(rawGeoId: string, geoType?: string): string {
   if (!rawGeoId) return '';
   // 2026-12-18 (Census Tract / QCT page-title bug): checked before the generic ">5-digit FIPS"
@@ -766,9 +805,12 @@ export function resolveGeoName(rawGeoId: string, geoType?: string): string {
     const cityName = geoId.slice(5).trim();
     return `${cityName}, Nebraska`;
   }
-  // city_omaha → "Omaha, Nebraska" (geo_crosswalk place IDs)
+  // city_omaha → "Omaha, Nebraska" (geo_crosswalk place IDs). The name comes from the tables, not from title-casing the
+  // slug, which flattened "Archer CDP" to "Archer Cdp" and "McCook" to "Mccook".
   if (/^city_/i.test(geoId)) {
-    const cityName = geoId.slice(5).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    const known = placeNameById(geoId);
+    if (known) return `${known}, Nebraska`;
+    const cityName = geoId.slice(5).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace(/\bCdp$/, 'CDP');
     return `${cityName}, Nebraska`;
   }
   // Plain-text geo params: lowercase city names (geo=omaha) or county names (geo=douglas).

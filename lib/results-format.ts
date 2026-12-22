@@ -5,6 +5,8 @@ import shared from './data-standard-constants.json';
  */
 
 import { formatIndicatorValue, type IndicatorMeta } from './indicator-registry';
+import { placeShardIdForFips } from './geo-name';
+import { publishedValue, type GuardRow } from './data-guards';
 
 const FRACTION_NAMED_PCT_MEASURES =
   /^(pct_(low|midlow|midhigh|high)pov_(all|prim|mid|high)schls|p_student_cat_of_total_cat|pct_future_ready_lc|pct_in_high_poverty_neighborhood|race_p_hrnt)$/;
@@ -368,18 +370,27 @@ export function normalizeRequestedDomain(slug: string): string {
  * wording) key on "NE" only, so ?geo=31 showed the statewide header over a county/ZIP-sized result set.
  * Only a bare two-digit "31" with no geography type, or type "state", is folded; any other geoType keeps
  * its own meaning.
+ *
+ * The same goes for a 7-digit Census place code (3137000 = Omaha, the id the source files use): with no type or a
+ * place type it names the same place as the place id (city_omaha), so it is folded to that id and the page loads the
+ * place's own shard exactly as ?geo=city_omaha does. Without this the code matched only the few legacy rows whose
+ * composite id ends in it (7 indicators for Omaha, against 363). A 7-digit code that is not a Nebraska place is left
+ * as it is, and isRecognizableGeo then says it could not be found.
  */
 export function normalizeGeoParam(geo: string, geoType: string | undefined): string {
   const g = (geo ?? '').trim();
   const t = (geoType ?? '').trim().toLowerCase();
-  return g === '31' && (t === '' || t === 'state') ? 'NE' : g;
+  if (g === '31' && (t === '' || t === 'state')) return 'NE';
+  if (/^\d{7}$/.test(g) && (t === '' || /^(place|city|cdp)$/.test(t))) return placeShardIdForFips(g) ?? g;
+  return g;
 }
 
 /**
  * The /results URL contract for the place: `?geo=<id>` plus an optional `&geoType=` (`level=` is accepted as an
  * alias). Forms: 'NE' or '31' = the state; 5-digit 31xxx = county; 5-digit 68xxx/69xxx = ZIP (ZCTA); 11-digit
  * 31xxxxxxxxx = census tract (auto-detected, so geoType is optional); 'City:Omaha' / 'Omaha' + geoType=city = a
- * place; a county name + geoType=county. The explicit type, when given, always wins; `level` is only the fallback
+ * place; 7-digit 31xxxxx = a Census place code, folded to the place id by normalizeGeoParam (3137000 = city_omaha);
+ * a county name + geoType=county. The explicit type, when given, always wins; `level` is only the fallback
  * for a missing geoType. Returns the type to use ('' when the id alone decides, as for ZIP and county, which the
  * loader tells apart by id).
  */
@@ -422,7 +433,9 @@ export function isRecognizableGeo(geo: string, geoType?: string): boolean {
   const g = (geo ?? '').trim();
   if (!g) return false;
   if (/^(NE|31)$/i.test(g)) return true;
-  if (/^\d{5}$/.test(g) || /^\d{7}$/.test(g) || /^\d{11}$/.test(g)) return true;
+  if (/^\d{5}$/.test(g) || /^\d{11}$/.test(g)) return true;
+  // a 7-digit code is a Census place code: only a Nebraska place in geo_place_bridge.json is a place we can look up
+  if (/^\d{7}$/.test(g)) return placeShardIdForFips(g) !== null;
   if (/^(QCT:)?\d+$/i.test(g)) return /^(us|national|cbsa|msa|qct|tract|census_tract)$/i.test((geoType ?? '').trim());
   return /^[A-Za-z][A-Za-z0-9 .:'_-]*$/.test(g);
 }
@@ -576,6 +589,47 @@ export function suppressionCategory(reason: string | null | undefined, indicator
     return isJailIndicator(indicatorId, undefined) ? 'not_sampled' : 'not_published';
   }
   return 'small_sample';
+}
+
+/** Why a value is not shown, as a clause for a sentence ("... are suppressed because <clause>"), per category. */
+const UNPUBLISHED_CLAUSE: Record<SuppressionCategory, string> = {
+  small_sample: 'the population is too small for a reliable figure',
+  coded: 'the source reports only that they lie beyond its range',
+  zero_population: 'no one in the group lives there',
+  not_published: 'the source does not publish them for this place',
+  not_sampled: 'this place is not in the source\u2019s survey sample',
+};
+
+export interface UnpublishedSummary {
+  /** rows the source reports for this place (one per indicator, group and year) */
+  values: number;
+  /** distinct indicators among them */
+  indicators: number;
+  /** the most common reason, as a clause: "the population is too small for a reliable figure" */
+  because: string;
+}
+
+/**
+ * What a place's rows are when none of them can be shown: the source reports `values` of them for `indicators`
+ * indicators, and every one is suppressed or unreliable (publishedValue is null for all). Null when the place has no
+ * rows at all (that is "no data", a different message) or when at least one row has a value to show. The page uses it
+ * so a place such as Archer CDP (4 values, all an exact 0% or 100% from a handful of residents) does not read
+ * "0 indicators with data" as if nothing had been reported.
+ */
+export function unpublishedSummary(rows: Array<GuardRow & { indicator_id: string }>): UnpublishedSummary | null {
+  if (rows.length === 0) return null;
+  const ids = new Set<string>();
+  const byCategory = new Map<SuppressionCategory, number>();
+  for (const r of rows) {
+    if (publishedValue(r) != null) return null;
+    ids.add(r.indicator_id);
+    const c = suppressionCategory(r.suppression_reason, r.indicator_id);
+    byCategory.set(c, (byCategory.get(c) ?? 0) + 1);
+  }
+  let top: SuppressionCategory = 'small_sample';
+  let topN = -1;
+  for (const [c, n] of byCategory) if (n > topN) { top = c; topN = n; }
+  return { values: rows.length, indicators: ids.size, because: UNPUBLISHED_CLAUSE[top] };
 }
 
 // ── Reader-facing source and measure labels ─────────────────────────────────────────────────────────────

@@ -52,7 +52,7 @@ import { WRAP_LABEL_STYLE } from '@/lib/indicator-display';
 import { ADDITIONAL_DATA_FILES } from '@/lib/data-registry';
 import { FOLDED_COPY_IDS } from '@/lib/fold-copies.generated';
 import { loadIndicatorRegistry, type Registry, type IndicatorMeta } from '@/lib/indicator-registry';
-import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, type SuppressionCategory } from '@/lib/results-format';
+import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, unpublishedSummary, type SuppressionCategory } from '@/lib/results-format';
 import { RACE_BASIS_CAPTION, type RaceBasis } from '@/lib/indicator-registry';
 import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, indicatorsWithData } from '@/lib/data-guards';
 import { knownMeasureLabel } from '@/lib/measure-labels';
@@ -5056,6 +5056,8 @@ export default function ResultsClient({
   // geography. The site-wide definition (lib/data-guards.ts); the older distinctIndicatorCount below only decides
   // whether the list is long enough to need a search hint.
   const indicatorsWithDataCount = useMemo(() => indicatorsWithData(rows), [rows]);
+  // Rows exist but none can be shown (Archer CDP: 4 values, every one suppressed): the copy says so instead of "0 indicators with data".
+  const unpublished = useMemo(() => unpublishedSummary(rows), [rows]);
   const distinctIndicatorCount = useMemo(() => {
     const seen = new Set<string>();
     for (const r of pivotedAll) seen.add(`${metricKey(r.indicator_id)}|||${normalizeMeasureForKey(r.measure || r.indicator_id)}|||${r.domain}`);
@@ -5119,7 +5121,7 @@ export default function ResultsClient({
           </p>
           <p style={{ color: '#565C65', marginBottom: '1rem' }}>
             {!geoRecognized
-              ? `"${geo}" is not a place we can look up. Use a county or city name, a 5-digit ZIP code, a 5-digit county FIPS code (31001 to 31185) or an 11-digit census tract number (for example 31055000200), or return to search.`
+              ? `"${geo}" is not a place we can look up. Use a county or city name, a 5-digit ZIP code, a 5-digit county FIPS code (31001 to 31185), a 7-digit Nebraska place code (for example 3137000 for Omaha) or an 11-digit census tract number (for example 31055000200), or return to search.`
               : hasDataInOtherDomains
               ? `This location has data in other domains, but none in ${requestedDomainLabel} yet. Try "All Domains" or a different domain for this same location.`
               : 'No data found for this location. Return to search and try a different county or city.'}
@@ -5259,6 +5261,10 @@ export default function ResultsClient({
     }
     const comparable = [...latest.values()];
     const place = resolveGeoName(geo, geoType);
+    if (unpublished) {
+      const { values, indicators, because } = unpublished;
+      return `${place} has ${values} reported value${values !== 1 ? 's' : ''} for ${indicators} indicator${indicators !== 1 ? 's' : ''}, but ${values !== 1 ? 'all are' : 'it is'} suppressed because ${because}, so there is nothing to compare yet.`;
+    }
     if (comparable.length === 0) {
       return `There is not enough ${raceALabel} data for ${place} to compare with ${baselineLong}. Try another group in the Compare menu, or search the county.`;
     }
@@ -5287,9 +5293,12 @@ export default function ResultsClient({
       body: `This area has a small ${raceA} population or limited survey sample. Many estimates may be suppressed or have wide margins of error. Avoid comparing small groups.` });
   } else if (showDataQualityWarning) {
     dataNotes.push({ key: 'thin', title: 'Limited data reliability',
-      body: 'The Black population in this area may be too small for statistically reliable estimates. Rates based on fewer than 10 observations are suppressed.' });
+      body: `The ${raceALabel} population in this area may be too small for statistically reliable estimates. Rates based on fewer than 10 observations are suppressed.` });
   }
-  if (pivotedAll.length > 0 && pivotedAll.length < 10) {
+  if (unpublished) {
+    dataNotes.push({ key: 'unpublished', title: 'No values to show for this place',
+      body: `The source reports ${unpublished.values} value${unpublished.values !== 1 ? 's' : ''} for ${unpublished.indicators} indicator${unpublished.indicators !== 1 ? 's' : ''} here, but ${unpublished.values !== 1 ? 'every one is' : 'it is'} suppressed (${'\u2014\u2020'} in the table) because ${unpublished.because}. Search the county for figures that can be shown.` });
+  } else if (pivotedAll.length > 0 && pivotedAll.length < 10) {
     dataNotes.push({ key: 'limited', title: 'Limited data coverage',
       body: `Only ${indicatorsWithDataCount} indicator${indicatorsWithDataCount !== 1 ? 's have' : ' has'} data for this location. Smaller cities often have limited federal data. For more, try searching a nearby county.` });
   }
@@ -5330,7 +5339,9 @@ export default function ResultsClient({
           {headlineText}
         </h2>
         <p style={{ margin: '0.375rem 0 0', fontSize: '0.875rem', color: '#565C65' }}>
-          {indicatorsWithDataCount.toLocaleString('en-US')} indicators with data across {availableDomains.length} topic{availableDomains.length !== 1 ? 's' : ''}. Gaps are measured against {baselineLong}.
+          {unpublished
+            ? `No indicator has a value to show here yet: the ${unpublished.values} reported value${unpublished.values !== 1 ? 's' : ''} (${unpublished.indicators} indicator${unpublished.indicators !== 1 ? 's' : ''} in ${availableDomains.length} topic${availableDomains.length !== 1 ? 's' : ''}) ${unpublished.values !== 1 ? 'are' : 'is'} suppressed.`
+            : `${indicatorsWithDataCount.toLocaleString('en-US')} indicators with data across ${availableDomains.length} topic${availableDomains.length !== 1 ? 's' : ''}. Gaps are measured against ${baselineLong}.`}
         </p>
         <p style={{ margin: '0.25rem 0 0', fontSize: '0.8125rem', color: '#565C65' }}>
           Colors: <span style={{ color: '#D54309', fontWeight: 700 }}>Large gap</span> (2× or more) · <span style={{ color: '#8A5A00', fontWeight: 700 }}>Moderate gap</span> (1.5–2×) · <span style={{ color: '#007A14', fontWeight: 700 }}>Small gap</span> (under 1.5×) · <span style={{ color: '#1A4480', fontWeight: 700 }}>Better than avg</span> (under 0.9×). A “~” before a number is an estimated state average.

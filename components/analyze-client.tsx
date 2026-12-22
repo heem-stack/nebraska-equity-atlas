@@ -145,6 +145,7 @@ const RACE_COLORS: Record<string, string> = {
   'People of Color': '#6366F1',
 };
 
+const WHITE_NH_CODES = new Set(['WNH', 'W_NH', 'White alone, not Hispanic', 'White Non-Hispanic', 'White Alone, Non-Hispanic', 'White, Non-Hispanic', 'White alone, non-Hispanic']);
 const RACE_CODE_TO_LABEL: Record<string, string> = {
   'B': 'Black', 'BLA': 'Black', 'Black or African American': 'Black', 'black': 'Black',
   'Black or African American alone': 'Black', 'Black/African American': 'Black',
@@ -606,6 +607,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   const realMap = useMemo(() => {
     type RaceEntry = { black: number | null; white: number | null; rr: number | null; hispanic?: number | null; asian?: number | null; aian?: number | null; nhpi?: number | null; multiracial?: number | null; other?: number | null; ne_state_avg?: number | null };
     const map = new Map<string, RaceEntry>();
+    const whiteNh = new Set<string>();
     for (const tool of Object.values(toolData)) {
       for (const row of tool.allrace) {
         if (isImplausibleZero(row.indicator_id, row.value)) continue; // a 0 stored for a group is not a published rate (R4-7)
@@ -613,7 +615,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         const entry = map.get(row.indicator_id)!;
         const rc = row.race_code;
         if ((rc === 'B' || rc === 'BLA') && entry.black == null) entry.black = row.value;
-        else if ((rc === 'W' || rc === 'WNH' || rc === 'W_NH' || rc === 'WHI') && entry.white == null) entry.white = row.value;
+        // a series published for both "White alone" (W) and "White alone, not Hispanic" (WNH): prefer White alone, not Hispanic, the
+        // White every other card and the economics page read (GW-2 printed White alone, 8.6% / $79,447, beside 8.4% / $79,885 elsewhere)
+        else if ((rc === 'WNH' || rc === 'W_NH') && !whiteNh.has(row.indicator_id)) { entry.white = row.value; whiteNh.add(row.indicator_id); }
+        else if ((rc === 'W' || rc === 'WHI') && entry.white == null) entry.white = row.value;
         else if ((rc === 'H' || rc === 'HIS') && entry.hispanic == null) entry.hispanic = row.value;
         else if ((rc === 'A' || rc === 'ASI' || rc === 'ASIAN') && entry.asian == null) entry.asian = row.value;
         else if ((rc === 'AIA' || rc === 'AIAN' || rc === 'I') && entry.aian == null) entry.aian = row.value;
@@ -780,6 +785,18 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     return `${fmtVal(focusVal)} ${fLabel}${others.length ? ` (vs ${others.join(', ')})` : ''}`;
   }
 
+  /**
+   * The focus group's figure in prose, with the comparison group named once: "21.9%, compared with 8.4% for White". dynCmpStr lists every
+   * group in brackets; that list read badly when pasted into a sentence ("a 21.9% AIAN (vs 8.4% White, 26.6% Black ...) poverty rate").
+   */
+  function cmpPhrase(c: CvResult | null, unit = '%', dp = 1): string | null {
+    const f = getGroupValue(c, focusRace);
+    if (f == null) return null;
+    const fmtVal = (v: number) => unit === '$' ? fmtDollar(v) : `${fmt(v, dp)}${unit}`;
+    const r = focusRace === compareRace ? null : getGroupValue(c, compareRace);
+    return r != null ? `${fmtVal(f)}, compared with ${fmtVal(r)} for ${cLabel}` : fmtVal(f);
+  }
+
   // Build per-race rows: focus race with dynamic RR, then all other available races
   function dynRaceRows(c: CvResult | null, label: string, unit = '%', dp = 1): string {
     if (!c) return row('flag-gold', label, 'Data not available for selected indicator.');
@@ -810,8 +827,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const addRow = (code: string, value: number) => {
       if (value == null) return;
       const label = RACE_CODE_TO_LABEL[code] ?? code;
-      if (!seen.has(label)) { seen.add(label); result.push({ race_group: label, rate: value }); }
+      if (!seen.has(label)) { seen.add(label); result.push({ race_group: label, rate: value }); if (WHITE_NH_CODES.has(code)) whiteNhSeen = true; return; }
+      // prefer White alone, not Hispanic over White alone when a series carries both (the White every other card reads)
+      if (label === 'White' && WHITE_NH_CODES.has(code) && !whiteNhSeen) { const w = result.find(x => x.race_group === 'White'); if (w) w.rate = value; whiteNhSeen = true; }
     };
+    let whiteNhSeen = false;
     // Process toolData FIRST so curated tool values take priority over raw geo data
     for (const tool of Object.values(toolData)) {
       for (const ar of tool.allrace) {
@@ -1356,7 +1376,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         ? row('flag-red', `Homeownership Rate (${HOWN_VINTAGE})`, dynCmpStr(own) + (ownGap ? ` — ${fmt(ownGap, 2)}x gap` : ''))
         : row('flag-red', 'Homeownership Rate', `${fLabel} homeownership significantly below ${cLabel}`),
       pre1940
-        ? row('flag-gold', 'Pre-1940 Housing Stock Share', `${fmt(getGroupValue(pre1940, focusRace) ?? 0)}% ${fLabel}-occupied${getGroupValue(pre1940, compareRace) != null ? ` vs ${fmt(getGroupValue(pre1940, compareRace)!)}% ${cLabel}` : ''} ? older housing = higher infra costs`)
+        ? row('flag-gold', 'Pre-1940 Housing Stock Share', `${fmt(getGroupValue(pre1940, focusRace) ?? 0)}% ${fLabel}-occupied${getGroupValue(pre1940, compareRace) != null ? ` vs ${fmt(getGroupValue(pre1940, compareRace)!)}% ${cLabel}` : ''} — older housing = higher infra costs`)
         : row('flag-gold', 'Pre-1940 Housing Stock Share', focusRace === 'black'
             ? `${supplementalData['UP-5'].pre1940_black_pct}% of ${fLabel}-occupied NE housing`
             : own && getGroupValue(own, focusRace) != null
@@ -1804,14 +1824,24 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- GW-3: Comparable Outcomes Database ------------------------------------
   function runGW3() {
     const ptype = inp('gw3-type', 'Workforce Development');
-    const examples: Record<string, string> = {
-      'Workforce Development': '? CareerAdvance KC (Kansas City, MO): 72% job placement, avg wage gain $8,200/yr for participants of color\n? Urban League NE Job Training: 68% employment rate, avg $15.50/hr starting wage\n? HIRE360 (Chicago): 85% minority hire on construction projects',
-      'Housing Stability': '? Resident One (Omaha): 94% housing retention at 12 months, avg savings $4,800\n? NALCAB Homeownership: 78% sustainable homeownership rate for Black buyers post-counseling\n? HUD FSS Program: avg $7,200 escrow savings over 5 years',
-      'Education Access': "? My Brother's Keeper (national): 15% improvement in graduation rates\n? Nebraska College Preparatory Academy: 100% college acceptance, 68% first-gen college students\n? Urban League NE Scholarships: $2.1M awarded, 94% recipient graduation rate",
-      'Health Access': '? FQHCs: 85% uninsured patient retention, $650 avg cost savings/visit\n? Community Health Workers: 40% reduction in ER visits for participants\n? Healthy Neighborhoods Omaha: 23% improvement in preventive care access',
+    // The atlas holds no published program-evaluation results. This card used to print typed examples ("avg wage gain $8,200/yr for
+    // participants of color", placement and retention rates of named programs) that did not change with geography or group and had no
+    // loaded source (live re-test #5, R5-2). It now says so and shows the one atlas indicator each program area is judged against.
+    const unemp = unempSeries();
+    const hown = hownSeries();
+    const baselines: Record<string, { label: string; c: CvResult | null }> = {
+      'Workforce Development': { label: `Unemployment rate (${unemp.name})`, c: unemp.c },
+      'Housing Stability': { label: `Homeownership rate (${hown?.vintage ?? HOWN_VINTAGE})`, c: hown },
+      'Education Access': { label: 'Four-year graduation rate', c: cv(GRAD_ID) },
+      'Health Access': { label: `Uninsured rate (${ACS_VINTAGE})`, c: cv('acs5_2024.uninsured') },
     };
-    const data2 = examples[ptype] || 'Comparable outcome data for this program type. Contact SBN Data Team for custom research.';
-    out('gw3', `<div class="az-needs" style="white-space:pre-line">${data2}</div><div class="az-cite">Source: Published program evaluations, federal NOFA data, and NEA sector analysis. Citations available upon request for grant use.</div>`);
+    const base = baselines[ptype] ?? baselines['Workforce Development'];
+    const phrase = cmpPhrase(base.c);
+    out('gw3', wrap(
+      row('flag-gold', 'Comparable program outcomes', 'Not available in the atlas: it holds no published program-evaluation results (placement, retention or wage-gain rates), so none are shown. Cite the evaluation reports of the programs you compare against.'),
+      row('flag-red', `Atlas baseline — ${base.label}`, phrase ? `${fLabel}: ${phrase}` : `not available for ${fLabel} in this geography`),
+      cite(`Source: Nebraska Equity Atlas loaded data (${base.label}). The baseline is the gap a program in this area is meant to close; it is not a program result.`),
+    ));
   }
 
   // -- GW-4: Budget Justification Builder ------------------------------------
@@ -1820,10 +1850,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const unemp = cv('economics.unemployment_race_epi');
     const inc = cv('acs5_2024.median_household_income');
     const costs: Record<string, string> = {
-      'Workforce Development': 'Cost-per-participant benchmark: $4,200?$7,800 (WIOA comparable programs). Staff wages: $22-28/hr program coordinator; $18-22/hr case manager. Overhead: 15-20% (federal de minimis rate).',
-      'Housing': 'Cost-per-household stabilization: $1,200?$3,500 (HUD comparable). Housing counselor wages: $20-26/hr. Down payment assistance: avg $7,500 per household (NE DED benchmark).',
-      'Health': 'Cost-per-patient: $850?$1,400 (FQHC look-alike comparable). CHW wages: $18-22/hr (HRSA CHW workforce data). Outreach: $125-200 per enrolled patient.',
-      'Education': 'Cost-per-student: $1,800?$3,200 (after-school academic programs). Tutoring: $25-40/hr (NE educator wage data). Materials: $200-350/student.',
+      'Workforce Development': 'Cost-per-participant benchmark: $4,200–$7,800 (WIOA comparable programs). Staff wages: $22-28/hr program coordinator; $18-22/hr case manager. Overhead: 15-20% (federal de minimis rate).',
+      'Housing': 'Cost-per-household stabilization: $1,200–$3,500 (HUD comparable). Housing counselor wages: $20-26/hr. Down payment assistance: avg $7,500 per household (NE DED benchmark).',
+      'Health': 'Cost-per-patient: $850–$1,400 (FQHC look-alike comparable). CHW wages: $18-22/hr (HRSA CHW workforce data). Outreach: $125-200 per enrolled patient.',
+      'Education': 'Cost-per-student: $1,800–$3,200 (after-school academic programs). Tutoring: $25-40/hr (NE educator wage data). Materials: $200-350/student.',
     };
     const cost = costs[ptype] || 'Standard program cost benchmarks vary by program type.';
     const unempFoc = getGroupValue(unemp, focusRace); const unempCmp = getGroupValue(unemp, compareRace);
@@ -1958,9 +1988,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (type === 'Employment' || type === 'All') {
       if (neocCharges.length > 0) {
         const avg = Math.round(neocCharges.reduce((a, b) => a + b, 0) / neocCharges.length);
-        items.push(row('flag-red', 'NEOC Race Charges (Annual Total)', `${avg} avg/yr (${neocCharges.join(', ')} ? recent years)`));
+        items.push(row('flag-red', 'NEOC Race Charges (Annual Total)', `${avg} avg/yr (${neocCharges.join(', ')} — recent years)`));
       } else {
-        items.push(row('flag-red', 'NEOC Race Charges (est.)', `${supplementalData['CL-5'].neoc_race_charge_pct_min}?${supplementalData['CL-5'].neoc_race_charge_pct_max}% of all NEOC cases are race-based (FY2013-2025 avg; NEOC Annual Reports)`));
+        items.push(row('flag-red', 'NEOC Race Charges (est.)', `${supplementalData['CL-5'].neoc_race_charge_pct_min}–${supplementalData['CL-5'].neoc_race_charge_pct_max}% of all NEOC cases are race-based (FY2013-2025 avg; NEOC Annual Reports)`));
       }
     }
     if (type === 'Juvenile Justice' || type === 'All') {
@@ -1985,7 +2015,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         items.push(row('flag-red', 'Mortgage Denial Data', `NE HMDA 2024 available: ${statewideList(HMDA_ID, ', ')}`));
       }
     }
-    { const cj4 = supplementalData['CJ-4']; items.push(row('', 'Traffic Stop Disparity Index', `Black: ${cj4.black_disparity_min}?${cj4.black_disparity_max} | AIAN: ${cj4.aian_disparity_min}?${cj4.aian_disparity_max} | White: ${cj4.white_disparity} (${cj4.years})`)); }
+    { const cj4 = supplementalData['CJ-4']; items.push(row('', 'Traffic Stop Disparity Index', `Black: ${cj4.black_disparity_min}–${cj4.black_disparity_max} | AIAN: ${cj4.aian_disparity_min}–${cj4.aian_disparity_max} | White: ${cj4.white_disparity} (${cj4.years})`)); }
     items.push(cite('Source: NEOC Annual Reports FY2013-2025; NE JJ Annual Report FY2025; HMDA 2024; NCC Traffic Stop Report 2020. Formatted for legal brief use.'));
     out('cl2', `<div class="az-result">${items.join('')}</div>`);
   }
@@ -2561,11 +2591,14 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const popShareD = cv('population.race_share_2023');
     const _psPctD = getGroupValue(popShareD, focusRace) ?? 0;
     const popSharePct = popShareD ? `${_psPctD < 0.1 ? _psPctD.toFixed(3) : fmt(_psPctD, 1)}%` : null;
-    const povStat = pov ? `a ${dynCmpStr(pov)} poverty rate${pov.rr ? ' (' + fmt(pov.rr, 1) + 'x rate ratio)' : ''}` : `a poverty rate that is not available for ${fLabel} in this geography`;
-    const incStat = (inc && inc.focal != null) ? `a median household income of ${fmtDollar(inc.focal)}${inc.ref != null ? ` (vs ${fmtDollar(inc.ref)} ${cLabel})` : ''}` : `a median household income that is not available for ${fLabel} in this geography`;
-    const hownStat = hown ? `${dynCmpStr(hown)} homeownership rate` : `a homeownership rate that is not available for ${fLabel} in this geography`;
+    const povPhrase = cmpPhrase(pov);
+    const incPhrase = cmpPhrase(inc, '$');
+    const hownPhrase = cmpPhrase(hown);
+    const povStat = povPhrase ? `a poverty rate of ${povPhrase}${pov?.rr != null && focusRace !== compareRace ? ` (${fmt(pov.rr, 1)}x the ${cLabel} rate)` : ''}` : `a poverty rate that is not available for ${fLabel} in this geography`;
+    const incStat = incPhrase ? `a median household income of ${incPhrase}` : `a median household income that is not available for ${fLabel} in this geography`;
+    const hownStat = hownPhrase ? `a homeownership rate of ${hownPhrase}` : `a homeownership rate that is not available for ${fLabel} in this geography`;
     const nativityStat = `The foreign-born share and the linguistic-isolation rate of the ${fLabel} community are not available in the atlas, so this statement does not quantify language-access, credential-recognition or benefit-eligibility barriers.`;
-    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population${popSharePct != null ? ` (${popSharePct} of the state)` : ''} faces demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat} and ${incStat}. ${nativityStat} With ${hownStat}, ${fLabel} Nebraskans are excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2020–2024 (B02001, B17001, S1901, B25003). Per-group foreign-born and linguistic-isolation figures are not shown because the atlas has no verified value for them.</div></div>`);
+    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population${popSharePct != null ? ` (${popSharePct} of the state)` : ''} faces demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat}, and ${incStat}. ${nativityStat} With ${hownStat}, ${fLabel} Nebraskans are excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2020–2024 (B02001, B17001, S1901, B25003). Per-group foreign-born and linguistic-isolation figures are not shown because the atlas has no verified value for them.</div></div>`);
   }
 
   // -- CV-1: Voter Registration & Turnout Gap --------------------------------
@@ -2714,7 +2747,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       ...domainRows,
       '<div class="az-cite" style="font-weight:700;border-left:3px solid #374151;margin-top:8px;background:transparent">Race-Specific Equity Scores</div>',
       ...raceRows,
-      cite(`Source: Nebraska Equity Atlas REI methodology. Scores 0?100; 100 = perfect equity. IOD = Index of Disparity (lower = less disparity). ${reiRow.geo_type === 'county' ? 'County-level' : 'Statewide'} data.`),
+      cite(`Source: Nebraska Equity Atlas REI methodology. Scores 0–100; 100 = perfect equity. IOD = Index of Disparity (lower = less disparity). ${reiRow.geo_type === 'county' ? 'County-level' : 'Statewide'} data.`),
     ));
   }
 

@@ -1258,6 +1258,16 @@ footer a { color: rgba(255,255,255,0.8); }
   .az-export { min-height: 44px !important; padding: 10px 14px !important; }
 }
 .az-chart-panel button:not(.az-export) { min-height: 24px; min-width: 24px; padding: 4px 2px !important; }
+/* R5-5 touch targets (live re-test #5): on phones the banner selects, the tool inputs, the glossary buttons in a chart footer (MAPD, PAR%, RD, RR)
+   and the breadcrumb and footer links reach 44 px. Desktop layout is unchanged. */
+@media (max-width: 768px) {
+  .az-geo-banner select { min-height: 44px; }
+  .az-field select, .az-field input { min-height: 44px; }
+  .az-chart-panel button:not(.az-export) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .breadcrumb__link { display: inline-flex; align-items: center; min-height: 44px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .gov-banner a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 
 /* ── Loading Skeletons ── */
 .skeleton {
