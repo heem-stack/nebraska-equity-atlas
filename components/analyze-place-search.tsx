@@ -1,17 +1,21 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { loadPlaceOptions, searchPlaces, type PlaceOption } from '@/lib/analyze-places';
 
 /**
  * Type-ahead search over every Nebraska place that has a place shard (Round 9, F4). The list of places is fetched when the control is first
  * used; the control shows at most 8 matches, so the page never renders hundreds of options. A combobox: the input announces the list, the
  * arrow keys move through it, Enter picks, Escape closes. Inputs and options are 44 px tall on a phone (app/globals.css).
+ *
+ * `selectedName` is the label of the place the geography select currently holds ("" for Nebraska or a county): the box shows it, so the box
+ * never keeps an old pick after the select changes (Round 12, L1). Text the reader types without picking is left alone.
  */
-export default function PlaceSearch({ onPick }: { onPick: (place: PlaceOption) => void }) {
+export default function PlaceSearch({ onPick, selectedName = '' }: { onPick: (place: PlaceOption) => void; selectedName?: string }) {
   const inputId = useId();
   const listId = `${inputId}-list`;
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(selectedName);
+  useEffect(() => { setQuery(selectedName); }, [selectedName]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [places, setPlaces] = useState<PlaceOption[] | null>(null);

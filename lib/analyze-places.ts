@@ -1,3 +1,5 @@
+import { fetchData } from '@/lib/fetch-data';
+
 /**
  * Every Nebraska place that has a place shard (622 incl. census-designated places), for the /analyze geography search (Round 9, F4).
  *
@@ -56,17 +58,44 @@ export function placeGeoId(place: PlaceOption, knownCities: ReadonlyArray<{ id: 
   return knownCities.find((c) => c.shardKey === place.id)?.id ?? place.id;
 }
 
+/**
+ * The noun for a geography in a sentence ("11.8% of the city", "its share of the CDP"). The atlas knows a county id from a place id, the ten
+ * cities of the select ("City:Omaha") and census-designated places (the name carries "CDP"); it does not know a city from a village among
+ * the other places, so those are "place" (Round 12, M2: DM-5 said "its share of the city" for Archer CDP).
+ */
+export type GeoKind = 'county' | 'city' | 'CDP' | 'place';
+export function geoKind(geoId: string, name: string | null): GeoKind {
+  if (geoId.startsWith('City:')) return 'city';
+  if (!geoId.startsWith('city_')) return 'county';
+  return /\bCDP\b/.test(name ?? '') || /_cdp$/.test(geoId) ? 'CDP' : 'place';
+}
+
 let cache: Promise<PlaceOption[]> | null = null;
 
-/** Fetches geo_crosswalk.json once (about 40 KB gzipped); a failed fetch is not cached, so the next use retries. */
+async function fetchPlaces(init?: RequestInit): Promise<PlaceOption[]> {
+  const r = await fetchData('/data/geo_crosswalk.json', init);
+  if (!r.ok) throw new Error(`geo_crosswalk: HTTP ${r.status}`);
+  const rows = (await r.json()) as CrosswalkEntry[];
+  if (!Array.isArray(rows)) throw new Error('geo_crosswalk: not a list');
+  return placesFromCrosswalk(rows);
+}
+
+/**
+ * Fetches geo_crosswalk.json once (about 40 KB gzipped); a failed fetch is not cached, so the next use retries.
+ *
+ * Round 12 (F1): a browser that stored the pre-Release-7 file (1,232 entries, no places) under "max-age=31536000, immutable" serves it to a
+ * default fetch for up to a year. fetchData() asks for revalidation; if the list STILL holds no place (a proxy answering from its own old
+ * copy) it is fetched once more with cache "reload", which bypasses every cache and refreshes the stored entry. A list with no place after
+ * that is an error, never an empty list: the search then says it could not load the places instead of "No place matches".
+ */
 export function loadPlaceOptions(): Promise<PlaceOption[]> {
   if (!cache) {
-    cache = fetch('/data/geo_crosswalk.json')
-      .then((r) => { if (!r.ok) throw new Error(`geo_crosswalk: HTTP ${r.status}`); return r.json() as Promise<CrosswalkEntry[]>; })
-      .then((rows) => {
-        if (!Array.isArray(rows)) throw new Error('geo_crosswalk: not a list');
-        return placesFromCrosswalk(rows);
-      });
+    cache = (async () => {
+      let places = await fetchPlaces();
+      if (places.length === 0) places = await fetchPlaces({ cache: 'reload' });
+      if (places.length === 0) throw new Error('geo_crosswalk: no places in the list');
+      return places;
+    })();
     cache.catch(() => { cache = null; });
   }
   return cache;

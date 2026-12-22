@@ -1,4 +1,5 @@
 import { decodeShard, shardUrl, type GeoShard } from '@/lib/geo-shard';
+import { fetchData } from '@/lib/fetch-data';
 import { publishedValue, isSuppressedRow, type GuardRow } from '@/lib/data-guards';
 
 // Statewide CPS Voting and Registration Supplement rows (Nebraska state shard), used by the /analyze civic tools instead of
@@ -24,7 +25,7 @@ let cpsPromise: Promise<CpsRow[]> | null = null;
 
 export function loadCivicCpsRows(): Promise<CpsRow[]> {
   if (!cpsPromise) {
-    cpsPromise = fetch(shardUrl('state', '31'))
+    cpsPromise = fetchData(shardUrl('state', '31'))
       .then((r) => { if (!r.ok) throw new Error(`state shard: HTTP ${r.status}`); return r.json() as Promise<GeoShard>; })
       .then((shard) => {
         const out = new Map<string, CpsRow>();

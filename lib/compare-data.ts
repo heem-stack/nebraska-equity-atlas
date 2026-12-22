@@ -16,6 +16,7 @@ import { SHARD_V2_ENABLED, loadShardV2Rows } from './shard-v2-loader';
 import { publishedValue, isSuppressedRow, canonicalUnit, canonicalDomain, type GuardRow } from './data-guards';
 import { formatIndicatorDiff, type Registry } from './indicator-registry';
 import { resolveGeoName } from './geo-name';
+import { fetchData } from './fetch-data';
 
 // ─── geographies ────────────────────────────────────────────────────────────────
 
@@ -152,7 +153,7 @@ export function decodedToCompareRows(decoded: DecodedRow[], geoId: string): Comp
 export const shardToCompareRows = (shard: GeoShard): CompareRow[] => decodedToCompareRows(decodeShard(shard), shard.id);
 
 type Fetcher = (url: string, init?: RequestInit) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
-const defaultFetcher: Fetcher = (u) => fetch(u);
+const defaultFetcher: Fetcher = (u) => fetchData(u);
 const MAX_CACHED_GEOS = 12;
 const geoCache = new Map<string, Promise<CompareRow[]>>();
 export const clearGeoRowCache = (): void => { geoCache.clear(); };

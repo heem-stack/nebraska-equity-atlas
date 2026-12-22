@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import TrendsClient from './trends-client';
 import AnalyzeLoadStatus from '@/components/analyze-load-status';
+import { fetchData } from '@/lib/fetch-data';
 
 async function getJson<T>(file: string): Promise<T> {
-  const res = await fetch(`/data/${file}`);
+  const res = await fetchData(`/data/${file}`);
   if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
   return res.json() as Promise<T>;
 }

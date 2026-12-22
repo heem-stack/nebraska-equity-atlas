@@ -13,11 +13,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import CompareClient from './compare-client';
 import AnalyzeLoadStatus from '@/components/analyze-load-status';
+import { fetchData } from '@/lib/fetch-data';
 import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
 import { buildCatalog, buildCompareGeos, loadGeoRows, type CrosswalkEntryLike, type DownloadsIndicatorLike, type ShardIndexLike } from '@/lib/compare-data';
 
 async function getJson<T>(file: string): Promise<T> {
-  const res = await fetch(`/data/${file}`);
+  const res = await fetchData(`/data/${file}`);
   if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
   return res.json() as Promise<T>;
 }

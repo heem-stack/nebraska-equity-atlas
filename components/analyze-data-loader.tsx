@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import AnalyzeClient from '@/components/analyze-client';
 import AnalyzeLoadStatus from '@/components/analyze-load-status';
+import { fetchData } from '@/lib/fetch-data';
 
 type AllraceItem = { indicator_id: string; race_code: string; value: number };
 type CanonicalItem = { indicator_id: string; domain?: string; label?: string; black?: number | null; white?: number | null; rate_ratio?: number | null };
@@ -19,7 +20,7 @@ interface Loaded {
 const EMPTY: Loaded = { data: [], countyData: [], toolData: {}, zctaGaps: {} };
 
 async function getJson<T>(file: string): Promise<T> {
-  const res = await fetch(`/data/${file}`);
+  const res = await fetchData(`/data/${file}`);
   if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
   return res.json() as Promise<T>;
 }

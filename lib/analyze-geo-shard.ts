@@ -1,5 +1,6 @@
 import type { IndicatorRow } from '@/lib/types';
 import { decodeShard, shardUrl, type GeoShard } from '@/lib/geo-shard';
+import { fetchData } from '@/lib/fetch-data';
 
 /**
  * County and city values for the /analyze tools, read from the selected geography's own shard
@@ -153,7 +154,7 @@ export function loadGeoShard(geoId: string): Promise<LoadedGeoShard> {
   if (!t) return Promise.resolve({ rows: [], population: null });
   let p = cache.get(geoId);
   if (!p) {
-    p = fetch(shardUrl(t.level, t.key))
+    p = fetchData(shardUrl(t.level, t.key))
       .then((r) => { if (!r.ok) throw new Error(`${t.level} shard ${t.key}: HTTP ${r.status}`); return r.json() as Promise<GeoShard>; })
       .then((shard) => {
         if (!shard || !Array.isArray(shard.rows) || !Array.isArray(shard.ind)) throw new Error(`${t.level} shard ${t.key}: not a shard`);

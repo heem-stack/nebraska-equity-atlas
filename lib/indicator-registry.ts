@@ -8,6 +8,7 @@
  * instead of guessing a unit from a column name; ids missing from the registry should fall back to their own
  * inference AND be reported by `npm run data:validate` (META_MISSING).
  */
+import { fetchData } from './fetch-data';
 
 export type RegistryUnit =
   | 'percent_0_100' | 'proportion' | 'usd' | 'rate_per_100k' | 'rate' | 'count' | 'percent_change'
@@ -115,7 +116,7 @@ export function createRegistry(doc: IndicatorRegistry): Registry {
 
 let cache: Promise<Registry> | null = null;
 /** Fetches /data/indicator_registry.json once per page load. Pass a custom fetcher for tests / server use. */
-export function loadIndicatorRegistry(fetcher: (url: string) => Promise<{ json(): Promise<unknown> }> = (u) => fetch(u)): Promise<Registry> {
+export function loadIndicatorRegistry(fetcher: (url: string) => Promise<{ json(): Promise<unknown> }> = (u) => fetchData(u)): Promise<Registry> {
   if (!cache) {
     cache = fetcher('/data/indicator_registry.json')
       .then((r) => r.json() as Promise<IndicatorRegistry>)
