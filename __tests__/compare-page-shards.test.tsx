@@ -156,12 +156,29 @@ describe('CompareDataLoader on the real shards', () => {
     expect(requested).toEqual(expect.arrayContaining(['/data/geo_shards/index.json']));
   });
 
-  test('a domain with no shard-backed indicators says so and points to Results, instead of an empty list', async () => {
-    await pick(sel(container, 'cmp-domain'), 'social_justice');
-    await settle();
-    expect(container.textContent).toMatch(/not yet available in side-by-side compare/i);
-    expect(container.querySelector('a[href^="/results"]')).not.toBeNull();
+  test('Release 2: every domain, including the three that had no shard data, offers indicators; nothing says "Results page only"', async () => {
+    const labels = Array.from(sel(container, 'cmp-domain').options).map((o) => o.textContent ?? '');
+    expect(labels.filter((t) => /Results page only|not available by place/.test(t))).toEqual([]);
+    for (const d of ['social_justice', 'child_family_welfare', 'environmental_health']) {
+      await pick(sel(container, 'cmp-domain'), d);
+      await settle();
+      expect(container.textContent).not.toMatch(/not yet available in side-by-side compare|published in whole-state source files/i);
+      await openPicker(container);
+      expect(indicatorOptions(container).length).toBeGreaterThan(0);
+      await closePicker(container);
+    }
     await pick(sel(container, 'cmp-domain'), '');
+  });
+
+  test('the few indicators that cannot be compared by place are named, with the honest reason, not hidden', async () => {
+    await settle();
+    expect(container.textContent).toMatch(/more cannot be compared by place/i);
+    const details = container.querySelector('details');
+    expect(details).not.toBeNull();
+    expect(details!.textContent).toMatch(/Which indicators are these\?/);
+    expect(details!.querySelectorAll('li').length).toBe(CATALOG.legacyOnly);
+    expect(CATALOG.unavailable.length).toBe(CATALOG.legacyOnly);
+    expect(CATALOG.legacyOnly).toBeLessThan(40);
   });
 
   test('two counties: one shard fetch each, two charts, a value table with units and thousands separators', async () => {

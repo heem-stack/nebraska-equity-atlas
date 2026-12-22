@@ -9,6 +9,7 @@
 import {
   NEAR_PARITY_TOLERANCE, classifyRatio, formatDollars, formatNumber, formatByUnit, fourFifths,
   representationIndex, relativeRepresentationIndex, estimateJailRateRatio, overlapNote, geographyNote,
+  currentVintageLabel, isImplausibleZero, tableCellText,
 } from '@/lib/analyze-display';
 
 describe('classifyRatio: near parity only inside the tolerance', () => {
@@ -169,5 +170,29 @@ describe('geographyNote: every card says which geography it shows', () => {
     expect(n).toMatch(/Nebraska statewide/);
     expect(n).toMatch(/Poverty Rate/);
     expect(n).toMatch(/not Howard County/);
+  });
+});
+
+describe('round 5 helpers: vintage labels, suppressed zeros, table cells', () => {
+  const d = { currentVintageLabel, isImplausibleZero, tableCellText };
+  it('names the ACS series by the years it covers, only for acs5_2024.* ids', () => {
+    expect(d.currentVintageLabel('acs5_2024.uninsured', 'Uninsured Rate (ACS 2024)')).toBe('Uninsured Rate (ACS 2020–2024)');
+    expect(d.currentVintageLabel('acs5_2024.bachelor_s_or_higher_25', "Bachelor's Degree or Higher (ACS)")).toBe("Bachelor's Degree or Higher (ACS 2020–2024)");
+    expect(d.currentVintageLabel('health.sahie_uninsured_allrace_2024', 'Uninsured Rate (SAHIE 2024)')).toBe('Uninsured Rate (SAHIE 2024)');
+    expect(d.currentVintageLabel('acs_poverty_rate', 'Poverty Rate (ACS)')).toBe('Poverty Rate (ACS)');
+  });
+  it('a 0 stored for a group rate is not published; a real count of 0 stays', () => {
+    expect(d.isImplausibleZero('education.nscas_math_proficient_race', 0)).toBe(true);
+    expect(d.isImplausibleZero('acs5_2024.poverty_rate', 0)).toBe(true);
+    expect(d.isImplausibleZero('acs5_2024.poverty_rate', 0.4)).toBe(false);
+    expect(d.isImplausibleZero('acs5_2024.public_transit_commute', 0)).toBe(false);
+    expect(d.isImplausibleZero('social_justice.jail_booking_race_share', 0)).toBe(false);
+  });
+  it('table cells: dollars with separators, one decimal otherwise, n/a for missing or suppressed', () => {
+    expect(d.tableCellText('acs5_2024.median_household_income', 48119, '$')).toBe('$48,119');
+    expect(d.tableCellText('acs5_2024.poverty_rate', 26.625)).toBe('26.6');
+    expect(d.tableCellText('acs5_2024.poverty_rate', null)).toBe('n/a');
+    expect(d.tableCellText('acs5_2024.poverty_rate', 0)).toBe('n/a');
+    expect(d.tableCellText('social_justice.jail_booking_race_share', 0)).toBe('0.0');
   });
 });

@@ -214,3 +214,11 @@ describe('groupedRowsHtml', () => {
     expect(html).not.toMatch(/text-overflow|ellipsis|nowrap|max-width|…/);
   });
 });
+
+describe('splitVintage: a range is dated by the year it ends (round 5)', () => {
+  it('"ACS 2020–2024" is 2024, "ACS 2024" stays 2024', () => {
+    expect(splitVintage('Poverty Rate (ACS 2020–2024)').year).toBe(2024);
+    expect(splitVintage('Uninsured Rate (ACS 2024)').year).toBe(2024);
+    expect(splitVintage('Poverty Rate (ACS 2019-2023)').year).toBe(2023);
+  });
+});

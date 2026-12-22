@@ -70,7 +70,7 @@ describe('indicator catalog: the registry, not a hand-picked handful (CMP-1)', (
   test('lists far more than the 10 indicators the legacy files gave, across the domains the shards cover', () => {
     expect(entries.length).toBeGreaterThan(400);
     const domains = new Set(entries.map((e) => e.domain));
-    expect(domains.size).toBeGreaterThanOrEqual(11);
+    expect(domains.size).toBe(14); // Release 2: the three domains that had no shard data are covered too
   });
 
   test('only visible registry ids appear: nothing superseded, hidden or unregistered', () => {
@@ -126,7 +126,8 @@ describe('one picker entry per indicator: years, vintages and survey variants li
     expect(dep).toHaveLength(1);
     expect(dep[0].variants).toHaveLength(1);
     expect(dep[0].variants[0].ids).toEqual(expect.arrayContaining(['brfss_q.addepev2', 'brfss_q.addepev3']));
-    expect(byLabel(/^Ever told you have COPD$/)[0].variants[0].ids).toHaveLength(4);
+    expect(byLabel(/^Ever told you have COPD$/)[0].variants[0].ids).toHaveLength(5); // the four question versions plus the 2025 single-year series folded in Release 2 (label now carries its year like its siblings)
+    expect(byLabel(/^Ever told you have COPD$/)).toHaveLength(1);
   });
 
   test('ACS 5-year and 1-year estimates are one entry with two named variants, not two list rows', () => {

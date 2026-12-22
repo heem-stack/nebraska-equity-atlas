@@ -29,6 +29,9 @@ const data = readJson('canonical_extended_allrace.json');
 const toolData = readJson('analyze_tools_data.json');
 const shardBody = (level: string, id: string) => readJson(`geo_shards/${level}/${id}.json`);
 
+// the DM-2 sweep mounts the tool once per focus group; on a loaded machine (full jest run on 8 workers) it ran past the default 5 s and the timeout cascaded into the later tests
+jest.setTimeout(30000);
+
 const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 
 function installFetch() {

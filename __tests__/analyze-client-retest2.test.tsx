@@ -141,7 +141,8 @@ describe('B-02 workforce-development WF-1: text, chart and focus group come from
     const text = await run('WF-1');
     const t = spaced('WF-1');
     // EPI publishes no AIAN rate, so the card must use the one series that does (ACS), say so, and not mix in EPI numbers
-    expect(t).toMatch(/Series: ACS 2020–2024 5-year/);
+    // the acs_unemployment_rate rows are the ACS 2019-2023 release (their vintage field): round 5 corrected the label from 2020–2024
+    expect(t).toMatch(/Series: ACS 2019–2023 5-year/);
     expect(t).toMatch(/EPI[^.]*does not publish/);
     const ch = chartOf('WF-1')!;
     expect(ch).not.toBeNull();
