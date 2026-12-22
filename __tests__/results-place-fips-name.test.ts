@@ -73,3 +73,62 @@ describe('server-rendered <title> for a place-FIPS URL', () => {
     expect(String(md.title)).not.toContain('3137000');
   });
 });
+
+// ── R2: CDP and Mc-names kept their casing (the page used to title-case the slug: "Archer Cdp", "Mccook") ──────────
+interface CrosswalkRow { geography_id: string; geography_type: string; name: string }
+const crosswalk: CrosswalkRow[] = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'geo_crosswalk.json'), 'utf8').replace(/^\uFEFF/, ''),
+);
+const crosswalkPlaces = crosswalk.filter((r) => r.geography_type === 'place');
+
+describe('resolveGeoName: place ids keep the name the crosswalk gives them', () => {
+  test('Archer CDP keeps "CDP"', () => {
+    expect(resolveGeoName('city_archer_cdp')).toBe('Archer CDP, Nebraska');
+    expect(resolveGeoName('city_archer_cdp', 'place')).toBe('Archer CDP, Nebraska');
+    expect(resolveGeoName('City:Archer CDP')).toBe('Archer CDP, Nebraska');
+  });
+
+  test('Mc names, AFB and abbreviations are not flattened by title-casing', () => {
+    expect(resolveGeoName('city_mccook')).toBe('McCook, Nebraska');
+    expect(resolveGeoName('city_mccool_junction')).toBe('McCool Junction, Nebraska');
+    expect(resolveGeoName('city_offutt_afb')).toBe('Offutt AFB, Nebraska');
+    expect(resolveGeoName('city_st._libory_cdp')).toBe('St. Libory CDP, Nebraska');
+  });
+
+  test('every place in geo_crosswalk.json resolves to its own name, "Name, Nebraska"', () => {
+    expect(crosswalkPlaces.length).toBeGreaterThan(600);
+    const wrong = crosswalkPlaces
+      .filter((p) => resolveGeoName(p.geography_id) !== p.name.replace(/,\s*NE$/, ', Nebraska'))
+      .map((p) => `${p.geography_id} -> ${resolveGeoName(p.geography_id)} (want ${p.name.replace(/,\s*NE$/, ', Nebraska')})`);
+    expect(wrong).toEqual([]);
+  });
+
+  test('an id the tables do not know still reads as a name, with CDP in capitals', () => {
+    expect(resolveGeoName('city_zz_new_place_cdp')).toBe('Zz New Place CDP, Nebraska');
+  });
+
+  test('the server-rendered <title> and description keep the casing', async () => {
+    const md = await generateMetadata({ searchParams: { geo: 'city_archer_cdp' } });
+    expect(md.title).toBe('Archer CDP, Nebraska Equity Data');
+    expect(String(md.description)).toContain('Archer CDP, Nebraska');
+    expect(String(md.title)).not.toMatch(/Cdp/);
+  });
+});
+
+describe('placeShardIdForFips: the bridge from a Census place code to the shard / crosswalk id', () => {
+  const { placeShardIdForFips } = require('@/lib/geo-name') as typeof import('@/lib/geo-name');
+  test('Omaha and Lincoln', () => {
+    expect(placeShardIdForFips('3137000')).toBe('city_omaha');
+    expect(placeShardIdForFips('3128000')).toBe('city_lincoln');
+  });
+  test('every place in geo_place_bridge.json maps to its own crosswalk_id (the shard id)', () => {
+    const wrong = bridge.filter((b) => placeShardIdForFips(b.place_fips) !== b.crosswalk_id).map((b) => `${b.place_fips} -> ${placeShardIdForFips(b.place_fips)} (want ${b.crosswalk_id})`);
+    expect(wrong).toEqual([]);
+  });
+  test('unknown codes and other shapes map to null', () => {
+    expect(placeShardIdForFips('3199999')).toBeNull();
+    expect(placeShardIdForFips('31055')).toBeNull();
+    expect(placeShardIdForFips('')).toBeNull();
+    expect(placeShardIdForFips('city_omaha')).toBeNull();
+  });
+});
