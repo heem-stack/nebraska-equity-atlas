@@ -543,7 +543,7 @@ export default function NebraskaGeoPage({ params }: Props) {
   const trail = getBreadcrumbs(geo);
   const crumbs = trail.map((c) => ({ name: c.name, url: `${SITE_URL}${c.path}` }));
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" className="tap-text" tabIndex={-1}>
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
       {geoJsonLd(geo).map((d, i) => (
         <JsonLd key={i} data={d} />

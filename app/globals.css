@@ -1252,6 +1252,9 @@ footer a { color: rgba(255,255,255,0.8); }
 .az-data-table td { padding: 5px 8px; border-bottom: 1px solid #f0f0f0; }
 .az-data-table tr:hover td { background: #f8f9fa; }
 @media (max-width: 768px) { .az-wrap { flex-direction: column; } .az-sidebar { width: 100%; display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; } .az-pill { width: auto; } .az-main { padding: 16px; } }
+/* the "and N more" expander of the geography note (lib/analyze-display.ts): inline in the sentence on desktop */
+.az-more { display: inline; }
+.az-more-summary { display: inline; cursor: pointer; color: #0b4778; text-decoration: underline; }
 /* R4-8 touch targets (live re-test #4): the domain chips, Run Analysis and Export CSV reach 44 px on phones; the glossary links (RD, RR, MAPD, PAR%) in a chart footer reach 24 px at every width */
 @media (max-width: 768px) {
   .az-pill { min-height: 44px; padding: 12px 14px; }
@@ -1266,6 +1269,9 @@ footer a { color: rgba(255,255,255,0.8); }
   .az-place-search { width: 100%; }
   .az-place-search input { flex: 1 1 12rem; min-width: 0 !important; }
   .az-place-option { display: flex; align-items: center; min-height: 44px; }
+  /* R12 F2: the "and N more" summary was 56 x 11 px with 10 px text; on a phone it is its own 44 px row with readable text */
+  .az-more { display: block; }
+  .az-more-summary { display: flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
   .az-field select, .az-field input { min-height: 44px; }
   .az-chart-panel button:not(.az-export) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
   .breadcrumb__link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1475,4 +1481,42 @@ footer a { color: rgba(255,255,255,0.8); }
   .nebraska-map-wrapper button { min-height: 44px !important; min-width: 44px !important; }
   /* the zoom group is now 88 px tall (top 10 px), so the Satellite button (inline top: 92px) moves below it */
   .nebraska-map-wrapper > button { top: 108px !important; }
+}
+
+/* ROUND 9 (touch targets, release-7 live re-test): phone breakpoint only, desktop untouched.
+   /downloads Race/Ethnicity filter pills are <label>s wrapping a visually hidden checkbox with
+   inline padding (32 px tall): the label is the hit area, so give it the 44 px minimum. The pills
+   sit in a wrapping flex row with a gap, so taller pills wrap onto rows without overlapping. */
+@media (max-width: 768px) {
+  .dl-root .dl-race-pill { min-height: 44px !important; }
+  /* Home page: link lists (counties, cities, see-all, more answers) become 44 px rows */
+  .tap-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  /* Home page glossary term buttons ("ratio") sit inside running text: widen the tap area with
+     padding cancelled by an equal negative margin so the text layout does not move. */
+  .home-root button[aria-expanded] { padding-block: 14px !important; padding-inline: 11px !important; margin-block: -14px; margin-inline: -11px; }
+  /* the open glossary popover: related-term pills and the full-glossary link */
+  .home-root [role="dialog"] button { min-height: 44px; min-width: 44px; }
+  .home-root [role="dialog"] a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ROUND 10 (touch targets): phone breakpoint only, desktop untouched. /nebraska hub and place pages,
+   /methodology, /help, /cna, /budget (main.tap-text) and /legislation (.legislation-three-panel). */
+@media (max-width: 768px) {
+  /* link lists on the /nebraska hub and place pages: 44 px rows (beats the page-level <style> .geo-links a by specificity) */
+  main .geo-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  /* links inside running text: padding cancelled by an equal negative margin extends the tap area, text does not move */
+  .tap-text p a { padding-block: 16px; margin-block: -16px; padding-inline: 6px; margin-inline: -6px; }
+  .tap-text div > a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
+  /* glossary term buttons (a button inside the GlossaryTerm span) sit in running text: same padding trick */
+  .tap-text span > button[aria-expanded],
+  .legislation-three-panel span > button[aria-expanded] { padding-block: 16px !important; padding-inline: 13px !important; margin-block: -16px; margin-inline: -13px; }
+  /* the round info-icon glossary variant has a fixed 1.1rem width and height inline, so size it directly: 44 px box, negative margin keeps the 1.1rem footprint */
+  .legislation-three-panel span > button[aria-label^="Definition of"] { width: 44px !important; height: 44px !important; padding: 0 !important; margin: -13.2px !important; }
+  /* /budget map Satellite toggle */
+  .budget-page button[aria-pressed] { min-height: 44px; min-width: 44px; }
+  /* /legislation: filter chips, status tabs, pagination, toggles and every link in the three panels */
+  .legislation-three-panel button:not([aria-expanded]) { min-height: 44px; min-width: 44px; }
+  .legislation-three-panel a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* the disclaimer links sit in a sentence: keep them inline with the padding trick instead */
+  .legislation-disclaimer a { display: inline; min-height: 0; padding-block: 16px; margin-block: -16px; }
 }

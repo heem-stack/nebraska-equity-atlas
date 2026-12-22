@@ -66,7 +66,7 @@ const faqLd = {
 
 export default function MethodologyPage() {
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" className="tap-text" tabIndex={-1}>
       <JsonLd data={webPageLd} />
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={faqLd} />

@@ -62,7 +62,7 @@ const helpBreadcrumbLd = breadcrumbJsonLd([
 
 export default function HelpPage() {
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" className="tap-text" tabIndex={-1}>
       <JsonLd data={helpBreadcrumbLd} />
       <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Help Center' }]} />
       <header className="page-header">

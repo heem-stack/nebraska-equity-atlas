@@ -148,7 +148,7 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="container" style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
+      <div className="container home-root" style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
         <section>
           <h2>Find equity data for your community</h2>
           <Suspense fallback={null}>
@@ -214,7 +214,7 @@ export default function Home() {
             <p style={{ color: '#3d4551', fontSize: '0.95rem', lineHeight: 1.6 }}>{item.a}</p>
           </div>
         ))}
-        <p style={{ marginTop: '1rem' }}>
+        <p className="tap-links" style={{ marginTop: '1rem' }}>
           <Link href="/methodology">More answers on the methodology page</Link>
         </p>
       </section>

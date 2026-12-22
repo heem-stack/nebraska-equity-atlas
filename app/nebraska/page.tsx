@@ -52,7 +52,7 @@ export default function NebraskaDirectoryPage() {
     },
   };
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" className="tap-text" tabIndex={-1}>
       <style dangerouslySetInnerHTML={{ __html: LIST_CSS }} />
       <JsonLd data={collection} />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', url: SITE_URL }, { name: 'Nebraska', url: `${SITE_URL}/nebraska` }])} />

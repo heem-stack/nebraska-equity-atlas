@@ -44,18 +44,18 @@ export default function NebraskaGeoLinksStatic({ heading = 'Browse Nebraska race
         Every Nebraska county and many cities have their own page showing poverty, income, housing and education by race.
       </p>
       <h3 style={{ marginTop: '1rem' }}>Popular counties</h3>
-      <ul style={listStyle}>
+      <ul className="tap-links" style={listStyle}>
         {COUNTIES.map(([slug, name]) => (
           <li key={slug}><Link href={`/nebraska/${slug}`}>{name}</Link></li>
         ))}
       </ul>
       <h3 style={{ marginTop: '1rem' }}>Popular cities</h3>
-      <ul style={listStyle}>
+      <ul className="tap-links" style={listStyle}>
         {CITIES.map(([slug, name]) => (
           <li key={slug}><Link href={`/nebraska/${slug}`}>{name}</Link></li>
         ))}
       </ul>
-      <p style={{ marginTop: '0.75rem' }}>
+      <p className="tap-links" style={{ marginTop: '0.75rem' }}>
         <Link href="/nebraska">See all counties and cities</Link>
       </p>
     </section>

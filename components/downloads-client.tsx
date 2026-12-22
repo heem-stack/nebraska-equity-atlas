@@ -1637,7 +1637,7 @@ export default function DownloadsClient() {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
           {RACE_GROUPS.map(g => (
-            <label key={g.code} style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', cursor: 'pointer', padding: '4px 10px', borderRadius: '999px', border: '1.5px solid var(--g-border)', background: selectedRaces.includes(g.code) ? 'var(--g-primary)' : 'var(--g-bg-light)', color: selectedRaces.includes(g.code) ? '#fff' : 'var(--g-ink)' }}>
+            <label key={g.code} className="dl-race-pill" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', cursor: 'pointer', padding: '4px 10px', borderRadius: '999px', border: '1.5px solid var(--g-border)', background: selectedRaces.includes(g.code) ? 'var(--g-primary)' : 'var(--g-bg-light)', color: selectedRaces.includes(g.code) ? '#fff' : 'var(--g-ink)' }}>
               <input
                 type="checkbox"
                 checked={selectedRaces.includes(g.code)}
