@@ -1,0 +1,7 @@
+{
+ "_doc": "Indicators the fold must NOT move into shards yet, with the evidence. fold-legacy.mjs reports each as unresolved (FOLD_HELD_BACK). A hold is lifted by deleting its entry once the reason is gone.",
+ "ids": {
+  "nea.poverty_rate": "Moving it makes the Results page treat it as the same metric as poverty_rate (same metric key after the 'nea.' prefix is dropped, same domain economics, same geography/year/race cells): the two are different series (Atlas series ACS 2017-2021 as a 0-1 proportion vs ACS poverty percent, e.g. White Nebraska 2022: 0.0704 vs 8.3) and Results would keep one and offer the other only as an alternate source. check-duplicate-data flags 13 such cells. Needs the owner to separate the two metric keys (rename one id) before it can be folded.",
+  "nea.unemployment_rate": "Same collision as nea.poverty_rate: its metric key unemployment_rate equals the ACS unemployment_rate in the same domain (15 overlapping cells flagged by check-duplicate-data); different series and scales."
+ }
+}

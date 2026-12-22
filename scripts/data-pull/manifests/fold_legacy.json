@@ -1,0 +1,7605 @@
+{
+ "generatedBy": "scripts/data-quality/fold-legacy.mjs",
+ "registryIds": 1270,
+ "visibleIds": 1170,
+ "visibleWithShardRows": 594,
+ "f0": 576,
+ "folded": 562,
+ "unresolved": 14,
+ "unresolvedByClass": {
+  "FOLD_SOURCE_CONFLICT": 2,
+  "FOLD_HELD_BACK": 2,
+  "FOLD_NO_PLACE_GEOGRAPHY": 5,
+  "FOLD_NO_GEOGRAPHY_ROWS": 5
+ },
+ "foldedByDomain": {
+  "demographics": 22,
+  "housing": 36,
+  "economics": 60,
+  "social_services": 4,
+  "workforce": 16,
+  "infrastructure": 3,
+  "education": 47,
+  "criminal_justice": 29,
+  "health": 220,
+  "child_family_welfare": 25,
+  "civic": 7,
+  "health_insurance": 5,
+  "environmental_health": 5,
+  "social_justice": 83
+ },
+ "rowsFolded": 151314,
+ "rowsMoved": 99740,
+ "rowsCopied": 51574,
+ "redundantRemovedFromMovedFiles": 123,
+ "keepFiles": [
+  "canonical_extended_allrace.json",
+  "geo_indicators_criminal_justice_allrace.json",
+  "geo_indicators_social_justice_r1_allrace.json",
+  "geo_indicators_social_justice.json",
+  "geo_indicators_health_allrace_county.json",
+  "geo_city_data.json",
+  "geo_indicators_county_allrace.json",
+  "geo_indicators_demographics_canonical.json",
+  "geo_indicators_economics_commute_disability.json",
+  "geo_indicators_economics__full_coverage.json",
+  "geo_indicators_economics__income_allrace.json",
+  "geo_indicators_environmental_health.json",
+  "geo_indicators_health_chronic_allrace.json",
+  "geo_indicators_social_services_allrace.json",
+  "geo_indicators_workforce_allrace.json"
+ ],
+ "labelsUnifiedRows": 120,
+ "labelsFilledRows": 3485,
+ "labelGroupsUnified": 20,
+ "textMarkersConverted": {
+  "withheld": 32,
+  "noFigure": 42
+ },
+ "sourceStamped": [
+  "health.heart_disease",
+  "health.homicide",
+  "health.stroke",
+  "health.suicide",
+  "health.unintentional_injury",
+  "nea_economics_neighborhood_poverty",
+  "nea_economics_poverty",
+  "nea_economics_school_poverty"
+ ],
+ "rowsByLevel": {
+  "county": 81338,
+  "state": 10640,
+  "zcta": 43940,
+  "place": 14843,
+  "tract": 553
+ },
+ "redundantCopiesRemoved": 674,
+ "redundantByReason": {
+  "identical": 674
+ },
+ "conflictIds": {
+  "uninsured_rate": "uninsured_rate||state|31|2019|asian: geo_indicators_health_chronic_allrace.json=7.0198 vs geo_indicators_health_r1_allrace.json=0.070198",
+  "diabetes_prevalence": "diabetes_prevalence||state|31|2024|aian: geo_indicators_health_chronic_allrace.json=78.01 vs geo_indicators_health_r1_allrace.json=20.87"
+ },
+ "perFile": {
+  "geo_indicators_demographics_allrace_v2.json": {
+   "folded": 1604,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_demographics_canonical.json": {
+   "folded": 596,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_infrastructure_allrace.json": {
+   "folded": 1066,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_social_services_allrace.json": {
+   "folded": 25584,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_workforce_allrace.json": {
+   "folded": 20251,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_staging_housing.json": {
+   "folded": 91,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_housing_census_gaps.json": {
+   "folded": 1128,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "canonical_extended_allrace.json": {
+   "folded": 214,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_zcta_indicators.json": {
+   "folded": 23440,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_zcta.json": {
+   "folded": 8963,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_education_allrace_v2.json": {
+   "folded": 8662,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_social_justice_r1_allrace.json": {
+   "folded": 39,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_city.json": {
+   "folded": 7384,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health.json": {
+   "folded": 376,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_cdc_expanded.json": {
+   "folded": 1103,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_civic_allrace.json": {
+   "folded": 3,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_civic_r1_allrace.json": {
+   "folded": 27,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_zcta_housing.json": {
+   "folded": 3045,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "health_zcta.json": {
+   "folded": 3666,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_zcta_economics.json": {
+   "folded": 3654,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_r1_allrace.json": {
+   "folded": 140,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_criminal_justice_allrace.json": {
+   "folded": 78,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_health_chronic_allrace.json": {
+   "folded": 37,
+   "redundantRemoved": 91,
+   "mode": "copy"
+  },
+  "geo_indicators_staging_demographics.json": {
+   "folded": 128,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_staging_edu_crim.json": {
+   "folded": 12,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_education_r1_allrace.json": {
+   "folded": 197,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_behavioral_allrace.json": {
+   "folded": 17,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_mortality_allrace.json": {
+   "folded": 33,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_geographic.json": {
+   "folded": 2,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_justice_canonical.json": {
+   "folded": 5,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_education_kidscount.json": {
+   "folded": 1101,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics_r1_allrace.json": {
+   "folded": 508,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_staging_economic.json": {
+   "folded": 216,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/nea_business_jobs_rows.json": {
+   "folded": 58,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/fork4_business_city_rows.json": {
+   "folded": 5,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/employment_ep_ratio_rows.json": {
+   "folded": 29,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/employment_joblessness_rows.json": {
+   "folded": 29,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/employment_lfpr_rows.json": {
+   "folded": 29,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/fork3_neighborhood_city_rows.json": {
+   "folded": 14,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/fork5_poverty_city_rows.json": {
+   "folded": 63,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/nea_poverty_new_rows.json": {
+   "folded": 86,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "pipeline_staging/qwi_analysis.json": {
+   "folded": 7,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_environmental_health.json": {
+   "folded": 1027,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_other.json": {
+   "folded": 2471,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_allrace_county.json": {
+   "folded": 42,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_education.json": {
+   "folded": 6442,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics_commute_disability.json": {
+   "folded": 144,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_demographics_part1.json": {
+   "folded": 156,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_demographics_part3.json": {
+   "folded": 8928,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics__income_allrace.json": {
+   "folded": 885,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_economics__full_coverage.json": {
+   "folded": 1554,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_economics__poverty_allrace.json": {
+   "folded": 5322,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics__snap_takeup.json": {
+   "folded": 9,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics__unbanked_households.json": {
+   "folded": 5,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_housing_expanded.json": {
+   "folded": 941,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_workforce.json": {
+   "folded": 1463,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics__employment.json": {
+   "folded": 1893,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_brfss.json": {
+   "folded": 493,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_expanded.json": {
+   "folded": 176,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_city_data.json": {
+   "folded": 120,
+   "redundantRemoved": 460,
+   "mode": "copy"
+  },
+  "geo_indicators_city_supplemental.json": {
+   "folded": 120,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_health_wonder_mortality.json": {
+   "folded": 74,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_housing.json": {
+   "folded": 612,
+   "redundantRemoved": 123,
+   "mode": "move"
+  },
+  "geo_indicators_social_justice_jj2025.json": {
+   "folded": 125,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics__occupational_segregation.json": {
+   "folded": 80,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_social_justice.json": {
+   "folded": 520,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_civic.json": {
+   "folded": 590,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics__wages_15_hr_min.json": {
+   "folded": 612,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_economics__wages_median.json": {
+   "folded": 612,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_county_allrace.json": {
+   "folded": 483,
+   "redundantRemoved": 0,
+   "mode": "copy"
+  },
+  "geo_indicators_tract.json": {
+   "folded": 553,
+   "redundantRemoved": 0,
+   "mode": "move"
+  },
+  "geo_indicators_zcta_comprehensive.json": {
+   "folded": 1172,
+   "redundantRemoved": 0,
+   "mode": "move"
+  }
+ },
+ "unresolvedList": [
+  {
+   "id": "diabetes_prevalence",
+   "cls": "FOLD_SOURCE_CONFLICT",
+   "domain": "health",
+   "label": "Diabetes prevalence",
+   "files": [
+    "geo_indicators_city.json",
+    "geo_indicators_health_r1_allrace.json",
+    "geo_indicators_health_chronic_allrace.json"
+   ],
+   "wrong": "two legacy files publish different values for the same cell and the registry does not name a single source (diabetes_prevalence||state|31|2024|aian: geo_indicators_health_chronic_allrace.json=78.01 vs geo_indicators_health_r1_allrace.json=20.87)",
+   "recommendation": "the data owner decides which source is right (or documents both as separate measures); until then the id stays in the whole legacy files (Results page only)"
+  },
+  {
+   "id": "nea.poverty_rate",
+   "cls": "FOLD_HELD_BACK",
+   "domain": "economics",
+   "label": "Poverty rate (Atlas series, ACS 5-Year 2017–2021)",
+   "files": [],
+   "wrong": "Moving it makes the Results page treat it as the same metric as poverty_rate (same metric key after the 'nea.' prefix is dropped, same domain economics, same geography/year/race cells): the two are different series (Atlas series ACS 2017-2021 as a 0-1 proportion vs ACS poverty percent, e.g. White Nebraska 2022: 0.0704 vs 8.3) and Results would keep one and offer the other only as an alternate source. check-duplicate-data flags 13 such cells. Needs the owner to separate the two metric keys (rename one id) before it can be folded.",
+   "recommendation": "rename or separate the metric key, then delete the hold in scripts/data-quality/fold-hold.json and re-run the fold"
+  },
+  {
+   "id": "nea.unemployment_rate",
+   "cls": "FOLD_HELD_BACK",
+   "domain": "workforce",
+   "label": "Unemployment rate (Atlas series, ACS 5-Year 2017–2021)",
+   "files": [],
+   "wrong": "Same collision as nea.poverty_rate: its metric key unemployment_rate equals the ACS unemployment_rate in the same domain (15 overlapping cells flagged by check-duplicate-data); different series and scales.",
+   "recommendation": "rename or separate the metric key, then delete the hold in scripts/data-quality/fold-hold.json and re-run the fold"
+  },
+  {
+   "id": "nea_broadband_access",
+   "cls": "FOLD_NO_PLACE_GEOGRAPHY",
+   "domain": "civic",
+   "label": "Broadband internet access",
+   "files": [
+    "geo_indicators_civic.json"
+   ],
+   "wrong": "published only for the United States, metro areas (CBSA), school buildings or school districts (6 rows); no state, county, city, ZIP or tract geography exists in the source file",
+   "recommendation": "needs a US / CBSA / school tier in Compare and the geography pages; until then Results (search by US/metro is not offered) cannot show it"
+  },
+  {
+   "id": "nea_demographics_enrollment_2025",
+   "cls": "FOLD_NO_PLACE_GEOGRAPHY",
+   "domain": "demographics",
+   "label": "School enrollment by race and gender",
+   "files": [
+    "geo_indicators_demographics_part1.json",
+    "geo_indicators_demographics_part2.json",
+    "geo_indicators_demographics_part3.json"
+   ],
+   "wrong": "published only for the United States, metro areas (CBSA), school buildings or school districts (97818 rows); no state, county, city, ZIP or tract geography exists in the source file",
+   "recommendation": "needs a US / CBSA / school tier in Compare and the geography pages; until then Results (search by US/metro is not offered) cannot show it"
+  },
+  {
+   "id": "nea_demographics_school_mobility_2024",
+   "cls": "FOLD_NO_PLACE_GEOGRAPHY",
+   "domain": "demographics",
+   "label": "School mobility rate",
+   "files": [
+    "geo_indicators_demographics_part3.json"
+   ],
+   "wrong": "published only for the United States, metro areas (CBSA), school buildings or school districts (6203 rows); no state, county, city, ZIP or tract geography exists in the source file",
+   "recommendation": "needs a US / CBSA / school tier in Compare and the geography pages; until then Results (search by US/metro is not offered) cannot show it"
+  },
+  {
+   "id": "nea_edu_scorecard_avg_net_price_usd",
+   "cls": "FOLD_NO_GEOGRAPHY_ROWS",
+   "domain": "education",
+   "label": "Average net price (USD)",
+   "files": [],
+   "wrong": "no geography rows: geo_indicators_education_college_scorecard_institutions_2012_2023.json holds institution-level or unlisted rows",
+   "recommendation": "keep download-only; an institution is not a state, county, city, ZIP or tract"
+  },
+  {
+   "id": "nea_edu_scorecard_completion_rate_4yr_pct",
+   "cls": "FOLD_NO_GEOGRAPHY_ROWS",
+   "domain": "education",
+   "label": "Four-year institutions: 150%-time completion rate",
+   "files": [],
+   "wrong": "no geography rows: geo_indicators_education_college_scorecard_institutions_2012_2023.json holds institution-level or unlisted rows",
+   "recommendation": "keep download-only; an institution is not a state, county, city, ZIP or tract"
+  },
+  {
+   "id": "nea_edu_scorecard_median_debt_completers_usd",
+   "cls": "FOLD_NO_GEOGRAPHY_ROWS",
+   "domain": "education",
+   "label": "Median debt of completers (USD)",
+   "files": [],
+   "wrong": "no geography rows: geo_indicators_education_college_scorecard_institutions_2012_2023.json holds institution-level or unlisted rows",
+   "recommendation": "keep download-only; an institution is not a state, county, city, ZIP or tract"
+  },
+  {
+   "id": "nea_edu_scorecard_median_earnings_10yr_usd",
+   "cls": "FOLD_NO_GEOGRAPHY_ROWS",
+   "domain": "education",
+   "label": "Median earnings 10 years after entry (USD)",
+   "files": [],
+   "wrong": "no geography rows: geo_indicators_education_college_scorecard_institutions_2012_2023.json holds institution-level or unlisted rows",
+   "recommendation": "keep download-only; an institution is not a state, county, city, ZIP or tract"
+  },
+  {
+   "id": "nea_edu_scorecard_median_earnings_6yr_usd",
+   "cls": "FOLD_NO_GEOGRAPHY_ROWS",
+   "domain": "education",
+   "label": "Median earnings 6 years after entry (USD)",
+   "files": [],
+   "wrong": "no geography rows: geo_indicators_education_college_scorecard_institutions_2012_2023.json holds institution-level or unlisted rows",
+   "recommendation": "keep download-only; an institution is not a state, county, city, ZIP or tract"
+  },
+  {
+   "id": "nea_housing_omaha_homeownership",
+   "cls": "FOLD_NO_PLACE_GEOGRAPHY",
+   "domain": "housing",
+   "label": "Homeownership (Omaha)",
+   "files": [
+    "geo_indicators_housing_expanded.json"
+   ],
+   "wrong": "published only for the United States, metro areas (CBSA), school buildings or school districts (90 rows); no state, county, city, ZIP or tract geography exists in the source file",
+   "recommendation": "needs a US / CBSA / school tier in Compare and the geography pages; until then Results (search by US/metro is not offered) cannot show it"
+  },
+  {
+   "id": "nea_sj_alice_pct_below_threshold",
+   "cls": "FOLD_NO_PLACE_GEOGRAPHY",
+   "domain": "social_justice",
+   "label": "Alice household financial hardship",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "wrong": "the statewide rows are labelled geo_type 1 (United States) although named Nebraska, and the county rows are labelled state (geo_type 2, code 00000000031xxx, name \"<X> County, Nebraska\") with 0-1 proportions beside 0-100 percents; correcting only one half would make the two collide (F38 drops both). Needs the owner to confirm the scale and levels (see F165). Rows: published only for the United States, metro areas (CBSA), school buildings or school districts (6 rows); no state, county, city, ZIP or tract geography exists in the source file",
+   "recommendation": "needs a US / CBSA / school tier in Compare and the geography pages; until then Results (search by US/metro is not offered) cannot show it"
+  },
+  {
+   "id": "uninsured_rate",
+   "cls": "FOLD_SOURCE_CONFLICT",
+   "domain": "health_insurance",
+   "label": "Uninsured rate",
+   "files": [
+    "geo_indicators_health_r1_allrace.json",
+    "geo_indicators_health_chronic_allrace.json"
+   ],
+   "wrong": "two legacy files publish different values for the same cell and the registry does not name a single source (uninsured_rate||state|31|2019|asian: geo_indicators_health_chronic_allrace.json=7.0198 vs geo_indicators_health_r1_allrace.json=0.070198)",
+   "recommendation": "the data owner decides which source is right (or documents both as separate measures); until then the id stays in the whole legacy files (Results page only)"
+  }
+ ],
+ "foldedIdList": [
+  {
+   "id": "DEM001",
+   "domain": "demographics",
+   "label": "Population share",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_demographics_canonical.json",
+    "canonical_extended_allrace.json",
+    "geo_indicators_demographics_allrace_v2.json"
+   ],
+   "rows": 578,
+   "pageExcluded": 1310,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "DEM002",
+   "domain": "demographics",
+   "label": "Population growth 2010-2020",
+   "unit": "percent_change",
+   "files": [
+    "geo_indicators_demographics_canonical.json",
+    "canonical_extended_allrace.json",
+    "geo_indicators_demographics_allrace_v2.json"
+   ],
+   "rows": 596,
+   "pageExcluded": 1186,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "DEM004",
+   "domain": "demographics",
+   "label": "Foreign-Born rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_demographics_canonical.json",
+    "canonical_extended_allrace.json",
+    "geo_indicators_demographics_allrace_v2.json"
+   ],
+   "rows": 482,
+   "pageExcluded": 1084,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "DEM005",
+   "domain": "demographics",
+   "label": "Linguistic isolation",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_demographics_canonical.json",
+    "canonical_extended_allrace.json",
+    "geo_indicators_demographics_allrace_v2.json"
+   ],
+   "rows": 544,
+   "pageExcluded": 1008,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "INF003",
+   "domain": "housing",
+   "label": "Households with a computer (ACS)",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_infrastructure_allrace.json"
+   ],
+   "rows": 527,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "INF006",
+   "domain": "housing",
+   "label": "Foreign-born population share",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_infrastructure_allrace.json"
+   ],
+   "rows": 539,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "SS002",
+   "domain": "economics",
+   "label": "Child poverty rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_social_services_allrace.json"
+   ],
+   "rows": 6340,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "SS003",
+   "domain": "social_services",
+   "label": "SNAP participation rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_social_services_allrace.json"
+   ],
+   "rows": 6392,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "SS005",
+   "domain": "social_services",
+   "label": "Housing Instability (Renter Share)",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_social_services_allrace.json"
+   ],
+   "rows": 6392,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "SS006",
+   "domain": "social_services",
+   "label": "Disability rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_social_services_allrace.json"
+   ],
+   "rows": 6460,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "WF002",
+   "domain": "workforce",
+   "label": "Employment-Population ratio",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_workforce_allrace.json"
+   ],
+   "rows": 6462,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "WF004",
+   "domain": "workforce",
+   "label": "Median Earnings (Full-Time Workers)",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_workforce_allrace.json"
+   ],
+   "rows": 6243,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "WF006",
+   "domain": "workforce",
+   "label": "Occupation segregation index",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_workforce_allrace.json"
+   ],
+   "rows": 483,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "WF007",
+   "domain": "workforce",
+   "label": "Blue-Collar occupation concentration",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_workforce_allrace.json"
+   ],
+   "rows": 483,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "WF008",
+   "domain": "workforce",
+   "label": "Wage Gap (Relative to White Median)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_workforce_allrace.json"
+   ],
+   "rows": 6580,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs5_2023_b25003_renter_rate",
+   "domain": "housing",
+   "label": "Renter-occupied housing rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs5_2023_b25014_overcrowded_pct",
+   "domain": "housing",
+   "label": "Overcrowded housing (>1.00 occupants per room)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_housing_census_gaps.json"
+   ],
+   "rows": 846,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs5_2023_b25024_units_in_structure",
+   "domain": "housing",
+   "label": "Housing units by structure type",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_housing_census_gaps.json"
+   ],
+   "rows": 282,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs5_2024.broadband_subscription",
+   "domain": "infrastructure",
+   "label": "Households with a broadband subscription",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs5_2024.moved_in_past_year",
+   "domain": "housing",
+   "label": "Moved to the current home in the past year",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs_edu_bachelors_zcta",
+   "domain": "education",
+   "label": "Bachelor's degree or higher (25+)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta_indicators.json"
+   ],
+   "rows": 4688,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs_no_internet_zcta",
+   "domain": "infrastructure",
+   "label": "No internet subscription",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta_indicators.json"
+   ],
+   "rows": 4688,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs_poverty_zcta",
+   "domain": "economics",
+   "label": "Poverty rate (all ages)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta_indicators.json"
+   ],
+   "rows": 4688,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs_racial_composition_zcta",
+   "domain": "demographics",
+   "label": "Racial composition (ZIP code areas, 2024)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 1164,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs_renter_rate_zcta",
+   "domain": "housing",
+   "label": "Renter rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta_indicators.json"
+   ],
+   "rows": 4688,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "acs_snap_zcta",
+   "domain": "social_services",
+   "label": "SNAP/food stamp participation",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta_indicators.json"
+   ],
+   "rows": 4688,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "advanced_math_enrollment",
+   "domain": "education",
+   "label": "Advanced mathematics enrolment (% of enrolled students, schools offering it)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "algebra1_enrollment",
+   "domain": "education",
+   "label": "Algebra I enrollment, grades 7-8 only (% of enrolled students)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "algebra2_enrollment",
+   "domain": "education",
+   "label": "Algebra2 enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "ap_enrollment",
+   "domain": "education",
+   "label": "AP enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "arrest_given_stop",
+   "domain": "criminal_justice",
+   "label": "Arrest rate among traffic stops",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "arrest_given_stop_jailed",
+   "domain": "criminal_justice",
+   "label": "Traffic stops leading to arrest and jail",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "arrests",
+   "domain": "criminal_justice",
+   "label": "Arrests",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "arrests_share_pct",
+   "domain": "criminal_justice",
+   "label": "Share of arrests",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "asthma_prevalence",
+   "domain": "health",
+   "label": "Current asthma prevalence",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "bachelor_degree_rate",
+   "domain": "education",
+   "label": "Bachelor's degree or higher",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json",
+    "geo_city_data.json"
+   ],
+   "rows": 1472,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "biology_enrollment",
+   "domain": "education",
+   "label": "Biology enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "black_population",
+   "domain": "demographics",
+   "label": "Black population",
+   "unit": "count",
+   "files": [
+    "geo_indicators_city.json",
+    "geo_city_data.json"
+   ],
+   "rows": 230,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.14_days_mental_health_not_good_past_30",
+   "domain": "health",
+   "label": "Adults with 14 or more poor mental health days in the past 30 days",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.14_days_physical_health_not_good_past_30",
+   "domain": "health",
+   "label": "Adults with 14 or more poor physical health days in the past 30 days (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.binge_drinking_past_30_days",
+   "domain": "health",
+   "label": "Adults who binge drank in the past 30 days",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.blind_or_serious_difficulty_seeing",
+   "domain": "health",
+   "label": "Adults who are blind or have serious difficulty seeing (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.college_graduate",
+   "domain": "health",
+   "label": "Adults who graduated from college",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.could_not_see_a_doctor_because_of_cost_past_12_months",
+   "domain": "health",
+   "label": "Adults who could not see a doctor because of cost (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.current_asthma",
+   "domain": "health",
+   "label": "Adults with current asthma (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.current_cigarette_smoker",
+   "domain": "health",
+   "label": "Adults who currently smoke cigarettes (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.deaf_or_serious_difficulty_hearing",
+   "domain": "health",
+   "label": "Adults who are deaf or have serious difficulty hearing (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.did_not_graduate_high_school",
+   "domain": "health",
+   "label": "Adults who did not graduate from high school",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_arthritis",
+   "domain": "health",
+   "label": "Adults ever told they have arthritis",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_cancer_any_type",
+   "domain": "health",
+   "label": "Adults ever told they have cancer (any type)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_copdemphysemachronic_bronchitis",
+   "domain": "health",
+   "label": "Adults ever told they have COPD, emphysema or chronic bronchitis",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_coronary_heart_disease_or_heart_attack",
+   "domain": "health",
+   "label": "Adults ever told they have coronary heart disease or had a heart attack",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_depressive_disorder",
+   "domain": "health",
+   "label": "Adults ever told they have a depressive disorder (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_diabetes_excl_gestational",
+   "domain": "health",
+   "label": "Adults ever told they have diabetes (excluding gestational) (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_high_blood_pressure",
+   "domain": "health",
+   "label": "Adults ever told they have high blood pressure (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_high_cholesterol",
+   "domain": "health",
+   "label": "Adults ever told they have high cholesterol",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_kidney_disease",
+   "domain": "health",
+   "label": "Adults ever told they have kidney disease",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.ever_told_stroke",
+   "domain": "health",
+   "label": "Adults ever told they had a stroke",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.fair_or_poor_general_health",
+   "domain": "health",
+   "label": "Adults reporting fair or poor general health (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.flu_shot_or_spray_past_12_months",
+   "domain": "health",
+   "label": "Adults who had a flu vaccination in the past 12 months",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.heavy_drinking",
+   "domain": "health",
+   "label": "Adults who drink heavily",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.household_income_100000_or_more",
+   "domain": "health",
+   "label": "Adults in households with income of $100,000 or more",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.household_income_under_25000",
+   "domain": "health",
+   "label": "Adults in households with income under $25,000",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.no_health_insurance_adults_1864",
+   "domain": "health",
+   "label": "Adults ages 18–64 with no health insurance (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.no_leisuretime_physical_activity_past_30_days",
+   "domain": "health",
+   "label": "Adults with no leisure-time physical activity in the past 30 days",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.no_routine_checkup_within_the_past_year",
+   "domain": "health",
+   "label": "Adults with no routine checkup in the past year (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.out_of_work",
+   "domain": "health",
+   "label": "Adults who are out of work",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.overweight_or_obese_bmi_25",
+   "domain": "health",
+   "label": "Adults who are overweight or obese (BMI of 25 or higher)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss.unable_to_work",
+   "domain": "health",
+   "label": "Adults who are unable to work",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.14_activitylimitation_days_hrqol4_all_adults_skip_0_days",
+   "domain": "health",
+   "label": "Adults with 14 or more days of activity limitation in the past 30 days",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.14_mentally_unhealthy_days_frequent_mental_distress_hrqol4",
+   "domain": "health",
+   "label": "Adults with frequent mental distress (14+ poor mental health days)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.14_physically_unhealthy_days_hrqol4",
+   "domain": "health",
+   "label": "Adults with 14 or more poor physical health days in the past 30 days (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.blind_or_serious_difficulty_seeing",
+   "domain": "health",
+   "label": "Adults who are blind or have serious difficulty seeing (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.could_not_pay_bills_sdh_module",
+   "domain": "health",
+   "label": "Adults who could not pay bills in the past 12 months",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.could_not_see_a_doctor_because_of_cost_12_months",
+   "domain": "health",
+   "label": "Adults who could not see a doctor because of cost (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.current_cigarette_smoker",
+   "domain": "health",
+   "label": "Adults who currently smoke cigarettes (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.deaf_or_serious_difficulty_hearing",
+   "domain": "health",
+   "label": "Adults who are deaf or have serious difficulty hearing (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.dissatisfied_or_very_dissatisfied_with_life",
+   "domain": "health",
+   "label": "Adults dissatisfied or very dissatisfied with life",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.ever_told_depressive_disorder",
+   "domain": "health",
+   "label": "Adults ever told they have a depressive disorder (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.ever_told_diabetes_excl_gestational",
+   "domain": "health",
+   "label": "Adults ever told they have diabetes (excluding gestational) (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.ever_told_high_blood_pressure",
+   "domain": "health",
+   "label": "Adults ever told they have high blood pressure (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.fair_or_poor_general_health_hrqol4",
+   "domain": "health",
+   "label": "Adults reporting fair or poor general health (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.feels_socially_isolatedlonely_usually_or_always",
+   "domain": "health",
+   "label": "Adults who usually or always feel socially isolated or lonely",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.food_insecurity_food_bought_did_not_last_sdh_module",
+   "domain": "health",
+   "label": "Adults whose food ran out before they could buy more",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.insufficient_sleep_7_hours",
+   "domain": "health",
+   "label": "Adults sleeping fewer than 7 hours a night",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.lack_of_reliable_transportation_sdh_module",
+   "domain": "health",
+   "label": "Adults lacking reliable transportation",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.no_dental_visit_within_the_past_year",
+   "domain": "health",
+   "label": "Adults with no dental visit in the past year (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.no_health_insurance_adults_1864",
+   "domain": "health",
+   "label": "Adults ages 18–64 with no health insurance (pooled years)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.no_leisuretime_physical_activity",
+   "domain": "health",
+   "label": "Adults with no leisure-time physical activity",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.no_personal_doctor_or_healthcare_provider",
+   "domain": "health",
+   "label": "Adults with no personal doctor or health care provider",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.obesity_bmi_30",
+   "domain": "health",
+   "label": "Adults with obesity (BMI of 30 or higher)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.rarely_or_never_gets_emotional_support",
+   "domain": "health",
+   "label": "Adults who rarely or never get emotional support",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.received_food_stampssnap_past_12_months",
+   "domain": "health",
+   "label": "Adults who received SNAP benefits in the past 12 months",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.serious_difficulty_concentratingrememberingdeciding",
+   "domain": "health",
+   "label": "Adults with serious difficulty concentrating, remembering or deciding",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "brfss_pooled.serious_difficulty_walking_or_climbing_stairs",
+   "domain": "health",
+   "label": "Adults with serious difficulty walking or climbing stairs",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "calculus_enrollment",
+   "domain": "education",
+   "label": "Calculus enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cancer_prevalence",
+   "domain": "health",
+   "label": "Cancer prevalence excl. skin",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_all_teeth_removed",
+   "domain": "health",
+   "label": "All teeth removed",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_asthma",
+   "domain": "health",
+   "label": "Asthma prevalence",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 166,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_cancer",
+   "domain": "health",
+   "label": "Cancer history",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 17,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_cardiovascular",
+   "domain": "health",
+   "label": "Cardiovascular disease",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 13,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_disability",
+   "domain": "health",
+   "label": "Disability prevalence",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 353,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_heavy_drinking",
+   "domain": "health",
+   "label": "Heavy drinking",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 17,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_high_cholesterol",
+   "domain": "health",
+   "label": "High cholesterol",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 53,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_mammogram",
+   "domain": "health",
+   "label": "Mammogram screening",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 24,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_pap_test",
+   "domain": "health",
+   "label": "Pap test screening",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_brfss_vision",
+   "domain": "health",
+   "label": "Vision",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_all_causes",
+   "domain": "health",
+   "label": "Deaths: All causes",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_all_causes_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: All causes",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_alzheimer's_disease",
+   "domain": "health",
+   "label": "Deaths: Alzheimer's disease",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_alzheimer's_disease_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Alzheimer's disease",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_cancer",
+   "domain": "health",
+   "label": "Deaths: cancer",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_cancer_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Cancer",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_clrd",
+   "domain": "health",
+   "label": "Deaths: CLRD",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_clrd_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: CLRD",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_diabetes",
+   "domain": "health",
+   "label": "Deaths: diabetes",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_diabetes_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Diabetes",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_heart_disease",
+   "domain": "health",
+   "label": "Deaths: Heart disease",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_heart_disease_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Heart disease",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_influenza_and_pneumonia",
+   "domain": "health",
+   "label": "Deaths: Influenza and pneumonia",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_influenza_and_pneumonia_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Influenza and pneumonia",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_kidney_disease",
+   "domain": "health",
+   "label": "Deaths: Kidney disease",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_kidney_disease_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Kidney disease",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_stroke",
+   "domain": "health",
+   "label": "Deaths: stroke",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_stroke_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Stroke",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_suicide",
+   "domain": "health",
+   "label": "Deaths: suicide",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_suicide_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Suicide",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_unintentional_injuries",
+   "domain": "health",
+   "label": "Deaths: Unintentional injuries",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cdc_mort_unintentional_injuries_aadr",
+   "domain": "health",
+   "label": "Age-adjusted death rate: Unintentional injuries",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_cdc_expanded.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cfpb_hmda_mortgage_denial_rate_ne_2024",
+   "domain": "housing",
+   "label": "Mortgage denial rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "chemistry_enrollment",
+   "domain": "education",
+   "label": "Chemistry enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "childcare_black_share_zcta",
+   "domain": "child_family_welfare",
+   "label": "Childcare — Black Share of ZIP",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 533,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "childcare_capacity_per_100_under5_zcta",
+   "domain": "child_family_welfare",
+   "label": "Childcare capacity",
+   "unit": "count",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 533,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "civic.elected_officials",
+   "domain": "civic",
+   "label": "Share of elected officials",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_civic_allrace.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "civic.representation",
+   "domain": "civic",
+   "label": "Representation among elected officials",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_civic_r1_allrace.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "civic.volunteering_rate",
+   "domain": "civic",
+   "label": "Volunteering rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_civic_allrace.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_employment_opp_zcta",
+   "domain": "child_family_welfare",
+   "label": "Employment Opportunity (COI State)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_employment_rate_zcta",
+   "domain": "child_family_welfare",
+   "label": "Employment Rate (COI State Z-Score)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_he_env_quality",
+   "domain": "housing",
+   "label": "Environmental quality",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_housing.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_he_food_access",
+   "domain": "housing",
+   "label": "Food & Social Environment",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_housing.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_he_health_access",
+   "domain": "housing",
+   "label": "Health resources access",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_housing.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_he_housing_quality",
+   "domain": "housing",
+   "label": "Housing quality environment",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_housing.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_he_overall",
+   "domain": "housing",
+   "label": "Health & housing environment score",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_housing.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_health_environment_quintile_zcta",
+   "domain": "health",
+   "label": "COI 3.0 health environment quintile",
+   "unit": "quintile",
+   "files": [
+    "health_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_health_environment_rank_zcta",
+   "domain": "health",
+   "label": "COI 3.0 health environment percentile rank",
+   "unit": "percentile",
+   "files": [
+    "health_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_health_environment_zcta",
+   "domain": "health",
+   "label": "COI 3.0 health environment index",
+   "unit": "zscore",
+   "files": [
+    "health_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_health_resources_zcta",
+   "domain": "child_family_welfare",
+   "label": "Health resources access (COI State)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_health_socioeconomic_quintile_zcta",
+   "domain": "health",
+   "label": "COI 3.0 health socioeconomic quintile",
+   "unit": "quintile",
+   "files": [
+    "health_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_health_socioeconomic_rank_zcta",
+   "domain": "health",
+   "label": "COI 3.0 health socioeconomic percentile rank",
+   "unit": "percentile",
+   "files": [
+    "health_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_health_socioeconomic_zcta",
+   "domain": "health",
+   "label": "COI 3.0 health socioeconomic index",
+   "unit": "zscore",
+   "files": [
+    "health_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_housing_quality_zcta",
+   "domain": "child_family_welfare",
+   "label": "Housing Quality (COI State Z-Score)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_housing_quintile_zcta",
+   "domain": "child_family_welfare",
+   "label": "Housing quality quintile (1=Very Low)",
+   "unit": "quintile",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_income_level_zcta",
+   "domain": "child_family_welfare",
+   "label": "Income Level (COI State Z-Score)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_income_quintile_zcta",
+   "domain": "child_family_welfare",
+   "label": "Income level quintile (1=Very Low)",
+   "unit": "quintile",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_lead_exposure_zcta",
+   "domain": "child_family_welfare",
+   "label": "Lead/Toxic Exposure (COI State Z-Score)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_school_proficiency_zcta",
+   "domain": "child_family_welfare",
+   "label": "School Proficiency (COI State Z-Score)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_se_employment",
+   "domain": "economics",
+   "label": "Employment Opportunity Rate",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_economics.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_se_hq_jobs",
+   "domain": "economics",
+   "label": "High quality jobs access",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_economics.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_se_income",
+   "domain": "economics",
+   "label": "Economic resources (Income)",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_economics.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_se_low_poverty",
+   "domain": "economics",
+   "label": "Low poverty environment",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_economics.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_se_overall",
+   "domain": "economics",
+   "label": "Socioeconomic Opportunity Score",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_economics.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_se_wealth",
+   "domain": "economics",
+   "label": "Community wealth level",
+   "unit": "percentile",
+   "files": [
+    "geo_indicators_zcta_economics.json"
+   ],
+   "rows": 609,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coi30_wealth_level_zcta",
+   "domain": "child_family_welfare",
+   "label": "Wealth Level (COI State Z-Score)",
+   "unit": "zscore",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 611,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "computer_science_enrollment",
+   "domain": "education",
+   "label": "Computer science enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "copd_prevalence",
+   "domain": "health",
+   "label": "COPD prevalence",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "coronary_heart_disease_prevalence",
+   "domain": "health",
+   "label": "Coronary heart disease",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "cost_barrier_care",
+   "domain": "health",
+   "label": "Adults who could not see a doctor because of cost (2022–2023)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_r1_allrace.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.arrest_representation_ratio_black",
+   "domain": "criminal_justice",
+   "label": "Black share of arrests relative to Black share of population",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 1,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.arrest_share_race",
+   "domain": "criminal_justice",
+   "label": "Share of arrests (FBI Crime Data Explorer)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 3,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.jail_disparity_ratio_black_white",
+   "domain": "criminal_justice",
+   "label": "Black-to-White jail incarceration rate ratio",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 14,
+   "pageExcluded": 14,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.jail_rate_per100k_race",
+   "domain": "criminal_justice",
+   "label": "Jail incarceration rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 28,
+   "pageExcluded": 28,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.juvenile_probation_revocation_rate_race",
+   "domain": "criminal_justice",
+   "label": "Juvenile probation revocation rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 6,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.juvenile_probation_share_race",
+   "domain": "criminal_justice",
+   "label": "Share of juveniles on probation",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 6,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.prison_disparity_ratio_black_white",
+   "domain": "criminal_justice",
+   "label": "Black-to-White prison incarceration rate ratio",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 1,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "criminal_justice.prison_rate_per100k_race",
+   "domain": "criminal_justice",
+   "label": "Prison incarceration rate (criminal-justice series)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_staging_edu_crim.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 5,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "current_smoking",
+   "domain": "health",
+   "label": "Current smoking (2014–2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_r1_allrace.json",
+    "geo_indicators_health_chronic_allrace.json"
+   ],
+   "rows": 80,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "current_smoking_prevalence",
+   "domain": "health",
+   "label": "Current smoking prevalence",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "demographics.nativity_foreign_born_share",
+   "domain": "demographics",
+   "label": "Foreign-born share of population (1990–2022)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_demographics.json"
+   ],
+   "rows": 24,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "demographics.pep_pct_65plus_by_race",
+   "domain": "demographics",
+   "label": "Population ages 65 and older",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_demographics.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "demographics.pep_pct_under18_by_race",
+   "domain": "demographics",
+   "label": "Population under age 18",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_demographics.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "demographics.pep_population_share",
+   "domain": "demographics",
+   "label": "Share of population",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_demographics.json"
+   ],
+   "rows": 42,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "demographics.pep_population_total",
+   "domain": "demographics",
+   "label": "Population (2020–2025)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_staging_demographics.json"
+   ],
+   "rows": 42,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "demographics.sahie_uninsured_by_race",
+   "domain": "health_insurance",
+   "label": "Uninsured rate (SAHIE)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_demographics.json"
+   ],
+   "rows": 14,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "dual_enrollment",
+   "domain": "education",
+   "label": "Dual enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "economics.acs_ne_housing_pre1940_share_2023",
+   "domain": "housing",
+   "label": "Housing built before 1940",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023",
+   "domain": "housing",
+   "label": "Owners with a mortgage spending 30% or more of income on housing",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "economics.eeo1_share_all_employees",
+   "domain": "economics",
+   "label": "Share of employees (EEO-1, all employees)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "economics.eeo1_share_executives",
+   "domain": "economics",
+   "label": "Share of executives (EEO-1)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "economics.hmda_home_purchase_denial_race_2024",
+   "domain": "housing",
+   "label": "Home purchase loan denial rate",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "economics.hmda_home_purchase_denial_race_2025",
+   "domain": "housing",
+   "label": "Home purchase loan denial rate (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "economics.unemployment_race_epi",
+   "domain": "workforce",
+   "label": "Unemployment rate (EPI)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.absent_over_20_days_pct_race",
+   "domain": "education",
+   "label": "Students absent more than 20 days",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.children_poverty_race",
+   "domain": "economics",
+   "label": "Children in poverty (2024)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.graduation_4yr_cohort_race",
+   "domain": "education",
+   "label": "Four-year cohort graduation rate",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.ipeds_bachelors_share",
+   "domain": "education",
+   "label": "Share of bachelor's degrees awarded (IPEDS)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.naep_grade4_math_race",
+   "domain": "education",
+   "label": "NAEP grade 4 math score",
+   "unit": "count",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.naep_grade4_reading_race",
+   "domain": "education",
+   "label": "NAEP grade 4 reading score",
+   "unit": "count",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.naep_grade8_math_race",
+   "domain": "education",
+   "label": "NAEP grade 8 math score",
+   "unit": "count",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.naep_grade8_reading_race",
+   "domain": "education",
+   "label": "NAEP grade 8 reading score",
+   "unit": "count",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.nscas_ela_proficient_race",
+   "domain": "education",
+   "label": "Students proficient in English language arts (NSCAS)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.nscas_math_proficient_race",
+   "domain": "education",
+   "label": "Students proficient in math (NSCAS)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.nscas_science_proficient_race",
+   "domain": "education",
+   "label": "Students proficient in science (NSCAS)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.preschool_enrollment_race",
+   "domain": "education",
+   "label": "Children enrolled in preschool",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_edu_crim.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.school_discipline_rate_race",
+   "domain": "education",
+   "label": "Students disciplined (2018)",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_edu_crim.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.specialed_oss_suspension",
+   "domain": "education",
+   "label": "Special education students with an out-of-school suspension",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json"
+   ],
+   "rows": 197,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.students_disciplined_pct_race",
+   "domain": "education",
+   "label": "Students disciplined",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "education.teens_not_in_school_not_grad_race",
+   "domain": "education",
+   "label": "Teens not in school and not high school graduates",
+   "unit": "count",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "expulsion_no_ed",
+   "domain": "education",
+   "label": "Expulsion no ED",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 324,
+   "pageExcluded": 324,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "expulsion_rate",
+   "domain": "education",
+   "label": "Expulsion rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 324,
+   "pageExcluded": 324,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "fdic_bank_offices_per_10k_zcta",
+   "domain": "economics",
+   "label": "Bank office access",
+   "unit": "count",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 582,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "geometry_enrollment",
+   "domain": "education",
+   "label": "Geometry enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "gifted_talented",
+   "domain": "education",
+   "label": "Gifted talented",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "grade_retention",
+   "domain": "education",
+   "label": "Grade retention",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 288,
+   "pageExcluded": 288,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "harassment_reported_race",
+   "domain": "education",
+   "label": "Students reporting race-based harassment or bullying (% of enrolled students)",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.aecf_low_birthweight_race",
+   "domain": "health",
+   "label": "Low birth weight babies (2015)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.allcause_mortality_age_adjusted",
+   "domain": "health",
+   "label": "All-Cause mortality (Age-Adjusted)",
+   "unit": "rate_per_100k",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.any_alcohol_30d",
+   "domain": "health",
+   "label": "Adults who drank alcohol in the past 30 days",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_behavioral_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.binge_drinking",
+   "domain": "health",
+   "label": "Adults who binge drink",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.cost_barrier_care",
+   "domain": "health",
+   "label": "Adults who could not see a doctor because of cost",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json",
+    "geo_indicators_health_behavioral_allrace.json"
+   ],
+   "rows": 11,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.current_asthma",
+   "domain": "health",
+   "label": "Adults with current asthma",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.current_smoking",
+   "domain": "health",
+   "label": "Adults who currently smoke",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.depression_diagnosis",
+   "domain": "health",
+   "label": "Adults ever told they have depression",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.diabetes",
+   "domain": "health",
+   "label": "Adults with diabetes",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.diabetes_prevalence",
+   "domain": "health",
+   "label": "Adults with diabetes (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_behavioral_allrace.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.fair_poor_health",
+   "domain": "health",
+   "label": "Adults reporting fair or poor health",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json",
+    "geo_indicators_health_behavioral_allrace.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.heart_disease",
+   "domain": "health",
+   "label": "Heart disease death rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_mortality_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.homicide",
+   "domain": "health",
+   "label": "Homicide death rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_mortality_allrace.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.hypertension",
+   "domain": "health",
+   "label": "Adults with high blood pressure",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.infant_mortality",
+   "domain": "health",
+   "label": "Infant mortality rate",
+   "unit": "rate",
+   "files": [
+    "geo_indicators_health_mortality_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.low_birth_weight_allrace",
+   "domain": "health",
+   "label": "Low birth weight babies",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.medicaid_enrollee_race_share",
+   "domain": "health_insurance",
+   "label": "Share of Medicaid enrollees",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.no_dental_visit",
+   "domain": "health",
+   "label": "Adults with no dental visit in the past year (2024)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.no_flu_vaccination",
+   "domain": "health",
+   "label": "Adults with no flu vaccination in the past year",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.no_personal_doctor",
+   "domain": "health",
+   "label": "Adults with no personal doctor",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.no_physical_activity",
+   "domain": "health",
+   "label": "Adults with no physical activity",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.no_routine_checkup",
+   "domain": "health",
+   "label": "Adults with no routine checkup in the past year",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.obesity",
+   "domain": "health",
+   "label": "Adults with obesity",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.poor_mental_health",
+   "domain": "health",
+   "label": "Adults with poor mental health",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.sahie_uninsured_allrace_r7",
+   "domain": "health_insurance",
+   "label": "Uninsured rate (SAHIE) (2022)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.stroke",
+   "domain": "health",
+   "label": "Stroke death rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_mortality_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.suicide",
+   "domain": "health",
+   "label": "Suicide death rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_mortality_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.unintentional_injury",
+   "domain": "health",
+   "label": "Unintentional injury death rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_mortality_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "health.usda_lila_black_share",
+   "domain": "health",
+   "label": "Share of Nebraska population living in Low-Income Low-Access food tracts",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_geographic.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "high_blood_pressure_prevalence",
+   "domain": "health",
+   "label": "High blood pressure (% adults)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "housing.pit_overall_homeless_representation_ratio",
+   "domain": "housing",
+   "label": "Homeless representation ratio (point-in-time count)",
+   "unit": "ratio",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "hs_graduation_rate",
+   "domain": "education",
+   "label": "High school graduation rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json",
+    "geo_city_data.json"
+   ],
+   "rows": 230,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "iss_suspension",
+   "domain": "education",
+   "label": "Iss suspension",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 324,
+   "pageExcluded": 324,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "jail_rate",
+   "domain": "criminal_justice",
+   "label": "Prison incarceration rate (BJS, legacy series)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "jail_rate_vera",
+   "domain": "criminal_justice",
+   "label": "Jail incarceration rate (Vera)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "justice.arrest_given_stop",
+   "domain": "criminal_justice",
+   "label": "Arrest rate among traffic stops (Lincoln Police Department, 2013)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_justice_canonical.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 3,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "justice.arrests",
+   "domain": "criminal_justice",
+   "label": "Arrests (FBI Crime Data Explorer)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_justice_canonical.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 5,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "justice.jail",
+   "domain": "criminal_justice",
+   "label": "Prison incarceration rate (BJS Prisoners 2023, per 100,000)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_justice_canonical.json",
+    "geo_indicators_criminal_justice_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 6,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "justice.juvenile_placement_rate",
+   "domain": "criminal_justice",
+   "label": "Juvenile placement rate (2023–2024)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_justice_canonical.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "juvenile_placement_rate",
+   "domain": "criminal_justice",
+   "label": "Juvenile placement rate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 3,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "juvenile_placement_rate_ojjdp",
+   "domain": "criminal_justice",
+   "label": "Juvenile placement rate (OJJDP)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_10195",
+   "domain": "child_family_welfare",
+   "label": "Children without health insurance by race/ethnicity (2008–2016 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_10196",
+   "domain": "child_family_welfare",
+   "label": "Children without health insurance by race/ethnicity (2017–2024 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_103",
+   "domain": "child_family_welfare",
+   "label": "Child Population by Race/Ethnicity",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 416,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_10382",
+   "domain": "child_family_welfare",
+   "label": "Children who have health insurance by insurance type and race/ethnicity",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 336,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_107",
+   "domain": "child_family_welfare",
+   "label": "Children in Single-Parent Families by Race/Ethnicity",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 77,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11050",
+   "domain": "child_family_welfare",
+   "label": "Infant Mortality by Race/Ethnicity (2004–2017 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 29,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11051",
+   "domain": "child_family_welfare",
+   "label": "Infant Mortality by Race/Ethnicity (2018–2024 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 21,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11052",
+   "domain": "child_family_welfare",
+   "label": "Child and teen death rate by race/ethnicity (2005–2017 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 26,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11053",
+   "domain": "child_family_welfare",
+   "label": "Child and teen death rate by race/ethnicity (2018–2024 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 22,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11054",
+   "domain": "child_family_welfare",
+   "label": "Teen deaths from all causes by race/ethnicity (2004–2017 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 54,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11055",
+   "domain": "child_family_welfare",
+   "label": "Teen deaths from all causes by race/ethnicity (2018–2024 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 28,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11056",
+   "domain": "child_family_welfare",
+   "label": "Child Deaths by Race/Ethnicity (2005–2017 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 42,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "kidscount_11057",
+   "domain": "child_family_welfare",
+   "label": "Child Deaths by Race/Ethnicity (2018–2024 vintage)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_kidscount.json"
+   ],
+   "rows": 31,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "law_referral",
+   "domain": "education",
+   "label": "Law referral",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 176,
+   "pageExcluded": 176,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "legislative_representation_pct_seats",
+   "domain": "civic",
+   "label": "Share of legislative seats held",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_civic_r1_allrace.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "legislative_representation_ratio",
+   "domain": "civic",
+   "label": "Legislative representation ratio",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_civic_r1_allrace.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "mortgage_denial_rate",
+   "domain": "housing",
+   "label": "Mortgage denial rate (2022)",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics_r1_allrace.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.business_ownership_per_100lf",
+   "domain": "economics",
+   "label": "Business ownership per 100 labor force members",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 22,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.business_revenue_per_firm",
+   "domain": "economics",
+   "label": "Average revenue per firm",
+   "unit": "usd",
+   "files": [
+    "pipeline_staging/fork4_business_city_rows.json",
+    "pipeline_staging/nea_business_jobs_rows.json"
+   ],
+   "rows": 29,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 6
+  },
+  {
+   "id": "nea.employment_population_ratio",
+   "domain": "workforce",
+   "label": "Employment-to-population ratio (Atlas series, 2022)",
+   "unit": "percent_0_100",
+   "files": [
+    "pipeline_staging/employment_ep_ratio_rows.json"
+   ],
+   "rows": 29,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 12
+  },
+  {
+   "id": "nea.future_ready_jobs_pct",
+   "domain": "economics",
+   "label": "Workers in future-ready jobs",
+   "unit": "proportion",
+   "files": [
+    "pipeline_staging/nea_business_jobs_rows.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.gdp_racial_equity_gap_usd",
+   "domain": "economics",
+   "label": "Racial equity GDP gap",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.household_income_p20",
+   "domain": "economics",
+   "label": "Household income at the 20th percentile",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.household_income_p95",
+   "domain": "economics",
+   "label": "Household income at the 95th percentile",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.income_growth_p20_2000_2022",
+   "domain": "economics",
+   "label": "Income growth at the 20th percentile, 2000–2022",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.income_growth_p50_2000_2022",
+   "domain": "economics",
+   "label": "Income growth at the median, 2000–2022",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.income_growth_p80_2000_2022",
+   "domain": "economics",
+   "label": "Income growth at the 80th percentile, 2000–2022",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.joblessness_rate",
+   "domain": "economics",
+   "label": "Joblessness rate",
+   "unit": "percent_0_100",
+   "files": [
+    "pipeline_staging/employment_joblessness_rows.json"
+   ],
+   "rows": 29,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 12
+  },
+  {
+   "id": "nea.labor_force_participation_rate",
+   "domain": "workforce",
+   "label": "Labor force participation rate (Atlas series, 2022)",
+   "unit": "percent_0_100",
+   "files": [
+    "pipeline_staging/employment_lfpr_rows.json"
+   ],
+   "rows": 29,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 12
+  },
+  {
+   "id": "nea.median_hourly_wages_25_64",
+   "domain": "economics",
+   "label": "Median hourly wage, ages 25–64",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 20,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.neighborhood_poverty_exposure",
+   "domain": "economics",
+   "label": "Residents in high-poverty neighborhoods",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json",
+    "pipeline_staging/fork3_neighborhood_city_rows.json"
+   ],
+   "rows": 46,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 7
+  },
+  {
+   "id": "nea.occupational_employment_share",
+   "domain": "economics",
+   "label": "Share of employment by occupation group",
+   "unit": "proportion",
+   "files": [
+    "pipeline_staging/fork5_poverty_city_rows.json",
+    "pipeline_staging/nea_business_jobs_rows.json"
+   ],
+   "rows": 40,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 7
+  },
+  {
+   "id": "nea.poverty_200pct",
+   "domain": "economics",
+   "label": "Population below 200% of the poverty level",
+   "unit": "proportion",
+   "files": [
+    "pipeline_staging/fork5_poverty_city_rows.json",
+    "pipeline_staging/nea_poverty_new_rows.json"
+   ],
+   "rows": 31,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 6
+  },
+  {
+   "id": "nea.poverty_children_5to17",
+   "domain": "economics",
+   "label": "Poverty rate, children ages 5–17",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json",
+    "pipeline_staging/fork5_poverty_city_rows.json"
+   ],
+   "rows": 33,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 5
+  },
+  {
+   "id": "nea.poverty_children_lt5",
+   "domain": "economics",
+   "label": "Poverty rate, children under 5",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json",
+    "pipeline_staging/fork5_poverty_city_rows.json"
+   ],
+   "rows": 28,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 4
+  },
+  {
+   "id": "nea.poverty_deep_150pct",
+   "domain": "economics",
+   "label": "Population below 150% of the poverty level",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json",
+    "pipeline_staging/fork5_poverty_city_rows.json"
+   ],
+   "rows": 35,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 6
+  },
+  {
+   "id": "nea.poverty_seniors",
+   "domain": "economics",
+   "label": "Poverty rate, ages 65 and older",
+   "unit": "proportion",
+   "files": [
+    "pipeline_staging/fork5_poverty_city_rows.json",
+    "pipeline_staging/nea_poverty_new_rows.json"
+   ],
+   "rows": 15,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 4
+  },
+  {
+   "id": "nea.poverty_working_age",
+   "domain": "economics",
+   "label": "Poverty rate, ages 18–64",
+   "unit": "proportion",
+   "files": [
+    "pipeline_staging/fork5_poverty_city_rows.json",
+    "pipeline_staging/nea_poverty_new_rows.json"
+   ],
+   "rows": 29,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 5
+  },
+  {
+   "id": "nea.poverty_young_adults",
+   "domain": "economics",
+   "label": "Poverty rate, young adults",
+   "unit": "proportion",
+   "files": [
+    "pipeline_staging/fork5_poverty_city_rows.json",
+    "pipeline_staging/nea_poverty_new_rows.json"
+   ],
+   "rows": 17,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 4
+  },
+  {
+   "id": "nea.qwi_avg_quarterly_earnings",
+   "domain": "economics",
+   "label": "Average quarterly earnings (QWI)",
+   "unit": "usd",
+   "files": [
+    "pipeline_staging/qwi_analysis.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.school_poverty_high",
+   "domain": "education",
+   "label": "Students in high-poverty schools",
+   "unit": "proportion",
+   "files": [
+    "pipeline_staging/nea_poverty_new_rows.json"
+   ],
+   "rows": 23,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea.workers_earning_above_15hr",
+   "domain": "economics",
+   "label": "Workers earning more than $15 an hour",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 20,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_air_pollution_20230309",
+   "domain": "environmental_health",
+   "label": "Air pollution",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_other.json",
+    "geo_indicators_environmental_health.json"
+   ],
+   "rows": 432,
+   "pageExcluded": 576,
+   "rowsLeftInLegacy": 144
+  },
+  {
+   "id": "nea_automation_risk_20230705",
+   "domain": "workforce",
+   "label": "Automation risk",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 36
+  },
+  {
+   "id": "nea_business_ownership_20230111",
+   "domain": "economics",
+   "label": "Business ownership rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 196,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 117
+  },
+  {
+   "id": "nea_car_access_20230113",
+   "domain": "infrastructure",
+   "label": "Zero-Vehicle household rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 226,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 122
+  },
+  {
+   "id": "nea_chronic_absenteeism_20250806",
+   "domain": "education",
+   "label": "Chronic absenteeism",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education.json",
+    "geo_indicators_health_allrace_county.json"
+   ],
+   "rows": 2830,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 1092
+  },
+  {
+   "id": "nea_commmute_time_20221117",
+   "domain": "economics",
+   "label": "Average commute time",
+   "unit": "count",
+   "files": [
+    "geo_indicators_housing.json",
+    "geo_indicators_economics_commute_disability.json"
+   ],
+   "rows": 246,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 126
+  },
+  {
+   "id": "nea_demographics_disability_sped_2425",
+   "domain": "demographics",
+   "label": "Special education (IDEA part B disability Categories)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_demographics_part1.json"
+   ],
+   "rows": 156,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 38090
+  },
+  {
+   "id": "nea_demographics_sahie_2023",
+   "domain": "health_insurance",
+   "label": "Health insurance coverage 2023 (SAHIE)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_demographics_part3.json"
+   ],
+   "rows": 8928,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_disability_pct_acs_2024",
+   "domain": "economics",
+   "label": "Disability status by race (ACS 2024)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_economics_commute_disability.json"
+   ],
+   "rows": 21,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_disconnected_youth_20230120",
+   "domain": "workforce",
+   "label": "Disconnected youth rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 194,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 114
+  },
+  {
+   "id": "nea_displacement_risk_elevated_20250606",
+   "domain": "housing",
+   "label": "Households at elevated displacement risk",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_displacement_risk_high_20250606",
+   "domain": "housing",
+   "label": "Households at high displacement risk",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_diversity_index_20230109",
+   "domain": "demographics",
+   "label": "Diversity index",
+   "unit": "index",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 6
+  },
+  {
+   "id": "nea_economics_income_growth",
+   "domain": "economics",
+   "label": "Income growth",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics__full_coverage.json",
+    "geo_indicators_economics__income_allrace.json"
+   ],
+   "rows": 120,
+   "pageExcluded": 160,
+   "rowsLeftInLegacy": 40
+  },
+  {
+   "id": "nea_economics_income_inequality",
+   "domain": "economics",
+   "label": "Income inequality",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_economics__full_coverage.json",
+    "geo_indicators_economics__income_allrace.json"
+   ],
+   "rows": 52,
+   "pageExcluded": 72,
+   "rowsLeftInLegacy": 20
+  },
+  {
+   "id": "nea_economics_neighborhood_poverty",
+   "domain": "economics",
+   "label": "Neighborhood poverty",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics__full_coverage.json",
+    "geo_indicators_economics__poverty_allrace.json"
+   ],
+   "rows": 24,
+   "pageExcluded": 491,
+   "rowsLeftInLegacy": 8
+  },
+  {
+   "id": "nea_economics_poverty",
+   "domain": "economics",
+   "label": "Poverty",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics__full_coverage.json",
+    "geo_indicators_economics__poverty_allrace.json"
+   ],
+   "rows": 3978,
+   "pageExcluded": 3384,
+   "rowsLeftInLegacy": 1674
+  },
+  {
+   "id": "nea_economics_racial_equity_in_income",
+   "domain": "economics",
+   "label": "Racial equity in income",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_economics__full_coverage.json",
+    "geo_indicators_economics__income_allrace.json"
+   ],
+   "rows": 33,
+   "pageExcluded": 45,
+   "rowsLeftInLegacy": 12
+  },
+  {
+   "id": "nea_economics_school_poverty",
+   "domain": "education",
+   "label": "School poverty",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics__full_coverage.json",
+    "geo_indicators_economics__poverty_allrace.json"
+   ],
+   "rows": 2874,
+   "pageExcluded": 2688,
+   "rowsLeftInLegacy": 912
+  },
+  {
+   "id": "nea_economics_snap_takeup",
+   "domain": "economics",
+   "label": "SNAP Take-Up",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_economics__snap_takeup.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_economics_unbanked_households",
+   "domain": "economics",
+   "label": "Unbanked households",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_economics__unbanked_households.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_educational_attainment_20230217",
+   "domain": "education",
+   "label": "Educational attainment",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_education.json"
+   ],
+   "rows": 840,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 470
+  },
+  {
+   "id": "nea_eliminate_rent_burden_20221027",
+   "domain": "housing",
+   "label": "Eliminate rent burden",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_other.json",
+    "geo_indicators_housing_expanded.json"
+   ],
+   "rows": 16,
+   "pageExcluded": 22,
+   "rowsLeftInLegacy": 6
+  },
+  {
+   "id": "nea_employment_20220725",
+   "domain": "economics",
+   "label": "Employment rate",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics__employment.json",
+    "geo_indicators_workforce.json"
+   ],
+   "rows": 992,
+   "pageExcluded": 1104,
+   "rowsLeftInLegacy": 504
+  },
+  {
+   "id": "nea_eviction_risk_elevated_20250606",
+   "domain": "housing",
+   "label": "Households at elevated eviction risk",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_eviction_risk_high_20250606",
+   "domain": "housing",
+   "label": "Households at high eviction risk",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_future_ready_jobs_20230814",
+   "domain": "workforce",
+   "label": "Future-ready jobs",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 36
+  },
+  {
+   "id": "nea_health_brfss_age",
+   "domain": "health",
+   "label": "What is your age?",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 20,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_alcohol_consumption",
+   "domain": "health",
+   "label": "Adults who have had at least one drink of alcohol within the past 30 days",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_arthritis",
+   "domain": "health",
+   "label": "Adults who have been told they have arthritis (variable calculated from one or m",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_asthma__adults_who_have_been_told_they",
+   "domain": "health",
+   "label": "Adults who have been told they currently have asthma (variable calculated from o",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_asthma__adults_who_have_ever_been_told",
+   "domain": "health",
+   "label": "Adults who have ever been told they have asthma (variable calculated from one or",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_binge_drinking",
+   "domain": "health",
+   "label": "Binge drinkers (males having five or more drinks on one occasion, females having",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_bmi_categories",
+   "domain": "health",
+   "label": "Weight classification by body mass index (BMI) (variable calculated from one or",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 13,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_cardiovascular_disease__ever_told_you_had_a_heart",
+   "domain": "health",
+   "label": "Ever told you had a heart attack (myocardial infarction) (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_cardiovascular_disease__ever_told_you_had_a_stroke",
+   "domain": "health",
+   "label": "Ever told you had a stroke (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_cardiovascular_disease__ever_told_you_had_angina_or",
+   "domain": "health",
+   "label": "Ever told you had angina or coronary heart disease (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_cardiovascular_disease__respondents_that_have_ever_reported_having",
+   "domain": "health",
+   "label": "Respondents that have ever reported having coronary heart disease (chd) or myoca",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_cholesterol_checked",
+   "domain": "health",
+   "label": "Adults who have had their blood cholesterol checked within the last five years (",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_cholesterol_high",
+   "domain": "health",
+   "label": "Adults who have had their blood cholesterol checked and have been told it was hi",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_copd",
+   "domain": "health",
+   "label": "Ever told you have COPD (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_current_smoker_status",
+   "domain": "health",
+   "label": "Adults who are current smokers (variable calculated from one or more BRFSS quest",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_depression",
+   "domain": "health",
+   "label": "Ever told you that you have a form of depression (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_diabetes",
+   "domain": "health",
+   "label": "Have you ever been told by a doctor that you have diabetes (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_disability_status__are_you_blind_or_do_you",
+   "domain": "health",
+   "label": "Are you blind or do you have serious difficulty seeing, even when wearing glasse",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_disability_status__do_you_have_difficulty_doing_errands",
+   "domain": "health",
+   "label": "Do you have difficulty doing errands alone (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_disability_status__do_you_have_difficulty_dressing_or",
+   "domain": "health",
+   "label": "Do you have difficulty dressing or bathing (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_disability_status__do_you_have_serious_difficulty_concentrating",
+   "domain": "health",
+   "label": "Do you have serious difficulty concentrating, remembering, or making decisions (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_disability_status__do_you_have_serious_difficulty_walking",
+   "domain": "health",
+   "label": "Do you have serious difficulty walking or climbing stairs (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_e-cigarette_use",
+   "domain": "health",
+   "label": "Adults who are current e-cigarette users (variable calculated from one or more B",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 16,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_education",
+   "domain": "health",
+   "label": "What is the highest grade or year of school you completed?",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 14,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_employment",
+   "domain": "health",
+   "label": "What is your employment status?",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 17,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_exercise",
+   "domain": "health",
+   "label": "During the past month, did you participate in any physical activities? (variable",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_fair_or_poor_health",
+   "domain": "health",
+   "label": "Health Status (variable calculated from one or more BRFSS questions)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_flu_shot",
+   "domain": "health",
+   "label": "Adults aged 65+ who have had a flu shot within the past year (variable calculate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_fruit_consumption",
+   "domain": "health",
+   "label": "Consumed fruit less than one time per day (variable calculated from one or more",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_health_care_cost",
+   "domain": "health",
+   "label": "Was there a time in the past 12 months when you needed to see a doctor but could",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_health_care_coverage",
+   "domain": "health",
+   "label": "Adults who had some form of health insurance (variable calculated from one or mo",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_healthy_days",
+   "domain": "health",
+   "label": "Days when mental health status not good (variable calculated from one or more BR",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 26,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_hearing",
+   "domain": "health",
+   "label": "Adults who reported being deaf",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_heavy_drinking",
+   "domain": "health",
+   "label": "Heavy drinkers (adult men having more than 14 drinks per week and adult women ha",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_high_blood_pressure",
+   "domain": "health",
+   "label": "Adults who have been told they have high blood pressure (variable calculated fro",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_hiv_test",
+   "domain": "health",
+   "label": "Have you ever been tested for HIV (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_income",
+   "domain": "health",
+   "label": "What is your annual household income?",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_kidney",
+   "domain": "health",
+   "label": "Ever told you have kidney disease (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_last_checkup",
+   "domain": "health",
+   "label": "About how long has it been since you last visited a doctor for a routine checkup",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_marital_status",
+   "domain": "health",
+   "label": "What is your marital status?",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 15,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_number_of_children",
+   "domain": "health",
+   "label": "How many children live in your household? (variable calculated from one or more",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_other_cancer",
+   "domain": "health",
+   "label": "Ever told you had any other types of cancer (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_overall_health",
+   "domain": "health",
+   "label": "How is your general health?",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 19,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_personal_care_provider",
+   "domain": "health",
+   "label": "Do you have one person (or a group of doctors) that you think of as your persona",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 13,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_pneumonia_vaccination",
+   "domain": "health",
+   "label": "Adults aged 65+ who have ever had a pneumonia vaccination (variable calculated f",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_sex",
+   "domain": "health",
+   "label": "Sex of respondent",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_skin_cancer",
+   "domain": "health",
+   "label": "Ever told you had skin cancer (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_smokeless_tobacco",
+   "domain": "health",
+   "label": "Do you currently use chewing tobacco, snuff, or snus?",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_smoker_status",
+   "domain": "health",
+   "label": "Four level smoking status (variable calculated from one or more BRFSS questions)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 13,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_under_65_coverage",
+   "domain": "health",
+   "label": "Adults aged 18-64 who have any kind of health care coverage (variable calculated",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_vegetable_consumption",
+   "domain": "health",
+   "label": "Consumed vegetables less than one time per day (variable calculated from one or",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_brfss_veteran_status",
+   "domain": "health",
+   "label": "Have you ever served on active duty in the united states armed Forces (2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_brfss.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_age_adjusted_mortality",
+   "domain": "health",
+   "label": "Age-adjusted mortality — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_average_grade_performance",
+   "domain": "health",
+   "label": "Average grade performance",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 26,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_child_mortality_rate",
+   "domain": "health",
+   "label": "Child mortality rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_children_in_poverty",
+   "domain": "economics",
+   "label": "Children in poverty",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 44,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_drive_alone",
+   "domain": "health",
+   "label": "Workers who drive alone to work — county estimate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_drug_overdose_mortality_rate",
+   "domain": "health",
+   "label": "Drug overdose mortality rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_firearm_fatalities_rate",
+   "domain": "health",
+   "label": "Firearm fatalities rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_homicide_rate",
+   "domain": "health",
+   "label": "Homicide rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_household_income",
+   "domain": "economics",
+   "label": "Median household income (County Health Rankings)",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 44,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_infant_mortality_rate",
+   "domain": "health",
+   "label": "Infant mortality rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_injury_death_rate",
+   "domain": "health",
+   "label": "Injury death rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_lbw",
+   "domain": "health",
+   "label": "Low birth weight",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 28,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_life_expectancy",
+   "domain": "health",
+   "label": "Life expectancy — county estimate",
+   "unit": "years",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 24,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_mv_mortality_rate",
+   "domain": "health",
+   "label": "Motor vehicle mortality rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_preventable_hosp_rate",
+   "domain": "health",
+   "label": "Preventable hospital stays rate — county estimate",
+   "unit": "rate",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_screened",
+   "domain": "health",
+   "label": "Mammography screening (Medicare enrollees) — county estimate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_suicide_rate",
+   "domain": "health",
+   "label": "Suicide rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_teen_birth_rate",
+   "domain": "health",
+   "label": "Teen birth rate — county estimate",
+   "unit": "rate",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_vaccinated",
+   "domain": "health",
+   "label": "Flu vaccination (Medicare enrollees) — county estimate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 24,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_chr_ypll_rate",
+   "domain": "health",
+   "label": "Years of potential life lost rate — county estimate",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_expanded.json",
+    "geo_indicators_city_supplemental.json",
+    "geo_city_data.json"
+   ],
+   "rows": 18,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_cost_barrier_care",
+   "domain": "health",
+   "label": "Could not see a doctor because of cost in the past year",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_current_smoking",
+   "domain": "health",
+   "label": "Current smoker",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_diabetes",
+   "domain": "health",
+   "label": "Diagnosed diabetes",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_fair_poor_health",
+   "domain": "health",
+   "label": "Fair or poor general health",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_homicide",
+   "domain": "health",
+   "label": "Homicide mortality /100k (crude)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_low_birth_weight",
+   "domain": "health",
+   "label": "Low birth weight <2500g",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_no_personal_doctor",
+   "domain": "health",
+   "label": "No personal doctor or health-care provider",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_no_physical_activity",
+   "domain": "health",
+   "label": "No leisure-time physical activity in the past month",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_obesity",
+   "domain": "health",
+   "label": "Obesity, BMI >= 30",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_poor_mental_health",
+   "domain": "health",
+   "label": "Frequent poor mental health, 14+ days in the past month",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_preterm_birth",
+   "domain": "health",
+   "label": "Preterm birth <37 weeks",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_suicide",
+   "domain": "health",
+   "label": "Suicide mortality /100k (crude)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_uninsured",
+   "domain": "health_insurance",
+   "label": "Uninsured under 65",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_unintentional_injury",
+   "domain": "health",
+   "label": "Unintentional injury mortality /100k (crude)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_expanded.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_health_wonder_mortality_allcause",
+   "domain": "health",
+   "label": "All-Cause Mortality (CDC WONDER)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_health_wonder_mortality.json"
+   ],
+   "rows": 74,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_homeownership_20230207",
+   "domain": "housing",
+   "label": "Homeownership",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_other.json",
+    "geo_indicators_housing_expanded.json",
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 249,
+   "pageExcluded": 348,
+   "rowsLeftInLegacy": 122
+  },
+  {
+   "id": "nea_housing_burden_20230113",
+   "domain": "housing",
+   "label": "Housing cost burden",
+   "unit": "count",
+   "files": [
+    "geo_indicators_housing.json"
+   ],
+   "rows": 600,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 352
+  },
+  {
+   "id": "nea_housing_burden_renters_20230113",
+   "domain": "housing",
+   "label": "Renters who are cost-burdened",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 16,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_housing_chas_cost_burden",
+   "domain": "housing",
+   "label": "Housing cost burden (CHAS)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_housing_expanded.json"
+   ],
+   "rows": 28,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_housing_eviction_filings",
+   "domain": "housing",
+   "label": "Eviction filings",
+   "unit": "count",
+   "files": [
+    "geo_indicators_housing_expanded.json"
+   ],
+   "rows": 372,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_housing_homeless_pit",
+   "domain": "housing",
+   "label": "Homelessness (PIT)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_housing_expanded.json"
+   ],
+   "rows": 109,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_housing_precarity_20250606",
+   "domain": "housing",
+   "label": "Housing precarity",
+   "unit": "count",
+   "files": [
+    "geo_indicators_housing.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 2
+  },
+  {
+   "id": "nea_housing_psh_occupancy",
+   "domain": "housing",
+   "label": "HUD permanent supportive housing",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_housing_expanded.json"
+   ],
+   "rows": 190,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_housing_severe_burden_renters_20230113",
+   "domain": "housing",
+   "label": "Renters who are severely cost-burdened",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_staging_housing.json"
+   ],
+   "rows": 16,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_jj_adult_court_2025",
+   "domain": "criminal_justice",
+   "label": "Juvenile justice adult court (JJ 2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice_jj2025.json"
+   ],
+   "rows": 12,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_jj_counsel_2025",
+   "domain": "criminal_justice",
+   "label": "Juvenile justice counsel (JJ 2025)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice_jj2025.json"
+   ],
+   "rows": 25,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_jj_petitions_2025",
+   "domain": "criminal_justice",
+   "label": "Juvenile justice petitions (JJ 2025)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice_jj2025.json"
+   ],
+   "rows": 27,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_jj_probation_activity_2025",
+   "domain": "criminal_justice",
+   "label": "Juvenile justice probation activity (JJ 2025)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice_jj2025.json"
+   ],
+   "rows": 41,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_jj_recidivism_2025",
+   "domain": "criminal_justice",
+   "label": "Juvenile justice recidivism (JJ 2025)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice_jj2025.json"
+   ],
+   "rows": 20,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_job_and_wage_growth_20230316",
+   "domain": "workforce",
+   "label": "Job and wage growth",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 24,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 12
+  },
+  {
+   "id": "nea_lead_exposure_20251209",
+   "domain": "environmental_health",
+   "label": "Lead exposure",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json",
+    "geo_indicators_environmental_health.json"
+   ],
+   "rows": 48,
+   "pageExcluded": 64,
+   "rowsLeftInLegacy": 16
+  },
+  {
+   "id": "nea_life_expectancy_20221216",
+   "domain": "health",
+   "label": "Life expectancy at birth",
+   "unit": "years",
+   "files": [
+    "geo_indicators_health.json",
+    "geo_indicators_other.json"
+   ],
+   "rows": 16,
+   "pageExcluded": 87,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_median_age_20221117",
+   "domain": "demographics",
+   "label": "Median age (Atlas series, 2010–2022)",
+   "unit": "years",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 81,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 34
+  },
+  {
+   "id": "nea_occupation_segregation_20220718",
+   "domain": "economics",
+   "label": "Occupational segregation",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics__occupational_segregation.json",
+    "geo_indicators_workforce.json"
+   ],
+   "rows": 80,
+   "pageExcluded": 108,
+   "rowsLeftInLegacy": 28
+  },
+  {
+   "id": "nea_people_of_color_20230621",
+   "domain": "demographics",
+   "label": "People of Color",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 144,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 72
+  },
+  {
+   "id": "nea_population_growth_20230523",
+   "domain": "demographics",
+   "label": "Population growth",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 420,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 140
+  },
+  {
+   "id": "nea_race_ethnicity_20230308",
+   "domain": "demographics",
+   "label": "Race/Ethnicity",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 552,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 216
+  },
+  {
+   "id": "nea_racial_generation_gap_20230302",
+   "domain": "demographics",
+   "label": "Racial generation gap",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 90,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 30
+  },
+  {
+   "id": "nea_school_discipline_20250206",
+   "domain": "education",
+   "label": "Policing in Schools",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education.json"
+   ],
+   "rows": 2814,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 1008
+  },
+  {
+   "id": "nea_sj_acs_pct_child_poverty",
+   "domain": "economics",
+   "label": "Child poverty rate (2024)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_acs_pct_deep_poverty",
+   "domain": "economics",
+   "label": "Deep poverty rate (<50% FPL)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_acs_pct_elder_poverty",
+   "domain": "economics",
+   "label": "Elder (65+) poverty rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_acs_pct_poverty",
+   "domain": "economics",
+   "label": "Poverty rate (ACS 2024)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_acs_pct_poverty_60plus",
+   "domain": "economics",
+   "label": "Poverty rate (60+)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_affh_tenants_all_programs",
+   "domain": "social_justice",
+   "label": "Federally-Assisted housing tenants — all programs",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_affh_tenants_other_multifamily",
+   "domain": "social_justice",
+   "label": "Federally-Assisted housing tenants — other multifamily",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_affh_tenants_project_based_section_8",
+   "domain": "social_justice",
+   "label": "Federally-Assisted housing tenants — project based section 8",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_affh_tenants_public_housing",
+   "domain": "social_justice",
+   "label": "Federally-Assisted housing tenants — public housing",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_bjs_incarceration_rate_per100k",
+   "domain": "criminal_justice",
+   "label": "Prison incarceration rate (social-justice series)",
+   "unit": "rate_per_100k",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_food_access",
+   "domain": "social_justice",
+   "label": "Food access",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 9,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_jj_motions_revoke_per100",
+   "domain": "social_justice",
+   "label": "JJ probation: motions to revoke per 100 placed",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_jj_placed_out_home_per100",
+   "domain": "social_justice",
+   "label": "JJ probation: placed out of home per 100 placed",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_jj_probation_length_months",
+   "domain": "social_justice",
+   "label": "JJ probation: average length (Months)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_jj_probation_revoked_per100",
+   "domain": "social_justice",
+   "label": "JJ probation: revoked per 100 placed",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_jj_recidivism_rate",
+   "domain": "social_justice",
+   "label": "Juvenile recidivism rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_jj_satisfactory_release_per100",
+   "domain": "social_justice",
+   "label": "JJ probation: satisfactory release per 100 placed",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_missing_persons_count",
+   "domain": "social_justice",
+   "label": "Missing Persons (Active Records)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_all_other_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — all other offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_animal_cruelty",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — animal cruelty",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_arson",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — arson",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_assault_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — assault offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_all_other_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — all other offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_animal_cruelty",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — animal cruelty",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_arson",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — arson",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_assault_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — assault offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_bribery",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — bribery",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_burglary_breaking_&_entering",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — burglary/breaking & entering",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_counterfeiting_forgery",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — counterfeiting/forgery",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_curfew_loitering_vagrancy_viol",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — curfew/loitering/vagrancy violations",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_destruction_damage_vandalism_o",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — destruction/damage/vandalism of property",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_disorderly_conduct",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — disorderly conduct",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_driving_under_the_influence",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — driving under the influence",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_drug_narcotic_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — drug/narcotic offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_embezzlement",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — embezzlement",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_extortion_blackmail",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — extortion/blackmail",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_family_offenses,_nonviolent",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — family Offenses, nonviolent",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_fraud_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — fraud offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_homicide_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — homicide offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_human_trafficking",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — human trafficking",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_kidnapping_abduction",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — kidnapping/abduction",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_larceny_theft_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — larceny/theft offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_liquor_law_violations",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — liquor law violations",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_motor_vehicle_theft",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — motor vehicle theft",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_pornography_obscene_material",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — pornography/obscene material",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_prostitution_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — prostitution offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_robbery",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — robbery",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — sex offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_sex_offenses,_non-forcible",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — sex Offenses, Non-forcible",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_stolen_property_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — stolen property offenses",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_trespass_of_real_property",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — trespass of real property",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_black_rr_weapon_law_violations",
+   "domain": "social_justice",
+   "label": "NIBRS arrests Black representation ratio — weapon law violations",
+   "unit": "ratio",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_bribery",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — bribery",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_burglary_breaking_&_entering",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — burglary/breaking & entering",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_counterfeiting_forgery",
+   "domain": "social_justice",
+   "label": "NIBRS Arrests — Counterfeiting/Forgery",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_curfew_loitering_vagrancy_viol",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — curfew/loitering/vagrancy violations",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_destruction_damage_vandalism_o",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — destruction/damage/vandalism of property",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_disorderly_conduct",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — disorderly conduct",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_driving_under_the_influence",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — driving under the influence",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_drug_narcotic_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — drug/narcotic offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_embezzlement",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — embezzlement",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_extortion_blackmail",
+   "domain": "social_justice",
+   "label": "NIBRS Arrests — Extortion/Blackmail",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_family_offenses,_nonviolent",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — family Offenses, nonviolent",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_fraud_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — fraud offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_homicide_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — homicide offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_human_trafficking",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — human trafficking",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_kidnapping_abduction",
+   "domain": "social_justice",
+   "label": "NIBRS Arrests — Kidnapping/Abduction",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_larceny_theft_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — larceny/theft offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_liquor_law_violations",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — liquor law violations",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_motor_vehicle_theft",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — motor vehicle theft",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_pornography_obscene_material",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — pornography/obscene material",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_prostitution_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — prostitution offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_robbery",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — robbery",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_sex_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — sex offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_sex_offenses,_non-forcible",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — sex Offenses, Non-forcible",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_stolen_property_offenses",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — stolen property offenses",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_trespass_of_real_property",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — trespass of real property",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_nibrs_arrests_weapon_law_violations",
+   "domain": "social_justice",
+   "label": "NIBRS arrests — weapon law violations",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_parole_revocation_rate",
+   "domain": "social_justice",
+   "label": "Parole revocation rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 36,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_parole_revocation_rate_pooled",
+   "domain": "social_justice",
+   "label": "Parole revocation rate (FY2018-23 Pooled)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_pit_homelessness_count",
+   "domain": "social_justice",
+   "label": "Point-in-Time homelessness",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 10,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_pit_homelessness_rate_per10k",
+   "domain": "social_justice",
+   "label": "Point-in-Time homelessness rate",
+   "unit": "rate",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 20,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_snap_takeup_proxy",
+   "domain": "social_justice",
+   "label": "SNAP Take-Up proxy (HH per poor Person)",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_snap_takeup_rate",
+   "domain": "social_justice",
+   "label": "SNAP Take-Up Rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 2,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_sj_traffic_stop_disparity_index",
+   "domain": "social_justice",
+   "label": "Traffic stop disparity index",
+   "unit": "index",
+   "files": [
+    "geo_indicators_social_justice.json"
+   ],
+   "rows": 70,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_toxic_flood_risk",
+   "domain": "environmental_health",
+   "label": "Toxic flood risk",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json",
+    "geo_indicators_environmental_health.json"
+   ],
+   "rows": 38,
+   "pageExcluded": 55,
+   "rowsLeftInLegacy": 17
+  },
+  {
+   "id": "nea_tree_canopy_20250730",
+   "domain": "environmental_health",
+   "label": "Urban tree canopy",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_other.json",
+    "geo_indicators_environmental_health.json"
+   ],
+   "rows": 486,
+   "pageExcluded": 648,
+   "rowsLeftInLegacy": 162
+  },
+  {
+   "id": "nea_unemployment_20230110",
+   "domain": "workforce",
+   "label": "Unemployment rate (Atlas series, 1990–2022)",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 238,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 124
+  },
+  {
+   "id": "nea_urban_heating_20250925",
+   "domain": "environmental_health",
+   "label": "Urban heating",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json",
+    "geo_indicators_environmental_health.json"
+   ],
+   "rows": 23,
+   "pageExcluded": 31,
+   "rowsLeftInLegacy": 8
+  },
+  {
+   "id": "nea_voter_registration",
+   "domain": "civic",
+   "label": "Voter registration by party",
+   "unit": "count",
+   "files": [
+    "geo_indicators_civic.json"
+   ],
+   "rows": 558,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_voter_turnout_cps",
+   "domain": "civic",
+   "label": "Voter turnout",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_civic.json"
+   ],
+   "rows": 32,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "nea_wages_15hr_20221122",
+   "domain": "economics",
+   "label": "Wages: $15/hr",
+   "unit": "count",
+   "files": [
+    "geo_indicators_economics__wages_15_hr_min.json",
+    "geo_indicators_workforce.json"
+   ],
+   "rows": 612,
+   "pageExcluded": 966,
+   "rowsLeftInLegacy": 354
+  },
+  {
+   "id": "nea_wages_median_20221021",
+   "domain": "economics",
+   "label": "Median wages",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_economics__wages_median.json",
+    "geo_indicators_workforce.json"
+   ],
+   "rows": 612,
+   "pageExcluded": 966,
+   "rowsLeftInLegacy": 354
+  },
+  {
+   "id": "nea_workforce_20220729",
+   "domain": "workforce",
+   "label": "Workforce age distribution",
+   "unit": "count",
+   "files": [
+    "geo_indicators_other.json"
+   ],
+   "rows": 252,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 84
+  },
+  {
+   "id": "nea_working_poor_20221207",
+   "domain": "economics",
+   "label": "Working poor",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_workforce.json"
+   ],
+   "rows": 1071,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 558
+  },
+  {
+   "id": "no_leisure_physical_activity",
+   "domain": "health",
+   "label": "No leisure physical activity",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "no_personal_doctor",
+   "domain": "health",
+   "label": "No personal doctor",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_r1_allrace.json",
+    "geo_indicators_health_chronic_allrace.json"
+   ],
+   "rows": 128,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "no_physical_activity",
+   "domain": "health",
+   "label": "No physical activity",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_health_r1_allrace.json",
+    "geo_indicators_health_chronic_allrace.json"
+   ],
+   "rows": 48,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "occupational_representation",
+   "domain": "economics",
+   "label": "Occupational representation",
+   "unit": "count",
+   "files": [
+    "geo_indicators_county_allrace.json",
+    "geo_indicators_economics_r1_allrace.json"
+   ],
+   "rows": 978,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "omaha_code_violations_per_10k_zcta",
+   "domain": "housing",
+   "label": "Code violations",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta.json"
+   ],
+   "rows": 41,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "oos_suspension_1",
+   "domain": "education",
+   "label": "Students without disabilities with exactly one out-of-school suspension",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 308,
+   "pageExcluded": 308,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "oos_suspension_multiple",
+   "domain": "education",
+   "label": "Oos suspension multiple",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 308,
+   "pageExcluded": 308,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "owner_occupancy_rate",
+   "domain": "housing",
+   "label": "Owner-Occupied housing rate",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json",
+    "geo_city_data.json"
+   ],
+   "rows": 1484,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "physics_enrollment",
+   "domain": "education",
+   "label": "Physics enrollment",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "poor_sleep_prevalence",
+   "domain": "health",
+   "label": "Poor Sleep (<7 hrs, % adults)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "population.nebraska_total_2023",
+   "domain": "demographics",
+   "label": "Total population (Nebraska, 2023)",
+   "unit": "count",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 1,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "population.race_share_2023",
+   "domain": "demographics",
+   "label": "Share of population (2023)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 8,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "population_white",
+   "domain": "demographics",
+   "label": "White population",
+   "unit": "count",
+   "files": [
+    "geo_indicators_tract.json"
+   ],
+   "rows": 553,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "qwi.avg_annual_earnings",
+   "domain": "economics",
+   "label": "Average annual earnings (QWI)",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 16,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "qwi.avg_employment",
+   "domain": "economics",
+   "label": "Average employment (QWI)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_staging_economic.json"
+   ],
+   "rows": 7,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "qwi_employment_count_2024",
+   "domain": "workforce",
+   "label": "Employment count by race (QWI)",
+   "unit": "count",
+   "files": [
+    "geo_indicators_economics__employment.json"
+   ],
+   "rows": 693,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "qwi_employment_share_2024",
+   "domain": "workforce",
+   "label": "Employment share by race (QWI)",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_economics__employment.json"
+   ],
+   "rows": 600,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "qwi_monthly_earnings_2024",
+   "domain": "economics",
+   "label": "Monthly earnings by race (QWI)",
+   "unit": "usd",
+   "files": [
+    "geo_indicators_economics__income_allrace.json"
+   ],
+   "rows": 680,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "racial_composition",
+   "domain": "demographics",
+   "label": "Racial composition",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_zcta_comprehensive.json"
+   ],
+   "rows": 1172,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "restraint_seclusion",
+   "domain": "education",
+   "label": "Restraint seclusion",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 25,
+   "pageExcluded": 25,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "sat_act",
+   "domain": "education",
+   "label": "Sat Act",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 529,
+   "pageExcluded": 529,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "school_arrest",
+   "domain": "education",
+   "label": "School arrest",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 26,
+   "pageExcluded": 26,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "search_rate",
+   "domain": "criminal_justice",
+   "label": "Search rate among traffic stops",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "severe_housing_burden",
+   "domain": "housing",
+   "label": "Households with severe housing cost burden",
+   "unit": "proportion",
+   "files": [
+    "geo_indicators_economics_r1_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "social_justice.jail_booking_race_share",
+   "domain": "social_justice",
+   "label": "Share of jail bookings",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 5,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "social_justice.juvenile_placement_race_share",
+   "domain": "criminal_justice",
+   "label": "Share of juvenile placements",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "social_justice.nibrs_arrestees_share_race",
+   "domain": "social_justice",
+   "label": "Share of arrestees (NIBRS)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "social_justice.nibrs_offenders_share_race",
+   "domain": "social_justice",
+   "label": "Share of offenders (NIBRS)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "social_justice.nibrs_victims_share_race",
+   "domain": "social_justice",
+   "label": "Share of victims (NIBRS)",
+   "unit": "percent_0_100",
+   "files": [
+    "canonical_extended_allrace.json"
+   ],
+   "rows": 6,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "specialed_removal_events",
+   "domain": "education",
+   "label": "Specialed removal events",
+   "unit": "count",
+   "files": [
+    "geo_indicators_education_r1_allrace.json",
+    "geo_indicators_education_allrace_v2.json"
+   ],
+   "rows": 197,
+   "pageExcluded": 197,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "stop_count",
+   "domain": "criminal_justice",
+   "label": "Traffic stops",
+   "unit": "count",
+   "files": [
+    "geo_indicators_social_justice_r1_allrace.json"
+   ],
+   "rows": 4,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  },
+  {
+   "id": "stroke_prevalence",
+   "domain": "health",
+   "label": "Stroke prevalence",
+   "unit": "percent_0_100",
+   "files": [
+    "geo_indicators_city.json"
+   ],
+   "rows": 492,
+   "pageExcluded": 0,
+   "rowsLeftInLegacy": 0
+  }
+ ],
+ "skippedRows": {},
+ "outFiles": [
+  {
+   "name": "geo_indicators_fold_child_family_welfare.json",
+   "domain": "child_family_welfare",
+   "rows": 8277,
+   "levels": [
+    "state",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_civic.json",
+   "domain": "civic",
+   "rows": 620,
+   "levels": [
+    "county",
+    "state"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_criminal_justice.json",
+   "domain": "criminal_justice",
+   "rows": 259,
+   "levels": [
+    "county",
+    "state"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_demographics.json",
+   "domain": "demographics",
+   "rows": 6788,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "tract",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_economics.json",
+   "domain": "economics",
+   "rows": 25439,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_education.json",
+   "domain": "education",
+   "rows": 24495,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_environmental_health.json",
+   "domain": "environmental_health",
+   "rows": 1027,
+   "levels": [
+    "county",
+    "place",
+    "state"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_health.json",
+   "domain": "health",
+   "rows": 10713,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_health_insurance.json",
+   "domain": "health_insurance",
+   "rows": 8958,
+   "levels": [
+    "county",
+    "state"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_housing.json",
+   "domain": "housing",
+   "rows": 13026,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_infrastructure.json",
+   "domain": "infrastructure",
+   "rows": 4920,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_social_justice.json",
+   "domain": "social_justice",
+   "rows": 509,
+   "levels": [
+    "state"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_social_services.json",
+   "domain": "social_services",
+   "rows": 23932,
+   "levels": [
+    "county",
+    "state",
+    "zcta"
+   ]
+  },
+  {
+   "name": "geo_indicators_fold_workforce.json",
+   "domain": "workforce",
+   "rows": 22351,
+   "levels": [
+    "county",
+    "place",
+    "state"
+   ]
+  }
+ ]
+}

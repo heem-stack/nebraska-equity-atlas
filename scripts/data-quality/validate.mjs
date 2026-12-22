@@ -133,7 +133,8 @@ for (const g of report.groups) {
 }
 // cross-file: same (indicator, measure) with contradicting unit-range class across files
 {
-  const cls = (g) => (g.stats?.n >= 5 ? (g.stats.max <= 1.0001 && g.stats.median > 0 ? 'frac01' : 'other') : null);
+  // a group is '0-1 scale' when its values lie in 0-1 and it has some positive median; for an id whose unit IS proportion a zero median (a sparse series, most cells 0) does not make it another scale
+  const cls = (g, unit) => (g.stats?.n >= 5 ? (g.stats.max <= 1.0001 && (g.stats.median > 0 || (unit === 'proportion' && g.stats.max > 0)) ? 'frac01' : 'other') : null);
   const by = new Map();
   for (const g of report.groups) {
     if (!g.wired || !g.nServed) continue;
@@ -142,11 +143,11 @@ for (const g of report.groups) {
     by.get(k).push(g);
   }
   for (const [k, gs] of by) {
-    const c = new Set(gs.map(cls).filter(Boolean));
     const meta = metaFor(gs[0].ind, gs[0].measure);
+    const c = new Set(gs.map((g) => cls(g, meta?.unit)).filter(Boolean));
     // only flag when the unit says "0-100" (share/rate) yet one file stores fractions, or the reverse
     if (c.size > 1 && meta && ['percent_0_100', 'proportion'].includes(meta.unit)) {
-      const odd = gs.filter((g) => cls(g) === (meta.unit === 'percent_0_100' ? 'frac01' : 'other')).map((g) => g.file);
+      const odd = gs.filter((g) => cls(g, meta.unit) === (meta.unit === 'percent_0_100' ? 'frac01' : 'other')).map((g) => g.file);
       add('SCALE_MIX', odd[0], gs[0].ind, gs[0].measure, odd.length, `cross-file scale mix; offending: ${odd.join(', ')}`);
     }
   }

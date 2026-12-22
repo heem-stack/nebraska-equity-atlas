@@ -36,5 +36,12 @@ for (const f of report.files) {
 }
 files.sort((a, b) => a.url.localeCompare(b.url));
 const doc = { schemaVersion: 1, generatedBy: 'scripts/data-quality/build-manifest.mjs', totalBytes: files.reduce((a, f) => a + f.bytes, 0), files };
-fs.writeFileSync(path.join(DATA_DIR, 'data_manifest.json'), JSON.stringify(doc) + '\n');
+// temp file + rename, retrying while Windows has the target locked (a truncating write fails with UNKNOWN there)
+{
+  const target = path.join(DATA_DIR, 'data_manifest.json'); const tmp = `${target}.${process.pid}.tmp`;
+  for (let i = 0; ; i++) {
+    try { fs.writeFileSync(tmp, JSON.stringify(doc) + '\n'); fs.renameSync(tmp, target); break; }
+    catch (e) { if (i >= 30 || !['EPERM', 'EBUSY', 'EACCES', 'UNKNOWN'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  }
+}
 console.log(`data_manifest.json: ${files.length} wired files, ${(doc.totalBytes / 1e6).toFixed(1)} MB total, ${new Set(files.flatMap((f) => f.indicators)).size} indicators`);

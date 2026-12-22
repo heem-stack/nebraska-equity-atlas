@@ -123,6 +123,14 @@ export function extractWiring() {
       }
     }
   }
+  // Release 2 (fold): legacy files that keep COPIES of rows now served from the shards (other readers still use them) are excluded by id for /results,
+  // exactly as results-client.tsx does at load time from lib/fold-copies.generated.ts. Same list, so every audit judges what the page serves.
+  try {
+    const gen = fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), 'lib', 'fold-copies.generated.ts'), 'utf8');
+    const m = /FOLDED_COPY_IDS[^=]*=\s*(\{[\s\S]*?\n\})/.exec(gen);
+    const copies = m ? JSON.parse(m[1]) : {};
+    for (const r of results) if (copies[r.url]) r.excludeIndicatorIds = [...new Set([...r.excludeIndicatorIds, ...copies[r.url]])];
+  } catch { /* no fold yet */ }
   return results;
 }
 

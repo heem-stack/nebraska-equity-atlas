@@ -67,6 +67,7 @@ const KNOWN_CONFLICTS = [
       '/data/geo_indicators_health_r1_allrace.json',
       '/data/geo_indicators_health_chronic_allrace.json',
       '/data/geo_indicators_health_insurance_allrace.json',
+      '/data/geo_indicators_fold_health.json', // Release 2: the rows of health.json etc. moved here unchanged; the same 4-file overlap, not a new one
     ],
     maxClusters: 600, // 2026-12-18 audit found ~580 across every variant of these 4 files' overlaps combined; headroom for minor data refreshes
   },
@@ -186,6 +187,17 @@ function main() {
       console.error(`  [${c.bucket}] files: ${c.distinctFiles.join(', ')}`);
       console.error(`    sample: ${JSON.stringify(c.entries.slice(0, 2).map((e) => sampleRow(e.file, e.row)))}`);
     }
+  }
+
+  if (unexplained.length > 0) {
+    // one line per (indicator ids, files) pair, so a wave of clusters is readable at a glance
+    const pairs = new Map();
+    for (const c of unexplained) {
+      const k = `${[...new Set(c.entries.map((e) => e.row.indicator_id))].sort().join(' ~ ')}  [${c.distinctFiles.map((f) => f.replace('/data/', '')).join(' + ')}]  ${c.bucket}`;
+      pairs.set(k, (pairs.get(k) ?? 0) + 1);
+    }
+    console.error(`  by indicator pair (${pairs.size}):`);
+    for (const [k, n] of [...pairs].slice(0, 40)) console.error(`    ${n} x ${k}`);
   }
 
   if (failed) {

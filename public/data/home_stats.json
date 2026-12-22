@@ -2,8 +2,8 @@
   "totalIndicators": 1170,
   "totalDomains": 14,
   "totalRaceGroups": 9,
-  "totalGeoUnits": 1985,
-  "totalDataRows": 14793117,
+  "totalGeoUnits": 2038,
+  "totalDataRows": 14581783,
   "headline_indicators": [
     {
       "indicator_id": "acs_poverty_rate",

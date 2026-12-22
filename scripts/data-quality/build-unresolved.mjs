@@ -6,6 +6,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, DATA_DIR, readJson } from './lib.mjs';
 
+const writeRetry = (file, text) => { // temp file + rename, retrying while Windows has the target locked (a truncating write fails with UNKNOWN there)
+  const tmp = `${file}.${process.pid}.tmp`;
+  for (let i = 0; ; i++) {
+    try { fs.writeFileSync(tmp, text); fs.renameSync(tmp, file); return; }
+    catch (e) { if (i >= 30 || !['EPERM', 'EBUSY', 'EACCES', 'UNKNOWN'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  }
+};
 const reg = readJson(path.join(DATA_DIR, 'indicator_registry.json')).json.indicators;
 const man = readJson(path.join(DATA_DIR, 'data_manifest.json')).json.files;
 const idx = readJson(path.join(DATA_DIR, 'geo_shards', 'index.json')).json;
@@ -39,9 +46,15 @@ const manual = [
  ['NULLS / SMALL_N / BOUNDARY', 'LEGITIMATE', 'all', 'missing, small-n and boundary values are real and not filled', 'none needed', 'none', 'keep the dash + explanation and the small-n note; no values were invented', 'data-integrity'],
 ];
 for (const [id, cls, level, wrong, tried, missing, rec, owner] of manual) add({ id, cls, level, wrong, tried, missing, recommendation: rec, owner });
+// Release 2 fold (fold-legacy.mjs): visible indicators that could not be put into a per-place shard, each with the measured reason
+const foldReport = path.join(ROOT, 'scripts', 'data-pull', 'manifests', 'fold_legacy.json');
+if (fs.existsSync(foldReport)) {
+  const MISSING = { FOLD_SOURCE_CONFLICT: 'which of the two published values is right (source documentation or the data owner)', FOLD_NO_PLACE_GEOGRAPHY: 'a state, county, city, ZIP or tract series from the same source, or a decision to add a US / metro / school tier', FOLD_NO_GEOGRAPHY_ROWS: 'a geography to attach the figures to (they are per institution)', FOLD_PAGE_EXCLUDED: 'evidence that the exclusion can be lifted' };
+  for (const u of JSON.parse(fs.readFileSync(foldReport, 'utf8')).unresolvedList ?? []) add({ id: u.id, cls: u.cls, level: '', wrong: `${u.label}: ${u.wrong}`, tried: 'Release 2 fold (scripts/data-quality/fold-legacy.mjs): every legacy file read after the fix rules, geography resolved with the page\'s own rules, cells compared across files', missing: MISSING[u.cls] ?? '', recommendation: u.recommendation, owner: OWNER[u.domain] ?? 'data-integrity' });
+}
 const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
 const head = ['id', 'class', 'level', 'what_is_wrong', 'what_was_tried', 'evidence_or_access_missing', 'recommendation', 'owner'];
 const out = [head.join(',')].concat(rows.map((r) => [r.id, r.cls, r.level, r.wrong, r.tried, r.missing, r.recommendation, r.owner].map(q).join(','))).join('\n') + '\n';
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'reports', 'data-unresolved.csv'), out);
+writeRetry(path.join(ROOT, 'reports', 'data-unresolved.csv'), out);
 const by = rows.reduce((a, r) => (a[r.cls] = (a[r.cls] ?? 0) + 1, a), {}); console.log(rows.length, by);

@@ -1,5 +1,5 @@
 {
- "count": 880,
+ "count": 892,
  "rows": [
   {
    "indicator_id": "abs_employer_firm_payroll",
@@ -4184,7 +4184,25 @@
    "guesser": "count"
   },
   {
+   "indicator_id": "nea_health_chr_average_grade_performance",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
    "indicator_id": "nea_health_chr_children_in_poverty",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_children_in_poverty",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_drive_alone",
    "measure": "",
    "registry": "percent_0_100",
    "guesser": "count"
@@ -4202,7 +4220,25 @@
    "guesser": "count"
   },
   {
+   "indicator_id": "nea_health_chr_firearm_fatalities_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
    "indicator_id": "nea_health_chr_homicide_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_homicide_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_injury_death_rate",
    "measure": "",
    "registry": "rate_per_100k",
    "guesser": "count"
@@ -4220,9 +4256,27 @@
    "guesser": "count"
   },
   {
+   "indicator_id": "nea_health_chr_lbw",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
    "indicator_id": "nea_health_chr_life_expectancy",
    "measure": "",
    "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_life_expectancy",
+   "measure": "",
+   "registry": "years",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_screened",
+   "measure": "",
+   "registry": "percent_0_100",
    "guesser": "count"
   },
   {
@@ -4238,9 +4292,27 @@
    "guesser": "count"
   },
   {
+   "indicator_id": "nea_health_chr_suicide_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
+   "guesser": "count"
+  },
+  {
    "indicator_id": "nea_health_chr_vaccinated",
    "measure": "",
    "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_vaccinated",
+   "measure": "",
+   "registry": "percent_0_100",
+   "guesser": "count"
+  },
+  {
+   "indicator_id": "nea_health_chr_ypll_rate",
+   "measure": "",
+   "registry": "rate_per_100k",
    "guesser": "count"
   },
   {
@@ -4347,13 +4419,13 @@
   },
   {
    "indicator_id": "nea_housing_chas_cost_burden",
-   "measure": "severely_burdened_50pct",
+   "measure": "ratio_to_white",
    "registry": "percent_0_100",
    "guesser": "count"
   },
   {
    "indicator_id": "nea_housing_chas_cost_burden",
-   "measure": "ratio_to_white",
+   "measure": "severely_burdened_50pct",
    "registry": "percent_0_100",
    "guesser": "count"
   },
@@ -4533,13 +4605,13 @@
   },
   {
    "indicator_id": "nea_sj_food_access",
-   "measure": "share of White residents beyond ½ mile (%)",
+   "measure": "share of Black residents in low-income low-access tracts (%)",
    "registry": "percent_0_100",
    "guesser": "count"
   },
   {
    "indicator_id": "nea_sj_food_access",
-   "measure": "share of Black residents in low-income low-access tracts (%)",
+   "measure": "share of White residents beyond ½ mile (%)",
    "registry": "percent_0_100",
    "guesser": "count"
   },

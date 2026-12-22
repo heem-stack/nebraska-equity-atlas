@@ -20,16 +20,20 @@
  *
  * Rule shape (fixes.json):
  *   { id, file, action: 'remove'|'scale'|'drop_conflicting_keys', match?: {...}, factor?, where?, reason, evidence, class }
- *   match: indicator_id, measure, race (canonical slug), geoLevel, year, valueEq, valueGt, valueLt, labelContains
+ *   match: indicator_id, measure, race (canonical slug), geoLevel, year, valueEq, valueGt, valueLt, labelContains,
+ *          rowIndexFile (remove only: fix-keys/<file>.json { file, count, indices } = 0-based positions in the ORIGINAL file; written by fold-legacy.mjs)
  *   where (remove): 'race_unmapped' | 'race_missing' | 'year_bad' | 'geo_orphan'
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { DATA_DIR, __dirname, normRow, rowsOf } from './lib.mjs';
 import { YEAR_MIN, YEAR_MAX, STATS, zeroPctHighMoe } from './standard.mjs';
 import { extractWiring } from '../audits/extract-wiring.mjs';
 
+// importable: fold-legacy.mjs reuses applyRules() so the fold sees exactly the rows that survive the other rules
+const IS_MAIN = !!process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const argv = process.argv.slice(2);
 const DRY = argv.includes('--dry');
 const REVERT = argv.includes('--revert');
@@ -71,6 +75,7 @@ function matches(raw, n, m = {}, where) {
   if (m.cellKeys != null) { const k = `${n.geo.level}:${n.geo.level === 'place' && raw.place_fips ? raw.place_fips : n.geo.id}|${n.year}|${n.race.race}`; if (!cellKeySet(m.cellKeys.file, n.ind).has(k)) return false; }
   if (m.indicator_id != null && n.ind !== m.indicator_id) return false;
   if (m.indicatorIn != null && !m.indicatorIn.includes(n.ind)) return false;
+  if (m.indicatorNotIn != null && m.indicatorNotIn.includes(n.ind)) return false;
   if (m.indicator_prefix != null && !n.ind.startsWith(m.indicator_prefix)) return false;
   if (m.measure != null && n.measure !== m.measure) return false;
   if (m.race != null && n.race.race !== m.race) return false;
@@ -100,7 +105,15 @@ function matches(raw, n, m = {}, where) {
 
 const slugVal = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').split('_').slice(0, 6).join('_') || 'x';
 
-function applyRules(rowsIn, fileRules) {
+export { byFile as RULES_BY_FILE, LOCK as LOCK_PATH, BACKUP_DIR };
+const ROW_INDEX_SETS = new Map();
+/** fix-keys/<file>.json { file, count, indices } -> Set of original row positions (cached) */
+export function rowIndexSet(rel) {
+  if (!ROW_INDEX_SETS.has(rel)) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, rel), 'utf8')); ROW_INDEX_SETS.set(rel, { set: new Set(j.indices), count: j.count ?? j.indices.length }); }
+  return ROW_INDEX_SETS.get(rel);
+}
+
+export function applyRules(rowsIn, fileRules) {
   const counts = Object.fromEntries(fileRules.map((r) => [r.id, 0]));
   const rows = rowsIn.slice();
   const MUTATING = new Set(['set_template', 'set', 'prefix_field', 'split_indicator_by_label', 'map_value', 'split_by_field', 'split_collapsing_dims', 'fix_geo_level', 'map_field']);
@@ -183,7 +196,10 @@ function applyRules(rowsIn, fileRules) {
   for (const r of fileRules) {
     if (MUTATING.has(r.action)) continue;
     if (r.action === 'remove') {
-      for (let i = 0; i < rows.length; i++) if (!drop[i] && matches(rows[i], norm[i], r.match, r.where)) { drop[i] = true; counts[r.id]++; }
+      const ix = r.match?.rowIndexFile ? rowIndexSet(r.match.rowIndexFile) : null;
+      for (let i = 0; i < rows.length; i++) if (!drop[i] && (!ix || ix.set.has(i)) && matches(rows[i], norm[i], r.match, r.where)) { drop[i] = true; counts[r.id]++; }
+      // a fold manifest names positions in the original file: if the file or the other rules changed, a position may now be a different row
+      if (ix && counts[r.id] !== ix.count) throw new Error(`${r.id}: row-index manifest ${r.match.rowIndexFile} names ${ix.count} rows but ${counts[r.id]} matched (stale manifest: re-run scripts/data-quality/fold-legacy.mjs)`);
     } else if (r.action === 'scale') {
       for (let i = 0; i < rows.length; i++) if (!drop[i] && scaled[i] == null && typeof rows[i].value === 'number' && matches(rows[i], norm[i], r.match)) { scaled[i] = r.factor; counts[r.id]++; }
     } else if (r.action === 'flag_small_cells') {
@@ -275,8 +291,10 @@ function applyRules(rowsIn, fileRules) {
     } else throw new Error(`unknown action ${r.action} (${r.id})`);
   }
   const out = [];
+  const keep = [];
   for (let i = 0; i < rows.length; i++) {
     if (drop[i]) continue;
+    keep.push(i);
     let row = scaled[i] != null ? { ...rows[i], value: Math.round(rows[i].value * scaled[i] * 1e6) / 1e6 } : rows[i];
     if (flagged[i]) row = { ...row, suppressed: true, suppression_reason: flagged[i] };
     if (nulled[i]) row = { ...row, value: null };
@@ -287,7 +305,7 @@ function applyRules(rowsIn, fileRules) {
     }
     out.push(row);
   }
-  return { out, counts };
+  return { out, counts, keep };
 }
 
 function serialize(origText, rows, wrapKey) {
@@ -298,6 +316,7 @@ function serialize(origText, rows, wrapKey) {
   return json + (/\n$/.test(origText) ? '\n' : '');
 }
 
+if (IS_MAIN) {
 fs.mkdirSync(BACKUP_DIR, { recursive: true });
 const report = [];
 let rulesHashAll = sha(Buffer.from(JSON.stringify(rules)));
@@ -354,3 +373,4 @@ for (const [file, fileRules] of byFile) {
 }
 if (!DRY) fs.writeFileSync(LOCK, JSON.stringify(lock, null, 1) + '\n');
 for (const r of report) console.log(`${r.status.padEnd(12)} ${r.file}${r.before != null ? `  ${r.before} -> ${r.after} rows (-${r.removed})  ${JSON.stringify(r.perRule)}` : ''}`);
+}

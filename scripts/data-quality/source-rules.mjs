@@ -32,7 +32,11 @@ const RULES = [
   [/(^|[^a-z])acs[_.0-9-]|census_acs|acs5|acs 5-year|(^|_)b\d{5}/i, 'U.S. Census Bureau, American Community Survey 5-year estimates'],
 ];
 
+const KNOWN_SOURCES = new Set(RULES.map(([, s]) => s));
+
 export function deriveSource(id, tokens = [], files = []) {
+  // a row-level source that already IS one of the canonical source strings (Release 2: the fold stamps it on rows whose legacy FILE NAME was the evidence) is kept as is
+  for (const t of tokens) if (KNOWN_SOURCES.has(t)) return t;
   const hay = [id, ...tokens, ...files].join(' ');
   for (const [re, s] of RULES) if (re.test(hay)) return s;
   return null;

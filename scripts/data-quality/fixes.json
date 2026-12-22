@@ -2078,6 +2078,783 @@
    "class": "VALUE_TWIN",
    "reason": "byte-for-byte copy of nea_working_poor_20221207 (geo_indicators_workforce.json) that no page serves (components/results-client.tsx excludeIndicatorIds) and that the registry does not know; removed so the data is not stored twice",
    "evidence": "SRC: cell-by-cell (geography, year, race, measure, extra dimensions): 1,625 of 1,629 keys equal, 0 values differ, 4 keys differ only in their extra-dimension spelling; value-twins 196/196 sampled cells identical. Rows stay in the saved original (apply-fixes --revert)."
+  },
+  {
+   "id": "F165",
+   "file": "geo_indicators_social_justice.json",
+   "action": "set",
+   "field": "geo_type",
+   "value": "2",
+   "match": {
+    "geoRawType": "1",
+    "field": "GEO_NAME",
+    "fieldEq": "Nebraska",
+    "indicatorNotIn": [
+     "nea_sj_alice_pct_below_threshold"
+    ]
+   },
+   "class": "GEO_LEVEL_MISMATCH",
+   "reason": "geo_type 1 means United States, but these rows are named Nebraska and carry the Nebraska FIPS (31): they are the Nebraska statewide rows with the wrong level. The same file already holds the proper statewide rows as geo_type 02 / code 02000000000031000.",
+   "evidence": "SRC: geo_indicators_social_justice.json, 526 rows over 86 ids (ALICE, BJS incarceration, juvenile-justice per-100, NIBRS arrests by race ...), all GEO_NAME Nebraska, geo_code_long 31000000000000; the real United States rows in the same file are geo_type 01, code 01000000000000000, name United States. Without this the ids sit at level us and no state, county, ZIP or city page can show them. Not applied to nea_sj_alice_pct_below_threshold: its county rows are also mis-typed as state (geo_type 2, 14-character code 00000000031xxx, GEO_NAME \"<X> County, Nebraska\") and carry 0-1 proportions beside the statewide 0-100 percents; fixing one half would collide the two (F38 would drop both), so that id stays as published and is listed in reports/data-unresolved.csv for the owner."
+  },
+  {
+   "id": "F166",
+   "file": "geo_indicators_social_justice.json",
+   "action": "set",
+   "field": "geo_code_long",
+   "value": "02000000000031000",
+   "match": {
+    "geoRawType": "1",
+    "field": "GEO_NAME",
+    "fieldEq": "Nebraska",
+    "indicatorNotIn": [
+     "nea_sj_alice_pct_below_threshold"
+    ]
+   },
+   "class": "GEO_LEVEL_MISMATCH",
+   "reason": "companion of F165: use the same 17-digit state code the file already uses for its statewide rows.",
+   "evidence": "SRC: same 526 rows; code 02000000000031000 = state (02) + Nebraska FIPS 31, as in the 24 existing statewide rows of the file."
+  },
+  {
+   "id": "F201",
+   "file": "geo_indicators_health.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health.json",
+    "manifestSha": "7b7592612500b665"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 376 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F202",
+   "file": "geo_indicators_housing.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_housing.json",
+    "manifestSha": "954060223aca6e97"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 612 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 123 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F203",
+   "file": "geo_indicators_education.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_education.json",
+    "manifestSha": "84ec808d6107e241"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 6442 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F204",
+   "file": "geo_indicators_other.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_other.json",
+    "manifestSha": "0123680c79b5bacc"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 2471 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F205",
+   "file": "geo_indicators_economics__employment.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics__employment.json",
+    "manifestSha": "3b7cb684d5eed12e"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1893 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F206",
+   "file": "geo_indicators_economics__wages_median.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics__wages_median.json",
+    "manifestSha": "f1ccd9f3aa6e1b76"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 612 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F207",
+   "file": "geo_indicators_economics__occupational_segregation.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics__occupational_segregation.json",
+    "manifestSha": "95d4839ecd5c5819"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 80 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F208",
+   "file": "geo_indicators_economics__wages_15_hr_min.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics__wages_15_hr_min.json",
+    "manifestSha": "3fdd1a1a7be51795"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 612 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F209",
+   "file": "geo_indicators_zcta.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_zcta.json",
+    "manifestSha": "ea52f0cafae7cac6"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 8963 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F210",
+   "file": "geo_indicators_zcta_indicators.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_zcta_indicators.json",
+    "manifestSha": "1153c4b740520801"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 23440 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F211",
+   "file": "geo_indicators_zcta_economics.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_zcta_economics.json",
+    "manifestSha": "4a59bdb876e44ae5"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 3654 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F212",
+   "file": "geo_indicators_zcta_housing.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_zcta_housing.json",
+    "manifestSha": "18cb110dbb542682"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 3045 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F213",
+   "file": "health_zcta.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_health_zcta.json",
+    "manifestSha": "017c112607ebc3a9"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 3666 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F214",
+   "file": "geo_indicators_health_expanded.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health_expanded.json",
+    "manifestSha": "7933df0dee535510"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 176 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F215",
+   "file": "geo_indicators_education_kidscount.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_education_kidscount.json",
+    "manifestSha": "723d8192f64e329a"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1101 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F216",
+   "file": "geo_indicators_housing_expanded.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_housing_expanded.json",
+    "manifestSha": "9ace7c24f9a92440"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 941 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F217",
+   "file": "geo_indicators_economics__unbanked_households.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics__unbanked_households.json",
+    "manifestSha": "4b3cdc0dadfbb325"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 5 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F218",
+   "file": "geo_indicators_economics__snap_takeup.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics__snap_takeup.json",
+    "manifestSha": "a1776e247d89063b"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 9 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F219",
+   "file": "geo_indicators_social_justice_jj2025.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_social_justice_jj2025.json",
+    "manifestSha": "09bfd9642828415b"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 125 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F220",
+   "file": "geo_indicators_health_wonder_mortality.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health_wonder_mortality.json",
+    "manifestSha": "cd47e78e6f452087"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 74 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F221",
+   "file": "geo_indicators_health_brfss.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health_brfss.json",
+    "manifestSha": "7ba0e836ba6cdea2"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 493 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F222",
+   "file": "geo_indicators_workforce.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_workforce.json",
+    "manifestSha": "705b81fc7a4054b8"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1463 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F223",
+   "file": "geo_indicators_demographics_part1.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_demographics_part1.json",
+    "manifestSha": "88c5698339b52e35"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 156 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F224",
+   "file": "geo_indicators_demographics_part3.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_demographics_part3.json",
+    "manifestSha": "45cb292cbe728a27"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 8928 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F225",
+   "file": "geo_indicators_city.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_city.json",
+    "manifestSha": "5dea2db362271265"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 7384 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F226",
+   "file": "geo_indicators_zcta_comprehensive.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_zcta_comprehensive.json",
+    "manifestSha": "42208c920cfdd738"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1172 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F227",
+   "file": "geo_indicators_health_cdc_expanded.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health_cdc_expanded.json",
+    "manifestSha": "5a9dd474922dd0af"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1103 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F228",
+   "file": "geo_indicators_civic.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_civic.json",
+    "manifestSha": "b2e173d9bf06b8e4"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 590 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F229",
+   "file": "geo_indicators_staging_economic.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_staging_economic.json",
+    "manifestSha": "036835e793a3399e"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 216 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F230",
+   "file": "geo_indicators_staging_housing.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_staging_housing.json",
+    "manifestSha": "bf39d234428bca9d"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 91 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F231",
+   "file": "geo_indicators_housing_census_gaps.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_housing_census_gaps.json",
+    "manifestSha": "2d9ce8ca115f487a"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1128 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F232",
+   "file": "geo_indicators_staging_edu_crim.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_staging_edu_crim.json",
+    "manifestSha": "f0950b48b969970a"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 12 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F233",
+   "file": "geo_indicators_staging_demographics.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_staging_demographics.json",
+    "manifestSha": "4e01adfdf28ac4bd"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 128 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F234",
+   "file": "geo_indicators_tract.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_tract.json",
+    "manifestSha": "377917265878eadd"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 553 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F235",
+   "file": "geo_indicators_city_supplemental.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_city_supplemental.json",
+    "manifestSha": "4c4700c7f7cd251e"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 120 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F236",
+   "file": "geo_indicators_justice_canonical.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_justice_canonical.json",
+    "manifestSha": "1f480ef74c9e0a8d"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 5 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F237",
+   "file": "geo_indicators_health_mortality_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health_mortality_allrace.json",
+    "manifestSha": "5639b135c7ceb64c"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 33 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F238",
+   "file": "geo_indicators_geographic.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_geographic.json",
+    "manifestSha": "b8503199e49d52df"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 2 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F239",
+   "file": "geo_indicators_economics_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics_r1_allrace.json",
+    "manifestSha": "9b7e55c3bc5f1f50"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 508 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F240",
+   "file": "geo_indicators_education_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_education_r1_allrace.json",
+    "manifestSha": "0ad082638f691b7f"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 197 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F241",
+   "file": "geo_indicators_health_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health_r1_allrace.json",
+    "manifestSha": "dc5995eaf505436c"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 140 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F242",
+   "file": "geo_indicators_civic_r1_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_civic_r1_allrace.json",
+    "manifestSha": "3218156225076426"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 27 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F243",
+   "file": "pipeline_staging/employment_ep_ratio_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__employment_ep_ratio_rows.json",
+    "manifestSha": "1ca69905d7a11368"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 29 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F244",
+   "file": "pipeline_staging/employment_joblessness_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__employment_joblessness_rows.json",
+    "manifestSha": "809e60785b48c6df"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 29 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F245",
+   "file": "pipeline_staging/employment_lfpr_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__employment_lfpr_rows.json",
+    "manifestSha": "e2ad1624b07170df"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 29 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F246",
+   "file": "pipeline_staging/fork3_neighborhood_city_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__fork3_neighborhood_city_rows.json",
+    "manifestSha": "cfc6aa6c61feb540"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 14 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F247",
+   "file": "pipeline_staging/fork4_business_city_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__fork4_business_city_rows.json",
+    "manifestSha": "f59ab2a0666de188"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 5 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F248",
+   "file": "pipeline_staging/fork5_poverty_city_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__fork5_poverty_city_rows.json",
+    "manifestSha": "487ad3ebb2c5fbc7"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 63 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F249",
+   "file": "pipeline_staging/nea_business_jobs_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__nea_business_jobs_rows.json",
+    "manifestSha": "e1fe2d5a52d4ce63"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 58 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F250",
+   "file": "pipeline_staging/nea_poverty_new_rows.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__nea_poverty_new_rows.json",
+    "manifestSha": "319df7539602f690"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 86 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F251",
+   "file": "pipeline_staging/qwi_analysis.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_pipeline_staging__qwi_analysis.json",
+    "manifestSha": "082f24769e015a83"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 7 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F252",
+   "file": "geo_indicators_education_allrace_v2.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_education_allrace_v2.json",
+    "manifestSha": "e23485cecc79289d"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 8662 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F253",
+   "file": "geo_indicators_demographics_allrace_v2.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_demographics_allrace_v2.json",
+    "manifestSha": "dbc76a5bc19790bb"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1604 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F254",
+   "file": "geo_indicators_infrastructure_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_infrastructure_allrace.json",
+    "manifestSha": "12c4d6c2bd0df56f"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 1066 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F255",
+   "file": "geo_indicators_health_behavioral_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_health_behavioral_allrace.json",
+    "manifestSha": "5c8afb4d380d3338"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 17 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F256",
+   "file": "geo_indicators_civic_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_civic_allrace.json",
+    "manifestSha": "96c05d708e98f062"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 3 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
+  },
+  {
+   "id": "F257",
+   "file": "geo_indicators_economics__poverty_allrace.json",
+   "action": "remove",
+   "match": {
+    "rowIndexFile": "fix-keys/fold_geo_indicators_economics__poverty_allrace.json",
+    "manifestSha": "55794ec45f06bfc6"
+   },
+   "class": "FOLD_TO_SHARD",
+   "reason": "Release 2: 5322 row(s) of ids published only in this whole legacy file moved into per-place shards (public/data/geo_indicators_fold_<domain>.json, served by geo_shards); 0 redundant copy/copies of cells another source file already carries removed. Nothing was rescaled or edited.",
+   "evidence": "SRC: fold-legacy.mjs; every moved row keeps its value, year, race, measure, moe and suppression flag byte for byte; the fold file is verified in = out by verify-shards. Restore: node scripts/data-quality/fold-legacy.mjs --revert && npm run data:fix.",
+   "generatedBy": "fold-legacy.mjs"
   }
  ]
 }

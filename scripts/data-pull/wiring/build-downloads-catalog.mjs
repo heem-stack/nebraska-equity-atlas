@@ -24,15 +24,25 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DATA = path.join(ROOT, 'public', 'data');
+const writeRetry = (file, text) => { // temp file + rename, retrying while Windows has the target locked (a truncating write fails with UNKNOWN there)
+  const tmp = `${file}.${process.pid}.tmp`;
+  for (let i = 0; ; i++) {
+    try { fs.writeFileSync(tmp, text); fs.renameSync(tmp, file); return; }
+    catch (e) { if (i >= 30 || !['EPERM', 'EBUSY', 'EACCES', 'UNKNOWN'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  }
+};
 const dry = process.argv.includes('--dry-run');
 const rd = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8').replace(/^\uFEFF/, ''));
 
+const FOLDED_COPY_IDS = (() => { try { const t = fs.readFileSync(path.join(ROOT, 'lib', 'fold-copies.generated.ts'), 'utf8'); const m = /FOLDED_COPY_IDS[^=]*=\s*(\{[\s\S]*?\n\})/.exec(t); return m ? JSON.parse(m[1]) : {}; } catch { return {}; } })();
 const meta = rd('downloads_meta.json');
 const registry = rd('indicator_registry.json').indicators;
 
 // ---- 1. legacy part
 const before = { files: Object.values(meta.domainFiles).flat().length, indicators: meta.indicators.length, rows: meta.totalRows };
 meta.indicators = meta.indicators.filter((i) => i.pipeline !== 'shard');
+// `levels` is what the shards hold for an id, set again below on every run; a legacy entry must not keep the levels of an earlier run (an id that left the shards would still look servable by place)
+for (const i of meta.indicators) delete i.levels;
 // Files that must be downloadable but are not served through shards (institution-level rows have no atlas geography):
 // College Scorecard institutions carry 5 registry ids (net price, debt, earnings, completion) at geography_level 'institution'.
 const EXTRA_DOMAIN_FILES = { education: ['/data/geo_indicators_education_college_scorecard_institutions_2012_2023.json'] };
@@ -51,7 +61,9 @@ for (const [domain, files] of Object.entries(meta.domainFiles)) {
       let rows; try { rows = rd(f.replace(/^\/data\//, '')); } catch { rows = []; }
       if (!Array.isArray(rows)) rows = [];
       rowsByFile.set(f, rows.length);
-      for (const r of rows) { const id = r.indicator_id ?? r.indicator ?? ''; const k = `${f}|${id}`; counts.set(k, (counts.get(k) ?? 0) + 1); }
+      // Release 2: rows a legacy file only keeps as COPIES of rows now in the shards are not counted again (the shard entry carries them)
+      const copyIds = new Set(FOLDED_COPY_IDS[f] ?? []);
+      for (const r of rows) { const id = r.indicator_id ?? r.indicator ?? ''; if (copyIds.has(id)) continue; const k = `${f}|${id}`; counts.set(k, (counts.get(k) ?? 0) + 1); }
     }
     if (rowsByFile.get(f) === 0) { droppedFiles.push(`${f} (0 rows)`); continue; }
     keep.push(f);
@@ -68,7 +80,8 @@ meta.indicators = meta.indicators.filter((i) => {
   if (n > 0) { if (n !== i.rowCount) { recounted++; i.rowCount = n; } return true; }
   // not found under its own domain's file list: the client's per-row domain rules (getRowDomain) may place
   // it there, so only remove it when NO surviving catalog file carries the id at all
-  if ((globalCount.get(i.id) ?? 0) > 0) { keptUnmapped++; return true; }
+  // (its rowCount is re-counted too: left stale it kept the shard rows merged into it by the previous run, and the catalog grew on every run)
+  if ((globalCount.get(i.id) ?? 0) > 0) { keptUnmapped++; i.rowCount = globalCount.get(i.id); return true; }
   removedIds.push(`${i.domain}|${i.id}`); return false;
 });
 
@@ -158,23 +171,36 @@ const SOURCE_BY_PREFIX = [
   [/^acs|^nea_civ/, 'U.S. Census Bureau, American Community Survey (ACS)'],
 ];
 const sourceFor = (id, reg) => (reg.source && !/[\/{}]|\.json|\.csv|api\.data\.gov/.test(reg.source) ? reg.source : (SOURCE_BY_PREFIX.find(([rx]) => rx.test(id)) ?? [null, reg.source || ''])[1]);
-let added = 0, merged = 0;
+let added = 0, merged = 0, foldedLegacy = 0;
 for (const [id, t] of byId) {
   const reg = registry[id] ?? {};
   // the catalog domain MUST equal the rows' own domain: downloads-client matches `${row.domain}|${indicator_id}`
   const domain = t.domain ?? reg.domain ?? 'other';
   const ys = [...t.years].sort((a, b) => a - b);
   const vintage = reg.vintage || (ys.length ? (ys.length === 1 ? String(ys[0]) : `${ys[0]}-${ys[ys.length - 1]}`) : '');
-  const existing = meta.indicators.find((i) => i.id === id && i.domain === domain);
-  if (existing) { existing.rowCount += t.rows; existing.levels = t.levels; merged++; continue; }
-  meta.indicators.push({
-    id, domain, rowCount: t.rows,
-    name: reg.label || t.label || id,
-    description: reg.definition || reg.label || t.label || id,
-    vintage, source: sourceFor(id, reg), data_year: ys.length ? ys[ys.length - 1] : undefined,
-    unit: reg.unit || t.unit || '', levels: t.levels, pipeline: 'shard',
-  });
-  added++;
+  let existing = meta.indicators.find((i) => i.id === id && i.domain === domain);
+  if (existing) { existing.rowCount += t.rows; existing.levels = t.levels; merged++; }
+  else {
+    existing = {
+      id, domain, rowCount: t.rows,
+      name: reg.label || t.label || id,
+      description: reg.definition || reg.label || t.label || id,
+      vintage, source: sourceFor(id, reg), data_year: ys.length ? ys[ys.length - 1] : undefined,
+      unit: reg.unit || t.unit || '', levels: t.levels, pipeline: 'shard',
+    };
+    meta.indicators.push(existing);
+    added++;
+  }
+  // Release 2 (fold): an id can keep a few rows in a whole legacy file (United States / metro / school rows that no per-place shard can hold) under the
+  // legacy file's own domain tag. One catalog row per indicator: the legacy entry is folded into this one, its row count added and its tag kept in
+  // `alsoDomains` so the export (which matches rows on `${row.domain}|${id}`) still finds those rows.
+  const sameId = meta.indicators.filter((i) => i !== existing && i.id === id && i.pipeline !== 'shard');
+  if (sameId.length) {
+    existing.alsoDomains = [...new Set([...(existing.alsoDomains ?? []), ...sameId.map((i) => i.domain)])].filter((d) => d !== existing.domain).sort();
+    existing.rowCount += sameId.reduce((n, i) => n + i.rowCount, 0);
+    meta.indicators = meta.indicators.filter((i) => !sameId.includes(i));
+    foldedLegacy += sameId.length;
+  }
 }
 // ---- 3b. single label source: public/data/indicator_labels.json (data-integrity; copied from indicator_registry.json).
 // Every catalog entry gets the reader-facing label, the unit TEXT (u), the registry unit CODE (x) and decimals (d).
@@ -197,7 +223,7 @@ meta.shardGeos = Object.fromEntries(['state', 'county', 'place', 'zcta', 'tract'
 meta.generatedAt = new Date().toISOString();
 
 console.log(`legacy: files ${before.files} -> ${Object.values(meta.domainFiles).flat().length} (dropped ${droppedFiles.length}); indicators ${before.indicators} -> kept ${meta.indicators.filter((i) => i.pipeline !== 'shard').length - merged} (removed ${removedIds.length}, recounted ${recounted}, kept-unmapped ${keptUnmapped})`);
-console.log(`shards: ${byId.size} indicator ids, added ${added}, merged into legacy ${merged}; shard rows by level`, shardLevels);
+console.log(`shards: ${byId.size} indicator ids, added ${added}, merged into legacy ${merged}, legacy entries folded into their shard entry ${foldedLegacy}; shard rows by level`, shardLevels);
 console.log(`labels: ${labelled} of ${meta.indicators.length} catalog entries use indicator_labels.json; ${unlabelled.length} have no label entry (kept curated legacy name)`, unlabelled.slice(0, 12));
 console.log(`catalog: ${meta.totalIndicators} indicators, ${meta.totalRows.toLocaleString()} rows (was ${before.indicators} indicators, ${before.rows.toLocaleString()} rows), ${meta.totalDomains} domains`);
 if (droppedFiles.length) console.log('dropped files:\n  ' + droppedFiles.join('\n  '));
@@ -228,5 +254,5 @@ if (removedIds.length) console.log('removed legacy ids (no rows left):', removed
     .filter((id) => id && registry[id] && !outsideExtra.has(id) && !byId.has(id)).length; // served nowhere else: download-only
   if (off.length) console.log(`entries with a non-canonical domain forced to demographics: ${off.length}`, off.slice(0, 6));
 }
-if (!dry) { fs.writeFileSync(path.join(DATA, 'downloads_meta.json'), JSON.stringify(meta)); console.log('wrote public/data/downloads_meta.json'); }
+if (!dry) { writeRetry(path.join(DATA, 'downloads_meta.json'), JSON.stringify(meta)); console.log('wrote public/data/downloads_meta.json'); }
 if (!dry) { const { spawnSync } = await import('node:child_process'); spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), 'build-home-stats.mjs')], { stdio: 'inherit' }); }

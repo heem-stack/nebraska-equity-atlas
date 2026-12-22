@@ -5,6 +5,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DATA_DIR, __dirname } from './lib.mjs';
+const writeRetry = (file, text) => { // temp file + rename, retrying while Windows has the target locked (a truncating write fails with UNKNOWN there)
+  const tmp = `${file}.${process.pid}.tmp`;
+  for (let i = 0; ; i++) {
+    try { fs.writeFileSync(tmp, text); fs.renameSync(tmp, file); return; }
+    catch (e) { if (i >= 30 || !['EPERM', 'EBUSY', 'EACCES', 'UNKNOWN'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  }
+};
 const prof = JSON.parse(fs.readFileSync(path.join(__dirname, 'reports', 'profile.json'), 'utf8'));
 const reg = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'indicator_registry.json'), 'utf8')).indicators;
 const LEVELS = ['state', 'county', 'place', 'zcta'];
@@ -32,5 +39,5 @@ for (const [id, m] of Object.entries(reg).sort(([a], [b]) => a.localeCompare(b))
   const note = m.baseline === 'none' ? 'no source all-race total (do not synthesize an average)' : '';
   rows.push([id, m.label, m.domain, m.unit, e.n, [...e.levels].sort().join('|'), [...e.races].sort().join('|'), e.y0 === 9999 ? '' : `${e.y0}-${e.y1}`, ml.join('|'), mr.join('|'), note]);
 }
-fs.writeFileSync(path.join(__dirname, 'COVERAGE_LEDGER.csv'), rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n') + '\n');
+writeRetry(path.join(__dirname, 'COVERAGE_LEDGER.csv'), rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n') + '\n');
 console.log(`coverage ledger: ${tot} wired indicators (${full} with all 4 levels x 9 groups), ${unwired} registry ids not wired yet`);

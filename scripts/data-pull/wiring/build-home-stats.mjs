@@ -25,6 +25,13 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DATA = path.join(ROOT, 'public', 'data');
 const rd = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8').replace(/^\uFEFF/, ''));
+const writeRetry = (file, text) => { // temp file + rename, retrying while Windows has the target locked (a truncating write fails with UNKNOWN there)
+  const tmp = `${file}.${process.pid}.tmp`;
+  for (let i = 0; ; i++) {
+    try { fs.writeFileSync(tmp, text); fs.renameSync(tmp, file); return; }
+    catch (e) { if (i >= 30 || !['EPERM', 'EBUSY', 'EACCES', 'UNKNOWN'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  }
+};
 const check = process.argv.includes('--check');
 const print = process.argv.includes('--print'); // print the computed totals as JSON and exit (used by the jest consistency test)
 
@@ -56,5 +63,5 @@ if (!changed.length) { console.log(`build-home-stats: up to date (${Object.entri
 console.log('build-home-stats: ' + changed.map(([k, v]) => `${k} ${k === 'domains' ? 'refreshed' : `${hs[k]} -> ${v}`}`).join(', '));
 if (check) process.exit(1);
 Object.assign(hs, totals);
-fs.writeFileSync(path.join(DATA, 'home_stats.json'), JSON.stringify(hs, null, 2) + '\n');
+writeRetry(path.join(DATA, 'home_stats.json'), JSON.stringify(hs, null, 2) + '\n');
 console.log('build-home-stats: wrote public/data/home_stats.json');

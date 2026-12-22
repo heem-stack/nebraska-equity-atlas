@@ -1805,6 +1805,10 @@
   "nea_demographics_pep_population": {
    "supersededBy": "demographics.pep_population_total",
    "why": "same measure as demographics.pep_population_total (twin/contamination review 2026-12-21): contamination check: the same 42 state cells (PEP population by race) under two ids"
+  },
+  "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023": {
+   "direction": "lower_better",
+   "why": "Release 2 fold: the direction (a higher share of owners paying 30%+ of income on housing with a mortgage is worse) was inferred from the legacy measure name and was lost when the rows moved into a fold file; pinned to the value the registry carried before the fold. Unit unchanged."
   }
  },
  "filesGlob": {

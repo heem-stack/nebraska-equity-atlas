@@ -258,6 +258,21 @@
   "nea_civ_cps_voter_turnout_pooled_midterm_pct": "Voter turnout, citizens 18+ (pooled midterm)",
   "nea_civ_cps_voter_turnout_pooled_presidential_pct": "Voter turnout, citizens 18+ (pooled presidential)",
   "nea_sj_acs_pct_child_poverty": "Child poverty rate (2024)",
-  "nea_sj_bjs_incarceration_rate_per100k": "Prison incarceration rate (social-justice series)"
+  "nea_sj_bjs_incarceration_rate_per100k": "Prison incarceration rate (social-justice series)",
+  "nea_health_brfss_cardiovascular_disease__ever_told_you_had_a_heart": "Ever told you had a heart attack (myocardial infarction) (2025)",
+  "nea_health_brfss_cardiovascular_disease__ever_told_you_had_a_stroke": "Ever told you had a stroke (2025)",
+  "nea_health_brfss_cardiovascular_disease__ever_told_you_had_angina_or": "Ever told you had angina or coronary heart disease (2025)",
+  "nea_health_brfss_copd": "Ever told you have COPD (2025)",
+  "nea_health_brfss_depression": "Ever told you that you have a form of depression (2025)",
+  "nea_health_brfss_diabetes": "Have you ever been told by a doctor that you have diabetes (2025)",
+  "nea_health_brfss_disability_status__do_you_have_difficulty_doing_errands": "Do you have difficulty doing errands alone (2025)",
+  "nea_health_brfss_disability_status__do_you_have_difficulty_dressing_or": "Do you have difficulty dressing or bathing (2025)",
+  "nea_health_brfss_disability_status__do_you_have_serious_difficulty_concentrating": "Do you have serious difficulty concentrating, remembering, or making decisions (2025)",
+  "nea_health_brfss_disability_status__do_you_have_serious_difficulty_walking": "Do you have serious difficulty walking or climbing stairs (2025)",
+  "nea_health_brfss_hiv_test": "Have you ever been tested for HIV (2025)",
+  "nea_health_brfss_kidney": "Ever told you have kidney disease (2025)",
+  "nea_health_brfss_other_cancer": "Ever told you had any other types of cancer (2025)",
+  "nea_health_brfss_skin_cancer": "Ever told you had skin cancer (2025)",
+  "nea_health_brfss_veteran_status": "Have you ever served on active duty in the united states armed Forces (2025)"
  }
 }
