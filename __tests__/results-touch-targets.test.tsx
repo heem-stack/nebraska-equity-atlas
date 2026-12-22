@@ -12,6 +12,7 @@ import path from 'path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SeoIntro from '@/components/seo-intro';
+import NebraskaGeoLinks from '@/components/nebraska-geo-links';
 
 // Production components use Next's automatic JSX runtime; ts-jest compiles classic JSX here.
 (globalThis as unknown as { React: typeof React }).React = React;
@@ -63,7 +64,7 @@ const decl = (b: Block, prop: string): string | undefined => {
 const phoneRuleFor = (selector: string): Block[] => phoneRules.filter(b => selectors(b).includes(selector));
 
 /** Hooks this round added; none may be styled outside the phone breakpoint. */
-const ROUND8_HOOKS = ['.rc-root', '.dl-root', '.search-sidebar button', '.nebraska-map-wrapper button', '.nebraska-map-wrapper > button', '.seo-intro__links', '.seo-intro__body'];
+const ROUND8_HOOKS = ['.rc-root', '.dl-root', '.search-sidebar button', '.nebraska-map-wrapper button', '.nebraska-map-wrapper > button', '.seo-intro__links', '.seo-intro__body', '.dl-race-pill', '.tap-links', '.home-root', '.tap-text', '.geo-links', '.budget-page button[aria-pressed]'];
 
 describe('round 8: 375 px touch targets live only inside @media (max-width: 768px)', () => {
   it('finds the phone breakpoint rules (parser sanity)', () => {
@@ -79,6 +80,44 @@ describe('round 8: 375 px touch targets live only inside @media (max-width: 768p
     ['.rc-root input[type="search"]', 'min-height', '44px'],
     ['.dl-root button', 'min-height', '44px !important'],
     ['.dl-root button', 'min-width', '44px !important'],
+    // ROUND 9: the Race/Ethnicity filter pills are labels wrapping a hidden checkbox; the label is the hit area
+    ['.dl-root .dl-race-pill', 'min-height', '44px !important'],
+    // ROUND 9: home page link lists and glossary buttons
+    ['.tap-links a', 'display', 'inline-flex'],
+    ['.tap-links a', 'min-height', '44px'],
+    ['.tap-links a', 'min-width', '44px'],
+    ['.home-root button[aria-expanded]', 'padding-block', '14px !important'],
+    ['.home-root button[aria-expanded]', 'padding-inline', '11px !important'],
+    ['.home-root button[aria-expanded]', 'margin-block', '-14px'],
+    ['.home-root button[aria-expanded]', 'margin-inline', '-11px'],
+    ['.home-root [role="dialog"] button', 'min-height', '44px'],
+    ['.home-root [role="dialog"] button', 'min-width', '44px'],
+    ['.home-root [role="dialog"] a', 'min-height', '44px'],
+    // ROUND 10: /nebraska hub + place pages, /methodology, /help, /cna, /budget, /legislation
+    ['main .geo-links a', 'display', 'inline-flex'],
+    ['main .geo-links a', 'min-height', '44px'],
+    ['main .geo-links a', 'min-width', '44px'],
+    ['.tap-text p a', 'padding-block', '16px'],
+    ['.tap-text p a', 'padding-inline', '6px'],
+    ['.tap-text p a', 'margin-inline', '-6px'],
+    ['.tap-text p a', 'margin-block', '-16px'],
+    ['.legislation-three-panel span > button[aria-label^="Definition of"]', 'width', '44px !important'],
+    ['.legislation-three-panel span > button[aria-label^="Definition of"]', 'height', '44px !important'],
+    ['.tap-text div > a[href^="mailto:"]', 'min-height', '44px'],
+    ['.tap-text span > button[aria-expanded]', 'padding-block', '16px !important'],
+    ['.tap-text span > button[aria-expanded]', 'padding-inline', '13px !important'],
+    ['.tap-text span > button[aria-expanded]', 'margin-block', '-16px'],
+    ['.tap-text span > button[aria-expanded]', 'margin-inline', '-13px'],
+    ['.budget-page button[aria-pressed]', 'min-height', '44px'],
+    ['.budget-page button[aria-pressed]', 'min-width', '44px'],
+    ['.legislation-three-panel button:not([aria-expanded])', 'min-height', '44px'],
+    ['.legislation-three-panel button:not([aria-expanded])', 'min-width', '44px'],
+    ['.legislation-three-panel a', 'display', 'inline-flex'],
+    ['.legislation-three-panel a', 'min-height', '44px'],
+    ['.legislation-three-panel span > button[aria-expanded]', 'padding-block', '16px !important'],
+    ['.legislation-three-panel span > button[aria-expanded]', 'margin-block', '-16px'],
+    ['.legislation-disclaimer a', 'padding-block', '16px'],
+    ['.legislation-disclaimer a', 'display', 'inline'],
     ['.search-sidebar button', 'min-height', '44px !important'],
     ['.nebraska-map-wrapper button', 'min-height', '44px !important'],
     ['.nebraska-map-wrapper button', 'min-width', '44px !important'],
@@ -109,6 +148,17 @@ describe('round 8: 375 px touch targets live only inside @media (max-width: 768p
   it('does not style any round-8 hook outside the phone breakpoint', () => {
     const outside = [...plainRules, ...otherMediaRules];
     const leaks = outside.filter(b => selectors(b).some(s => ROUND8_HOOKS.some(h => s.includes(h))));
+    expect(leaks.map(b => b.prelude)).toEqual([]);
+  });
+
+  it('round 10: the new /legislation and glossary-button selectors never appear outside the phone breakpoint', () => {
+    // /legislation already has desktop rules on .legislation-three-panel and .legislation-disclaimer, so match the new selector shapes
+    const NEW_SHAPES = ['button:not([aria-expanded])', 'span > button[aria-expanded]', 'main .geo-links a', '.legislation-three-panel a', '.legislation-disclaimer a'];
+    const outside = [...plainRules, ...otherMediaRules];
+    // .legislation-disclaimer a already has a desktop colour rule; only its sizing declarations are forbidden outside the phone block
+    const leaks = outside.filter(
+      b => selectors(b).some(sel => NEW_SHAPES.some(h => sel.includes(h))) && /padding-block|margin-block|min-height|min-width|display\s*:/.test(b.body),
+    );
     expect(leaks.map(b => b.prelude)).toEqual([]);
   });
 
@@ -145,6 +195,35 @@ describe('round 8: the CSS hooks exist in the markup', () => {
   it('DownloadsClient marks its main content root with dl-root', () => {
     const src = fs.readFileSync(path.join(ROOT, 'components', 'downloads-client.tsx'), 'utf8');
     expect(src).toMatch(/<div\s+className="container dl-root"/);
+  });
+
+  it('DownloadsClient race/ethnicity pills are labels carrying the dl-race-pill hook', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'components', 'downloads-client.tsx'), 'utf8');
+    expect(src).toMatch(/<label\s+key=\{g\.code\}\s+className="dl-race-pill"/);
+  });
+
+  it('NebraskaGeoLinks marks both link lists and the see-all paragraph with tap-links', () => {
+    const html = renderToStaticMarkup(<NebraskaGeoLinks />);
+    expect((html.match(/<ul[^>]*class="tap-links"/g) ?? []).length).toBe(2);
+    expect(html).toMatch(/<p[^>]*class="tap-links"[^>]*><a[^>]*href="\/nebraska"/);
+  });
+
+  it('the home page marks its content root with home-root and its quick-answers link with tap-links', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'app', 'page.tsx'), 'utf8');
+    expect(src).toMatch(/<div\s+className="container home-root"/);
+    expect(src).toMatch(/<p\s+className="tap-links"[^>]*>\s*<Link href="\/methodology">More answers/);
+  });
+
+  it.each([
+    ['app/methodology/page.tsx'],
+    ['app/help/page.tsx'],
+    ['app/cna/page.tsx'],
+    ['app/budget/page.tsx'],
+    ['app/nebraska/page.tsx'],
+    ['app/nebraska/[slug]/page.tsx'],
+  ])('%s marks <main> with tap-text so phone CSS reaches its in-text links', (rel) => {
+    const src = fs.readFileSync(path.join(ROOT, ...rel.split('/')), 'utf8');
+    expect(src).toMatch(/<main id="main-content" className="tap-text" tabIndex=\{-1\}>/);
   });
 
   it('ResultsClient marks its main content root with rc-root', () => {
