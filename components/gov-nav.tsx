@@ -68,6 +68,8 @@ export default function GovNav() {
               border: 'none',
               cursor: 'pointer',
               padding: '0.4rem 0.6rem',
+              minWidth: '44px',
+              minHeight: '44px',
               fontSize: '1.3rem',
               color: '#ffffff',
               lineHeight: 1,

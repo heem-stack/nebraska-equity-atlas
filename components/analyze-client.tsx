@@ -575,6 +575,15 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const v = c ? (race === 'ne_state_avg' ? c.ne_state_avg : (c as unknown as Record<string, number | null | undefined>)[race]) : null;
     return v != null ? v.toFixed(dp) : 'n/a';
   };
+  const HMDA_ID = 'economics.hmda_home_purchase_denial_race_2024', GRAD_ID = 'education.graduation_4yr_cohort_race';
+  /** every group's statewide figure of a series, read from the loaded data ("Black x% | White y% ..."): replaces lists that used to be typed by hand */
+  const statewideList = (id: string, sep = ' | ', dp = 1): string => {
+    const c = (neCanMap.get(id) ?? realMap.get(id)) as unknown as Record<string, number | null | undefined> | undefined;
+    if (!c) return 'not available in the loaded data';
+    const parts = [['black', 'Black'], ['white', 'White'], ['hispanic', 'Hispanic'], ['asian', 'Asian'], ['aian', 'AIAN'], ['nhpi', 'NHPI'], ['multiracial', 'Multiracial'], ['ne_state_avg', 'NE Avg']]
+      .map(([k, l]) => (c[k] != null ? `${l} ${(c[k] as number).toFixed(dp)}%` : null)).filter(Boolean);
+    return parts.length ? parts.join(sep) : 'not available in the loaded data';
+  };
 
   const realMap = useMemo(() => {
     type RaceEntry = { black: number | null; white: number | null; rr: number | null; hispanic?: number | null; asian?: number | null; aian?: number | null; nhpi?: number | null; multiracial?: number | null; other?: number | null; ne_state_avg?: number | null };
@@ -881,6 +890,34 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     return cfg;
   }
 
+  /** the chart's rows: the SAME figures the card states (cv resolution, incl. its statewide fallback), else the raw series */
+  function chartRowsFor(indicatorId: string): Array<{ race_group: string; rate: number }> {
+    const savedScope = { local: [...cvScopeRef.current.local], state: [...cvScopeRef.current.state] };
+    const savedPooled = cvUsedPooledEstimateRef.current;
+    const c = cv(indicatorId);
+    cvScopeRef.current = savedScope;
+    cvUsedPooledEstimateRef.current = savedPooled;
+    if (c) {
+      const rows: Array<{ race_group: string; rate: number }> = [];
+      for (const [k, l] of [['ne_state_avg', 'NE State Avg'], ['black', 'Black'], ['white', 'White'], ['hispanic', 'Hispanic'], ['asian', 'Asian'], ['aian', 'AIAN'], ['nhpi', 'NHPI'], ['multiracial', 'Multiracial']] as Array<[string, string]>) {
+        const v = getGroupValue(c, k);
+        if (v != null) rows.push({ race_group: l, rate: v });
+      }
+      if (rows.length >= 2) return rows;
+    }
+    return cvAll(indicatorId);
+  }
+  function setChart(id: string, rows: Array<{ race_group: string; rate: number }>, cfg: ToolPrimaryCfg | undefined) {
+    if (cfg && rows.length >= 2) {
+      setChartData(prev => ({ ...prev, [id]: rows }));
+      setChartCfg(prev => ({ ...prev, [id]: cfg }));
+    } else {
+      // never leave the chart of an earlier run (another focus group or geography) beside the new text
+      setChartData(prev => { const next = { ...prev }; delete next[id]; return next; });
+      setChartCfg(prev => { const next = { ...prev }; delete next[id]; return next; });
+    }
+  }
+
   function out(id: string, html: string) {
     const withNote = withGeographyNote(html);
     const finalHtml = cvUsedPooledEstimateRef.current
@@ -889,13 +926,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     cvUsedPooledEstimateRef.current = false;
     setOutputs(prev => ({ ...prev, [id]: finalHtml }));
     const cfg = primaryCfg(id);
-    if (cfg) {
-      const rows = cvAll(cfg.id);
-      if (rows.length >= 2) {
-        setChartData(prev => ({ ...prev, [id]: rows }));
-        setChartCfg(prev => ({ ...prev, [id]: cfg }));
-      }
-    }
+    if (cfg) setChart(id, chartRowsFor(cfg.id), cfg);
   }
 
   /**
@@ -959,6 +990,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   }
 
   // -- PH-2: Health Disparity Screener ---------------------------------------
+  /** "%" for share / rate indicators, nothing for counts, dollars and per-100K measures */
+  function indUnit(id: string): string {
+    const l = optionLabel(id);
+    return /rate|share|percent|%|uninsured|proficien|ownership|poverty|burden/i.test(l) && !/per 100|mortality|dollar|\$|income|value|score|index|ratio/i.test(l) ? '%' : '';
+  }
   function runPH2() {
     const indId = inp('ph2-ind', 'acs5_2024.uninsured');
     const c = cv(indId);
@@ -977,18 +1013,18 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (c.nhpi != null && focusRace !== 'nhpi' && compareRace !== 'nhpi') others2.push(['NHPI', fmt(c.nhpi)]);
     out('ph2', wrap(
       row('', 'Indicator', optionLabel(indId)),
-      row(cls, fLabel, `${fmt(getGroupValue(c, focusRace) ?? 0)}`),
-      getGroupValue(c, compareRace) != null ? row('', cLabel, `${fmt(getGroupValue(c, compareRace)!)}`) : '',
-      ...others2.map(([label, v]) => row('', label, v)),
+      row(cls, fLabel, `${fmt(getGroupValue(c, focusRace) ?? 0)}${indUnit(indId)}`),
+      getGroupValue(c, compareRace) != null ? row('', cLabel, `${fmt(getGroupValue(c, compareRace)!)}${indUnit(indId)}`) : '',
+      ...others2.map(([label, v]) => row('', label, `${v}${indUnit(indId)}`)),
       row(cls, `Rate Ratio (${fLabel}/${cLabel})`, c.rr != null ? `${c.rr.toFixed(2)}x` : 'N/A'),
       row('', 'Absolute Gap', absGap(getGroupValue(c, focusRace) ?? 0, getGroupValue(c, compareRace), '%')),
       row(cls, 'Disparity Classification', dispFlag(c.rr ?? 1, lw)),
-      cite('Source: ACS 2019-2023 5-year estimates. Vintage: 2023.'),
+      cite(indId.startsWith('acs5_2024.') ? 'Source: ACS 2020–2024 5-year estimates (2024 release).' : `Source: ${optionLabel(indId)}, Nebraska Equity Atlas health indicators (the vintage is in the indicator name).`),
       bmk(IND_BENCHMARK[indId] ?? ''),
     ));
-    // Override chart to show the selected indicator, not TOOL_PRIMARY default
-    const indRows = cvAll(indId);
-    if (indRows.length >= 2) setChartData(prev => ({ ...prev, ph2: indRows }));
+    // the chart shows the selected indicator (not the TOOL_PRIMARY default), from the same figures as the text
+    const base = TOOL_PRIMARY.ph2;
+    setChart('ph2', chartRowsFor(indId), base ? { ...base, id: indId, label: optionLabel(indId), hp2030Key: indId === base.id ? base.hp2030Key : undefined } : undefined);
   }
 
   // -- PH-3: Uninsured Rate Access Panel -------------------------------------
@@ -1089,12 +1125,12 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const cls = rrClass(c.rr ?? 1, lw);
     out('hi2', wrap(
       row('', 'Indicator', optionLabel(indId)),
-      row(cls, fLabel, `${fmt(getGroupValue(c, focusRace) ?? 0)}`),
-      getGroupValue(c, compareRace) != null ? row('', cLabel, `${fmt(getGroupValue(c, compareRace)!)}`) : '',
+      row(cls, fLabel, `${fmt(getGroupValue(c, focusRace) ?? 0)}${indUnit(indId)}`),
+      getGroupValue(c, compareRace) != null ? row('', cLabel, `${fmt(getGroupValue(c, compareRace)!)}${indUnit(indId)}`) : '',
       row(cls, `Rate Ratio (${fLabel}/${cLabel})`, c.rr != null ? `${c.rr.toFixed(2)}x` : 'N/A'),
       row('', 'Absolute Gap', absGap(getGroupValue(c, focusRace) ?? 0, getGroupValue(c, compareRace), '%')),
       row(cls, 'Disparity Classification', dispFlag(c.rr ?? 1, lw)),
-      cite('Source: ACS 2020–2024 5-year estimates.'),
+      cite(indId.startsWith('acs5_2024.') ? 'Source: ACS 2020–2024 5-year estimates (2024 release).' : `Source: ${optionLabel(indId)} (the vintage is in the indicator name).`),
       bmk(IND_BENCHMARK[indId] ?? ''),
     ));
   }
@@ -1231,9 +1267,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       pov && getGroupValue(pov, compareRace) != null
         ? row('', `${cLabel} Poverty Rate (NE)`, `${fmt(getGroupValue(pov, compareRace)!)}%`)
         : '',
-      row('flag-gold', 'Douglas County Black Population Share', `${supplementalData['UP-1'].black_concentration_pct}% — urban concentration increases environmental burden`),
+      // a Black-only supplemental figure: it is Douglas County's share of Nebraska's Black residents, shown for the Black selection only
+      focusRace === 'black' ? row('flag-gold', "Share of Nebraska's Black Population Living in Douglas County", `${supplementalData['UP-1'].black_concentration_pct}% — urban concentration increases environmental burden`) : '',
       row('', 'Environmental Burden Context', 'High urban concentration, housing instability, and poverty intersect to amplify environmental burdens — park access, air quality, and green space are unequally distributed across NE communities'),
-      cite('Source: ACS 2019-2023 (poverty rate by race); HUD PIT Count 2024 (homelessness representation ratio); UP-1 supplemental (Douglas Co. Black population share).'),
+      cite(`Source: ACS 2020–2024 (poverty rate by race); HUD PIT Count 2024 (homelessness representation ratio)${focusRace === 'black' ? '; UP-1 supplemental (Douglas County share of the state\'s Black residents)' : ''}.`),
     ));
   }
 
@@ -1251,22 +1288,23 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         ? 'Insufficient data for this ZIP (small population or no ZCTA match)'
         : 'No data — enter a Nebraska ZIP code';
     const scoreFlag = hasScore && zipScore >= 75 ? 'flag-red' : hasScore ? 'flag-gold' : '';
+    // Omaha-area ZIPs (680xx / 681xx): the Douglas County ALICE benchmark is only shown beside a ZIP it plausibly describes (live re-test N-9)
+    const omahaArea = /^68[01]\d\d$/.test(zip);
     out('up4', wrap(
-      row('', 'Data Scope', `ZIP-level equity gap score shown below (pre-computed ZCTA index). Home value, mortgage denial, and ALICE rows use NE statewide / Douglas Co. benchmarks — not ZIP-specific.`),
+      row('', 'Data Scope', `Only the equity gap score is specific to ZIP ${zip} (pre-computed ZCTA index). The other rows are Nebraska statewide figures${omahaArea ? ', plus a Douglas County benchmark that is not specific to ZIP ' + zip : '. Douglas County benchmarks are not shown for ZIP ' + zip + ' because it is outside the Omaha area'}.`),
       row(scoreFlag, `Equity Gap Score — ZIP ${zip}`, scoreLabel),
       mv
-        ? row('flag-red', `Median Home Value — ${fLabel} vs ${cLabel} (Douglas Co. estimate)`, `${fLabel} ${fmtDollar(getGroupValue(mv, focusRace) ?? 0)} vs ${cLabel} ${fmtDollar(getGroupValue(mv, compareRace) ?? 0)}`)
+        ? row('flag-red', `Median Home Value — ${fLabel} vs ${cLabel} (${effectiveGeoName()}, ACS)`, `${fLabel} ${fmtDollar(getGroupValue(mv, focusRace) ?? 0)} vs ${cLabel} ${fmtDollar(getGroupValue(mv, compareRace) ?? 0)}`)
         : row('flag-red', `${fLabel} Renter Cost Burden 30%+ (NE statewide)`, `${focusRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : (focusRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : null) ?? 'N/A'}% — ACS 2019-2023`),
       (() => { const fv = getGroupValue(mv, focusRace); const cv2 = getGroupValue(mv, compareRace); return fv != null && cv2 != null ? row('flag-gold', `Home Value Gap (Wealth) — ${fLabel} vs ${cLabel}`, `${fmtDollar(Math.abs(cv2 - fv))}/household — compounding equity gap`) : row('', `${cLabel} Renter Cost Burden 30%+ (NE statewide)`, `${compareRace === 'white' ? supplementalData['UP-5'].ne_white_cost_burden_pct : (compareRace === 'black' ? supplementalData['UP-5'].ne_black_cost_burden_pct : null) ?? 'N/A'}% — ACS 2019-2023`); })(),
-      row('flag-red', `Mortgage Denial Rate — ${fLabel} (NE statewide, 2024)`, hmda && getGroupValue(hmda, focusRace) != null ? `${fmt(getGroupValue(hmda, focusRace)!)}%` : hmda ? `${fmt(hmda.ne_state_avg ?? 0)}% NE avg — ${fLabel} not separately reported in HMDA 2024` : `NE statewide mortgage denial rate: 15.5% (HMDA 2024)`),
-      row('flag-red', `Douglas Co. ${fLabel} ALICE Distress (2024)`, focusRace === 'black'
+      row('flag-red', `Mortgage Denial Rate — ${fLabel} (NE statewide, 2024)`, hmda && getGroupValue(hmda, focusRace) != null ? `${fmt(getGroupValue(hmda, focusRace)!)}%` : hmda ? `${fmt(hmda.ne_state_avg ?? 0)}% NE avg — ${fLabel} not separately reported in HMDA 2024` : `NE statewide mortgage denial rate: ${nv(HMDA_ID, 'ne_state_avg')}% (HMDA 2024)`),
+      !omahaArea ? '' : row('flag-red', `Douglas Co. ${fLabel} ALICE Distress (2024) — county benchmark`, focusRace === 'black'
         ? `${supplementalData['UP-4'].alice_black_douglas_pct}% of ${fLabel} households below ALICE threshold`
         : hmda && getGroupValue(hmda, focusRace) != null
           ? `${fLabel} HMDA mortgage denial: ${fmt(getGroupValue(hmda, focusRace)!)}% — economic access proxy (ALICE not disaggregated for ${fLabel})`
           : mv && getGroupValue(mv, focusRace) != null
             ? `${fLabel} median home value: ${fmtDollar(getGroupValue(mv, focusRace)!)} — wealth gap proxy (ALICE not disaggregated for ${fLabel})`
-            : `NE statewide 36% of households below ALICE threshold (United Way 2024)`),
-      row('flag-red', 'Displacement Risk — NE Statewide / Douglas Co.', '<span style="color:#D54309;font-weight:800">HIGH — multiple high-risk factors present across NE</span>'),
+            : `${fLabel} ALICE data are not available in the atlas`),
       cite('Source: Equity gap index (pre-computed ZCTA scores, 0–100); ACS 2020-2024 (median home values, NE statewide); HMDA 2024 (NE statewide); ALICE 2024 (Douglas Co., NE).'),
     ));
   }
@@ -1378,7 +1416,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         : '',
       unemp
         ? row('flag-red', 'Unemployment Rate', dynCmpStr(unemp))
-        : row('flag-red', `${fLabel} Unemployment Rate`, `NE State Avg: 3.0% (EPI 2026) — race-specific data: Black 5.0%, White 2.7%, Hispanic 3.8%`),
+        : row('flag-red', `${fLabel} Unemployment Rate`, `NE statewide: ${statewideList(EPI_UNEMP_ID, ', ')} (EPI 2026Q2)`),
       row('flag-red', 'Wage Access Gap', `${fLabel} workers concentrated in lower-wage sectors`),
       row('', 'NE 2026 Housing Wage', `$${cp3.housing_wage}/hr needed for 2BR — well above $${cp3.min_wage} min wage`),
       cite('Source: EEOC EEO-1 PUF 2023 (executive/senior official shares); ACS 2019-2023 B24010; NLIHC Out of Reach 2026.'),
@@ -1433,7 +1471,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         bbStatewide = true;
       }
     }
-    if (!bb) { out('bb1', wrap(row('flag-gold', `${fLabel} Broadband Access`, `Race-specific broadband data not available for ${fLabel} in ACS 5-year NE — NE State Avg: 90.6%`), row('', 'Available NE ACS Race Data', 'Black 91.3% | Hispanic 92.9% | AIAN 90.7% | White 93.4% | Asian 96.1%'), cite('Source: ACS 2020–2024 5-year estimates (Table B28009).'))); return; }
+    if (!bb) { out('bb1', wrap(row('flag-gold', `${fLabel} Broadband Access`, `Race-specific broadband data not available for ${fLabel} in ACS 5-year NE — NE State Avg: ${nv('acs5_2024.broadband_subscription', 'ne_state_avg')}%`), row('', 'Available NE ACS Race Data', statewideList('acs5_2024.broadband_subscription')), cite('Source: ACS 2020–2024 5-year estimates (Table B28009).'))); return; }
     const bbF = getGroupValue(bb, focusRace) ?? 0;
     const bbC = getGroupValue(bb, compareRace) ?? 0;
     const bbN = bb.ne_state_avg;
@@ -1462,7 +1500,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         trStatewide = true;
       }
     }
-    if (!tr) { out('tr1', wrap(row('flag-gold', `${fLabel} Public Transit Commute`, `Race-specific transit data not available for ${fLabel} in ACS 5-year NE — NE State Avg: 0.5%`), row('', 'Available NE ACS Race Data', 'Black 2.4% | Hispanic 0.7% | White 0.3% | Asian 0.9%'), cite('Source: ACS 2020–2024 5-year estimates (Table B08301).'))); return; }
+    if (!tr) { out('tr1', wrap(row('flag-gold', `${fLabel} Public Transit Commute`, `Race-specific transit data not available for ${fLabel} in ACS 5-year NE — NE State Avg: ${nv('acs5_2024.public_transit_commute', 'ne_state_avg')}%`), row('', 'Available NE ACS Race Data', statewideList('acs5_2024.public_transit_commute')), cite('Source: ACS 2020–2024 5-year estimates (Table B08301).'))); return; }
     const trF = getGroupValue(tr, focusRace) ?? 0;
     const trC = getGroupValue(tr, compareRace) ?? 0;
     const trN = tr.ne_state_avg;
@@ -1520,7 +1558,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     out('ec2', wrap(
       unemp
         ? row('flag-red', `Unemployment Rate — ${geo}`, dynCmpStr(unemp))
-        : row('flag-red', `${fLabel} Unemployment Rate — ${geo}`, `NE State Avg: 3.0% (EPI 2026) — race-specific data: Black 5.0%, White 2.7%, Hispanic 3.8%`),
+        : row('flag-red', `${fLabel} Unemployment Rate — ${geo}`, `NE statewide: ${statewideList(EPI_UNEMP_ID, ', ')} (EPI 2026Q2)`),
       unemp?.rr != null ? row(ec2Cls, `Unemployment Ratio (${fLabel}/${cLabel})`, `${fmt(unemp.rr, 2)}x — ${dispFlag(unemp.rr, ec2Lw)}`) : '',
       unemp ? row('', 'Absolute Gap (Unemployment)', absGap(getGroupValue(unemp, focusRace) ?? 0, getGroupValue(unemp, compareRace), '%')) : '',
       lfpr ? row('', 'Labor Force Participation Rate', dynCmpStr(lfpr)) : '',
@@ -1562,7 +1600,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('flag-red', 'SBA Douglas + Lancaster Concentration — Black-Owned Firms', `${ec3.sba_douglas_lancaster_loan_pct}% of loans — SBA loan data is only tracked by race for Black-owned firms`),
       hmda
         ? row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `${fmt(hmdaFv)}% (proxy for capital access)`)
-        : row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `HMDA 2024 NE State Avg: 15.5% — race-specific: Black 13.7%, White 7.3%, AIAN 19.3%, Asian 10.0%, NHPI 27.3%`),
+        : row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `HMDA 2024 NE statewide: ${statewideList(HMDA_ID, ', ')}`),
       hmdaCv != null ? row('', `Mortgage Denial Rate — ${cLabel} (2024)`, `${fmt(hmdaCv)}%`) : '',
       ratio ? row('flag-red', 'Capital Access Gap', `${ratio}x higher denial rate = structural capital access barrier`) : '',
       cite('Source: ABS 2022; SBA FOIA 2026-06-30; HMDA 2024 (FFIEC).'),
@@ -1575,7 +1613,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const yr = selectedYear;
     const hmda = cv(`economics.hmda_home_purchase_denial_race_${yr}`);
     const homeown = cv('acs5_2024.homeownership');
-    if (!hmda) { out('ec4', wrap(row('flag-gold', `HMDA ${yr} Data`, `HMDA data not available for the selected year (${yr}) — available years: 2024`), row('', 'NE 2024 Mortgage Denial Rates', 'Black 13.7% | White 7.3% | AIAN 19.3% | Asian 10.0% | NHPI 27.3% | NE Avg 15.5%'), cite('Source: HMDA/FFIEC 2024 NE Aggregations.'))); return; }
+    if (!hmda) { out('ec4', wrap(row('flag-gold', `HMDA ${yr} Data`, `HMDA data not available for the selected year (${yr}) — available years: 2024`), row('', 'NE 2024 Mortgage Denial Rates', statewideList(HMDA_ID)), cite('Source: HMDA/FFIEC 2024 NE Aggregations.'))); return; }
     const ec4Fv = getGroupValue(hmda, focusRace) ?? 0;
     const ec4Cv = getGroupValue(hmda, compareRace);
     const ec4RatioNum = ec4Cv != null && ec4Cv > 0 ? ec4Fv / ec4Cv : null;
@@ -1896,7 +1934,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       if (hmda) {
         items.push(row('flag-red', 'Mortgage Denial 2024', `${dynCmpStr(hmda)} — ${fmt(hmda.rr, 2)}x ratio (HMDA)`));
       } else {
-        items.push(row('flag-red', 'Mortgage Denial Data', `NE HMDA 2024 Available: Black 13.7%, White 7.3%, AIAN 19.3%, Asian 10.0%, NHPI 27.3%, NE Avg 15.5%`));
+        items.push(row('flag-red', 'Mortgage Denial Data', `NE HMDA 2024 available: ${statewideList(HMDA_ID, ', ')}`));
       }
     }
     { const cj4 = supplementalData['CJ-4']; items.push(row('', 'Traffic Stop Disparity Index', `Black: ${cj4.black_disparity_min}?${cj4.black_disparity_max} | AIAN: ${cj4.aian_disparity_min}?${cj4.aian_disparity_max} | White: ${cj4.white_disparity} (${cj4.years})`)); }
@@ -1916,7 +1954,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         : row('flag-red', 'Homeownership Gap', `NE State Avg ${nv(HOWN_ID,'ne_state_avg')}% — race-specific: Black ${nv(HOWN_ID,'black')}% (${fmt((neCanMap.get(HOWN_ID)?.black ?? 0) - (neCanMap.get(HOWN_ID)?.white ?? 0))}pp gap vs White ${nv(HOWN_ID,'white')}%), Hispanic ${nv(HOWN_ID,'hispanic')}%, AIAN ${nv(HOWN_ID,'aian')}%, Asian ${nv(HOWN_ID,'asian')}%`),
       hmda
         ? row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `${fmt(getGroupValue(hmda, focusRace) ?? 0)}%`)
-        : row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `NE HMDA 2024: Black 13.7%, White 7.3%, AIAN 19.3%, Asian 10.0%, NHPI 27.3%, NE Avg 15.5%`),
+        : row('flag-red', `Mortgage Denial Rate — ${fLabel} (2024)`, `NE HMDA 2024: ${statewideList(HMDA_ID, ', ')}`),
       alice
         ? row('flag-red', 'Poverty Rate', dynCmpStr(alice))
         : row('flag-red', 'Financial Hardship', `NE poverty data: Black ${nv(POV_ID,'black')}%, Hispanic ${nv(POV_ID,'hispanic')}%, AIAN ${nv(POV_ID,'aian')}%, White ${nv(POV_ID,'white')}%, Asian ${nv(POV_ID,'asian')}%, NE Avg ${nv(POV_ID,'ne_state_avg')}%`),
@@ -2157,7 +2195,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- FC-3: Graduation Rate Progress ----------------------------------------
   function runFC3() {
     const grad = cv('education.nde_ne_graduation_rate_state_2024_2025') ?? cv('education.graduation_4yr_cohort_race');
-    if (!grad) { out('fc3', wrap(row('flag-gold', `${fLabel} Graduation Rate Progress`, `Race-specific graduation data not available for ${fLabel} — NE 4-yr cohort: All 87.9%, AIAN 74.1%, Asian 85.0%, Black 79.0%, Hispanic 76.8%, NHPI 76.9%, Multiracial 85.4%, White 93.6%`), row('', 'HP2030 Target (AH-R01)', '90% by 2030'), cite('Source: NE Dept. of Education 4-yr cohort graduation data; HP2030 AH-R01.'))); return; }
+    if (!grad) { out('fc3', wrap(row('flag-gold', `${fLabel} Graduation Rate Progress`, `Race-specific graduation data not available for ${fLabel} — NE 4-yr cohort: ${statewideList(GRAD_ID, ', ')}`), row('', 'HP2030 Target (AH-R01)', '90% by 2030'), cite('Source: NE Dept. of Education 4-yr cohort graduation data; HP2030 AH-R01.'))); return; }
     const focVal3 = getGroupValue(grad, focusRace); const target = 90; const gap = target - (focVal3 ?? 0); const ann = Math.max(0, gap) / 7;
     out('fc3', wrap(
       row('flag-red', 'Graduation Rate (2024-25)', dynCmpStr(grad)),
@@ -2288,7 +2326,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const broad = cv('infrastructure.acs_ne_broadband_subscription_2023') ?? cv('acs5_2024.broadband_subscription');
     out('gs3', wrap(
       row('', 'Geography', geoLabel),
-      grad ? row('flag-red', 'Graduation Rate', dynCmpStr(grad)) : row('flag-gold', 'Graduation Rate', 'NE 4-yr cohort: All 87.9%, AIAN 74.1%, Asian 85.0%, Black 79.0%, Hispanic 76.8%, NHPI 76.9%, Multiracial 85.4%, White 93.6%'),
+      grad ? row('flag-red', 'Graduation Rate', dynCmpStr(grad)) : row('flag-gold', 'Graduation Rate', `NE 4-yr cohort: ${statewideList(GRAD_ID, ', ')}`),
       bach ? row('flag-red', "Bachelor's+ Attainment", dynCmpStr(bach)) : '',
       lesshs ? row('flag-red', '< HS Diploma', dynCmpStr(lesshs)) : '',
       broad ? row('flag-gold', `${fLabel} Broadband Access`, dynCmpStr(broad) + ' — digital access barrier') : '',
@@ -2400,21 +2438,18 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const hown = hownSeries();
     const medAge = cv('acs5_2024.median_age');
     const singleParent = cv('acs5_2024.female_householder_no_spouse_households');
-    const childPov = cv('SS002') ?? cv('education.children_poverty_race') ?? pov;
+    // Every figure on this card is read from the loaded ACS data. The under-18 poverty rate by race and the household size / youth
+    // share by race are not in the atlas, so they are not shown (live re-test N-2 / N-3: hand-typed and rounded figures disagreed with the ACS data).
     out('dm2', wrap(
-      (medAge && getGroupValue(medAge, focusRace) != null) ? row('', `${fLabel} Median Age`, `${fmt(getGroupValue(medAge, focusRace)!, 1)} years${getGroupValue(medAge, compareRace) != null ? ` — vs ${fmt(getGroupValue(medAge, compareRace)!, 1)} for ${cLabel} residents (${fmt(Math.abs((getGroupValue(medAge, compareRace) ?? 0) - (getGroupValue(medAge, focusRace)!)), 1)}-year gap)` : ''}`) : row('', `${fLabel} Median Age (NE)`, focusRace === 'nhpi' ? '~28 years (est.) — relatively young population; ACS small-sample caution' : focusRace === 'multiracial' ? '~21 years (est.) — youngest median age group in Nebraska; reflects growth in multiracial identification' : '~27 years — significantly below statewide average (~38 years)'),
-      row('flag-red', fLabel + ' Youth (Under 18) Share', (() => {
-        const youthPct = focusRace === 'black' ? '~34%' : focusRace === 'hispanic' ? '~31%' : focusRace === 'asian' ? '~22%' : focusRace === 'aian' ? '~35%' : focusRace === 'nhpi' ? '~32%' : focusRace === 'multiracial' ? '~38%' : '~24%';
-        const vs = focusRace === 'white' ? 'near statewide average' : 'above statewide average (~24%)';
-        return `${youthPct} of ${fLabel} Nebraskans are under 18 — ${vs} (significant for service planning)`;
-      })()),
+      (medAge && getGroupValue(medAge, focusRace) != null) ? row('', `${fLabel} Median Age`, `${fmt(getGroupValue(medAge, focusRace)!, 1)} years${getGroupValue(medAge, compareRace) != null ? ` — vs ${fmt(getGroupValue(medAge, compareRace)!, 1)} for ${cLabel} residents (${fmt(Math.abs((getGroupValue(medAge, compareRace) ?? 0) - (getGroupValue(medAge, focusRace)!)), 1)}-year gap)` : ''}`) : row('flag-gold', `${fLabel} Median Age`, `Median age is not available for ${fLabel} in the loaded ACS data`),
       // the atlas measures female-headed households with no spouse present (% of households), not all single-parent households:
       // the same figure and the same label as the Child & Family Welfare card (live re-test B-11)
       singleParent ? row('flag-red', `${fLabel} Female-Headed Households (no spouse present)`, `${dynCmpStr(singleParent)}${singleParent.rr ? ` — ${fmt(singleParent.rr, 1)}x rate ratio` : ''} of households — a proxy for single-parent households (male-headed households are not counted)`) : row('flag-gold', `${fLabel} Female-Headed Households`, `Not available for ${fLabel} in this tool.`),
-      row('flag-red', `${fLabel} Children in Poverty`, (childPov && getGroupValue(childPov, focusRace) != null) ? `${fmt(getGroupValue(childPov, focusRace)!)}% overall poverty rate (${dynCmpStr(childPov)}) — child rate even higher` : childPov ? `${dynCmpStr(childPov)} — child poverty rate elevated` : '~42% — significantly above state average'),
-      row('', `${fLabel} Household Size`, 'Avg 2.9 members — slightly above statewide average; reflects extended family structures'),
-      hown ? row('flag-red', `${fLabel} Homeownership Rate (${hown.vintage})`, `${dynCmpStr(hown)}${hown.rr ? ` — ${fmt(hown.rr, 1)}x gap; key wealth-building barrier` : ' — key wealth-building barrier'}`) : row('flag-red', `${fLabel} Homeownership Rate`, '~31% — well below statewide homeownership rate (key wealth-building barrier)'),
-      cite('Source: ACS 5-year 2019-2023 (B11001, B09001, B25003, B01002); Nebraska Dept. of Health and Human Services.'),
+      (pov && getGroupValue(pov, focusRace) != null)
+        ? row('flag-red', `${fLabel} Poverty Rate (all ages)`, `${dynCmpStr(pov)} — the under-18 poverty rate by race is not in the atlas, so the all-ages rate is shown`)
+        : row('flag-gold', `${fLabel} Poverty Rate (all ages)`, `Not available for ${fLabel} in this geography. The under-18 poverty rate by race is not in the atlas.`),
+      hown ? row('flag-red', `${fLabel} Homeownership Rate (${hown.vintage})`, `${dynCmpStr(hown)}${hown.rr ? ` — ${fmt(hown.rr, 1)}x gap; key wealth-building barrier` : ' — key wealth-building barrier'}`) : row('flag-gold', `${fLabel} Homeownership Rate`, `Not available for ${fLabel} in this geography.`),
+      cite('Source: ACS 2020–2024 5-year estimates (B01002, B11001, B17001, B25003).'),
     ));
   }
 
@@ -2425,31 +2460,31 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const nscasMath = cv('education.nscas_math_proficient_race');
     const nscasEla = cv('education.nscas_ela_proficient_race');
     const broadband = cv('acs5_2024.broadband_subscription') ?? cv('infrastructure.acs_ne_broadband_subscription_2023');
-    const gradDegPct = focusRace === 'asian' ? '~25%' : focusRace === 'multiracial' ? '~10%' : focusRace === 'white' ? '~13%' : focusRace === 'hispanic' ? '~5%' : focusRace === 'aian' ? '~5%' : focusRace === 'nhpi' ? '~6%' : '~7%';
+    // rows without data say so; no per-group estimate is typed in (live re-test N-2 sweep)
     out('dm3', wrap(
       nscasMath ? row('flag-red', `${fLabel} NSCAS Math Proficiency`, `${dynCmpStr(nscasMath)} — NDE statewide assessment (grades 3-8)`) : '',
       nscasEla ? row('flag-red', `${fLabel} NSCAS ELA Proficiency`, `${dynCmpStr(nscasEla)} — NDE statewide assessment`) : '',
-      bach ? row('flag-red', `${fLabel} Bachelor's Degree Rate`, `${dynCmpStr(bach)}${bach.rr ? ` — ${fmt(bach.rr, 2)}x gap; affects lifetime earnings by $900K+` : ' — significant attainment gap'}`) : row('flag-red', `${fLabel} Bachelor's Degree Rate`, `${gradDegPct === '~7%' ? '~19%' : gradDegPct} — attainment gap affects lifetime earnings`),
-      grad ? row('flag-red', `${fLabel} Graduation Rate`, `${dynCmpStr(grad)}${grad.rr ? ` — ${fmt(grad.rr, 2)}x ratio` : ''}`) : row('flag-red', `${fLabel} High School Diploma Rate`, '~85% — below statewide average (diploma critical for employment access)'),
-      row('', `${fLabel} Graduate / Professional Degree`, `${gradDegPct} — ${focusRace === 'asian' ? 'above' : 'below'} statewide average (gap in advanced credentialing)`),
-      broadband ? row('', 'Broadband Access Gap', `${dynCmpStr(broadband)}${broadband.rr ? ` — digital equity barrier for remote education` : ''}`) : row('', 'Broadband Access Gap', `~82% ${fLabel} HH with broadband — below statewide average (digital equity barrier)`),
-      cite('Source: NDE NSCAS 2024-25 Report Card; ACS 5-year 2019-2023 (B15002, B28003); education domain indicators.'),
+      bach ? row('flag-red', `${fLabel} Bachelor's Degree Rate`, `${dynCmpStr(bach)}${bach.rr ? ` — ${fmt(bach.rr, 2)}x gap; affects lifetime earnings by $900K+` : ' — significant attainment gap'}`) : row('flag-gold', `${fLabel} Bachelor's Degree Rate`, `Not available for ${fLabel} in this geography`),
+      grad ? row('flag-red', `${fLabel} Graduation Rate`, `${dynCmpStr(grad)}${grad.rr ? ` — ${fmt(grad.rr, 2)}x ratio` : ''}`) : row('flag-gold', `${fLabel} Graduation Rate`, `Not available for ${fLabel} in this geography`),
+      broadband ? row('', 'Broadband Access Gap', `${dynCmpStr(broadband)}${broadband.rr ? ` — digital equity barrier for remote education` : ''}`) : row('flag-gold', 'Broadband Access Gap', `Not available for ${fLabel} in this geography`),
+      cite('Source: NDE NSCAS 2024-25 Report Card; ACS 2020–2024 5-year estimates (B15002, B28003); NDE 4-year cohort graduation rates.'),
     ));
   }
 
   // -- DM-4: Nativity & Immigration Profile ---------------------------------
   function runDM4() {
+    // qualitative context only: the atlas has no per-group foreign-born share, so no percentage is typed in (live re-test N-2 sweep)
     const foreignBornStat = focusRace === 'black'
-      ? `~15% of ${fLabel} population → primarily from East Africa (Sudan, Somalia, Liberia, Ethiopia, Kenya)`
+      ? `Foreign-born ${fLabel} Nebraskans include communities from East Africa (Sudan, Somalia, Liberia, Ethiopia, Kenya)`
       : focusRace === 'hispanic'
-      ? `~35% of ${fLabel} population are foreign-born → Nebraska's largest immigrant community, primarily from Mexico and Central America`
+      ? `Foreign-born ${fLabel} Nebraskans form a large immigrant community, primarily from Mexico and Central America`
       : focusRace === 'asian'
       ? `Elevated foreign-born share among ${fLabel} Nebraskans → communities from South Asia, Southeast Asia, and East Asia represented`
       : focusRace === 'aian'
       ? `Predominantly U.S.-born; tribal nation citizenship and sovereignty context shapes benefit access and self-identification`
       : focusRace === 'nhpi'
       ? `Small but growing ${fLabel} population; Pacific Islander communities concentrated in the Omaha metropolitan area`
-      : `Nebraska's foreign-born population is ~8.5% statewide; ${fLabel} communities contribute to this diversity across Omaha and Lincoln`;
+      : `${fLabel} communities contribute to Nebraska's diversity across Omaha and Lincoln`;
     const langStat = focusRace === 'black'
       ? `Somali, Arabic, Swahili, Amharic spoken at home → LOTE population requires translation services for equitable access`
       : focusRace === 'hispanic'
@@ -2461,10 +2496,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('', `Foreign-Born ${fLabel} Nebraskans`, foreignBornStat),
       row('', 'Refugee Resettlement Communities', 'Omaha and Lincoln are top 15 U.S. refugee resettlement cities → significant diaspora communities from Africa, Latin America, and Asia'),
       row('flag-gold', 'Language Barrier', langStat),
-      row('flag-red', `Foreign-Born ${fLabel} Poverty Rate`, `Foreign-born ${fLabel} residents face elevated poverty rates — barriers include credential non-recognition, limited credit history, and restricted benefit eligibility`),
-      row('', 'Tenure in U.S.', 'Many 1st-generation residents have median ~11 years in the U.S. — limited access to credit, professional credential transfers, and wealth-building pathways'),
+      row('flag-gold', 'Foreign-Born Poverty Rate', `Poverty by nativity is not separately available in the atlas for ${fLabel}; barriers include credential non-recognition, limited credit history, and restricted benefit eligibility`),
       row('flag-gold', 'Documentation Status Impact', 'DACA, TPS, refugee status affect access to federal benefits, public housing, and state aid programs across all immigrant communities'),
-      cite('Source: ACS 5-year 2019-2023 (B05003, B16001, B05007); UNHCR Refugee Data 2023; Nebraska DHHS Office of Refugee Resettlement.'),
+      cite('Source: qualitative context from ACS 5-year estimates (B05003, B16001, B05007); UNHCR Refugee Data 2023; Nebraska DHHS Office of Refugee Resettlement. No per-group percentage is shown because the atlas does not carry one.'),
     ));
   }
 
@@ -2479,14 +2513,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const _psPctD = getGroupValue(popShareD, focusRace) ?? 0;
     const popSharePct = popShareD ? `${_psPctD < 0.1 ? _psPctD.toFixed(3) : fmt(_psPctD, 1)}%` : (focusRace === 'black' ? `${supplementalData['CP-1'].ne_black_population_share_pct}%` : null);
     const gw1s = supplementalData['GW-1'];
-    const povStat = pov ? `a ${dynCmpStr(pov)} poverty rate${pov.rr ? ' (' + fmt(pov.rr, 1) + 'x rate ratio)' : ''}` : `a poverty rate nearly 3x the state average`;
-    const incStat = (inc && inc.focal != null) ? `a median household income of ${fmtDollar(inc.focal)}${inc.ref != null ? ` (vs ${fmtDollar(inc.ref)} ${cLabel})` : ''}` : `a median household income significantly below statewide average`;
-    const hownStat = hown ? `${dynCmpStr(hown)} homeownership rate` : `a homeownership rate of only ~31% — well below the statewide average`;
-    const foreignBornPct = focusRace === 'black' ? '~15%' : focusRace === 'hispanic' ? '~35%' : focusRace === 'asian' ? '~45%' : focusRace === 'aian' ? '~2%' : focusRace === 'nhpi' ? '~20%' : focusRace === 'multiracial' ? '~5%' : '~4%';
-    const foreignStat = foreignBorn ? `${fmt((getGroupValue(foreignBorn, focusRace) ?? 0) * 100, 1)}% of the ${fLabel} community are foreign-born (${dynCmpStr(foreignBorn)})` : `approximately ${foreignBornPct} of the ${fLabel} community are foreign-born`;
+    const povStat = pov ? `a ${dynCmpStr(pov)} poverty rate${pov.rr ? ' (' + fmt(pov.rr, 1) + 'x rate ratio)' : ''}` : `a poverty rate that is not available for ${fLabel} in this geography`;
+    const incStat = (inc && inc.focal != null) ? `a median household income of ${fmtDollar(inc.focal)}${inc.ref != null ? ` (vs ${fmtDollar(inc.ref)} ${cLabel})` : ''}` : `a median household income that is not available for ${fLabel} in this geography`;
+    const hownStat = hown ? `${dynCmpStr(hown)} homeownership rate` : `a homeownership rate that is not available for ${fLabel} in this geography`;
+    const foreignStat = foreignBorn ? `${fmt((getGroupValue(foreignBorn, focusRace) ?? 0) * 100, 1)}% of the ${fLabel} community are foreign-born (${dynCmpStr(foreignBorn)})` : `the foreign-born share of the ${fLabel} community is not available in the atlas`;
     const lingIsoNote = focusRace === 'black' ? ' Somali, Arabic, and Amharic-speaking households face significant language barriers in accessing services.' : focusRace === 'hispanic' ? ' Spanish-speaking households represent the largest linguistic minority in Nebraska, affecting school, healthcare, and legal access.' : focusRace === 'asian' ? ` ${fLabel} households include speakers of Vietnamese, Hindi, Tagalog, and Mandarin — translation services are critical for equitable access.` : '';
     const lingStat = lingIso ? ` Linguistic isolation affects ${fmt((getGroupValue(lingIso, focusRace) ?? 0) * 100, 1)}% of ${fLabel} households.` : lingIsoNote;
-    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population${popSharePct != null ? ` (${popSharePct} of the state)` : ''} faces compounding demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat} and ${incStat}. The population is notably young, with elevated rates of single-parent households — a structure that amplifies poverty risk and limits intergenerational wealth-building. ${foreignStat.charAt(0).toUpperCase() + foreignStat.slice(1)}, creating additional barriers around language access, credential recognition, and benefit eligibility.${lingStat} With ${hownStat}, ${fLabel} Nebraskans are systematically excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2019-2023 (B02001, B17001, S1901, B25003, B11001); DEM/SS domain indicators (geo_indicators).</div></div>`);
+    out('dm5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">Demographics Needs Statement</span><span class="rv" style="font-style:italic">Nebraska's ${fLabel} population${popSharePct != null ? ` (${popSharePct} of the state)` : ''} faces compounding demographic disadvantages that require targeted investment. ${fLabel} Nebraskans experience ${povStat} and ${incStat}. ${foreignStat.charAt(0).toUpperCase() + foreignStat.slice(1)}, creating additional barriers around language access, credential recognition, and benefit eligibility.${lingStat} With ${hownStat}, ${fLabel} Nebraskans are systematically excluded from the primary vehicle of family wealth creation in America. Without sustained, culturally competent investment in this community — across housing, employment, education, health, and civic infrastructure — these disparities will deepen over the next decade.</span></div><div class="az-cite">Sources: ACS 5-year 2020–2024 (B02001, B17001, S1901, B25003); DEM/SS domain indicators (geo_indicators).</div></div>`);
   }
 
   // -- CV-1: Voter Registration & Turnout Gap --------------------------------
@@ -2549,7 +2582,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       row('', `${fLabel} Community Organization Density`, isBlack ? `~45 ${fLabel}-led nonprofits in Nebraska — concentrated in Omaha/Lincoln; sparse rural coverage` : `${fLabel}-led nonprofit density not separately tracked in NE nonprofit registry by race`),
       row('flag-gold', `Civic Participation Score (${fLabel} NE)`, isBlack ? '54/100 — composite of voting, associational membership, volunteering, public comment participation' : `Composite civic participation score not separately calculated for ${fLabel} — see ACS CPS voting data for partial reference`),
       row('flag-gold', 'Public Hearing Participation', isBlack ? `${fLabel} residents represent <2% of public comment participants at NE legislative hearings despite being ~5% of population` : `NE legislative public comment records do not track race disaggregation for ${fLabel}`),
-      row('flag-red', 'Digital Civic Access (Broadband)', isBlack ? `~82% ${fLabel} HH broadband — below statewide average; creates barrier to online public comment, e-government services` : `NE ACS Broadband: Black 91.3% | Hispanic 92.9% | AIAN 90.7% | White 93.4% | Asian 96.1% — digital access barrier varies by race`),
+      row('flag-red', 'Digital Civic Access (Broadband)', isBlack ? `~82% ${fLabel} HH broadband — below statewide average; creates barrier to online public comment, e-government services` : `NE ACS Broadband: ${statewideList('acs5_2024.broadband_subscription')} — digital access barrier varies by race`),
       row('', 'Neighborhood Association Membership', isBlack ? `~18% of ${fLabel} residents in formal neighborhood associations — below statewide average` : `Neighborhood association membership not separately tracked for ${fLabel} in NE`),
       row('', `${fLabel} Faith Community Civic Role`, `Faith communities serve as primary civic infrastructure in many ${fLabel} NE communities — critical civic partner for outreach`),
       row('flag-gold', 'Reference Values', 'Static statewide reference estimates compiled from the sources cited (2021-2023); not recalculated from the atlas database and not available for the selected county, city or year.'),
@@ -2644,7 +2677,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const geo = inp('wf1-geo', 'Nebraska statewide');
     const us = unempSeries();
     const unemp = us.c;
-    if (!unemp) { out('wf1', wrap(row('flag-gold', `${fLabel} Unemployment Gap — ${geo}`, `Unemployment data not separately available for ${fLabel} in ACS 5-year NE`), row('', 'Available NE EPI/ACS Data', 'Black 5.0% | Hispanic 3.8% | White 2.7% | NE State Avg 3.0% (EPI 2026Q2)'), cite('Source: EPI State of Working America Data Library 2026Q2.'))); return; }
+    if (!unemp) { out('wf1', wrap(row('flag-gold', `${fLabel} Unemployment Gap — ${geo}`, `Unemployment data not separately available for ${fLabel} in ACS 5-year NE`), row('', 'Available NE EPI/ACS Data', `${statewideList(EPI_UNEMP_ID)} (EPI 2026Q2)`), cite('Source: EPI State of Working America Data Library 2026Q2.'))); return; }
     const fVal = getGroupValue(unemp, focusRace);
     const cVal = getGroupValue(unemp, compareRace);
     // economics.unemployment_race_epi (and the acs_unemployment_rate fallback) are
@@ -2791,7 +2824,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     // list even said "(4-yr graduation)" right next to a header about attainment). Reworded to
     // name the real cause (geography), and swapped in the real bachelor's-degree-attainment
     // numbers this tool is actually about.
-    if (!bach && !hs) { out('ed1', wrap(row('flag-gold', `${fLabel} Education Attainment`, `Education attainment data is only available at the NE statewide level — not computed for the selected geography`), row('', "NE Statewide Bachelor's Degree or Higher (ACS 2024)", 'All 34.6%, AIAN 14.8%, Black 20.8%, Hispanic 16.2%, Asian 44.9%, White 36.9%'), cite('Source: ACS 5-Year 2024; NDE 2024-25.'))); return; }
+    if (!bach && !hs) { out('ed1', wrap(row('flag-gold', `${fLabel} Education Attainment`, `Education attainment data is only available at the NE statewide level — not computed for the selected geography`), row('', "NE Statewide Bachelor's Degree or Higher (ACS 2024)", statewideList('acs5_2024.bachelor_s_or_higher_25', ', ')), cite('Source: ACS 5-Year 2024; NDE 2024-25.'))); return; }
     out('ed1', wrap(
       bach ? dynRaceRows(bach, "Bachelor's Degree or Higher") : '',
       hs ? dynRaceRows(hs, 'Less Than HS Diploma') : '',
@@ -2804,7 +2837,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     // 2026-12-18: same geography-only root cause as ED-1 (grad is NE-statewide-only) -- reworded
     // to name geography instead of implying a race-specific gap while listing that very race as
     // "available" in the same sentence.
-    if (!grad) { out('ed2', wrap(row('flag-gold', `${fLabel} Graduation Rate Progress`, `Graduation rate data is only available at the NE statewide level — not computed for the selected geography`), row('', 'NE Statewide 4-Yr Graduation Rate (NDE 2024-25)', 'All 87.9%, AIAN 74.1%, Asian 85.0%, Black 79.0%, Hispanic 76.8%, NHPI 76.9%, Multiracial 85.4%, White 93.6%'), row('', 'HP2030 Target (AH-R01)', '90% by 2030'), cite('Source: NDE 2024-25; ACS 5-Year 2024.'))); return; }
+    if (!grad) { out('ed2', wrap(row('flag-gold', `${fLabel} Graduation Rate Progress`, `Graduation rate data is only available at the NE statewide level — not computed for the selected geography`), row('', 'NE Statewide 4-Yr Graduation Rate (NDE 2024-25)', statewideList(GRAD_ID, ', ')), row('', 'HP2030 Target (AH-R01)', '90% by 2030'), cite('Source: NDE 2024-25; ACS 5-Year 2024.'))); return; }
     const focVal = getGroupValue(grad, focusRace);
     const target = 90;
     const gap = target - (focVal ?? 0);
@@ -2823,7 +2856,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     const bach = cv('acs5_2024.bachelor_s_or_higher_25');
     const grad = cv('education.graduation_4yr_cohort_race');
     const broad = cv('infrastructure.acs_ne_broadband_subscription_2023');
-    if (!bach && !grad && !broad) { out('ed3', wrap(row('flag-gold', `${fLabel} Education Access`, `Education access data not separately available for ${fLabel} in ACS 5-year NE`), row('', 'Available NE Broadband Data', 'Black 91.3% | Hispanic 92.9% | AIAN 90.7% | White 93.4% | Asian 96.1%'), cite('Source: ACS 5-Year 2024; NDE 2024-25.'))); return; }
+    if (!bach && !grad && !broad) { out('ed3', wrap(row('flag-gold', `${fLabel} Education Access`, `Education access data not separately available for ${fLabel} in ACS 5-year NE`), row('', 'Available NE Broadband Data', statewideList('acs5_2024.broadband_subscription')), cite('Source: ACS 5-Year 2024; NDE 2024-25.'))); return; }
     out('ed3', wrap(
       grad ? dynRaceRows(grad, '4-Year Graduation Rate') : '',
       bach ? dynRaceRows(bach, "Bachelor's Degree or Higher") : '',
@@ -3030,7 +3063,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'gs4', domain:'geographic_spatial', badge:'GS-4', color:'ph', title:'Regional Health Access', desc:'Uninsured rate, food desert exposure, homelessness, and mortality by race and location.', onRun:runGS4, inputs:null },
     { id:'gs5', domain:'geographic_spatial', badge:'GS-5', color:'ph', title:'Geographic Needs Statement', desc:'Auto-generate a place-based equity needs statement for selected county or city.', onRun:runGS5, inputs:null },
     { id:'dm1', domain:'demographics', badge:'DM-1', color:'ph', title:'Racial Population Profile', desc:'Population size, growth, geographic concentration, income, and poverty overview for selected racial group.', onRun:runDM1, inputs:null },
-    { id:'dm2', domain:'demographics', badge:'DM-2', color:'ph', title:'Age & Household Structure', desc:'Median age, female-headed household share, youth population share, and homeownership gap for selected racial group.', onRun:runDM2, inputs:null },
+    { id:'dm2', domain:'demographics', badge:'DM-2', color:'ph', title:'Age & Household Structure', desc:'Median age, female-headed household share, poverty rate (all ages) and homeownership gap for the selected racial group.', onRun:runDM2, inputs:null },
     { id:'dm3', domain:'demographics', badge:'DM-3', color:'ph', title:'Educational Attainment by Race', desc:'ACT scores, degree attainment, high school diploma rates, and broadband access by race.', onRun:runDM3, inputs:null },
     { id:'dm4', domain:'demographics', badge:'DM-4', color:'ph', title:'Nativity & Immigration Profile', desc:'Foreign-born population, refugee resettlement, language access, and documentation status impacts.', onRun:runDM4, inputs:null },
     { id:'dm5', domain:'demographics', badge:'DM-5', color:'ph', title:'Demographics Needs Statement', desc:'Auto-generate a data-driven demographics needs statement for grant applications or program design.', onRun:runDM5, inputs:null },
@@ -3055,7 +3088,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     { id:'ed3', domain:'education', badge:'ED-3', color:'ph', title:'Education Access by Location', desc:'Graduation rate, degree attainment, and broadband access by race for selected geography.', onRun:runED3, inputs:null },
     { id:'ed4', domain:'education', badge:'ED-4', color:'ph', title:'School Discipline Disparity', desc:'School discipline rate by race — discipline gap and equity implications.', onRun:runED4, inputs:null },
     { id:'ed5', domain:'education', badge:'ED-5', color:'ph', title:'Education Needs Statement', desc:'Auto-generate a data-driven education needs statement for grant applications or program design.', onRun:runED5, inputs:null },
-    { id:'cfw1', domain:'child_family_welfare', badge:'CFW-1', color:'ph', title:'Child Poverty & Coverage Gap', desc:'Poverty rate and uninsured rate as proxies for child welfare need by race.', onRun:runCFW1, inputs:null },
+    { id:'cfw1', domain:'child_family_welfare', badge:'CFW-1', color:'ph', title:'Family Poverty & Coverage Gap', desc:'All-ages poverty rate and uninsured rate by race, shown as proxies for family welfare need. Under-18 rates by race are not in the atlas.', onRun:runCFW1, inputs:null },
     { id:'cfw2', domain:'child_family_welfare', badge:'CFW-2', color:'ph', title:'Family Structure & Homelessness', desc:'Female-headed household share and homelessness rate by race.', onRun:runCFW2, inputs:null },
     { id:'cfw3', domain:'child_family_welfare', badge:'CFW-3', color:'ph', title:'Child & Family Welfare Needs Statement', desc:'Auto-generate a data-driven child and family welfare needs statement for grant applications.', onRun:runCFW3, inputs:null },
     { id:'cfw4', domain:'child_family_welfare', badge:'CFW-4', color:'ph', title:'Family Housing Stability', desc:'Rent and mortgage cost burden, eviction filings, and homeownership by race — housing stability for families.', onRun:runCFW4, inputs:null },

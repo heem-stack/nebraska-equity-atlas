@@ -1237,7 +1237,7 @@ footer a { color: rgba(255,255,255,0.8); }
 .az-result-row.flag-red { background: #FFF3F0; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
 .az-result-row.flag-gold { background: #FFF8E6; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
 .az-result-row.flag-grn { background: #F0FFF4; padding: 5px 6px; border-radius: 3px; border-bottom: none; margin-bottom: 2px; }
-.rl { color: #3d4551; font-weight: 600; flex-shrink: 0; }
+.rl { color: #3d4551; font-weight: 600; flex-shrink: 0; max-width: 100%; overflow-wrap: break-word; }
 /* 2026-12-18: on narrow viewports a long .rl label left no room for .rv, and since flex items
    default to min-width:auto, .rv overflowed the row (and, since nothing scrolled horizontally,
    got silently clipped) instead of wrapping -- e.g. "13.7%" rendered as just "1". flex-wrap above

@@ -4,12 +4,11 @@ import AnalyzeDataLoader from '@/components/analyze-data-loader';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 export const metadata: Metadata = {
-  title: 'Nebraska Child & Family Welfare Disparities by Race — Foster Care, Child Poverty & Family Data',
+  title: 'Nebraska Child & Family Welfare Disparities by Race — Family Poverty, Coverage & Housing Data',
   description:
-    'Free data on child and family welfare disparities in Nebraska by race: foster care rates, child poverty, family support, and child wellbeing gaps. Compare racial and ethnic groups across Nebraska using AECF and ACS data.',
+    'Free data on family welfare disparities in Nebraska by race: family poverty, health-insurance coverage, housing stability, and household structure. Compare racial and ethnic groups across Nebraska using ACS 5-year estimates.',
   keywords: [
     'Nebraska child welfare by race',
-    'Nebraska foster care disparities',
     'Black Nebraska child poverty data',
     'Nebraska family welfare race gap',
     'child wellbeing disparities Nebraska',
@@ -23,7 +22,6 @@ export const metadata: Metadata = {
     'Nebraska child welfare data by county',
     'Nebraska child welfare data by city',
     'Nebraska child welfare data by ZIP code',
-    'foster care rate Douglas County Nebraska',
     'child poverty rate Lancaster County Nebraska',
     'child welfare disparities Omaha Nebraska',
     'family welfare Lincoln Nebraska',
@@ -32,7 +30,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Nebraska Child & Family Welfare Disparities by Race',
-    description: 'Free data on foster care, child poverty, and family welfare disparities in Nebraska by race.',
+    description: 'Free data on family poverty, coverage, housing stability, and household structure disparities in Nebraska by race.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/child-family-welfare',
     siteName: 'Nebraska Equity Atlas',
@@ -41,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Child & Family Welfare Disparities by Race',
-    description: 'Foster care, child poverty, and family welfare disparities in Nebraska by race.',
+    description: 'Family poverty, coverage, and housing stability disparities in Nebraska by race.',
   },
   alternates: { canonical: 'https://neequityatlas.com/analyze/child-family-welfare' },
 };
@@ -54,9 +52,9 @@ const breadcrumbLd = breadcrumbJsonLd([
 
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Child & Family Welfare by Race',
-  description: 'Child and family welfare indicators for Nebraska by race — sourced from AECF Kids Count and ACS.',
+  description: 'Family welfare indicators for Nebraska by race — family poverty, coverage, housing stability and household structure, sourced from ACS 5-year estimates.',
   url: 'https://neequityatlas.com/analyze/child-family-welfare',
-  keywords: ['Nebraska child welfare by race', 'Nebraska foster care disparities', 'child wellbeing disparities Nebraska'],
+  keywords: ['Nebraska child welfare by race', 'Nebraska family welfare race gap', 'child wellbeing disparities Nebraska'],
   domain: 'Child & Family Welfare',
 });
 
@@ -70,7 +68,7 @@ export default function AnalyzeChildFamilyWelfarePage() {
         <div className="page-header__inner">
           <h1>Child & Family Welfare Analysis</h1>
           <p className="page-header__lead">
-            Explore foster care rates, child poverty, family support, and child wellbeing disparities by race across Nebraska — sourced from AECF Kids Count Data Center and ACS 5-Year Estimates.
+            Explore family poverty, health-insurance coverage, housing stability, and household structure by race across Nebraska — sourced from ACS 5-Year Estimates. Under-18 and foster-care figures by race are not yet in the atlas.
           </p>
         </div>
       </header>
