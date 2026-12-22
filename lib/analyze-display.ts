@@ -167,25 +167,48 @@ export function overlapNote(sharesPct: Array<number | null | undefined>): string
 export interface GeographyScope {
   /** selected county or city name, null for Nebraska statewide */
   selectedName: string | null;
-  /** indicators in the card resolved from county / city rows */
-  localCount: number;
-  /** indicators in the card resolved from statewide rows */
-  stateCount: number;
-  /** the card was re-run on statewide data for every figure because only some indicators had local data */
-  forcedState: boolean;
-  /** labels of the indicators that had no local data */
-  stateLabels: string[];
+  /** labels of the inputs resolved from the selected county / city */
+  local: string[];
+  /** labels of the inputs the place has a series for but no published value (small group, suppressed, unreliable) */
+  missing: string[];
+  /** labels of the inputs that have no county or city series at all, so the statewide figure is shown */
+  stateOnly: string[];
+  /** vintage, source and race basis of the local figures, e.g. "ACS 2020–2024, U.S. Census Bureau, ... Race basis: ..." */
+  localSource?: string;
 }
 
-/** One sentence naming the single geography every figure in the card describes. */
+/** how many names a note shows before "and N more" (the rest stay in the page, behind a disclosure) */
+export const NOTE_LIST_CAP = 6;
+
+/** "A, B, C" and, past the cap, "A, B, C, D, E, F and 21 more" with the remaining names in an expandable <details> (Round 9, F2: the GW-2 note named 26 series) */
+const list = (a: string[]): string => {
+  if (a.length <= NOTE_LIST_CAP) return a.join(', ');
+  const rest = a.slice(NOTE_LIST_CAP);
+  return `${a.slice(0, NOTE_LIST_CAP).join(', ')} <details class="az-more" style="display:inline"><summary style="display:inline;cursor:pointer;color:#0b4778;text-decoration:underline">and ${rest.length} more</summary>${rest.join(', ')}</details>`;
+};
+
+/**
+ * The sentence(s) naming where each figure of a card comes from. Each input is in exactly one group: the selected place, "not published
+ * for" the place, or statewide because no county / city series exists. A statewide figure is never shown in place of a place's own value.
+ */
 export function geographyNote(s: GeographyScope): string {
   if (!s.selectedName) return 'Geography: Nebraska statewide.';
-  if (s.localCount > 0 && s.stateCount === 0 && !s.forcedState) return `Geography: ${s.selectedName} (local estimates).`;
-  if (s.forcedState) {
-    const miss = s.stateLabels.length ? ` (no ${s.selectedName} data for: ${s.stateLabels.join(', ')})` : '';
-    return `Geography: Nebraska statewide. ${s.selectedName} data exist for only some indicators in this tool${miss}, so every figure here is statewide, not ${s.selectedName}.`;
+  const n = s.selectedName;
+  if (s.local.length === 0 && s.missing.length === 0) {
+    const why = s.stateOnly.length ? ` (no county or city series exists for: ${list(s.stateOnly)})` : '';
+    return `Geography: Nebraska statewide. This tool has no ${n} data${why}, so the figures describe Nebraska, not ${n}.`;
   }
-  return `Geography: Nebraska statewide. This tool has no ${s.selectedName} data, so the figures describe Nebraska, not ${s.selectedName}.`;
+  const parts: string[] = [];
+  if (s.local.length) {
+    const all = s.missing.length === 0 && s.stateOnly.length === 0;
+    parts.push(`Geography: ${n} (local estimates)${all ? '' : ` for: ${list(s.local)}`}.`);
+  } else {
+    parts.push(`Geography: ${n}.`);
+  }
+  if (s.missing.length) parts.push(`Not published for ${n}: ${list(s.missing)} (the place has this series, but no published value for this group).`);
+  if (s.stateOnly.length) parts.push(`Nebraska statewide (no county or city series exists for these inputs): ${list(s.stateOnly)}.`);
+  if (s.local.length && s.localSource) parts.push(`Source of the ${n} figures: ${s.localSource}.`);
+  return parts.join(' ');
 }
 
 // ─── vintage labels, suppressed zeros, table cells (live re-test #4, R4-3 / R4-4 / R4-6 / R4-7) ──────────
@@ -219,6 +242,17 @@ export function isImplausibleZero(indicatorId: string, value: number | null | un
   return value === 0 && ZERO_IS_NOT_PUBLISHED.test(indicatorId);
 }
 
+/**
+ * Series the atlas does not print as figures. DEM004 (foreign-born rate) and DEM002 (population growth 2010-2020) are suppressed in
+ * indicator_registry.json ("Under review ... Suppressed (data_quality_review) until re-derived": DEM004 is about 0.50 for every group);
+ * DEM005 (linguistic isolation) was never value-checked. The Demographics needs statement (DM-5) says the per-group foreign-born and
+ * linguistic-isolation figures are not available, so no table may print them either (live re-test A7: "Foreign-Born Rate by Race 0.4").
+ */
+export const UNVERIFIED_INDICATOR_IDS: ReadonlySet<string> = new Set(['DEM002', 'DEM004', 'DEM005']);
+
+/** Series stored as a 0-1 proportion (DEM001, population share by race): a table shows them in percent. */
+export const PROPORTION_INDICATOR_IDS: ReadonlySet<string> = new Set(['DEM001']);
+
 /** What a missing value reads in a table cell (never "?"). */
 export const NOT_PUBLISHED_CELL = 'n/a';
 
@@ -226,5 +260,7 @@ export const NOT_PUBLISHED_CELL = 'n/a';
 export function tableCellText(indicatorId: string, value: number | null | undefined, unit: '$' | '%' | '' = ''): string {
   if (value == null || !Number.isFinite(value) || isImplausibleZero(indicatorId, value)) return NOT_PUBLISHED_CELL;
   if (unit === '$') return formatDollars(value);
+  // a count (a population, a number of firms) is a whole number: thousands separators, no decimal
+  if (Number.isInteger(value) && Math.abs(value) >= 1000) return formatNumber(value, 0);
   return formatNumber(value, 1);
 }

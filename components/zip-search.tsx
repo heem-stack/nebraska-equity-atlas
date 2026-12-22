@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { Mail, Landmark, Building2, type LucideIcon } from 'lucide-react';
 import { fetchData } from '@/lib/fetch-data';
+import { Icon } from '@/components/icon';
 
 interface GeoEntry {
   geography_id: string;
@@ -15,16 +17,31 @@ interface GeoEntry {
 function getDisplayLabel(entry: GeoEntry): string {
   switch (entry.geography_type) {
     case 'zcta':
-      return `\u{1F4EE} ZIP ${entry.geography_id}`;
+      return `ZIP ${entry.geography_id}`;
     case 'county':
-      return `\u{1F3DB}️ ${entry.name}`;
+      return entry.name;
     case 'city':
     case 'place': {
       const cityName = entry.city_name ?? entry.name.replace(/,.*$/, '');
-      return `\u{1F3D9}️ ${cityName}, NE`;
+      return `${cityName}, NE`;
     }
     default:
       return entry.name;
+  }
+}
+
+/** Official lucide icon for a suggestion row (decorative: the label already names the geography). */
+function getDisplayIcon(entry: GeoEntry): LucideIcon | null {
+  switch (entry.geography_type) {
+    case 'zcta':
+      return Mail;
+    case 'county':
+      return Landmark;
+    case 'city':
+    case 'place':
+      return Building2;
+    default:
+      return null;
   }
 }
 
@@ -256,6 +273,10 @@ export default function ZipSearch() {
                   userSelect: 'none',
                 }}
               >
+                {(() => {
+                  const RowIcon = getDisplayIcon(entry);
+                  return RowIcon ? <><Icon icon={RowIcon} />{' '}</> : null;
+                })()}
                 {getDisplayLabel(entry)}
               </li>
             ))}

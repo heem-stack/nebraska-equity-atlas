@@ -21,9 +21,9 @@ export default function SeoIntro({ heading, children, links, linksLabel, id }: S
   return (
     <section id={id} className="container" aria-label={heading} style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
       <h2 style={{ marginBottom: '0.75rem' }}>{heading}</h2>
-      <div style={{ color: '#3d4551', fontSize: '0.95rem', lineHeight: 1.6, maxWidth: '60rem' }}>{children}</div>
+      <div className="seo-intro__body" style={{ color: '#3d4551', fontSize: '0.95rem', lineHeight: 1.6, maxWidth: '60rem' }}>{children}</div>
       {links && links.length > 0 && (
-        <nav aria-label={linksLabel ?? `${heading} links`} style={{ marginTop: '1rem' }}>
+        <nav className="seo-intro__links" aria-label={linksLabel ?? `${heading} links`} style={{ marginTop: '1rem' }}>
           <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem', listStyle: 'none', padding: 0, margin: 0 }}>
             {links.map((l) => (
               <li key={l.href}>

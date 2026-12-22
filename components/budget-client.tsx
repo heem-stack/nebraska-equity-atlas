@@ -5,6 +5,8 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   LineChart, Line, ResponsiveContainer, Legend, Cell, ReferenceLine,
 } from 'recharts';
+import { ChevronDown, ChevronUp, TriangleAlert } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import MapLegend, { type MapLegendStop } from '@/components/map-legend';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { getRaceLabel } from '@/lib/canonical/race';
@@ -1228,7 +1230,7 @@ export default function BudgetClient() {
           <span style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Domains ({selectedDomains.length}/{DOMAINS.length})</span>
           <button onClick={() => setDomainOpen(o => !o)} aria-expanded={domainOpen} aria-label={`Filter domains, ${selectedDomains.length} of ${DOMAINS.length} selected`}
             style={{ padding: '4px 10px', border: '1px solid #d1d5db', borderRadius: 6, background: '#fff', cursor: 'pointer', fontSize: 13 }}>
-            {domainOpen ? 'Close ▲' : 'Filter ▼'}
+            {domainOpen ? <>Close <Icon icon={ChevronUp} /></> : <>Filter <Icon icon={ChevronDown} /></>}
           </button>
           {domainOpen && (
             <div style={{ position: 'absolute', top: '100%', left: 0, zIndex: 50, background: '#fff', border: '1px solid #d1d5db', borderRadius: 8, padding: '0.5rem', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', minWidth: 210 }}>
@@ -1614,7 +1616,7 @@ export default function BudgetClient() {
 
           {/* B-4: Prominent equity estimates disclaimer */}
           <div role="note" style={{ background: '#fff8e1', border: '1px solid #f59e0b', borderRadius: 8, padding: '0.875rem 1.1rem', marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-            <span style={{ fontSize: '1.1rem', flexShrink: 0, marginTop: 1 }}>⚠️</span>
+            <span style={{ fontSize: '1.1rem', flexShrink: 0, marginTop: 1, color: '#92400e' }}><Icon icon={TriangleAlert} size="1.1rem" label="Warning" /></span>
             <div>
               <strong style={{ color: '#92400e', fontSize: '0.875rem' }}>About equity estimates:</strong>
               <span style={{ fontSize: '0.85rem', color: '#78350f', marginLeft: '0.4rem' }}>

@@ -12,6 +12,8 @@ import {
 } from '@/lib/cna-display';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
+import { Check, Circle, Compass, Download, Printer, Sparkles, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import RaceBasisNote from '@/components/race-basis-note';
 import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
 import { canonicalDomain, domainLabel, indicatorCount, raceBasisCaption } from '@/lib/data-guards';
@@ -132,7 +134,7 @@ type StepKey = 'setup' | 'prioritize' | 'pearl' | 'logic' | 'export';
 
 // Each criterion is boolean|null: null means "not yet answered," distinct from an
 // explicit "No" — previously getPEARL() defaulted every unscreened priority to all-true,
-// which pearlPasses() read as a genuine "✓ PROCEED" determination indistinguishable from
+// which pearlPasses() read as a genuine "PROCEED" determination indistinguishable from
 // one a user actually screened. See pearlStatus() below.
 interface PEARLRow {
   P: boolean | null;
@@ -1049,7 +1051,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           const bannerBg = status === 'proceed' ? '#E8F5E9' : status === 'review' ? '#FEF0EB' : '#F0F0F0';
           const badgeColor = status === 'proceed' ? '#1B6B2B' : status === 'review' ? '#D54309' : '#71767A';
           const badgeBg = status === 'proceed' ? '#C8E6C9' : status === 'review' ? '#FFD6C9' : '#E0E0E0';
-          const badgeText = status === 'proceed' ? '✓ PROCEED' : status === 'review' ? '⚠ REVIEW' : '○ NOT YET SCREENED';
+          const badgeText = status === 'proceed' ? 'PROCEED' : status === 'review' ? 'REVIEW' : 'NOT YET SCREENED';
+          const badgeIcon: LucideIcon = status === 'proceed' ? Check : status === 'review' ? TriangleAlert : Circle;
           return (
             <div
               key={ind.id}
@@ -1082,7 +1085,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     background: badgeBg,
                   }}
                 >
-                  {badgeText}
+                  <Icon icon={badgeIcon} /> {badgeText}
                 </span>
               </div>
               <div style={{ padding: '12px 16px' }}>
@@ -1178,11 +1181,11 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             style={{ ...btnSecondary, padding: '3px 10px', fontSize: '12px' }}
             onClick={autoFillLogic}
           >
-            ✦ Auto-fill from data
+            <Icon icon={Sparkles} /> Auto-fill from data
           </button>
         </p>
         <p style={{ margin: '0 0 16px', fontSize: '12px', color: '#D54309', fontWeight: 600 }}>
-          ⚠ Auto-filled text is a drafting aid, not a verified finding. Review every claim —
+          <Icon icon={TriangleAlert} /> Auto-filled text is a drafting aid, not a verified finding. Review every claim —
           especially disparity language and rate figures — against your own sources before
           submitting this assessment.
         </p>
@@ -1207,7 +1210,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             lineHeight: 1.5,
           }}
         >
-          <span aria-hidden="true" style={{ fontWeight: 700 }}>🧭</span>
+          <Icon icon={Compass} size={16} style={{ marginTop: 1 }} />
           <span>
             <strong>This reads as a strategy document</strong> — a phased, causal plan from
             inputs to long-term outcomes. Pairs best with a multi-year, milestone-based grant or
@@ -1361,7 +1364,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                         color: status === 'proceed' ? '#1B6B2B' : status === 'review' ? '#D54309' : '#71767A',
                       }}
                     >
-                      {status === 'proceed' ? '✓ PROCEED' : status === 'review' ? '⚠ REVIEW' : '○ NOT SCREENED'}
+                      <Icon icon={status === 'proceed' ? Check : status === 'review' ? TriangleAlert : Circle} />{' '}
+                      {status === 'proceed' ? 'PROCEED' : status === 'review' ? 'REVIEW' : 'NOT SCREENED'}
                     </span>
                   </div>
                 );
@@ -1402,13 +1406,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button style={{ ...btnPrimary, fontSize: '15px', padding: '12px 28px' }} onClick={exportReport}>
-            ⬇ Download CNA Report (.txt)
+            <Icon icon={Download} /> Download CNA Report (.txt)
           </button>
           <button
             style={{ ...btnPrimary, fontSize: '15px', padding: '12px 28px', background: '#1B6B2B' }}
             onClick={exportDocx}
           >
-            ⬇ Download Word Doc (.docx)
+            <Icon icon={Download} /> Download Word Doc (.docx)
           </button>
           <button style={btnSecondary} onClick={() => setStep('logic')}>
             ← Back to Logic Model
@@ -1419,7 +1423,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
               if (window.print) window.print();
             }}
           >
-            🖨 Print
+            <Icon icon={Printer} /> Print
           </button>
         </div>
 
@@ -1492,7 +1496,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                 flexShrink: 0,
               }}
             >
-              {done && !active ? '✓ ' : ''}{s.short}
+              {done && !active ? <><Icon icon={Check} />{' '}</> : null}{s.short}
             </button>
           );
         })}

@@ -7,6 +7,8 @@ import { fetchData } from '@/lib/fetch-data';
 import { decodeShard, type GeoShard } from '@/lib/geo-shard';
 import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, isSuppressedRow, publishedValue } from '@/lib/data-guards';
 import { GlossaryTerm } from '@/components/glossary-term';
+import { BarChart3, Database, Hourglass, Map as MapIcon, MapPin, Scale, Target } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { WRAP_LABEL_STYLE, fullLabel, groupIndicatorVariants, splitVintage } from '@/lib/indicator-display';
 
 type RawRow = {
@@ -1500,7 +1502,7 @@ export default function DownloadsClient() {
   }
 
   return (
-    <div className="container" style={{ padding: 'var(--space-8) var(--space-4)' }}>
+    <div className="container dl-root" style={{ padding: 'var(--space-8) var(--space-4)' }}>
       {/* Summary tiles */}
       <div className="stat-tiles">
         <div className="stat-tile">
@@ -1719,7 +1721,7 @@ export default function DownloadsClient() {
           style={{ opacity: (exporting || selectedRaces.length === 0) ? 0.6 : 1 }}
         >
           {exporting
-            ? '⏳ Preparing download…'
+            ? <><Icon icon={Hourglass} /> Preparing download…</>
             : selectedRaces.length === 0
             ? 'Select at least one race group'
             : (() => {
@@ -1887,7 +1889,7 @@ export default function DownloadsClient() {
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.25rem' }}>🦆</span>
+            <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={Database} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
               <strong>iter.duckdb</strong> — Full analytical database snapshot
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>
@@ -1909,7 +1911,7 @@ export default function DownloadsClient() {
             )}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.25rem' }}>📊</span>
+            <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={BarChart3} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
               <strong>canonical_extended_allrace.json</strong> — All-race statewide canonical indicators
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Multi-race statewide values (Black, White, Hispanic, Asian, AIAN) · Best for disparity analysis</div>
@@ -1917,7 +1919,7 @@ export default function DownloadsClient() {
             <a href="/data/canonical_extended_allrace.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.25rem' }}>🗺️</span>
+            <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapIcon} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
               <strong>geo_indicators_zcta_comprehensive.json</strong> — ZCTA ZIP-level equity indicators
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · 592 Nebraska ZCTAs · Equity gap scores + key indicators</div>
@@ -1925,7 +1927,7 @@ export default function DownloadsClient() {
             <a href="/data/geo_indicators_zcta_comprehensive.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.25rem' }}>⚖️</span>
+            <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={Scale} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
               <strong>legislation_bills_v2.json</strong> — Nebraska equity-related legislation bills
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · State + federal bills · Bill status, sponsors, and equity tags</div>
@@ -1933,7 +1935,7 @@ export default function DownloadsClient() {
             <a href="/data/legislation_bills_v2.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.25rem' }}>🎯</span>
+            <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={Target} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
               <strong>hp2030_benchmarks.json</strong> — Healthy People 2030 benchmark targets
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Federal HP2030 targets for Nebraska health indicators</div>
@@ -1941,7 +1943,7 @@ export default function DownloadsClient() {
             <a href="/data/hp2030_benchmarks.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.25rem' }}>📍</span>
+            <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapPin} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
               <strong>equity_gap_by_zcta.json</strong> — Composite equity gap scores by ZIP code
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Racial equity gap composite per ZCTA · Best for grant/policy mapping</div>

@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import React from 'react';
+import { BarChart3, BookOpen, Check, CircleCheck, ClipboardList, Compass, Download, PenLine, Printer, ScrollText, Tag, Target, X, Zap, type LucideIcon } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import type { IndicatorRow } from '@/lib/types';
 import type { GeoCrosswalkEntry } from '@/lib/data';
 import { buildNeedsStatementDoc } from '@/lib/grant-builder-docx';
@@ -552,21 +554,21 @@ const LEGISLATIVE_CONTEXT: Record<ProgramKey, string> = {
 // templates, so a {strengthAdjective} placeholder is never reached with
 // nothing behind it.
 const PROGRAM_NARRATIVE_TEMPLATES: Record<ProgramKey, string> = {
-  hud: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. As documented in the Nebraska Equity Atlas, {serviceArea} faces {strengthAdjective} housing inequities — the LMI percentage of {lmiPct} demonstrates concentrated low-to-moderate income households requiring HUD CDBG/HOME investment. {primaryRace} residents in this service area face a {strengthAdjective} housing cost burden and homeownership gap compared to the Nebraska state average. {orgName} is uniquely positioned to deploy CDBG/HOME funds to address these documented disparities through targeted housing stabilization and community development programs.`,
-  cdc: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Health equity data from the Nebraska Equity Atlas documents a {strengthAdjective} disparity facing {primaryRace} Nebraskans — {strengthAdjective} uninsured rates, infant mortality gaps, and chronic disease disparities compared to statewide averages. {orgName} is positioned to deploy CDC/HRSA Health Equity funding to address these documented gaps through community health interventions, care navigation, and social determinants of health programs for {targetPopulation} in {serviceArea}.`,
-  doj: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska Equity Atlas data documents a {strengthAdjective} criminal justice disparity for {primaryRace} Nebraskans — {strengthAdjective} incarceration rates and arrest disparities compared to the state average compound these outcomes. {orgName} is positioned to deploy DOJ/BJA grant funding to address these disparities through {currentPrograms}, directly serving {targetPopulation} in {serviceArea}.`,
-  doe: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Education equity data from the Nebraska Equity Atlas documents a {strengthAdjective} graduation rate and academic achievement gap affecting {primaryRace} students. Title I and Title II funding provides critical support to close these gaps. {orgName}'s programs — {currentPrograms} — directly address the documented educational disparities facing {targetPopulation} in {serviceArea}.`,
-  dol: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska workforce data from the Nebraska Equity Atlas documents a {strengthAdjective} unemployment and wage disparity for {primaryRace} workers compared to the state average. WIOA funding provides a critical mechanism to address these disparities. {orgName}'s workforce programs — {currentPrograms} — are designed to serve {targetPopulation} and address documented employment and wage gaps in {serviceArea}.`,
+  hud: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. The Nebraska Equity Atlas shows a {strengthAdjective} equity gap for {primaryRace} residents of {serviceArea} (key figure below). The LMI percentage entered by the applicant is {lmiPct}. {orgName} is positioned to deploy CDBG/HOME funds to address these documented disparities through targeted housing stabilization and community development programs.`,
+  cdc: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Health equity data from the Nebraska Equity Atlas documents a {strengthAdjective} disparity facing {primaryRace} Nebraskans (key figure below). {orgName} is positioned to deploy CDC/HRSA Health Equity funding to address these documented gaps through community health interventions, care navigation, and social determinants of health programs for {targetPopulation} in {serviceArea}.`,
+  doj: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska Equity Atlas data documents a {strengthAdjective} disparity for {primaryRace} Nebraskans (key figure below). {orgName} is positioned to deploy DOJ/BJA grant funding to address these disparities through {currentPrograms}, directly serving {targetPopulation} in {serviceArea}.`,
+  doe: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Education equity data from the Nebraska Equity Atlas documents a {strengthAdjective} equity gap affecting {primaryRace} students (key figure below). Title I and Title II funding can support work to close these gaps. {orgName}'s programs — {currentPrograms} — directly address the documented educational disparities facing {targetPopulation} in {serviceArea}.`,
+  dol: `{orgName} is a community-based organization with a mission to {orgMission}. We serve {targetPopulation} across {serviceArea}. Our current programs include {currentPrograms}. Nebraska workforce data from the Nebraska Equity Atlas documents a {strengthAdjective} workforce disparity for {primaryRace} workers (key figure below). WIOA funding can support work to address these disparities. {orgName}'s workforce programs — {currentPrograms} — are designed to serve {targetPopulation} and address the gap shown in {serviceArea}.`,
 };
 
 // ============= GB-15: Program-type narrative templates =======================
 
 const PROGRAM_TYPE_TEMPLATES: Record<string, string> = {
   'HUD CDBG': `NARRATIVE PART A — COMMUNITY NEED & LMI DOCUMENTATION
-{orgName} serves {serviceArea}, where {lmiPct} of residents qualify as low-to-moderate income per HUD CHAS data. This LMI concentration meets CDBG National Objective requirements. The Nebraska Equity Atlas documents a {strengthAdjective} disparity. {homeownershipClause} Mission: {orgMission}.
+{orgName} serves {serviceArea}, where {lmiPct} of residents qualify as low-to-moderate income per HUD CHAS data. Whether this meets the CDBG LMI National Objective must be confirmed against HUD's current LMI data. The Nebraska Equity Atlas documents a {strengthAdjective} disparity. {homeownershipClause} Mission: {orgMission}.
 
 NARRATIVE PART B — COMMUNITY DEVELOPMENT NEED
-Target population: {targetPopulation}. Key documented needs include affordable housing, neighborhood revitalization, and public services for LMI households in {serviceArea}.
+Target population: {targetPopulation}. Community development needs in {serviceArea}: [list the housing, neighborhood revitalization and public service needs the applicant has documented; the Atlas holds no measure of them].
 
 NARRATIVE PART C — PROJECT DESCRIPTION & SCOPE
 {orgName} proposes to deploy CDBG funds through the following activities: {currentPrograms}. These activities directly benefit LMI persons and households in {serviceArea}, consistent with CDBG National Objectives and the HUD Consolidated Plan.
@@ -575,19 +577,19 @@ NARRATIVE PART D — IMPACT METRICS
 Projected outputs: number of LMI households served, housing units improved or created, public facilities upgraded. Performance tracked using HUD required reporting metrics aligned with CDBG consolidated plan goals.`,
 
   'DOL WIOA': `NARRATIVE PART A — WORKFORCE NEED DOCUMENTATION
-Nebraska Equity Atlas data documents {primaryRace} unemployment at a {strengthAdjective} rate compared to the Nebraska state average, with a documented annual wage gap. In {serviceArea}, {targetPopulation} face {strengthAdjective} barriers to employment and career advancement that WIOA funds are designed to address. LMI context: {lmiPct}.
+Nebraska Equity Atlas data documents a {strengthAdjective} equity gap for {primaryRace} workers (key figure below). WIOA funds are designed to address gaps of this kind for {targetPopulation} in {serviceArea}. LMI context: {lmiPct}.
 
 NARRATIVE PART B — TRAINING & SERVICES PLAN
 {orgName} (mission: {orgMission}) will deploy WIOA funds to provide career readiness training, occupational skills training, supportive services, and job placement assistance for {targetPopulation}. Current programs: {currentPrograms}.
 
 NARRATIVE PART C — EMPLOYER PARTNERSHIPS
-{orgName} has established relationships with regional employers to place program graduates. Sector focus includes healthcare, construction, technology, and manufacturing — industries with documented workforce demand in {serviceArea}.
+[Describe the employer partnerships of {orgName} and the sectors it will place graduates in; the Atlas holds no employer-demand data for {serviceArea}.]
 
 NARRATIVE PART D — PERFORMANCE TARGETS
 Outcomes aligned with WIOA common performance measures: entered employment rate, employment retention (2nd quarter), median earnings, credential attainment, and measurable skills gains for {targetPopulation}.`,
 
   'USDA RCDI': `NARRATIVE PART A — RURAL CAPACITY NEED
-{serviceArea} faces capacity gaps limiting economic and community development. The Nebraska Equity Atlas documents {strengthAdjective} inequities in income, employment, and housing disproportionately affecting {primaryRace} residents and {targetPopulation}. LMI context: {lmiPct}.
+Capacity needs in {serviceArea}: [describe the capacity gaps the applicant has documented; the Atlas holds no capacity measure]. The Nebraska Equity Atlas documents a {strengthAdjective} equity gap for {primaryRace} residents and {targetPopulation} (key figure below). LMI context: {lmiPct}.
 
 NARRATIVE PART B — ORGANIZATIONAL CAPACITY
 {orgName} (mission: {orgMission}) is positioned to serve as a technical assistance intermediary for community-based organizations and local governments in {serviceArea}. Current programs: {currentPrograms}.
@@ -599,7 +601,7 @@ NARRATIVE PART D — SUSTAINABILITY
 Capacity-building activities will strengthen grantees' long-term ability to access federal and private funding, building a sustainable rural development ecosystem in {serviceArea}.`,
 
   'ARP': `NARRATIVE PART A — COVID-19 IMPACT DOCUMENTATION
-The American Rescue Plan targets communities disproportionately impacted by COVID-19. Nebraska Equity Atlas data documents that {primaryRace} residents and {targetPopulation} in {serviceArea} experienced {strengthAdjective} pandemic impacts including job loss, housing instability, and health disparities. LMI context: {lmiPct}.
+The American Rescue Plan targets communities disproportionately impacted by COVID-19. Nebraska Equity Atlas data documents a {strengthAdjective} equity gap for {primaryRace} residents and {targetPopulation} in {serviceArea} (key figure below); the Atlas holds no COVID-19-specific measure, so pandemic impact must be documented from other sources. LMI context: {lmiPct}.
 
 NARRATIVE PART B — RECOVERY METRICS & EQUITY FOCUS
 {orgName} (mission: {orgMission}) will deploy ARP funds to address documented recovery gaps through: {currentPrograms}. Focus: economic recovery for {primaryRace} and low-income households in {serviceArea}.
@@ -611,16 +613,16 @@ NARRATIVE PART D — REPORTING & ACCOUNTABILITY
 Performance tracked using Treasury ARP reporting requirements: households assisted, jobs created or retained, amounts obligated by expenditure category, and equity outcomes disaggregated by race and income.`,
 
   'Title I': `NARRATIVE PART A — STUDENT DEMOGRAPHICS & ACHIEVEMENT GAP
-Nebraska Equity Atlas education data documents a {strengthAdjective} graduation rate gap and academic achievement disparities for {primaryRace} students compared to the Nebraska state average. In {serviceArea}, {targetPopulation} include Title I-eligible students facing documented barriers to educational equity. LMI context: {lmiPct}.
+Nebraska Equity Atlas education data documents a {strengthAdjective} education equity gap for {primaryRace} students (key figure below). In {serviceArea}, {targetPopulation} may include Title I-eligible students; eligibility is confirmed from school data, not the Atlas. LMI context: {lmiPct}.
 
 NARRATIVE PART B — EVIDENCE-BASED PROGRAM INTERVENTIONS
-{orgName} (mission: {orgMission}) will implement Title I-funded evidence-based interventions: {currentPrograms}. These programs target the documented achievement gap using strategies with proven efficacy for high-need student populations.
+{orgName} (mission: {orgMission}) will implement Title I-funded evidence-based interventions: {currentPrograms}. These programs target the gap shown above; cite the evidence base for each strategy.
 
 NARRATIVE PART C — SCHOOL IMPROVEMENT STRATEGY
 Activities include extended learning time, early literacy intervention, family engagement, educator professional development, and wraparound student support services for {targetPopulation} in {serviceArea}.
 
 NARRATIVE PART D — PERFORMANCE TARGETS
-Goals aligned with ESSA accountability requirements: proficiency rates in reading and mathematics, chronic absenteeism reduction, graduation rate improvement, and growth scores for historically underserved student subgroups including {primaryRace} students.`,
+Goals aligned with ESSA accountability requirements: proficiency rates in reading and mathematics, chronic absenteeism reduction, graduation rate improvement, and growth scores for student subgroups including {primaryRace} students.`,
 };
 
 // The subject area each program type's narrative template makes claims about (housing cost burden for CDBG, graduation for Title I, ...).
@@ -2038,7 +2040,7 @@ export default function GrantBuilderClient({
   }, []);
 
   const NARRATIVE_VERIFY_NOTICE =
-    '⚠ Auto-generated from Nebraska Equity Atlas data. Every statistical claim and the rate ratio cited above must be independently verified against source data before this language is submitted in any funding application.';
+    'Auto-generated from Nebraska Equity Atlas data. Every statistical claim and the rate ratio cited above must be independently verified against source data before this language is submitted in any funding application.';
 
   function generateNarrative(): string {
     const effectiveServiceArea =
@@ -2106,7 +2108,7 @@ export default function GrantBuilderClient({
         .replace(/\{currentPrograms\}/g, currentPrograms || '[Current Programs]')
         .replace(
           /\{lmiPct\}/g,
-          lmiPct != null ? `${lmiPct.toFixed(1)}% (HUD CHAS, as entered by the applicant)` : '(LMI data unavailable)',
+          lmiPct != null ? `${lmiPct.toFixed(1)}% (HUD CHAS, as entered by the applicant)` : '[Enter the LMI percentage from HUD CHAS]',
         )
         .replace(/\{povertyRatio\}/g, povertyRatio ?? '(insufficient data)')
         .replace(/\{primaryRace\}/g, primaryRaceLabel)
@@ -2673,6 +2675,7 @@ export default function GrantBuilderClient({
 
   return (
     <div
+      className="gb-root"
       style={{
         fontFamily: "'Public Sans', system-ui, sans-serif",
         padding: '1.5rem',
@@ -2713,6 +2716,20 @@ export default function GrantBuilderClient({
         .gb-two-col { flex-direction: column !important; }
         .gb-left-panel { width: 100% !important; }
         .gb-ref-table th, .gb-ref-table td { padding: 6px 4px !important; }
+      }
+      /* R9 F3: on a phone every control is at least 44 px tall with a 44 px hit area (live gate: 46 of 64 controls were 18-39 px). Inline styles
+         set the sizes, hence !important; nothing outside this phone breakpoint changes. A checkbox keeps its 24 px box inside a label that is
+         44 px tall and full width, so the whole row is the hit area. */
+      @media (max-width: 640px) {
+        .gb-root select,
+        .gb-root textarea,
+        .gb-root input:not([type=checkbox]):not([type=radio]),
+        .gb-root button,
+        .gb-root summary { min-height: 44px !important; box-sizing: border-box !important; }
+        .gb-root button { min-width: 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+        .gb-root summary { display: flex !important; align-items: center !important; }
+        .gb-root label.gb-check { display: flex !important; align-items: center !important; min-height: 44px !important; width: 100% !important; box-sizing: border-box !important; }
+        .gb-root input[type=checkbox] { width: 24px !important; height: 24px !important; margin: 0 !important; flex-shrink: 0 !important; }
       }`}</style>
 
       {/* Two-column layout */}
@@ -3005,6 +3022,7 @@ export default function GrantBuilderClient({
                   <label
                     key={domain}
                     htmlFor={`gb-domain-${domain}`}
+                    className="gb-check"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -3064,6 +3082,7 @@ export default function GrantBuilderClient({
                   <label
                     key={race}
                     htmlFor={`gb-race-${RACE_GROUP_KEY_MAP[race]}`}
+                    className="gb-check"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -3288,6 +3307,7 @@ export default function GrantBuilderClient({
                 <label
                   key={fmt}
                   htmlFor={`gb-export-${fmt}`}
+                  className="gb-check"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -3336,7 +3356,7 @@ export default function GrantBuilderClient({
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '32px', marginBottom: '12px' }}>📋</div>
+              <div style={{ fontSize: '32px', marginBottom: '12px', color: '#71767A' }}><Icon icon={ClipboardList} size={32} strokeWidth={1.75} /></div>
               <div
                 style={{
                   fontSize: '16px',
@@ -3406,7 +3426,7 @@ export default function GrantBuilderClient({
               {/* Sections */}
               <div style={{ padding: '16px' }}>
                 {/* Section A */}
-                <SectionBlock title="A — Service Area Demographics" icon="📊">
+                <SectionBlock title="A — Service Area Demographics" icon={BarChart3}>
                   <SectionAContent
                     zip={resolvedZip}
                     stats={resolvedZip ? zctaStats[resolvedZip] : undefined}
@@ -3418,12 +3438,12 @@ export default function GrantBuilderClient({
                 </SectionBlock>
 
                 {/* Section B */}
-                <SectionBlock title="B — QCT Eligibility" icon="🏷️">
+                <SectionBlock title="B — QCT Eligibility" icon={Tag}>
                   <SectionBContent zip={resolvedZip} qctEligible={qctEligible} />
                 </SectionBlock>
 
                 {/* Section C */}
-                <SectionBlock title="C — Top Equity Gaps" icon="⚡">
+                <SectionBlock title="C — Top Equity Gaps" icon={Zap}>
                   <SectionCContent
                     gaps={topGaps}
                     progLabel={prog?.label ?? ''}
@@ -3435,7 +3455,7 @@ export default function GrantBuilderClient({
                 </SectionBlock>
 
                 {/* Section D */}
-                <SectionBlock title="D — Legislative Context" icon="📜">
+                <SectionBlock title="D — Legislative Context" icon={ScrollText}>
                   <p
                     style={{
                       fontSize: '13px',
@@ -3449,7 +3469,7 @@ export default function GrantBuilderClient({
                 </SectionBlock>
 
                 {/* Section E — Equity Narrative (GB-14 fix) */}
-                <SectionBlock title="E — Equity Narrative" icon="✍️">
+                <SectionBlock title="E — Equity Narrative" icon={PenLine}>
                   {orgName || orgMission || targetPopulation || currentPrograms ? (
                     <>
                       {/* 2026-12-18 (urban-planning-informed feature): a needs narrative is
@@ -3472,7 +3492,7 @@ export default function GrantBuilderClient({
                           lineHeight: 1.5,
                         }}
                       >
-                        <span aria-hidden="true" style={{ fontWeight: 700 }}>🧭</span>
+                        <Icon icon={Compass} size={16} style={{ marginTop: 1 }} />
                         <span>
                           <strong>This reads as a vision document</strong> — persuasive framing of
                           the need and your fit to address it. Pairs best with a funder weighing
@@ -3502,7 +3522,7 @@ export default function GrantBuilderClient({
 
                 {/* Section F — HP2030 Benchmarks (GW-01) */}
                 {hp2030Matches.length > 0 && (
-                  <SectionBlock title="F — Healthy People 2030 Benchmarks" icon="🎯">
+                  <SectionBlock title="F — Healthy People 2030 Benchmarks" icon={Target}>
                     <div>
                       {zctaEquityScore !== null && (
                         <div style={{ marginBottom: '8px', fontSize: '12px', color: '#71767A' }}>
@@ -3600,7 +3620,7 @@ export default function GrantBuilderClient({
                         fontFamily: 'inherit',
                       }}
                     >
-                      {exporting ? 'Exporting…' : '⬇ Download Word (.docx)'}
+                      {exporting ? 'Exporting…' : <><Icon icon={Download} /> Download Word (.docx)</>}
                     </button>
                   )}
                   {exportFormats.xlsx && (
@@ -3620,7 +3640,7 @@ export default function GrantBuilderClient({
                         fontFamily: 'inherit',
                       }}
                     >
-                      ⬇ Download Excel (.xlsx)
+                      <Icon icon={Download} /> Download Excel (.xlsx)
                     </button>
                   )}
                   {exportFormats.pdf && (
@@ -3638,7 +3658,7 @@ export default function GrantBuilderClient({
                         fontFamily: 'inherit',
                       }}
                     >
-                      🖨 Print / Save as PDF
+                      <Icon icon={Printer} /> Print / Save as PDF
                     </button>
                   )}
                   {exportFormats.geojson && (
@@ -3657,7 +3677,7 @@ export default function GrantBuilderClient({
                         fontFamily: 'inherit',
                       }}
                     >
-                      {exportingGeojson ? 'Exporting…' : '⬇ Export GeoJSON'}
+                      {exportingGeojson ? 'Exporting…' : <><Icon icon={Download} /> Export GeoJSON</>}
                     </button>
                   )}
                 </div>
@@ -3771,11 +3791,11 @@ export default function GrantBuilderClient({
 
 function SectionBlock({
   title,
-  icon,
+  icon: SectionIcon,
   children,
 }: {
   title: string;
-  icon: string;
+  icon: LucideIcon;
   children: React.ReactNode;
 }) {
   return (
@@ -3795,7 +3815,7 @@ function SectionBlock({
         }}
       >
         <span style={{ fontSize: '12px', fontWeight: 700, color: '#3D4551' }}>
-          {icon} {title}
+          <Icon icon={SectionIcon} /> {title}
         </span>
       </div>
       <div style={{ padding: '12px' }}>{children}</div>
@@ -3872,7 +3892,7 @@ function GrantClauseGlossary() {
           userSelect: 'none',
         }}
       >
-        📖 What does that clause mean?
+        <Icon icon={BookOpen} /> What does that clause mean?
       </summary>
       <div style={{ padding: '12px' }}>
         <p style={{ margin: '0 0 10px', fontSize: '11px', color: '#71767A', lineHeight: 1.5 }}>
@@ -3975,7 +3995,7 @@ function GrantReadinessChecklist() {
           alignItems: 'center',
         }}
       >
-        <span>✅ Grant-readiness checklist</span>
+        <span><Icon icon={CircleCheck} /> Grant-readiness checklist</span>
         <span style={{ fontWeight: 400, color: '#71767A' }}>
           {doneCount}/{READINESS_ITEMS.length}
         </span>
@@ -3991,6 +4011,7 @@ function GrantReadinessChecklist() {
             <label
               key={item.id}
               htmlFor={`gb-ready-${item.id}`}
+              className="gb-check"
               style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', cursor: 'pointer' }}
             >
               <input
@@ -4148,7 +4169,7 @@ function SectionBContent({
             marginBottom: 8,
           }}
         >
-          ✓ ELIGIBLE — Qualified Census Tract
+          <Icon icon={Check} /> ELIGIBLE — Qualified Census Tract
         </div>
         <div style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
           ZIP {zip} is a Qualified Census Tract (<GlossaryTerm glossaryKey="qct">QCT</GlossaryTerm>). This designation provides a 30%{' '}
@@ -4174,7 +4195,7 @@ function SectionBContent({
             marginBottom: 8,
           }}
         >
-          ✗ NOT ELIGIBLE — Not a QCT
+          <Icon icon={X} /> NOT ELIGIBLE — Not a QCT
         </div>
         <div style={{ fontSize: '13px', color: '#3D4551', margin: 0 }}>
           ZIP {zip} is not currently a Qualified Census Tract.{' '}

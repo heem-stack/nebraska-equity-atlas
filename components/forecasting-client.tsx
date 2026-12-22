@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { Check, ExternalLink } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { trendYearRange, formatYearRange } from '@/app/analyze/forecasting/year-range';
 
@@ -304,7 +306,7 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
                         <span style={{ fontSize: 11, color: '#71767a' }}>{bench.objective_id}</span>
                         {metTarget && (
                           <span style={{ fontSize: 11, fontWeight: 700, color: '#1b5e20', background: '#e6f4ea', padding: '2px 8px', borderRadius: 4 }}>
-                            ✓ Target Met
+                            <Icon icon={Check} /> Target Met
                           </span>
                         )}
                       </div>
@@ -352,7 +354,7 @@ export default function ForecastingClient({ trendsData, hp2030Data }: Props) {
                       rel="noopener noreferrer"
                       style={{ fontSize: 11, color: '#005ea2', textDecoration: 'underline' }}
                     >
-                      Source ↗
+                      Source <Icon icon={ExternalLink} />
                     </a>
                   </div>
                 </div>

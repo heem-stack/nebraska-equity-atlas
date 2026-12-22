@@ -9,7 +9,8 @@ import {
   Fragment,
   type CSSProperties,
 } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, ArrowLeftRight, ArrowUpDown, ChevronDown, ChevronUp, FileText, Printer } from 'lucide-react';
+import { Icon } from '@/components/icon';
 // Static import, not next/dynamic(..., { ssr: false }): the dynamic() wrapper itself (not
 // anything inside results-choropleth-map.tsx -- confirmed by testing the maplibre-gl import
 // alone, which didn't fix it) is what produced an unresolvable webpack async-chunk reference
@@ -52,7 +53,7 @@ import { WRAP_LABEL_STYLE } from '@/lib/indicator-display';
 import { ADDITIONAL_DATA_FILES } from '@/lib/data-registry';
 import { FOLDED_COPY_IDS } from '@/lib/fold-copies.generated';
 import { loadIndicatorRegistry, type Registry, type IndicatorMeta } from '@/lib/indicator-registry';
-import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, unpublishedSummary, type SuppressionCategory } from '@/lib/results-format';
+import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, unpublishedSummary, smallPopulationNote, type SuppressionCategory } from '@/lib/results-format';
 import { RACE_BASIS_CAPTION, type RaceBasis } from '@/lib/indicator-registry';
 import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, indicatorsWithData } from '@/lib/data-guards';
 import { knownMeasureLabel } from '@/lib/measure-labels';
@@ -2429,7 +2430,7 @@ function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {
         fontSize: '0.75rem',
       }}
     >
-      {active ? (dir === 'asc' ? '▲' : '▼') : '⇅'}
+      <Icon icon={active ? (dir === 'asc' ? ChevronUp : ChevronDown) : ArrowUpDown} size="0.85em" />
     </span>
   );
 }
@@ -2931,7 +2932,7 @@ function ResultsTable({
                     title="Two data sources report different values for this indicator; choose which one to display."
                   >
                     <span style={{ fontSize: '0.75rem', color: '#B50909', marginRight: '0.25rem' }}>
-                      ⇄ Source:
+                      <Icon icon={ArrowLeftRight} /> Source:
                     </span>
                     <select
                       value={row.activeSource ?? row.altSources[0]}
@@ -3734,7 +3735,7 @@ function EquityBrief({ collapsedMetrics }: { collapsedMetrics: EquityBriefGroup[
             className="nea-equity-brief-no-print"
             style={{ padding: '0.375rem 0.875rem', borderRadius: '4px', border: '1px solid #005EA2', backgroundColor: '#005EA2', color: '#FFFFFF', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer' }}
           >
-            🖨️ Print / Save as PDF
+            <Icon icon={Printer} /> Print / Save as PDF
           </button>
         </div>
 
@@ -3988,7 +3989,7 @@ function DisparityMetricsPanel({
               whiteSpace: 'nowrap',
             }}
           >
-            📄 Equity Brief
+            <Icon icon={FileText} /> Equity Brief
           </button>
         </span>
       </div>
@@ -4572,7 +4573,7 @@ export default function ResultsClient({
                     ? canonicalNormalizeGeoId(gid, gclLevel) === canonicalNormalizeGeoId(geo, gclLevel)
                     : normalizeGeoCode(gid) === normalizeGeoCode(geo))) ||
                   (gname.length > 0 && (gname === geoLower || gname.startsWith(geoLower + ','))) ||
-                  // CITY-FIX: 'city_lincoln' in URL ↔ 'City:Lincoln' in geo_city_data.json geo_id
+                  // CITY-FIX: 'city_lincoln' in URL maps to 'City:Lincoln' in geo_city_data.json geo_id
                   (gid && gid.replace(/[\s:]+/g, '_').toLowerCase() === geo.toLowerCase()) ||
                   // BUG-2: county name URL → FIPS match (e.g. "Douglas County" → "31055")
                   !!(countyFipsFromName && (normalizedGcl === countyFipsFromName || gcl.endsWith(countyFipsFromName))) ||
@@ -5290,7 +5291,7 @@ export default function ResultsClient({
   const dataNotes: DataNote[] = [];
   if (smallPopWarning) {
     dataNotes.push({ key: 'smallpop', title: 'Small population: estimates may be unreliable',
-      body: `This area has a small ${raceA} population or limited survey sample. Many estimates may be suppressed or have wide margins of error. Avoid comparing small groups.` });
+      body: smallPopulationNote(raceA) });
   } else if (showDataQualityWarning) {
     dataNotes.push({ key: 'thin', title: 'Limited data reliability',
       body: `The ${raceALabel} population in this area may be too small for statistically reliable estimates. Rates based on fewer than 10 observations are suppressed.` });
@@ -5329,7 +5330,7 @@ export default function ResultsClient({
   }
 
   return (
-    <section style={{ padding: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}>
+    <section className="rc-root" style={{ padding: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}>
       {/* ── One merged, collapsible notes panel (was 8 separate banners stacked above the table) ── */}
       <DataNotes notes={dataNotes} />
 

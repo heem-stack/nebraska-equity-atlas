@@ -7,6 +7,7 @@ import shared from './data-standard-constants.json';
 import { formatIndicatorValue, type IndicatorMeta } from './indicator-registry';
 import { placeShardIdForFips } from './geo-name';
 import { publishedValue, type GuardRow } from './data-guards';
+import { getRaceLabel, raceSlug } from './canonical/race';
 
 const FRACTION_NAMED_PCT_MEASURES =
   /^(pct_(low|midlow|midhigh|high)pov_(all|prim|mid|high)schls|p_student_cat_of_total_cat|pct_future_ready_lc|pct_in_high_poverty_neighborhood|race_p_hrnt)$/;
@@ -638,6 +639,9 @@ export function unpublishedSummary(rows: Array<GuardRow & { indicator_id: string
 const SOURCE_NOISE = new Set(['geo', 'indicators', 'allrace', 'r1', 'r2', 'v1', 'v2', 'v3', 'staging', 'canonical', 'extended', 'pipeline', 'data', 'full', 'coverage', 'state', 'county', 'zcta', 'place', 'tract', 'city', 'race']);
 const SOURCE_ACRONYMS: Record<string, string> = { acs5: 'ACS 5-year', acs1: 'ACS 1-year', acs: 'ACS', qwi: 'QWI', bls: 'BLS', laus: 'LAUS', saipe: 'SAIPE', lodes: 'LODES', chr: 'CHR', cdc: 'CDC', hud: 'HUD', fbi: 'FBI', nces: 'NCES', ipums: 'IPUMS', eeo1: 'EEO-1', sahie: 'SAHIE', abs: 'ABS', cbp: 'CBP', epi: 'EPI' };
 
+/** Reader-facing name of a geography level, for the source label of that level's shard. */
+const SHARD_LEVEL_NAMES: Record<string, string> = { place: 'place', county: 'county', state: 'state', zcta: 'ZIP code', tract: 'tract' };
+
 /**
  * A short source name from a data file url ("/data/geo_indicators_health_r1_allrace.json" -> "Health",
  * ".../geo_indicators_economics_acs5_labor_state_county_2015_2024.json" -> "Economics ACS 5-year Labor"):
@@ -645,11 +649,25 @@ const SOURCE_ACRONYMS: Record<string, string> = { acs5: 'ACS 5-year', acs1: 'ACS
  * acronyms are spelled right. Never returns an empty string.
  */
 export function cleanSourceLabel(url: string): string {
+  // A per-geography shard (/data/geo_shards/place/city_mccook.json, or the v2 tree) is the atlas's own compiled data for one
+  // geography, so its path is never a source name ("Shards Mccook"): name it by level. Named apart from the legacy
+  // geo_city_data.json ("Nebraska Equity Atlas compilation") so a Source choice between the two never offers identical names.
+  const shard = /^\/data\/geo_shards(?:_v2\/s)?\/([a-z]+)\//.exec(url ?? '');
+  if (shard) return `Nebraska Equity Atlas ${SHARD_LEVEL_NAMES[shard[1]] ?? 'geography'} data`;
   const base = (url ?? '').replace(/^\/data\//, '').replace(/\.json$/i, '');
   const words = base.split(/[_/\s]+/).filter(Boolean);
   const kept = words.filter(w => !SOURCE_NOISE.has(w.toLowerCase()) && !/^\d{4}$/.test(w));
   if (kept.length === 0) return words.length > 0 ? 'Nebraska Equity Atlas compilation' : 'Source';
   return kept.map(w => SOURCE_ACRONYMS[w.toLowerCase()] ?? w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+/**
+ * Body of the "Small population: estimates may be unreliable" note. The group is named by its display label
+ * ("American Indian/Alaska Native"), never the raw code ("aian"); aliases such as poc and multi resolve to their groups.
+ */
+export function smallPopulationNote(raceCode: string): string {
+  const group = getRaceLabel(raceSlug({ code: raceCode, group: raceCode }));
+  return `This area has a small ${group} population or limited survey sample. Many estimates may be suppressed or have wide margins of error. Avoid comparing small groups.`;
 }
 
 /** "Median Household Income Usd" -> "Median Household Income": a trailing unit word is not part of a measure's name. */

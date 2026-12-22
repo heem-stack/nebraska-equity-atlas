@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useMemo, useEffect, type CSSProperties } from 'react';
+import { ExternalLink, Info } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm, GlossaryIcon } from '@/components/glossary-term';
 import { fetchData } from '@/lib/fetch-data';
@@ -563,7 +565,7 @@ export default function LegislationClient({
       {/* L-3: Data currency note for federal bills */}
       {billSource === 'federal' && (
         <div style={{ background: '#f8f9fa', border: '1px solid #e5e7eb', borderRadius: 6, padding: '0.6rem 1rem', marginTop: '0.5rem', marginBottom: '0.5rem', fontSize: '0.825rem', color: '#3d4551', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-          <span style={{ fontSize: '1em', flexShrink: 0, marginTop: 1 }}>ℹ️</span>
+          <span style={{ fontSize: '1em', flexShrink: 0, marginTop: 1 }}><Icon icon={Info} /></span>
           <span>
             <strong>Data currency:</strong> {federalCongressRange && federalCongressRange.min !== federalCongressRange.max
               ? <>Federal bills span the {federalCongressRange.min}–{federalCongressRange.max} Congress. Only the current {federalCongressRange.max} Congress (January 3, {currentCongressStartYear}–present) is still active; earlier Congresses are historical and no longer update.</>
@@ -827,7 +829,7 @@ export default function LegislationClient({
                           className="legislation-bill-link"
                           style={{ marginLeft: 'auto', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
                         >
-                          View on LegiScan ↗
+                          View on LegiScan <Icon icon={ExternalLink} />
                         </a>
                       )}
                     </div>
@@ -899,7 +901,7 @@ export default function LegislationClient({
                               rel="noopener noreferrer"
                               className="legislation-bill-link"
                             >
-                              View full bill on LegiScan ↗
+                              View full bill on LegiScan <Icon icon={ExternalLink} />
                             </a>
                           )}
                           {(() => {

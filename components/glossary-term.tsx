@@ -1,7 +1,9 @@
 'use client';
 
 import { useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { Info } from 'lucide-react';
 import { getGlossaryEntry } from '@/lib/glossary';
+import { Icon } from '@/components/icon';
 
 const POPOVER_STYLE: CSSProperties = {
   position: 'absolute',
@@ -127,7 +129,7 @@ export function GlossaryTerm({
   );
 }
 
-/** Standalone "ⓘ" info button for places with no existing label to attach a GlossaryTerm to. */
+/** Standalone info-icon button for places with no existing label to attach a GlossaryTerm to. */
 export function GlossaryIcon({ glossaryKey, style }: { glossaryKey: string; style?: CSSProperties }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -161,15 +163,18 @@ export function GlossaryIcon({ glossaryKey, style }: { glossaryKey: string; styl
           lineHeight: '1.1rem',
           textAlign: 'center',
           borderRadius: '50%',
-          border: '1px solid #71767a',
+          border: 'none',
           color: '#71767a',
           background: 'none',
           padding: 0,
           fontSize: '0.7rem',
           cursor: 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
       >
-        ⓘ
+        <Icon icon={Info} size="1.1rem" strokeWidth={1.75} />
       </button>
       {open && (
         <span id={id} style={{ display: 'block' }}>

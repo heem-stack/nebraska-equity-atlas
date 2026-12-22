@@ -1230,6 +1230,7 @@ footer a { color: rgba(255,255,255,0.8); }
 .az-field select, .az-field input { font-size: 12px; padding: 6px 8px; border: 1px solid #dfe1e2; border-radius: 4px; font-family: var(--font-body); background: #fff; }
 .az-run { background: #005EA2; color: #fff; border: none; padding: 8px 14px; font-size: 12px; font-weight: 700; border-radius: 4px; cursor: pointer; white-space: nowrap; font-family: var(--font-body); }
 .az-run:hover { background: #0050A0; }
+.az-run:disabled { background: #565c65; cursor: not-allowed; }
 .az-output { min-height: 40px; }
 .out-placeholder { font-size: 12px; color: #767676; font-style: italic; }
 .az-result { font-size: 12px; }
@@ -1261,7 +1262,10 @@ footer a { color: rgba(255,255,255,0.8); }
 /* R5-5 touch targets (live re-test #5): on phones the banner selects, the tool inputs, the glossary buttons in a chart footer (MAPD, PAR%, RD, RR)
    and the breadcrumb and footer links reach 44 px. Desktop layout is unchanged. */
 @media (max-width: 768px) {
-  .az-geo-banner select { min-height: 44px; }
+  .az-geo-banner select, .az-geo-banner input { min-height: 44px; }
+  .az-place-search { width: 100%; }
+  .az-place-search input { flex: 1 1 12rem; min-width: 0 !important; }
+  .az-place-option { display: flex; align-items: center; min-height: 44px; }
   .az-field select, .az-field input { min-height: 44px; }
   .az-chart-panel button:not(.az-export) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
   .breadcrumb__link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1438,3 +1442,37 @@ footer a { color: rgba(255,255,255,0.8); }
 .ivp-chip.is-active { background: #162E51; border-color: #162E51; color: #fff; }
 .ivp-chip:focus-visible { outline: 3px solid #2491ff; outline-offset: 2px; }
 @media (max-width: 768px) { .ivp-chip { min-height: 44px; padding: 10px 14px; } }
+
+/* ---------------------------------------------------------------------------------------------
+   ROUND 8 (gate-report-release7 F3): 44 px touch targets on phones. Measured at 375 px, /results had
+   24-31 interactive controls under 44 px. Everything below is inside the phone breakpoint, so the
+   desktop layout is unchanged. Most of these controls carry inline styles (minHeight: 32px, padding),
+   so the rules that must beat an inline style use !important, scoped by .rc-root (the results page's
+   content root, components/results-client.tsx) so nothing else on the site is touched.
+   --------------------------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* breadcrumb: the "Home" link was 39 px wide */
+  .breadcrumb__link { min-width: 44px; }
+  /* the REI badge in a page title (a glossary button, 38 px tall) */
+  .page-header h1 button { min-height: 44px; min-width: 44px; }
+  /* /results: every button, select, summary and search box in the results content */
+  .rc-root button, .rc-root select, .rc-root summary { min-height: 44px !important; }
+  .rc-root button { min-width: 44px !important; }
+  .rc-root input[type="search"] { min-height: 44px; }
+  /* "Search another place" / "Download the data" ... lists (SeoIntro, shared by /results, /search, /downloads) */
+  .seo-intro__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  /* a link inside a sentence keeps its line; its tap area grows 13 px above and below without moving text */
+  .seo-intro__body a { padding-block: 13px; margin-block: -13px; }
+  /* shared classes also used on /search and /downloads */
+  /* only the interactive pills: /downloads also uses span.topic-pill as a plain domain tag in table rows */
+  button.topic-pill, a.topic-pill, .btn, .zip-search__btn, .zip-search__pill { min-height: 44px; }
+  .sidebar-option { min-height: 44px; }
+  main select, main input[type="search"] { min-height: 44px; }
+  /* /downloads: the year / vintage chips, All / None, Previous / Next and the glossary buttons carry inline styles (minHeight 29 px) */
+  .dl-root button { min-height: 44px !important; min-width: 44px !important; }
+  /* /search: the filter sidebar buttons and the map's Satellite and MapLibre zoom buttons (the zoom buttons are 29 px in the library CSS) */
+  .search-sidebar button { min-height: 44px !important; }
+  .nebraska-map-wrapper button { min-height: 44px !important; min-width: 44px !important; }
+  /* the zoom group is now 88 px tall (top 10 px), so the Satellite button (inline top: 92px) moves below it */
+  .nebraska-map-wrapper > button { top: 108px !important; }
+}

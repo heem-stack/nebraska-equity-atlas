@@ -91,7 +91,8 @@ export default function AnalyzeDataLoader({ defaultDomain, includeCities = false
         loadingLabel="Loading Nebraska equity data…"
         errorLabel="Could not load the equity data."
       />
-      <AnalyzeClient data={d.data} countyData={d.countyData} toolData={d.toolData} zctaGaps={d.zctaGaps} defaultDomain={defaultDomain} />
+      {/* the tools render (empty) while the files download so the page never shifts, but they must not run on the empty tables: R6-1 */}
+      <AnalyzeClient data={d.data} countyData={d.countyData} toolData={d.toolData} zctaGaps={d.zctaGaps} defaultDomain={defaultDomain} dataStatus={loaded ? 'ready' : failed ? 'failed' : 'loading'} />
     </>
   );
 }
