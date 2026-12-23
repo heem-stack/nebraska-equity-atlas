@@ -1187,7 +1187,7 @@ export default function BudgetClient() {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="budget-page" style={{ maxWidth: 1100, margin: '0 auto', padding: '1.5rem 1rem' }}>
+    <div className="budget-page" style={{ maxWidth: 'var(--max-w-content)', margin: '0 auto', padding: '1.5rem 1rem' }}>
       {/* Two side-by-side `1fr 1fr` panels below (Top 10/Bottom 10 county tables,
           and the contracting race-list + trend-chart pair) don't fit two full-width
           panels in a 375px mobile viewport -- the second panel either gets pushed

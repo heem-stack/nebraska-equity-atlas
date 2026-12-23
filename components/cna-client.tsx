@@ -1451,7 +1451,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   const currentStepIndex = STEPS.findIndex((s) => s.key === step);
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 16px 48px' }}>
+    <div className="cna-root" style={{ maxWidth: 'var(--cna-max-w, 900px)', margin: '0 auto', padding: '0 16px 48px' }}>
       {/* Step navigation */}
       <div
         role="tablist"

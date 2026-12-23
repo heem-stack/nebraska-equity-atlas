@@ -2261,7 +2261,8 @@ function ResultsSkeleton() {
   return (
     <>
       <section
-        style={{ padding: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}
+        data-body-align="results"
+        style={{ padding: '1.5rem 1.5rem 1.5rem var(--rc-pad-l, 1.5rem)', maxWidth: 'calc(1100px - var(--rc-trim, 0px))', margin: '0 auto 0 var(--rc-ml, auto)' }}
         aria-label="Loading equity data"
         aria-busy="true"
       >
@@ -5103,7 +5104,7 @@ export default function ResultsClient({
     const geoRecognized = isRecognizableGeo(geo, geoType);
     const requestedDomainLabel = domainFilter.map(d => DOMAIN_LABELS[resolveUiFilterSlug(d)] ?? d).join(', ');
     return (
-      <section style={{ padding: '2rem 1.5rem', maxWidth: '900px', margin: '0 auto' }}>
+      <section data-body-align="results" style={{ padding: '2rem 1.5rem 2rem var(--rc-pad-l, 1.5rem)', maxWidth: 'calc(900px - var(--rc-trim, 0px))', margin: '0 auto 0 var(--rc-ml, auto)' }}>
         <div
           style={{
             border: '1px solid #DFE1E2',
@@ -5330,7 +5331,7 @@ export default function ResultsClient({
   }
 
   return (
-    <section className="rc-root" style={{ padding: '1.5rem', maxWidth: '1100px', margin: '0 auto' }}>
+    <section className="rc-root" data-body-align="results" style={{ padding: '1.5rem 1.5rem 1.5rem var(--rc-pad-l, 1.5rem)', maxWidth: 'calc(1100px - var(--rc-trim, 0px))', margin: '0 auto 0 var(--rc-ml, auto)' }}>
       {/* ── One merged, collapsible notes panel (was 8 separate banners stacked above the table) ── */}
       <DataNotes notes={dataNotes} />
 

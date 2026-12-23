@@ -2678,7 +2678,7 @@ export default function GrantBuilderClient({
       className="gb-root"
       style={{
         fontFamily: "'Public Sans', system-ui, sans-serif",
-        padding: '1.5rem',
+        padding: '1.5rem var(--gb-pad-x, 1.5rem)',
         maxWidth: '1200px',
         margin: '0 auto',
       }}

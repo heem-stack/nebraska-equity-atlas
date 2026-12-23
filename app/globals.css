@@ -184,6 +184,13 @@ p { margin: 0 0 var(--space-4) 0; }
 .breadcrumb__sep { color: var(--g-ink-light); }
 .breadcrumb__link { color: var(--g-primary); }
 .breadcrumb__current { color: var(--g-ink-light); }
+/* Desktop (min-width 1024px only): the breadcrumb sat 16px LEFT of the header text and the nav logo, because its band padded the whole
+   1200px box by 16px while .page-header__inner and .container pad their own content. Same fix as .page-header above: no padding on the
+   band, the inner box pads itself like .container, so "Home" shares the left edge of the header text at every width. */
+@media (min-width: 1024px) {
+  .breadcrumb { padding-left: 0; padding-right: 0; }
+  .breadcrumb__inner { padding: 0 var(--space-4); }
+}
 
 /* Page header */
 .page-header {
@@ -227,6 +234,21 @@ p { margin: 0 0 var(--space-4) 0; }
   max-width: var(--max-w-content);
   margin: 0 auto;
   padding: 0 var(--space-4);
+}
+/* Page bodies that size their own wrapper inline (min-width 1024px only; every value below is a fallback-guarded custom property, so
+   phone and tablet render exactly as before). Each body's content edge now equals the .container content edge and the header text edge:
+   /cna keeps its 868px column but sits at the container edge instead of centred, /grant-builder pads 16px like .container (was 24px), and
+   the /results card wrapper is left-anchored at the container edge with its content width unchanged (--rc-trim removes the 8px of
+   padding it gives back). /budget widens its own wrapper to the container width in budget-client.tsx (no query needed). */
+@media (min-width: 1024px) {
+  .cna-root { --cna-max-w: var(--max-w-content); }
+  .cna-root > * { max-width: 868px; }
+  .gb-root { --gb-pad-x: var(--space-4); }
+  [data-body-align="results"] {
+    --rc-ml: max(0px, calc((100% - var(--max-w-content)) / 2));
+    --rc-pad-l: var(--space-4);
+    --rc-trim: 8px;
+  }
 }
 
 /* Stat tiles */
@@ -852,16 +874,16 @@ footer a { color: rgba(255,255,255,0.8); }
 /* ===== LEGISLATION 3-PANEL LAYOUT (L1) ===== */
 .legislation-three-panel {
   display: grid;
-  grid-template-columns: 280px 1fr 280px;
+  grid-template-columns: 220px 1fr 220px;
   gap: var(--space-6);
   padding: var(--space-6) var(--space-4);
   align-items: start;
-  max-width: 1440px;
+  max-width: var(--max-w-content);
   margin: 0 auto;
 }
-@media (max-width: 1200px) {
-  .legislation-three-panel { grid-template-columns: 220px 1fr 220px; }
-}
+/* Same width and side padding as .container (and the header text), so the left panel starts at the header edge. The grid used to be
+   1440px wide with 280px panels above 1200px (left edge 112-120px outside the header at 1440-1920px); inside the 1200px container the
+   two panels keep the 220px they already used at and below 1200px, which leaves the bill column 680px wide at every desktop width. */
 @media (max-width: 1024px) {
   .legislation-three-panel { grid-template-columns: 1fr; }
   /* Both panels stay `position: sticky` at the same `top` offset (see .legislation-panel
