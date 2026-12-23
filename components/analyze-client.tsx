@@ -644,6 +644,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     if (selectedGeoId !== 'NE' && !ALL_COUNTIES.some(c => c.id === selectedGeoId)) return selectedGeoName() ?? 'Nebraska statewide';
     return inp(key, 'Nebraska statewide');
   }
+  /** R9 re-test F2: " — Nebraska statewide" for the title of a row of a statewide-only card when a county or city is selected; nothing for Nebraska */
+  const swSuffix = (): string => (selectedGeoName() ? ' — Nebraska statewide' : '');
   /** R13: "Nebraska statewide, not <place>: " in front of a Nebraska figure printed beside a "Not published for ... in <place>" line; nothing for Nebraska */
   const stateTag = (): string => { const p = selectedGeoName(); return p ? `Nebraska statewide, not ${p}: ` : ''; };
   /** R13: the opening of a row whose input the place does not publish for the group, with the Nebraska list that follows named statewide; nothing for Nebraska, whose rows keep their own text */
@@ -715,6 +717,25 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       // a title that names the place over Nebraska's figures (a county tool's "Unemployment Rate — Douglas County") names Nebraska instead
       const rlState = rl.includes(place) || rl.includes(placeShort) ? rl.split(place).join('Nebraska statewide').split(placeShort).join('Nebraska statewide') : `${rl} — Nebraska statewide`;
       return `<div class="az-result-row${cls}"><span class="rl">${rlState}</span><span class="rv"${rvAttr}>${rv}</span></div>`;
+    });
+  }
+
+  /**
+   * R9 re-test F2: a card whose every figure is Nebraska's (the note says "This tool has no <place> data") says so on each row that prints a figure,
+   * not only in the note and the count line: "Graduation Rate — Black — Nebraska statewide". A row that already says statewide, or names another
+   * geography itself (the HOLC rows name Omaha and Douglas Co.), keeps its own title. Only called for a card that declared a statewide input
+   * (cv() with a Nebraska series, or noteStateLabel), never for a qualitative card with no figure.
+   */
+  function labelStatewideOnlyRows(html: string): string {
+    const place = selectedGeoName();
+    const placeShort = place ? place.replace(/,\s*NE$/, '') : null;
+    return html.replace(/<div class="az-result-row([^"]*)"><span class="rl">([\s\S]*?)<\/span><span class="rv"([^>]*)>([\s\S]*?)<\/span><\/div>/g, (whole, cls: string, rl: string, rvAttr: string, rv: string) => {
+      const text = `${rl} ${rv}`.replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, ' ');
+      // a row that names the selected place is rewritten "Nebraska statewide" by withGeographyNote (this card has no figure of the place): no second label
+      // a figure is a number that is not just a year ("as of 2024", "ACS 2020–2024"); the title or the value must say statewide ("below statewide average" in a value is a comparison, not a label)
+      const hasFigure = /\d/.test(text.replace(/\b(?:19|20)\d{2}(?:\s*[–-]\s*(?:19|20)?\d{2})?\b/g, ' '));
+      if (!hasFigure || /^(?:How to read this|About This )/i.test(rl) || /statewide/i.test(rl) || /Nebraska statewide/i.test(rv) || /Omaha|Douglas|Lincoln|Lancaster|Sarpy|\bmetro\b/i.test(text) || (place != null && (text.includes(place) || text.includes(placeShort!)))) return whole;
+      return `<div class="az-result-row${cls}"><span class="rl">${rl} — Nebraska statewide</span><span class="rv"${rvAttr}>${rv}</span></div>`;
     });
   }
 
@@ -1052,7 +1073,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     // a card that mixes the place's figures with statewide ones labels each statewide row (R12, L3)
     const sc0 = cvScopeRef.current;
     const statewideCard = selectedGeoName() != null && sc0.local.length === 0 && sc0.missing.length === 0;
-    const withNote = withGeographyNote(statewideCard ? html : labelStatewideRows(html));
+    const withNote = withGeographyNote(statewideCard ? (sc0.state.length > 0 ? labelStatewideOnlyRows(html) : html) : labelStatewideRows(html));
     const finalHtml = cvUsedPooledEstimateRef.current
       ? withNote + cite('Race-group figures above are a pooled 2020–2024 ACS 5-year estimate (not a single ACS release); the NE State Avg/comparison figure for this indicator may reflect a different ACS vintage.')
       : withNote;
@@ -1361,9 +1382,11 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runUP1() {
     const geo = inp('up1-geo', 'Omaha');
     const up1 = supplementalData['UP-1']; // Univ. Richmond HOLC 1935–37; ACS 2019–2023
+    // The HOLC rows name their own city (Omaha, Douglas Co.), so the card has no count line ("0 for Omaha" over an Omaha row would contradict it); the two rows that name
+    // no place say Nebraska statewide when a place is selected (R9 re-test F2)
     out('up1', wrap(
       row('flag-red', `HOLC "Hazardous" (D-grade) Areas — ${geo}`, `${up1.holc_hazardous_zones} redlined zones (1935–37)`),
-      row('', 'Total HOLC Areas Mapped', `${up1.holc_total_zones} zones (A through D)`),
+      row('', `Total HOLC Areas Mapped${swSuffix()}`, `${up1.holc_total_zones} zones (A through D)`),
       // 2026-12-18: this used to show up1.black_concentration_pct (a single Black-only figure
       // from the Univ. Richmond Mapping Inequality / HOLC analysis, confirmed via
       // analyze_supplemental_data.json: UP-1 has no per-race equivalent) under a label that read
@@ -1377,7 +1400,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       // everyone else, consistent with the established pattern for single-race-only
       // supplemental data elsewhere in this file (e.g. DM-1's Metro Omaha concentration row).
       row('flag-red', `${fLabel} Concentration — Douglas Co.`, focusRace === 'black' ? `${up1.black_concentration_pct}% of all NE Black residents` : `Historical HOLC/Mapping Inequality concentration data is Black-specific — not separately available for ${fLabel}`),
-      row('flag-gold', 'Dissimilarity Index (Proxy)', `~${up1.dissimilarity_index} (High segregation; >60 = high)`),
+      row('flag-gold', `Dissimilarity Index (Proxy)${swSuffix()}`, `~${up1.dissimilarity_index} (High segregation; >60 = high)`),
       cite('Source: Univ. Richmond Mapping Inequality (HOLC 1935–37); ACS 2019–2023.'),
     ));
   }
@@ -1699,6 +1722,16 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   }
 
   // -- EC-2: Labor Market Discrimination Index --------------------------------
+  /**
+   * R9 re-test F1: the "Median Earnings" row of a card that has no earnings figure for the group. For a county or city that is "Not published for
+   * <group> in <place>", the Nebraska average (when the loaded data holds one) after it, labelled statewide; Nebraska keeps its own sentence.
+   */
+  function earningsMissing(): string {
+    const place = selectedGeoName();
+    if (!place) return `NE State Avg median earnings not disaggregated for ${fLabel} in ACS 5-year NE estimates`;
+    const avg = neAvgDollars('acs5_2024.median_earnings_workers_16');
+    return `Not published for ${fLabel} in ${place}${avg ? `. Nebraska statewide, not ${place}: NE State Avg ${avg}` : ''}`;
+  }
   function runEC2() {
     const geo = toolGeo('ec2-geo');
     const unemp = cv('economics.unemployment_race_epi') ?? cv('WF001');
@@ -1722,7 +1755,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       empRatio ? row('', 'Employment-Population Ratio', dynCmpStr(empRatio)) : '',
       earn
         ? row('flag-red', 'Median Earnings (Full-Time)', dynCmpStr(earn, '$', 0) + (earn.rr != null ? ` — ${fmt(earn.rr, 2)}x ratio` : ''))
-        : row('flag-red', 'Median Earnings', `NE State Avg median earnings not disaggregated for ${fLabel} in ACS 5-year NE estimates`),
+        : row(selectedGeoName() ? 'flag-gold' : 'flag-red', 'Median Earnings', earningsMissing()),
       wageGap ? row('flag-red', 'Wage Gap (Focal vs. Reference Race)', dynCmpStr(wageGap)) : '',
       occSeg ? row('flag-gold', 'Occupation Segregation Index', dynCmpStr(occSeg)) : '',
       blueCollar ? row('', 'Blue-Collar Occupation Concentration', dynCmpStr(blueCollar)) : '',
@@ -2227,6 +2260,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCL5() {
     const type = inp('cl5-type', 'Employment Discrimination');
     if (type === 'Employment Discrimination') {
+      noteStateLabel('NEOC race-based charges (NEOC Annual Reports)'); // statewide agency data: no county or city series (R9 re-test F2)
       const neocAvg = neocCharges.length > 0 ? Math.round(neocCharges.reduce((a, b) => a + b, 0) / neocCharges.length) : null;
       const neocVal = neocAvg != null ? `${neocAvg} avg/yr (${neocCharges.join(', ')} — recent years)` : `${supplementalData['CL-5'].neoc_race_charge_pct_min}–${supplementalData['CL-5'].neoc_race_charge_pct_max}% of all NEOC cases are race-based (FY2013–2025 avg; NEOC Annual Reports)`;
       out('cl5', `<div class="az-result"><div class="az-result-row flag-red"><span class="rl">NEOC Race Charges (Annual)</span><span class="rv">${neocVal}</span></div><div class="az-needs" style="margin-top:8px">NEOC race-based employment discrimination charges represent ${supplementalData['CL-5'].neoc_race_charge_pct_min}–${supplementalData['CL-5'].neoc_race_charge_pct_max}% of all NEOC cases filed annually in Nebraska.</div></div><div class="az-cite">Source: NEOC Annual Reports FY2013–2025; FEPA pipeline data.</div>`);
@@ -2240,6 +2274,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       ));
     } else {
       const homeless = cv('housing.pit_overall_homeless_representation_ratio');
+      noteStateLabel('Traffic stop disparity index (NCC Traffic Stop Report 2020)'); // statewide report: no county or city series (R9 re-test F2)
       out('cl5', wrap(
         row('flag-red', 'Traffic Stop Disparity — Black', `${supplementalData['CJ-4'].black_disparity_min}–${supplementalData['CJ-4'].black_disparity_max} index (${supplementalData['CJ-4'].years}) — highest of all race groups`),
         row('flag-gold', 'Traffic Stop Disparity — AIAN', `${supplementalData['CJ-4'].aian_disparity_min}–${supplementalData['CJ-4'].aian_disparity_max} index`),
@@ -2805,6 +2840,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
     // Statewide CPS Voting and Registration Supplement, read from the state shard (live-test D-08/D-15). The figures used to
     // be typed by hand ("ACS CPS 2022": CPS is not ACS) and did not change with the selected county or city.
     if (!cpsRows) { out('cv1', wrap(row('flag-gold', 'Voter Registration & Turnout', 'The voter data are still loading, or could not be loaded. Run the analysis again in a moment.'), cite('Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement (Nebraska).'))); return; }
+    noteStateLabel('Voter registration and turnout (CPS Voting and Registration Supplement)'); // statewide only: no county or city series (R9 re-test F2)
     const fKey = cpsRaceKey(focusRace), cKey = cpsRaceKey(compareRace);
     const show = (ind: string, key: string | null, year: number, who: string) => {
       const f = cpsFigure(cpsRows, ind, key, year);
@@ -2822,8 +2858,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
         // a gap smaller than the combined margin of error is not a detectable difference (63.0 +/-22.7 vs 72.9 +/-4.1)
         const dm = fv.status === 'published' && cvv.status === 'published' ? differenceWithinMargin(fv, cvv) : null;
         const gapText = gap != null ? ` — gap ${gap > 0 ? '+' : ''}${fmt(gap, 1)} percentage points${dm ? (dm.within ? ` — within the margin of error (±${fmt(dm.moe, 1)} pts): not a detectable difference` : ` — larger than the margin of error (±${fmt(dm.moe, 1)} pts)`) : ''}` : '';
-        rowsOut.push(row(gap != null && gap < -2 && !(dm && dm.within) ? 'flag-red' : '', `${name} (${label}) — ${fLabel}`, `${show(ind, fKey, yr, fLabel)}`));
-        if (focusRace !== compareRace) rowsOut.push(row('', `${name} (${label}) — ${cLabel}`, `${show(ind, cKey, yr, cLabel)}${gapText}`));
+        // the survey is Nebraska's only, so "not published — sample too small" is a statement about Nebraska too: each row says so when a place is selected (R9 re-test F2)
+        const swTag = selectedGeoName() ? ' — Nebraska statewide' : '';
+        rowsOut.push(row(gap != null && gap < -2 && !(dm && dm.within) ? 'flag-red' : '', `${name} (${label}) — ${fLabel}${swTag}`, `${show(ind, fKey, yr, fLabel)}`));
+        if (focusRace !== compareRace) rowsOut.push(row('', `${name} (${label}) — ${cLabel}${swTag}`, `${show(ind, cKey, yr, cLabel)}${gapText}`));
       }
     }
     out('cv1', wrap(
@@ -2839,13 +2877,14 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   function runCV2() {
     const isBlack = focusRace === 'black';
     const popShare2 = `${supplementalData['CP-1'].ne_black_population_share_pct}%`;
+    // static statewide roster values with no county or city series; the Omaha City Council row names its own city, so the card has no count line (R9 re-test F2: the other figure rows say Nebraska statewide)
     const legRep = cv('legislative_representation_pct_seats');
     const legRatio = cv('legislative_representation_ratio');
     out('cv2', wrap(
-      legRep ? row(legRatio && (getGroupValue(legRatio, focusRace) ?? 1) < 1 ? 'flag-red' : 'flag-gold', 'Legislative Seat Share', dynCmpStr(legRep) + (legRatio ? ` — Representation Ratio: ${dynCmpStr(legRatio, '', 2)}` : '')) : row('flag-red', `${fLabel} NE State Senators`, isBlack ? `4 of 49 (8.2%) — vs ${popShare2} ${fLabel} state population` : `${fLabel} legislative seat share data not separately tracked — NE Legislature roster does not publish race disaggregation for all groups`),
+      legRep ? row(legRatio && (getGroupValue(legRatio, focusRace) ?? 1) < 1 ? 'flag-red' : 'flag-gold', `Legislative Seat Share${swSuffix()}`, dynCmpStr(legRep) + (legRatio ? ` — Representation Ratio: ${dynCmpStr(legRatio, '', 2)}` : '')) : row('flag-red', `${fLabel} NE State Senators${swSuffix()}`, isBlack ? `4 of 49 (8.2%) — vs ${popShare2} ${fLabel} state population` : `${fLabel} legislative seat share data not separately tracked — NE Legislature roster does not publish race disaggregation for all groups`),
       row('flag-red', `${fLabel} Omaha City Council`, isBlack ? `2 of 7 (28.6%) — Omaha ${fLabel} population ~14%; representation exceeds population share` : `${fLabel} city council representation not separately tracked in NE municipal records — data available for Black and Hispanic populations`),
-      row('flag-red', `${fLabel} Mayors / County Exec`, isBlack ? `0 of 93 Nebraska counties have a ${fLabel} county commissioner as of 2024` : `${fLabel} county executive representation data not separately tracked in NE county records`),
-      row('flag-red', `${fLabel} U.S. Congress (NE)`, `0 of 3 House seats; 0 of 2 Senate seats — no ${fLabel} federal representation from Nebraska`),
+      row('flag-red', `${fLabel} Mayors / County Exec${swSuffix()}`, isBlack ? `0 of 93 Nebraska counties have a ${fLabel} county commissioner as of 2024` : `${fLabel} county executive representation data not separately tracked in NE county records`),
+      row('flag-red', `${fLabel} U.S. Congress (NE)${swSuffix()}`, `0 of 3 House seats; 0 of 2 Senate seats — no ${fLabel} federal representation from Nebraska`),
       row('flag-gold', `${fLabel} Appointed Officials`, `${fLabel} Nebraskans are underrepresented on boards, commissions, and advisory panels`),
       row('', 'Trend', `${fLabel} representation at the state legislature — positive trajectory but representation gains needed`),
       row('flag-gold', 'Reference Values', 'Static statewide reference values compiled from the sources cited (roster counts as of 2024); not recalculated for the selected county, city or year.'),
@@ -2856,6 +2895,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
   // -- CV-3: Civic Participation Index --------------------------------------
   function runCV3() {
     const isBlack = focusRace === 'black';
+    noteStateLabel('Civic participation reference estimates (CPS Civic Engagement Supplement, National Civic Index)'); // static statewide values (R9 re-test F2)
     out('cv3', wrap(
       row('', `${fLabel} Community Organization Density`, isBlack ? `~45 ${fLabel}-led nonprofits in Nebraska — concentrated in Omaha/Lincoln; sparse rural coverage` : `${fLabel}-led nonprofit density not separately tracked in NE nonprofit registry by race`),
       row('flag-gold', `Civic Participation Score (${fLabel} NE)`, isBlack ? '54/100 — composite of voting, associational membership, volunteering, public comment participation' : `Composite civic participation score not separately calculated for ${fLabel} — see ACS CPS voting data for partial reference`),
@@ -2939,6 +2979,9 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, de
       out('rei1', wrap(row('flag-gold', 'Racial Equity Index', `REI data not available for the selected geography — NE statewide data is loading. Try selecting Nebraska (statewide) if another geography is selected.`), cite('Source: Nebraska Equity Atlas REI methodology. Scores 0–100; 100 = perfect equity.')));
       return;
     }
+    // a city, or a county with no row of its own, shows the Nebraska score: the card says so on its rows, in its count line and in its note (R9 re-test F2).
+    // (A county's own REI row is left as it was: its note still reads "no <county> data", a known wording residual, since the REI is not an ACS series with a source line.)
+    if (selectedGeoId !== 'NE' && reiRow.geo_id !== selectedGeoId) noteStateLabel('Racial Equity Index (REI) composite and domain scores');
     const reiCls = reiRow.rei >= 70 ? 'flag-grn' : reiRow.rei >= 40 ? 'flag-gold' : 'flag-red';
     const totalIndicators = Object.values(reiRow.domains).reduce((s, d) => s + d.n_indicators, 0);
     // gifted_talented is an input to the Education score but is not comparable across race groups (registry: comparableAcrossRaces=false)

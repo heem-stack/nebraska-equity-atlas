@@ -15,8 +15,7 @@ jest.mock('@/lib/api', () => ({ fetchAvailableYears: async () => [2024, 2023] })
 
 import AnalyzeClient from '@/components/analyze-client';
 import { resetGeoShardCache, buildLocalRows, buildLocalPopulation } from '@/lib/analyze-geo-shard';
-import { resetPlaceOptionsCache, geoKind } from '@/lib/analyze-places';
-import { censusPlaceClass } from '@/lib/analyze-place-class';
+import { resetPlaceOptionsCache, geoKind, placesFromCrosswalk } from '@/lib/analyze-places';
 import type { GeoShard } from '@/lib/geo-shard';
 
 (global as unknown as { React: typeof React }).React = React;
@@ -386,6 +385,9 @@ function strictFindings(badge: string, c: HTMLElement, p: Place, bad: string[]) 
   const whole = textOf(c.querySelector('.az-output')!);
   const ok = allowedNumbers(p);
   const noPlaceData = whole.includes(`This tool has no ${p.display} data`);
+  // a card with no figure of the place (count line "0 for <place> ...") has only Nebraska figures, so a "Nebraska statewide" title is right whatever a number happens to equal;
+  // the B1 sweep below is the check for such cards (R9 re-test F2: their rows now say it)
+  const noFigureOfPlace = /^0 for /.test(c.querySelector('[data-scope-counts]')?.textContent ?? '');
   for (const raw of unitsOf(c)) {
     const unit = raw.split(p.display).join('').split(p.display.replace(/, NE$/, '')).join('');
     const stripped = unit.replace(SELF_LABELLED, ' ');
@@ -402,7 +404,7 @@ function strictFindings(badge: string, c: HTMLElement, p: Place, bad: string[]) 
     // the reverse check: a "Nebraska statewide" title over the place's own figures
     const label = unit.split(/[\d$]/)[0];
     const allNums = Array.from(unit.matchAll(/\$([\d,]+(?:\.\d+)?)|(\d+(?:\.\d+)?)%|\b(\d{1,3}(?:,\d{3})+)\b/g));
-    if (/Nebraska statewide/.test(label) && allNums.length > 0 && !/Threshold|Four-Fifths|4\/5ths|\btarget\b/i.test(unit)) {
+    if (!noFigureOfPlace && /Nebraska statewide/.test(label) && allNums.length > 0 && !/Threshold|Four-Fifths|4\/5ths|\btarget\b/i.test(unit)) {
       const placeOnly = allNums.every((m) => {
         const num = m[1] ?? m[2] ?? m[3];
         const inPlace = m[1] != null ? ok.dollars.has(m[1].replace(/,$/, '').replace(/\.\d+$/, '')) : m[2] != null ? ok.pct.has(m[2]) || ok.pct.has(Number(m[2]).toFixed(1)) : ok.counts.has(m[3]);
@@ -432,7 +434,7 @@ describe('R13 sweep: every card at five places (strict oracle)', () => {
   }
 });
 
-describe('geoKind population rule (Round 14; used only for an id with no Census class, so the tests use ids the table does not know): "city" or "village" only when the ACS population and the 2020 census count are both clearly on one side of 800', () => {
+describe('geoKind population rule (Round 14; used only for an id with no place_class, so the tests use ids the crosswalk does not list): "city" or "village" only when the ACS population and the 2020 census count are both clearly on one side of 800', () => {
   const pop = (acs: number | null, census2020: number | null) => ({ acs, census2020 });
   it('banner cities are cities, counties counties, CDPs CDPs whatever their population', () => {
     expect(geoKind('City:Omaha', 'Omaha, NE', pop(500, 500))).toBe('city');
@@ -511,6 +513,8 @@ describe('R15 places the crosswalk types "place" that the Census files class as 
     expect(t).toMatch(/of the CDP/);
     expect(t).not.toMatch(/of the (city|village|place)/);
   });
+  // the class is the crosswalk's `place_class`, read once the crosswalk has been loaded (the place search loads it before a place can be picked)
+  beforeEach(() => { placesFromCrosswalk(crosswalk); });
   it('the class beats the population: Arlington (a village of 1,467) and Bassett (a city of 580)', () => {
     expect(geoKind('city_arlington', 'Arlington, NE', { acs: 1467, census2020: 1300 })).toBe('village');
     expect(geoKind('city_bassett', 'Bassett, NE', { acs: 580, census2020: 538 })).toBe('city');
@@ -519,17 +523,45 @@ describe('R15 places the crosswalk types "place" that the Census files class as 
     expect(geoKind('city_chalco', 'Chalco, NE', { acs: 10595, census2020: 11064 })).toBe('CDP');
     expect(geoKind('city_chalco', 'Chalco, NE')).toBe('CDP');
   });
-  it('a place the files give no class (Boys Town, no rows) and an id the table does not know use the conservative population rule', () => {
-    expect(censusPlaceClass('city_boys_town')).toBeNull();
+  it('a place whose place_class is null (Boys Town, no rows in the files) and an id the crosswalk does not list use the conservative population rule', () => {
+    const boys = (crosswalk as Array<{ geography_id: string; place_class?: string | null }>).find((x) => x.geography_id === 'city_boys_town');
+    expect(boys?.place_class).toBeNull();
     expect(geoKind('city_boys_town', 'Boys Town, NE', null)).toBe('place');
-    expect(geoKind('city_not_in_table', 'Nowhere, NE', { acs: 5000, census2020: 5000 })).toBe('city');
-    expect(geoKind('city_not_in_table', 'Nowhere, NE', { acs: 799, census2020: 801 })).toBe('place');
+    expect(geoKind('city_not_in_crosswalk', 'Nowhere, NE', { acs: 5000, census2020: 5000 })).toBe('city');
+    expect(geoKind('city_not_in_crosswalk', 'Nowhere, NE', { acs: 799, census2020: 801 })).toBe('place');
   });
-  it('the table covers every place of the crosswalk except Boys Town and the empty "_cdp" twins (which the name classes)', () => {
-    const missing = (crosswalk as Array<{ geography_id: string; geography_type: string }>)
-      .filter((x) => x.geography_type === 'place' && !x.geography_id.endsWith('_cdp') && censusPlaceClass(x.geography_id) == null)
-      .map((x) => x.geography_id);
-    expect(missing).toEqual(['city_boys_town']);
+  it('the noun of ten reference geographies (the stopgap table gave the same ten)', () => {
+    const noun = (id: string, name: string) => geoKind(id, name);
+    expect(noun('city_mccook', 'McCook, NE')).toBe('city');
+    expect(noun('city_chalco', 'Chalco, NE')).toBe('CDP');
+    expect(noun('city_archer', 'Archer, NE')).toBe('CDP');
+    expect(noun('city_archer_cdp', 'Archer CDP, NE')).toBe('CDP');
+    expect(noun('city_terrytown', 'Terrytown, NE')).toBe('city');
+    expect(noun('city_arlington', 'Arlington, NE')).toBe('village');
+    expect(noun('city_bassett', 'Bassett, NE')).toBe('city');
+    expect(noun('City:Omaha', 'Omaha, NE')).toBe('city');
+    expect(noun('31055', 'Douglas County, NE')).toBe('county');
+    expect(noun('city_boys_town', 'Boys Town, NE')).toBe('place');
+  });
+  it('without a loaded crosswalk (or one that lacks the field) geoKind falls back to the population rule, never throws', () => {
+    resetPlaceOptionsCache();
+    expect(geoKind('city_arlington', 'Arlington, NE', { acs: 1467, census2020: 1300 })).toBe('city');
+    expect(geoKind('city_chalco', 'Chalco, NE')).toBe('place');
+    placesFromCrosswalk((crosswalk as Array<Record<string, unknown>>).map(({ place_class: _c, ...r }) => r));
+    expect(geoKind('city_chalco', 'Chalco, NE')).toBe('place');
+  });
+  it('every place entry of the crosswalk carries place_class: city, village, CDP, or null for Boys Town only; the empty "_cdp" twins are CDPs', () => {
+    const places = (crosswalk as Array<{ geography_id: string; geography_type: string; place_class?: string | null }>).filter((x) => x.geography_type === 'place');
+    expect(places).toHaveLength(622);
+    expect(places.filter((x) => !('place_class' in x))).toEqual([]);
+    expect(places.filter((x) => x.place_class != null && !['city', 'village', 'CDP'].includes(x.place_class))).toEqual([]);
+    expect(places.filter((x) => x.place_class == null).map((x) => x.geography_id)).toEqual(['city_boys_town']);
+    expect(places.filter((x) => x.geography_id.endsWith('_cdp') && x.place_class !== 'CDP')).toEqual([]);
+    expect((crosswalk as Array<{ geography_type: string; place_class?: unknown }>).filter((x) => x.geography_type !== 'place' && 'place_class' in x)).toEqual([]);
+  });
+  it('a place whose class changed over the years carries the newest one: Preston and Seneca CDP are CDPs', () => {
+    expect(geoKind('city_preston', 'Preston, NE')).toBe('CDP');
+    expect(geoKind('city_seneca_cdp', 'Seneca CDP, NE')).toBe('CDP');
   });
 });
 
@@ -582,4 +614,129 @@ describe('B1 sweep: a card with no figure of the place (count line starts "0 for
       expect(bad).toEqual([]);
     });
   }
+});
+
+// ───────────────────────────────────────────────────────────────────────── Release 9 re-test: F1 and F2
+describe('F1 EC-2 "Median Earnings" at a place with no earnings for the group: "Not published for <group> in <place>", the Nebraska figure labelled', () => {
+  it.each(['Archer CDP', 'McCook', 'Cherry County'])('%s: the row says it with the place, never "NE State Avg median earnings not disaggregated"', async (n) => {
+    await mount();
+    const p = byName(n);
+    await p.setup();
+    await focus('black');
+    const c = await runCard('EC-2');
+    const earn = rowsOf(c).find((r) => r.startsWith('Median Earnings'))!;
+    expect(earn).toBeTruthy();
+    expect(earn).toMatch(new RegExp(`^Median Earnings Not published for Black in ${escRe(p.display)}`));
+    expect(earn).not.toMatch(/not disaggregated|ACS 5-year NE estimates/);
+    // a Nebraska figure beside it says so; the count line and the footer agree with the row
+    if (/NE (State )?Avg/.test(earn)) expect(earn).toMatch(new RegExp(`Nebraska statewide, not ${escRe(p.display)}: NE State Avg \\$[\\d,]+`));
+    expect(textOf(c.querySelector('[data-scope-counts]')!)).toMatch(new RegExp(`^0 for ${escRe(p.display)} · 1 not published · [1-9]\\d* statewide-only$`));
+    expect(textOf(c.querySelector('[data-geography-note]')!)).toMatch(/Not published for .*Median Earnings/);
+  });
+  it('Omaha and Douglas keep their own earnings row (a value of the place, not relabelled)', async () => {
+    for (const n of ['Omaha', 'Douglas County']) {
+      await mount();
+      await byName(n).setup();
+      await focus('black');
+      const earn = rowsOf(await runCard('EC-2')).find((r) => r.startsWith('Median Earnings'))!;
+      expect(`${n}: ${earn}`).toMatch(/Median Earnings \(Full-Time\) \$/);
+      expect(earn).not.toMatch(/Not published/);
+      await act(async () => { root.unmount(); }); container.remove();
+    }
+  });
+  it('Nebraska keeps its sentence for a group with no earnings series (no place wording)', async () => {
+    await mount();
+    await focus('nhpi');
+    const earn = rowsOf(await runCard('EC-2')).find((r) => r.startsWith('Median Earnings'));
+    if (earn && /not disaggregated/.test(earn)) expect(earn).toBe('Median Earnings NE State Avg median earnings not disaggregated for NHPI in ACS 5-year NE estimates');
+    expect(earn ?? '').not.toMatch(/Not published for/);
+  });
+});
+
+/** a card whose every figure is Nebraska's while a place is selected: its count line reads "0 for <place> · 0 not published · N statewide-only" */
+const STATEWIDE_ONLY_COUNTS = /^0 for .* · 0 not published · [1-9]\d* statewide-only$/;
+/** a row that names another geography itself (HOLC Omaha, Douglas Co.) states what it describes; it needs no second label */
+const NAMES_OTHER_GEO = /Omaha|Douglas|Lincoln|Lancaster|Sarpy|metro/i;
+/** a figure is a number that is not just a year ("as of 2024", "ACS 2020–2024") */
+const hasFigure = (t: string) => /\d/.test(t.replace(/\b(?:19|20)\d{2}(?:\s*[–-]\s*(?:19|20)?\d{2})?\b/g, ' '));
+/** a row is labelled when its title says statewide or its value says "Nebraska statewide" ("below statewide average" in a value is a comparison, not a label) */
+const labelled = (rl: string, rv: string) => /statewide/i.test(rl) || /Nebraska statewide/i.test(rv) || /^(?:How to read this|About This )/i.test(rl);
+/**
+ * cards that deliberately carry no count line at a place: DM-4 is qualitative context with no figure, GW-5 is a statement of the user's own goal,
+ * UP-1 and CV-2 have rows that name their own city (HOLC Omaha, Omaha City Council), which a "0 for <place>" count line would contradict at Omaha;
+ * their other figure rows say Nebraska statewide (asserted below); DM-6 at a county that has its own REI row (Douglas, Cherry) keeps its old note, which still says
+ * "This tool has no <county> data" over the county's own score (known residual: the REI has no ACS source line, so it cannot yet be reported as "local estimates")
+ */
+const NO_COUNT_LINE_OK = new Set(['GW-5', 'DM-4', 'UP-1', 'CV-2', 'DM-6']);
+
+describe('F2 a card whose figures are all statewide says "Nebraska statewide" on each row, not only in the footer note', () => {
+  for (const p of PLACES) {
+    it(`${p.name}: every figure row of a statewide-only card carries the label; every card carries a geography note; only the listed cards have no count line`, async () => {
+      await mount();
+      await p.setup();
+      await focus('black');
+      const bad: string[] = [];
+      for (const badge of cards().map(badgeOf)) {
+        const c = await runCard(badge);
+        const note = c.querySelector('[data-geography-note]');
+        if (!note) { bad.push(`${p.name} ${badge}: no geography note on the card`); continue; }
+        const counts = c.querySelector('[data-scope-counts]')?.textContent ?? '';
+        if (!counts && !NO_COUNT_LINE_OK.has(badge)) bad.push(`${p.name} ${badge}: no count line and not a listed card`);
+        if (!STATEWIDE_ONLY_COUNTS.test(counts)) continue;
+        for (const el of Array.from(c.querySelectorAll('.az-output .az-result-row'))) {
+          const rl = textOf(el.querySelector('.rl')!), rv = textOf(el.querySelector('.rv')!), r = `${rl} ${rv}`;
+          if (!hasFigure(r) || labelled(rl, rv) || NAMES_OTHER_GEO.test(r)) continue;
+          bad.push(`${p.name} ${badge}: statewide-only card, row without "Nebraska statewide": "${r.slice(0, 130)}"`);
+        }
+      }
+      expect(bad).toEqual([]);
+    });
+  }
+
+  it.each(PLACES.map((p) => p.name))('%s: ED-2, ED-4, CV-1 and CV-3 are statewide-only cards with a count line; UP-1 and CV-2 label the rows that name no city', async (n) => {
+    await mount();
+    const p = byName(n);
+    await p.setup();
+    await focus('black');
+    for (const badge of ['UP-1', 'CV-2']) {
+      const c = await runCard(badge);
+      expect(c.querySelector('[data-scope-counts]')).toBeNull();
+      expect(textOf(c.querySelector('[data-geography-note]')!)).toMatch(/Geography: Nebraska statewide\. This tool has no .* data/);
+      const rows = rowsOf(c);
+      const named = badge === 'UP-1' ? ['Total HOLC Areas Mapped', 'Dissimilarity Index (Proxy)'] : ['Black NE State Senators', 'Black Mayors / County Exec', 'Black U.S. Congress (NE)'];
+      for (const t of named) expect(`${badge}: ${rows.find((r) => r.startsWith(t))}`).toMatch(new RegExp(`${escRe(t)} — Nebraska statewide`));
+      // the rows that name their own city keep that title (no "Nebraska statewide" over Omaha's figures)
+      for (const r of rows.filter((x) => /^(HOLC "Hazardous"|Black Omaha City Council)/.test(x))) expect(r).not.toMatch(/Nebraska statewide/);
+    }
+    for (const badge of ['ED-2', 'ED-4', 'CV-1', 'CV-3']) {
+      const c = await runCard(badge);
+      const counts = textOf(c.querySelector('[data-scope-counts]') ?? c);
+      expect(`${badge}: ${counts}`).toMatch(new RegExp(`${badge}: 0 for ${escRe(p.display)} · 0 not published · [1-9]\\d* statewide-only`));
+      // CV-1 rows that print "not published — sample too small" have no figure but are Nebraska's statement too: every Voter row says so
+      const need = badge === 'CV-1' ? rowsOf(c).filter((r) => /^Voter /.test(r)) : [rowsOf(c).find((r) => hasFigure(r) && !NAMES_OTHER_GEO.test(r))!];
+      expect(need.length).toBeGreaterThan(0);
+      for (const r of need) expect(`${badge}: ${r}`).toMatch(/Nebraska statewide/);
+    }
+  });
+
+  it.each(PLACES.map((p) => p.name))('%s: the CL-2 "Mortgage Denial" row and the WF-1 "All-Race Comparison" row say Nebraska statewide', async (n) => {
+    await mount();
+    await byName(n).setup();
+    await focus('black');
+    const cl2 = rowsOf(await runCard('CL-2')).find((r) => r.startsWith('Mortgage Denial'))!;
+    expect(cl2).toMatch(/Nebraska statewide/);
+    const wf1 = rowsOf(await runCard('WF-1')).find((r) => r.startsWith('All-Race Comparison'))!;
+    expect(wf1).toMatch(/Nebraska statewide/);
+  });
+
+  it('Nebraska statewide: no row of these cards gains a label (there is no place to tell it from)', async () => {
+    await mount();
+    await focus('black');
+    // (WF-1 and the EC cards title their own rows "— Nebraska statewide" from their geography input; these six never did)
+    for (const badge of ['ED-2', 'ED-4', 'UP-1', 'CV-1', 'CV-2', 'CV-3', 'CL-2']) {
+      const c = await runCard(badge);
+      expect(c.querySelector('[data-scope-counts]')).toBeNull();
+      expect(rowsOf(c).filter((r) => /— Nebraska statewide/.test(r))).toEqual([]);
+    }
+  });
 });
