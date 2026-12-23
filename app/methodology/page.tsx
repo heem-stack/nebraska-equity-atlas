@@ -81,7 +81,9 @@ export default function MethodologyPage() {
         </div>
       </header>
 
-      <div className="container" style={{ paddingTop: '2rem', paddingBottom: '4rem', maxWidth: '60rem' }}>
+      {/* the container keeps the site frame so the header, breadcrumb and body share one left edge; the 60rem cap is the reading column inside it */}
+      <div className="container" style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
+      <div style={{ maxWidth: '60rem' }}>
         <section id="scope">
           <h2>What the Atlas measures</h2>
           <p>
@@ -294,6 +296,7 @@ export default function MethodologyPage() {
             <Link href="/downloads">Downloads</Link>, <Link href="/legislation">Legislation tracker</Link>.
           </p>
         </section>
+      </div>
       </div>
     </main>
   );
