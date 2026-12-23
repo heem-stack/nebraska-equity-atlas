@@ -458,7 +458,8 @@ describe('R9 GW-4 shows no typed cost, wage or overhead benchmark', () => {
     await mount('grants');
     await geography(CHERRY);
     const t = spaced(await run('GW-4'));
-    expect(t).toMatch(/Median earnings of workers 16\+ are not published for Black in this geography/);
+    // Round 13 (L2): the line names the place, like every other card (it said "in this geography")
+    expect(t).toMatch(/Median earnings of workers 16\+ are not published for Black in Cherry County, NE/);
   });
 });
 

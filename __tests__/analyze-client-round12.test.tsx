@@ -174,13 +174,13 @@ describe('M2 DM-5 names the geography by its type', () => {
     await byName('Douglas County').setup();
     expect(await statement('DM-5')).toMatch(/\(\d+(?:\.\d+)?% of the county, ACS 2020–2024\)/);
   });
-  it('a place that is not a banner city or a CDP says "of the place" (the atlas does not know village from city)', async () => {
+  it('a place that is not a banner city or a CDP is named by its population (Round 13): McCook, a city of about seven thousand, says "of the city"', async () => {
     await mount();
     await byName('McCook').setup();
     await focus('black');
     const t = await statement('DM-5');
-    expect(t).not.toMatch(/of the city/);
-    expect(t).toMatch(/of the place/);
+    expect(t).toMatch(/of the city/);
+    expect(t).not.toMatch(/of the place/);
   });
 });
 
