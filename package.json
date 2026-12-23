@@ -8,6 +8,7 @@
     "build": "node scripts/build/pages-prebuild.mjs && node scripts/data-pull/wiring/build-home-stats.mjs && node scripts/data-pull/wiring/prune-pages-sources.mjs && next build",
     "data:shards": "node scripts/data-pull/wiring/build-geo-shards.mjs",
     "data:verify-shards": "node scripts/data-pull/wiring/verify-shards.mjs",
+    "data:place-class": "node --max-old-space-size=8000 scripts/data-pull/wiring/build-place-class.mjs",
     "export-data": "python ../pipeline/export_portal_data_v2.py",
     "check-duplicates": "node --max-old-space-size=6000 scripts/audits/check-duplicate-data.mjs",
     "check-sitemap": "node scripts/seo/check-sitemap-static.mjs",

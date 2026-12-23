@@ -154,6 +154,7 @@ export const SEVERITY = {
   GEO_MISSING: 'error',      // a row with no geography id
   VALUE_TWIN: 'error',        // two ids carry the same numbers (>= 90% of sampled cells identical): one is redundant -> supersededBy in the registry
   SOURCE_MISSING: 'warn',    // registry entry without a real source string (warn while owners backfill; becomes an error at zero)
+  PLACE_CLASS: 'error',       // a geo_crosswalk.json place entry without a valid place_class (city | village | CDP | null), or an _cdp/CDP place that is not class CDP
   ZERO_PCT_HIGH_MOE: 'error', // an unsuppressed percent of exactly 0 with MOE > STATS.ZERO_PCT_MAX_MOE_PTS points (fix F97 flags existing files; new files must arrive suppressed)
   NULLS: 'warn',
   CONTAMINATION: 'error',
