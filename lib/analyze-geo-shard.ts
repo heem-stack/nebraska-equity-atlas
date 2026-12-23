@@ -129,6 +129,8 @@ export interface LocalPopulation {
   total: number;
   /** residents of each published group (race alone; Hispanic any race) */
   byRace: Record<string, number>;
+  /** the 2020 decennial census count of the place (PL 94-171), a second source for "how big is this place"; null when the shard has none */
+  census2020: number | null;
 }
 
 /** The newest year's population by race of the shard, or null when the shard has no published total (Archer CDP: every value suppressed). */
@@ -141,7 +143,8 @@ export function buildLocalPopulation(shard: GeoShard): LocalPopulation | null {
   if (typeof total !== 'number' || !(total > 0)) return null;
   const byRace: Record<string, number> = {};
   for (const r of newest) if (SHARD_RACES.has(r.race_group)) byRace[r.race_group] = r.value as number;
-  return { year, total, byRace };
+  const census = decodeShard(shard).find((r) => r.indicator_id === 'dec_pl94171_population' && r.race_group === 'all' && Number(r.year) === 2020 && typeof r.value === 'number' && !r.suppressed)?.value;
+  return { year, total, byRace, census2020: typeof census === 'number' && census > 0 ? census : null };
 }
 
 export interface LoadedGeoShard { rows: IndicatorRow[]; population: LocalPopulation | null }

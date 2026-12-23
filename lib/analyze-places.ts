@@ -1,4 +1,5 @@
 import { fetchData } from '@/lib/fetch-data';
+import { censusPlaceClass } from '@/lib/analyze-place-class';
 
 /**
  * Every Nebraska place that has a place shard (622 incl. census-designated places), for the /analyze geography search (Round 9, F4).
@@ -60,14 +61,33 @@ export function placeGeoId(place: PlaceOption, knownCities: ReadonlyArray<{ id: 
 
 /**
  * The noun for a geography in a sentence ("11.8% of the city", "its share of the CDP"). The atlas knows a county id from a place id, the ten
- * cities of the select ("City:Omaha") and census-designated places (the name carries "CDP"); it does not know a city from a village among
- * the other places, so those are "place" (Round 12, M2: DM-5 said "its share of the city" for Archer CDP).
+ * cities of the select ("City:Omaha") and census-designated places (the name carries "CDP"). The crosswalk gives every other place the type
+ * "place" and no municipal class, but the Census files the atlas is built from do (lib/analyze-place-class.ts, Round 15): that class is used
+ * whenever it is known, so Chalco, Offutt AFB and Woodland Park read "CDP", not "city". Only a place those files give no class falls to the
+ * population rule below. Nebraska law makes a municipality of more than 800 residents a city and a smaller one a village, but a
+ * municipality's class follows proclamation and history, and the Census figures near 800 are estimates; a wrong noun is worse than a neutral one.
+ * So the class is named only when BOTH the latest ACS population and the 2020 census count are clearly on one side of 800, by a margin of
+ * 25%: 1,000 or more is a city, 600 or fewer is a village. Everything else (the two sources disagree, either is inside the band, either is
+ * unknown) stays "place" (Round 12 M2: Archer CDP is a CDP; Round 13: McCook is a city; Round 14: conservative thresholds).
  */
-export type GeoKind = 'county' | 'city' | 'CDP' | 'place';
-export function geoKind(geoId: string, name: string | null): GeoKind {
+export type GeoKind = 'county' | 'city' | 'village' | 'CDP' | 'place';
+/** the 800-resident line between a Nebraska village and a city, and the 25% band around it inside which the class is not named */
+export const NE_CITY_LINE = 800;
+export const NE_CITY_MIN_CLEAR = NE_CITY_LINE * 1.25;
+export const NE_VILLAGE_MAX_CLEAR = NE_CITY_LINE * 0.75;
+/** the two population figures of a place that decide its noun */
+export interface PlacePopulation { acs: number | null; census2020: number | null }
+export function geoKind(geoId: string, name: string | null, population: PlacePopulation | null = null): GeoKind {
   if (geoId.startsWith('City:')) return 'city';
   if (!geoId.startsWith('city_')) return 'county';
-  return /\bCDP\b/.test(name ?? '') || /_cdp$/.test(geoId) ? 'CDP' : 'place';
+  if (/\bCDP\b/.test(name ?? '') || /_cdp$/.test(geoId)) return 'CDP';
+  const known = censusPlaceClass(geoId);
+  if (known) return known;
+  const a = population?.acs, c = population?.census2020;
+  if (a == null || c == null || !Number.isFinite(a) || !Number.isFinite(c) || a <= 0 || c <= 0) return 'place';
+  if (a >= NE_CITY_MIN_CLEAR && c >= NE_CITY_MIN_CLEAR) return 'city';
+  if (a <= NE_VILLAGE_MAX_CLEAR && c <= NE_VILLAGE_MAX_CLEAR) return 'village';
+  return 'place';
 }
 
 let cache: Promise<PlaceOption[]> | null = null;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { loadPlaceOptions, searchPlaces, type PlaceOption } from '@/lib/analyze-places';
 
 /**
@@ -10,7 +10,12 @@ import { loadPlaceOptions, searchPlaces, type PlaceOption } from '@/lib/analyze-
  *
  * `selectedName` is the label of the place the geography select currently holds ("" for Nebraska or a county): the box shows it, so the box
  * never keeps an old pick after the select changes (Round 12, L1). Text the reader types without picking is left alone.
+ *
+ * While the list cannot be loaded the control does not ask for the file on every keystroke (Round 13: six requests for "omaha"): it asks again
+ * when the reader focuses the box again, or clicks or types after a short cooldown, and the status line says exactly that.
  */
+const RETRY_COOLDOWN_MS = 5000;
+
 export default function PlaceSearch({ onPick, selectedName = '' }: { onPick: (place: PlaceOption) => void; selectedName?: string }) {
   const inputId = useId();
   const listId = `${inputId}-list`;
@@ -21,10 +26,13 @@ export default function PlaceSearch({ onPick, selectedName = '' }: { onPick: (pl
   const [places, setPlaces] = useState<PlaceOption[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
+  const lastTry = useRef(0);
 
-  // the list is loaded when the reader first uses the control
-  const ensureLoaded = () => {
+  // the list is loaded when the reader first uses the control; after a failure, focusing the box again retries at once, clicking or typing retries after the cooldown
+  const ensureLoaded = (trigger: 'focus' | 'use' = 'use') => {
     if (places || loading) return;
+    if (failed && trigger === 'use' && Date.now() - lastTry.current < RETRY_COOLDOWN_MS) return;
+    lastTry.current = Date.now();
     setLoading(true);
     setFailed(false);
     loadPlaceOptions().then(
@@ -55,7 +63,8 @@ export default function PlaceSearch({ onPick, selectedName = '' }: { onPick: (pl
         spellCheck={false}
         placeholder="Start typing, e.g. Archer"
         value={query}
-        onFocus={() => { ensureLoaded(); setOpen(true); }}
+        onFocus={() => { ensureLoaded('focus'); setOpen(true); }}
+        onClick={() => ensureLoaded()}
         onChange={(e) => { ensureLoaded(); setQuery(e.target.value); setActive(0); setOpen(true); }}
         onBlur={() => { setTimeout(() => setOpen(false), 120); }}
         onKeyDown={(e) => {
@@ -90,7 +99,7 @@ export default function PlaceSearch({ onPick, selectedName = '' }: { onPick: (pl
         ))}
       </ul>
       <span role="status" aria-live="polite" className="az-place-status" style={{ fontSize: '0.8rem', color: 'var(--g-ink-light)' }}>
-        {failed ? 'Could not load the list of places. Click in the box to try again.'
+        {failed ? 'Could not load the list of places. Click in the box, or type again in a few seconds, to try again.'
           : !places && loading ? 'Loading places…'
           : places && query.trim() === '' ? `${places.length} places, including census-designated places (CDPs).`
           : places && open && matches.length === 0 ? `No place matches “${query.trim()}”.`
