@@ -1,0 +1,3621 @@
+{
+ "_meta": {
+  "name": "Black population concentration by ZIP code (ZCTA)",
+  "generator": "scripts/zcta-gap/build-zcta-gap.py",
+  "source": "ACS 2024 5-year B01001 (acs5_b01001_population) as served in public/data/geo_shards/zcta",
+  "meaning": "percentile (0-100: the share of Nebraska ZIP codes with an estimate whose Black share is strictly smaller; 0 = no Black residents estimated, null = no estimate at all) of the ZIP's Black share of its total population. Descriptive geography only: NOT a measure of disparity, need or displacement risk.",
+  "year": 2024,
+  "zctas": 611,
+  "with_estimate": 582
+ },
+ "zctas": {
+  "68001": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 59
+  },
+  "68002": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2602
+  },
+  "68003": {
+   "percentile": 60.481,
+   "black_share": 0.001168,
+   "black_population": 6,
+   "total_population": 5139
+  },
+  "68004": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 922
+  },
+  "68005": {
+   "percentile": 96.22,
+   "black_share": 0.081332,
+   "black_population": 1788,
+   "total_population": 21984
+  },
+  "68007": {
+   "percentile": 93.643,
+   "black_share": 0.053952,
+   "black_population": 1054,
+   "total_population": 19536
+  },
+  "68008": {
+   "percentile": 71.821,
+   "black_share": 0.004367,
+   "black_population": 56,
+   "total_population": 12823
+  },
+  "68010": {
+   "percentile": 99.485,
+   "black_share": 0.333745,
+   "black_population": 270,
+   "total_population": 809
+  },
+  "68014": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 283
+  },
+  "68015": {
+   "percentile": 87.629,
+   "black_share": 0.019417,
+   "black_population": 24,
+   "total_population": 1236
+  },
+  "68016": {
+   "percentile": 86.082,
+   "black_share": 0.016393,
+   "black_population": 7,
+   "total_population": 427
+  },
+  "68017": {
+   "percentile": 59.966,
+   "black_share": 0.001011,
+   "black_population": 2,
+   "total_population": 1979
+  },
+  "68018": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 508
+  },
+  "68019": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 386
+  },
+  "68020": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 644
+  },
+  "68022": {
+   "percentile": 79.038,
+   "black_share": 0.008895,
+   "black_population": 325,
+   "total_population": 36538
+  },
+  "68023": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2687
+  },
+  "68025": {
+   "percentile": 74.227,
+   "black_share": 0.00537,
+   "black_population": 170,
+   "total_population": 31658
+  },
+  "68026": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68028": {
+   "percentile": 70.619,
+   "black_share": 0.003993,
+   "black_population": 70,
+   "total_population": 17529
+  },
+  "68029": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 918
+  },
+  "68030": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 671
+  },
+  "68031": {
+   "percentile": 81.443,
+   "black_share": 0.010971,
+   "black_population": 20,
+   "total_population": 1823
+  },
+  "68033": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 287
+  },
+  "68034": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 627
+  },
+  "68036": {
+   "percentile": 75.086,
+   "black_share": 0.00578,
+   "black_population": 2,
+   "total_population": 346
+  },
+  "68037": {
+   "percentile": 67.354,
+   "black_share": 0.002773,
+   "black_population": 7,
+   "total_population": 2524
+  },
+  "68038": {
+   "percentile": 70.103,
+   "black_share": 0.003577,
+   "black_population": 5,
+   "total_population": 1398
+  },
+  "68039": {
+   "percentile": 81.959,
+   "black_share": 0.011349,
+   "black_population": 9,
+   "total_population": 793
+  },
+  "68040": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 325
+  },
+  "68041": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1005
+  },
+  "68042": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 130
+  },
+  "68044": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 715
+  },
+  "68045": {
+   "percentile": 69.416,
+   "black_share": 0.003452,
+   "black_population": 7,
+   "total_population": 2028
+  },
+  "68046": {
+   "percentile": 92.44,
+   "black_share": 0.04338,
+   "black_population": 1522,
+   "total_population": 35085
+  },
+  "68047": {
+   "percentile": 66.495,
+   "black_share": 0.002388,
+   "black_population": 5,
+   "total_population": 2094
+  },
+  "68048": {
+   "percentile": 69.931,
+   "black_share": 0.003573,
+   "black_population": 48,
+   "total_population": 13435
+  },
+  "68050": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 527
+  },
+  "68055": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 315
+  },
+  "68056": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68057": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1379
+  },
+  "68058": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 378
+  },
+  "68059": {
+   "percentile": 60.653,
+   "black_share": 0.001186,
+   "black_population": 4,
+   "total_population": 3373
+  },
+  "68061": {
+   "percentile": 59.107,
+   "black_share": 0.000882,
+   "black_population": 2,
+   "total_population": 2268
+  },
+  "68062": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 267
+  },
+  "68063": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 244
+  },
+  "68064": {
+   "percentile": 80.756,
+   "black_share": 0.010381,
+   "black_population": 42,
+   "total_population": 4046
+  },
+  "68065": {
+   "percentile": 74.399,
+   "black_share": 0.005521,
+   "black_population": 8,
+   "total_population": 1449
+  },
+  "68066": {
+   "percentile": 66.323,
+   "black_share": 0.002357,
+   "black_population": 14,
+   "total_population": 5941
+  },
+  "68067": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1068
+  },
+  "68068": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 198
+  },
+  "68069": {
+   "percentile": 84.192,
+   "black_share": 0.014344,
+   "black_population": 46,
+   "total_population": 3207
+  },
+  "68070": {
+   "percentile": 83.162,
+   "black_share": 0.013433,
+   "black_population": 9,
+   "total_population": 670
+  },
+  "68071": {
+   "percentile": 61.512,
+   "black_share": 0.00139,
+   "black_population": 3,
+   "total_population": 2159
+  },
+  "68072": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 69
+  },
+  "68073": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2993
+  },
+  "68102": {
+   "percentile": 98.625,
+   "black_share": 0.182144,
+   "black_population": 1779,
+   "total_population": 9767
+  },
+  "68103": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68104": {
+   "percentile": 99.313,
+   "black_share": 0.254111,
+   "black_population": 9319,
+   "total_population": 36673
+  },
+  "68105": {
+   "percentile": 95.533,
+   "black_share": 0.071206,
+   "black_population": 1624,
+   "total_population": 22807
+  },
+  "68106": {
+   "percentile": 96.048,
+   "black_share": 0.080946,
+   "black_population": 1718,
+   "total_population": 21224
+  },
+  "68107": {
+   "percentile": 96.564,
+   "black_share": 0.083133,
+   "black_population": 2622,
+   "total_population": 31540
+  },
+  "68108": {
+   "percentile": 92.612,
+   "black_share": 0.047469,
+   "black_population": 692,
+   "total_population": 14578
+  },
+  "68109": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68110": {
+   "percentile": 99.656,
+   "black_share": 0.355727,
+   "black_population": 3283,
+   "total_population": 9229
+  },
+  "68111": {
+   "percentile": 99.828,
+   "black_share": 0.505576,
+   "black_population": 12240,
+   "total_population": 24210
+  },
+  "68112": {
+   "percentile": 99.141,
+   "black_share": 0.23834,
+   "black_population": 2877,
+   "total_population": 12071
+  },
+  "68113": {
+   "percentile": 96.392,
+   "black_share": 0.081839,
+   "black_population": 73,
+   "total_population": 892
+  },
+  "68114": {
+   "percentile": 96.907,
+   "black_share": 0.0886,
+   "black_population": 1559,
+   "total_population": 17596
+  },
+  "68116": {
+   "percentile": 93.127,
+   "black_share": 0.04939,
+   "black_population": 1704,
+   "total_population": 34501
+  },
+  "68117": {
+   "percentile": 86.254,
+   "black_share": 0.01751,
+   "black_population": 144,
+   "total_population": 8224
+  },
+  "68118": {
+   "percentile": 65.12,
+   "black_share": 0.002181,
+   "black_population": 20,
+   "total_population": 9169
+  },
+  "68122": {
+   "percentile": 98.969,
+   "black_share": 0.215324,
+   "black_population": 2875,
+   "total_population": 13352
+  },
+  "68123": {
+   "percentile": 95.189,
+   "black_share": 0.063277,
+   "black_population": 2139,
+   "total_population": 33804
+  },
+  "68124": {
+   "percentile": 92.096,
+   "black_share": 0.041015,
+   "black_population": 635,
+   "total_population": 15482
+  },
+  "68127": {
+   "percentile": 91.581,
+   "black_share": 0.039348,
+   "black_population": 806,
+   "total_population": 20484
+  },
+  "68128": {
+   "percentile": 92.268,
+   "black_share": 0.04164,
+   "black_population": 788,
+   "total_population": 18924
+  },
+  "68130": {
+   "percentile": 88.316,
+   "black_share": 0.020302,
+   "black_population": 441,
+   "total_population": 21722
+  },
+  "68131": {
+   "percentile": 98.797,
+   "black_share": 0.20501,
+   "black_population": 3036,
+   "total_population": 14809
+  },
+  "68132": {
+   "percentile": 97.079,
+   "black_share": 0.097923,
+   "black_population": 1367,
+   "total_population": 13960
+  },
+  "68133": {
+   "percentile": 92.784,
+   "black_share": 0.04834,
+   "black_population": 712,
+   "total_population": 14729
+  },
+  "68134": {
+   "percentile": 97.595,
+   "black_share": 0.130451,
+   "black_population": 3760,
+   "total_population": 28823
+  },
+  "68135": {
+   "percentile": 83.849,
+   "black_share": 0.014186,
+   "black_population": 433,
+   "total_population": 30523
+  },
+  "68136": {
+   "percentile": 87.973,
+   "black_share": 0.019672,
+   "black_population": 436,
+   "total_population": 22163
+  },
+  "68137": {
+   "percentile": 88.832,
+   "black_share": 0.02249,
+   "black_population": 546,
+   "total_population": 24277
+  },
+  "68138": {
+   "percentile": 72.165,
+   "black_share": 0.00444,
+   "black_population": 52,
+   "total_population": 11713
+  },
+  "68139": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68142": {
+   "percentile": 94.33,
+   "black_share": 0.058602,
+   "black_population": 264,
+   "total_population": 4505
+  },
+  "68144": {
+   "percentile": 91.065,
+   "black_share": 0.034276,
+   "black_population": 882,
+   "total_population": 25732
+  },
+  "68145": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68147": {
+   "percentile": 89.863,
+   "black_share": 0.026549,
+   "black_population": 330,
+   "total_population": 12430
+  },
+  "68152": {
+   "percentile": 98.454,
+   "black_share": 0.180828,
+   "black_population": 1228,
+   "total_population": 6791
+  },
+  "68154": {
+   "percentile": 94.502,
+   "black_share": 0.058811,
+   "black_population": 1415,
+   "total_population": 24060
+  },
+  "68157": {
+   "percentile": 92.955,
+   "black_share": 0.048934,
+   "black_population": 257,
+   "total_population": 5252
+  },
+  "68164": {
+   "percentile": 97.251,
+   "black_share": 0.111539,
+   "black_population": 3186,
+   "total_population": 28564
+  },
+  "68175": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68178": {
+   "percentile": 94.845,
+   "black_share": 0.062529,
+   "black_population": 137,
+   "total_population": 2191
+  },
+  "68179": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68180": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68182": {
+   "percentile": 93.471,
+   "black_share": 0.052069,
+   "black_population": 39,
+   "total_population": 749
+  },
+  "68183": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68197": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68198": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68301": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1549
+  },
+  "68303": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 233
+  },
+  "68304": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 414
+  },
+  "68305": {
+   "percentile": 77.663,
+   "black_share": 0.007584,
+   "black_population": 33,
+   "total_population": 4351
+  },
+  "68307": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 336
+  },
+  "68309": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 117
+  },
+  "68310": {
+   "percentile": 76.804,
+   "black_share": 0.007096,
+   "black_population": 100,
+   "total_population": 14093
+  },
+  "68313": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 758
+  },
+  "68314": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 361
+  },
+  "68315": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 70
+  },
+  "68316": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 414
+  },
+  "68317": {
+   "percentile": 89.003,
+   "black_share": 0.023185,
+   "black_population": 46,
+   "total_population": 1984
+  },
+  "68318": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 572
+  },
+  "68319": {
+   "percentile": 90.722,
+   "black_share": 0.030063,
+   "black_population": 19,
+   "total_population": 632
+  },
+  "68320": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 348
+  },
+  "68321": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 480
+  },
+  "68322": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 513
+  },
+  "68323": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 244
+  },
+  "68324": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 162
+  },
+  "68325": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 131
+  },
+  "68326": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 339
+  },
+  "68327": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 383
+  },
+  "68328": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 493
+  },
+  "68329": {
+   "percentile": 82.646,
+   "black_share": 0.01209,
+   "black_population": 7,
+   "total_population": 579
+  },
+  "68330": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 71
+  },
+  "68331": {
+   "percentile": 91.237,
+   "black_share": 0.03493,
+   "black_population": 35,
+   "total_population": 1002
+  },
+  "68332": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 93
+  },
+  "68333": {
+   "percentile": 75.773,
+   "black_share": 0.006031,
+   "black_population": 56,
+   "total_population": 9286
+  },
+  "68335": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 395
+  },
+  "68336": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 496
+  },
+  "68337": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 326
+  },
+  "68338": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 217
+  },
+  "68339": {
+   "percentile": 58.763,
+   "black_share": 0.000867,
+   "black_population": 1,
+   "total_population": 1154
+  },
+  "68340": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 989
+  },
+  "68341": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 821
+  },
+  "68342": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 497
+  },
+  "68343": {
+   "percentile": 73.368,
+   "black_share": 0.00496,
+   "black_population": 5,
+   "total_population": 1008
+  },
+  "68344": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 544
+  },
+  "68345": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 245
+  },
+  "68346": {
+   "percentile": 79.381,
+   "black_share": 0.009191,
+   "black_population": 5,
+   "total_population": 544
+  },
+  "68347": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2508
+  },
+  "68348": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 341
+  },
+  "68349": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1224
+  },
+  "68350": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 173
+  },
+  "68351": {
+   "percentile": 88.488,
+   "black_share": 0.020384,
+   "black_population": 17,
+   "total_population": 834
+  },
+  "68352": {
+   "percentile": 72.337,
+   "black_share": 0.004455,
+   "black_population": 22,
+   "total_population": 4938
+  },
+  "68354": {
+   "percentile": 78.007,
+   "black_share": 0.008111,
+   "black_population": 7,
+   "total_population": 863
+  },
+  "68355": {
+   "percentile": 78.179,
+   "black_share": 0.00823,
+   "black_population": 40,
+   "total_population": 4860
+  },
+  "68357": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 347
+  },
+  "68358": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1701
+  },
+  "68359": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1546
+  },
+  "68360": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 504
+  },
+  "68361": {
+   "percentile": 78.522,
+   "black_share": 0.008554,
+   "black_population": 20,
+   "total_population": 2338
+  },
+  "68362": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 30
+  },
+  "68364": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 309
+  },
+  "68365": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 288
+  },
+  "68366": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 957
+  },
+  "68367": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 342
+  },
+  "68368": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 477
+  },
+  "68370": {
+   "percentile": 62.199,
+   "black_share": 0.001548,
+   "black_population": 3,
+   "total_population": 1938
+  },
+  "68371": {
+   "percentile": 65.979,
+   "black_share": 0.002283,
+   "black_population": 3,
+   "total_population": 1314
+  },
+  "68372": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 4135
+  },
+  "68375": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 69
+  },
+  "68376": {
+   "percentile": 90.55,
+   "black_share": 0.028249,
+   "black_population": 35,
+   "total_population": 1239
+  },
+  "68377": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 412
+  },
+  "68378": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 677
+  },
+  "68379": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 42
+  },
+  "68380": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 46
+  },
+  "68381": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 159
+  },
+  "68382": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 72
+  },
+  "68401": {
+   "percentile": 81.1,
+   "black_share": 0.010695,
+   "black_population": 12,
+   "total_population": 1122
+  },
+  "68402": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1459
+  },
+  "68403": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 206
+  },
+  "68404": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1039
+  },
+  "68405": {
+   "percentile": 90.034,
+   "black_share": 0.026853,
+   "black_population": 96,
+   "total_population": 3575
+  },
+  "68406": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 468
+  },
+  "68407": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 878
+  },
+  "68409": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 625
+  },
+  "68410": {
+   "percentile": 85.223,
+   "black_share": 0.015033,
+   "black_population": 135,
+   "total_population": 8980
+  },
+  "68413": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 558
+  },
+  "68414": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 102
+  },
+  "68415": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 508
+  },
+  "68416": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 175
+  },
+  "68417": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 273
+  },
+  "68418": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1109
+  },
+  "68419": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 242
+  },
+  "68420": {
+   "percentile": 62.715,
+   "black_share": 0.001594,
+   "black_population": 2,
+   "total_population": 1255
+  },
+  "68421": {
+   "percentile": 93.986,
+   "black_share": 0.055724,
+   "black_population": 55,
+   "total_population": 987
+  },
+  "68422": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 818
+  },
+  "68423": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 688
+  },
+  "68424": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 707
+  },
+  "68428": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1332
+  },
+  "68429": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 59
+  },
+  "68430": {
+   "percentile": 84.536,
+   "black_share": 0.01458,
+   "black_population": 29,
+   "total_population": 1989
+  },
+  "68431": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 269
+  },
+  "68433": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 196
+  },
+  "68434": {
+   "percentile": 73.196,
+   "black_share": 0.004726,
+   "black_population": 43,
+   "total_population": 9099
+  },
+  "68436": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 527
+  },
+  "68437": {
+   "percentile": 70.79,
+   "black_share": 0.004049,
+   "black_population": 1,
+   "total_population": 247
+  },
+  "68438": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 176
+  },
+  "68439": {
+   "percentile": 76.976,
+   "black_share": 0.007236,
+   "black_population": 5,
+   "total_population": 691
+  },
+  "68440": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 109
+  },
+  "68441": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 133
+  },
+  "68442": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 211
+  },
+  "68443": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1200
+  },
+  "68444": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 44
+  },
+  "68445": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 161
+  },
+  "68446": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2792
+  },
+  "68447": {
+   "percentile": 64.089,
+   "black_share": 0.001923,
+   "black_population": 1,
+   "total_population": 520
+  },
+  "68448": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 225
+  },
+  "68450": {
+   "percentile": 95.876,
+   "black_share": 0.076504,
+   "black_population": 239,
+   "total_population": 3124
+  },
+  "68452": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 67
+  },
+  "68453": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 280
+  },
+  "68454": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 778
+  },
+  "68455": {
+   "percentile": 88.144,
+   "black_share": 0.019953,
+   "black_population": 17,
+   "total_population": 852
+  },
+  "68456": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1215
+  },
+  "68457": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 460
+  },
+  "68458": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 226
+  },
+  "68460": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 601
+  },
+  "68461": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 503
+  },
+  "68462": {
+   "percentile": 67.182,
+   "black_share": 0.002638,
+   "black_population": 13,
+   "total_population": 4928
+  },
+  "68463": {
+   "percentile": 63.23,
+   "black_share": 0.001638,
+   "black_population": 3,
+   "total_population": 1831
+  },
+  "68464": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 392
+  },
+  "68465": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2543
+  },
+  "68466": {
+   "percentile": 68.213,
+   "black_share": 0.002946,
+   "black_population": 5,
+   "total_population": 1697
+  },
+  "68467": {
+   "percentile": 85.395,
+   "black_share": 0.015127,
+   "black_population": 147,
+   "total_population": 9718
+  },
+  "68501": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68502": {
+   "percentile": 95.017,
+   "black_share": 0.06264,
+   "black_population": 1619,
+   "total_population": 25846
+  },
+  "68503": {
+   "percentile": 97.938,
+   "black_share": 0.139094,
+   "black_population": 2207,
+   "total_population": 15867
+  },
+  "68504": {
+   "percentile": 93.814,
+   "black_share": 0.054404,
+   "black_population": 940,
+   "total_population": 17278
+  },
+  "68505": {
+   "percentile": 90.378,
+   "black_share": 0.027397,
+   "black_population": 516,
+   "total_population": 18834
+  },
+  "68506": {
+   "percentile": 87.457,
+   "black_share": 0.018597,
+   "black_population": 512,
+   "total_population": 27531
+  },
+  "68507": {
+   "percentile": 86.598,
+   "black_share": 0.017718,
+   "black_population": 284,
+   "total_population": 16029
+  },
+  "68508": {
+   "percentile": 93.299,
+   "black_share": 0.051038,
+   "black_population": 927,
+   "total_population": 18163
+  },
+  "68510": {
+   "percentile": 91.753,
+   "black_share": 0.040173,
+   "black_population": 779,
+   "total_population": 19391
+  },
+  "68512": {
+   "percentile": 86.77,
+   "black_share": 0.017751,
+   "black_population": 245,
+   "total_population": 13802
+  },
+  "68514": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 420
+  },
+  "68516": {
+   "percentile": 83.677,
+   "black_share": 0.013987,
+   "black_population": 684,
+   "total_population": 48903
+  },
+  "68517": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 415
+  },
+  "68520": {
+   "percentile": 71.306,
+   "black_share": 0.004345,
+   "black_population": 12,
+   "total_population": 2762
+  },
+  "68521": {
+   "percentile": 91.924,
+   "black_share": 0.040297,
+   "black_population": 1493,
+   "total_population": 37050
+  },
+  "68522": {
+   "percentile": 96.735,
+   "black_share": 0.084726,
+   "black_population": 1257,
+   "total_population": 14836
+  },
+  "68523": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2031
+  },
+  "68524": {
+   "percentile": 90.893,
+   "black_share": 0.032741,
+   "black_population": 201,
+   "total_population": 6139
+  },
+  "68526": {
+   "percentile": 77.148,
+   "black_share": 0.007301,
+   "black_population": 58,
+   "total_population": 7944
+  },
+  "68527": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2318
+  },
+  "68528": {
+   "percentile": 94.674,
+   "black_share": 0.061048,
+   "black_population": 444,
+   "total_population": 7273
+  },
+  "68529": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68531": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 186
+  },
+  "68532": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 785
+  },
+  "68542": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68583": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68588": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68601": {
+   "percentile": 77.835,
+   "black_share": 0.008047,
+   "black_population": 249,
+   "total_population": 30944
+  },
+  "68602": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68620": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2986
+  },
+  "68621": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 204
+  },
+  "68622": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 427
+  },
+  "68623": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 356
+  },
+  "68624": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1009
+  },
+  "68626": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 563
+  },
+  "68627": {
+   "percentile": 61.168,
+   "black_share": 0.001247,
+   "black_population": 1,
+   "total_population": 802
+  },
+  "68628": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 848
+  },
+  "68629": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1336
+  },
+  "68631": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 337
+  },
+  "68632": {
+   "percentile": 67.526,
+   "black_share": 0.00279,
+   "black_population": 11,
+   "total_population": 3942
+  },
+  "68633": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 930
+  },
+  "68634": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 635
+  },
+  "68635": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 456
+  },
+  "68636": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1224
+  },
+  "68637": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 317
+  },
+  "68638": {
+   "percentile": 60.825,
+   "black_share": 0.001202,
+   "black_population": 2,
+   "total_population": 1664
+  },
+  "68640": {
+   "percentile": 66.838,
+   "black_share": 0.002475,
+   "black_population": 3,
+   "total_population": 1212
+  },
+  "68641": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 939
+  },
+  "68642": {
+   "percentile": 58.247,
+   "black_share": 0.000614,
+   "black_population": 1,
+   "total_population": 1628
+  },
+  "68643": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1019
+  },
+  "68644": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 762
+  },
+  "68647": {
+   "percentile": 67.869,
+   "black_share": 0.002849,
+   "black_population": 2,
+   "total_population": 702
+  },
+  "68648": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 349
+  },
+  "68649": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1748
+  },
+  "68651": {
+   "percentile": 58.419,
+   "black_share": 0.000733,
+   "black_population": 1,
+   "total_population": 1364
+  },
+  "68652": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 630
+  },
+  "68653": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 748
+  },
+  "68654": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 569
+  },
+  "68655": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 112
+  },
+  "68658": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 604
+  },
+  "68659": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 220
+  },
+  "68660": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 893
+  },
+  "68661": {
+   "percentile": 95.361,
+   "black_share": 0.064084,
+   "black_population": 478,
+   "total_population": 7459
+  },
+  "68662": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1088
+  },
+  "68663": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 782
+  },
+  "68664": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 293
+  },
+  "68665": {
+   "percentile": 72.852,
+   "black_share": 0.004702,
+   "black_population": 3,
+   "total_population": 638
+  },
+  "68666": {
+   "percentile": 75.601,
+   "black_share": 0.005945,
+   "black_population": 9,
+   "total_population": 1514
+  },
+  "68667": {
+   "percentile": 95.704,
+   "black_share": 0.072727,
+   "black_population": 8,
+   "total_population": 110
+  },
+  "68669": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 493
+  },
+  "68701": {
+   "percentile": 80.069,
+   "black_share": 0.00939,
+   "black_population": 295,
+   "total_population": 31417
+  },
+  "68702": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68710": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 754
+  },
+  "68711": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 60
+  },
+  "68713": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2285
+  },
+  "68714": {
+   "percentile": 58.935,
+   "black_share": 0.000878,
+   "black_population": 1,
+   "total_population": 1139
+  },
+  "68715": {
+   "percentile": 68.729,
+   "black_share": 0.003183,
+   "black_population": 6,
+   "total_population": 1885
+  },
+  "68716": {
+   "percentile": 82.131,
+   "black_share": 0.011677,
+   "black_population": 11,
+   "total_population": 942
+  },
+  "68717": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 184
+  },
+  "68718": {
+   "percentile": 63.746,
+   "black_share": 0.001871,
+   "black_population": 3,
+   "total_population": 1603
+  },
+  "68719": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 154
+  },
+  "68720": {
+   "percentile": 98.282,
+   "black_share": 0.164,
+   "black_population": 41,
+   "total_population": 250
+  },
+  "68722": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 384
+  },
+  "68723": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 678
+  },
+  "68724": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 276
+  },
+  "68725": {
+   "percentile": 62.027,
+   "black_share": 0.001546,
+   "black_population": 1,
+   "total_population": 647
+  },
+  "68726": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 724
+  },
+  "68727": {
+   "percentile": 75.258,
+   "black_share": 0.005839,
+   "black_population": 4,
+   "total_population": 685
+  },
+  "68728": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 247
+  },
+  "68729": {
+   "percentile": 89.519,
+   "black_share": 0.02536,
+   "black_population": 44,
+   "total_population": 1735
+  },
+  "68730": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2156
+  },
+  "68731": {
+   "percentile": 58.591,
+   "black_share": 0.000865,
+   "black_population": 3,
+   "total_population": 3469
+  },
+  "68732": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 153
+  },
+  "68733": {
+   "percentile": 59.45,
+   "black_share": 0.000908,
+   "black_population": 1,
+   "total_population": 1101
+  },
+  "68734": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 130
+  },
+  "68735": {
+   "percentile": 60.997,
+   "black_share": 0.001208,
+   "black_population": 1,
+   "total_population": 828
+  },
+  "68736": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 525
+  },
+  "68738": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68739": {
+   "percentile": 68.041,
+   "black_share": 0.002858,
+   "black_population": 8,
+   "total_population": 2799
+  },
+  "68740": {
+   "percentile": 60.309,
+   "black_share": 0.001081,
+   "black_population": 1,
+   "total_population": 925
+  },
+  "68741": {
+   "percentile": 78.351,
+   "black_share": 0.008547,
+   "black_population": 5,
+   "total_population": 585
+  },
+  "68742": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 376
+  },
+  "68743": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 814
+  },
+  "68745": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1737
+  },
+  "68746": {
+   "percentile": 73.54,
+   "black_share": 0.004975,
+   "black_population": 1,
+   "total_population": 201
+  },
+  "68747": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 198
+  },
+  "68748": {
+   "percentile": 68.385,
+   "black_share": 0.002956,
+   "black_population": 8,
+   "total_population": 2706
+  },
+  "68749": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 61
+  },
+  "68751": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 76
+  },
+  "68752": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 543
+  },
+  "68753": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 39
+  },
+  "68755": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 397
+  },
+  "68756": {
+   "percentile": 74.57,
+   "black_share": 0.005522,
+   "black_population": 10,
+   "total_population": 1811
+  },
+  "68757": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 783
+  },
+  "68758": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1199
+  },
+  "68759": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 349
+  },
+  "68760": {
+   "percentile": 59.278,
+   "black_share": 0.000888,
+   "black_population": 1,
+   "total_population": 1126
+  },
+  "68761": {
+   "percentile": 65.636,
+   "black_share": 0.002262,
+   "black_population": 1,
+   "total_population": 442
+  },
+  "68763": {
+   "percentile": 78.866,
+   "black_share": 0.008749,
+   "black_population": 40,
+   "total_population": 4572
+  },
+  "68764": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 819
+  },
+  "68765": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1123
+  },
+  "68766": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 308
+  },
+  "68767": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 3401
+  },
+  "68768": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 731
+  },
+  "68769": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1722
+  },
+  "68770": {
+   "percentile": 82.99,
+   "black_share": 0.01257,
+   "black_population": 18,
+   "total_population": 1432
+  },
+  "68771": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1412
+  },
+  "68773": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 283
+  },
+  "68774": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 238
+  },
+  "68776": {
+   "percentile": 97.423,
+   "black_share": 0.119951,
+   "black_population": 1844,
+   "total_population": 15373
+  },
+  "68777": {
+   "percentile": 68.9,
+   "black_share": 0.003257,
+   "black_population": 2,
+   "total_population": 614
+  },
+  "68778": {
+   "percentile": 63.402,
+   "black_share": 0.001751,
+   "black_population": 1,
+   "total_population": 571
+  },
+  "68779": {
+   "percentile": 69.759,
+   "black_share": 0.003541,
+   "black_population": 8,
+   "total_population": 2259
+  },
+  "68780": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 991
+  },
+  "68781": {
+   "percentile": 65.808,
+   "black_share": 0.002266,
+   "black_population": 3,
+   "total_population": 1324
+  },
+  "68783": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 964
+  },
+  "68784": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1740
+  },
+  "68785": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 234
+  },
+  "68786": {
+   "percentile": 77.32,
+   "black_share": 0.007407,
+   "black_population": 8,
+   "total_population": 1080
+  },
+  "68787": {
+   "percentile": 84.364,
+   "black_share": 0.014578,
+   "black_population": 99,
+   "total_population": 6791
+  },
+  "68788": {
+   "percentile": 71.649,
+   "black_share": 0.004359,
+   "black_population": 20,
+   "total_population": 4588
+  },
+  "68789": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 127
+  },
+  "68790": {
+   "percentile": 60.137,
+   "black_share": 0.001074,
+   "black_population": 1,
+   "total_population": 931
+  },
+  "68791": {
+   "percentile": 61.684,
+   "black_share": 0.001468,
+   "black_population": 3,
+   "total_population": 2044
+  },
+  "68792": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 340
+  },
+  "68801": {
+   "percentile": 94.158,
+   "black_share": 0.056093,
+   "black_population": 1729,
+   "total_population": 30824
+  },
+  "68802": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68803": {
+   "percentile": 90.206,
+   "black_share": 0.027179,
+   "black_population": 694,
+   "total_population": 25534
+  },
+  "68810": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 862
+  },
+  "68812": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 642
+  },
+  "68813": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 518
+  },
+  "68814": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 984
+  },
+  "68815": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 652
+  },
+  "68816": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 137
+  },
+  "68817": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 340
+  },
+  "68818": {
+   "percentile": 64.948,
+   "black_share": 0.002113,
+   "black_population": 12,
+   "total_population": 5680
+  },
+  "68820": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 343
+  },
+  "68821": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 89
+  },
+  "68822": {
+   "percentile": 79.21,
+   "black_share": 0.008997,
+   "black_population": 39,
+   "total_population": 4335
+  },
+  "68823": {
+   "percentile": 64.605,
+   "black_share": 0.002066,
+   "black_population": 4,
+   "total_population": 1936
+  },
+  "68824": {
+   "percentile": 87.113,
+   "black_share": 0.018566,
+   "black_population": 29,
+   "total_population": 1562
+  },
+  "68825": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 995
+  },
+  "68826": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 3944
+  },
+  "68827": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 761
+  },
+  "68828": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 204
+  },
+  "68831": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 705
+  },
+  "68832": {
+   "percentile": 59.622,
+   "black_share": 0.000941,
+   "black_population": 2,
+   "total_population": 2126
+  },
+  "68833": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 148
+  },
+  "68834": {
+   "percentile": 86.426,
+   "black_share": 0.017621,
+   "black_population": 4,
+   "total_population": 227
+  },
+  "68835": {
+   "percentile": 71.478,
+   "black_share": 0.004357,
+   "black_population": 2,
+   "total_population": 459
+  },
+  "68836": {
+   "percentile": 62.371,
+   "black_share": 0.001572,
+   "black_population": 3,
+   "total_population": 1908
+  },
+  "68837": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 109
+  },
+  "68838": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 150
+  },
+  "68840": {
+   "percentile": 76.46,
+   "black_share": 0.00686,
+   "black_population": 18,
+   "total_population": 2624
+  },
+  "68841": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 649
+  },
+  "68842": {
+   "percentile": 87.285,
+   "black_share": 0.018587,
+   "black_population": 10,
+   "total_population": 538
+  },
+  "68843": {
+   "percentile": 76.289,
+   "black_share": 0.006783,
+   "black_population": 7,
+   "total_population": 1032
+  },
+  "68844": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 328
+  },
+  "68845": {
+   "percentile": 84.021,
+   "black_share": 0.014268,
+   "black_population": 293,
+   "total_population": 20536
+  },
+  "68846": {
+   "percentile": 69.588,
+   "black_share": 0.003534,
+   "black_population": 1,
+   "total_population": 283
+  },
+  "68847": {
+   "percentile": 77.491,
+   "black_share": 0.007464,
+   "black_population": 137,
+   "total_population": 18354
+  },
+  "68848": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68849": {
+   "percentile": 78.694,
+   "black_share": 0.008664,
+   "black_population": 12,
+   "total_population": 1385
+  },
+  "68850": {
+   "percentile": 97.766,
+   "black_share": 0.136064,
+   "black_population": 1691,
+   "total_population": 12428
+  },
+  "68852": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 572
+  },
+  "68853": {
+   "percentile": 76.117,
+   "black_share": 0.006752,
+   "black_population": 9,
+   "total_population": 1333
+  },
+  "68854": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 708
+  },
+  "68855": {
+   "percentile": 67.01,
+   "black_share": 0.0025,
+   "black_population": 1,
+   "total_population": 400
+  },
+  "68856": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 715
+  },
+  "68858": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 328
+  },
+  "68859": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 357
+  },
+  "68860": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 301
+  },
+  "68861": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 138
+  },
+  "68862": {
+   "percentile": 66.151,
+   "black_share": 0.002351,
+   "black_population": 7,
+   "total_population": 2977
+  },
+  "68863": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1410
+  },
+  "68864": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 958
+  },
+  "68865": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 941
+  },
+  "68866": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1168
+  },
+  "68869": {
+   "percentile": 63.574,
+   "black_share": 0.001848,
+   "black_population": 4,
+   "total_population": 2165
+  },
+  "68870": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 506
+  },
+  "68871": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 268
+  },
+  "68872": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 992
+  },
+  "68873": {
+   "percentile": 80.928,
+   "black_share": 0.010568,
+   "black_population": 40,
+   "total_population": 3785
+  },
+  "68874": {
+   "percentile": 81.271,
+   "black_share": 0.010962,
+   "black_population": 9,
+   "total_population": 821
+  },
+  "68875": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 716
+  },
+  "68876": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1910
+  },
+  "68878": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 463
+  },
+  "68879": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 377
+  },
+  "68881": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 26
+  },
+  "68882": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 401
+  },
+  "68883": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2483
+  },
+  "68901": {
+   "percentile": 85.911,
+   "black_share": 0.016068,
+   "black_population": 422,
+   "total_population": 26264
+  },
+  "68902": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68920": {
+   "percentile": 61.34,
+   "black_share": 0.001377,
+   "black_population": 2,
+   "total_population": 1452
+  },
+  "68922": {
+   "percentile": 79.897,
+   "black_share": 0.009238,
+   "black_population": 12,
+   "total_population": 1299
+  },
+  "68923": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 133
+  },
+  "68924": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1348
+  },
+  "68925": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 393
+  },
+  "68926": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 684
+  },
+  "68927": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1130
+  },
+  "68928": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 327
+  },
+  "68929": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 167
+  },
+  "68930": {
+   "percentile": 74.055,
+   "black_share": 0.005249,
+   "black_population": 6,
+   "total_population": 1143
+  },
+  "68932": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 355
+  },
+  "68933": {
+   "percentile": 80.241,
+   "black_share": 0.009401,
+   "black_population": 8,
+   "total_population": 851
+  },
+  "68934": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 84
+  },
+  "68935": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 726
+  },
+  "68936": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 183
+  },
+  "68937": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1831
+  },
+  "68938": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 532
+  },
+  "68939": {
+   "percentile": 70.275,
+   "black_share": 0.003613,
+   "black_population": 4,
+   "total_population": 1107
+  },
+  "68940": {
+   "percentile": 64.261,
+   "black_share": 0.001931,
+   "black_population": 1,
+   "total_population": 518
+  },
+  "68941": {
+   "percentile": 84.708,
+   "black_share": 0.014641,
+   "black_population": 10,
+   "total_population": 683
+  },
+  "68942": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 565
+  },
+  "68943": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 241
+  },
+  "68944": {
+   "percentile": 75.945,
+   "black_share": 0.00639,
+   "black_population": 8,
+   "total_population": 1252
+  },
+  "68945": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 156
+  },
+  "68946": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 36
+  },
+  "68947": {
+   "percentile": 61.856,
+   "black_share": 0.001506,
+   "black_population": 1,
+   "total_population": 664
+  },
+  "68948": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 335
+  },
+  "68949": {
+   "percentile": 81.787,
+   "black_share": 0.011258,
+   "black_population": 75,
+   "total_population": 6662
+  },
+  "68950": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 290
+  },
+  "68952": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 103
+  },
+  "68954": {
+   "percentile": 98.11,
+   "black_share": 0.162791,
+   "black_population": 7,
+   "total_population": 43
+  },
+  "68955": {
+   "percentile": 89.175,
+   "black_share": 0.02364,
+   "black_population": 53,
+   "total_population": 2242
+  },
+  "68956": {
+   "percentile": 71.993,
+   "black_share": 0.004386,
+   "black_population": 5,
+   "total_population": 1140
+  },
+  "68957": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 555
+  },
+  "68958": {
+   "percentile": 63.058,
+   "black_share": 0.001631,
+   "black_population": 1,
+   "total_population": 613
+  },
+  "68959": {
+   "percentile": 57.732,
+   "black_share": 0.000247,
+   "black_population": 1,
+   "total_population": 4048
+  },
+  "68960": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 178
+  },
+  "68961": {
+   "percentile": 62.543,
+   "black_share": 0.00158,
+   "black_population": 1,
+   "total_population": 633
+  },
+  "68964": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 139
+  },
+  "68966": {
+   "percentile": 72.68,
+   "black_share": 0.004695,
+   "black_population": 2,
+   "total_population": 426
+  },
+  "68967": {
+   "percentile": 74.742,
+   "black_share": 0.005562,
+   "black_population": 5,
+   "total_population": 899
+  },
+  "68969": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "68970": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1248
+  },
+  "68971": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 306
+  },
+  "68972": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 203
+  },
+  "68973": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 520
+  },
+  "68974": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 262
+  },
+  "68975": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 88
+  },
+  "68976": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 234
+  },
+  "68977": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 226
+  },
+  "68978": {
+   "percentile": 65.292,
+   "black_share": 0.002189,
+   "black_population": 5,
+   "total_population": 2284
+  },
+  "68979": {
+   "percentile": 76.632,
+   "black_share": 0.006997,
+   "black_population": 11,
+   "total_population": 1572
+  },
+  "68980": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 561
+  },
+  "68981": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 166
+  },
+  "68982": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 591
+  },
+  "69001": {
+   "percentile": 81.615,
+   "black_share": 0.011155,
+   "black_population": 101,
+   "total_population": 9054
+  },
+  "69020": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 655
+  },
+  "69021": {
+   "percentile": 69.072,
+   "black_share": 0.003268,
+   "black_population": 4,
+   "total_population": 1224
+  },
+  "69022": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1575
+  },
+  "69023": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 315
+  },
+  "69024": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1017
+  },
+  "69025": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 951
+  },
+  "69026": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 148
+  },
+  "69027": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 57
+  },
+  "69028": {
+   "percentile": 70.447,
+   "black_share": 0.003659,
+   "black_population": 3,
+   "total_population": 820
+  },
+  "69029": {
+   "percentile": 91.409,
+   "black_share": 0.036011,
+   "black_population": 13,
+   "total_population": 361
+  },
+  "69030": {
+   "percentile": 88.66,
+   "black_share": 0.021429,
+   "black_population": 6,
+   "total_population": 280
+  },
+  "69032": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 526
+  },
+  "69033": {
+   "percentile": 57.904,
+   "black_share": 0.000383,
+   "black_population": 1,
+   "total_population": 2610
+  },
+  "69034": {
+   "percentile": 65.464,
+   "black_share": 0.002235,
+   "black_population": 2,
+   "total_population": 895
+  },
+  "69036": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 35
+  },
+  "69037": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 62
+  },
+  "69038": {
+   "percentile": 80.412,
+   "black_share": 0.009569,
+   "black_population": 4,
+   "total_population": 418
+  },
+  "69039": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 122
+  },
+  "69040": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 566
+  },
+  "69041": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 88
+  },
+  "69042": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 13
+  },
+  "69043": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 546
+  },
+  "69044": {
+   "percentile": 62.887,
+   "black_share": 0.001605,
+   "black_population": 1,
+   "total_population": 623
+  },
+  "69045": {
+   "percentile": 85.052,
+   "black_share": 0.014981,
+   "black_population": 12,
+   "total_population": 801
+  },
+  "69046": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 194
+  },
+  "69101": {
+   "percentile": 79.725,
+   "black_share": 0.009229,
+   "black_population": 251,
+   "total_population": 27198
+  },
+  "69103": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "69120": {
+   "percentile": 71.134,
+   "black_share": 0.004139,
+   "black_population": 5,
+   "total_population": 1208
+  },
+  "69121": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 365
+  },
+  "69122": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 654
+  },
+  "69123": {
+   "percentile": 64.433,
+   "black_share": 0.002058,
+   "black_population": 2,
+   "total_population": 972
+  },
+  "69125": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 332
+  },
+  "69127": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 906
+  },
+  "69128": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 404
+  },
+  "69129": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1292
+  },
+  "69130": {
+   "percentile": 79.553,
+   "black_share": 0.009193,
+   "black_population": 46,
+   "total_population": 5004
+  },
+  "69131": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 729
+  },
+  "69132": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 88
+  },
+  "69133": {
+   "percentile": 84.88,
+   "black_share": 0.014706,
+   "black_population": 5,
+   "total_population": 340
+  },
+  "69134": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 327
+  },
+  "69135": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 29
+  },
+  "69138": {
+   "percentile": 68.557,
+   "black_share": 0.003012,
+   "black_population": 13,
+   "total_population": 4316
+  },
+  "69140": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1762
+  },
+  "69141": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 327
+  },
+  "69142": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 53
+  },
+  "69143": {
+   "percentile": 67.698,
+   "black_share": 0.002795,
+   "black_population": 5,
+   "total_population": 1789
+  },
+  "69144": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 145
+  },
+  "69145": {
+   "percentile": 87.801,
+   "black_share": 0.019514,
+   "black_population": 49,
+   "total_population": 2511
+  },
+  "69146": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 230
+  },
+  "69147": {
+   "percentile": 85.739,
+   "black_share": 0.015581,
+   "black_population": 11,
+   "total_population": 706
+  },
+  "69148": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 54
+  },
+  "69149": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 722
+  },
+  "69150": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 344
+  },
+  "69151": {
+   "percentile": 66.667,
+   "black_share": 0.002407,
+   "black_population": 2,
+   "total_population": 831
+  },
+  "69152": {
+   "percentile": 83.333,
+   "black_share": 0.013459,
+   "black_population": 10,
+   "total_population": 743
+  },
+  "69153": {
+   "percentile": 83.505,
+   "black_share": 0.013765,
+   "black_population": 80,
+   "total_population": 5812
+  },
+  "69154": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1095
+  },
+  "69155": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 936
+  },
+  "69156": {
+   "percentile": 82.474,
+   "black_share": 0.011976,
+   "black_population": 8,
+   "total_population": 668
+  },
+  "69157": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 99
+  },
+  "69160": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "69161": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 53
+  },
+  "69162": {
+   "percentile": 80.584,
+   "black_share": 0.009761,
+   "black_population": 71,
+   "total_population": 7274
+  },
+  "69163": {
+   "percentile": 85.567,
+   "black_share": 0.015348,
+   "black_population": 13,
+   "total_population": 847
+  },
+  "69165": {
+   "percentile": 72.509,
+   "black_share": 0.004545,
+   "black_population": 8,
+   "total_population": 1760
+  },
+  "69166": {
+   "percentile": 86.942,
+   "black_share": 0.018242,
+   "black_population": 11,
+   "total_population": 603
+  },
+  "69167": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 403
+  },
+  "69168": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 288
+  },
+  "69169": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 461
+  },
+  "69170": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 326
+  },
+  "69171": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "69190": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "69201": {
+   "percentile": 82.302,
+   "black_share": 0.011715,
+   "black_population": 47,
+   "total_population": 4012
+  },
+  "69210": {
+   "percentile": 58.076,
+   "black_share": 0.000456,
+   "black_population": 1,
+   "total_population": 2191
+  },
+  "69211": {
+   "percentile": 73.54,
+   "black_share": 0.004975,
+   "black_population": 1,
+   "total_population": 201
+  },
+  "69212": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 315
+  },
+  "69214": {
+   "percentile": 74.914,
+   "black_share": 0.00565,
+   "black_population": 1,
+   "total_population": 177
+  },
+  "69216": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 221
+  },
+  "69217": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 543
+  },
+  "69218": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 429
+  },
+  "69219": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 40
+  },
+  "69220": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 54
+  },
+  "69221": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 64
+  },
+  "69301": {
+   "percentile": 63.918,
+   "black_share": 0.00189,
+   "black_population": 18,
+   "total_population": 9524
+  },
+  "69331": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 25
+  },
+  "69333": {
+   "percentile": 69.244,
+   "black_share": 0.003378,
+   "black_population": 1,
+   "total_population": 296
+  },
+  "69334": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2418
+  },
+  "69335": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 33
+  },
+  "69336": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1893
+  },
+  "69337": {
+   "percentile": 75.43,
+   "black_share": 0.005877,
+   "black_population": 38,
+   "total_population": 6466
+  },
+  "69339": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1474
+  },
+  "69340": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 169
+  },
+  "69341": {
+   "percentile": 82.818,
+   "black_share": 0.012402,
+   "black_population": 130,
+   "total_population": 10482
+  },
+  "69343": {
+   "percentile": 73.024,
+   "black_share": 0.004717,
+   "black_population": 12,
+   "total_population": 2544
+  },
+  "69345": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 541
+  },
+  "69346": {
+   "percentile": 64.777,
+   "black_share": 0.002083,
+   "black_population": 1,
+   "total_population": 480
+  },
+  "69347": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1324
+  },
+  "69348": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 1334
+  },
+  "69350": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 375
+  },
+  "69351": {
+   "percentile": 73.883,
+   "black_share": 0.005181,
+   "black_population": 1,
+   "total_population": 193
+  },
+  "69352": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 552
+  },
+  "69353": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 46
+  },
+  "69354": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 110
+  },
+  "69355": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 146
+  },
+  "69356": {
+   "percentile": 59.794,
+   "black_share": 0.000946,
+   "black_population": 2,
+   "total_population": 2114
+  },
+  "69357": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 3677
+  },
+  "69358": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 2062
+  },
+  "69360": {
+   "percentile": 89.691,
+   "black_share": 0.025974,
+   "black_population": 28,
+   "total_population": 1078
+  },
+  "69361": {
+   "percentile": 70.962,
+   "black_share": 0.004073,
+   "black_population": 70,
+   "total_population": 17187
+  },
+  "69363": {
+   "percentile": null,
+   "reason": "no ACS 2024 total population / Black population estimate for this ZIP"
+  },
+  "69365": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 17
+  },
+  "69366": {
+   "percentile": 89.347,
+   "black_share": 0.024138,
+   "black_population": 7,
+   "total_population": 290
+  },
+  "69367": {
+   "percentile": 0.0,
+   "black_share": 0.0,
+   "black_population": 0,
+   "total_population": 89
+  }
+ }
+}

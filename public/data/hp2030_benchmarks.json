@@ -1,269 +1,249 @@
 {
   "_meta": {
-    "description": "Healthy People 2030 objective targets and evidence-based benchmarks for Nebraska Equity Atlas indicators. Keyed by indicator_id. Fields: target (numeric, same unit as the indicator), year (target achievement year), objective_id (HP2030 code or evidence-based source), description (plain-language objective), direction ('decrease'=lower is better, 'increase'=higher is better), benchmark_type ('hp2030'=direct HP2030 objective, 'evidence_based'=authoritative non-HP2030 benchmark), applies_to ('black'=gap computed on the Black rate, 'rate_ratio'=gap on the ratio).",
-    "primary_source": "HHS Office of Disease Prevention and Health Promotion, Healthy People 2030. https://health.gov/healthypeople",
-    "generated": "2026-12-07",
-    "indicator_count": 20
+    "description": "Targets and benchmarks for the 20 indicators of the Community Needs Assessment builder. benchmark_type 'hp2030' = a direct Healthy People 2030 objective (target, year and baseline are the objective's own); 'parity' = the White non-Hispanic Nebraska value of the same measure; 'national_comparison' = the U.S. value of the same measure (a comparison, not a goal); 'none' = no numeric target exists (target is null). Direction: 'decrease' = lower is better, 'increase' = higher is better. verification.status: census_api | published_source | unverified.",
+    "primary_source": "HHS Office of Disease Prevention and Health Promotion, Healthy People 2030. https://odphp.health.gov/healthypeople",
+    "generated": "2026-12-24",
+    "indicator_count": 15,
+    "generator": "scripts/cna-typed/build-cna-typed-values.mjs",
+    "acs_vintage": "ACS 2020-2024"
   },
-
   "economics.acs_ne_poverty_rate_black_vs_white_2023": {
-    "target": 7.5,
+    "target": 8,
     "year": 2030,
     "objective_id": "SDOH-01",
-    "description": "Reduce the proportion of people living in poverty to 7.5% (HP2030 SDOH-01). National baseline 11.8% (ACS 2019). Nebraska Black rate 24.1%; gap from target = +16.6 percentage points.",
+    "description": "Reduce the proportion of people living in poverty to 8.0% (HP2030 SDOH-01). National baseline 11.8% of persons in 2018. Nebraska Black poverty rate 26.6% (ACS 2020-2024); the national objective is measured with the Current Population Survey, a different survey from the ACS, so the gap to target is indicative.",
     "direction": "decrease",
     "benchmark_type": "hp2030",
     "applies_to": "black",
     "baseline_national": 11.8,
-    "baseline_year": 2019,
-    "source_url": "https://health.gov/healthypeople/objectives-and-data/browse-objectives/poverty/reduce-proportion-people-living-poverty-sdoh-01"
+    "baseline_year": 2018,
+    "source_url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/economic-stability/reduce-proportion-people-living-poverty-sdoh-01",
+    "verification": {
+      "status": "published_source",
+      "method": "target 8.0% and 2018 baseline 11.8% (CPS-ASEC) (Healthy People 2030 objective page, checked 2026-12-24)"
+    }
   },
-
   "health.acs_ne_uninsured_black_vs_white_nh_2023": {
-    "target": 7.7,
+    "target": 7.6,
     "year": 2030,
     "objective_id": "AHS-01",
-    "description": "Increase the proportion of people with health insurance — reduce uninsured rate to 7.7% (HP2030 AHS-01). National baseline 11.5% uninsured (NHIS 2018). Nebraska Black uninsured 13.2%; gap = +5.5 pp. Nebraska White already below target at 5.0%.",
+    "description": "Increase the proportion of persons under 65 with health insurance to 92.4% (HP2030 AHS-01), equivalent to an uninsured share of 7.6% or less. National baseline 88.0% insured (12.0% uninsured) in 2019. Nebraska Black uninsured 12.5% (ACS 2020-2024, all ages); the objective is measured for persons under 65 in the National Health Interview Survey, so the gap to target is indicative.",
     "direction": "decrease",
     "benchmark_type": "hp2030",
     "applies_to": "black",
-    "baseline_national": 11.5,
-    "baseline_year": 2018,
-    "source_url": "https://health.gov/healthypeople/objectives-and-data/browse-objectives/health-insurance/increase-proportion-people-health-insurance-ahs-01"
+    "baseline_national": 12,
+    "baseline_year": 2019,
+    "source_url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/health-care-access-and-quality/increase-proportion-people-health-insurance-ahs-01",
+    "verification": {
+      "status": "published_source",
+      "method": "target 92.4% insured (7.6% uninsured), baseline 88.0% in 2019, persons under 65 (Healthy People 2030 objective page, checked 2026-12-24)"
+    }
   },
-
-  "health.life_expectancy_tract_min": {
-    "target": 83.7,
-    "year": 2030,
-    "objective_id": "AH-01",
-    "description": "Increase life expectancy at birth to 83.7 years (HP2030 AH-01). National baseline 78.9 years (CDC/NCHS 2018). Nebraska minimum-tract LE is 67.3 years — 16.4 years below the HP2030 target, illustrating the geographic concentration of mortality risk.",
-    "direction": "increase",
-    "benchmark_type": "hp2030",
-    "applies_to": "black",
-    "baseline_national": 78.9,
-    "baseline_year": 2018,
-    "source_url": "https://health.gov/healthypeople/objectives-and-data/browse-objectives/life-expectancy/increase-life-expectancy-ah-01"
-  },
-
   "education.nde_ne_graduation_rate_state_2024_2025": {
-    "target": 90.0,
+    "target": 90.7,
     "year": 2030,
-    "objective_id": "AH-R01",
-    "description": "Increase the proportion of students who graduate from high school to 90.0%. HP2030 AH-R01 (developmental) aligned with the Every Student Succeeds Act (ESSA) national goal. Nebraska Black graduation rate 87.9% in 2024-25; gap = -2.1 pp below target.",
+    "objective_id": "AH-08",
+    "description": "Increase the proportion of high school students who graduate in 4 years to 90.7% (HP2030 AH-08). National baseline 84.1% in school year 2015-16; most recent national value 86.7% in 2022-23. The Nebraska rates by race come from the Nebraska Department of Education four-year cohort data.",
     "direction": "increase",
     "benchmark_type": "hp2030",
     "applies_to": "black",
-    "baseline_national": 85.3,
-    "baseline_year": 2019,
-    "source_url": "https://health.gov/healthypeople/objectives-and-data/browse-objectives/education-and-academic-achievement"
+    "baseline_national": 84.1,
+    "baseline_year": 2016,
+    "source_url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/adolescents/increase-proportion-high-school-students-who-graduate-4-years-ah-08",
+    "verification": {
+      "status": "published_source",
+      "method": "AH-08 target 90.7%, baseline 84.1% (2015-16), latest national 86.7% (2022-23); the earlier objective id AH-R01 is a different objective (Healthy People 2030 objective page, checked 2026-12-24)"
+    }
   },
-
-  "infrastructure.acs_ne_broadband_subscription_2023": {
-    "target": 94.3,
-    "year": 2030,
-    "objective_id": "SDOH-04",
-    "description": "Increase the proportion of households with broadband internet access to 94.3% (HP2030 SDOH-04). National baseline 80.1% (ACS 2019). Nebraska overall 89.6%; gap = -4.7 pp below target. Race-stratified gap requires C28002 tables.",
-    "direction": "increase",
-    "benchmark_type": "hp2030",
-    "applies_to": "black",
-    "baseline_national": 80.1,
-    "baseline_year": 2019,
-    "source_url": "https://health.gov/healthypeople/objectives-and-data/browse-objectives/social-determinants-health/increase-proportion-children-and-adolescents-whose-families-have-broadband-internet-sdoh-04"
-  },
-
-  "health.usda_lila_black_share": {
-    "target": 34.6,
-    "year": 2030,
-    "objective_id": "NWS-03",
-    "description": "Increase the proportion of persons with access to a healthy food retailer to 65.4% (HP2030 NWS-03), implying a maximum LILA exposure of 34.6%. National baseline access 55.6% (USDA 2015). Nebraska Black LILA exposure 14.4% — already well below the 34.6% maximum LILA ceiling; Black Nebraskans have better food-retailer proximity than the HP2030 ceiling implies nationally.",
-    "direction": "decrease",
-    "benchmark_type": "hp2030",
-    "applies_to": "black",
-    "baseline_national": 44.4,
-    "baseline_year": 2015,
-    "note": "Target expressed as maximum-LILA ceiling (100 - 65.4 = 34.6%). A Black LILA share below 34.6% meets the HP2030 access threshold.",
-    "source_url": "https://health.gov/healthypeople/objectives-and-data/browse-objectives/nutrition-and-healthy-eating/increase-proportion-people-access-healthy-food-retailers-nws-03"
-  },
-
   "economics.homeownership_2023": {
-    "target": 65.0,
-    "year": 2030,
-    "objective_id": "HUD-NSP",
-    "description": "National homeownership rate benchmark: 65.0% (Census ACS national average 2023). No direct HP2030 objective exists for homeownership rate, but HUD's Neighborhood Stabilization Program and the National Housing Act reference 65% as the sustained national rate. Nebraska Black homeownership 30.4%; gap = -34.6 pp below the national norm. White Nebraska 70.1% already exceeds the benchmark.",
+    "target": 65.2,
+    "year": null,
+    "objective_id": "US-ACS-B25003",
+    "description": "National comparison, not a goal: the U.S. homeownership rate was 65.2% (ACS 2020-2024, Census table B25003). Nebraska Black homeownership 31.3%; Nebraska White non-Hispanic 70.7%.",
     "direction": "increase",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "national_comparison",
     "applies_to": "black",
-    "baseline_national": 65.0,
-    "baseline_year": 2023,
-    "source_url": "https://www.census.gov/housing/hvs/index.html"
+    "baseline_national": 65.2,
+    "baseline_year": 2024,
+    "source_url": "https://data.census.gov/table/ACSDT5Y2023.B25003",
+    "verification": {
+      "status": "census_api",
+      "method": "Computed from the Census API (ACS 2020-2024, B25003, B25003B, B25003H, U.S. B25003) on 2026-12-24"
+    }
   },
-
   "economics.median_household_income_2023": {
-    "target": 77418.0,
-    "year": 2030,
-    "objective_id": "SDOH-parity",
-    "description": "Income parity benchmark: Black median household income should equal the White median ($77,418 in ACS 2019-2023). Nebraska Black MHI $48,201 — a $29,217 gap (-37.7%). No HP2030 objective sets a specific income target; the parity standard (rate_ratio = 1.00) is used instead.",
+    "target": 79885,
+    "year": null,
+    "objective_id": "PARITY-MHI",
+    "description": "Income parity benchmark: Black median household income equal to the White non-Hispanic median ($79,885, ACS 2020-2024, Census table B19013H). Nebraska Black median household income $48,119 (B19013B). Healthy People 2030 sets no income target.",
     "direction": "increase",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "parity",
     "applies_to": "black",
     "baseline_national": null,
-    "baseline_year": 2023,
-    "source_url": "https://www.census.gov/topics/income-poverty/income.html"
+    "baseline_year": 2024,
+    "source_url": "https://data.census.gov/table/ACSDT5Y2023.B19013H",
+    "verification": {
+      "status": "census_api",
+      "method": "Computed from the Census API (ACS 2020-2024, B19013B, B19013H) on 2026-12-24"
+    }
   },
-
   "education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023": {
-    "target": 50.0,
-    "year": 2033,
-    "objective_id": "Lumina-B50",
-    "description": "Lumina Foundation Goal 2025 / Credential Engine target: 60% of working-age adults (25-64) hold a postsecondary credential by 2025; 50% at bachelor's level by 2033. Nebraska Black Bachelor's-or-higher rate 21.1% vs White 36.7%; gap = -28.9 pp below the 50% attainment target. No direct HP2030 numeric target for bachelor's attainment exists.",
+    "target": 37.2,
+    "year": null,
+    "objective_id": "PARITY-BACH",
+    "description": "Attainment parity benchmark: the White non-Hispanic share of adults 25+ with a bachelor's degree or higher (37.2%, ACS 2020-2024, Census table C15002H). Nebraska Black share 20.8% (C15002B). Healthy People 2030 sets no numeric target for this measure.",
     "direction": "increase",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "parity",
     "applies_to": "black",
-    "baseline_national": 37.9,
-    "baseline_year": 2023,
-    "source_url": "https://www.luminafoundation.org/stronger-nation/report/"
+    "baseline_national": null,
+    "baseline_year": 2024,
+    "source_url": "https://data.census.gov/table/ACSDT5Y2023.C15002H",
+    "verification": {
+      "status": "census_api",
+      "method": "Computed from the Census API (ACS 2020-2024, C15002B, C15002H) on 2026-12-24"
+    }
   },
-
   "education.acs_ne_less_than_hs_black_vs_white_nh_2023": {
-    "target": 10.0,
-    "year": 2030,
-    "objective_id": "AH-R01-inverse",
-    "description": "Complement of HP2030 AH-R01 graduation target (90%): adults without a high school credential should not exceed 10.0%. Nebraska Black adults-without-HS 14.2%; gap = +4.2 pp above maximum-acceptable threshold. White already at 4.2%.",
+    "target": 4,
+    "year": null,
+    "objective_id": "PARITY-LESSHS",
+    "description": "Attainment parity benchmark: the White non-Hispanic share of adults 25+ without a high school diploma (4%, ACS 2020-2024, Census table C15002H). Nebraska Black share 13.7% (C15002B). This is a parity benchmark, not a Healthy People 2030 objective.",
     "direction": "decrease",
-    "benchmark_type": "hp2030",
+    "benchmark_type": "parity",
     "applies_to": "black",
-    "baseline_national": 12.0,
-    "baseline_year": 2019,
-    "source_url": "https://health.gov/healthypeople/objectives-and-data/browse-objectives/education-and-academic-achievement"
-  },
-
-  "workforce.acs_ne_unemp_by_education_2023": {
-    "target": 4.0,
-    "year": 2030,
-    "objective_id": "BLS-FE",
-    "description": "Full-employment threshold: 4.0% unemployment (NBER / Federal Reserve long-run non-accelerating-inflation rate of unemployment, NAIRU). Nebraska overall UR 3.0%; adults without HS face 8.9%. No direct HP2030 unemployment-rate objective exists.",
-    "direction": "decrease",
-    "benchmark_type": "evidence_based",
-    "applies_to": "black",
-    "baseline_national": 3.7,
+    "baseline_national": null,
     "baseline_year": 2024,
-    "source_url": "https://www.bls.gov/news.release/empsit.toc.htm"
+    "source_url": "https://data.census.gov/table/ACSDT5Y2023.C15002H",
+    "verification": {
+      "status": "census_api",
+      "method": "Computed from the Census API (ACS 2020-2024, C15002B, C15002H) on 2026-12-24"
+    }
   },
-
   "economics.acs_ne_rent_cost_burden_30plus_2023": {
-    "target": 30.0,
-    "year": 2030,
-    "objective_id": "HUD-CB30",
-    "description": "HUD cost-burden standard: households spending 30% or more of income on housing are cost-burdened; the policy goal is to reduce renter cost burden to 30.0% of renter households. Nebraska has 40.8% of renters cost-burdened; gap = +10.8 pp. No direct HP2030 objective sets a renter cost-burden target.",
+    "target": 49,
+    "year": null,
+    "objective_id": "US-ACS-B25140-RENT",
+    "description": "National comparison, not a goal: 49% of U.S. renter households spend 30% or more of income on rent (ACS 2020-2024, Census table B25140, share of renter households, excluding those whose ratio is not calculated: the HUD convention and the Atlas definition). A household is cost-burdened at 30% of income; that threshold is not a target share.",
     "direction": "decrease",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "national_comparison",
     "applies_to": "black",
-    "baseline_national": 46.0,
-    "baseline_year": 2023,
-    "source_url": "https://www.huduser.gov/portal/pdredge/pdr_edge_featd_article_092214.html"
-  },
-
-  "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023": {
-    "target": 22.0,
-    "year": 2030,
-    "objective_id": "HUD-CB30-owner",
-    "description": "HUD cost-burden standard for owner households with mortgages: target ≤ 22.0% paying 30%+ (the national average for mortgaged homeowners). Nebraska 22.4%; gap = +0.4 pp. No direct HP2030 objective.",
-    "direction": "decrease",
-    "benchmark_type": "evidence_based",
-    "applies_to": "black",
-    "baseline_national": 22.0,
-    "baseline_year": 2023,
-    "source_url": "https://www.census.gov/topics/housing/housing-costs.html"
-  },
-
-  "economics.hmda_ne_2023_denial_rate_black_vs_white": {
-    "target": 12.0,
-    "year": 2030,
-    "objective_id": "CFPB-fair-lending",
-    "description": "Fair-lending parity benchmark: Black mortgage denial rate should not exceed the White denial rate plus a 0 pp premium (parity). Nebraska White 12.2% used as target. Black denial rate 22.7%; gap = +10.7 pp. CFPB uses denial-rate disparities as a fair-lending trigger; no HP2030 objective exists for mortgage denial.",
-    "direction": "decrease",
-    "benchmark_type": "evidence_based",
-    "applies_to": "black",
-    "baseline_national": 20.0,
-    "baseline_year": 2023,
-    "source_url": "https://ffiec.cfpb.gov/npw/lar/details"
-  },
-
-  "economics.evictionlab_ne_filing_rate": {
-    "target": 2.3,
-    "year": 2030,
-    "objective_id": "EvictionLab-national-avg",
-    "description": "National average eviction-filing rate: 2.3 filings per 100 renter households (Eviction Lab 2016 national average). Nebraska statewide 3.6%; gap = +1.3 above the national norm. No HP2030 objective targets eviction filing rates.",
-    "direction": "decrease",
-    "benchmark_type": "evidence_based",
-    "applies_to": "black",
-    "baseline_national": 2.3,
-    "baseline_year": 2016,
-    "source_url": "https://evictionlab.org/national-estimates/"
-  },
-
-  "health.hud_pit_ne_black_homelessness_rate": {
-    "target": 73.8,
-    "year": 2030,
-    "objective_id": "HUD-AllAmerican25",
-    "description": "HUD strategic goal: reduce total homelessness by 25% from the 2020 HUD PIT baseline. Nebraska White rate (~106 per 100k) used as the disparity parity reference; 73.8 per 100k approximates the national average rate (HUD PIT 2024: ~295,000 unsheltered / 335M population × 100k ≈ 88; sheltered+unsheltered ≈ 650k total ≈ 194 per 100k). Nebraska Black 670 per 100k is 6.3× above the White rate.",
-    "direction": "decrease",
-    "benchmark_type": "evidence_based",
-    "applies_to": "black",
-    "baseline_national": 194.0,
+    "baseline_national": 49,
     "baseline_year": 2024,
-    "source_url": "https://www.huduser.gov/portal/datasets/ahar/2024-ahar-part-1-pit-estimates-of-homelessness-in-the-us.html"
+    "source_url": "https://data.census.gov/table/ACSDT5Y2023.B25140",
+    "verification": {
+      "status": "census_api",
+      "method": "Computed from the Census API (ACS 2020-2024, B25140 (state and U.S.)) on 2026-12-24"
+    }
   },
-
-  "social_justice.vera_ne_jail_population_black_vs_white": {
-    "target": 1.0,
-    "year": 2030,
-    "objective_id": "SDOH-parity-incarceration",
-    "description": "Parity benchmark for the racial jail-population disparity ratio: rate_ratio = 1.00 (equal representation by population share). Nebraska Black share of jail population is 32.9% vs Black share of state population ~5%, implying ~6.6× over-representation. No HP2030 numeric target exists for incarceration rates.",
+  "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023": {
+    "target": 26.5,
+    "year": null,
+    "objective_id": "US-ACS-B25140-OWN",
+    "description": "National comparison, not a goal: 26.5% of U.S. owner households with a mortgage spend 30% or more of income on housing (ACS 2020-2024, Census table B25140, share of owner households with a mortgage, excluding those whose ratio is not calculated).",
     "direction": "decrease",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "national_comparison",
+    "applies_to": "black",
+    "baseline_national": 26.5,
+    "baseline_year": 2024,
+    "source_url": "https://data.census.gov/table/ACSDT5Y2023.B25140",
+    "verification": {
+      "status": "census_api",
+      "method": "Computed from the Census API (ACS 2020-2024, B25140 (state and U.S.)) on 2026-12-24"
+    }
+  },
+  "economics.hmda_ne_2023_denial_rate_black_vs_white": {
+    "target": 14,
+    "year": null,
+    "objective_id": "PARITY-HMDA",
+    "description": "Fair-lending parity benchmark: the Black mortgage denial rate equal to the White denial rate (14% of decided applications, HMDA 2025). This is a parity benchmark, not a Healthy People 2030 objective. The denial rate is denied applications divided by applications decided (originated, approved but not accepted, or denied).",
+    "direction": "decrease",
+    "benchmark_type": "parity",
+    "applies_to": "black",
+    "baseline_national": null,
+    "baseline_year": 2025,
+    "source_url": "https://ffiec.cfpb.gov/data-browser/",
+    "verification": {
+      "status": "served_shard",
+      "method": "HMDA 2025 Nebraska denial rate on the decided-applications basis, Black 26.3% / White 14%; equals the site's served Nebraska shard and was reproduced against its source by stat-apidata (2026-12-24)"
+    }
+  },
+  "economics.evictionlab_ne_filing_rate": {
+    "target": 7.8,
+    "year": null,
+    "objective_id": "EVICTIONLAB-US-2018",
+    "benchmark_type": "national_comparison",
+    "direction": "decrease",
+    "description": "National comparison, not a goal: the U.S. eviction-filing rate was 7.8 filings per 100 renter households in 2018 (Eviction Lab). The Nebraska statewide filing rate for 2018 was 3.6, below the national rate. The former \"2.3 national average\" was the 2016 national eviction (judgment) rate, not a filing rate.",
+    "baseline_national": 7.8,
+    "baseline_year": 2018,
+    "source_url": "https://evictionlab.org/national-estimates/",
+    "verification": {
+      "status": "published_source",
+      "method": "Eviction Lab 2018: U.S. filing rate 7.8%; Nebraska 3.6% (Nebraska Legislative Research Office eviction backgrounder); checked by stat-apidata 2026-12-24"
+    }
+  },
+  "social_justice.vera_ne_jail_population_black_vs_white": {
+    "target": 1,
+    "year": null,
+    "objective_id": "PARITY-JAIL",
+    "description": "Parity benchmark: the Black share of the jail population equal to the Black share of the state population (ratio 1.0). The Black share of the Nebraska population is 4.76% (ACS 2020-2024, Census table B02001). The Black share of persons held in Nebraska county jails was 26.1% at midyear 2023 (Bureau of Justice Statistics, Census of Jails: 1,032 of 3,960).",
+    "direction": "decrease",
+    "benchmark_type": "parity",
     "applies_to": "rate_ratio",
     "baseline_national": null,
     "baseline_year": 2023,
-    "source_url": "https://www.vera.org/incarceration-trends"
+    "source_url": "https://bjs.ojp.gov/data-collection/census-jails",
+    "verification": {
+      "status": "served_shard",
+      "method": "BJS Census of Jails midyear 2023, Black 1032 of 3960; population share is Census B02001; equals the site's served Nebraska shard and was reproduced against its source by stat-apidata (2026-12-24)"
+    }
   },
-
   "civic.voter_registration": {
     "target": 73.2,
-    "year": 2030,
-    "objective_id": "CPS-national-avg",
-    "description": "National voter registration rate benchmark: 73.2% of eligible citizens (CPS 2020 national average). Nebraska Black 53.7%; gap = -19.5 pp below the national norm. No HP2030 objective targets voter registration rates.",
+    "year": null,
+    "objective_id": "CPS-NATIONAL-REG",
+    "description": "National comparison, not a goal: about 73% of U.S. voting-age citizens were registered to vote in November 2020 (Current Population Survey). The Nebraska Black estimate comes from the same survey but rests on fewer than 100 respondents and its margin of error is more than 20 points, so it cannot be told apart from the national rate.",
     "direction": "increase",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "national_comparison",
     "applies_to": "black",
     "baseline_national": 73.2,
     "baseline_year": 2020,
-    "source_url": "https://www.census.gov/topics/public-sector/voting.html"
+    "source_url": "https://www.census.gov/library/publications/2022/demo/p20-585.html",
+    "verification": {
+      "status": "unverified",
+      "method": "national figure checked to the nearest percent (73%); the Nebraska Black estimate is a small-sample CPS cell (n<100)"
+    }
   },
-
   "civic.voter_turnout": {
     "target": 66.8,
-    "year": 2030,
-    "objective_id": "CPS-national-avg-turnout",
-    "description": "National voter turnout benchmark: 66.8% of eligible citizens (CPS 2020 national average, highest in decades). Nebraska Black 47.8%; gap = -19.0 pp below the national norm. No HP2030 objective targets voter turnout rates.",
+    "year": null,
+    "objective_id": "CPS-NATIONAL-TURNOUT",
+    "description": "National comparison, not a goal: about 67% of U.S. voting-age citizens voted in November 2020 (Current Population Survey). The Nebraska Black estimate comes from the same survey but rests on fewer than 100 respondents and its margin of error is more than 20 points, so it cannot be told apart from the national rate.",
     "direction": "increase",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "national_comparison",
     "applies_to": "black",
     "baseline_national": 66.8,
     "baseline_year": 2020,
-    "source_url": "https://www.census.gov/topics/public-sector/voting.html"
+    "source_url": "https://www.census.gov/library/publications/2022/demo/p20-585.html",
+    "verification": {
+      "status": "unverified",
+      "method": "national figure checked to the nearest percent (67%); the Nebraska Black estimate is a small-sample CPS cell (n<100)"
+    }
   },
-
   "economics.acs_ne_median_home_value_black_vs_white_2023": {
-    "target": 229300.0,
-    "year": 2030,
-    "objective_id": "SDOH-parity-homevalue",
-    "description": "Home-value parity benchmark: Black owner-occupied median home value should equal the White median ($229,300 in ACS 2019-2023). Nebraska Black $181,100; gap = -$48,200 (21.0% below White). No HP2030 objective targets median home value directly.",
+    "target": 244200,
+    "year": null,
+    "objective_id": "PARITY-HOMEVALUE",
+    "description": "Home-value parity benchmark: the Black owner-occupied median home value equal to the White non-Hispanic median ($244,200, ACS 2020-2024, Census table B25077H). Nebraska Black median home value $201,700 (B25077B). Healthy People 2030 sets no home-value target.",
     "direction": "increase",
-    "benchmark_type": "evidence_based",
+    "benchmark_type": "parity",
     "applies_to": "black",
     "baseline_national": null,
-    "baseline_year": 2023,
-    "source_url": "https://www.census.gov/topics/housing/housing-values.html"
+    "baseline_year": 2024,
+    "source_url": "https://data.census.gov/table/ACSDT5Y2023.B25077H",
+    "verification": {
+      "status": "census_api",
+      "method": "Computed from the Census API (ACS 2020-2024, B25077B, B25077H) on 2026-12-24"
+    }
   }
 }
