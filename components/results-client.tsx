@@ -72,6 +72,7 @@ import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, forma
 import { RACE_BASIS_CAPTION, type RaceBasis } from '@/lib/indicator-registry';
 import { CANONICAL_DOMAINS, canonicalDomain, canonicalUnit, domainLabel, indicatorsWithData } from '@/lib/data-guards';
 import { knownMeasureLabel } from '@/lib/measure-labels';
+import { containsCodeToken, readableMeasure } from '@/lib/readable-label';
 import { chooseFocalGroup, focalAfterChips, gapCardGroups, resolveFocalGroup, shownGroups } from '@/lib/results-groups';
 
 // ─── Constants ──────────────────────────────────────────────────────────────
@@ -1792,7 +1793,12 @@ const humanizeMeasureCache = new Map<string, string>();
 export function humanizeMeasure(measure: string | undefined): string {
   const key = measure ?? '';
   let out = humanizeMeasureCache.get(key);
-  if (out === undefined) { out = humanizeMeasureUncached(measure); humanizeMeasureCache.set(key, out); }
+  if (out === undefined) {
+    out = humanizeMeasureUncached(measure);
+    // a source code (SS002, emp_meas01_4) is never shown: fall back to the words of the measure, or "Series" when it has none (lib/readable-label.ts); cached with the result
+    if (containsCodeToken(out)) out = readableMeasure(measure) ?? 'Series';
+    humanizeMeasureCache.set(key, out);
+  }
   return out;
 }
 

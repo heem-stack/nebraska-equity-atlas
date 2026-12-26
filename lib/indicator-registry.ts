@@ -9,6 +9,7 @@
  * inference AND be reported by `npm run data:validate` (META_MISSING).
  */
 import { fetchData } from './fetch-data';
+import { readableOverrideLabel } from './readable-label';
 
 export type RegistryUnit =
   | 'percent_0_100' | 'proportion' | 'usd' | 'rate_per_100k' | 'rate' | 'count' | 'percent_change'
@@ -101,11 +102,19 @@ export function humanizeIndicatorId(id: string): string {
 
 export function createRegistry(doc: IndicatorRegistry): Registry {
   const ind = doc.indicators;
+  const labelCache = new WeakMap<object, string>();
   const get = (indicatorId: string, measure?: string): IndicatorMeta | undefined => {
     const base = ind[indicatorId];
     if (!base) return undefined;
     const ov = measure ? base.measures?.[measure] : undefined;
-    return ov ? { ...base, ...ov } : base;
+    if (!ov) return base;
+    // a per-measure label generated from the measure code ("Employment Rate: emp meas01 4 (percent)") never reaches a reader with the code in it
+    if (typeof ov.label === 'string') {
+      let shown = labelCache.get(ov);
+      if (shown === undefined) { shown = readableOverrideLabel(ov.label, measure) ?? ov.label; labelCache.set(ov, shown); }
+      return { ...base, ...ov, label: shown };
+    }
+    return { ...base, ...ov };
   };
   return {
     get,

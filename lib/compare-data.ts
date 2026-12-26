@@ -19,6 +19,7 @@ import { formatIndicatorDiff, type Registry } from './indicator-registry';
 import { resolveGeoName } from './geo-name';
 import { fetchData } from './fetch-data';
 import { isPooledAreaId } from './disparity-exclusions';
+import { readableMeasure } from './readable-label';
 import { classifyDifference, classifyReliability, usagePolicy, type ReliabilityInput } from './reliability';
 
 // ─── geographies ────────────────────────────────────────────────────────────────
@@ -242,9 +243,21 @@ export function measuresFor(rows: ReadonlyArray<CompareRow>, ids: IdSet): string
   if (set.size === 0 || (set.size === 1 && set.has(''))) return [];
   return Array.from(set).sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)));
 }
-export function measureLabel(m: string): string {
-  if (m === '') return 'Overall';
-  return /^[a-z0-9_.]+$/.test(m) ? m.replace(/[_.]/g, ' ').replace(/^\w/, (c) => c.toUpperCase()) : m;
+/** The measure as a reader may see it in a caption: nothing for the base series and for a measure that is only a source code ("SS002"). */
+export function measureCaption(m: string): string {
+  return m === '' ? '' : (readableMeasure(m) ?? '');
+}
+/** The Measure picker's options: the base series is "Overall", a measure with words keeps them, one that is only a code is "Series n". Never a code. */
+export function measureOptionLabels(measures: readonly string[]): Array<{ value: string; label: string }> {
+  let unnamed = 0;
+  const seen = new Set<string>();
+  return measures.map((value) => {
+    if (value === '') return { value, label: 'Overall' };
+    const r = readableMeasure(value);
+    if (r && !seen.has(r)) { seen.add(r); return { value, label: r.charAt(0).toUpperCase() + r.slice(1) }; }
+    unnamed += 1;
+    return { value, label: `Series ${unnamed}` };
+  });
 }
 
 // ─── one geography's series ─────────────────────────────────────────────────────

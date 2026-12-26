@@ -25,6 +25,7 @@
 import { canonicalUnit, isSuppressedRow, publishedValue, safeRateRatio } from './data-guards';
 import type { IndicatorMeta, RaceBasis, Registry } from './indicator-registry';
 import { humanizeIndicatorId, formatIndicatorValue, RACE_BASIS_CAPTION } from './indicator-registry';
+import { disambiguateMeasureLabels } from './readable-label';
 import {
   RACE_BASIS_SHORT,
   REFERENCE_RACE_LABEL,
@@ -310,12 +311,14 @@ export function buildRaceYearMatrix(args: BuildRaceYearArgs): IndicatorRaceYear[
 
   const measuresOf = new Map<string, string[]>();
   for (const [key, e] of local) measuresOf.set(e.id, [...(measuresOf.get(e.id) ?? []), key]);
-  // one id under several measures that the registry labels alike (QWI earnings "by industry", air-pollution measures): each is carried
-  // under "<label>: <measure code as published>", so none is dropped and none is printed unnamed
-  const shared = new Set<string>();
+  // one id under several measures that the registry labels alike (QWI earnings "by industry", air-pollution measures, the IPUMS attainment
+  // categories): each is carried under "<label>: <measure>" when the measure has words, else "<label>, series n of N". None is dropped, none
+  // is printed unnamed and no source code is ever printed (lib/readable-label.ts).
+  const titled = new Map<string, string>();
   for (const keys of measuresOf.values()) {
     if (keys.length < 2) continue;
-    if (new Set(keys.map((k) => local.get(k)!.meta.label)).size === 1) keys.forEach((k) => shared.add(k));
+    const names = disambiguateMeasureLabels(keys.map((k) => { const e = local.get(k)!; return { key: k, label: e.meta.label ?? humanizeIndicatorId(e.id), measure: e.measure }; }));
+    for (const [k, v] of names) titled.set(k, v);
   }
 
   const out: IndicatorRaceYear[] = [];
@@ -353,7 +356,7 @@ export function buildRaceYearMatrix(args: BuildRaceYearArgs): IndicatorRaceYear[
     out.push({
       indicator_id: e.id,
       measure: e.measure,
-      label: `${e.meta.label ?? humanizeIndicatorId(e.id)}${shared.has(key) && e.measure ? `: ${e.measure.replace(/_/g, ' ')}` : ''}`,
+      label: titled.get(key) ?? e.meta.label ?? humanizeIndicatorId(e.id),
       domain,
       unit,
       direction: e.meta.direction as IndicatorDirection | undefined,

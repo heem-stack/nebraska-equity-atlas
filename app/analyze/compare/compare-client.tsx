@@ -14,7 +14,7 @@ import { canonicalDomain, canonicalUnit, domainLabel } from '@/lib/data-guards';
 import { inferSourceFamily } from '@/lib/reliability';
 import { niceTicks } from '@/lib/compare-axis';
 import {
-  COMPARE_LEVELS, compareCsv, compareVerdict, compareYears, defaultCompareYear, idForYear, formatCompareDiff, formatCompareValue, measureLabel, measuresFor,
+  COMPARE_LEVELS, compareCsv, compareVerdict, compareYears, defaultCompareYear, idForYear, formatCompareDiff, formatCompareValue, measureCaption, measureOptionLabels, measuresFor,
   raceColor, raceFullLabel, raceLabel, RACE_ORDER, seriesFor,
   type CatalogEntry, type CompareGeo, type CompareLevel, type CompareRow, type SeriesCell,
 } from '@/lib/compare-data';
@@ -287,7 +287,7 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
             id="cmp-domain"
             value={domain}
             onChange={(e) => { setDomain(e.target.value); setSelectedIndicator(''); setYearChoice(''); setMeasureChoice(''); setVariantChoice(''); }}
-            style={selectStyle}
+            className="cmp-control" style={selectStyle}
           >
             {availableDomains.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
@@ -307,14 +307,14 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
         </div>
         <div style={fieldStyle}>
           <label htmlFor="cmp-geo-a" style={labelStyle}>Geography A</label>
-          <select id="cmp-geo-a" value={geoA} onChange={(e) => onGeoChange('a', e.target.value)} style={selectStyle}>
+          <select id="cmp-geo-a" value={geoA} onChange={(e) => onGeoChange('a', e.target.value)} className="cmp-control" style={selectStyle}>
             <option value="">— select —</option>
             {geoOptions()}
           </select>
         </div>
         <div style={fieldStyle}>
           <label htmlFor="cmp-geo-b" style={labelStyle}>Geography B</label>
-          <select id="cmp-geo-b" value={geoB} onChange={(e) => onGeoChange('b', e.target.value)} style={selectStyle}>
+          <select id="cmp-geo-b" value={geoB} onChange={(e) => onGeoChange('b', e.target.value)} className="cmp-control" style={selectStyle}>
             <option value="">— select —</option>
             {geoOptions()}
           </select>
@@ -322,7 +322,7 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
         {variants.length > 1 && (
           <div style={fieldStyle}>
             <label htmlFor="cmp-variant" style={labelStyle}>Estimate type</label>
-            <select id="cmp-variant" value={variant?.key ?? ''} onChange={(e) => { setVariantChoice(e.target.value); setYearChoice(''); setMeasureChoice(''); }} style={selectStyle}>
+            <select id="cmp-variant" value={variant?.key ?? ''} onChange={(e) => { setVariantChoice(e.target.value); setYearChoice(''); setMeasureChoice(''); }} className="cmp-control" style={selectStyle}>
               {variants.map((v) => <option key={v.key} value={v.key}>{v.label}</option>)}
             </select>
           </div>
@@ -330,15 +330,15 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
         {measures.length > 1 && (
           <div style={fieldStyle}>
             <label htmlFor="cmp-measure" style={labelStyle}>Measure</label>
-            <select id="cmp-measure" value={measure} onChange={(e) => setMeasureChoice(e.target.value)} style={selectStyle}>
-              {measures.map((m) => <option key={m} value={m}>{measureLabel(m)}</option>)}
+            <select id="cmp-measure" value={measure} onChange={(e) => setMeasureChoice(e.target.value)} className="cmp-control" style={selectStyle}>
+              {measureOptionLabels(measures).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
           </div>
         )}
         {years.length > 1 && (
           <div style={{ flex: '0 1 140px', minWidth: 110 }}>
             <label htmlFor="cmp-year" style={labelStyle}>Year</label>
-            <select id="cmp-year" value={year == null ? '' : String(year)} onChange={(e) => setYearChoice(e.target.value)} style={selectStyle}>
+            <select id="cmp-year" value={year == null ? '' : String(year)} onChange={(e) => setYearChoice(e.target.value)} className="cmp-control" style={selectStyle}>
               {years.map((y) => <option key={String(y)} value={String(y)}>{String(y)}</option>)}
             </select>
           </div>
@@ -348,18 +348,18 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
       {catalog && domain && !catalogDomains.has(domain) && (
         <p role="note" style={{ fontSize: 13, color: '#565c65', margin: '0 0 1rem' }}>
           {domainLabel(domain)} indicators cannot be compared side by side: their published figures cover the United States, metro areas, schools or colleges, not a state, county, city, ZIP code or census tract.
-          {' '}Where a file exists you can still download it on the <a href="/downloads">Downloads page</a>.
+          {' '}Where a file exists you can still download it on the <a className="cmp-tap-link" href="/downloads">Downloads page</a>.
         </p>
       )}
       {catalog && legacyOnly > 0 && !domain && (
         <div style={{ fontSize: 12, color: '#565c65', margin: '-0.75rem 0 1rem' }}>
           <p style={{ margin: 0 }}>
             {catalog.length.toLocaleString('en-US')} indicators are available here. {legacyOnly.toLocaleString('en-US')} more cannot be compared by place: their source covers only the United States, metro areas, schools or colleges, or two source files disagree and no value has been chosen.
-            {' '}Files that exist can be downloaded on the <a href="/downloads">Downloads page</a>.
+            {' '}Files that exist can be downloaded on the <a className="cmp-tap-link" href="/downloads">Downloads page</a>.
           </p>
           {unavailable.length > 0 && (
             <details style={{ marginTop: 4 }}>
-              <summary style={{ cursor: 'pointer' }}>Which indicators are these?</summary>
+              <summary className="cmp-more-summary" style={{ cursor: 'pointer' }}>Which indicators are these?</summary>
               <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
                 {unavailable.map((u) => <li key={u.id}>{u.label} <span style={{ color: '#71767a' }}>({domainLabel(u.domain)})</span></li>)}
               </ul>
@@ -371,10 +371,10 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
         <div style={{ fontSize: 12, color: '#565c65', margin: '-0.75rem 0 1rem' }}>
           <p style={{ margin: 0 }}>
             {pooledAreaOnly.length.toLocaleString('en-US')} more series exist only for pooled areas (several counties combined, such as Rural Nebraska or Frontier counties), not for any single place, so they are not offered here and no rate ratio, ranking or equity score is made from them.
-            {' '}They can be downloaded on the <a href="/downloads">Downloads page</a>.
+            {' '}They can be downloaded on the <a className="cmp-tap-link" href="/downloads">Downloads page</a>.
           </p>
           <details style={{ marginTop: 4 }}>
-            <summary style={{ cursor: 'pointer' }}>Which series are these?</summary>
+            <summary className="cmp-more-summary" style={{ cursor: 'pointer' }}>Which series are these?</summary>
             <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
               {pooledAreaOnly.map((u) => <li key={u.id}>{u.label} <span style={{ color: '#71767a' }}>({domainLabel(u.domain)})</span></li>)}
             </ul>
@@ -396,10 +396,11 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
           )}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
             <p style={{ margin: 0, fontSize: 12, color: '#565c65' }}>
-              {indicatorLabel}{measure ? ` — ${measureLabel(measure)}` : ''}{year != null ? `, ${year}` : ''}
+              {indicatorLabel}{measureCaption(measure) ? ` — ${measureCaption(measure)}` : ''}{year != null ? `, ${year}` : ''}
             </p>
             <button
               type="button"
+              className="cmp-export"
               disabled={races.length === 0}
               onClick={() => {
                 const rows = races.map((race) => ({ race: raceLabel(race), a: cellOf(seriesA, race), b: cellOf(seriesB, race) }));

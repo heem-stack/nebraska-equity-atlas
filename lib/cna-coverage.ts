@@ -26,6 +26,7 @@
  */
 import { publishedValue, isSuppressedRow, safeRateRatio, canonicalUnit } from './data-guards';
 import { RACE_BASIS_CAPTION, humanizeIndicatorId, type IndicatorMeta, type RaceBasis, type Registry } from './indicator-registry';
+import { disambiguateMeasureLabels, qualifyWithMeasure } from './readable-label';
 import { getRaceLabel } from './canonical/race';
 import { PEOPLE_OF_COLOR_COMPOSITE_LABEL } from './race-label-constants';
 import { splitCoveredSuperseded } from './superseded-cells';
@@ -447,7 +448,7 @@ export function buildCoverage(
     const placeholderMeasureLabel = !!meta && !!baseLabel && meta.label !== baseLabel && /^undefined\b/i.test(meta.label ?? '');
     const label = (placeholderMeasureLabel ? baseLabel : meta?.label) ?? g.rows.find((r) => r.indicator)?.indicator ?? humanizeIndicatorId(g.id);
     const title = g.measure && (!meta || baseLabel === label)
-      ? `${label} (${g.measure.replace(/__/g, ', ').replace(/_/g, ' ')})`
+      ? qualifyWithMeasure(label, g.measure)
       : label;
     entries[key] = {
       key,
@@ -498,6 +499,14 @@ export function buildCoverage(
     const x = entries[a], y = entries[b];
     return x.domain.localeCompare(y.domain) || x.label.localeCompare(y.label) || x.key.localeCompare(y.key);
   });
+  // measures whose reader titles read alike once their source codes are left out (the IPUMS attainment categories, age brackets) are numbered, so
+  // no two blocks of a geography share a title and no code is printed to tell them apart
+  const byTitle = new Map<string, string[]>();
+  for (const e of Object.values(entries)) { const t = `${e.domain}|${e.title}`; (byTitle.get(t) ?? byTitle.set(t, []).get(t)!).push(e.key); }
+  for (const keys of byTitle.values()) {
+    if (keys.length < 2) continue;
+    for (const [k, v] of disambiguateMeasureLabels(keys.map((k) => ({ key: k, label: entries[k].title, measure: entries[k].measure })))) entries[k].title = v;
+  }
   return { entries, order, excluded, rowCount: rows.length };
 }
 
