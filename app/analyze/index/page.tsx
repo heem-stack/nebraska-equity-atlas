@@ -1,16 +1,19 @@
 ﻿import type { Metadata } from 'next';
-import type { IndicatorRow } from '@/lib/types';
-import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
+import reiScores from '@/public/data/rei_scores.json';
+import reiInputs from '@/public/data/rei_inputs.json';
 import Breadcrumb from '@/components/breadcrumb';
 import EquityIndexBarChart from '@/components/equity-index-bar-chart';
 import DomainRadarChart from '@/components/domain-radar-chart';
 import { GlossaryTerm } from '@/components/glossary-term';
-import { computeEquityIndex, NON_REF_RACES, RACE_DISPLAY_NAMES } from '@/lib/equity-index';
+import { equityIndexFromRei, NON_REF_RACES, RACE_DISPLAY_NAMES, type ReiScoreLite, type ReiInputsLite } from '@/lib/equity-index';
+import { reiTier, reiColor, parityColor } from '@/lib/rei-tier';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
-const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
-const EQUITY_INDEX = computeEquityIndex(ALL_ROWS);
+// One index for the whole site: the statewide row of rei_scores.json (the same number as the Results badge and the Analyze REI card)
+const STATE_ROW = (reiScores as unknown as ReiScoreLite[]).find((r) => r.geo_id === '31');
+const EQUITY_INDEX = equityIndexFromRei(STATE_ROW, reiInputs as unknown as ReiInputsLite) ?? { compositeScore: 0, domainScores: [], rankedIndicators: [] };
+const STATE_DOMAINS = Object.fromEntries(EQUITY_INDEX.domainScores.map((d) => [d.domain, d.parityScore]));
 // the number of indicators that actually contribute to the index, counted from the data (not a claim)
 const SCORED_INDICATORS = EQUITY_INDEX.domainScores.reduce((n, d) => n + d.indicatorCount, 0);
 
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://neequityatlas.com/analyze/index' },
   title: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    `Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. ${SCORED_INDICATORS} indicators scored against Nebraska state average — see where each racial group falls short on equity.`,
+    `Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice. ${SCORED_INDICATORS} indicators compared with White residents — see where each racial group falls short on equity.`,
   keywords: [
     'Nebraska racial equity index',
     'Black disparity score Nebraska',
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
 const equityIndexDatasetLd = datasetJsonLd({
   name: 'Nebraska Racial Equity Index — Multi-Race Parity Scores by Domain',
   description:
-    `Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — ${SCORED_INDICATORS} indicators scored against Nebraska state average.`,
+    `Composite multi-race equity index for Nebraska: ranked disparity scores across health, economics, education, housing, and social justice — ${SCORED_INDICATORS} indicators compared with White residents.`,
   url: 'https://neequityatlas.com/analyze/index',
   keywords: [
     'Nebraska racial equity index',
@@ -84,8 +87,10 @@ export default function EquityIndexPage() {
         <div className="page-header__inner">
           <h1>Nebraska Racial Equity Index</h1>
           <p className="page-header__lead">
-            Composite multi-race parity score across all domains, relative to Nebraska state
-            average. A score of 100 means full parity; lower scores indicate greater disparity.
+            Racial Equity Index for Nebraska: how each racial and ethnic group fares compared with White
+            residents, averaged over {SCORED_INDICATORS} indicators in {EQUITY_INDEX.domainScores.length} domains. A score of 100 means every group is at parity with, or
+            better than, White residents; lower scores mean larger gaps. Only race-specific values that are not suppressed and rest on
+            at least 100 people are used.
           </p>
         </div>
       </header>
@@ -110,20 +115,20 @@ export default function EquityIndexPage() {
             }}
           >
             <div style={{ fontSize: 12, color: '#71767a', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              <GlossaryTerm glossaryKey="analyze-parity-score">Composite Parity Score</GlossaryTerm>
+              <GlossaryTerm glossaryKey="analyze-parity-score">Racial Equity Index (Nebraska)</GlossaryTerm>
             </div>
             <div
               style={{
                 fontSize: 52,
                 fontWeight: 900,
-                color: result.compositeScore < 50 ? '#d54309' : result.compositeScore < 75 ? '#ffbe2e' : '#005ea2',
+                color: reiColor(result.compositeScore, STATE_DOMAINS),
                 lineHeight: 1,
                 marginTop: '0.25rem',
               }}
             >
-              {result.compositeScore.toFixed(1)}
+              {Math.round(result.compositeScore)}
             </div>
-            <div style={{ fontSize: 12, color: '#71767a', marginTop: 4 }}>out of 100 (worst race avg)</div>
+            <div style={{ fontSize: 12, color: '#71767a', marginTop: 4 }}>out of 100 · {reiTier(result.compositeScore, STATE_DOMAINS)} (mean over domains of the mean over indicators and groups, relative to White)</div>
           </div>
 
           <div style={{ flex: 1, minWidth: 280 }}>
@@ -166,7 +171,7 @@ export default function EquityIndexPage() {
                     <span
                       style={{
                         fontWeight: 700,
-                        color: d.parityScore < 50 ? '#d54309' : d.parityScore < 75 ? '#8b5e0a' : '#005ea2',
+                        color: parityColor(d.parityScore),
                       }}
                     >
                       {d.parityScore.toFixed(1)}
@@ -179,7 +184,7 @@ export default function EquityIndexPage() {
                         {ps != null ? (
                           <span
                             style={{
-                              color: ps < 50 ? '#d54309' : ps < 75 ? '#8b5e0a' : '#005ea2',
+                              color: parityColor(ps),
                             }}
                           >
                             {ps.toFixed(1)}

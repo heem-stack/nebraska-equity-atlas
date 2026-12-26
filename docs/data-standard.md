@@ -103,3 +103,24 @@ Every entry also carries `unitLabel` (percent | percent change | dollars | count
 **`sample-suppressed.mjs`.** Independent check of explicit suppressed rows: recomputes each id's own universe and numerator from the Census variable labels and compares denominator, numerator and reason (`low_n` => 1-99, `zero_population` => 0) on a seeded sample; report in `reports/sample-suppressed.json`.
 
 **Canonical domains, sources, twins (registry metadata).** One domain list lives in `scripts/data-quality/domain-rules.mjs`: `justice` is `criminal_justice`; ids whose file tag is `other`/`zcta`/`geographic` get a subject domain from id/label rules (an unmatched id keeps `other` and is visible in the registry); a hand decision in `registry-overrides.json` (`domain`) wins. The UI must read the domain from the registry, not from a file tag. `source` is required for every served id (`SOURCE_MISSING`, warn until the backfill is complete, then error): `source-rules.mjs` derives it only when the id, its files or its row-level `source` tokens name a known publisher/series; nothing is guessed, ids it cannot place are reported to their owners. Ids that carry the same numbers are found by `value-twins.mjs` (`VALUE_TWIN`, warn, runs inside `validate.mjs`); a twin whose cells are all in another id (checked with `supersession-pair.mjs`) gets `supersededBy: <id>` in `registry-overrides.json` (registry first; consumers skip superseded ids; the file is removed later by its owner). Label convention: no `(%)` and no `, ACS 1-year profile` (the unit label and a `(ACS 1-year)` source tag carry that).
+
+## 13. Statistical-sanity gate (`scripts/data-quality/sanity.mjs`)
+
+Fed row by row from `analyze.mjs`, judged by `validate.mjs`; fixtures for every check are in `__tests__/data-sanity.test.ts`. Strict means zero violations of the `error` classes.
+
+| Class | Fails when |
+|---|---|
+| `SENTINEL_VALUE` | any value, MOE, numerator or denominator is a Census sentinel (-666666666, -555555555, -333333333, -222222222, -999999999 ...) or <= -1e8, as a number or a numeric string |
+| `VALUE_RANGE` | a value is outside its unit's range (percent 0-100, proportion 0-1, rate per N 0-N, years 0-130, no negatives unless `signed`; a signed share has only a floor) or an MOE is negative / not finite |
+| `NUM_EXCEEDS_DEN` | a share's numerator is larger than its denominator |
+| `DERIVED_MISMATCH` | value != scale x numerator / denominator beyond rounding (age-adjusted and `derivation` rows exempt) |
+| `VINTAGE_MISMATCH` | a 'YYYY-YYYY' period label's end year is not the row's year |
+| `SUBGROUP_EXCEEDS_ALL` | a race-subgroup count is larger than the all-race count of the same geography / year / measure (count and total ids only) |
+| `PARTITION_SUM` | registry `compositionOf: population` shares of mutually exclusive groups do not sum to ~100 (nonhispanic_all) or break the two definitional bounds (acs_iteration / alone_any_origin: Hispanic overlaps, so overlapping groups are never summed) |
+| `ADDITIVITY` | a statewide count differs from the sum of its 93 counties beyond max(2%, 2 x quadrature MOE, 5) (an incomplete county set may only be <= the state) |
+| `WEIGHTED_AGGREGATE` | a statewide rate differs from the denominator-weighted aggregate of all 93 counties |
+| `YEAR_GAP` | an annual series (>= 3 years, median step 1) has a missing interior year that `sanity-allow.json` does not explain |
+| `COUNT_NOT_INTEGER` | a registry `count` id whose served values are mostly fractions (a rate, score or average mis-typed as a headcount) |
+| `OUTLIER_REVIEW` (warn) | robust modified-z (>= 8) and Tukey 3 x IQR outliers per (indicator, measure, level, year, race): listed in `reports/sanity-review.json`, never deleted automatically |
+
+`sanity-allow.json` holds the only exceptions, each with its source-level reason and evidence; a reason starting `UNVERIFIED` is surfaced in the review file and does not claim the source explains the gap. Traceability: every served indicator id must be in the registry (`META_MISSING`) with a `source` (`SOURCE_MISSING`), and shards are re-derived from their sources (`verify-shards`).

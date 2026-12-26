@@ -17,6 +17,7 @@ jest.mock('@/components/race-basis-note', () => ({ __esModule: true, default: ()
 jest.mock('@/lib/api', () => ({ fetchAvailableYears: async () => [2024, 2023] }));
 
 import AnalyzeClient from '@/components/analyze-client';
+import { geoShardBody, mergedShard } from './helpers/geo-shard-serve';
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -27,7 +28,7 @@ const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), '
 const readSrc = (f: string) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const data = readJson('canonical_extended_allrace.json');
 const toolData = readJson('analyze_tools_data.json');
-const shardBody = (level: string, id: string) => readJson(`geo_shards/${level}/${id}.json`);
+const shardBody = (level: string, id: string) => mergedShard(level, id);
 
 // the DM-2 sweep mounts the tool once per focus group; on a loaded machine (full jest run on 8 workers) it ran past the default 5 s and the timeout cascaded into the later tests
 jest.setTimeout(30000);
@@ -36,6 +37,8 @@ const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0))
 
 function installFetch() {
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
+    const gs = geoShardBody(url);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county)\/(\d+)\.json/.exec(url);
     return { ok: true, status: 200, json: async () => (m ? shardBody(m[1], m[2]) : /rei_scores/.test(url) ? readJson('rei_scores.json') : {}) };
   });
@@ -261,25 +264,27 @@ describe('N-9 UP-4: Douglas / Omaha-area benchmarks are not presented as the ZIP
     await act(async () => { setInput(card('UP-4').querySelector<HTMLInputElement>('input[type="text"], input:not([type])')!, zip); });
     return run('UP-4');
   }
-  it('an Omaha ZIP keeps the Douglas County block, labelled as a county benchmark', async () => {
+  it('an Omaha ZIP: the only ZIP-specific row is the Black population concentration; the ALICE figure is Nebraska statewide, not Douglas County', async () => {
     await up4('68104');
     const t = spaced('UP-4');
-    expect(t).toMatch(/Douglas Co(unty|\.)/);
-    expect(t).toMatch(/not specific to ZIP 68104/);
+    expect(t).toMatch(/Only the Black population concentration is specific to ZIP 68104/);
+    expect(t).toMatch(/ALICE Distress \(2024\) — Nebraska statewide/);
+    expect(t).not.toMatch(/Douglas Co/);
   });
-  it('a ZIP outside the Omaha area hides the Douglas rows and says why', async () => {
+  it('a ZIP outside the Omaha area shows no Douglas County row', async () => {
     await up4('69101');
     const t = spaced('UP-4');
-    expect(t).not.toMatch(/ALICE Distress/);
-    expect(t).not.toMatch(/Douglas Co\. estimate/);
-    expect(t).toMatch(/Douglas County benchmarks are not shown for ZIP 69101/);
-    expect(t).toContain('Equity Gap Score');
+    expect(t).not.toMatch(/Douglas Co/);
+    expect(t).toMatch(/ALICE Distress \(2024\) — Nebraska statewide/); // statewide figure, labelled; never described as the ZIP's or Douglas County's
+    expect(t).toContain('Black population concentration');
+    expect(t).not.toContain('Equity Gap Score');
   });
-  it('the unsupported blanket verdict "Displacement Risk … HIGH" is gone; the ZIP score carries the verdict', async () => {
+  it('no displacement-risk verdict anywhere: the ZIP figure is a Black population concentration percentile, not a disparity or a risk', async () => {
     await up4('68104');
     const t = spaced('UP-4');
     expect(t).not.toMatch(/multiple high-risk factors present across NE/);
-    expect(t).toMatch(/99\/100 — HIGH displacement risk/);
+    expect(t).toMatch(/99\/100 percentile among Nebraska ZIP codes \(share of residents who are Black, ranked; not a disparity measure\)/);
+    expect(t).not.toMatch(/displacement risk/i);
   });
 });
 

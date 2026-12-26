@@ -12,6 +12,7 @@ import { shardToCompareRows, seriesFor, defaultCompareYear, buildCatalog, type C
 import { createRegistry } from '../lib/indicator-registry';
 import type { GeoShard } from '../lib/geo-shard';
 import { CANONICAL_DOMAINS } from '../lib/data-guards';
+import { mergedShard } from './helpers/geo-shard-serve';
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -73,8 +74,8 @@ async function pickIndicator(c: HTMLElement, registryId: string) {
 
 // a real indicator that both counties publish for the same year, found from the shards themselves
 function findShared(geoA: string, geoB: string, domain: string, unit?: string): { id: string; label: string } {
-  const a = shardToCompareRows(read(`geo_shards/county/${geoA}.json`) as GeoShard);
-  const b = shardToCompareRows(read(`geo_shards/county/${geoB}.json`) as GeoShard);
+  const a = shardToCompareRows(mergedShard<GeoShard>('county', geoA));
+  const b = shardToCompareRows(mergedShard<GeoShard>('county', geoB));
   const reg = read('indicator_registry.json').indicators as Record<string, { domain: string; unit: string; label: string; supersededBy?: string; hidden?: boolean }>;
   const ids = Array.from(new Set(a.map((r) => r.indicator_id)));
   for (const id of ids) {
@@ -189,7 +190,7 @@ describe('CompareDataLoader on the real shards', () => {
     await pick(sel(container, 'cmp-geo-a'), '31055');
     await pick(sel(container, 'cmp-geo-b'), '31109');
     await until(() => container.querySelector('table') != null, 'value table');
-    const shardFetches = requested.slice(before).filter((u) => u.startsWith('/data/geo_shards/') && !u.endsWith('index.json'));
+    const shardFetches = requested.slice(before).filter((u) => u.startsWith('/data/geo_shards/') && !u.endsWith('index.json') && !u.endsWith('-parts.json') && !/\/\w+\.[a-z_]+\.json$/.test(u)); // cores only: the overflow parts of a split county (31055.economy.json) are fetched too
     expect(shardFetches.sort()).toEqual(['/data/geo_shards/county/31055.json', '/data/geo_shards/county/31109.json']);
     expect(container.querySelectorAll('svg[role="img"], [role="img"] svg').length).toBeGreaterThanOrEqual(2);
     const table = container.querySelector('table')!.textContent ?? '';

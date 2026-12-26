@@ -29,10 +29,24 @@ import {
   computeEquityGapScoreFromRows,
   computeIndexOfDisparity,
   computeRateRatio,
-  computePAR,
   findWorstGroup,
+  isComparisonGroup,
   type HP2030Row,
 } from '@/lib/equity-gap';
+// the one implementation of the disparity statistics (lib/disparity-stats.ts): ratio, MOE -> SE, ln(RR) CI/p, PAR%, BH-FDR
+import { directionalRatio, lnRRStats, parPercent, referenceIsPlainGroupMean } from '@/lib/disparity-stats';
+import { rankGaps } from '@/lib/disparity-rank';
+import { gapRankingExclusion } from '@/lib/disparity-exclusions';
+import PooledAreaPicker from '@/components/pooled-area-picker';
+import CoverageNotes from '@/components/coverage-notes';
+import { pooledAreaKey, POOLED_AREA_CAVEAT, POOLED_AREA_CAVEAT_TITLE, POOLED_AREA_NOT_RANKED } from '@/lib/pooled-areas';
+import { pairReliability, NOT_ENOUGH_RELIABLE } from '@/lib/disparity-reliability';
+import { inferSourceFamily, type ReliabilityInput } from '@/lib/reliability';
+import { cellReliabilityMarked } from '@/lib/cell-precision';
+import RaceGroupNote from '@/components/race-group-note';
+import { raceGroupMatch, raceLabelFor } from '@/lib/race-labels';
+import { PEOPLE_OF_COLOR_COMPOSITE_LABEL, TWO_OR_MORE_RACES_LABEL } from '@/lib/race-label-constants';
+import { cellAvailability, loadCellAvailability, type AvailabilityData } from '@/lib/cell-availability';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import {
   mapRacethlabel,
@@ -42,7 +56,8 @@ import {
 import { metricKey } from '@/lib/canonical/indicator-id';
 import { resolveUiFilterSlug } from '@/lib/canonical/domains';
 import { fetchData } from '@/lib/fetch-data';
-import { decodeShard, shardUrl, type GeoShard } from '@/lib/geo-shard';
+import { shardUrl, loadGeoRowsDetailed, type DecodedRow, type ShardFetcher } from '@/lib/geo-shard';
+import { placeAliasGroup } from '@/lib/place-alias';
 import { SHARD_V2_ENABLED, loadShardV2Rows } from '@/lib/shard-v2-loader';
 import { getRaceLabel, isKnownRace } from '@/lib/canonical/race';
 import { resolveGeo, classifyGeoLevel, normalizeGeoId as canonicalNormalizeGeoId } from '@/lib/canonical/geography';
@@ -53,9 +68,9 @@ import { WRAP_LABEL_STYLE } from '@/lib/indicator-display';
 import { ADDITIONAL_DATA_FILES } from '@/lib/data-registry';
 import { FOLDED_COPY_IDS } from '@/lib/fold-copies.generated';
 import { loadIndicatorRegistry, type Registry, type IndicatorMeta } from '@/lib/indicator-registry';
-import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, unpublishedSummary, smallPopulationNote, type SuppressionCategory } from '@/lib/results-format';
+import { inferUnit, unitOf, normalizeRawUnit, fmt, formatRateDiffWithUnit, formatValueWithUnit, isAbsoluteCountMeasure, hasScaleMismatch, isUnstableBase, looksLikeCompositionShare, isCompositionShareIndicator, isBracketFloorIncome, isUnreliableByCv, isZeroWithWideMoe, shardCandidates, applyIndicatorRegistry, countyFipsOfMislabeledRow, resolveGeoLevel, isRecognizableGeo, dropSupersededCells, filesHoldingDomains, normalizeRequestedDomain, normalizeGeoParam, suppressionCategory, SUPPRESSION_GLYPH, SUPPRESSION_LEGEND, cleanSourceLabel, stripTrailingUnitWord, isJailIndicator, unpublishedSummary, smallPopulationNote, groupTooSmall, type SuppressionCategory } from '@/lib/results-format';
 import { RACE_BASIS_CAPTION, type RaceBasis } from '@/lib/indicator-registry';
-import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, indicatorsWithData } from '@/lib/data-guards';
+import { CANONICAL_DOMAINS, canonicalDomain, canonicalUnit, domainLabel, indicatorsWithData } from '@/lib/data-guards';
 import { knownMeasureLabel } from '@/lib/measure-labels';
 import { chooseFocalGroup, focalAfterChips, gapCardGroups, resolveFocalGroup, shownGroups } from '@/lib/results-groups';
 
@@ -382,6 +397,14 @@ type RawRow = {
   value: number | string | null;
   /** 90% margin of error in the value's own unit, when the source ships one (used for the CV > 40% display rule) */
   moe?: number | string | null;
+  /** counts behind a rate (cancer, NCHS, FBI ...) when the shard carries them: cases, population at risk, and the confidence level of `moe` */
+  numerator?: number | string | null;
+  denominator?: number | string | null;
+  num?: number | string | null;
+  den?: number | string | null;
+  moe_level?: number | string | null;
+  /** how the margin of error was obtained: 'published' (by the source), 'replicate_weights', or 'handbook_derived' (approximate: derived with a handbook formula, not published) */
+  moe_basis?: string | null;
   /** Census tract boundary vintage of a tract row ('2000', '2010', '2020') */
   tract_boundaries?: string;
   /** pipeline suppression reason code (low_n, high_moe, api_bracket_floor, zero_population, ...) */
@@ -422,6 +445,10 @@ type ExtIndicatorRow = IndicatorRow & {
   // computed itself (unweighted mean of real per-race values), not one read from any source
   // file -- see the ALL_DATA_FILES-adjacent synthesis pass below for why and its scope.
   _syntheticStateAvg?: boolean;
+  /** counts behind this row's rate, for the reliability standard (numerator = cases, denominator = population at risk, moeLevel of `moe`) */
+  _rel?: { numerator?: number | null; denominator?: number | null; moeLevel?: number | null };
+  /** how this row's margin of error was obtained (shard moe_basis); only present when the row has a margin */
+  _moeBasis?: string;
   /** Set from the indicator registry: values must not be divided across race groups (headcounts, indices, z-scores). */
   _notComparable?: boolean;
   /** Set from the indicator registry: THE reader label for (indicator, measure). */
@@ -454,6 +481,20 @@ export interface PivotRow {
   groupValues: Record<string, number | null>;
   /** Suppression status per race group */
   groupSuppressed: Record<string, boolean>;
+  /** Published 90% margin of error per race group, in the value's own unit; absent when the source publishes none */
+  groupMoe?: Record<string, number | null>;
+  /** how each race group's margin of error was obtained (shard moe_basis), only for cells that have one */
+  groupMoeBasis?: Record<string, string>;
+  /** counts behind each race group's rate when the source ships them (reliability standard) */
+  groupRel?: Record<string, { numerator?: number | null; denominator?: number | null; moeLevel?: number | null }>;
+  /** true when the 'all' value is only the plain average of the group rows (not a population total): no ratio is shown against it */
+  referenceNotATotal?: boolean;
+  /** reader-facing reason when this series is withheld from ratios and rankings until its data is fixed (lib/disparity-exclusions.ts) */
+  gapExcluded?: string;
+  /** geography level of this row's figures (the reliability standard depends on it) */
+  geographyLevel?: string;
+  /** true when the reliability standard withheld the ratio: a value or its reference is too imprecise / unreported here / has no residents */
+  ratioNotReliable?: boolean;
   /** Why each suppressed group is suppressed, as a reader-facing category (cell tooltip and table legend). */
   groupSuppressReason: Record<string, SuppressionCategory | undefined>;
   /** True for a composition (each group's share of one total): no overall average, no gap. */
@@ -782,9 +823,6 @@ const ALL_DATA_FILES: FileEntry[] = [
   // transfer) are criminal-justice-topical, not split like geo_indicators_social_justice.json --
   // a plain file-level tag is correct, just was pointed at the wrong domain.
   { url: '/data/geo_indicators_social_justice_jj2025.json', domain: 'criminal_justice' },
-  { url: '/data/geo_indicators_health_wonder_mortality.json', domain: 'health' },
-  { url: '/data/geo_indicators_health_brfss.json', domain: 'health' },
-  { url: '/data/geo_indicators_health_nchs_mortality.json', domain: 'health' },
   { url: '/data/geo_indicators_economics_commute_disability.json', domain: 'economics' },
   // 'testing' excluded -- see geo_indicators_economics__job_growth.json's entry above for why.
   // 2026-12-19 (downloads-audit's catalog-rowCount audit, root-caused and exact-key-verified;
@@ -1468,7 +1506,7 @@ function isGrowthRateMeasure(measure: string | undefined): boolean {
  *   exists but not consistently by the same 7 race groups), so returns null there and PAR%
  *   should be omitted rather than shown wrong.
  */
-function computePopulationShareByRace(rows: ExtIndicatorRow[]): Record<string, number> | null {
+export function computePopulationShareByRace(rows: ExtIndicatorRow[]): Record<string, number> | null {
   const sharePct = rows.filter(r => r.indicator_id === 'population.race_share_2023' && r.value != null);
   if (sharePct.length > 0) {
     const out: Record<string, number> = {};
@@ -1478,20 +1516,25 @@ function computePopulationShareByRace(rows: ExtIndicatorRow[]): Record<string, n
     return out;
   }
 
-  const popCounts = rows.filter(r => r.indicator_id === 'acs_total_population' && r.value != null);
-  if (popCounts.length > 0) {
-    const byRace: Record<string, number> = {};
-    for (const r of popCounts) {
-      if (r.race_group) byRace[r.race_group] = (byRace[r.race_group] ?? 0) + (r.value as number);
-    }
-    const total = Object.values(byRace).reduce((s, v) => s + v, 0);
-    if (total <= 0) return null;
+  // 2026-12-23 (race-count audit RC-02): a race's share is its count over the published TOTAL population of the same place and year
+  // (race group 'all'), never over the sum of the race rows: the groups overlap (Hispanic residents are counted in a race group too), so the
+  // sum overstates the denominator (state +5.5%, county median +2.3%, up to +25.8%) and understates every share and PAR%. Rows of several years
+  // are never added together: one year, the newest that has a total.
+  for (const id of ['acs5_b01001_population', 'acs_total_population']) {
+    const counts = rows.filter(r => r.indicator_id === id && r.value != null && Number(r.value) >= 0 && r.race_group);
+    const totals = counts.filter(r => r.race_group === 'all' && Number(r.value) > 0);
+    if (totals.length === 0) continue;
+    const year = Math.max(...totals.map(r => Number(r.year) || 0));
+    const total = Number(totals.find(r => (Number(r.year) || 0) === year)!.value);
     const out: Record<string, number> = {};
-    for (const [race, count] of Object.entries(byRace)) out[race] = count / total;
-    return out;
+    for (const r of counts) {
+      if (r.race_group === 'all' || (Number(r.year) || 0) !== year) continue;
+      out[r.race_group] = Math.min(1, Number(r.value) / total);
+    }
+    return Object.keys(out).length > 0 ? out : null;
   }
 
-  return null; // no population-share data available for this geography — callers must omit PAR%, not guess.
+  return null; // no total-population figure for this geography: callers must omit PAR%, not guess (no sum of overlapping groups).
 }
 
 /** UI-BUG-4: Strip nea_ prefix and _YYYYMMDD suffix; prefer raw indicator label */
@@ -1677,7 +1720,14 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     year: yr ?? 0,
     unit: rowUnit, // CR-L2 + STAT-BUG-1
     _tractBoundaries: raw.tract_boundaries ? String(raw.tract_boundaries) : undefined,
-    moe: null,
+    // the published 90% margin of error, in the value's own unit (null when absent): the disparity tests use it, never an assumed SE
+    _rel: (() => {
+      const num = (x: unknown) => { const v = typeof x === 'string' ? parseFloat(x) : x; return typeof v === 'number' && Number.isFinite(v) ? v : null; };
+      const numerator = num(raw.numerator ?? raw.num); const denominator = num(raw.denominator ?? raw.den); const moeLevel = num(raw.moe_level);
+      return numerator == null && denominator == null && moeLevel == null ? undefined : { numerator, denominator, moeLevel };
+    })(),
+    moe: (() => { const m = typeof raw.moe === 'string' ? parseFloat(raw.moe) : raw.moe; return typeof m === 'number' && Number.isFinite(m) && m > 0 ? m : null; })(),
+    _moeBasis: typeof raw.moe_basis === 'string' && raw.moe_basis && raw.moe != null ? raw.moe_basis : undefined,
     rse: null,
     rse_flag: false,
     suppressed: isSuppressed, // CR-M2
@@ -2014,9 +2064,15 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     const groupSuppressed: Record<string, boolean> = {};
     const groupSuppressReason: Record<string, SuppressionCategory | undefined> = {};
     const groupSynthetic: Record<string, boolean> = {};
+    const groupMoe: Record<string, number | null> = {};
+    const groupMoeBasis: Record<string, string> = {};
+    const groupRel: Record<string, { numerator?: number | null; denominator?: number | null; moeLevel?: number | null }> = {};
     for (const r of group) {
       const slug = r.race_group;
       if (!slug) continue;
+      groupMoe[slug] = r.suppressed ? null : (typeof r.moe === 'number' ? r.moe : null);
+      if (!r.suppressed && r._moeBasis) groupMoeBasis[slug] = r._moeBasis;
+      if (r._rel && !r.suppressed) groupRel[slug] = r._rel;
       groupValues[slug]    = r.suppressed ? null : (r.value ?? null);
       groupSuppressed[slug] = r.suppressed ?? false;
       if (r.suppressed) groupSuppressReason[slug] = suppressionCategory(r.suppression_reason, r.indicator_id);
@@ -2027,14 +2083,29 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     // AHRQ IoD guidance; fall back to White when 'all' is absent. Growth-rate measures are
     // excluded too: IoD divides each group's deviation by the reference value (lib/equity-gap.ts
     // computeIndexOfDisparity()), the exact same near-zero-denominator instability as Rate Ratio.
+    // a legacy "state average" that is just the mean of the group rows is not a total: drop every ratio built on it
+    const referenceNotATotal = referenceIsPlainGroupMean(groupValues, 'all', inferSourceFamily(ref._meta?.source));
+    if (referenceNotATotal && raceB === 'all') { rateRatio = null; gapTier = null; }
+    // series with verified source defects (no lineage / wrong values / tribal police missing) produce no ratio, tier or ranking
+    const gapExcluded = gapRankingExclusion(ref.indicator_id, { geographyId: ref.geography_id, level: ref._meta?.pooled_area ? 'region' : ref.geography_level, year: ref.year, race: raceA }) ?? undefined;
+    if (gapExcluded) { rateRatio = null; gapTier = null; }
+    // an indicator with no better/worse direction (descriptive: counts of births, age mix, ...) has no gap tier and no "worst" group; its ratio stays descriptive
+    if (direction === 'neutral') gapTier = null;
+    // reliability standard: a ratio needs BOTH values usable for derived statistics (not unreliable / suppressed / without residents; unreported
+    // precision only at state level or county-all) and its own CV must pass; otherwise no ratio and no tier ("Not enough reliable data to compare")
+    let ratioNotReliable = false;
+    if (rateRatio != null && focalRow && refRow && groupValues[raceA] != null && groupValues[raceB] != null) {
+      const cellRow = { groupValues, groupMoe, groupRel, unit: ref.unit, meta: ref._meta, geographyLevel: ref.geography_level, year: ref.year, indicator_id: ref.indicator_id };
+      if (!pairReliability(reliabilityCell(cellRow, raceA), reliabilityCell(cellRow, raceB)).ok) { ratioNotReliable = true; rateRatio = null; gapTier = null; }
+    }
     const ioRef = 'all' in groupValues ? 'all' : raceB;
     // Safety net: values spanning >1000x are mixed scales, not a disparity (see hasScaleMismatch).
     const scaleMismatch = hasScaleMismatch(Object.values(groupValues));
-    const iod = (isAbsCount || isGrowthRate || scaleMismatch) ? null : computeIndexOfDisparity(groupValues, ioRef);
+    const iod = (isAbsCount || isGrowthRate || scaleMismatch || (referenceNotATotal && ioRef === 'all') || gapExcluded) ? null : computeIndexOfDisparity(groupValues, ioRef);
 
     // Worst group relative to reference, direction-adjusted — findWorstGroup() also divides by
     // the reference value, so growth-rate measures are excluded for the same reason as IoD above.
-    const worst = (isAbsCount || isGrowthRate || scaleMismatch) ? null : findWorstGroup(groupValues, raceB, direction);
+    const worst = (isAbsCount || isGrowthRate || scaleMismatch || (referenceNotATotal && raceB === 'all') || gapExcluded || direction === 'neutral') ? null : findWorstGroup(groupValues, raceB, direction);
 
     // R11: Between-Group Variance across all non-null group values. Deliberately NOT gated on
     // isGrowthRate — BGV is a plain population-weighted variance of the raw values, not a
@@ -2064,6 +2135,13 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
       gapTier,
       groupValues,
       groupSuppressed,
+      groupMoe,
+      groupMoeBasis,
+      groupRel,
+      referenceNotATotal,
+      gapExcluded,
+      geographyLevel: ref.geography_level,
+      ratioNotReliable,
       groupSuppressReason,
       isComposition,
       groupSynthetic,
@@ -2522,6 +2600,16 @@ function ResultsTable({
     whiteSpace: 'nowrap',
   };
 
+  // Why an empty cell is empty: the two availability files are fetched once, after the rows are on screen, and only name a reason they can prove.
+  const [availability, setAvailability] = useState<AvailabilityData | null>(null);
+  const hasRows = rows.length > 0;
+  useEffect(() => {
+    if (!hasRows) return;
+    let live = true;
+    loadCellAvailability((u) => fetchData(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })).then((a) => { if (live) setAvailability(a); });
+    return () => { live = false; };
+  }, [hasRows]);
+
   // Advanced statistics (Rate Diff, PAR%, IoD, BGV, ln(RR)) stay behind a toggle so the default table is short.
   const [showStats, setShowStats] = useState(false);
   const colSpanAll = 4 + activeRaces.length + (showStats ? 5 : 0);
@@ -2796,6 +2884,12 @@ function ResultsTable({
           .rc-table tr.rc-detail { display: block !important; }
           .rc-table tr.rc-row td, .rc-table tr.rc-detail > td { display: flex !important; justify-content: space-between; gap: 1rem; padding: 0.25rem 0 !important; text-align: right !important; }
           .rc-table tr.rc-row td::before { content: attr(data-label); font-weight: 600; color: #565C65; text-align: left; flex-shrink: 0; }
+          /* a combined group (Asian and Pacific Islander combined) has a long label: it takes its own line, the figure sits under it, and the in-cell caption (the label again) is dropped */
+          .rc-table tr.rc-row td[data-race-group] { flex-wrap: wrap; }
+          .rc-table tr.rc-row td[data-race-group] { white-space: normal !important; min-width: 0; }
+          .rc-table tr.rc-row td[data-race-group]::before { flex-basis: 100%; white-space: normal; text-align: left; }
+          .rc-table tr.rc-row td[data-race-group] > span:first-of-type { margin-left: auto; }
+          .rc-table tr.rc-row td[data-race-group] [data-testid="race-group-cell-note"] { display: none !important; }
           .rc-table tr.rc-row td.rc-indicator { display: block !important; text-align: left !important; font-size: 1rem; }
           .rc-table tr.rc-row td.rc-indicator::before { content: none; }
         }
@@ -2860,7 +2954,8 @@ function ResultsTable({
                   </span>
                 )}
                 {(() => {
-                  const note = comparabilityNote(row);
+                  // a pooled area says it once, in the caveat above the table: repeating it in every narrow indicator cell made each row several hundred pixels tall
+                  const note = row.geographyLevel === 'region' ? null : comparabilityNote(row);
                   return note ? <span style={{ display: 'block', fontSize: '0.75rem', color: '#565C65' }}>{note}</span> : null;
                 })()}
                 {history.length > 1 && (
@@ -2971,7 +3066,7 @@ function ResultsTable({
                 </span>
               </td>
               {activeRaces.map(race => (
-                <td key={race} data-label={race === 'all' && baselineLabel ? baselineLabel : getRaceLabel(race)} style={{ ...tdNum, color: RACE_COLORS[race] ?? '#1b1b1b', fontWeight: race === raceA ? 600 : 400 }}>
+                <td key={race} data-label={race === 'all' && baselineLabel ? baselineLabel : raceCellLabel(row, race)} data-race-group={raceCellMatch(row, race)?.certain ? (race === 'asian' ? 'api-combined' : 'composite') : undefined} style={{ ...tdNum, color: RACE_COLORS[race] ?? '#1b1b1b', fontWeight: race === raceA ? 600 : 400 }}>
                   {race === 'all' && row.isComposition
                     ? (
                       <span title="No overall average: this indicator is each group's share of a total, so a single average would be meaningless." aria-label="No overall average for a share-of-total indicator">n/a</span>
@@ -2993,10 +3088,29 @@ function ResultsTable({
                         }
                       >
                         {row.groupSynthetic[race] ? '~' : ''}
-                        {formatValueWithUnit(row.groupValues[race] as number, unitOf(row), row.meta)}
+                        {(() => {
+                          // the reliability standard decides what the cell prints: the number (with a caution badge), or the withheld / estimated-zero wording (never a bare number)
+                          const rc = cellReliabilityMarked(reliabilityCell(row, race), formatValueWithUnit(row.groupValues[race] as number, unitOf(row), row.meta));
+                          return (<>
+                            <span title={rc.title || undefined}>{rc.text}</span>
+                            {rc.badge && <span className="rel-badge" data-no-precision={rc.noPrecision ? 'true' : undefined} title={rc.title} style={{ marginLeft: 4, fontSize: '0.75rem', fontWeight: 600, color: '#7a4a00' }}>{rc.badge}</span>}
+                          </>);
+                        })()}
                       </span>
                     )
-                    : '—'}
+                    : (() => {
+                      // an empty cell says why when the pipeline's availability files know: suppressed by the source (small numbers), withheld, not published
+                      const av = cellAvailability(availability, row.indicator_id, row.geographyLevel ?? '', race);
+                      if (av.kind === 'unknown' || !av.text) return '—';
+                      return (
+                        <span className="cell-availability" data-availability={av.kind} title={av.text} aria-label={av.text}>
+                          —{av.short && <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 400, color: '#565C65', whiteSpace: 'normal' }}>{av.short}</span>}
+                        </span>
+                      );
+                    })()}
+                  {raceCellMatch(row, race)?.certain && row.groupValues[race] != null && !row.groupSuppressed[race] && (
+                    <span data-testid="race-group-cell-note" style={{ display: 'block', fontSize: '0.6875rem', fontWeight: 400, color: '#565C65', whiteSpace: 'normal', lineHeight: 1.3 }}>{raceCellMatch(row, race)?.rule.label}</span>
+                  )}
                 </td>
               ))}
               <td style={tdNum} data-label="Rate ratio">
@@ -3017,8 +3131,14 @@ function ResultsTable({
                   guessed) when that data doesn't exist at this geography level. */}
               <td style={tdNum} data-label="PAR%">
                 {(() => {
-                  if (row.rateRatio == null || row.rateRatio <= 1) return '—';
-                  const par = computePAR(row.rateRatio, populationShareByRace?.[raceA] ?? null);
+                  // PAR% is the group vs the all-population total only (Levin needs everyone else as the comparison):
+                  // not defined against another race group, for medians/dollars/counts, or for neutral indicators
+                  if (raceB !== 'all' || row.rateRatio == null || row.rateRatio <= 1) return '—';
+                  const par = parPercent({
+                    rate: row.groupValues[raceA] ?? null, refRate: row.groupValues['all'] ?? null,
+                    share: populationShareByRace?.[raceA] ?? null,
+                    direction: getIndicatorDirection(row.indicator_id), unit: canonicalUnit(unitOf(row)),
+                  });
                   return par != null ? `${par.toFixed(1)}%` : '—';
                 })()}
               </td>
@@ -3184,15 +3304,29 @@ function ResultsTable({
   );
 }
 
+/** shard moe_basis value for a margin the pipeline derived itself (published / replicate_weights margins are exact to the source's method) */
+const APPROXIMATE_MOE_BASIS = 'handbook_derived';
+
+/** The combined group a cell's race key stands for in this row's series (Asian and Pacific Islander combined served as 'asian'), or null. Registry metadata only: the row's own `meta` and its year. */
+function raceCellMatch(row: PivotRow, race: string) {
+  if (race !== 'asian' && race !== 'people_of_color') return null;
+  return raceGroupMatch(row.indicator_id, race, { registry: { get: () => row.meta ?? undefined }, year: row.year });
+}
+
+/** The name of a race group for one row: the plain label, or the combined group the series publishes. */
+function raceCellLabel(row: PivotRow, race: string): string {
+  return raceLabelFor(race, { indicatorId: row.indicator_id, registry: { get: () => row.meta ?? undefined }, year: row.year });
+}
+
 /** UI-BUG-7: Forest plot — rate ratios on log₂ scale with diamond markers, all 7 races vs NE State Avg */
 function ForestPlot({ rows, races }: { rows: PivotRow[]; races?: readonly string[] }) {
   const REF_RACE = 'all';
   // the groups the reader has selected (the same ones the table shows as columns); with no list, every group
-  const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF_RACE && (!races || races.includes(r)));
+  const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF_RACE && isComparisonGroup(r) && (!races || races.includes(r)));
   const RACE_SHORT: Record<string, string> = {
     black: 'Black', white: 'White', hispanic: 'Hispanic',
-    asian: 'Asian', aian: 'AI/AN', nhpi: 'NH/PI', multiracial: 'Multi.',
-    people_of_color: 'PoC', other: 'Other',
+    asian: 'Asian', aian: 'AI/AN', nhpi: 'NH/PI', multiracial: TWO_OR_MORE_RACES_LABEL,
+    people_of_color: PEOPLE_OF_COLOR_COMPOSITE_LABEL, other: 'Other',
   };
 
   type PlotItem = { key: string; race: string; label: string; qualifier: string; ratio: number; gapMag: number; gapTier: PivotRow['gapTier'] };
@@ -3443,8 +3577,11 @@ export function dataPointsNote(points: number, groups: number, years: Array<numb
 /** Why a row shows no rate ratio between race groups, in plain words (RES-6): counts and totals are sums over
  *  differently sized groups, so a ratio of them would only reflect population size. Null when the ratio is meaningful.
  *  A share-of-total composition is explained by its own "n/a" cell, so it gets no second note. */
-export function comparabilityNote(row: { measure?: string; indicator_id?: string; notComparable?: boolean; isComposition?: boolean }): string | null {
+export function comparabilityNote(row: { measure?: string; indicator_id?: string; notComparable?: boolean; isComposition?: boolean; referenceNotATotal?: boolean; gapExcluded?: string; ratioNotReliable?: boolean }): string | null {
+  if (row.gapExcluded) return row.gapExcluded;
+  if (row.ratioNotReliable) return NOT_ENOUGH_RELIABLE;
   if (row.isComposition) return null;
+  if (row.referenceNotATotal) return 'The state average for this indicator is only the plain average of the group values, not a true statewide total, so no rate ratio is shown.';
   if (row.notComparable || isAbsoluteCountMeasure(row.measure, row.indicator_id)) {
     return 'Counts and totals are not comparable across races, so no rate ratio is shown.';
   }
@@ -3469,7 +3606,7 @@ function TopGapsPanel({ pivotRows: pRows, races, baselineLong, baselineShort }: 
   type TopItem = { race: string; row: PivotRow; ratio: number; raceVal: number; refVal: number; gapMag: number; gapTier: PivotRow['gapTier'] };
   const top5 = useMemo<TopItem[]>(() => {
     const REF = 'all';
-    const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF && (!races || races.includes(r)));
+    const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF && isComparisonGroup(r) && (!races || races.includes(r)));
     const tierPriority: Record<string, number> = { critical: 4, moderate: 3, low: 2 };
     const items: TopItem[] = [];
     // Each indicator appears once per year; the cards describe where things stand now, so only the most
@@ -3492,10 +3629,15 @@ function TopGapsPanel({ pivotRows: pRows, races, baselineLong, baselineShort }: 
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
       if (isUnstableBase(refVal, unitOf(row))) continue;
       const dir = getIndicatorDirection(row.indicator_id);
+      // no card for an indicator with no better/worse direction, a series withheld for source defects, or a 'state average' that is not a total
+      if (dir === 'neutral' || row.gapExcluded || row.referenceNotATotal) continue;
       for (const race of compareRaces) {
         if (row.groupSuppressed[race]) continue;
         const raceVal = row.groupValues[race];
         if (raceVal == null || raceVal <= 0) continue;
+        if (gapRankingExclusion(row.indicator_id, { level: row.geographyLevel, year: row.year, race })) continue;
+        // reliability standard: both values usable for derived statistics and the ratio's own precision passes
+        { const pr = pairReliability(reliabilityCell(row, race), reliabilityCell(row, REF)); if (!pr.ok || pr.modeled) continue; }
         const ratio = raceVal / refVal;
         const classRatio = dir === 'higher_better' ? refVal / raceVal : ratio;
         let gapTier: PivotRow['gapTier'] = null;
@@ -3601,12 +3743,23 @@ function TopGapsPanel({ pivotRows: pRows, races, baselineLong, baselineShort }: 
   );
 }
 
-/** R6: Normal CDF approximation (Abramowitz & Stegun 26.2.17) */
-function normalCDF(z: number): number {
-  const t = 1 / (1 + 0.2316419 * Math.abs(z));
-  const poly = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-  const p = 1 - (1 / Math.sqrt(2 * Math.PI)) * Math.exp(-0.5 * z * z) * poly;
-  return z >= 0 ? p : 1 - p;
+/** The reliability-standard input of one race group's cell of a pivot row (value, published margin of error, unit, source, geography). */
+function reliabilityCell(row: Pick<PivotRow, 'groupValues' | 'groupMoe' | 'groupRel' | 'unit' | 'meta' | 'geographyLevel' | 'year' | 'indicator_id'>, race: string): ReliabilityInput {
+  return {
+    value: row.groupValues[race] ?? null, moe: row.groupMoe?.[race] ?? null, unit: canonicalUnit(unitOf({ unit: row.unit, indicator_id: row.indicator_id })) ?? null,
+    source_family: inferSourceFamily(row.meta?.source), geography_level: row.geographyLevel ?? null, race, year: row.year,
+    // what the registry says the source publishes: lets a value with no precision read "Source publishes no precision" instead of an unexplained unknown
+    precision_basis: row.meta?.precision_basis ?? null,
+    // counts behind the rate (cases / population at risk) and the confidence level of the margin of error: the classifier uses them for rates
+    n_numerator: row.groupRel?.[race]?.numerator ?? null, n_denominator: row.groupRel?.[race]?.denominator ?? null, moe_level: row.groupRel?.[race]?.moeLevel ?? null,
+  };
+}
+
+/** Gap ordering shared by the biggest-gaps panel: statistically significant first, then the worse (larger direction-adjusted) ratio. */
+function compareGapOrder(a: { bhSig: boolean | null; rr: number }, b: { bhSig: boolean | null; rr: number }): number {
+  const sa = a.bhSig === true; const sb = b.bhSig === true;
+  if (sa !== sb) return sa ? -1 : 1;
+  return b.rr - a.rr;
 }
 
 /** 2026-12-18: inline trendline for a single (indicator, race) group's history across years,
@@ -3692,7 +3845,7 @@ function MetricTrend({ history }: { history: Array<{ row: { year: number }; rr: 
 type EquityBriefGroup = {
   key: string;
   race: string;
-  latest: { row: { displayLabel: string; domain: string; year: number }; rr: number; bhSig: boolean };
+  latest: { row: { displayLabel: string; domain: string; year: number }; rr: number; bhSig: boolean | null };
 };
 
 function EquityBrief({ collapsedMetrics }: { collapsedMetrics: EquityBriefGroup[] }) {
@@ -3701,7 +3854,8 @@ function EquityBrief({ collapsedMetrics }: { collapsedMetrics: EquityBriefGroup[
   // ranking. If fewer than 2 are significant, backfill from the top of the full (already-sorted)
   // list so the brief isn't nearly empty for a geography with little statistical significance,
   // clearly labeling those entries as not yet significant rather than implying they are.
-  const significant = collapsedMetrics.filter(g => g.latest.bhSig);
+  const significant = collapsedMetrics.filter(g => g.latest.bhSig === true);
+  const testedCount = collapsedMetrics.filter(g => g.latest.bhSig !== null).length;
   const picks: EquityBriefGroup[] =
     significant.length >= 2 ? significant.slice(0, 4) : collapsedMetrics.slice(0, 4);
 
@@ -3745,24 +3899,25 @@ function EquityBrief({ collapsedMetrics }: { collapsedMetrics: EquityBriefGroup[
         ) : (
           <>
             <p style={{ fontSize: '0.875rem', color: '#1B1B1B', lineHeight: 1.6, marginBottom: '1rem' }}>
-              Of the {collapsedMetrics.length} race-by-indicator comparisons measured for {geoName},{' '}
-              {significant.length} showed a statistically significant disparity (BH-FDR, q=0.05). The
+              Of the {collapsedMetrics.length} race-by-indicator comparisons measured for {geoName}, {testedCount} could be tested
+              (a margin of error is published) and {significant.length} showed a statistically significant disparity (BH-FDR, q=0.05). The
               {significant.length >= 2 ? ' most pronounced significant gaps are' : ' largest measured gaps are'} summarized below.
             </p>
             <ol style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {picks.map(g => {
                 const { row, rr, bhSig } = g.latest;
-                const worse = rr >= 1;
+                const worse = rr >= 1; // rr is direction-adjusted: above 1 = worse off than the state average
                 return (
                   <li key={g.key} style={{ fontSize: '0.875rem', color: '#1B1B1B', lineHeight: 1.6 }}>
                     <strong>{row.displayLabel}</strong>
                     <span style={{ color: '#71767A' }}> ({DOMAIN_LABELS[row.domain] ?? row.domain}, {row.year})</span>
                     {': '}
-                    {getRaceLabel(g.race)} residents are at <strong>{rr.toFixed(2)}×</strong> the NE State Average
-                    {worse ? '' : ', a lower rate'}
+                    {worse
+                      ? <>{getRaceLabel(g.race)} residents fare <strong>{rr.toFixed(2)}×</strong> worse than the NE State Average</>
+                      : <>{getRaceLabel(g.race)} residents fare <strong>{(1 / rr).toFixed(2)}×</strong> better than the NE State Average</>}
                     {' — '}
                     <span style={{ fontWeight: 600, color: bhSig ? '#D54309' : '#71767A' }}>
-                      {bhSig ? 'statistically significant' : 'not yet statistically significant'}
+                      {bhSig === null ? 'not tested (no margin of error published)' : bhSig ? 'statistically significant' : 'not statistically significant'}
                     </span>.
                   </li>
                 );
@@ -3783,9 +3938,9 @@ function EquityBrief({ collapsedMetrics }: { collapsedMetrics: EquityBriefGroup[
 /** R6: DisparityMetricsPanel — Full all-race disparity metrics table.
  *  Shows RR, RD, PAR% for all 7 non-reference races vs NE State Average ('all').
  *  Also applies BH-FDR correction at q=0.05 and highlights significant disparities.
- *  SE approximated at 0.3 (conservative for ACS 5-year sub-county estimates).
- *  95% CI shown as N/A when SE/n not available from data source. */
-function DisparityMetricsPanel({
+ *  Standard errors come from the published 90% margins of error (SE = MOE / 1.645); a comparison with no margin of error is
+ *  "not tested" and shows no CI and no star. Ranking is by the direction-adjusted ratio (lib/disparity-rank.ts). */
+export function DisparityMetricsPanel({
   pivotRows: pRows,
   populationShareByRace,
 }: {
@@ -3794,7 +3949,8 @@ function DisparityMetricsPanel({
    *  no such data exists at this geography level — PAR% is then omitted, not guessed. */
   populationShareByRace: Record<string, number> | null;
 }) {
-  type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number; bhSig: boolean };
+  // rr is DIRECTION-ADJUSTED (> 1 = worse off than the state average); p / bhSig / ci are null when no margin of error is published (not tested)
+  type Candidate = { row: PivotRow; race: string; rr: number; rateDiff: number; p: number | null; bhSig: boolean | null; ci: [number, number] | null };
   const [showAll, setShowAll] = useState(false);
   // 2026-12-18 (urban-planning-informed feature, "Equity Brief"): a quick-reference, printable
   // one-pager distinct from the Grant Builder narrative -- advocacy/briefing use rather than a
@@ -3817,11 +3973,11 @@ function DisparityMetricsPanel({
   const [expandedVariantsKey, setExpandedVariantsKey] = useState<string | null>(null);
 
   const { allMetrics, sigSet } = useMemo(() => {
-    const SE_DEFAULT = 0.3;
     const REF = 'all';
-    const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF);
+    const compareRaces = (CANONICAL_RACE_ORDER as readonly string[]).filter(r => r !== REF && isComparisonGroup(r));
 
-    const withP: Candidate[] = [];
+    type Raw = { row: PivotRow; race: string; rr: number; rateDiff: number; raceVal: number; refVal: number; direction: ReturnType<typeof getIndicatorDirection>; seRate: number | null; seRef: number | null };
+    const raws: Raw[] = [];
     for (const row of pRows) {
       // 2026-12-17: this panel computes RR/RD fresh from raw groupValues, never through
       // pivotRows()'s own rateRatio field — so it never saw that field's own absolute-count
@@ -3829,40 +3985,43 @@ function DisparityMetricsPanel({
       // (QWI)" with a Rate Diff in the hundreds of thousands, looking like a rate. Same check,
       // shared helper, applied here too — see isAbsoluteCountMeasure() above. Also excludes
       // growth-rate measures (pdif_pop_comb) — see isGrowthRateMeasure() above.
-      if (isAbsoluteCountMeasure(row.measure, row.indicator_id) || row.notComparable || isGrowthRateMeasure(row.measure)) continue;
+      if (isAbsoluteCountMeasure(row.measure, row.indicator_id) || row.notComparable || isGrowthRateMeasure(row.measure) || row.referenceNotATotal || row.gapExcluded) continue;
+      // an indicator with no better/worse direction has no disparity to rank
+      const direction = getIndicatorDirection(row.indicator_id);
+      if (direction === 'neutral') continue;
       const refVal = row.groupValues[REF];
       if (refVal == null || refVal <= 0 || row.groupSuppressed[REF]) continue;
       for (const race of compareRaces) {
         const raceVal = row.groupValues[race];
         if (raceVal == null || raceVal <= 0 || row.groupSuppressed[race]) continue;
-        const rr = raceVal / refVal;
-        const lnRR = Math.log(rr);
-        const z = Math.abs(lnRR) / SE_DEFAULT;
-        const p = 2 * (1 - normalCDF(z));
-        withP.push({ row, race, rr, rateDiff: raceVal - refVal, p, bhSig: false });
+        // direction-aware ratio (> 1 = worse off); the old raw race/ref ranked a group twice as WELL off like one twice as badly off
+        const rr = directionalRatio(raceVal, refVal, direction);
+        if (rr == null || !Number.isFinite(rr) || rr <= 0) continue;
+        // reliability standard: both inputs usable for derived statistics and the ratio's own CV passes, else not listed
+        if (gapRankingExclusion(row.indicator_id, { level: row.geographyLevel, year: row.year, race })) continue; // race-specific exclusions (small n)
+        const pr = pairReliability(reliabilityCell(row, race), reliabilityCell(row, REF));
+        if (!pr.ok || pr.modeled) continue; // modeled estimates are ranked only among modeled values
+        raws.push({ row, race, rr, rateDiff: raceVal - refVal, raceVal, refVal, direction, seRate: pr.seGroup, seRef: pr.seRef });
       }
     }
-
-    // BH step-up at q=0.05
-    withP.sort((a, b) => a.p - b.p);
-    const m = withP.length;
-    const q = 0.05;
-    let maxSig = -1;
-    for (let i = 0; i < m; i++) {
-      if (withP[i].p <= ((i + 1) / m) * q) maxSig = i;
-    }
-    const threshold = maxSig >= 0 ? withP[maxSig].p : -1;
+    // Test only where margins of error are published (SE = MOE / 1.645, delta method on ln RR); Benjamini-Hochberg across the
+    // tested comparisons of this list. No margin of error -> not tested (null), never an assumed standard error.
+    const ranked = rankGaps(raws.map((c, i) => ({
+      key: String(i), race: c.race, rate: c.raceVal, refRate: c.refVal, direction: c.direction,
+      seRate: c.seRate, seRef: c.seRef, // standard errors from the reliability classifier
+    })));
+    const testOf = new Map(ranked.map(r => [Number(r.key), r]));
+    const withP: Candidate[] = raws.map((c, i) => {
+      const t = testOf.get(i)!;
+      const st = lnRRStats({ rate: c.raceVal, refRate: c.refVal, direction: c.direction, seRate: c.seRate, seRef: c.seRef });
+      // "significant" here means a significant DISADVANTAGE: a group that is significantly better off is not a gap to list first
+      const bhSig = t.significant === null ? null : t.significant === true && c.rr > 1;
+      return { row: c.row, race: c.race, rr: c.rr, rateDiff: c.rateDiff, p: t.p, bhSig, ci: st ? st.ci95 : null };
+    });
     const sigKeys = new Set<string>();
-    const marked = withP.map(c => {
-      const isSig = threshold >= 0 && c.p <= threshold;
-      if (isSig) sigKeys.add(`${c.row.key}|||${c.race}`);
-      return { ...c, bhSig: isSig };
-    });
-    // Sort: significant first, then by worst RR magnitude
-    marked.sort((a, b) => {
-      if (a.bhSig !== b.bhSig) return a.bhSig ? -1 : 1;
-      return Math.abs(Math.log(b.rr)) - Math.abs(Math.log(a.rr));
-    });
+    for (const c of withP) if (c.bhSig === true) sigKeys.add(`${c.row.key}|||${c.race}`);
+    // Sort: significant first, then the worst (largest direction-adjusted) ratio
+    const marked = withP.slice().sort(compareGapOrder);
     // BUG-5: deduplicate (row.key, race) pairs that arise when multiple data files
     // contain the same indicator (e.g. Working Poor/Asian appears twice)
     const seenPairs = new Set<string>();
@@ -3921,20 +4080,14 @@ function DisparityMetricsPanel({
       // Worst (most extreme |ln RR|, significant first) variant leads -- it's what the collapsed
       // row's own RR/RD/PAR/IoD/CI/Sig cells show when there's more than one variant, same
       // "most important number first" principle as the group-level sort below.
-      variants.sort((a, b) => {
-        if (a.latest.bhSig !== b.latest.bhSig) return a.latest.bhSig ? -1 : 1;
-        return Math.abs(Math.log(b.latest.rr)) - Math.abs(Math.log(a.latest.rr));
-      });
+      variants.sort((a, b) => compareGapOrder(a.latest, b.latest));
       const lead = variants[0];
       out.push({ key, race: lead.latest.race, variants, latest: lead.latest, history: lead.history });
     }
     // Same ordering principle as before: significant first, then worst RR magnitude -- now
     // evaluated on each group's latest (displayed) value, so the sort order always matches what's
     // actually shown.
-    out.sort((a, b) => {
-      if (a.latest.bhSig !== b.latest.bhSig) return a.latest.bhSig ? -1 : 1;
-      return Math.abs(Math.log(b.latest.rr)) - Math.abs(Math.log(a.latest.rr));
-    });
+    out.sort((a, b) => compareGapOrder(a.latest, b.latest));
     return out;
   }, [allMetrics]);
 
@@ -3942,8 +4095,8 @@ function DisparityMetricsPanel({
 
   const RACE_LABELS: Record<string, string> = {
     white: 'White', black: 'Black', hispanic: 'Hispanic',
-    asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
-    people_of_color: 'People of Color', other: 'Other',
+    asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: TWO_OR_MORE_RACES_LABEL,
+    people_of_color: PEOPLE_OF_COLOR_COMPOSITE_LABEL, other: 'Other',
   };
 
   const sigCount = sigSet.size;
@@ -4017,17 +4170,14 @@ function DisparityMetricsPanel({
           <tbody>
             {displayMetrics.map((group, i) => {
               const { race, latest, history } = group;
-              const { row, rr, rateDiff, bhSig } = latest;
-              // 2026-12-16: genuine Levin's PAR%, direction-adjusted — `rr` here is always
-              // race/ref regardless of indicator direction (correct for the symmetric p-value
-              // math above, via |ln(rr)|), but PAR% is NOT symmetric under rr -> 1/rr, so a
-              // higher_better indicator where the focal race is worse off (rr < 1) needs the
-              // direction-adjusted ratio (ref/race = 1/rr), not the raw one, or real
-              // disparities on higher_better indicators would never show a PAR% at all.
+              const { row, rr, rateDiff, bhSig, ci } = latest;
+              // PAR% (Levin) from the group rate, the all-population rate and the group's population share: parPercent()
+              // converts to the "everyone else" comparison and returns null for medians, dollars, counts and neutral indicators
               const direction = getIndicatorDirection(row.indicator_id);
-              const parRR = direction === 'higher_better' ? 1 / rr : rr;
-              const parShare = populationShareByRace?.[race] ?? null;
-              const parVal = parRR > 1 ? computePAR(parRR, parShare) : null;
+              const parVal = rr > 1 ? parPercent({
+                rate: row.groupValues[race] ?? null, refRate: row.groupValues['all'] ?? null,
+                share: populationShareByRace?.[race] ?? null, direction, unit: canonicalUnit(unitOf(row)),
+              }) : null;
               const par = parVal != null ? `${parVal.toFixed(1)}%` : '—';
               // 2026-12-17: tag Rate Diff with its unit — see formatRateDiffWithUnit() above —
               // so a dollar gap and a percentage-point gap are never misread as the same scale.
@@ -4038,11 +4188,8 @@ function DisparityMetricsPanel({
               // main table never disagree on what "IoD" means for the same row.
               const iod = row.indexOfDisparity;
               const iodStr = iod != null ? iod.toFixed(1) : 'N/A';
-              // BUG-4: compute 95% CI from ln(RR) ± 1.96 × SE_DEFAULT (assumed SE = 0.30)
-              const lnRR = Math.log(rr);
-              const ciLo = Math.exp(lnRR - 1.96 * 0.30);
-              const ciHi = Math.exp(lnRR + 1.96 * 0.30);
-              const ciStr = `${ciLo.toFixed(2)}–${ciHi.toFixed(2)}`;
+              // 95% CI of the ratio from the published margins of error (lnRRStats); no margin of error -> not available
+              const ciStr = ci ? `${ci[0].toFixed(2)}–${ci[1].toFixed(2)}` : 'n/a';
               const gapTier: PivotRow['gapTier'] =
                 rr > 2.0 ? 'critical' : rr >= 1.5 ? 'moderate' : rr >= 0.9 ? 'low' : 'inverse';
               const isExpanded = expandedKey === group.key;
@@ -4143,7 +4290,7 @@ function DisparityMetricsPanel({
                       textAlign: 'right',
                       fontVariantNumeric: 'tabular-nums',
                       whiteSpace: 'nowrap',
-                      color: rateDiff < 0 ? '#00A91C' : '#D54309',
+                      color: rr > 1 ? '#D54309' : '#00A91C', // worse off than the state average (direction-adjusted), not the raw sign of the difference
                     }}
                   >
                     {rdStr}
@@ -4171,7 +4318,7 @@ function DisparityMetricsPanel({
                         fontWeight: 700,
                       }}><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="2,6 5,9 10,3"/></svg> Sig</span>
                     ) : (
-                      <span style={{ color: '#71767a', fontSize: '0.75rem' }}>—</span>
+                      <span style={{ color: '#71767a', fontSize: '0.75rem' }} title={bhSig === null ? 'Not tested: no margin of error is published for these figures' : undefined}>{bhSig === null ? 'not tested' : '—'}</span>
                     )}
                   </td>
                 </tr>
@@ -4192,8 +4339,10 @@ function DisparityMetricsPanel({
                         <tbody>
                           {group.variants.map(v => {
                             const vDirection = getIndicatorDirection(v.latest.row.indicator_id);
-                            const vParRR = vDirection === 'higher_better' ? 1 / v.latest.rr : v.latest.rr;
-                            const vParVal = vParRR > 1 ? computePAR(vParRR, populationShareByRace?.[race] ?? null) : null;
+                            const vParVal = v.latest.rr > 1 ? parPercent({
+                              rate: v.latest.row.groupValues[race] ?? null, refRate: v.latest.row.groupValues['all'] ?? null,
+                              share: populationShareByRace?.[race] ?? null, direction: vDirection, unit: canonicalUnit(unitOf(v.latest.row)),
+                            }) : null;
                             const vRdUnit = unitOf(v.latest.row);
                             return (
                               <tr key={v.key} style={{ borderBottom: '1px solid #EAEAEA' }}>
@@ -4258,7 +4407,7 @@ function DisparityMetricsPanel({
           borderTop: '1px solid #DFE1E2',
         }}
       >
-        RR = race ÷ NE State Avg · RD = absolute difference · PAR% = Levin&rsquo;s formula · IoD = Index of Disparity (mean |RR−mean| ×100) · BH-FDR q=0.05 · 95% CI estimated from ln(RR) ± 1.96×SE (SE=0.30 assumed; approximate).
+        RR = how much worse off the group is than the NE State Average (direction-adjusted: above 1 means worse; indicators with no better or worse direction are not ranked here) · RD = absolute difference · PAR% = Levin&rsquo;s population attributable risk, shown only for rate indicators with a known population share · IoD = Index of Disparity (mean |group − average| ÷ average × 100) · Sig. = Benjamini-Hochberg false-discovery rate 5% across the tested comparisons, using the published 90% margins of error (a comparison with no published margin of error is &ldquo;not tested&rdquo;; each interval treats the group and the state average as independent, so it is somewhat wide for a group that is a large share of the state).
       </div>
     </div>
   );
@@ -4293,6 +4442,11 @@ export default function ResultsClient({
     try { setLevelParam(new URLSearchParams(window.location.search).get('level') ?? ''); } catch { /* no address bar (tests, SSR) */ }
   }, []);
   const geoType = resolveGeoLevel(geo, geoTypeParam, levelParam);
+  // A value that names no place (zzz, 99999, an empty or very long string) loads nothing and shows the place-not-found state; the server-rendered
+  // title and heading use the same test (lib/geo-name.ts isKnownGeo), so the two can never disagree.
+  const geoKnown = isRecognizableGeo(geo, geoType);
+  // a pooled rural / urban area (shard level 'region'): shown here only, with its caveat; never ranked, scored or compared with places (lib/pooled-areas.ts)
+  const pooledKey = pooledAreaKey(geo, geoType);
   // Bookmarked links still say domains=justice; the domain is criminal_justice everywhere else now.
   const domainFilter = domainsParam.map(normalizeRequestedDomain);
   const domainKey = domainFilter.join(',');
@@ -4302,12 +4456,15 @@ export default function ResultsClient({
   // the dedup rewrite below). The `allGeoRows` name is now a useMemo derived from this pool plus
   // sourcePreferences, so every existing downstream consumer keeps working unchanged.
   const [allGeoRowsPool, setAllGeoRowsPool] = useState<ExtIndicatorRow[]>([]);
+  /** overflow parts of the Nebraska shard that were needed and could not be loaded: their topics are unavailable, which the page must not present as no data */
+  const [statePartsUnavailable, setStatePartsUnavailable] = useState<string[]>([]); // parts of the loaded shard that failed to load (any level)
+  const [partsLevel, setPartsLevel] = useState<string>('state');
   // 2026-12-18 (data-source selector): user's chosen source file per colliding metricKey, e.g.
   // { nea_employment_20220725: '/data/geo_indicators_workforce.json' }. Empty/missing means "use
   // the default (first-encountered) source", preserving pre-selector behavior exactly.
   const [sourcePreferences, setSourcePreferences] = useState<Record<string, string>>({});
   const [hp2030Data, setHp2030Data] = useState<Record<string, HP2030Row>>({}); // STAT-BUG-3
-  const [loading, setLoading] = useState(!!geo);
+  const [loading, setLoading] = useState(!!geo && geoKnown);
   // Folded like availableDomains and pivotFiltered below: ?domains=housing or ?domains=infrastructure
   // must start on the merged 'housing_infrastructure' tab. Starting on the raw slug matched no row,
   // so the headline counted indicators while the table under it was empty.
@@ -4323,7 +4480,7 @@ export default function ResultsClient({
     return fromUrl.length > 0 ? fromUrl : ['all', 'white', 'black'];
   });
   const [compareRace, setCompareRace] = useState<string>(() => {
-    const fromUrl = races.map(r => RACE_ALIASES[r] ?? r).filter(r => r && r !== 'all' && r !== 'white');
+    const fromUrl = races.map(r => RACE_ALIASES[r] ?? r).filter(r => r && r !== 'all' && r !== 'white' && isComparisonGroup(r));
     return fromUrl[0] ?? 'black';
   });
   // The race groups the pivot and the comparison pair are computed from. Derived, not stored (RES-2): it used to be a
@@ -4349,7 +4506,7 @@ export default function ResultsClient({
   const [mapIndicatorId, setMapIndicatorId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!geo) {
+    if (!geo || !geoKnown) {
       setAllGeoRowsPool([]);
       setLoading(false);
       return;
@@ -4432,6 +4589,10 @@ export default function ResultsClient({
     // stale index can only load more, never drop rows.
     type FileGeoEntry = { ids: string[]; state: boolean; names: string[] };
     const geoLowerForIndex = geo.toLowerCase();
+    // a twin place ("City:Archer CDP" beside "City:Archer", lib/place-aliases.json) is the same place: a legacy file that spells it the other
+    // way still holds this search's rows, so the file index and the row filter below accept every spelling in the group
+    const geoAliasIds = placeAliasGroup(geo);
+    const geoAliasLowers = geoAliasIds.map(g => g.replace(/^city:/i, '').toLowerCase());
     const indexKind: 'fips' | 'state' | 'name' | null = geoSet
       ? null
       : /^\d{5}$/.test(geo) ? 'fips'
@@ -4450,18 +4611,25 @@ export default function ResultsClient({
         ? (async () => {
             const candidates = shardCandidates(geo, geoType, countyFipsFromName, f => f in NE_COUNTY_FIPS);
             if (candidates.length === 0) return [];
-            const shardIndex: { levels?: Record<string, Record<string, unknown>> } | null =
+            const shardIndex: { levels?: Record<string, Record<string, unknown>>; partsLevels?: string[] } | null =
               await fetchData('/data/geo_shards/index.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
             const target = shardIndex?.levels
               ? candidates.find(c => shardIndex.levels?.[c.level] && c.id in (shardIndex.levels[c.level] as object))
               : candidates[0];
             if (!target) return [];
             const url = shardUrl(target.level, target.id);
-            const res = await fetchData(url).catch(() => null);
-            if (!res || !res.ok) return [];
-            const shard = (await res.json()) as GeoShard;
             const reg = await registryPromise;
-            return decodeShard(shard)
+            // Any level: the core shard plus only the overflow parts of the domains asked for, when the level has a parts manifest
+            // (lib/geo-shard.ts loadGeoRowsDetailed; no manifest = one file, as before). A part that fails to load is reported, never treated as an empty result.
+            // A geography with no shard at all (404) or an unreadable core means no extra rows, as it always has.
+            let decoded: DecodedRow[];
+            try {
+              const sr = await loadGeoRowsDetailed(fetchData as unknown as ShardFetcher, target.level, target.id, { allowMissingCore: true, skipManifest: Array.isArray(shardIndex?.partsLevels) && !shardIndex.partsLevels.includes(target.level), ...(domainFilter.length ? { domains: resolvedDomainFilter } : {}) });
+              decoded = sr.rows;
+              setStatePartsUnavailable(sr.unavailable);
+              setPartsLevel(target.level);
+            } catch { return []; }
+            return decoded
               .filter(r => !isNonComparableCountMeasure(r.measure))
               .filter(r => domainFilter.length === 0 || resolvedDomainFilter.includes(resolveUiFilterSlug(rowDomain(reg, r))))
               .map(r => {
@@ -4511,7 +4679,7 @@ export default function ResultsClient({
         if (indexKind === 'fips') return entry.ids.includes(geo);
         if (indexKind === 'state') return entry.state;
         // a name that is also a county ("Lincoln", "Douglas County") additionally matches that county's FIPS
-        return entry.names.some(t => t.endsWith(geoLowerForIndex)) || (!!countyFipsFromName && entry.ids.includes(countyFipsFromName));
+        return entry.names.some(t => t.endsWith(geoLowerForIndex) || geoAliasLowers.some(a => t.endsWith(a))) || (!!countyFipsFromName && entry.ids.includes(countyFipsFromName));
       });
       return Promise.all([
       hp2030Promise,
@@ -4552,7 +4720,7 @@ export default function ResultsClient({
                     [...geoSet].some(g => gcl.endsWith(g) || gid.endsWith(g));
                 }
                 return gcl === geo || gcl.endsWith(geo) ||
-                  gid === geo || gid.endsWith(geo) ||
+                  gid === geo || gid.endsWith(geo) || geoAliasIds.includes(gid) ||
                   normalizedGcl === normalizeGeoCode(geo) ||
                   // 2026-12-17: this fallback used to compare normalizeGeoCode(gid) ===
                   // normalizeGeoCode(geo) -- the plain, level-UNAWARE blanket ".slice(-5)".
@@ -4779,7 +4947,7 @@ export default function ResultsClient({
       setLoading(false);
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [geo, geos?.join(','), domainKey]);
+  }, [geo, geoKnown, geos?.join(','), domainKey]);
 
   // 2026-12-18 (data-source selector): resolve each cross-file collision in the pool to the
   // user's preferred source (falling back to the default/first-seen row when no preference is
@@ -4923,23 +5091,9 @@ export default function ResultsClient({
     const SMALL_MINORITY_RACES = new Set(['aian', 'nhpi', 'multiracial', 'multi', 'asian', 'other', 'people_of_color']);
     if (isZcta && SMALL_MINORITY_RACES.has(raceA)) return true;
 
-    // Check for a population count row to compute share
-    const raceAPopRow = raceARows.find(
-      r =>
-        r.indicator_id === 'acs5_2024.population' ||
-        (r.indicator_id?.includes('population') && !r.indicator_id?.includes('share')),
-    );
-    const refPopRow = allGeoRows.find(
-      r =>
-        r.race_group !== raceA &&
-        (r.indicator_id === 'acs5_2024.population' ||
-          (r.indicator_id?.includes('population') && !r.indicator_id?.includes('share'))),
-    );
-    if (raceAPopRow?.value != null && refPopRow?.value != null) {
-      const aPop = Number(raceAPopRow.value);
-      const rPop = Number(refPopRow.value);
-      if (!isNaN(aPop) && !isNaN(rPop) && rPop > 0 && aPop / rPop < 0.02) return true;
-    }
+    // the group's OWN population count against the place's total, same series and year (lib/results-format groupTooSmall): under 100 residents or under 2%
+    const tooSmall = groupTooSmall(allGeoRows as never, raceA);
+    if (tooSmall === true) return true;
     // Fallback: flag when >50% of non-trivially-sized samples are suppressed
     const suppressedCount = raceARows.filter(r => r.suppressed).length;
     return raceARows.length > 3 && suppressedCount / raceARows.length > 0.5;
@@ -5101,7 +5255,9 @@ export default function ResultsClient({
       domainFilter.length > 0 &&
       allGeoRows.some(r => resolvedRequestedDomains.includes(resolveUiFilterSlug(r.domain)));
     const hasDataInOtherDomains = domainFilter.length > 0 && allGeoRows.length > 0 && !hasDataInRequestedDomainElsewhere;
-    const geoRecognized = isRecognizableGeo(geo, geoType);
+    const geoRecognized = geoKnown;
+    // the value is user text: a very long one is cut so it cannot stretch the box (React escapes it, it is never markup)
+    const shownGeo = geo.length > 40 ? `${geo.slice(0, 40)}...` : geo;
     const requestedDomainLabel = domainFilter.map(d => DOMAIN_LABELS[resolveUiFilterSlug(d)] ?? d).join(', ');
     return (
       <section data-body-align="results" style={{ padding: '2rem 1.5rem 2rem var(--rc-pad-l, 1.5rem)', maxWidth: 'calc(900px - var(--rc-trim, 0px))', margin: '0 auto 0 var(--rc-ml, auto)' }}>
@@ -5123,13 +5279,14 @@ export default function ResultsClient({
           </p>
           <p style={{ color: '#565C65', marginBottom: '1rem' }}>
             {!geoRecognized
-              ? `"${geo}" is not a place we can look up. Use a county or city name, a 5-digit ZIP code, a 5-digit county FIPS code (31001 to 31185), a 7-digit Nebraska place code (for example 3137000 for Omaha) or an 11-digit census tract number (for example 31055000200), or return to search.`
+              ? `${geo ? `"${shownGeo}" is not a place we can look up. ` : 'No place was chosen. '}Use a county or city name, a 5-digit ZIP code, a 5-digit county FIPS code (31001 to 31185), a 7-digit Nebraska place code (for example 3137000 for Omaha) or an 11-digit census tract number (for example 31055000200), or return to search.`
               : hasDataInOtherDomains
               ? `This location has data in other domains, but none in ${requestedDomainLabel} yet. Try "All Domains" or a different domain for this same location.`
               : 'No data found for this location. Return to search and try a different county or city.'}
           </p>
           <a
             href="/search"
+            className="rc-notfound-link"
             style={{
               color: '#005EA2',
               textDecoration: 'underline',
@@ -5139,6 +5296,7 @@ export default function ResultsClient({
             Return to search
           </a>
         </div>
+        <div style={{ marginTop: '1rem' }}><PooledAreaPicker current={pooledKey} /></div>
       </section>
     );
   }
@@ -5263,6 +5421,8 @@ export default function ResultsClient({
     }
     const comparable = [...latest.values()];
     const place = resolveGeoName(geo, geoType);
+    // a pooled area is never compared with a place or the state: no gap sentence, only what it is
+    if (pooledKey) return `${place} shows pooled values by race group. They are not compared with a county, city or the state, so no gap is rated here.`;
     if (unpublished) {
       const { values, indicators, because } = unpublished;
       return `${place} has ${values} reported value${values !== 1 ? 's' : ''} for ${indicators} indicator${indicators !== 1 ? 's' : ''}, but ${values !== 1 ? 'all are' : 'it is'} suppressed because ${because}, so there is nothing to compare yet.`;
@@ -5288,6 +5448,10 @@ export default function ResultsClient({
     return shown.length > 0 ? [...shown] : availableRaces;
   })();
 
+  const coverageSources = Array.from(new Set(pivotedAll.map(r => r.meta?.source).filter((s): s is string => !!s)));
+  // the topic tab is a UI slug (workforce_development); the notes name the canonical domain the rows carry
+  const coverageDomains = activeDomain === 'all' ? [] : Array.from(new Set(pivotedAll.filter(r => resolveUiFilterSlug(r.domain) === activeDomain).map(r => r.domain)));
+
   // Every caveat the page used to show as its own banner, in one list. Order = importance.
   const dataNotes: DataNote[] = [];
   if (smallPopWarning) {
@@ -5296,6 +5460,13 @@ export default function ResultsClient({
   } else if (showDataQualityWarning) {
     dataNotes.push({ key: 'thin', title: 'Limited data reliability',
       body: `The ${raceALabel} population in this area may be too small for statistically reliable estimates. Rates based on fewer than 10 observations are suppressed.` });
+  }
+  if (statePartsUnavailable.length > 0) {
+    dataNotes.push(partsLevel === 'state'
+      ? { key: 'partsunavailable', title: 'Some Nebraska data could not be loaded',
+          body: 'Part of the statewide data failed to load, so some topics below may be missing. That is a loading problem, not an absence of data. Reload the page to try again.' }
+      : { key: 'partsunavailable', title: 'Some data for this place could not be loaded',
+          body: 'Part of the data for this place failed to load, so some topics below may be missing. That is a loading problem, not an absence of data. Reload the page to try again.' });
   }
   if (unpublished) {
     dataNotes.push({ key: 'unpublished', title: 'No values to show for this place',
@@ -5333,7 +5504,26 @@ export default function ResultsClient({
   return (
     <section className="rc-root" data-body-align="results" style={{ padding: '1.5rem 1.5rem 1.5rem var(--rc-pad-l, 1.5rem)', maxWidth: 'calc(1100px - var(--rc-trim, 0px))', margin: '0 auto 0 var(--rc-ml, auto)' }}>
       {/* ── One merged, collapsible notes panel (was 8 separate banners stacked above the table) ── */}
+      {pooledKey && (
+        <div role="note" data-testid="pooled-area-caveat" style={{ marginBottom: '1rem', border: '1px solid #A9AEB1', borderLeft: '4px solid #005EA2', borderRadius: '4px', backgroundColor: '#F0F6FB', padding: '0.75rem 1rem', fontSize: '0.875rem', color: '#1B1B1B', lineHeight: 1.5 }}>
+          <strong>{POOLED_AREA_CAVEAT_TITLE}.</strong> {POOLED_AREA_CAVEAT}
+        </div>
+      )}
+      <PooledAreaPicker current={pooledKey} />
       <DataNotes notes={dataNotes} />
+      {/* what a source does and does not publish (lib/coverage-notes.json), matched on the sources, topic and level on screen */}
+      <CoverageNotes sources={coverageSources} domains={coverageDomains} level={geoType} />
+      {/* a series that serves a combined group under the key 'asian' says so (lib/race-group-labels.json) */}
+      {/* a margin of error the Atlas derived (shard moe_basis 'handbook_derived') is approximate: say so, with the count on screen */}
+      {(() => {
+        const approx = pivotedAll.reduce((n, r) => n + tableRaces.filter((race) => r.groupMoeBasis?.[race] === APPROXIMATE_MOE_BASIS && r.groupValues[race] != null).length, 0);
+        return approx > 0 ? (
+          <p data-testid="moe-basis-note" style={{ margin: '0 0 1rem', fontSize: '0.8125rem', color: '#454545', lineHeight: 1.5 }}>
+            <strong>Approximate margins of error:</strong> for {approx.toLocaleString('en-US')} {approx === 1 ? 'figure' : 'figures'} below, the source does not publish a margin of error, so the Atlas estimated one with a standard Census Bureau formula. Reliability flags and significance tests that use an estimated margin are approximate.
+          </p>
+        ) : null;
+      })()}
+      {(tableRaces.includes('asian') || tableRaces.includes('people_of_color')) && <RaceGroupNote races={['asian', 'people_of_color'].filter(r => tableRaces.includes(r))} ids={Array.from(new Set(pivotedAll.filter(r => (tableRaces.includes('asian') && raceCellMatch(r, 'asian')?.certain) || (tableRaces.includes('people_of_color') && r.groupValues['people_of_color'] != null)).map(r => r.indicator_id)))} />}
 
       {/* ── Plain-language summary: one sentence a non-specialist can read ── */}
       <section aria-labelledby="results-headline" style={{ marginBottom: '1.5rem' }}>
@@ -5343,19 +5533,23 @@ export default function ResultsClient({
         <p style={{ margin: '0.375rem 0 0', fontSize: '0.875rem', color: '#565C65' }}>
           {unpublished
             ? `No indicator has a value to show here yet: the ${unpublished.values} reported value${unpublished.values !== 1 ? 's' : ''} (${unpublished.indicators} indicator${unpublished.indicators !== 1 ? 's' : ''} in ${availableDomains.length} topic${availableDomains.length !== 1 ? 's' : ''}) ${unpublished.values !== 1 ? 'are' : 'is'} suppressed.`
+            : pooledKey
+            ? `${indicatorsWithDataCount.toLocaleString('en-US')} indicators with data across ${availableDomains.length} topic${availableDomains.length !== 1 ? 's' : ''}. ${POOLED_AREA_NOT_RANKED}`
             : `${indicatorsWithDataCount.toLocaleString('en-US')} indicators with data across ${availableDomains.length} topic${availableDomains.length !== 1 ? 's' : ''}. Gaps are measured against ${baselineLong}.`}
         </p>
-        <p style={{ margin: '0.25rem 0 0', fontSize: '0.8125rem', color: '#565C65' }}>
+        {!pooledKey && <p style={{ margin: '0.25rem 0 0', fontSize: '0.8125rem', color: '#565C65' }}>
           Colors: <span style={{ color: '#D54309', fontWeight: 700 }}>Large gap</span> (2× or more) · <span style={{ color: '#8A5A00', fontWeight: 700 }}>Moderate gap</span> (1.5–2×) · <span style={{ color: '#007A14', fontWeight: 700 }}>Small gap</span> (under 1.5×) · <span style={{ color: '#1A4480', fontWeight: 700 }}>Better than avg</span> (under 0.9×). A “~” before a number is an estimated state average.
-        </p>
+        </p>}
       </section>
 
-      <TopGapsPanel
-        pivotRows={pivotedAll}
-        races={gapCardGroups(shownRaces)}
-        baselineLong={baselineLong}
-        baselineShort={baselineShort}
-      />
+      {!pooledKey && (
+        <TopGapsPanel
+          pivotRows={pivotedAll}
+          races={gapCardGroups(shownRaces)}
+          baselineLong={baselineLong}
+          baselineShort={baselineShort}
+        />
+      )}
 
       {/* ── Race group selector + toolbar ── */}
       <div
@@ -5382,7 +5576,7 @@ export default function ResultsClient({
               }}
               style={{ minHeight: '44px', padding: '0.375rem 0.75rem', border: '2px solid #005EA2', borderRadius: '2px', fontSize: '0.875rem', backgroundColor: '#FFF', color: '#1B1B1B' }}
             >
-              {availableRaces.filter(r => r !== 'all' && r !== 'white').map(r => (
+              {availableRaces.filter(r => r !== 'all' && r !== 'white' && isComparisonGroup(r)).map(r => (
                 <option key={r} value={r}>{getRaceLabel(r)}</option>
               ))}
             </select>

@@ -88,7 +88,8 @@ const archerRows = ['aian', 'white'].flatMap((race, i) => [
 const SHARDS: Record<string, ReturnType<typeof encodeShard>> = {
   city_omaha: encodeShard({ level: 'place', id: 'city_omaha', gid: 'City:Omaha', gn: 'Omaha' }, placeRows('City:Omaha', 'Omaha') as never),
   city_lincoln: encodeShard({ level: 'place', id: 'city_lincoln', gid: 'City:Lincoln', gn: 'Lincoln' }, placeRows('City:Lincoln', 'Lincoln') as never),
-  city_archer_cdp: encodeShard({ level: 'place', id: 'city_archer_cdp', gid: 'City:Archer CDP', gn: 'Archer CDP' }, archerRows as never),
+  // the empty twin 'Archer CDP' was merged into Archer: its legacy id still resolves (lib/place-aliases.json) to the sibling's shard, served here as the all-suppressed fixture
+  city_archer: encodeShard({ level: 'place', id: 'city_archer', gid: 'City:Archer', gn: 'Archer' }, archerRows as never),
 };
 const INDEX = { levels: { place: Object.fromEntries(Object.keys(SHARDS).map((k) => [k, { rows: 1 }])) } };
 

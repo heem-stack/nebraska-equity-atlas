@@ -1,0 +1,21 @@
+{
+ "_doc": "moe-repull: formulas for staged ids that had no harness spec. Formulas come from the generator manifests (definition text) and the Census labels of table B27020 / B27011 / C27018 / C27001 / B18135 / C18130 / B17002 / B01001 (printed 2022); a formula is accepted for patching only per cell, when the API value equals the staged value.",
+ "specs": [
+  {"id":"nea_hi_acs_uninsured_naturalized_pct","table":"B27020","mode":"all","kind":"rate","num":[12],"den":[8],"hints":{"12":"No health insurance","8":"Naturalized"},"unit":"percent"},
+  {"id":"nea_hi_acs_uninsured_noncitizen_pct","table":"B27020","mode":"all","kind":"rate","num":[17],"den":[13],"hints":{"17":"No health insurance","13":"Noncitizen"},"unit":"percent"},
+  {"id":"nea_hi_acs_public_noncitizen_pct","table":"B27020","mode":"all","kind":"rate","num":[16],"den":[13],"hints":{"16":"public coverage","13":"Noncitizen"},"unit":"percent"},
+  {"id":"nea_hi_acs_uninsured_emp_unemployed_pct","table":"B27011","mode":"all","kind":"rate","num":[12],"den":[8],"hints":{"12":"Unemployed\\|No health insurance","8":"Unemployed"},"unit":"percent"},
+  {"id":"nea_hi_acs_public_pov_lt138_u19_pct","table":"C27018","mode":"all","kind":"rate","num":[4,14],"den":[3,13],"hints":{"4":"Under 19 years\\|With public coverage","14":"Under 19 years\\|With public coverage"},"unit":"percent"},
+  {"id":"nea_hi_acs_c27001_uninsured_under18_pct","table":"C27001","mode":"iter","kind":"rate","num":[4],"den":[2],"unit":"percent"},
+  {"id":"nea_hi_acs_c27001_uninsured_18_64_pct","table":"C27001","mode":"iter","kind":"rate","num":[7],"den":[5],"unit":"percent"},
+  {"id":"acs5_b18135_uninsured_with_disability_under19_pct","table":"B18135","mode":"all","kind":"rate","num":[7],"den":[3],"hints":{"7":"No health insurance","3":"With a disability"},"unit":"percent"},
+  {"id":"acs5_b18135_private_coverage_with_disability_under19_pct","table":"B18135","mode":"all","kind":"rate","num":[5],"den":[3],"hints":{"5":"private","3":"With a disability"},"unit":"percent"},
+  {"id":"acs5_b18135_public_coverage_with_disability_under19_pct","table":"B18135","mode":"all","kind":"rate","num":[6],"den":[3],"hints":{"6":"public","3":"With a disability"},"unit":"percent"},
+  {"id":"acs5_c18130_poverty_with_disability_under18_pct","table":"C18130","mode":"all","kind":"rate","num":[4],"den":[3],"hints":{"4":"below poverty","3":"With a disability"},"unit":"percent"},
+  {"id":"population_black","table":"B01001","mode":"iter","kind":"count","vars":[1],"levels":["tract"],"unit":"count"},
+  {"id":"population_aian","table":"B01001","mode":"iter","kind":"count","vars":[1],"levels":["tract"],"unit":"count"},
+  {"id":"population_asian","table":"B01001","mode":"iter","kind":"count","vars":[1],"levels":["tract"],"unit":"count"},
+  {"id":"population_nhpi","table":"B01001","mode":"iter","kind":"count","vars":[1],"levels":["tract"],"unit":"count"},
+  {"id":"population_multiracial","table":"B01001","mode":"iter","kind":"count","vars":[1],"levels":["tract"],"unit":"count"}
+ ]
+}

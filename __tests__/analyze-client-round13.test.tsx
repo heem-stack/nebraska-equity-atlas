@@ -17,6 +17,11 @@ import AnalyzeClient from '@/components/analyze-client';
 import { resetGeoShardCache, buildLocalRows, buildLocalPopulation } from '@/lib/analyze-geo-shard';
 import { resetPlaceOptionsCache, geoKind, placesFromCrosswalk } from '@/lib/analyze-places';
 import type { GeoShard } from '@/lib/geo-shard';
+import { geoShardBody, mergedShard, stubEmptyPlace } from './helpers/geo-shard-serve';
+
+// Archer used to be two places: the real one and an empty twin ("Archer CDP", every cell suppressed). The twin was merged into Archer, which now has its own data, so the
+// "place with no published value" scenario these tests prove (a card says "Not published for <group> in <place>" and never stands a Nebraska figure in) is served as a fixture.
+stubEmptyPlace('city_archer', 'City:Archer', 'Archer');
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -43,6 +48,8 @@ async function mount(defaultDomain = 'all') {
   resetPlaceOptionsCache();
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
     const u = decodeURIComponent(url);
+    const gs = geoShardBody(u);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county|place)\/([^/]+)\.json/.exec(u);
     if (m) return { ok: true, status: 200, json: async () => readJson(`geo_shards/${m[1]}/${m[2]}.json`) };
     if (/geo_crosswalk\.json/.test(u)) return { ok: true, status: 200, json: async () => crosswalk };
@@ -115,7 +122,7 @@ const PLACES: Place[] = [
   { name: 'Cherry County', display: 'Cherry County, NE', setup: async () => geography('31031'), shard: { level: 'county', key: '31031', gid: '31031' } },
   { name: 'Omaha', display: 'Omaha, NE', setup: async () => geography('City:Omaha'), shard: { level: 'place', key: 'city_omaha', gid: 'City:Omaha' } },
   { name: 'McCook', display: 'McCook, NE', setup: async () => pickPlace('mccook', 'McCook, NE'), shard: { level: 'place', key: 'city_mccook', gid: 'city_mccook' } },
-  { name: 'Archer CDP', display: 'Archer CDP, NE', setup: async () => pickPlace('archer cdp', 'Archer CDP, NE'), shard: { level: 'place', key: 'city_archer_cdp', gid: 'city_archer_cdp' } },
+  { name: 'Archer CDP', display: 'Archer, NE', setup: async () => pickPlace('archer', 'Archer, NE'), shard: { level: 'place', key: 'city_archer', gid: 'city_archer' } },
 ];
 const byName = (n: string) => PLACES.find((p) => p.name === n)!;
 
@@ -199,10 +206,11 @@ describe('L2 residual: one wording, "Not published for Black in <place>"', () =>
       expect(`${badge}: ${t}`).toMatch(new RegExp(`${badge}: .*Not published for Black in ${escRe(p.display)}`));
       expect(t).not.toMatch(LEGACY_PHRASES);
     }
-    // CV-3 has no county or city series at all: its reference values say Nebraska statewide (the card's note says "This tool has no <place> data")
+    // CV-3 (stat-ui): its one computed row is broadband, which has county and city series: the place's own figure, or "Not published for Black in <place>", or Nebraska's under a statewide label;
+    // the typed civic figures that used to fill the rest are gone, and the card says so
     const cv3 = output(await runCard('CV-3'));
-    expect(cv3).toMatch(/Static Nebraska statewide reference estimates/);
-    expect(cv3).toMatch(new RegExp(`This tool has no ${escRe(p.display)} data|Nebraska statewide`));
+    expect(cv3).toMatch(/Only the broadband row is computed from the atlas database/);
+    expect(cv3).toMatch(new RegExp(`Digital Civic Access \\(Broadband\\)(?: — Nebraska statewide)?.*(?:households with a broadband subscription|Not published for Black in ${escRe(p.display)})|Not published for Black in ${escRe(p.display)}`));
     expect(cv3).not.toMatch(LEGACY_PHRASES);
   });
   it('Nebraska keeps its own sentences', async () => {
@@ -214,14 +222,14 @@ describe('L2 residual: one wording, "Not published for Black in <place>"', () =>
 
 // ───────────────────────────────────────────────────────────────────────── WF-2
 describe('WF-2 and the other tools with a geography title name the place the figures describe', () => {
-  it('Archer CDP: title and body agree (neither says "Nebraska statewide" over a "Not published for Black in Archer CDP, NE")', async () => {
+  it('Archer CDP: title and body agree (neither says "Nebraska statewide" over a "Not published for Black in Archer, NE")', async () => {
     await mount();
     await byName('Archer CDP').setup();
     await focus('black');
     const c = await runCard('WF-2');
     const t = rowsOf(c).join(' | ');
-    expect(t).toMatch(/Not published for Black in Archer CDP, NE/);
-    expect(rowsOf(c)[0]).toMatch(/Archer CDP, NE/);
+    expect(t).toMatch(/Not published for Black in Archer, NE/);
+    expect(rowsOf(c)[0]).toMatch(/Archer, NE/);
     expect(rowsOf(c)[0]).not.toMatch(/Nebraska statewide/);
   });
   it('Omaha: the earnings of the city are titled with the city, not "Nebraska statewide"', async () => {
@@ -313,7 +321,7 @@ describe('the place search backs off while the list keeps failing', () => {
 // ── helpers shared with the Round 12 sweep (a place's own numbers, the units of a card)
 function allowedNumbers(p: Place): { pct: Set<string>; dollars: Set<string>; counts: Set<string> } {
   const pct = new Set<string>(); const dollars = new Set<string>(); const counts = new Set<string>();
-  const shard = readJson(`geo_shards/${p.shard.level}/${p.shard.key}.json`) as GeoShard;
+  const shard = mergedShard<GeoShard>(p.shard.level, p.shard.key);
   const localRows = buildLocalRows(shard, p.shard.gid);
   const add = (v: number) => {
     pct.add(v.toFixed(1)); pct.add(v.toFixed(2)); pct.add(String(Math.round(v)));
@@ -337,7 +345,7 @@ function allowedNumbers(p: Place): { pct: Set<string>; dollars: Set<string>; cou
   return { pct, dollars, counts };
 }
 /** a row or sentence that names Nebraska / statewide, or is a national Healthy People benchmark, may carry a figure that is not the place's */
-const LABELLED = /statewide|Nebraska|\bNE\b|\bstate\b|HP2030|Healthy People|Project Amount|Threshold|Four-Fifths|4\/5ths|Section 3|\btarget\b|Population Growth 2010|Basis of Population Shares|\bmetro\b|Sarpy|Lancaster/i;
+const LABELLED = /U\.S\. comparison|statewide|Nebraska|\bNE\b|\bstate\b|HP2030|Healthy People|Project Amount|Threshold|Four-Fifths|4\/5ths|Section 3|\btarget\b|Population Growth 2010|Basis of Population Shares|\bmetro\b|Sarpy|Lancaster/i;
 const sentencesOf = (t: string): string[] => t.split(/\n+|(?<=[.!?])\s+(?=[A-Z[(])/).map((s) => s.trim()).filter(Boolean);
 
 /** the units of a card's result: its rows, then the sentences of any prose; notes, citations and tables are left out */
@@ -523,9 +531,11 @@ describe('R15 places the crosswalk types "place" that the Census files class as 
     expect(geoKind('city_chalco', 'Chalco, NE', { acs: 10595, census2020: 11064 })).toBe('CDP');
     expect(geoKind('city_chalco', 'Chalco, NE')).toBe('CDP');
   });
-  it('a place whose place_class is null (Boys Town, no rows in the files) and an id the crosswalk does not list use the conservative population rule', () => {
-    const boys = (crosswalk as Array<{ geography_id: string; place_class?: string | null }>).find((x) => x.geography_id === 'city_boys_town');
-    expect(boys?.place_class).toBeNull();
+  it('an id with no class (a legacy twin id) and an id the crosswalk does not list use the conservative population rule; the twin merge left no place without a class', () => {
+    // Boys Town was the one place with a null class (no rows in the files); it is now merged into Boys, NE (a village), so the crosswalk lists no class-less place
+    const boys = (crosswalk as Array<{ geography_id: string; place_class?: string | null }>).find((x) => x.geography_id === 'city_boys');
+    expect(boys?.place_class).toBe('village');
+    expect((crosswalk as Array<{ geography_id: string; place_class?: string | null }>).find((x) => x.geography_id === 'city_boys_town')).toBeUndefined();
     expect(geoKind('city_boys_town', 'Boys Town, NE', null)).toBe('place');
     expect(geoKind('city_not_in_crosswalk', 'Nowhere, NE', { acs: 5000, census2020: 5000 })).toBe('city');
     expect(geoKind('city_not_in_crosswalk', 'Nowhere, NE', { acs: 799, census2020: 801 })).toBe('place');
@@ -550,12 +560,13 @@ describe('R15 places the crosswalk types "place" that the Census files class as 
     placesFromCrosswalk((crosswalk as Array<Record<string, unknown>>).map(({ place_class: _c, ...r }) => r));
     expect(geoKind('city_chalco', 'Chalco, NE')).toBe('place');
   });
-  it('every place entry of the crosswalk carries place_class: city, village, CDP, or null for Boys Town only; the empty "_cdp" twins are CDPs', () => {
+  it('every place entry of the crosswalk carries place_class: city, village or CDP; the retired twins are gone, so it lists exactly the places that have a shard', () => {
     const places = (crosswalk as Array<{ geography_id: string; geography_type: string; place_class?: string | null }>).filter((x) => x.geography_type === 'place');
-    expect(places).toHaveLength(622);
+    const shardIndexPlaces = Object.keys((JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/geo_shards/index.json'), 'utf8')) as { levels: { place: Record<string, unknown> } }).levels.place);
+    expect(places.map((x) => x.geography_id).sort()).toEqual(shardIndexPlaces.sort());
     expect(places.filter((x) => !('place_class' in x))).toEqual([]);
     expect(places.filter((x) => x.place_class != null && !['city', 'village', 'CDP'].includes(x.place_class))).toEqual([]);
-    expect(places.filter((x) => x.place_class == null).map((x) => x.geography_id)).toEqual(['city_boys_town']);
+    expect(places.filter((x) => x.place_class == null).map((x) => x.geography_id)).toEqual([]);
     expect(places.filter((x) => x.geography_id.endsWith('_cdp') && x.place_class !== 'CDP')).toEqual([]);
     expect((crosswalk as Array<{ geography_type: string; place_class?: unknown }>).filter((x) => x.geography_type !== 'place' && 'place_class' in x)).toEqual([]);
   });
@@ -693,7 +704,7 @@ describe('F2 a card whose figures are all statewide says "Nebraska statewide" on
     });
   }
 
-  it.each(PLACES.map((p) => p.name))('%s: ED-2, ED-4, CV-1 and CV-3 are statewide-only cards with a count line; UP-1 and CV-2 label the rows that name no city', async (n) => {
+  it.each(PLACES.map((p) => p.name))('%s: ED-2, ED-4 and CV-1 are statewide-only cards with a count line; UP-1 and CV-2 label the rows that name no city', async (n) => {
     await mount();
     const p = byName(n);
     await p.setup();
@@ -708,7 +719,7 @@ describe('F2 a card whose figures are all statewide says "Nebraska statewide" on
       // the rows that name their own city keep that title (no "Nebraska statewide" over Omaha's figures)
       for (const r of rows.filter((x) => /^(HOLC "Hazardous"|Black Omaha City Council)/.test(x))) expect(r).not.toMatch(/Nebraska statewide/);
     }
-    for (const badge of ['ED-2', 'ED-4', 'CV-1', 'CV-3']) {
+    for (const badge of ['ED-2', 'ED-4', 'CV-1']) {
       const c = await runCard(badge);
       const counts = textOf(c.querySelector('[data-scope-counts]') ?? c);
       expect(`${badge}: ${counts}`).toMatch(new RegExp(`${badge}: 0 for ${escRe(p.display)} · 0 not published · [1-9]\\d* statewide-only`));

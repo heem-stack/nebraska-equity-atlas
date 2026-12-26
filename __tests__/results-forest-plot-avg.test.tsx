@@ -15,6 +15,12 @@ import path from 'path';
 import { encodeShard } from '@/lib/geo-shard';
 
 jest.mock('@/components/results-choropleth-map', () => ({ __esModule: true, default: () => null }));
+// An indicator with no better/worse direction has no gap tier (stat-disparity, results-client pivotRows), and an id the registry does not know is
+// 'neutral'. The fixture ids are not registered, so give them a direction like any real adverse-rate indicator.
+jest.mock('@/lib/indicator-directions', () => {
+  const actual = jest.requireActual('@/lib/indicator-directions');
+  return { ...actual, getIndicatorDirection: (id: string) => (/^zz_/.test(id) ? 'lower_better' : actual.getIndicatorDirection(id)) };
+});
 jest.mock('@/lib/data-registry', () => ({
   __esModule: true,
   ADDITIONAL_DATA_FILES: [{ url: '/data/zz_fixture_source_file.json', domain: 'economics', shard: true }],

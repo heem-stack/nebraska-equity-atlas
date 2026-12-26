@@ -5,9 +5,11 @@ import shared from './data-standard-constants.json';
  */
 
 import { formatIndicatorValue, type IndicatorMeta } from './indicator-registry';
-import { placeShardIdForFips } from './geo-name';
+import { isKnownGeo, placeShardIdForFips } from './geo-name';
 import { publishedValue, type GuardRow } from './data-guards';
 import { getRaceLabel, raceSlug } from './canonical/race';
+import { resolvePlaceSlug } from './place-alias';
+import { pooledAreaKey, pooledAreaShardId, POOLED_AREA_LEVEL } from './pooled-areas';
 
 const FRACTION_NAMED_PCT_MEASURES =
   /^(pct_(low|midlow|midhigh|high)pov_(all|prim|mid|high)schls|p_student_cat_of_total_cat|pct_future_ready_lc|pct_in_high_poverty_neighborhood|race_p_hrnt)$/;
@@ -398,6 +400,7 @@ export function normalizeGeoParam(geo: string, geoType: string | undefined): str
 export function resolveGeoLevel(geo: string, geoType: string | undefined, level?: string | null): string {
   const raw = (geoType || level || '').trim().toLowerCase();
   if (raw) return raw === 'census_tract' || raw === 'census tract' ? 'tract' : raw;
+  if (pooledAreaKey(geo)) return POOLED_AREA_LEVEL; // rural_pool_<key>: a pooled rural / urban area needs no type
   return /^31\d{9}$/.test((geo ?? '').trim()) ? 'tract' : '';
 }
 
@@ -426,19 +429,13 @@ export function countyFipsOfMislabeledRow(
 }
 
 /**
- * Whether the geo value has a shape /results can look up at all. False -> the page says "we could not find that
- * place" and lists the accepted forms instead of the generic "no data" message. A well-formed id that simply has no
- * data (a tract number that does not exist) is still "recognised": that is a data gap, not a mistyped URL.
+ * Whether the geo value is a place /results can look up at all: lib/geo-name.ts isKnownGeo, the same test the server-rendered title and heading use. False ->
+ * the page says "we could not find that place" and lists the accepted forms instead of the generic "no data" message, and does not load data. A
+ * well-formed id for a place that exists but has no data is still "recognised": that is a data gap, not a mistyped URL. A value of the right shape
+ * that names no place (zzz, 99999, a tract number that does not exist) is not.
  */
 export function isRecognizableGeo(geo: string, geoType?: string): boolean {
-  const g = (geo ?? '').trim();
-  if (!g) return false;
-  if (/^(NE|31)$/i.test(g)) return true;
-  if (/^\d{5}$/.test(g) || /^\d{11}$/.test(g)) return true;
-  // a 7-digit code is a Census place code: only a Nebraska place in geo_place_bridge.json is a place we can look up
-  if (/^\d{7}$/.test(g)) return placeShardIdForFips(g) !== null;
-  if (/^(QCT:)?\d+$/i.test(g)) return /^(us|national|cbsa|msa|qct|tract|census_tract)$/i.test((geoType ?? '').trim());
-  return /^[A-Za-z][A-Za-z0-9 .:'_-]*$/.test(g);
+  return isKnownGeo(geo, geoType);
 }
 
 /**
@@ -544,6 +541,8 @@ export function shardCandidates(
   const type = (geoType ?? '').toLowerCase();
   if (geo.toUpperCase() === 'NE' || type === 'state') return [{ level: 'state', id: '31' }];
   if (countyFipsFromName) return [{ level: 'county', id: countyFipsFromName }];
+  const pool = pooledAreaKey(geo, type);
+  if (pool) return [{ level: POOLED_AREA_LEVEL, id: pooledAreaShardId(pool) }]; // pooled rural / urban area: region shard, never sliced
   if (/^\d{11}$/.test(geo)) return [{ level: 'tract', id: geo }];
   if (/^\d{5}$/.test(geo)) {
     if (type === 'zcta' || type === 'zip') return [{ level: 'zcta', id: geo }];
@@ -554,14 +553,16 @@ export function shardCandidates(
   }
   if (/[A-Za-z]/.test(geo)) {
     const norm = geo.replace(/[\s:]+/g, '_').toLowerCase();
-    return norm.startsWith('city_') ? [{ level: 'place', id: norm }] : [{ level: 'place', id: `city_${norm}` }, { level: 'place', id: norm }];
+    // a twin place ("City:Archer CDP" beside "City:Archer") searches its sibling's shard: the shard builder files both spellings' rows there
+    const cands = norm.startsWith('city_') ? [norm] : [`city_${norm}`, norm];
+    return [...new Set(cands.map(resolvePlaceSlug))].map((id) => ({ level: 'place', id }));
   }
   return [];
 }
 
 // ── Suppression reasons (one glyph, a visible legend) ────────────────────────────────────────────────────
 
-export type SuppressionCategory = 'small_sample' | 'coded' | 'zero_population' | 'not_published' | 'not_sampled';
+export type SuppressionCategory = 'small_sample' | 'coded' | 'zero_population' | 'not_published' | 'not_sampled' | 'county_only' | 'not_reported' | 'no_estimate';
 
 /** One glyph for every suppressed cell; the category is in the cell's tooltip and the table's legend. */
 export const SUPPRESSION_GLYPH = '\u2014\u2020';
@@ -573,6 +574,9 @@ export const SUPPRESSION_LEGEND: Record<SuppressionCategory, string> = {
   zero_population: 'Zero population in this group',
   not_published: 'Not published by the source for this geography and year',
   not_sampled: 'Not in the source\u2019s survey sample, so no figure exists for this geography',
+  county_only: 'County-level estimate only: the source publishes no value for this place (County Health Rankings is county data)',
+  not_reported: 'Not reported: the reporting agency did not submit data for this period, so this is a gap in the record, not a zero',
+  no_estimate: 'No estimate: the figure for this group is withheld because the source\u2019s race coding was wrong, so it is not shown (and is not zero)',
 };
 
 /**
@@ -582,6 +586,10 @@ export const SUPPRESSION_LEGEND: Record<SuppressionCategory, string> = {
  */
 export function suppressionCategory(reason: string | null | undefined, indicatorId?: string): SuppressionCategory {
   const r = (reason ?? '').toLowerCase();
+  if (/county estimate|county_estimate|county_only/.test(r)) return 'county_only';
+  if (/agency_not_reporting|agencies_not_reporting/.test(r)) return 'not_reported';
+  // a value withheld because the source coded the group wrongly (the AIAN cells were White alone): no estimate, never a zero or a small-sample claim
+  if (/race_mapping_error|pending_regeneration/.test(r)) return 'no_estimate';
   if (/zero_pop/.test(r)) return 'zero_population';
   if (/bracket|top_coded|bottom_coded|_cap$|_floor$/.test(r)) return 'coded';
   if (/not_in_.*sample|not_sampled|no_sampled/.test(r)) return 'not_sampled';
@@ -599,6 +607,9 @@ const UNPUBLISHED_CLAUSE: Record<SuppressionCategory, string> = {
   zero_population: 'no one in the group lives there',
   not_published: 'the source does not publish them for this place',
   not_sampled: 'this place is not in the source\u2019s survey sample',
+  county_only: 'the source publishes only a county-level estimate, not a value for this place',
+  not_reported: 'the reporting agency did not submit data for the period',
+  no_estimate: 'the source\u2019s figure for this group is withheld until its race coding is corrected',
 };
 
 export interface UnpublishedSummary {
@@ -682,4 +693,40 @@ export function stripTrailingUnitWord(label: string): string {
  */
 export function isJailIndicator(indicatorId: string | undefined, label: string | undefined): boolean {
   return /(^|[._])jail(_|$)/i.test(indicatorId ?? '') || /\bjail\b/i.test(label ?? '');
+}
+
+// ── Small-group warning (stat-ui; race-counts RC-03) ─────────────────────────────────────────────────────────
+
+/** the group-by-race population COUNT series (race "all" = everyone); never a share, rate or any other id that merely contains "population" */
+const POPULATION_COUNT_IDS = new Set(['acs5_b01001_population', 'acs5_2024.population', 'dec_pl94171_population']);
+
+/**
+ * True when the selected group is too small in this place for its estimates to be trusted: its OWN population count (one count series, one year, the group's row
+ * against the place's "all" row) is under `minGroup` residents or under `minShare` of the place. Returns null when there is no such pair, so the caller
+ * falls back to its other signals. (The old test took the first row of any id containing "population" for the group and the first such row of ANOTHER
+ * race as the reference, so a share, a rate or a different year could stand in for either side.)
+ */
+export function groupTooSmall(
+  rows: Array<{ indicator_id?: string; race_group: string; year?: number | string | null; value?: number | null; suppressed?: boolean | null }>,
+  race: string,
+  minGroup = 100,
+  minShare = 0.02,
+): boolean | null {
+  const byKey = new Map<string, { group?: number; all?: number }>();
+  for (const r of rows) {
+    if (!r.indicator_id || !POPULATION_COUNT_IDS.has(r.indicator_id) || r.suppressed || typeof r.value !== 'number' || !Number.isFinite(r.value)) continue;
+    const k = `${r.indicator_id}|${r.year ?? ''}`;
+    const e = byKey.get(k) ?? {};
+    if (r.race_group === race) e.group = r.value;
+    else if (r.race_group === 'all') e.all = r.value;
+    byKey.set(k, e);
+  }
+  let best: { year: number; group: number; all: number } | null = null;
+  for (const [k, e] of byKey) {
+    if (e.group == null || e.all == null || !(e.all > 0)) continue;
+    const y = Number(k.split('|')[1]) || 0;
+    if (!best || y > best.year) best = { year: y, group: e.group, all: e.all };
+  }
+  if (!best) return null;
+  return best.group < minGroup || best.group / best.all < minShare;
 }

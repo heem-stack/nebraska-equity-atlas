@@ -51,9 +51,12 @@ export type GeoLevel =
   | 'tract'
   | 'place'
   | 'school'
-  | 'district';
+  | 'district'
+  /** a pooled rural / urban / frontier area (ids 'rural_pool:<key>'): not a place; only the Rural vs urban view and the thin-group fallback read it */
+  | 'region';
 
 const SCOPE_TO_LEVEL: Record<string, GeoLevel> = {
+  region: 'region',
   '1': 'us', '01': 'us', us: 'us',
   '2': 'state', '02': 'state', state: 'state',
   '3': 'cbsa', '03': 'cbsa', cbsa: 'cbsa',
@@ -130,6 +133,7 @@ export function classifyGeoLevel(raw: string): GeoLevel | undefined {
  * from this function's job of decoding the id correctly in the first place.
  */
 export function normalizeGeoId(rawId: string, level: GeoLevel): string {
+  if (level === 'region') return rawId; // 'rural_pool:<key>' is an id, never sliced
   if (level === 'place') {
     if (/^city_/i.test(rawId)) return rawId; // geo_crosswalk.json's own scheme
     // geo_city_data.json/geo_indicators_city.json's "City:<name>" scheme (e.g. "City:Ainsworth")

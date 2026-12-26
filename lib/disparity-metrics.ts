@@ -15,7 +15,20 @@
  */
 
 import type { IndicatorDirection } from './equity-gap';
-import { computePAR } from './equity-gap';
+import { canonicalUnit } from './data-guards';
+import { pairReliability } from './disparity-reliability';
+import type { ReliabilityInput } from './reliability';
+import {
+  benjaminiHochbergFull,
+  directionalRatio,
+  lnRRStats,
+  parPercent,
+  rateDifference,
+  referenceIsPlainGroupMean,
+  seFromMoe,
+} from './disparity-stats';
+
+// The formulas live in ./disparity-stats (the one implementation). This file only assembles the per-group table.
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -23,11 +36,16 @@ export interface GroupDisparityRow {
   race: string;
   rate: number | null;
   refRate: number | null;
+  /** direction-aware rate ratio (> 1 = worse off than the reference); null when undefined (see rrNote) */
   rr: number | null;
+  /** why rr is null although both rates exist: a zero good-outcome rate has no finite ratio */
+  rrNote: 'group_rate_zero' | 'reference_not_a_total' | 'not_enough_reliable_data' | null;
   rd: number | null;
   parPct: number | null;
   lnRRci95: [number, number] | null;
   pvalue: number | null;
+  /** Benjamini-Hochberg adjusted p-value across the groups of this table */
+  adjustedP: number | null;
   significant: boolean | null;
 }
 
@@ -37,48 +55,46 @@ export interface GroupDisparityResult {
   referenceRate: number | null;
 }
 
+export interface GroupDisparityOptions {
+  /** unit of the indicator (any spelling lib/data-guards canonicalUnit knows); PAR% needs a rate unit */
+  unit?: string | null;
+  /** published 90% margins of error per race (same unit as the rates); converted to standard errors (MOE / 1.645) */
+  moeByRace?: Record<string, number | null | undefined>;
+  /**
+   * Apply the reliability standard (lib/reliability.ts, via lib/disparity-reliability.ts): a group whose value or whose reference value is not
+   * usable for derived statistics, or whose ratio fails its own CV, gets no ratio, difference, PAR%, CI, p-value or star
+   * (rrNote 'not_enough_reliable_data'); standard errors come from the classifier; BH-FDR counts only comparisons that pass.
+   * `cells` carries the per-race reliability fields besides the margin of error (counts, group population, suppression flag).
+   */
+  reliability?: {
+    level?: string | null;
+    sourceFamily?: ReliabilityInput['source_family'];
+    year?: number | string | null;
+    cells?: Record<string, Partial<ReliabilityInput>>;
+  };
+}
+
 // ─── BH-FDR ──────────────────────────────────────────────────────────────────
 
 /**
  * Benjamini-Hochberg FDR correction.
- * Returns array of booleans: true = reject H0 (significant at given q).
+ * Returns array of booleans: true = reject H0 (significant at given q); null stays null.
+ * m is the number of NON-null p-values (a null is not a test).
  */
 export function benjaminiHochberg(pvalues: (number | null)[], q = 0.05): (boolean | null)[] {
-  const m = pvalues.length;
-  if (m === 0) return [];
-
-  const indexed = pvalues.map((p, i) => ({ p, i }));
-  const valid = indexed.filter(x => x.p != null) as { p: number; i: number }[];
-  valid.sort((a, b) => a.p - b.p);
-
-  const result: (boolean | null)[] = pvalues.map(p => (p == null ? null : false));
-
-  let lastReject = -1;
-  for (let k = 0; k < valid.length; k++) {
-    if (valid[k].p <= ((k + 1) / m) * q) {
-      lastReject = k;
-    }
-  }
-
-  for (let k = 0; k <= lastReject; k++) {
-    result[valid[k].i] = true;
-  }
-
-  return result;
+  return benjaminiHochbergFull(pvalues, q).reject;
 }
 
 // ─── Core metric computations ─────────────────────────────────────────────────
 
-/** Rate Ratio: group rate ÷ reference rate.
- *  For higher_better: inverted so >1 always means disadvantaged group. */
+/** Rate Ratio: group rate ÷ reference rate, direction-aware (> 1 always means disadvantaged).
+ *  Infinity when a higher-is-better group rate is exactly 0; null when undefined. */
 export function computeRR(
   rate: number,
   refRate: number,
   direction: IndicatorDirection,
 ): number | null {
-  if (refRate === 0) return null;
-  const raw = rate / refRate;
-  return direction === 'higher_better' ? refRate / rate : raw;
+  return directionalRatio(rate, refRate, direction);
 }
 
 /** Rate Difference: group rate − reference rate (raw units). */
@@ -86,70 +102,20 @@ export function computeRD(rate: number, refRate: number): number {
   return rate - refRate;
 }
 
-/**
- * 95% CI for ln(RR) using standard error of ln(RR).
- * When SE is provided directly (from canonical_estimates), uses it.
- * When n (sample count) is provided, approximates SE via Poisson: SE ≈ sqrt(1/count).
- * Returns [lowerRR, upperRR] on the original RR scale.
- */
-export function computeLnRRCI(
-  rr: number,
-  seGroup?: number,
-  seRef?: number,
-  nGroup?: number,
-  nRef?: number,
-): [number, number] | null {
-  if (rr <= 0) return null;
-  const lnRR = Math.log(rr);
-
-  let seLnRR: number | null = null;
-
-  if (seGroup != null && seRef != null && seGroup > 0 && seRef > 0) {
-    seLnRR = Math.sqrt((seGroup / rr) ** 2 + (seRef / rr) ** 2);
-  } else if (nGroup != null && nRef != null && nGroup > 0 && nRef > 0) {
-    seLnRR = Math.sqrt(1 / nGroup + 1 / nRef);
-  }
-
-  if (seLnRR == null) return null;
-
-  const z95 = 1.96;
-  return [
-    Math.exp(lnRR - z95 * seLnRR),
-    Math.exp(lnRR + z95 * seLnRR),
-  ];
-}
-
-/**
- * Approximate two-sided p-value from z-score (normal approximation).
- * z = ln(RR) / SE(ln(RR))
- */
-function pFromZ(z: number): number {
-  const absZ = Math.abs(z);
-  // Rational approximation for the standard normal CDF tail
-  const p = 0.3275911;
-  const a = [0.254829592, -0.284496736, 1.421413741, -1.453152027, 1.061405429];
-  const t = 1 / (1 + p * absZ);
-  let poly = 0;
-  for (let i = 4; i >= 0; i--) poly = poly * t + a[i];
-  const tail = poly * t * Math.exp(-absZ * absZ / 2);
-  return 2 * tail;
-}
-
 // ─── Main computation ─────────────────────────────────────────────────────────
 
 /**
- * Compute per-race-group disparity statistics for one indicator.
+ * Compute per-race-group disparity statistics for one indicator against the all-race reference.
  *
  * @param groupValues  Map of race slug → rate (from PivotRow.groupValues)
  * @param direction    Indicator direction (higher_better | lower_better | neutral)
  * @param raceOrder    Canonical race order (default: all 8 canonical groups)
- * @param seByRace     Optional: SE per race from canonical_estimates
- * @param nByRace      Optional: sample count per race
- * @param populationShareByRace  Optional: each race's share of the total population (0-1),
- *                     required for genuine Levin's PAR% (see computePAR() in ./equity-gap).
- *                     When a race has no share on file, its PAR% is omitted (null), never
- *                     guessed via a different formula under the same label.
- * @param bhQ          BH-FDR q threshold (default 0.05)
+ * @param seByRace     Optional: standard error of each race's rate (same unit as the rate); see opts.moeByRace
+ * @param nByRace      Optional: EVENT counts per race (Poisson approximation); never a sample size
+ * @param populationShareByRace  Optional: each race's share of the population the rate is measured on (0-1), for Levin's
+ *                     PAR% (see parPercent()); a race without a share gets no PAR%, never a different formula
+ * @param bhQ          BH-FDR q threshold (default 0.05); the family is the tested groups of this one table
+ * @param opts         unit (PAR% is defined for rate units only) and moeByRace
  */
 export function computeGroupDisparities(
   groupValues: Record<string, number | null>,
@@ -159,54 +125,68 @@ export function computeGroupDisparities(
   nByRace?: Record<string, number>,
   populationShareByRace?: Record<string, number | null>,
   bhQ = 0.05,
+  opts: GroupDisparityOptions = {},
 ): GroupDisparityResult {
   const refRace = 'all';
   const refRate = groupValues[refRace] ?? null;
+  const unit = canonicalUnit(opts.unit) ?? '';
+
+  const se = (race: string): number | null => {
+    const direct = seByRace?.[race];
+    if (direct != null && direct > 0) return direct;
+    return seFromMoe(opts.moeByRace?.[race]);
+  };
 
   const nonRefRaces = raceOrder.filter(r => r !== refRace);
+  // a "total" that is just the average of the group rows is not a population total: no ratio, difference or PAR% against it
+  const refNotATotal = referenceIsPlainGroupMean(groupValues, refRace, opts.reliability?.sourceFamily);
 
   const rows: GroupDisparityRow[] = nonRefRaces.map(race => {
     const rate = groupValues[race] ?? null;
 
-    if (rate == null || refRate == null) {
-      return { race, rate, refRate, rr: null, rd: null, parPct: null, lnRRci95: null, pvalue: null, significant: null };
+    if (rate == null || refRate == null || refNotATotal) {
+      return { race, rate, refRate, rr: null, rrNote: refNotATotal && rate != null && refRate != null ? 'reference_not_a_total' : null, rd: null, parPct: null, lnRRci95: null, pvalue: null, adjustedP: null, significant: null };
     }
 
-    const rr = computeRR(rate, refRate, direction);
-    const rd = computeRD(rate, refRate);
-    // computeRR() already direction-adjusts so rr > 1 always means "disadvantaged" — genuine
-    // Levin's PAR% (computePAR) only when a real population share exists for this race; null
-    // otherwise, never a different formula silently standing in under the same "PAR%" label.
-    const share = populationShareByRace?.[race] ?? null;
-    const parPct = rr != null && rr > 1 ? computePAR(rr, share) : null;
-
-    const ci = rr != null
-      ? computeLnRRCI(
-          rr,
-          seByRace?.[race],
-          seByRace?.[refRace],
-          nByRace?.[race],
-          nByRace?.[refRace],
-        )
-      : null;
-
-    let pvalue: number | null = null;
-    if (ci != null && rr != null && rr > 0) {
-      const lnRR = Math.log(rr);
-      const lnLower = Math.log(ci[0]);
-      const lnUpper = Math.log(ci[1]);
-      const se = (lnUpper - lnLower) / (2 * 1.96);
-      if (se > 0) pvalue = pFromZ(lnRR / se);
+    // reliability standard: both values must be usable for derived statistics and the ratio's own precision must pass
+    let seGroupRel: number | null | undefined; let seRefRel: number | null | undefined;
+    if (opts.reliability) {
+      const mk = (r: string, v: number): ReliabilityInput => ({
+        unit, source_family: opts.reliability!.sourceFamily ?? null, geography_level: opts.reliability!.level ?? null, year: opts.reliability!.year ?? null,
+        race: r, moe: opts.moeByRace?.[r] ?? null, ...(opts.reliability!.cells?.[r] ?? {}), value: v,
+      });
+      const pr = pairReliability(mk(race, rate), mk(refRace, refRate));
+      if (!pr.ok) {
+        return { race, rate, refRate, rr: null, rrNote: 'not_enough_reliable_data', rd: null, parPct: null, lnRRci95: null, pvalue: null, adjustedP: null, significant: null };
+      }
+      seGroupRel = pr.seGroup; seRefRel = pr.seRef;
     }
+    const raw = directionalRatio(rate, refRate, direction);
+    const rr = raw != null && Number.isFinite(raw) ? raw : null;
+    const rrNote: GroupDisparityRow['rrNote'] = raw === Infinity ? 'group_rate_zero' : null;
+    const rd = rateDifference(rate, refRate);
+    const parPct = parPercent({ rate, refRate, share: populationShareByRace?.[race] ?? null, direction, unit });
 
-    return { race, rate, refRate, rr, rd, parPct, lnRRci95: ci, pvalue, significant: null };
+    const stats = lnRRStats({
+      rate, refRate, direction,
+      seRate: opts.reliability ? seGroupRel : se(race), seRef: opts.reliability ? seRefRel : se(refRace),
+      eventsRate: nByRace?.[race], eventsRef: nByRace?.[refRace],
+    });
+
+    return {
+      race, rate, refRate, rr, rrNote, rd, parPct,
+      lnRRci95: stats ? stats.ci95 : null,
+      pvalue: stats ? stats.p : null,
+      adjustedP: null,
+      significant: null,
+    };
   });
 
-  // Apply BH-FDR across all groups
-  const pvals = rows.map(r => r.pvalue);
-  const sigs = benjaminiHochberg(pvals, bhQ);
+  // Benjamini-Hochberg across the groups tested in this table (nulls are not tests)
+  const bh = benjaminiHochbergFull(rows.map(r => r.pvalue), bhQ);
   for (let i = 0; i < rows.length; i++) {
-    rows[i].significant = sigs[i];
+    rows[i].significant = bh.reject[i];
+    rows[i].adjustedP = bh.adjusted[i];
   }
 
   return { rows, referenceRace: refRace, referenceRate: refRate };

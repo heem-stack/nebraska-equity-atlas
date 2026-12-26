@@ -1,0 +1,311 @@
+{
+ "note": "Anchor values fetched live from api.census.gov by make_fixtures.py (key-free). Dollars below are already converted from $1,000 to dollars.",
+ "cells": [
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_establishments",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 52294.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_employment",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 818289.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_annual_payroll",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 31736125000.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_establishments",
+   "geography_id": "31",
+   "year": 2010,
+   "race_group": "all",
+   "measure": null,
+   "value": 51886.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_employment",
+   "geography_id": "31",
+   "year": 2010,
+   "race_group": "all",
+   "measure": null,
+   "value": 769436.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_annual_payroll",
+   "geography_id": "31",
+   "year": 2010,
+   "race_group": "all",
+   "measure": null,
+   "value": 28033406000.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_establishments",
+   "geography_id": "31055",
+   "year": 2013,
+   "race_group": "all",
+   "measure": null,
+   "value": 15069.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_employment",
+   "geography_id": "31055",
+   "year": 2013,
+   "race_group": "all",
+   "measure": null,
+   "value": 307365.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+   "indicator_id": "cbp_annual_payroll",
+   "geography_id": "31055",
+   "year": 2013,
+   "race_group": "all",
+   "measure": null,
+   "value": 14365646000.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_zip_2010_2023.json",
+   "indicator_id": "cbp_establishments",
+   "geography_id": "68102",
+   "year": 2019,
+   "race_group": "all",
+   "measure": null,
+   "value": 690.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_zip_2010_2023.json",
+   "indicator_id": "cbp_employment",
+   "geography_id": "68102",
+   "year": 2019,
+   "race_group": "all",
+   "measure": null,
+   "value": 19974.0
+  },
+  {
+   "file": "geo_indicators_econdev_cbp_zip_2010_2023.json",
+   "indicator_id": "cbp_annual_payroll",
+   "geography_id": "68102",
+   "year": 2019,
+   "race_group": "all",
+   "measure": null,
+   "value": 1351528000.0
+  },
+  {
+   "file": "geo_indicators_econdev_nonemp_state_county_2010_2024.json",
+   "indicator_id": "nonemployer_establishments",
+   "geography_id": "31",
+   "year": 2010,
+   "race_group": "all",
+   "measure": null,
+   "value": 123900.0
+  },
+  {
+   "file": "geo_indicators_econdev_nonemp_state_county_2010_2024.json",
+   "indicator_id": "nonemployer_receipts",
+   "geography_id": "31",
+   "year": 2010,
+   "race_group": "all",
+   "measure": null,
+   "value": 4652672000.0
+  },
+  {
+   "file": "geo_indicators_econdev_nonemp_state_county_2010_2024.json",
+   "indicator_id": "nonemployer_establishments",
+   "geography_id": "31055",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 34886.0
+  },
+  {
+   "file": "geo_indicators_econdev_bds_state_county_2010_2023.json",
+   "indicator_id": "econdev_bds_firms",
+   "geography_id": "31",
+   "year": 2022,
+   "race_group": "all",
+   "measure": null,
+   "value": 39873.0
+  },
+  {
+   "file": "geo_indicators_econdev_bds_state_county_2010_2023.json",
+   "indicator_id": "econdev_bds_establishments",
+   "geography_id": "31",
+   "year": 2022,
+   "race_group": "all",
+   "measure": null,
+   "value": 50893.0
+  },
+  {
+   "file": "geo_indicators_econdev_bds_state_county_2010_2023.json",
+   "indicator_id": "econdev_bds_employment",
+   "geography_id": "31",
+   "year": 2022,
+   "race_group": "all",
+   "measure": null,
+   "value": 893995.0
+  },
+  {
+   "file": "geo_indicators_econdev_bds_state_county_2010_2023.json",
+   "indicator_id": "econdev_bds_net_job_creation",
+   "geography_id": "31",
+   "year": 2022,
+   "race_group": "all",
+   "measure": null,
+   "value": 42347.0
+  },
+  {
+   "file": "geo_indicators_econdev_bds_state_county_2010_2023.json",
+   "indicator_id": "econdev_bds_firms",
+   "geography_id": "31055",
+   "year": 2015,
+   "race_group": "all",
+   "measure": null,
+   "value": 10989.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_all_firms",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 164089.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_employer_firms",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 39351.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_nonemployer_firms",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 124738.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_all_firm_receipts",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": null,
+   "value": 238987196000.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_all_firms",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "black",
+   "measure": null,
+   "value": 4558.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_employer_firms",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "black",
+   "measure": null,
+   "value": 252.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_nonemployer_firms",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "black",
+   "measure": null,
+   "value": 4306.0
+  },
+  {
+   "file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+   "indicator_id": "econdev_sbo_all_firm_receipts",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "black",
+   "measure": null,
+   "value": 296272000.0
+  },
+  {
+   "file": "geo_indicators_econdev_abs_state_county_place_2017_2024.json",
+   "indicator_id": "abs_employer_firms",
+   "geography_id": "31",
+   "year": 2017,
+   "race_group": "black",
+   "measure": null,
+   "value": 247.0
+  },
+  {
+   "file": "geo_indicators_econdev_ecn_state_county_place_2012_2022.json",
+   "indicator_id": "econdev_ecn_establishments_by_sector",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": "Mining, quarrying, and oil and gas extraction",
+   "value": 100.0
+  },
+  {
+   "file": "geo_indicators_econdev_ecn_state_county_place_2012_2022.json",
+   "indicator_id": "econdev_ecn_employment_by_sector",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": "Mining, quarrying, and oil and gas extraction",
+   "value": 1018.0
+  },
+  {
+   "file": "geo_indicators_econdev_ecn_state_county_place_2012_2022.json",
+   "indicator_id": "econdev_ecn_annual_payroll_by_sector",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": "Mining, quarrying, and oil and gas extraction",
+   "value": 52808000.0
+  },
+  {
+   "file": "geo_indicators_econdev_ecn_state_county_place_2012_2022.json",
+   "indicator_id": "econdev_ecn_sales_by_sector",
+   "geography_id": "31",
+   "year": 2012,
+   "race_group": "all",
+   "measure": "Mining, quarrying, and oil and gas extraction",
+   "value": 362392000.0
+  },
+  {
+   "file": "geo_indicators_econdev_ecn_state_county_place_2012_2022.json",
+   "indicator_id": "econdev_ecn_establishments_by_sector",
+   "geography_id": "31",
+   "year": 2022,
+   "race_group": "all",
+   "measure": "Retail trade",
+   "value": 6829.0
+  }
+ ]
+}

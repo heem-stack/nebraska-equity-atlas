@@ -1,0 +1,139 @@
+{
+  "generated": "2026-12-24",
+  "vintage": "ACS 2020-2024",
+  "source": "api.census.gov ACS 5-year, state 31 and U.S.; no key in this file",
+  "values": {
+    "vintage": "ACS 2020-2024",
+    "poverty": {
+      "black": 26.6,
+      "white_nh": 8.4,
+      "all": 10.6
+    },
+    "uninsured": {
+      "black": 12.5,
+      "white_nh": 4.8
+    },
+    "education": {
+      "black": {
+        "bach": 20.8,
+        "lesshs": 13.7
+      },
+      "white_nh": {
+        "bach": 37.2,
+        "lesshs": 4
+      }
+    },
+    "homeownership": {
+      "black": 31.3,
+      "white_nh": 70.7,
+      "all": 66.5,
+      "us_all": 65.2
+    },
+    "mhi": {
+      "black": 48119,
+      "white_nh": 79885,
+      "all": 76475
+    },
+    "homeValue": {
+      "black": 201700,
+      "white_nh": 244200,
+      "all": 238600
+    },
+    "renter_burden": {
+      "all": 42.7,
+      "us_all": 49
+    },
+    "owner_burden": {
+      "all": 20.9,
+      "us_all": 26.5
+    },
+    "broadband": {
+      "all": 90.6,
+      "us_all": 91
+    },
+    "unemployment": {
+      "all": 3,
+      "lesshs_25_64": 5.5
+    },
+    "pop": {
+      "total": 1978707,
+      "black": 94131,
+      "black_share": 4.8,
+      "black_share2": 4.76
+    }
+  },
+  "served_shard": {
+    "grad": {
+      "year": 2025,
+      "black": 79.04,
+      "white": 93.59,
+      "all": 87.9
+    },
+    "hmda": {
+      "year": 2025,
+      "black": 26.3,
+      "white": 14
+    },
+    "cps": {
+      "year": 2020,
+      "reg": 63,
+      "reg_moe": 22.74,
+      "turn_year": 2020,
+      "turn": 60.5,
+      "turn_moe": 23.03,
+      "flag": "small_sample_n_lt100_moe_approx"
+    },
+    "pit": {
+      "year": 2024,
+      "black": 694.3,
+      "white": 110.6
+    },
+    "jail": {
+      "year": 2023,
+      "black": 1032,
+      "all": 3960,
+      "share": 26.1
+    },
+    "lila": {
+      "year": 2019,
+      "black": 14.4,
+      "white": 11,
+      "white_raw": 10.96
+    },
+    "traffic": {
+      "black": {
+        "min": 1.78,
+        "max": 2,
+        "n": 5
+      },
+      "aian": {
+        "min": 0.99,
+        "max": 1.26,
+        "n": 4
+      },
+      "white": {
+        "min": 0.91,
+        "max": 0.96,
+        "n": 5
+      }
+    }
+  },
+  "analyze": {
+    "black_pop_2024": 94131,
+    "black_share_2024": 4.8,
+    "ne_black_cost_burden_pct_2023": 51.08,
+    "ne_white_cost_burden_pct_2023": 40.65,
+    "black_douglas_sarpy_2024": 70539,
+    "dissimilarity_douglas_2024": {
+      "index": 54.7,
+      "tracts": 163,
+      "black": 62368,
+      "white": 405474
+    },
+    "abs_2022": {
+      "black": 440,
+      "white": 36198,
+      "all": 41185
+    }
+  }
+}

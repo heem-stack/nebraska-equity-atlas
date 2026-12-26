@@ -47,7 +47,10 @@ describe.each([{ name: 'ZIP 68104', geo: '68104', geoType: 'zcta' }, { name: 'Do
       // the badge element itself ("2.85× Large gap"), not the whole card text, whose neighbouring figures can run into the number
       const badge = Array.from(li.querySelectorAll('*')).find((el) => /^\s*\d+(?:\.\d+)?\s*[×x]\s*(Large gap|Moderate gap|Small gap|Better than avg|At parity|Parity)/i.test(el.textContent ?? '') && el.children.length === 0);
       const cardRatio = badge ? num(badge.textContent) : null;
-      const row = rows.find((r) => (r.querySelector('td,th')?.textContent ?? '').trim().startsWith(title));
+      // an indicator name can be the prefix of its siblings ("Myeloma ... 5-year pooled" and "... 5-year pooled, male"): take the row whose name
+      // is exactly the card title (the next character after it is not the ", male" style qualifier), not the first row that starts with it
+      const named = rows.filter((r) => (r.querySelector('td,th')?.textContent ?? '').trim().startsWith(title));
+      const row = named.find((r) => !/^\s*,/.test((r.querySelector('td,th')?.textContent ?? '').trim().slice(title.length))) ?? named[0];
       if (cardRatio == null || !row || rrCol < 0) continue;
       const tableRatio = num((row.querySelectorAll('td,th')[rrCol]?.textContent ?? '') + 'x');
       if (tableRatio == null) continue;

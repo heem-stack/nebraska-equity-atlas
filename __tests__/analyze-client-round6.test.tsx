@@ -16,6 +16,7 @@ jest.mock('@/components/race-basis-note', () => ({ __esModule: true, default: ()
 jest.mock('@/lib/api', () => ({ fetchAvailableYears: async () => [2024, 2023] }));
 
 import AnalyzeClient from '@/components/analyze-client';
+import { geoShardBody, mergedShard } from './helpers/geo-shard-serve';
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -26,7 +27,7 @@ const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), '
 const readSrc = (f: string) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const data = readJson('canonical_extended_allrace.json');
 const toolData = readJson('analyze_tools_data.json');
-const shardBody = (level: string, id: string) => readJson(`geo_shards/${level}/${id}.json`);
+const shardBody = (level: string, id: string) => mergedShard(level, id);
 
 // the DM-2 sweep mounts the tool once per focus group; on a loaded machine (full jest run on 8 workers) it ran past the default 5 s and the timeout cascaded into the later tests
 jest.setTimeout(30000);
@@ -35,6 +36,8 @@ const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0))
 
 function installFetch() {
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
+    const gs = geoShardBody(url);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county)\/(\d+)\.json/.exec(url);
     return { ok: true, status: 200, json: async () => (m ? shardBody(m[1], m[2]) : /rei_scores/.test(url) ? readJson('rei_scores.json') : {}) };
   });

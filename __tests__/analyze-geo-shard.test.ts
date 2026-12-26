@@ -6,10 +6,12 @@ import fs from 'fs';
 import path from 'path';
 import { LOCAL_SERIES, LOCAL_ANALYZE_IDS, LOCAL_SERIES_SOURCE, LEGACY_LOCAL_IDS, buildLocalRows, geoShardTarget, loadGeoShardRows, acsFiveYearLabel } from '@/lib/analyze-geo-shard';
 import type { GeoShard } from '@/lib/geo-shard';
+import { resolvePlaceSlug } from '@/lib/place-alias';
+import { mergedShard } from './helpers/geo-shard-serve';
 
 const DATA = path.join(process.cwd(), 'public/data');
 const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-const shard = (level: string, id: string): GeoShard => readJson(`geo_shards/${level}/${id}.json`);
+const shard = (level: string, id: string): GeoShard => mergedShard<GeoShard>(level, id);
 
 function mockFetchWith(files: Record<string, unknown>) {
   const fn = jest.fn(async (url: string) => {
@@ -42,17 +44,22 @@ describe('geoShardTarget', () => {
 describe('the series table agrees with the registry and with the statewide rows the tools read', () => {
   const registry = readJson('indicator_registry.json').indicators as Record<string, { unit?: string; race_basis?: string; source?: string; kind?: string }>;
   const canon = readJson('canonical_extended_allrace.json') as Array<{ indicator_id: string; geography_id: string; race_group: string; value: number | null }>;
-  const state = shard('state', '31');
+  // Nebraska's rows are the core shard plus the overflow parts the manifest lists (lib/geo-shard.ts loadStateRows); the split is on when state-parts.json exists
+  const stateFiles: GeoShard[] = [shard('state', '31')];
+  if (fs.existsSync(path.join(DATA, 'geo_shards', 'state-parts.json'))) {
+    for (const p of readJson('geo_shards/state-parts.json').parts as Array<{ file: string }>) stateFiles.push(readJson(`geo_shards/${p.file}`));
+  }
   const stateRows = new Map<string, Map<number, Map<string, number>>>();
-  const dec = state.rows;
-  for (const [i, ri, yr, val, s] of dec) {
-    if (val == null || s > 0) continue;
-    const id = state.ind[i][0];
-    const race = state.race[ri][0];
-    if (!stateRows.has(id)) stateRows.set(id, new Map());
-    const byYear = stateRows.get(id)!;
-    if (!byYear.has(Number(yr))) byYear.set(Number(yr), new Map());
-    byYear.get(Number(yr))!.set(race, val);
+  for (const state of stateFiles) {
+    for (const [i, ri, yr, val, s] of state.rows) {
+      if (val == null || s > 0) continue;
+      const id = state.ind[i][0];
+      const race = state.race[ri][0];
+      if (!stateRows.has(id)) stateRows.set(id, new Map());
+      const byYear = stateRows.get(id)!;
+      if (!byYear.has(Number(yr))) byYear.set(Number(yr), new Map());
+      byYear.get(Number(yr))!.set(race, val);
+    }
   }
   const RACE_NAME: Record<string, string> = { black: 'Black alone', white: 'White alone, not Hispanic', hispanic: 'Hispanic or Latino', aian: 'American Indian/Alaska Native alone', asian: 'Asian alone' };
 
@@ -127,8 +134,9 @@ describe('buildLocalRows', () => {
   });
 
   it('Archer (place shard): homeownership is all suppressed and poverty is only a 2012 estimate, so neither is returned', () => {
+    // 'city_archer_cdp' is a twin spelling of the same place (public/data/place_aliases.json): it reads the sibling's shard
     for (const key of ['city_archer', 'city_archer_cdp']) {
-      const rows = buildLocalRows(shard('place', key), 'City:Archer');
+      const rows = buildLocalRows(shard('place', resolvePlaceSlug(key)), 'City:Archer');
       expect(rows.some((r) => r.indicator_id === 'acs5_2024.homeownership')).toBe(false);
       expect(rows.some((r) => r.indicator_id === 'acs5_2024.poverty_rate')).toBe(false);
       expect(rows.every((r) => Number(r.year) >= 2024)).toBe(true);
@@ -179,8 +187,10 @@ describe('loadGeoShardRows', () => {
     const rows = await loadGeoShardRows('31109');
     await loadGeoShardRows('31109');
     expect(rows.length).toBeGreaterThan(0);
-    expect(f).toHaveBeenCalledTimes(1);
-    expect(f.mock.calls[0][0]).toBe('/data/geo_shards/county/31109.json');
+    // the geography's file once (a second load is cached), plus the level's parts manifest once (404 = not split); no other shard
+    const urls = f.mock.calls.map((c) => c[0]);
+    expect(urls.filter((u) => u !== '/data/geo_shards/county-parts.json')).toEqual(['/data/geo_shards/county/31109.json']);
+    expect(urls.filter((u) => u === '/data/geo_shards/county-parts.json').length).toBeLessThanOrEqual(1);
   });
 
   it('fetches the place shard for a city', async () => {

@@ -127,7 +127,9 @@ function main() {
 
   // pass 1: digest -> first file index; -1 once a second distinct file is seen
   const fileIdx = new Map(wiring.map((w, i) => [w.url, i]));
-  const seen = new Map();
+  // a JS Map holds at most 2^24 entries and the served set passed 17M rows: sharded by the digest (number or string)
+  class ShardedMap { constructor(n = 32) { this.n = n; this.m = Array.from({ length: n }, () => new Map()); } sh(k) { if (typeof k === 'number') return this.m[Math.abs(k) % this.n]; let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return this.m[Math.abs(h) % this.n]; } get(k) { return this.sh(k).get(k); } set(k, v) { this.sh(k).set(k, v); return this; } clear() { for (const m of this.m) m.clear(); } }
+  const seen = new ShardedMap();
   const candidates = new Set();
   for (const { file, row } of liveRows(wiring, state)) {
     const d = digest(identityKey(row));

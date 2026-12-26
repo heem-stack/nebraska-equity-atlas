@@ -1,0 +1,1516 @@
+{
+ "generated": "2026-12-23",
+ "note": "Authoritative Census values (no key). decennial = exact counts; acs2024 = ACS 2020-2024 5-year B01001 iteration totals {e,m}; B02001/B03002 independent tables.",
+ "decennial": {
+  "state|31": {
+   "2010": {
+    "P1": {
+     "all": 1826341,
+     "white": 1572838,
+     "black": 82885,
+     "aian": 18427,
+     "asian": 32293,
+     "nhpi": 1279,
+     "other": 79109,
+     "multiracial": 39510
+    },
+    "P2": {
+     "all": 1826341,
+     "hispanic": 167405,
+     "white": 1499753,
+     "black": 80959,
+     "aian": 14797,
+     "asian": 31919,
+     "nhpi": 966,
+     "other": 2116,
+     "multiracial": 28426
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 1961504,
+     "white": 1538052,
+     "black": 96535,
+     "aian": 23102,
+     "asian": 52951,
+     "nhpi": 1534,
+     "other": 105167,
+     "multiracial": 144163
+    },
+    "P2": {
+     "all": 1961504,
+     "hispanic": 234715,
+     "white": 1484687,
+     "black": 94405,
+     "aian": 15051,
+     "asian": 52359,
+     "nhpi": 1318,
+     "other": 6335,
+     "multiracial": 72634
+    }
+   }
+  },
+  "county|31055": {
+   "2010": {
+    "P1": {
+     "all": 517110,
+     "white": 395025,
+     "black": 60071,
+     "aian": 3731,
+     "asian": 13755,
+     "nhpi": 394,
+     "other": 29645,
+     "multiracial": 14489
+    },
+    "P2": {
+     "all": 517110,
+     "hispanic": 57804,
+     "white": 372029,
+     "black": 59176,
+     "aian": 2532,
+     "asian": 13613,
+     "nhpi": 314,
+     "other": 930,
+     "multiracial": 10712
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 584526,
+     "white": 398426,
+     "black": 64721,
+     "aian": 5779,
+     "asian": 27827,
+     "nhpi": 500,
+     "other": 37032,
+     "multiracial": 50241
+    },
+    "P2": {
+     "all": 584526,
+     "hispanic": 80820,
+     "white": 381427,
+     "black": 63706,
+     "aian": 2653,
+     "asian": 27593,
+     "nhpi": 410,
+     "other": 2310,
+     "multiracial": 25607
+    }
+   }
+  },
+  "county|31109": {
+   "2010": {
+    "P1": {
+     "all": 285407,
+     "white": 248615,
+     "black": 9920,
+     "aian": 2140,
+     "asian": 9961,
+     "nhpi": 150,
+     "other": 6736,
+     "multiracial": 7885
+    },
+    "P2": {
+     "all": 285407,
+     "hispanic": 16685,
+     "white": 240702,
+     "black": 9636,
+     "aian": 1674,
+     "asian": 9895,
+     "nhpi": 131,
+     "other": 379,
+     "multiracial": 6305
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 322608,
+     "white": 258438,
+     "black": 13759,
+     "aian": 2665,
+     "asian": 14086,
+     "nhpi": 206,
+     "other": 10467,
+     "multiracial": 22987
+    },
+    "P2": {
+     "all": 322608,
+     "hispanic": 25844,
+     "white": 251962,
+     "black": 13369,
+     "aian": 1707,
+     "asian": 13975,
+     "nhpi": 170,
+     "other": 1351,
+     "multiracial": 14230
+    }
+   }
+  },
+  "county|31153": {
+   "2010": {
+    "P1": {
+     "all": 158840,
+     "white": 138879,
+     "black": 6321,
+     "aian": 733,
+     "asian": 3353,
+     "nhpi": 168,
+     "other": 4426,
+     "multiracial": 4960
+    },
+    "P2": {
+     "all": 158840,
+     "hispanic": 11569,
+     "white": 133132,
+     "black": 6119,
+     "aian": 554,
+     "asian": 3313,
+     "nhpi": 157,
+     "other": 224,
+     "multiracial": 3772
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 190604,
+     "white": 152525,
+     "black": 7459,
+     "aian": 1012,
+     "asian": 4794,
+     "nhpi": 239,
+     "other": 7064,
+     "multiracial": 17511
+    },
+    "P2": {
+     "all": 190604,
+     "hispanic": 20055,
+     "white": 147064,
+     "black": 7232,
+     "aian": 553,
+     "asian": 4726,
+     "nhpi": 224,
+     "other": 716,
+     "multiracial": 10034
+    }
+   }
+  },
+  "county|31091": {
+   "2010": {
+    "P1": {
+     "all": 736,
+     "white": 728,
+     "black": 0,
+     "aian": 4,
+     "asian": 0,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 4
+    },
+    "P2": {
+     "all": 736,
+     "hispanic": 8,
+     "white": 721,
+     "black": 0,
+     "aian": 4,
+     "asian": 0,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 3
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 711,
+     "white": 665,
+     "black": 4,
+     "aian": 5,
+     "asian": 1,
+     "nhpi": 0,
+     "other": 1,
+     "multiracial": 35
+    },
+    "P2": {
+     "all": 711,
+     "hispanic": 11,
+     "white": 663,
+     "black": 4,
+     "aian": 1,
+     "asian": 1,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 31
+    }
+   }
+  },
+  "county|31173": {
+   "2010": {
+    "P1": {
+     "all": 6940,
+     "white": 2801,
+     "black": 17,
+     "aian": 3963,
+     "asian": 6,
+     "nhpi": 2,
+     "other": 16,
+     "multiracial": 135
+    },
+    "P2": {
+     "all": 6940,
+     "hispanic": 190,
+     "white": 2739,
+     "black": 17,
+     "aian": 3890,
+     "asian": 6,
+     "nhpi": 2,
+     "other": 0,
+     "multiracial": 96
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 6773,
+     "white": 2475,
+     "black": 24,
+     "aian": 3980,
+     "asian": 9,
+     "nhpi": 9,
+     "other": 84,
+     "multiracial": 192
+    },
+    "P2": {
+     "all": 6773,
+     "hispanic": 260,
+     "white": 2444,
+     "black": 24,
+     "aian": 3897,
+     "asian": 8,
+     "nhpi": 4,
+     "other": 16,
+     "multiracial": 120
+    }
+   }
+  },
+  "place|City:Omaha": {
+   "2010": {
+    "P1": {
+     "all": 408958,
+     "white": 298815,
+     "black": 55950,
+     "aian": 3391,
+     "asian": 10014,
+     "nhpi": 326,
+     "other": 28193,
+     "multiracial": 12269
+    },
+    "P2": {
+     "all": 408958,
+     "hispanic": 53553,
+     "white": 278172,
+     "black": 55128,
+     "aian": 2263,
+     "asian": 9889,
+     "nhpi": 253,
+     "other": 806,
+     "multiracial": 8894
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 486051,
+     "white": 318218,
+     "black": 60280,
+     "aian": 5426,
+     "asian": 22377,
+     "nhpi": 461,
+     "other": 35233,
+     "multiracial": 44056
+    },
+    "P2": {
+     "all": 486051,
+     "hispanic": 75563,
+     "white": 302548,
+     "black": 59347,
+     "aian": 2419,
+     "asian": 22184,
+     "nhpi": 379,
+     "other": 1999,
+     "multiracial": 21612
+    }
+   }
+  },
+  "place|City:Lincoln": {
+   "2010": {
+    "P1": {
+     "all": 258379,
+     "white": 222331,
+     "black": 9824,
+     "aian": 2073,
+     "asian": 9773,
+     "nhpi": 147,
+     "other": 6569,
+     "multiracial": 7662
+    },
+    "P2": {
+     "all": 258379,
+     "hispanic": 16182,
+     "white": 214739,
+     "black": 9541,
+     "aian": 1611,
+     "asian": 9711,
+     "nhpi": 128,
+     "other": 353,
+     "multiracial": 6114
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 291082,
+     "white": 228956,
+     "black": 13605,
+     "aian": 2589,
+     "asian": 13871,
+     "nhpi": 196,
+     "other": 10175,
+     "multiracial": 21690
+    },
+    "P2": {
+     "all": 291082,
+     "hispanic": 24934,
+     "white": 222749,
+     "black": 13224,
+     "aian": 1644,
+     "asian": 13765,
+     "nhpi": 162,
+     "other": 1282,
+     "multiracial": 13322
+    }
+   }
+  },
+  "place|City:Wilber": {
+   "2010": {
+    "P1": {
+     "all": 1855,
+     "white": 1679,
+     "black": 33,
+     "aian": 12,
+     "asian": 33,
+     "nhpi": 7,
+     "other": 67,
+     "multiracial": 24
+    },
+    "P2": {
+     "all": 1855,
+     "hispanic": 201,
+     "white": 1588,
+     "black": 9,
+     "aian": 12,
+     "asian": 33,
+     "nhpi": 0,
+     "other": 1,
+     "multiracial": 11
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 1937,
+     "white": 1690,
+     "black": 27,
+     "aian": 9,
+     "asian": 16,
+     "nhpi": 0,
+     "other": 104,
+     "multiracial": 91
+    },
+    "P2": {
+     "all": 1937,
+     "hispanic": 188,
+     "white": 1658,
+     "black": 23,
+     "aian": 9,
+     "asian": 16,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 43
+    }
+   }
+  },
+  "place|City:Central City": {
+   "2010": {
+    "P1": {
+     "all": 2934,
+     "white": 2830,
+     "black": 3,
+     "aian": 13,
+     "asian": 7,
+     "nhpi": 5,
+     "other": 36,
+     "multiracial": 40
+    },
+    "P2": {
+     "all": 2934,
+     "hispanic": 104,
+     "white": 2773,
+     "black": 3,
+     "aian": 12,
+     "asian": 7,
+     "nhpi": 5,
+     "other": 0,
+     "multiracial": 30
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 3039,
+     "white": 2796,
+     "black": 25,
+     "aian": 19,
+     "asian": 14,
+     "nhpi": 3,
+     "other": 39,
+     "multiracial": 143
+    },
+    "P2": {
+     "all": 3039,
+     "hispanic": 118,
+     "white": 2749,
+     "black": 23,
+     "aian": 15,
+     "asian": 14,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 120
+    }
+   }
+  },
+  "place|City:Abie": {
+   "2010": {
+    "P1": {
+     "all": 69,
+     "white": 69,
+     "black": 0,
+     "aian": 0,
+     "asian": 0,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 0
+    },
+    "P2": {
+     "all": 69,
+     "hispanic": 0,
+     "white": 69,
+     "black": 0,
+     "aian": 0,
+     "asian": 0,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 0
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 65,
+     "white": 57,
+     "black": 0,
+     "aian": 1,
+     "asian": 1,
+     "nhpi": 0,
+     "other": 5,
+     "multiracial": 1
+    },
+    "P2": {
+     "all": 65,
+     "hispanic": 7,
+     "white": 56,
+     "black": 0,
+     "aian": 1,
+     "asian": 1,
+     "nhpi": 0,
+     "other": 0,
+     "multiracial": 0
+    }
+   }
+  },
+  "tract|31047968400": {
+   "2010": {
+    "P1": {
+     "all": 5365,
+     "white": 2968,
+     "black": 276,
+     "aian": 58,
+     "asian": 50,
+     "nhpi": 23,
+     "other": 1815,
+     "multiracial": 175
+    },
+    "P2": {
+     "all": 5365,
+     "hispanic": 3538,
+     "white": 1469,
+     "black": 260,
+     "aian": 9,
+     "asian": 50,
+     "nhpi": 21,
+     "other": 3,
+     "multiracial": 15
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 5436,
+     "white": 1697,
+     "black": 462,
+     "aian": 130,
+     "asian": 62,
+     "nhpi": 6,
+     "other": 2128,
+     "multiracial": 951
+    },
+    "P2": {
+     "all": 5436,
+     "hispanic": 3756,
+     "white": 1107,
+     "black": 454,
+     "aian": 8,
+     "asian": 62,
+     "nhpi": 6,
+     "other": 6,
+     "multiracial": 37
+    }
+   }
+  },
+  "tract|31047968500": {
+   "2010": {
+    "P1": {
+     "all": 5424,
+     "white": 3270,
+     "black": 425,
+     "aian": 69,
+     "asian": 56,
+     "nhpi": 16,
+     "other": 1413,
+     "multiracial": 175
+    },
+    "P2": {
+     "all": 5424,
+     "hispanic": 2979,
+     "white": 1897,
+     "black": 412,
+     "aian": 26,
+     "asian": 54,
+     "nhpi": 12,
+     "other": 13,
+     "multiracial": 31
+    }
+   },
+   "2020": {
+    "P1": {
+     "all": 5549,
+     "white": 2015,
+     "black": 685,
+     "aian": 93,
+     "asian": 58,
+     "nhpi": 13,
+     "other": 1883,
+     "multiracial": 802
+    },
+    "P2": {
+     "all": 5549,
+     "hispanic": 3337,
+     "white": 1383,
+     "black": 681,
+     "aian": 6,
+     "asian": 58,
+     "nhpi": 12,
+     "other": 13,
+     "multiracial": 59
+    }
+   }
+  }
+ },
+ "acs2024": {
+  "state|31": {
+   "all": {
+    "e": 1978707,
+    "m": null
+   },
+   "B02001": {
+    "white": 1540812,
+    "black": 94131,
+    "aian": 20618,
+    "asian": 50997,
+    "nhpi": 1043,
+    "other": 91686,
+    "multiracial": 179420
+   },
+   "B03002_nh": {
+    "white": 1489928,
+    "black": 90861,
+    "hispanic": 252023
+   },
+   "black": {
+    "e": 94131,
+    "m": 1880
+   },
+   "aian": {
+    "e": 20618,
+    "m": 1332
+   },
+   "asian": {
+    "e": 50997,
+    "m": 1112
+   },
+   "nhpi": {
+    "e": 1043,
+    "m": 236
+   },
+   "other": {
+    "e": 91686,
+    "m": 3643
+   },
+   "multiracial": {
+    "e": 179420,
+    "m": 4784
+   },
+   "white": {
+    "e": 1489928,
+    "m": 1771
+   },
+   "hispanic": {
+    "e": 252023,
+    "m": 34
+   }
+  },
+  "county|31055": {
+   "all": {
+    "e": 590736,
+    "m": null
+   },
+   "B02001": {
+    "white": 405474,
+    "black": 62368,
+    "aian": 4344,
+    "asian": 25957,
+    "nhpi": 313,
+    "other": 30933,
+    "multiracial": 61347
+   },
+   "B03002_nh": {
+    "white": 388570,
+    "black": 60419,
+    "hispanic": 85851
+   },
+   "black": {
+    "e": 62368,
+    "m": 1415
+   },
+   "aian": {
+    "e": 4344,
+    "m": 711
+   },
+   "asian": {
+    "e": 25957,
+    "m": 675
+   },
+   "nhpi": {
+    "e": 313,
+    "m": 88
+   },
+   "other": {
+    "e": 30933,
+    "m": 2661
+   },
+   "multiracial": {
+    "e": 61347,
+    "m": 2962
+   },
+   "white": {
+    "e": 388570,
+    "m": 969
+   },
+   "hispanic": {
+    "e": 85851,
+    "m": null
+   }
+  },
+  "county|31109": {
+   "all": {
+    "e": 326696,
+    "m": null
+   },
+   "B02001": {
+    "white": 263393,
+    "black": 12246,
+    "aian": 2194,
+    "asian": 13336,
+    "nhpi": 242,
+    "other": 7912,
+    "multiracial": 27373
+   },
+   "B03002_nh": {
+    "white": 254346,
+    "black": 12139,
+    "hispanic": 27767
+   },
+   "black": {
+    "e": 12246,
+    "m": 733
+   },
+   "aian": {
+    "e": 2194,
+    "m": 456
+   },
+   "asian": {
+    "e": 13336,
+    "m": 701
+   },
+   "nhpi": {
+    "e": 242,
+    "m": 131
+   },
+   "other": {
+    "e": 7912,
+    "m": 1018
+   },
+   "multiracial": {
+    "e": 27373,
+    "m": 1459
+   },
+   "white": {
+    "e": 254346,
+    "m": 694
+   },
+   "hispanic": {
+    "e": 27767,
+    "m": null
+   }
+  },
+  "county|31153": {
+   "all": {
+    "e": 197389,
+    "m": null
+   },
+   "B02001": {
+    "white": 156792,
+    "black": 8171,
+    "aian": 899,
+    "asian": 5476,
+    "nhpi": 145,
+    "other": 7455,
+    "multiracial": 18451
+   },
+   "B03002_nh": {
+    "white": 150640,
+    "black": 7937,
+    "hispanic": 22804
+   },
+   "black": {
+    "e": 8171,
+    "m": 479
+   },
+   "aian": {
+    "e": 899,
+    "m": 346
+   },
+   "asian": {
+    "e": 5476,
+    "m": 434
+   },
+   "nhpi": {
+    "e": 145,
+    "m": 86
+   },
+   "other": {
+    "e": 7455,
+    "m": 1103
+   },
+   "multiracial": {
+    "e": 18451,
+    "m": 1637
+   },
+   "white": {
+    "e": 150640,
+    "m": 840
+   },
+   "hispanic": {
+    "e": 22804,
+    "m": null
+   }
+  },
+  "county|31091": {
+   "all": {
+    "e": 647,
+    "m": 73
+   },
+   "B02001": {
+    "white": 575,
+    "black": 10,
+    "aian": 1,
+    "asian": 0,
+    "nhpi": 0,
+    "other": 7,
+    "multiracial": 54
+   },
+   "B03002_nh": {
+    "white": 575,
+    "black": 10,
+    "hispanic": 0
+   },
+   "black": {
+    "e": 10,
+    "m": 12
+   },
+   "aian": {
+    "e": 1,
+    "m": 3
+   },
+   "asian": {
+    "e": 0,
+    "m": 10
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 10
+   },
+   "other": {
+    "e": 7,
+    "m": 11
+   },
+   "multiracial": {
+    "e": 54,
+    "m": 43
+   },
+   "white": {
+    "e": 575,
+    "m": 62
+   },
+   "hispanic": {
+    "e": 0,
+    "m": 10
+   }
+  },
+  "county|31173": {
+   "all": {
+    "e": 6627,
+    "m": null
+   },
+   "B02001": {
+    "white": 2418,
+    "black": 18,
+    "aian": 3630,
+    "asian": 93,
+    "nhpi": 0,
+    "other": 105,
+    "multiracial": 363
+   },
+   "B03002_nh": {
+    "white": 2397,
+    "black": 18,
+    "hispanic": 322
+   },
+   "black": {
+    "e": 18,
+    "m": 17
+   },
+   "aian": {
+    "e": 3630,
+    "m": 82
+   },
+   "asian": {
+    "e": 93,
+    "m": 15
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 15
+   },
+   "other": {
+    "e": 105,
+    "m": 50
+   },
+   "multiracial": {
+    "e": 363,
+    "m": 84
+   },
+   "white": {
+    "e": 2397,
+    "m": 30
+   },
+   "hispanic": {
+    "e": 322,
+    "m": null
+   }
+  },
+  "place|City:Omaha": {
+   "all": {
+    "e": 488837,
+    "m": 73
+   },
+   "B02001": {
+    "white": 325363,
+    "black": 57642,
+    "aian": 3956,
+    "asian": 19805,
+    "nhpi": 305,
+    "other": 28534,
+    "multiracial": 53232
+   },
+   "B03002_nh": {
+    "white": 309789,
+    "black": 55778,
+    "hispanic": 79145
+   },
+   "black": {
+    "e": 57642,
+    "m": 1632
+   },
+   "aian": {
+    "e": 3956,
+    "m": 707
+   },
+   "asian": {
+    "e": 19805,
+    "m": 1083
+   },
+   "nhpi": {
+    "e": 305,
+    "m": 87
+   },
+   "other": {
+    "e": 28534,
+    "m": 2632
+   },
+   "multiracial": {
+    "e": 53232,
+    "m": 2842
+   },
+   "white": {
+    "e": 309789,
+    "m": 1896
+   },
+   "hispanic": {
+    "e": 79145,
+    "m": 912
+   }
+  },
+  "place|City:Lincoln": {
+   "all": {
+    "e": 294856,
+    "m": 42
+   },
+   "B02001": {
+    "white": 233548,
+    "black": 12166,
+    "aian": 1977,
+    "asian": 13131,
+    "nhpi": 221,
+    "other": 7663,
+    "multiracial": 26150
+   },
+   "B03002_nh": {
+    "white": 225097,
+    "black": 12059,
+    "hispanic": 26669
+   },
+   "black": {
+    "e": 12166,
+    "m": 755
+   },
+   "aian": {
+    "e": 1977,
+    "m": 455
+   },
+   "asian": {
+    "e": 13131,
+    "m": 665
+   },
+   "nhpi": {
+    "e": 221,
+    "m": 126
+   },
+   "other": {
+    "e": 7663,
+    "m": 1000
+   },
+   "multiracial": {
+    "e": 26150,
+    "m": 1416
+   },
+   "white": {
+    "e": 225097,
+    "m": 784
+   },
+   "hispanic": {
+    "e": 26669,
+    "m": 337
+   }
+  },
+  "place|City:Wilber": {
+   "all": {
+    "e": 1936,
+    "m": 279
+   },
+   "B02001": {
+    "white": 1550,
+    "black": 0,
+    "aian": 9,
+    "asian": 20,
+    "nhpi": 0,
+    "other": 59,
+    "multiracial": 298
+   },
+   "B03002_nh": {
+    "white": 1316,
+    "black": 0,
+    "hispanic": 514
+   },
+   "black": {
+    "e": 0,
+    "m": 10
+   },
+   "aian": {
+    "e": 9,
+    "m": 17
+   },
+   "asian": {
+    "e": 20,
+    "m": 25
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 10
+   },
+   "other": {
+    "e": 59,
+    "m": 57
+   },
+   "multiracial": {
+    "e": 298,
+    "m": 169
+   },
+   "white": {
+    "e": 1316,
+    "m": 202
+   },
+   "hispanic": {
+    "e": 514,
+    "m": 252
+   }
+  },
+  "place|City:Central City": {
+   "all": {
+    "e": 3061,
+    "m": 18
+   },
+   "B02001": {
+    "white": 2681,
+    "black": 0,
+    "aian": 1,
+    "asian": 57,
+    "nhpi": 0,
+    "other": 37,
+    "multiracial": 285
+   },
+   "B03002_nh": {
+    "white": 2669,
+    "black": 0,
+    "hispanic": 151
+   },
+   "black": {
+    "e": 0,
+    "m": 10
+   },
+   "aian": {
+    "e": 1,
+    "m": 3
+   },
+   "asian": {
+    "e": 57,
+    "m": 43
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 10
+   },
+   "other": {
+    "e": 37,
+    "m": 40
+   },
+   "multiracial": {
+    "e": 285,
+    "m": 82
+   },
+   "white": {
+    "e": 2669,
+    "m": 79
+   },
+   "hispanic": {
+    "e": 151,
+    "m": 68
+   }
+  },
+  "place|City:Abie": {
+   "all": {
+    "e": 59,
+    "m": 22
+   },
+   "B02001": {
+    "white": 54,
+    "black": 0,
+    "aian": 0,
+    "asian": 0,
+    "nhpi": 0,
+    "other": 5,
+    "multiracial": 0
+   },
+   "B03002_nh": {
+    "white": 54,
+    "black": 0,
+    "hispanic": 5
+   },
+   "black": {
+    "e": 0,
+    "m": 10
+   },
+   "aian": {
+    "e": 0,
+    "m": 10
+   },
+   "asian": {
+    "e": 0,
+    "m": 10
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 10
+   },
+   "other": {
+    "e": 5,
+    "m": 9
+   },
+   "multiracial": {
+    "e": 0,
+    "m": 10
+   },
+   "white": {
+    "e": 54,
+    "m": 20
+   },
+   "hispanic": {
+    "e": 5,
+    "m": 9
+   }
+  },
+  "tract|31047968400": {
+   "all": {
+    "e": 5557,
+    "m": 386
+   },
+   "B02001": {
+    "white": 1624,
+    "black": 460,
+    "aian": 0,
+    "asian": 78,
+    "nhpi": 35,
+    "other": 1953,
+    "multiracial": 1407
+   },
+   "B03002_nh": {
+    "white": 1067,
+    "black": 460,
+    "hispanic": 3903
+   },
+   "black": {
+    "e": 460,
+    "m": 350
+   },
+   "aian": {
+    "e": 0,
+    "m": 15
+   },
+   "asian": {
+    "e": 78,
+    "m": 68
+   },
+   "nhpi": {
+    "e": 35,
+    "m": 55
+   },
+   "other": {
+    "e": 1953,
+    "m": 602
+   },
+   "multiracial": {
+    "e": 1407,
+    "m": 478
+   },
+   "white": {
+    "e": 1067,
+    "m": 319
+   },
+   "hispanic": {
+    "e": 3903,
+    "m": 595
+   }
+  },
+  "tract|31047968500": {
+   "all": {
+    "e": 5490,
+    "m": 418
+   },
+   "B02001": {
+    "white": 1405,
+    "black": 1231,
+    "aian": 95,
+    "asian": 48,
+    "nhpi": 0,
+    "other": 1550,
+    "multiracial": 1161
+   },
+   "B03002_nh": {
+    "white": 1077,
+    "black": 1037,
+    "hispanic": 3130
+   },
+   "black": {
+    "e": 1231,
+    "m": 450
+   },
+   "aian": {
+    "e": 95,
+    "m": 95
+   },
+   "asian": {
+    "e": 48,
+    "m": 58
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 15
+   },
+   "other": {
+    "e": 1550,
+    "m": 493
+   },
+   "multiracial": {
+    "e": 1161,
+    "m": 387
+   },
+   "white": {
+    "e": 1077,
+    "m": 262
+   },
+   "hispanic": {
+    "e": 3130,
+    "m": 582
+   }
+  },
+  "zcta|68102": {
+   "all": {
+    "e": 9767,
+    "m": 841
+   },
+   "B02001": {
+    "white": 6547,
+    "black": 1779,
+    "aian": 116,
+    "asian": 314,
+    "nhpi": 0,
+    "other": 298,
+    "multiracial": 713
+   },
+   "B03002_nh": {
+    "white": 6351,
+    "black": 1770,
+    "hispanic": 770
+   },
+   "black": {
+    "e": 1779,
+    "m": 436
+   },
+   "aian": {
+    "e": 116,
+    "m": 44
+   },
+   "asian": {
+    "e": 314,
+    "m": 182
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 15
+   },
+   "other": {
+    "e": 298,
+    "m": 131
+   },
+   "multiracial": {
+    "e": 713,
+    "m": 265
+   },
+   "white": {
+    "e": 6351,
+    "m": 763
+   },
+   "hispanic": {
+    "e": 770,
+    "m": 217
+   }
+  },
+  "zcta|68104": {
+   "all": {
+    "e": 36673,
+    "m": 1909
+   },
+   "B02001": {
+    "white": 18004,
+    "black": 9319,
+    "aian": 78,
+    "asian": 4270,
+    "nhpi": 11,
+    "other": 1095,
+    "multiracial": 3896
+   },
+   "B03002_nh": {
+    "white": 17479,
+    "black": 9256,
+    "hispanic": 2945
+   },
+   "black": {
+    "e": 9319,
+    "m": 1127
+   },
+   "aian": {
+    "e": 78,
+    "m": 71
+   },
+   "asian": {
+    "e": 4270,
+    "m": 857
+   },
+   "nhpi": {
+    "e": 11,
+    "m": 17
+   },
+   "other": {
+    "e": 1095,
+    "m": 426
+   },
+   "multiracial": {
+    "e": 3896,
+    "m": 1098
+   },
+   "white": {
+    "e": 17479,
+    "m": 1198
+   },
+   "hispanic": {
+    "e": 2945,
+    "m": 1175
+   }
+  },
+  "zcta|68001": {
+   "all": {
+    "e": 59,
+    "m": 22
+   },
+   "B02001": {
+    "white": 54,
+    "black": 0,
+    "aian": 0,
+    "asian": 0,
+    "nhpi": 0,
+    "other": 5,
+    "multiracial": 0
+   },
+   "B03002_nh": {
+    "white": 54,
+    "black": 0,
+    "hispanic": 5
+   },
+   "black": {
+    "e": 0,
+    "m": 10
+   },
+   "aian": {
+    "e": 0,
+    "m": 10
+   },
+   "asian": {
+    "e": 0,
+    "m": 10
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 10
+   },
+   "other": {
+    "e": 5,
+    "m": 9
+   },
+   "multiracial": {
+    "e": 0,
+    "m": 10
+   },
+   "white": {
+    "e": 54,
+    "m": 20
+   },
+   "hispanic": {
+    "e": 5,
+    "m": 9
+   }
+  },
+  "zcta|68376": {
+   "all": {
+    "e": 1239,
+    "m": 152
+   },
+   "B02001": {
+    "white": 1148,
+    "black": 35,
+    "aian": 7,
+    "asian": 0,
+    "nhpi": 0,
+    "other": 2,
+    "multiracial": 47
+   },
+   "B03002_nh": {
+    "white": 1136,
+    "black": 0,
+    "hispanic": 57
+   },
+   "black": {
+    "e": 35,
+    "m": 33
+   },
+   "aian": {
+    "e": 7,
+    "m": 9
+   },
+   "asian": {
+    "e": 0,
+    "m": 10
+   },
+   "nhpi": {
+    "e": 0,
+    "m": 10
+   },
+   "other": {
+    "e": 2,
+    "m": 3
+   },
+   "multiracial": {
+    "e": 47,
+    "m": 26
+   },
+   "white": {
+    "e": 1136,
+    "m": 151
+   },
+   "hispanic": {
+    "e": 57,
+    "m": 33
+   }
+  }
+ }
+}

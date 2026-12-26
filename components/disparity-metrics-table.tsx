@@ -3,6 +3,8 @@
 import { useMemo, type CSSProperties } from 'react';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { computeGroupDisparities } from '@/lib/disparity-metrics';
+import { inferSourceFamily } from '@/lib/reliability';
+import { NOT_ENOUGH_RELIABLE } from '@/lib/disparity-reliability';
 import { getRaceLabel } from '@/lib/canonical/race';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { Star } from 'lucide-react';
@@ -21,6 +23,14 @@ export interface DisparityRowInput {
   displayLabel: string;
   groupValues: Record<string, number | null>;
   groupSuppressed?: Record<string, boolean>;
+  /** unit of the indicator (PivotRow.unit): PAR% is only defined for rate units */
+  unit?: string | null;
+  /** geography level of the figures (state, county, place, zcta, tract): the reliability standard allows unreported-precision values only at state level */
+  geographyLevel?: string | null;
+  /** published 90% margins of error per race (PivotRow.groupMoe) */
+  groupMoe?: Record<string, number | null>;
+  /** registry metadata; its source decides the reliability rules */
+  meta?: { source?: string } | null;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -39,7 +49,10 @@ function fmtRate(v: number | null, suppressed?: boolean): string {
   return v.toFixed(2);
 }
 
-function fmtRR(v: number | null): string {
+function fmtRR(v: number | null, note?: 'group_rate_zero' | 'reference_not_a_total' | 'not_enough_reliable_data' | null): string {
+  if (note === 'not_enough_reliable_data') return NOT_ENOUGH_RELIABLE;
+  if (note === 'group_rate_zero') return 'undefined (rate is 0)';
+  if (note === 'reference_not_a_total') return 'not shown';
   if (v == null) return '—';
   return v.toFixed(2) + '×';
 }
@@ -62,9 +75,11 @@ function fmtCI(ci: [number, number] | null): string {
 }
 
 /** Returns tier-based background/text color for RR */
-function rrStyle(rr: number | null, isRef: boolean): CSSProperties {
+function rrStyle(rr: number | null, isRef: boolean, neutral = false): CSSProperties {
   if (isRef) return { backgroundColor: '#F0F0F0', color: '#1b1b1b' };
   if (rr == null) return {};
+  // no better/worse is defined for a neutral indicator, so no severity colour either
+  if (neutral) return {};
   if (rr > 2.0) return { backgroundColor: '#D54309', color: '#FFFFFF' };
   if (rr >= 1.5) return { backgroundColor: '#FDB81E', color: '#1b1b1b' };
   if (rr >= 0.9) return { backgroundColor: '#E8F5E9', color: '#1b4332' };
@@ -76,8 +91,10 @@ function rrStyle(rr: number | null, isRef: boolean): CSSProperties {
 interface DisparityMetricsTableProps {
   row: DisparityRowInput;
   onClose?: () => void;
-  /** Optional sample counts per race slug — enables n-based 95% CI of ln(RR) */
+  /** Optional EVENT counts (numerators) per race slug — Poisson 95% CI of ln(RR) when no margin of error is on file */
   nByRace?: Record<string, number | null>;
+  /** Optional published 90% margins of error per race slug (same unit as the rates) — enables the 95% CI and BH-FDR test */
+  moeByRace?: Record<string, number | null>;
   /** The currently selected focal race (raceA) — bolded in the table */
   focalRace?: string;
   /** Each race's share of the total population (0-1), for genuine Levin's PAR%; omitted
@@ -85,7 +102,7 @@ interface DisparityMetricsTableProps {
   populationShareByRace?: Record<string, number | null> | null;
 }
 
-export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace = 'black', populationShareByRace }: DisparityMetricsTableProps) {
+export default function DisparityMetricsTable({ row, onClose, nByRace, moeByRace, focalRace = 'black', populationShareByRace }: DisparityMetricsTableProps) {
   const direction = getIndicatorDirection(row.indicator_id);
 
   const nByRaceFiltered = useMemo(() => {
@@ -98,8 +115,11 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
   }, [nByRace]);
 
   const { rows: disparityRows, referenceRate } = useMemo(
-    () => computeGroupDisparities(row.groupValues, direction, CANONICAL_RACE_ORDER, undefined, nByRaceFiltered, populationShareByRace ?? undefined),
-    [row.groupValues, direction, nByRaceFiltered, populationShareByRace],
+    () => computeGroupDisparities(row.groupValues, direction, CANONICAL_RACE_ORDER, undefined, nByRaceFiltered, populationShareByRace ?? undefined, 0.05, {
+      unit: row.unit, moeByRace: moeByRace ?? row.groupMoe ?? undefined,
+      reliability: { level: row.geographyLevel ?? null, sourceFamily: inferSourceFamily(row.meta?.source) },
+    }),
+    [row.groupValues, row.unit, row.groupMoe, row.geographyLevel, row.meta?.source, direction, nByRaceFiltered, moeByRace, populationShareByRace],
   );
 
   const hasAnyData = referenceRate != null || disparityRows.some(r => r.rate != null);
@@ -167,10 +187,15 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
         }}
       >
         Reference: NE State Average ({fmtRate(referenceRate, refSuppressed)}).
-        RR &gt; 1 = worse outcome relative to state avg.
+        {direction === 'neutral'
+          ? ' No better or worse is defined for this indicator, so the ratio is descriptive only.'
+          : ' RR > 1 = worse outcome relative to the state average.'}
         {disparityRows.some(r => r.lnRRci95 != null)
-          ? ' 95% CI and BH-FDR significance shown when sample sizes available.'
-          : ' 95% CI unavailable (sample sizes not in data).'}
+          ? ' The 95% CI and the star (Benjamini-Hochberg false-discovery rate 5% across the groups in this table) use the published margins of error; each interval treats the group and the state average as independent, so it is somewhat wide for a group that is a large share of the state.'
+          : ' 95% CI and significance unavailable: no margin of error is published for these figures.'}
+        {' PAR% is shown only for rate indicators with a known population share.'}
+        {disparityRows.some(r => r.rrNote === 'not_enough_reliable_data') && ' "Not enough reliable data to compare" means the group value or the reference value is too imprecise, unreported at this geography, or has no residents behind it.'}
+        {disparityRows.some(r => r.rrNote === 'reference_not_a_total') && ' Ratios are not shown for this indicator: the value labelled state average is only the plain average of the group values, not a true statewide total.'}
       </p>
 
       {/* Table */}
@@ -263,10 +288,10 @@ export default function DisparityMetricsTable({ row, onClose, nByRace, focalRace
                       padding: '0.4375rem 0.75rem',
                       textAlign: 'right',
                       fontWeight: 600,
-                      ...rrStyle(dr.rr, false),
+                      ...rrStyle(dr.rr, false, direction === 'neutral'),
                     }}
                   >
-                    {suppressed ? '—' : fmtRR(dr.rr)}
+                    {suppressed ? '—' : fmtRR(dr.rr, dr.rrNote)}
                   </td>
                   <td style={{ padding: '0.4375rem 0.75rem', textAlign: 'right' }}>
                     {suppressed ? '—' : fmtRD(dr.rd)}

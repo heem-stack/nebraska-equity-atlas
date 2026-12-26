@@ -27,7 +27,7 @@ const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), '
 const readSrc = (f: string) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const data = readJson('canonical_extended_allrace.json');
 const toolData = readJson('analyze_tools_data.json');
-const shardBody = (level: string, id: string) => readJson(`geo_shards/${level}/${id}.json`);
+const shardBody = (level: string, id: string) => mergedShard(level, id);
 
 // the DM-2 sweep mounts the tool once per focus group; on a loaded machine (full jest run on 8 workers) it ran past the default 5 s and the timeout cascaded into the later tests
 jest.setTimeout(30000);
@@ -36,6 +36,8 @@ const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0))
 
 function installFetch() {
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
+    const gs = geoShardBody(decodeURIComponent(url));
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county|place)\/([^/]+)\.json/.exec(decodeURIComponent(url));
     return { ok: true, status: 200, json: async () => (m ? shardBody(m[1], m[2]) : /rei_scores/.test(url) ? readJson('rei_scores.json') : {}) };
   });
@@ -99,6 +101,11 @@ const cells = (badge: string) => Array.from(card(badge).querySelectorAll('td,th'
 
 import { buildLocalRows } from '@/lib/analyze-geo-shard';
 import type { GeoShard } from '@/lib/geo-shard';
+import { geoShardBody, mergedShard, stubEmptyPlace } from './helpers/geo-shard-serve';
+
+// Archer used to be two places: the real one and an empty twin ("Archer CDP", every cell suppressed). The twin was merged into Archer, which now has its own data, so the
+// "place with no published value" scenario these tests prove (a card says "Not published for <group> in <place>" and never stands a Nebraska figure in) is served as a fixture.
+stubEmptyPlace('city_archer', 'City:Archer', 'Archer');
 
 const localRows = (level: 'county' | 'place', key: string, gid: string) => buildLocalRows(shardBody(level, key) as GeoShard, gid);
 const localVal = (rows: ReturnType<typeof localRows>, id: string, race: string): number | null =>
@@ -348,7 +355,7 @@ describe('R7 a place whose every cell is suppressed (Archer CDP shard served for
   it('every ACS input says it is not published for the place; no Nebraska figure stands in', async () => {
     await mount();
     const orig = (global as unknown as { fetch: (u: string) => Promise<unknown> }).fetch;
-    (global as unknown as { fetch: unknown }).fetch = jest.fn(async (u: string) => (/place\/city_kearney/.test(u) ? { ok: true, status: 200, json: async () => shardBody('place', 'city_archer_cdp') } : orig(u)));
+    (global as unknown as { fetch: unknown }).fetch = jest.fn(async (u: string) => (/place\/city_kearney/.test(u) ? { ok: true, status: 200, json: async () => shardBody('place', 'city_archer') } : orig(u)));
     await geography('City:Kearney');
     await run('CFW-1');
     const t = spaced('CFW-1');

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "unemployment_rate",
+  "family": "cfg-recovered",
+  "domain": "economics",
+  "table": "C23002",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   8,
+   21
+  ],
+  "den": [
+   7,
+   8,
+   20,
+   21
+  ],
+  "unit": "percent",
+  "levels": [
+   "place"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "raceLetters": {
+   "white": "H"
+  },
+  "hints": {
+   "8": "Male|16 to 64 years|In labor force|Civilian|Unemployed",
+   "21": "Female|16 to 64 years|In labor force|Civilian|Unemployed"
+  },
+  "_recovered": "geo_indicators_city.json (legacy city file the site loads directly; extract-legacy.mjs --tag=legacy_city). Formula = civilian 16-64 unemployed / (employed + unemployed), as stated by stat-datawriter for fix F312; independently scored against all served races here"
+ },
+ {
+  "id": "unemployment_rate",
+  "family": "cfg-recovered",
+  "domain": "economics",
+  "table": "B23025",
+  "mode": "all",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   5
+  ],
+  "den": [
+   2
+  ],
+  "unit": "percent",
+  "levels": [
+   "place"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "hints": {
+   "2": "In labor force",
+   "5": "Civilian labor force|Unemployed"
+  },
+  "_recovered": "discover.mjs --only-all --all-table=B23025: 115/115 place 2022. NOTE basis differs from the by-race cells: all-race = unemployed / In labor force (16+, includes Armed Forces); by race = civilian 16-64 unemployed / (employed+unemployed) of C23002"
+ }
+]

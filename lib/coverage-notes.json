@@ -1,0 +1,54 @@
+{
+  "_about": "Honest on-site flags about what a source does and does not publish. Metadata, not page text: components never write these sentences, they only match each note's `applies` rule against the registry (an indicator's `source`), the domains on screen and the geography level. A note is shown when ANY of its rules matches. Authored by stat-ui from the batch 3 session reports (fix-reports/topic-workforce-jobs.md, topic-econ-dev.md); __tests__/stat-ui-coverage-notes.test.ts checks each factual claim that the data can prove (single OEWS vintage, no cbsa shard level, annual_basis rows in the LAUS source file, FCC vintage). To add a flag, add an entry here; no component changes.",
+  "version": 1,
+  "notes": [
+    {
+      "id": "oews_latest_year_only",
+      "kind": "latest_year_only",
+      "title": "OEWS: latest year only",
+      "text": "The Bureau of Labor Statistics serves Occupational Employment and Wage Statistics (OEWS) through its public data API for the latest May vintage only (2025). Earlier years are not published via the API, so no OEWS trend is shown.",
+      "applies": { "source": ["Occupational Employment and Wage Statistics"] },
+      "evidence": "topic-workforce-jobs.md: the API serves only the May 2025 vintage (all 46 series; every other year answers No Data Available)"
+    },
+    {
+      "id": "laus_2025_annual_average",
+      "kind": "annual_basis",
+      "title": "Unemployment (LAUS): 2025 is the BLS annual average, 2026 is blank",
+      "text": "BLS published no October 2025 value because there was no household survey during the federal shutdown. The 2025 annual figures are the annual average BLS itself published, not a mean of the months we have. 2026 is a partial year and is left blank.",
+      "applies": { "source": ["Local Area Unemployment Statistics"] },
+      "evidence": "topic-workforce-jobs.md: annual_basis = bls_published_annual_average on 2025 rows; 2026 suppressed with reason source_month_missing"
+    },
+    {
+      "id": "bea_metro_not_published_via_api",
+      "kind": "not_published_via_api",
+      "title": "BEA metro-area income, GDP, earnings and jobs: not published via API",
+      "text": "The Bureau of Economic Analysis does not publish metropolitan or micropolitan personal income, GDP, earnings or jobs through its API, so none are shown. Only metropolitan regional price parities are available, and the atlas does not serve a metro-area level.",
+      "applies": { "domains": ["economics"], "levels": ["cbsa", "msa", "metro"] },
+      "evidence": "topic-econ-dev.md: a survey of the geography list of every Regional table found metro areas only in MARPP and MAIRPD"
+    },
+    {
+      "id": "workforce_programs_not_published_via_api",
+      "kind": "not_published_via_api",
+      "title": "Apprenticeship, WIOA and unemployment-claimant characteristics: not published via API",
+      "text": "Registered apprenticeship counts by race, WIOA performance and unemployment-insurance claimant characteristics by race (ETA 203) are not published via the Department of Labor's API in a usable form, so none are shown. Nothing was scraped or entered by hand.",
+      "applies": { "domains": ["workforce"] },
+      "evidence": "topic-workforce-jobs.md: WIOA performance and ETA 203 are not in the API catalog; the apprenticeship dataset is served without dates or classes"
+    },
+    {
+      "id": "cbsa_level_not_served",
+      "kind": "level_not_served",
+      "title": "Metro-area (CBSA) level: not served",
+      "text": "This site serves state, county, city, ZIP code and census tract figures. It does not serve a metro-area (CBSA) level, so a metro-area search has no figures of its own.",
+      "applies": { "levels": ["cbsa", "msa", "metro"] },
+      "evidence": "public/data/geo_shards/index.json lists no cbsa level"
+    },
+    {
+      "id": "fcc_form_477_last_published",
+      "kind": "last_published",
+      "title": "FCC broadband: Form 477, last published June 2021",
+      "text": "These broadband figures come from the FCC's Form 477 area table, which was last published for June 2021. This atlas has no later FCC broadband figures.",
+      "applies": { "source": ["FCC Form 477"] },
+      "evidence": "registry vintage of the FCC Form 477 series ends in 2021"
+    }
+  ]
+}

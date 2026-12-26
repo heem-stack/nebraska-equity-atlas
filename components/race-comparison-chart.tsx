@@ -13,6 +13,7 @@
 
 import { useState, useId } from 'react';
 import { RACE_COLORS } from '@/lib/types';
+import { TWO_OR_MORE_RACES_LABEL } from '@/lib/race-label-constants';
 
 const RACE_LABELS: Record<string, string> = {
   ne_state_avg: 'NE State Avg',
@@ -22,7 +23,7 @@ const RACE_LABELS: Record<string, string> = {
   asian: 'Asian',
   aian: 'AIAN',
   nhpi: 'NHPI',
-  multiracial: 'Multiracial',
+  multiracial: TWO_OR_MORE_RACES_LABEL,
 };
 
 const RACE_ORDER = ['ne_state_avg', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial'];

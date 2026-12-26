@@ -81,7 +81,7 @@ describe('A11Y-01: every grant-builder control is explicitly named', () => {
 
   test('the domain and population names are the visible labels', () => {
     const names = checkboxes().map(nameOf);
-    for (const n of ['Education', 'Housing & Infrastructure', 'Child & Family Welfare', 'Nebraska State Average', 'Black/African American', 'People of Color', 'Word Document (.docx)', 'GeoJSON (mapping)']) {
+    for (const n of ['Education', 'Housing & Infrastructure', 'Child & Family Welfare', 'Nebraska State Average', 'Black/African American', 'Composite of groups of color (definition not published by the source)', 'Word Document (.docx)', 'GeoJSON (mapping)']) {
       expect(names).toContain(n);
     }
   });

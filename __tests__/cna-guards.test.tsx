@@ -51,22 +51,27 @@ const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const list = (home: HomeStats = HOME, supp: StatewideSupplements = SUPP, registry: typeof REGISTRY | null = REGISTRY) =>
   buildIndicatorList(HP, home, DOMAINS, supp, registry, false);
 const byId = (rows: ReturnType<typeof list>, id: string) => rows.find((r) => r.id === id)!;
-const POVERTY = 'economics.acs_ne_poverty_rate_black_vs_white_2023'; // -> home_stats acs_poverty_rate: black 24.15, white 8.31, rate_ratio 2.91
+const POVERTY = 'economics.acs_ne_poverty_rate_black_vs_white_2023'; // -> home_stats acs_poverty_rate
+// the figures are read from home_stats.json itself (it is regenerated when the ACS vintage moves), never typed here
+const POV_ROW = HOME.headline_indicators.find((h) => h.indicator_id === 'acs_poverty_rate')!;
+const OWN_ROW = HOME.headline_indicators.find((h) => h.indicator_id === 'acs_homeownership_rate')!;
+const fmt1 = (n: number) => `${n.toFixed(1)}%`;
+const ratio2 = (a: number, b: number) => `${(a / b).toFixed(2)}×`;
 
 describe('(a) a suppressed row with a raw value is never rendered', () => {
   test('real data: the published pair and ratio are computed, the stored rate_ratio is not what is shown', () => {
     const p = byId(list(), POVERTY).pair!;
-    expect(p.black).toBe(24.15);
-    expect(p.white).toBe(8.31);
-    expect(p.ratio).toBeCloseTo(24.15 / 8.31, 6);
+    expect(p.black).toBe(POV_ROW.black);
+    expect(p.white).toBe(POV_ROW.white);
+    expect(p.ratio).toBeCloseTo(POV_ROW.black / POV_ROW.white, 6);
     expect(p.withheld).toBe(false);
   });
 
   test('a suppressed Black value keeps its raw number in the data but yields no value and no ratio', () => {
     const home = clone(HOME);
     const row = home.headline_indicators.find((h) => h.indicator_id === 'acs_poverty_rate')!;
-    row.black_suppressed = true; // raw black stays 24.15
-    expect(row.black).toBe(24.15);
+    row.black_suppressed = true; // raw black stays in the data
+    expect(row.black).toBe(POV_ROW.black);
     const p = byId(list(home), POVERTY).pair!;
     expect(p.black).toBeNull();
     expect(p.ratio).toBeNull();
@@ -84,7 +89,11 @@ describe('(a) a suppressed row with a raw value is never rendered', () => {
     const supp = clone(SUPP) as Record<string, any>;
     supp['education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023'].black_suppressed = true;
     supp['civic.voter_turnout'].suppressed = true;
+    // RC-20: the Black POPULATION share is a Census count share, gated by the entry's own flag and never by the White reference group's flag
     supp['social_justice.vera_ne_jail_population_black_vs_white'].white_suppressed = true;
+    const whiteFlagOnly = list(HOME, supp as StatewideSupplements);
+    expect(byId(whiteFlagOnly, 'social_justice.vera_ne_jail_population_black_vs_white').supplement!.blackPopulationShare).not.toBeNull();
+    supp['social_justice.vera_ne_jail_population_black_vs_white'].suppressed = true;
     const rows = list(HOME, supp as StatewideSupplements);
     expect(byId(rows, 'education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023').pair!.black).toBeNull();
     expect(byId(rows, 'education.acs_ne_bachelors_or_higher_black_vs_white_nh_2023').pair!.ratio).toBeNull();
@@ -133,19 +142,19 @@ describe('(a) a suppressed row with a raw value is never rendered', () => {
       homeStats: home, hp2030: HP, geoOptions: GEO, domainsMeta: DOMAINS, statewideSupplement: supp,
     });
 
-    test('suppressed Black poverty value (raw 24.15, stored rate_ratio 2.91) appears nowhere in the DOM', async () => {
+    test('suppressed Black poverty value (raw value and stored rate_ratio) appears nowhere in the DOM', async () => {
       const home = clone(HOME);
       home.headline_indicators.find((h) => h.indicator_id === 'acs_poverty_rate')!.black_suppressed = true;
       await mount(props(home));
       await toPrioritize();
       const text = container.textContent ?? '';
       expect(text).toContain('Poverty Rate');
-      expect(text).not.toContain('24.1');
-      expect(text).not.toContain('2.91');
-      expect(text).not.toContain('2.9×');
+      expect(text).not.toContain(fmt1(POV_ROW.black));
+      expect(text).not.toContain(ratio2(POV_ROW.black, POV_ROW.white));
+      expect(text).not.toContain(String(POV_ROW.rate_ratio.toFixed(2)) + '×');
       expect(text).toContain('withheld');
       // the unsuppressed rows of the same page still render
-      expect(text).toContain('30.4%'); // homeownership black
+      expect(text).toContain(fmt1(OWN_ROW.black)); // homeownership black
       expect(text).toMatch(/\d\.\d\d× ratio/);
       expect(text).not.toMatch(/NaN|Infinity|0\.00×/);
     });
@@ -154,8 +163,8 @@ describe('(a) a suppressed row with a raw value is never rendered', () => {
       await mount(props(HOME));
       await toPrioritize();
       const text = container.textContent ?? '';
-      expect(text).toContain('24.1%');
-      expect(text).toContain('2.91× ratio');
+      expect(text).toContain(fmt1(POV_ROW.black));
+      expect(text).toContain(`${ratio2(POV_ROW.black, POV_ROW.white)} ratio`);
       expect(container.querySelector('[data-testid="race-basis-note"]')).not.toBeNull();
     });
 
@@ -174,8 +183,8 @@ describe('(a) a suppressed row with a raw value is never rendered', () => {
       const text = container.textContent ?? '';
       const counties = GEO.filter((g) => g.geography_type === 'county').length;
       expect(container.querySelector(`optgroup[label="Counties (${counties})"]`)).not.toBeNull();
-      expect(text).toContain(`all ${list().length} are Nebraska statewide figures`);
-      expect(text).toContain(`of these ${DOMAINS.filter((d) => d.status !== 'coming_soon').length} domains`);
+      expect(text).toContain(`lists the ${list().length} Healthy People 2030-aligned indicators first`);
+      expect(text).toContain('so every domain above can be scored');
     });
   });
 });
@@ -222,7 +231,7 @@ describe('real data path', () => {
         expect(ind.pair.ratio).toBeGreaterThan(0);
       }
       const r = ind.supplement?.overRepresentationRatio;
-      if (r != null) { expect(Number.isFinite(r)).toBe(true); expect(r).toBeCloseTo(32.9 / 5, 6); }
+      if (r != null) { expect(Number.isFinite(r)).toBe(true); expect(r).toBeCloseTo(ind.supplement!.blackJailShare! / ind.supplement!.blackPopulationShare!, 6); }
     }
   });
   test('while the registry is loading ratios are undecided (undefined), not guessed', () => {

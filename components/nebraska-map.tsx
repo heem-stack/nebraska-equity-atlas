@@ -68,6 +68,8 @@ export default function NebraskaMap() {
   const [hoveredZip, setHoveredZip] = useState<{ zcta: string; gap: number | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+  // the vintage the county poverty layer actually is (the rows' own `vintage`, e.g. "2018-2022"): the map never states a year the data does not have
+  const [povertyVintage, setPovertyVintage] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'county' | 'zip'>('county');
   // 2026-12-18 (user-requested feature): real aerial imagery toggle, off by default -- the
   // choropleth is the primary content, imagery is a supplementary basemap most users won't need.
@@ -113,21 +115,36 @@ export default function NebraskaMap() {
         maplibre.setWorkerUrl('/maplibre-gl-csp-worker.js');
 
         // Load GeoJSON and county-level indicator data in parallel
-        const [res, indRes] = await Promise.all([
+        const [res, indRes, zipRes, concRes] = await Promise.all([
           fetchData('/data/nebraska-counties.geojson'),
           fetchData('/data/geo_indicators_county_allrace.json'),
+          fetchData('/data/nebraska-zips.geojson'),
+          fetchData('/data/zcta_black_population_concentration.json'),
         ]);
         const geojson: CountyGeoJSON = await res.json();
+        // ZIP layer: the Black population concentration percentile (0 = no Black residents estimated, null = no estimate), not a disparity or risk score.
+        // Both 0 and null get no fill: a ZIP with no estimate is never painted as the lowest class.
+        const zipGeo = await zipRes.json() as { features: Array<{ properties: Record<string, unknown> }> };
+        const conc = (await concRes.json()) as { zctas: Record<string, { percentile: number | null }> };
+        for (const f of zipGeo.features) {
+          const z = String(f.properties?.ZCTA5CE20 ?? f.properties?.ZCTA5 ?? '');
+          const p = conc.zctas?.[z]?.percentile;
+          f.properties = { ...f.properties, blackConcentration: typeof p === 'number' && p > 0 ? p : null };
+        }
         const indData: IndicatorRow[] = await indRes.json();
         if (cancelled) return;
 
         // Build FIPS → poverty rate lookup (raceth=total, all-population baseline)
         const povertyLookup = new Map<string, number>();
+        const vintages = new Set<string>();
         for (const row of indData) {
           if (row.indicator_id === 'acs5_2022.poverty_rate' && row.raceth === 'total' && row.value != null) {
             povertyLookup.set(row.geo_code_long, row.value);
+            const v = (row as unknown as { vintage?: string }).vintage;
+            if (v) vintages.add(String(v).replace('-', '–'));
           }
         }
+        if (vintages.size === 1) setPovertyVintage(`ACS ${Array.from(vintages)[0]}`);
 
         // Enrich GeoJSON features with the poverty rate value
         const enrichedGeojson: CountyGeoJSON = {
@@ -195,7 +212,7 @@ export default function NebraskaMap() {
           // Add all sources
           map.addSource('nebraska-zips', {
             type: 'geojson',
-            data: '/data/nebraska-zips.geojson',
+            data: zipGeo as unknown as GeoJSON.FeatureCollection,
           });
 
           map.addSource('counties', {
@@ -204,7 +221,7 @@ export default function NebraskaMap() {
           });
 
           // Layer order (bottom to top): zip-fill → zip-outline → county-fill → county-outline
-          // ZIP fill: color-coded by equity gap score (0=low, 100=high Black population concentration)
+          // ZIP fill: color-coded by the ZIP's Black population concentration percentile (no fill without an estimate)
           map.addLayer({
             id: 'zip-fill',
             type: 'fill',
@@ -212,10 +229,10 @@ export default function NebraskaMap() {
             paint: {
               'fill-color': [
                 'case',
-                ['==', ['get', 'equityGap'], null],
+                ['==', ['get', 'blackConcentration'], null],
                 ZIP_NO_DATA_COLOR,
                 [
-                  'interpolate', ['linear'], ['get', 'equityGap'],
+                  'interpolate', ['linear'], ['get', 'blackConcentration'],
                   ...ZIP_GAP_STOPS.flatMap((s) => [s.value, s.color]),
                 ],
               ],
@@ -330,7 +347,7 @@ export default function NebraskaMap() {
             const feature = e.features[0];
             const zcta = feature.properties?.ZCTA5CE20 ?? feature.properties?.ZCTA5 ?? null;
             if (zcta) {
-              setHoveredZip({ zcta, gap: feature.properties?.equityGap ?? null });
+              setHoveredZip({ zcta, gap: feature.properties?.blackConcentration ?? null });
             }
             map.getCanvas().style.cursor = 'pointer';
           });
@@ -444,8 +461,8 @@ export default function NebraskaMap() {
           }}
         >
           {hoveredZip
-            ? `ZIP ${hoveredZip.zcta} — equity gap score ${hoveredZip.gap != null ? hoveredZip.gap : 'no data'}`
-            : `${hoveredCounty!.name}${hoveredCounty!.rate != null ? ` — ${hoveredCounty!.rate.toFixed(1)}% poverty` : ' — no data'}`}
+            ? `ZIP ${hoveredZip.zcta} — Black population concentration percentile ${hoveredZip.gap != null && hoveredZip.gap > 0 ? Math.round(hoveredZip.gap) : 'no estimate'}`
+            : `${hoveredCounty!.name}${hoveredCounty!.rate != null ? ` — ${hoveredCounty!.rate.toFixed(1)}% poverty${povertyVintage ? ` (${povertyVintage})` : ''}` : ' — no data'}`}
         </div>
       )}
       {/* Choropleth legends */}
@@ -476,7 +493,7 @@ export default function NebraskaMap() {
             it, since zoom level alone isn't a discoverable switch. */}
         {viewMode === 'county' ? (
           <>
-            <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>County Poverty Rate (all)</div>
+            <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>County Poverty Rate (all){povertyVintage ? `, ${povertyVintage}` : ''}</div>
             {[
               { color: '#ffffb2', label: '< 10%' },
               { color: '#fecc5c', label: '10–15%' },
@@ -490,12 +507,12 @@ export default function NebraskaMap() {
               </div>
             ))}
             <div style={{ marginTop: '0.4rem', maxWidth: 170, color: '#475569', fontStyle: 'italic' }}>
-              Zoom in (+) to see ZIP-level equity gap scores instead.
+              Zoom in (+) to see ZIP-level Black population concentration instead.
             </div>
           </>
         ) : (
           <>
-            <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>ZIP Equity Gap Score</div>
+            <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>ZIP Black population concentration (percentile)</div>
             {ZIP_GAP_STOPS.map(({ color, value }) => (
               <div key={value} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <span style={{ display: 'inline-block', width: 14, height: 14, background: color, border: '1px solid #aaa', borderRadius: 2 }} />
@@ -504,7 +521,7 @@ export default function NebraskaMap() {
             ))}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <span style={{ display: 'inline-block', width: 14, height: 14, background: ZIP_NO_DATA_COLOR, border: '1px solid #aaa', borderRadius: 2 }} />
-              <span>No data</span>
+              <span>No estimate</span>
             </div>
             <div style={{ marginTop: '0.4rem', maxWidth: 170, color: '#475569', fontStyle: 'italic' }}>
               Zoom out (−) to see county poverty rates instead.

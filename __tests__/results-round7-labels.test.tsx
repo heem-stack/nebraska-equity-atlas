@@ -70,8 +70,8 @@ describe('N2: the small-population note names the group, not its code', () => {
   });
 
   test('aliases that reach the page as raw codes (poc, multi) resolve to the same labels', () => {
-    expect(smallPopulationNote('poc')).toContain('a small People of Color population');
-    expect(smallPopulationNote('multi')).toContain('a small Multiracial population');
+    expect(smallPopulationNote('poc')).toContain('a small Composite of groups of color (definition not published by the source) population');
+    expect(smallPopulationNote('multi')).toContain('a small Two or more races population');
     expect(smallPopulationNote('aian')).not.toMatch(/\baian\b/);
   });
 });

@@ -106,7 +106,7 @@ export default function MethodologyPage() {
           <ul>
             <li>
               <strong>U.S. Census Bureau American Community Survey (ACS) 5-year estimates:</strong> most demographic, economic,
-              housing, and education indicators, using the 2019–2023 reference period (2024 vintage) for the main release, plus
+              housing, and education indicators, using the 2020–2024 release (the latest) for the main figures and earlier releases by year, plus
               annual ZIP-code-level series.
             </li>
             <li>
@@ -145,7 +145,7 @@ export default function MethodologyPage() {
           <h2>Race and ethnicity categories</h2>
           <p>
             Groups include Black or African American, White, Hispanic or Latino, Asian American, American Indian and Alaska
-            Native (AIAN), Native Hawaiian and Pacific Islander (NHPI), Other, and Multiracial residents, where the source
+            Native (AIAN), Native Hawaiian and Pacific Islander (NHPI), Other, and Two or more races residents, where the source
             publishes them. What each label means depends on the source, so the Atlas records a race and ethnicity basis for
             every indicator and shows it with the numbers on results pages. The bases in use are:
           </p>
@@ -245,9 +245,7 @@ export default function MethodologyPage() {
         <section id="composite-scores" style={{ marginTop: '2rem' }}>
           <h2>Composite scores</h2>
           <p>
-            The Racial Equity Index (REI) and Equity Gap Score summarize gaps across the indicators in a domain. In the REI, 100
-            means parity with the reference group and higher scores mean less disparity. Indicators are not weighted or
-            normalized. The scores are summary signals, not precise indices, and they are calculations of PPRP Innovations
+            The Racial Equity Index (REI-NE) and Equity Gap Score summarize gaps across the indicators in a domain. In the REI, each group is compared with White (the reference group) on each indicator in the same year, using the indicator&apos;s direction, and scored 100 times the smaller of the ratio and 1; 100 means parity with or better than White and 50 means twice as bad. Indicator scores are averaged into domain scores and domain scores into the REI, with equal weights. A county or place is rated only when its race-specific values come with published population counts of at least 100 people and at least two domains each have at least two such indicators; where they do not, the place is marked Not rated, no composite is shown, and the page lists the individual Black-White gaps that can be verified. The range shown with a score reflects which indicators are available, not sampling error. The scores are summary signals, not precise indices, and they are calculations of PPRP Innovations
             rather than official measures.
           </p>
         </section>

@@ -21,7 +21,7 @@ export type RegistryDirection = 'higher_better' | 'lower_better' | 'neutral';
 export type RaceBasis = 'acs_iteration' | 'nonhispanic_all' | 'alone_any_origin' | 'mixed' | 'not_applicable' | 'unverified';
 /** reader-facing caption for each basis: show it under the race breakdown of every page that shows the id */
 export const RACE_BASIS_CAPTION: Record<RaceBasis, string> = {
-  acs_iteration: 'White is non-Hispanic. Black, Asian, American Indian/Alaska Native, Native Hawaiian/Pacific Islander, Other and Multiracial are race alone, any ethnicity, so they can include Hispanic residents. Hispanic or Latino is any race. Groups overlap and should not be added together.',
+  acs_iteration: 'White is non-Hispanic. Black, Asian, American Indian/Alaska Native, Native Hawaiian/Pacific Islander, Other and Two or more races are race alone, any ethnicity, so they can include Hispanic residents. Hispanic or Latino is any race. Groups overlap and should not be added together.',
   nonhispanic_all: 'Race groups are non-Hispanic; Hispanic or Latino is any race.',
   alone_any_origin: 'Race groups include Hispanic residents. Hispanic or Latino is reported separately and overlaps the race groups, so groups should not be added together.',
   mixed: 'The race and ethnicity basis differs by measure; see the indicator note.',
@@ -57,6 +57,10 @@ export interface IndicatorMeta {
   /** 'source_total': the data ships a real all-race row; 'none': no total exists -> never synthesize an unweighted mean of group rates */
   baseline?: 'source_total' | 'none';
   composition?: boolean;
+  /** values of a pooled rural/urban AREA (several counties summed), not of a place: never ranked or compared with counties and cities (NOT the same as `pooled`, which may be pooling over time) */
+  pooled_area?: boolean;
+  /** what precision the source publishes: moe | se | counts | exact_count | modeled | source_publishes_none (lib/reliability.ts normalizePrecisionBasis); absent = not yet stated. source_publishes_none is shown as "Source publishes no precision" (lib/cell-precision.ts) */
+  precision_basis?: string;
   /** what kind of number this is; total|count|index|ratio|composition|gap are never ranked or compared across races */
   measureType?: 'rate' | 'share' | 'median' | 'mean' | 'per_capita' | 'total' | 'count' | 'index' | 'ratio' | 'composition' | 'gap' | 'descriptive';
   /** denominators / universe counts that must never be displayed */

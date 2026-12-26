@@ -17,6 +17,11 @@ import AnalyzeClient from '@/components/analyze-client';
 import { resetGeoShardCache, buildLocalRows, buildLocalPopulation } from '@/lib/analyze-geo-shard';
 import { resetPlaceOptionsCache } from '@/lib/analyze-places';
 import type { GeoShard } from '@/lib/geo-shard';
+import { geoShardBody, mergedShard, stubEmptyPlace } from './helpers/geo-shard-serve';
+
+// Archer used to be two places: the real one and an empty twin ("Archer CDP", every cell suppressed). The twin was merged into Archer, which now has its own data, so the
+// "place with no published value" scenario these tests prove (a card says "Not published for <group> in <place>" and never stands a Nebraska figure in) is served as a fixture.
+stubEmptyPlace('city_archer', 'City:Archer', 'Archer');
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -43,6 +48,8 @@ async function mount(defaultDomain = 'all') {
   resetPlaceOptionsCache();
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
     const u = decodeURIComponent(url);
+    const gs = geoShardBody(u);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county|place)\/([^/]+)\.json/.exec(u);
     if (m) return { ok: true, status: 200, json: async () => readJson(`geo_shards/${m[1]}/${m[2]}.json`) };
     if (/geo_crosswalk\.json/.test(u)) return { ok: true, status: 200, json: async () => crosswalk };
@@ -115,7 +122,7 @@ const PLACES: Place[] = [
   { name: 'Cherry County', display: 'Cherry County, NE', setup: async () => geography('31031'), shard: { level: 'county', key: '31031', gid: '31031' } },
   { name: 'Omaha', display: 'Omaha, NE', setup: async () => geography('City:Omaha'), shard: { level: 'place', key: 'city_omaha', gid: 'City:Omaha' } },
   { name: 'McCook', display: 'McCook, NE', setup: async () => pickPlace('mccook', 'McCook, NE'), shard: { level: 'place', key: 'city_mccook', gid: 'city_mccook' } },
-  { name: 'Archer CDP', display: 'Archer CDP, NE', setup: async () => pickPlace('archer cdp', 'Archer CDP, NE'), shard: { level: 'place', key: 'city_archer_cdp', gid: 'city_archer_cdp' } },
+  { name: 'Archer CDP', display: 'Archer, NE', setup: async () => pickPlace('archer', 'Archer, NE'), shard: { level: 'place', key: 'city_archer', gid: 'city_archer' } },
 ];
 const byName = (n: string) => PLACES.find((p) => p.name === n)!;
 
@@ -123,11 +130,11 @@ const byName = (n: string) => PLACES.find((p) => p.name === n)!;
 describe('L1 the type-ahead box follows the geography select', () => {
   it('after a place is picked and the select goes back to Nebraska or to a county, the box no longer shows the old place', async () => {
     await mount();
-    await pickPlace('archer cdp', 'Archer CDP, NE');
-    expect(placeInput().value).toBe('Archer CDP, NE');
+    await pickPlace('archer', 'Archer, NE');
+    expect(placeInput().value).toBe('Archer, NE');
     await geography('NE');
     expect(placeInput().value).toBe('');
-    await pickPlace('archer cdp', 'Archer CDP, NE');
+    await pickPlace('archer', 'Archer, NE');
     await geography('31055');
     expect(placeInput().value).toBe('');
   });
@@ -222,17 +229,17 @@ describe('M1 CJ-5 template', () => {
 // ───────────────────────────────────────────────────────────────────────── L2
 const LEGACY_NE_HEAD = /(?:not separately (?:tabulated|available)|not available|unavailable) for [A-Za-z]+ in (?:ACS|EEO-1|ACS\/BRFSS)[^.|]*\bNE\b/;
 describe('L2 a place with no published value does not say "not tabulated for Black in ACS 5-year NE" beside a Black figure', () => {
-  it.each(['HI-1', 'HI-3', 'HI-4', 'PH-3'])('%s at Archer CDP: "Not published for Black in Archer CDP, NE", and the Nebraska list is labelled statewide', async (badge) => {
+  it.each(['HI-1', 'HI-3', 'HI-4', 'PH-3'])('%s at Archer CDP: "Not published for Black in Archer, NE", and the Nebraska list is labelled statewide', async (badge) => {
     await mount();
     await byName('Archer CDP').setup();
     await focus('black');
     const c = await runCard(badge);
     const t = output(c);
     expect(t).not.toMatch(LEGACY_NE_HEAD);
-    expect(t).toMatch(/Not published for Black in Archer CDP, NE/);
+    expect(t).toMatch(/Not published for Black in Archer, NE/);
     // every Nebraska race list is introduced as statewide, and says it is not the place
     expect(t).toMatch(/statewide/i);
-    expect(t).toMatch(/not Archer CDP, NE/);
+    expect(t).toMatch(/not Archer, NE/);
   });
   it('Nebraska keeps its own wording (the figure really is not tabulated for the group)', async () => {
     await mount();
@@ -262,7 +269,7 @@ describe('L3 PH-3 and SS-4 at Omaha: the KFF Medicaid figures are Nebraska figur
 // ───────────────────────────────────────────────────────────────────────── the L3 oracle: all 83 cards
 function allowedNumbers(p: Place): { pct: Set<string>; dollars: Set<string>; counts: Set<string> } {
   const pct = new Set<string>(); const dollars = new Set<string>(); const counts = new Set<string>();
-  const shard = readJson(`geo_shards/${p.shard.level}/${p.shard.key}.json`) as GeoShard;
+  const shard = mergedShard<GeoShard>(p.shard.level, p.shard.key);
   const localRows = buildLocalRows(shard, p.shard.gid);
   const add = (v: number) => {
     pct.add(v.toFixed(1)); pct.add(v.toFixed(2)); pct.add(String(Math.round(v)));
@@ -286,7 +293,7 @@ function allowedNumbers(p: Place): { pct: Set<string>; dollars: Set<string>; cou
   return { pct, dollars, counts };
 }
 /** a row or sentence that names Nebraska / statewide, or is a national Healthy People benchmark, may carry a figure that is not the place's */
-const LABELLED = /statewide|Nebraska|\bNE\b|\bstate\b|HP2030|Healthy People|Project Amount|Threshold|Four-Fifths|4\/5ths|Section 3|\btarget\b|Population Growth 2010|Basis of Population Shares|\bmetro\b|Sarpy|Lancaster/i;
+const LABELLED = /U\.S\. comparison|statewide|Nebraska|\bNE\b|\bstate\b|HP2030|Healthy People|Project Amount|Threshold|Four-Fifths|4\/5ths|Section 3|\btarget\b|Population Growth 2010|Basis of Population Shares|\bmetro\b|Sarpy|Lancaster/i;
 const sentencesOf = (t: string): string[] => t.split(/\n+|(?<=[.!?])\s+(?=[A-Z[(])/).map((s) => s.trim()).filter(Boolean);
 
 /** the units of a card's result: its rows, then the sentences of any prose; notes, citations and tables are left out */

@@ -280,8 +280,8 @@ const SR_ONLY: CSSProperties = {
 const PAGE_SIZE = 50;
 
 // County equity disparity index — computed dynamically from geo_indicators_county_allrace.json,
-// passed in via the countyEquityData prop. A `null` score (14 low-population rural counties with
-// zero data_points) means genuinely no data, not a low score — see countyFillColor()/the map
+// passed in via the countyEquityData prop. A `null` score (counties without enough reliable race-specific values; 88 of 93 under the strict rule)
+// means genuinely no data, not a low score — see countyFillColor()/the map
 // render below, which must render a distinct "no data" state rather than defaulting to a number.
 
 // Which counties are most impacted by each equity domain
@@ -1098,11 +1098,9 @@ export default function LegislationClient({
                 the legend row above, easy to miss, and "symmetric rate ratio" was never
                 defined. Promoted to its own line, full opacity, with both fixed. */}
             <div style={{ marginTop: '0.4rem', fontSize: '0.76rem', color: '#3d4551' }}>
-              Disparity Index = percentile rank of each county&rsquo;s median symmetric rate ratio
-              (the Rate Ratio adjusted so that, e.g., &ldquo;twice the reference rate&rdquo; and
-              &ldquo;half the reference rate&rdquo; count as equally far from parity) across racial
-              groups vs. the reference group · ACS 2022 economic indicators. This is a separate
-              0–100 scale from the Results page&rsquo;s REI score and is not directly comparable to it.
+              Disparity Index = 100 minus the county&rsquo;s Racial Equity Index (average parity with White
+              residents over economics and education indicators with reliable race-specific values; higher = larger gap).
+              Counties without enough reliable values are shown as no data.
             </div>
 
             <div style={{ marginTop: '0.75rem', padding: '0.75rem', background: '#f0f7ff', borderRadius: 6, fontSize: '0.82rem', color: '#162e51', border: '1px solid #ccd9ea' }}>

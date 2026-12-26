@@ -70,6 +70,7 @@ export default function CompareDataLoader() {
         catalog={catalog?.entries}
         legacyOnly={catalog?.legacyOnly ?? 0}
         unavailable={catalog?.unavailable}
+        pooledAreaOnly={catalog?.pooledAreaOnly}
         loadGeo={loadGeoRows}
       />
     </>

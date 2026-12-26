@@ -485,21 +485,38 @@ export function uiDomainToCanonical(uiLabel: string): string[] {
 }
 
 // ─── rei_scores.json — Racial Equity Index scores by geography ────────────────
+// Contract (v2, scripts/data-quality/rei-method.mjs): rei is null and status is 'not_rated' (with a reason, no tier, no rank) when a place has too
+// little reliable race-by-race data; domain_scores and group_parity are PARITY scores (0-100, higher = more equitable, 100 = at or better than White).
 export type ReiScore = {
   geo_id: string;
   geo_type: string;
-  rei: number;
+  name?: string;
+  status?: 'rated' | 'not_rated';
+  reason?: string | null;
+  rei: number | null;
+  tier?: string | null;
+  rank?: number | null;
+  rank_of?: number | null;
+  rank_peer?: string | null;
+  rei_range?: [number, number] | null;
+  confidence?: 'ok' | 'low' | null;
   n_domains: number;
   domain_scores: Record<string, number>;
+  group_parity?: Record<string, number>;
+  /** deprecated alias of group_parity (v1 stored a different quantity under this name) */
   race_disparity: Record<string, number>;
   domains?: Record<string, {
+    parity?: number;
+    /** 100 - parity */
     iod: number;
     n_indicators: number;
     indicators: Array<{
       indicator_id: string;
+      parity?: number;
       iod: number;
-      race_rrs: Record<string, number>;
+      race_parity?: Record<string, number>;
       n_races: number;
+      year?: string;
     }>;
   }>;
 };

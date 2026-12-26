@@ -1,4 +1,4 @@
-import { decodeShard, shardUrl, type GeoShard } from '@/lib/geo-shard';
+import { loadStateRowsDetailed } from '@/lib/geo-shard';
 import { fetchData } from '@/lib/fetch-data';
 import { publishedValue, isSuppressedRow, type GuardRow } from '@/lib/data-guards';
 
@@ -25,11 +25,12 @@ let cpsPromise: Promise<CpsRow[]> | null = null;
 
 export function loadCivicCpsRows(): Promise<CpsRow[]> {
   if (!cpsPromise) {
-    cpsPromise = fetchData(shardUrl('state', '31'))
-      .then((r) => { if (!r.ok) throw new Error(`state shard: HTTP ${r.status}`); return r.json() as Promise<GeoShard>; })
-      .then((shard) => {
+    // the civic domain is the one these rows belong to: core plus only that overflow part; an unavailable part rejects (a failed load is retried, never cached as empty)
+    cpsPromise = loadStateRowsDetailed(fetchData as unknown as Parameters<typeof loadStateRowsDetailed>[0], { domains: ['civic'] })
+      .then((res) => { if (res.unavailable.length) throw new Error(`state shard part(s) unavailable: ${res.unavailable.join(', ')}`); return res.rows; })
+      .then((rows) => {
         const out = new Map<string, CpsRow>();
-        for (const r of decodeShard(shard)) {
+        for (const r of rows) {
           if (r.indicator_id !== CPS_REGISTERED && r.indicator_id !== CPS_TURNOUT) continue;
           const year = Number(r.year);
           if (!Number.isFinite(year)) continue;

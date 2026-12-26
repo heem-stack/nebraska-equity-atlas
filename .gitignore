@@ -62,3 +62,8 @@ dq-originals/
 # local tool/session state
 .claude/launch.json
 reports/sample-suppressed.json
+
+# python bytecode and generator logs (never commit)
+__pycache__/
+*.pyc
+scripts/data-pull/**/*.log

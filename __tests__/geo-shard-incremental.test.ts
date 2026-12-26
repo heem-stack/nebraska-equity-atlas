@@ -20,6 +20,9 @@ const CLI = path.join(ROOT, 'scripts', 'data-pull', 'wiring', 'build-geo-shards-
 const LEGACY = path.join(ROOT, 'scripts', 'data-pull', 'wiring', 'build-geo-shards.mjs');
 const RESULTS_PATH = path.join(ROOT, 'scripts', 'data-pull', 'lib', 'results-path.mjs');
 const CODEC = path.join(ROOT, 'lib', 'geo-shard.ts');
+const CODEC_V2 = path.join(ROOT, 'lib', 'geo-shard-v2.ts');
+// geo-shard.ts imports ./place-alias (twin place ids -> sibling shard), which statically imports ./place-aliases.json: a copied codec needs both beside it
+const CODEC_DEPS = ['place-alias.ts', 'place-aliases.json'].map((n) => path.join(ROOT, 'lib', n));
 
 jest.setTimeout(240_000);
 
@@ -87,9 +90,12 @@ function makeDataDir(label = 'data', mutate?: (s: ReturnType<typeof fixtureSourc
   return dir;
 }
 
+// The legacy builder never splits a shard into domain parts, and this suite proves byte identity with it: point the three optional part configs at a file that
+// does not exist (config absent = split off), so state/county/place stay whole here. The split itself is covered by fold-shards, race-counts-shard-split and state-parts tests.
+const NO_PARTS = ['--state-parts', path.join(os.tmpdir(), 'no-such-state-parts.json'), '--county-parts', path.join(os.tmpdir(), 'no-such-county-parts.json'), '--place-parts', path.join(os.tmpdir(), 'no-such-place-parts.json')];
 type Res = { code: number | null; result: any; stdout: string; stderr: string };
 function run(args: string[], env: Record<string, string> = {}): Res {
-  const r = spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(process.execPath, [CLI, ...args, ...NO_PARTS], { encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
   const line = (r.stdout || '').split('\n').find((l) => l.startsWith('RESULT '));
   return { code: r.status, result: line ? JSON.parse(line.slice(7)) : null, stdout: r.stdout || '', stderr: r.stderr || '' };
 }
@@ -102,6 +108,8 @@ function runLegacy(data: string): string {
   put('scripts/data-pull/wiring/build-geo-shards.mjs', LEGACY);
   put('scripts/data-pull/lib/results-path.mjs', RESULTS_PATH);
   put('lib/geo-shard.ts', CODEC);
+  put('lib/geo-shard-v2.ts', CODEC_V2); // geo-shard.ts loads the v2 decoder lazily (import('./geo-shard-v2')): a copied codec needs it beside it
+  for (const d of CODEC_DEPS) put('lib/' + path.basename(d), d);
   const dd = path.join(root, 'public', 'data'); fs.mkdirSync(dd, { recursive: true });
   for (const f of fs.readdirSync(data)) if (f.endsWith('.json')) fs.copyFileSync(path.join(data, f), path.join(dd, f));
   const r = spawnSync(process.execPath, [path.join(root, 'scripts/data-pull/wiring/build-geo-shards.mjs'), '--files', '^geo_'], {
@@ -163,7 +171,7 @@ describe('incremental shard builder: byte identity with the legacy builder', () 
     expect(tract.rows[0][6]).toEqual({ period: '2019-2023', tract_boundaries: '2020' });
     expect(fs.existsSync(path.join(out, 'state', '31.json'))).toBe(true);
     // the cache manifest never lands in the output folder (it would be deployed)
-    expect(fs.readdirSync(out).filter((n) => !['index.json', 'county', 'place', 'state', 'tract', 'zcta'].includes(n))).toEqual([]);
+    expect(fs.readdirSync(out).filter((n) => !['index.json', 'state-parts.json', 'county', 'place', 'state', 'tract', 'zcta'].includes(n))).toEqual([]);
   });
 
   test('CRLF + BOM source hashes the same as the legacy rule (sourceHashes interchangeable)', () => {
@@ -305,6 +313,8 @@ describe('incremental shard builder: caching behaviour', () => {
     const expected = hashes(out); const oldCodecHash = readIndex(out).codecHash;
     const codec2 = path.join(fresh('codec'), 'geo-shard.ts');
     fs.writeFileSync(codec2, fs.readFileSync(CODEC, 'utf8') + '\n// codec edited: behaviour identical, text differs\n');
+    fs.copyFileSync(CODEC_V2, path.join(path.dirname(codec2), 'geo-shard-v2.ts'));
+    for (const d of CODEC_DEPS) fs.copyFileSync(d, path.join(path.dirname(codec2), path.basename(d)));
     const r = run(common(data, out, cache, ['--codec', codec2]));
     expect(r.code).toBe(0);
     expect(r.result.piecesBuilt).toBe(6); expect(r.result.piecesReused).toBe(0);

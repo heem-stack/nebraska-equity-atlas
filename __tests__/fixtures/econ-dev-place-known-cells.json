@@ -1,0 +1,2306 @@
+{
+ "built_at": "2026-12-24T09:13:54Z",
+ "note": "raw source values + staged values for deterministic re-derivation in jest (no network)",
+ "designation_cases": [
+  {
+   "programme": "oz",
+   "year": 2018,
+   "vintage": "2010",
+   "county": "31055",
+   "designated_tracts": [
+    "31055000500",
+    "31055000700",
+    "31055000800",
+    "31055001100",
+    "31055001600",
+    "31055001800",
+    "31055001900",
+    "31055003900",
+    "31055004000",
+    "31055004300",
+    "31055004400",
+    "31055005200",
+    "31055005902",
+    "31055007001",
+    "31055007459"
+   ],
+   "tract_pop": {
+    "31055000500": {
+     "all": 2328.0,
+     "black": 565.0,
+     "white": 1369.0,
+     "hispanic": 300.0
+    },
+    "31055000700": {
+     "all": 1237.0,
+     "black": 972.0,
+     "white": 123.0,
+     "hispanic": 83.0
+    },
+    "31055000800": {
+     "all": 1861.0,
+     "black": 1438.0,
+     "white": 200.0,
+     "hispanic": 122.0
+    },
+    "31055001100": {
+     "all": 2708.0,
+     "black": 2000.0,
+     "white": 266.0,
+     "hispanic": 256.0
+    },
+    "31055001600": {
+     "all": 2577.0,
+     "black": 102.0,
+     "white": 2063.0,
+     "hispanic": 90.0
+    },
+    "31055001800": {
+     "all": 3970.0,
+     "black": 778.0,
+     "white": 2518.0,
+     "hispanic": 497.0
+    },
+    "31055001900": {
+     "all": 1178.0,
+     "black": 266.0,
+     "white": 555.0,
+     "hispanic": 270.0
+    },
+    "31055003900": {
+     "all": 2859.0,
+     "black": 261.0,
+     "white": 776.0,
+     "hispanic": 1715.0
+    },
+    "31055004000": {
+     "all": 2731.0,
+     "black": 379.0,
+     "white": 1362.0,
+     "hispanic": 790.0
+    },
+    "31055004300": {
+     "all": 2851.0,
+     "black": 204.0,
+     "white": 1994.0,
+     "hispanic": 201.0
+    },
+    "31055004400": {
+     "all": 1296.0,
+     "black": 30.0,
+     "white": 1131.0,
+     "hispanic": 96.0
+    },
+    "31055005200": {
+     "all": 1424.0,
+     "black": 706.0,
+     "white": 192.0,
+     "hispanic": 168.0
+    },
+    "31055005902": {
+     "all": 2136.0,
+     "black": 1595.0,
+     "white": 259.0,
+     "hispanic": 166.0
+    },
+    "31055007001": {
+     "all": 3944.0,
+     "black": 337.0,
+     "white": 2697.0,
+     "hispanic": 609.0
+    },
+    "31055007459": {
+     "all": 2853.0,
+     "black": 64.0,
+     "white": 2495.0,
+     "hispanic": 245.0
+    }
+   },
+   "county_pop": {
+    "all": 517110.0,
+    "black": 60071.0,
+    "white": 372029.0,
+    "hispanic": 57804.0
+   },
+   "staged": {
+    "pop:all": 35953.0,
+    "pop:black": 9697.0,
+    "pop:white": 18000.0,
+    "pop:hispanic": 5608.0,
+    "pop_share:all": 6.9527,
+    "pop_share:black": 16.1426,
+    "pop_share:white": 4.8383,
+    "pop_share:hispanic": 9.7018,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 26.9713,
+    "pop_composition:white": 50.0654,
+    "pop_composition:hispanic": 15.5981
+   },
+   "staged_count": 15
+  },
+  {
+   "programme": "oz",
+   "year": 2018,
+   "vintage": "2010",
+   "county": "31109",
+   "designated_tracts": [
+    "31109000500",
+    "31109000700",
+    "31109001800",
+    "31109001900",
+    "31109002001",
+    "31109002002",
+    "31109002100",
+    "31109003003"
+   ],
+   "tract_pop": {
+    "31109000500": {
+     "all": 1648.0,
+     "black": 94.0,
+     "white": 1317.0,
+     "hispanic": 151.0
+    },
+    "31109000700": {
+     "all": 2570.0,
+     "black": 229.0,
+     "white": 1246.0,
+     "hispanic": 181.0
+    },
+    "31109001800": {
+     "all": 1715.0,
+     "black": 162.0,
+     "white": 1054.0,
+     "hispanic": 211.0
+    },
+    "31109001900": {
+     "all": 993.0,
+     "black": 30.0,
+     "white": 884.0,
+     "hispanic": 30.0
+    },
+    "31109002001": {
+     "all": 2326.0,
+     "black": 273.0,
+     "white": 1541.0,
+     "hispanic": 303.0
+    },
+    "31109002002": {
+     "all": 2940.0,
+     "black": 299.0,
+     "white": 1714.0,
+     "hispanic": 562.0
+    },
+    "31109002100": {
+     "all": 2148.0,
+     "black": 139.0,
+     "white": 1222.0,
+     "hispanic": 658.0
+    },
+    "31109003003": {
+     "all": 4947.0,
+     "black": 356.0,
+     "white": 3355.0,
+     "hispanic": 651.0
+    }
+   },
+   "county_pop": {
+    "all": 285407.0,
+    "black": 9920.0,
+    "white": 240702.0,
+    "hispanic": 16685.0
+   },
+   "staged": {
+    "pop:all": 19287.0,
+    "pop:black": 1582.0,
+    "pop:white": 12333.0,
+    "pop:hispanic": 2747.0,
+    "pop_share:all": 6.7577,
+    "pop_share:black": 15.9476,
+    "pop_share:white": 5.1238,
+    "pop_share:hispanic": 16.4639,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 8.2024,
+    "pop_composition:white": 63.9446,
+    "pop_composition:hispanic": 14.2428
+   },
+   "staged_count": 8
+  },
+  {
+   "programme": "oz",
+   "year": 2018,
+   "vintage": "2010",
+   "county": "31157",
+   "designated_tracts": [
+    "31157953700"
+   ],
+   "tract_pop": {
+    "31157953700": {
+     "all": 4425.0,
+     "black": 38.0,
+     "white": 1577.0,
+     "hispanic": 2527.0
+    }
+   },
+   "county_pop": {
+    "all": 36970.0,
+    "black": 204.0,
+    "white": 27931.0,
+    "hispanic": 7785.0
+   },
+   "staged": {
+    "pop:all": 4425.0,
+    "pop:black": 38.0,
+    "pop:white": 1577.0,
+    "pop:hispanic": 2527.0,
+    "pop_share:all": 11.9692,
+    "pop_share:black": 18.6275,
+    "pop_share:white": 5.6461,
+    "pop_share:hispanic": 32.4599,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 0.8588,
+    "pop_composition:white": 35.6384,
+    "pop_composition:hispanic": 57.1073
+   },
+   "staged_count": 1
+  },
+  {
+   "programme": "qct",
+   "year": 2025,
+   "vintage": "2020",
+   "county": "31055",
+   "designated_tracts": [
+    "31055006302",
+    "31055007312",
+    "31055007424",
+    "31055003900",
+    "31055006506",
+    "31055006603",
+    "31055007445",
+    "31055000300",
+    "31055000400",
+    "31055000600",
+    "31055000700",
+    "31055000800",
+    "31055001100",
+    "31055001200",
+    "31055001600",
+    "31055001900",
+    "31055002000",
+    "31055002300",
+    "31055002400",
+    "31055002600",
+    "31055002700",
+    "31055002900",
+    "31055003000",
+    "31055003100",
+    "31055003200",
+    "31055003300",
+    "31055004000",
+    "31055004200",
+    "31055004300",
+    "31055004900",
+    "31055005100",
+    "31055005300",
+    "31055005700",
+    "31055005901",
+    "31055006000",
+    "31055006101",
+    "31055006102",
+    "31055006301",
+    "31055005902",
+    "31055000200",
+    "31055002100",
+    "31055003401",
+    "31055005200",
+    "31055006303"
+   ],
+   "tract_pop": {
+    "31055006302": {
+     "all": 4752.0,
+     "black": 2070.0,
+     "white": 840.0,
+     "hispanic": 262.0
+    },
+    "31055007312": {
+     "all": 2378.0,
+     "black": 703.0,
+     "white": 1329.0,
+     "hispanic": 158.0
+    },
+    "31055007424": {
+     "all": 3128.0,
+     "black": 354.0,
+     "white": 2123.0,
+     "hispanic": 236.0
+    },
+    "31055003900": {
+     "all": 2378.0,
+     "black": 226.0,
+     "white": 819.0,
+     "hispanic": 1186.0
+    },
+    "31055006506": {
+     "all": 4035.0,
+     "black": 1399.0,
+     "white": 1369.0,
+     "hispanic": 181.0
+    },
+    "31055006603": {
+     "all": 2612.0,
+     "black": 631.0,
+     "white": 1439.0,
+     "hispanic": 274.0
+    },
+    "31055007445": {
+     "all": 2491.0,
+     "black": 516.0,
+     "white": 1673.0,
+     "hispanic": 119.0
+    },
+    "31055000300": {
+     "all": 2518.0,
+     "black": 1193.0,
+     "white": 621.0,
+     "hispanic": 461.0
+    },
+    "31055000400": {
+     "all": 1849.0,
+     "black": 107.0,
+     "white": 926.0,
+     "hispanic": 697.0
+    },
+    "31055000600": {
+     "all": 1461.0,
+     "black": 813.0,
+     "white": 266.0,
+     "hispanic": 249.0
+    },
+    "31055000700": {
+     "all": 1214.0,
+     "black": 720.0,
+     "white": 151.0,
+     "hispanic": 218.0
+    },
+    "31055000800": {
+     "all": 2175.0,
+     "black": 1211.0,
+     "white": 246.0,
+     "hispanic": 328.0
+    },
+    "31055001100": {
+     "all": 2724.0,
+     "black": 1786.0,
+     "white": 316.0,
+     "hispanic": 384.0
+    },
+    "31055001200": {
+     "all": 3917.0,
+     "black": 2144.0,
+     "white": 773.0,
+     "hispanic": 489.0
+    },
+    "31055001600": {
+     "all": 3800.0,
+     "black": 282.0,
+     "white": 2605.0,
+     "hispanic": 300.0
+    },
+    "31055001900": {
+     "all": 1888.0,
+     "black": 331.0,
+     "white": 849.0,
+     "hispanic": 400.0
+    },
+    "31055002000": {
+     "all": 3647.0,
+     "black": 94.0,
+     "white": 706.0,
+     "hispanic": 2729.0
+    },
+    "31055002300": {
+     "all": 2335.0,
+     "black": 89.0,
+     "white": 1426.0,
+     "hispanic": 654.0
+    },
+    "31055002400": {
+     "all": 3928.0,
+     "black": 157.0,
+     "white": 986.0,
+     "hispanic": 2656.0
+    },
+    "31055002600": {
+     "all": 2433.0,
+     "black": 63.0,
+     "white": 454.0,
+     "hispanic": 1830.0
+    },
+    "31055002700": {
+     "all": 2667.0,
+     "black": 129.0,
+     "white": 453.0,
+     "hispanic": 1972.0
+    },
+    "31055002900": {
+     "all": 5582.0,
+     "black": 1155.0,
+     "white": 836.0,
+     "hispanic": 3326.0
+    },
+    "31055003000": {
+     "all": 7656.0,
+     "black": 221.0,
+     "white": 2238.0,
+     "hispanic": 4921.0
+    },
+    "31055003100": {
+     "all": 4128.0,
+     "black": 239.0,
+     "white": 1390.0,
+     "hispanic": 2324.0
+    },
+    "31055003200": {
+     "all": 2567.0,
+     "black": 153.0,
+     "white": 401.0,
+     "hispanic": 1933.0
+    },
+    "31055003300": {
+     "all": 2356.0,
+     "black": 178.0,
+     "white": 540.0,
+     "hispanic": 1531.0
+    },
+    "31055004000": {
+     "all": 3299.0,
+     "black": 426.0,
+     "white": 1962.0,
+     "hispanic": 554.0
+    },
+    "31055004200": {
+     "all": 1412.0,
+     "black": 110.0,
+     "white": 800.0,
+     "hispanic": 359.0
+    },
+    "31055004300": {
+     "all": 3086.0,
+     "black": 212.0,
+     "white": 2002.0,
+     "hispanic": 301.0
+    },
+    "31055004900": {
+     "all": 4665.0,
+     "black": 903.0,
+     "white": 2433.0,
+     "hispanic": 569.0
+    },
+    "31055005100": {
+     "all": 2406.0,
+     "black": 738.0,
+     "white": 1001.0,
+     "hispanic": 435.0
+    },
+    "31055005300": {
+     "all": 2445.0,
+     "black": 1263.0,
+     "white": 415.0,
+     "hispanic": 487.0
+    },
+    "31055005700": {
+     "all": 4422.0,
+     "black": 883.0,
+     "white": 2419.0,
+     "hispanic": 414.0
+    },
+    "31055005901": {
+     "all": 2375.0,
+     "black": 1199.0,
+     "white": 530.0,
+     "hispanic": 416.0
+    },
+    "31055006000": {
+     "all": 4076.0,
+     "black": 2197.0,
+     "white": 773.0,
+     "hispanic": 638.0
+    },
+    "31055006101": {
+     "all": 2632.0,
+     "black": 1503.0,
+     "white": 474.0,
+     "hispanic": 220.0
+    },
+    "31055006102": {
+     "all": 4267.0,
+     "black": 2165.0,
+     "white": 992.0,
+     "hispanic": 511.0
+    },
+    "31055006301": {
+     "all": 2741.0,
+     "black": 1323.0,
+     "white": 899.0,
+     "hispanic": 142.0
+    },
+    "31055005902": {
+     "all": 2431.0,
+     "black": 1383.0,
+     "white": 254.0,
+     "hispanic": 483.0
+    },
+    "31055000200": {
+     "all": 3627.0,
+     "black": 988.0,
+     "white": 1946.0,
+     "hispanic": 353.0
+    },
+    "31055002100": {
+     "all": 2387.0,
+     "black": 206.0,
+     "white": 880.0,
+     "hispanic": 1181.0
+    },
+    "31055003401": {
+     "all": 3810.0,
+     "black": 205.0,
+     "white": 1945.0,
+     "hispanic": 1459.0
+    },
+    "31055005200": {
+     "all": 1770.0,
+     "black": 829.0,
+     "white": 209.0,
+     "hispanic": 350.0
+    },
+    "31055006303": {
+     "all": 3206.0,
+     "black": 1053.0,
+     "white": 1104.0,
+     "hispanic": 280.0
+    }
+   },
+   "county_pop": {
+    "all": 584526.0,
+    "black": 64721.0,
+    "white": 381427.0,
+    "hispanic": 80820.0
+   },
+   "staged": {
+    "pop:all": 135676.0,
+    "pop:black": 34550.0,
+    "pop:white": 46813.0,
+    "pop:hispanic": 38970.0,
+    "pop_share:all": 23.2113,
+    "pop_share:black": 53.383,
+    "pop_share:white": 12.2731,
+    "pop_share:hispanic": 48.2183,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 25.4651,
+    "pop_composition:white": 34.5035,
+    "pop_composition:hispanic": 28.7228
+   },
+   "staged_count": 44
+  },
+  {
+   "programme": "qct",
+   "year": 2025,
+   "vintage": "2020",
+   "county": "31109",
+   "designated_tracts": [
+    "31109000700",
+    "31109003002",
+    "31109001700",
+    "31109001800",
+    "31109002100",
+    "31109003003",
+    "31109002001",
+    "31109003005",
+    "31109000600",
+    "31109000800",
+    "31109000900",
+    "31109001900",
+    "31109000100",
+    "31109000202",
+    "31109000400",
+    "31109000500",
+    "31109003104",
+    "31109002002"
+   ],
+   "tract_pop": {
+    "31109000700": {
+     "all": 2498.0,
+     "black": 262.0,
+     "white": 1148.0,
+     "hispanic": 258.0
+    },
+    "31109003002": {
+     "all": 3264.0,
+     "black": 235.0,
+     "white": 2282.0,
+     "hispanic": 399.0
+    },
+    "31109001700": {
+     "all": 5207.0,
+     "black": 519.0,
+     "white": 2756.0,
+     "hispanic": 880.0
+    },
+    "31109001800": {
+     "all": 2136.0,
+     "black": 199.0,
+     "white": 1139.0,
+     "hispanic": 382.0
+    },
+    "31109002100": {
+     "all": 2578.0,
+     "black": 120.0,
+     "white": 1438.0,
+     "hispanic": 719.0
+    },
+    "31109003003": {
+     "all": 5185.0,
+     "black": 529.0,
+     "white": 3227.0,
+     "hispanic": 845.0
+    },
+    "31109002001": {
+     "all": 2473.0,
+     "black": 353.0,
+     "white": 1420.0,
+     "hispanic": 381.0
+    },
+    "31109003005": {
+     "all": 4809.0,
+     "black": 327.0,
+     "white": 3242.0,
+     "hispanic": 272.0
+    },
+    "31109000600": {
+     "all": 6828.0,
+     "black": 245.0,
+     "white": 5384.0,
+     "hispanic": 574.0
+    },
+    "31109000800": {
+     "all": 3597.0,
+     "black": 352.0,
+     "white": 1977.0,
+     "hispanic": 766.0
+    },
+    "31109000900": {
+     "all": 3735.0,
+     "black": 196.0,
+     "white": 2780.0,
+     "hispanic": 314.0
+    },
+    "31109001900": {
+     "all": 1841.0,
+     "black": 46.0,
+     "white": 1518.0,
+     "hispanic": 86.0
+    },
+    "31109000100": {
+     "all": 3410.0,
+     "black": 96.0,
+     "white": 2737.0,
+     "hispanic": 314.0
+    },
+    "31109000202": {
+     "all": 4250.0,
+     "black": 293.0,
+     "white": 3094.0,
+     "hispanic": 437.0
+    },
+    "31109000400": {
+     "all": 4991.0,
+     "black": 638.0,
+     "white": 2916.0,
+     "hispanic": 677.0
+    },
+    "31109000500": {
+     "all": 2292.0,
+     "black": 219.0,
+     "white": 1625.0,
+     "hispanic": 194.0
+    },
+    "31109003104": {
+     "all": 6093.0,
+     "black": 295.0,
+     "white": 3696.0,
+     "hispanic": 1392.0
+    },
+    "31109002002": {
+     "all": 2405.0,
+     "black": 332.0,
+     "white": 1264.0,
+     "hispanic": 510.0
+    }
+   },
+   "county_pop": {
+    "all": 322608.0,
+    "black": 13759.0,
+    "white": 251962.0,
+    "hispanic": 25844.0
+   },
+   "staged": {
+    "pop:all": 67592.0,
+    "pop:black": 5256.0,
+    "pop:white": 43643.0,
+    "pop:hispanic": 9400.0,
+    "pop_share:all": 20.9517,
+    "pop_share:black": 38.2005,
+    "pop_share:white": 17.3213,
+    "pop_share:hispanic": 36.3721,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 7.7761,
+    "pop_composition:white": 64.5683,
+    "pop_composition:hispanic": 13.907
+   },
+   "staged_count": 18
+  },
+  {
+   "programme": "qct",
+   "year": 2025,
+   "vintage": "2020",
+   "county": "31157",
+   "designated_tracts": [
+    "31157953700"
+   ],
+   "tract_pop": {
+    "31157953700": {
+     "all": 3812.0,
+     "black": 20.0,
+     "white": 1290.0,
+     "hispanic": 2260.0
+    }
+   },
+   "county_pop": {
+    "all": 36084.0,
+    "black": 287.0,
+    "white": 25711.0,
+    "hispanic": 8203.0
+   },
+   "staged": {
+    "pop:all": 3812.0,
+    "pop:black": 20.0,
+    "pop:white": 1290.0,
+    "pop:hispanic": 2260.0,
+    "pop_share:all": 10.5642,
+    "pop_share:black": 6.9686,
+    "pop_share:white": 5.0173,
+    "pop_share:hispanic": 27.5509,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 0.5247,
+    "pop_composition:white": 33.8405,
+    "pop_composition:hispanic": 59.2865
+   },
+   "staged_count": 1
+  },
+  {
+   "programme": "nmtc_lic",
+   "year": 2020,
+   "vintage": "2020",
+   "county": "31055",
+   "designated_tracts": [
+    "31055005100",
+    "31055005200",
+    "31055005700",
+    "31055000600",
+    "31055002200",
+    "31055005800",
+    "31055006101",
+    "31055007312",
+    "31055000700",
+    "31055005000",
+    "31055000800",
+    "31055005901",
+    "31055007457",
+    "31055001900",
+    "31055006603",
+    "31055003401",
+    "31055007473",
+    "31055006504",
+    "31055005400",
+    "31055005902",
+    "31055006302",
+    "31055007444",
+    "31055000200",
+    "31055000400",
+    "31055001200",
+    "31055002600",
+    "31055003300",
+    "31055004200",
+    "31055006606",
+    "31055006000",
+    "31055003200",
+    "31055000300",
+    "31055001100",
+    "31055001600",
+    "31055002300",
+    "31055002700",
+    "31055002900",
+    "31055003900",
+    "31055007456",
+    "31055007459",
+    "31055007101",
+    "31055007003",
+    "31055006102",
+    "31055006506",
+    "31055006301",
+    "31055006303",
+    "31055002100",
+    "31055003402",
+    "31055005300",
+    "31055007458",
+    "31055004000",
+    "31055002800",
+    "31055007001",
+    "31055003100",
+    "31055006202",
+    "31055007436",
+    "31055007310",
+    "31055000500",
+    "31055004900",
+    "31055002500",
+    "31055002000",
+    "31055003800",
+    "31055003000",
+    "31055002400"
+   ],
+   "tract_pop": {
+    "31055005100": {
+     "all": 2406.0,
+     "black": 738.0,
+     "white": 1001.0,
+     "hispanic": 435.0
+    },
+    "31055005200": {
+     "all": 1770.0,
+     "black": 829.0,
+     "white": 209.0,
+     "hispanic": 350.0
+    },
+    "31055005700": {
+     "all": 4422.0,
+     "black": 883.0,
+     "white": 2419.0,
+     "hispanic": 414.0
+    },
+    "31055000600": {
+     "all": 1461.0,
+     "black": 813.0,
+     "white": 266.0,
+     "hispanic": 249.0
+    },
+    "31055002200": {
+     "all": 1197.0,
+     "black": 33.0,
+     "white": 808.0,
+     "hispanic": 242.0
+    },
+    "31055005800": {
+     "all": 4817.0,
+     "black": 1384.0,
+     "white": 1849.0,
+     "hispanic": 476.0
+    },
+    "31055006101": {
+     "all": 2632.0,
+     "black": 1503.0,
+     "white": 474.0,
+     "hispanic": 220.0
+    },
+    "31055007312": {
+     "all": 2378.0,
+     "black": 703.0,
+     "white": 1329.0,
+     "hispanic": 158.0
+    },
+    "31055000700": {
+     "all": 1214.0,
+     "black": 720.0,
+     "white": 151.0,
+     "hispanic": 218.0
+    },
+    "31055005000": {
+     "all": 3675.0,
+     "black": 438.0,
+     "white": 2330.0,
+     "hispanic": 523.0
+    },
+    "31055000800": {
+     "all": 2175.0,
+     "black": 1211.0,
+     "white": 246.0,
+     "hispanic": 328.0
+    },
+    "31055005901": {
+     "all": 2375.0,
+     "black": 1199.0,
+     "white": 530.0,
+     "hispanic": 416.0
+    },
+    "31055007457": {
+     "all": 2829.0,
+     "black": 160.0,
+     "white": 2003.0,
+     "hispanic": 422.0
+    },
+    "31055001900": {
+     "all": 1888.0,
+     "black": 331.0,
+     "white": 849.0,
+     "hispanic": 400.0
+    },
+    "31055006603": {
+     "all": 2612.0,
+     "black": 631.0,
+     "white": 1439.0,
+     "hispanic": 274.0
+    },
+    "31055003401": {
+     "all": 3810.0,
+     "black": 205.0,
+     "white": 1945.0,
+     "hispanic": 1459.0
+    },
+    "31055007473": {
+     "all": 410.0,
+     "black": 99.0,
+     "white": 232.0,
+     "hispanic": 51.0
+    },
+    "31055006504": {
+     "all": 3293.0,
+     "black": 354.0,
+     "white": 2467.0,
+     "hispanic": 187.0
+    },
+    "31055005400": {
+     "all": 3349.0,
+     "black": 1226.0,
+     "white": 996.0,
+     "hispanic": 576.0
+    },
+    "31055005902": {
+     "all": 2431.0,
+     "black": 1383.0,
+     "white": 254.0,
+     "hispanic": 483.0
+    },
+    "31055006302": {
+     "all": 4752.0,
+     "black": 2070.0,
+     "white": 840.0,
+     "hispanic": 262.0
+    },
+    "31055007444": {
+     "all": 4810.0,
+     "black": 624.0,
+     "white": 2962.0,
+     "hispanic": 376.0
+    },
+    "31055000200": {
+     "all": 3627.0,
+     "black": 988.0,
+     "white": 1946.0,
+     "hispanic": 353.0
+    },
+    "31055000400": {
+     "all": 1849.0,
+     "black": 107.0,
+     "white": 926.0,
+     "hispanic": 697.0
+    },
+    "31055001200": {
+     "all": 3917.0,
+     "black": 2144.0,
+     "white": 773.0,
+     "hispanic": 489.0
+    },
+    "31055002600": {
+     "all": 2433.0,
+     "black": 63.0,
+     "white": 454.0,
+     "hispanic": 1830.0
+    },
+    "31055003300": {
+     "all": 2356.0,
+     "black": 178.0,
+     "white": 540.0,
+     "hispanic": 1531.0
+    },
+    "31055004200": {
+     "all": 1412.0,
+     "black": 110.0,
+     "white": 800.0,
+     "hispanic": 359.0
+    },
+    "31055006606": {
+     "all": 2901.0,
+     "black": 348.0,
+     "white": 1965.0,
+     "hispanic": 243.0
+    },
+    "31055006000": {
+     "all": 4076.0,
+     "black": 2197.0,
+     "white": 773.0,
+     "hispanic": 638.0
+    },
+    "31055003200": {
+     "all": 2567.0,
+     "black": 153.0,
+     "white": 401.0,
+     "hispanic": 1933.0
+    },
+    "31055000300": {
+     "all": 2518.0,
+     "black": 1193.0,
+     "white": 621.0,
+     "hispanic": 461.0
+    },
+    "31055001100": {
+     "all": 2724.0,
+     "black": 1786.0,
+     "white": 316.0,
+     "hispanic": 384.0
+    },
+    "31055001600": {
+     "all": 3800.0,
+     "black": 282.0,
+     "white": 2605.0,
+     "hispanic": 300.0
+    },
+    "31055002300": {
+     "all": 2335.0,
+     "black": 89.0,
+     "white": 1426.0,
+     "hispanic": 654.0
+    },
+    "31055002700": {
+     "all": 2667.0,
+     "black": 129.0,
+     "white": 453.0,
+     "hispanic": 1972.0
+    },
+    "31055002900": {
+     "all": 5582.0,
+     "black": 1155.0,
+     "white": 836.0,
+     "hispanic": 3326.0
+    },
+    "31055003900": {
+     "all": 2378.0,
+     "black": 226.0,
+     "white": 819.0,
+     "hispanic": 1186.0
+    },
+    "31055007456": {
+     "all": 2424.0,
+     "black": 88.0,
+     "white": 1840.0,
+     "hispanic": 297.0
+    },
+    "31055007459": {
+     "all": 3397.0,
+     "black": 126.0,
+     "white": 2589.0,
+     "hispanic": 443.0
+    },
+    "31055007101": {
+     "all": 3386.0,
+     "black": 79.0,
+     "white": 1748.0,
+     "hispanic": 1411.0
+    },
+    "31055007003": {
+     "all": 2477.0,
+     "black": 70.0,
+     "white": 1318.0,
+     "hispanic": 977.0
+    },
+    "31055006102": {
+     "all": 4267.0,
+     "black": 2165.0,
+     "white": 992.0,
+     "hispanic": 511.0
+    },
+    "31055006506": {
+     "all": 4035.0,
+     "black": 1399.0,
+     "white": 1369.0,
+     "hispanic": 181.0
+    },
+    "31055006301": {
+     "all": 2741.0,
+     "black": 1323.0,
+     "white": 899.0,
+     "hispanic": 142.0
+    },
+    "31055006303": {
+     "all": 3206.0,
+     "black": 1053.0,
+     "white": 1104.0,
+     "hispanic": 280.0
+    },
+    "31055002100": {
+     "all": 2387.0,
+     "black": 206.0,
+     "white": 880.0,
+     "hispanic": 1181.0
+    },
+    "31055003402": {
+     "all": 2487.0,
+     "black": 94.0,
+     "white": 1676.0,
+     "hispanic": 585.0
+    },
+    "31055005300": {
+     "all": 2445.0,
+     "black": 1263.0,
+     "white": 415.0,
+     "hispanic": 487.0
+    },
+    "31055007458": {
+     "all": 3146.0,
+     "black": 216.0,
+     "white": 1825.0,
+     "hispanic": 811.0
+    },
+    "31055004000": {
+     "all": 3299.0,
+     "black": 426.0,
+     "white": 1962.0,
+     "hispanic": 554.0
+    },
+    "31055002800": {
+     "all": 3730.0,
+     "black": 108.0,
+     "white": 701.0,
+     "hispanic": 2826.0
+    },
+    "31055007001": {
+     "all": 5425.0,
+     "black": 486.0,
+     "white": 3445.0,
+     "hispanic": 811.0
+    },
+    "31055003100": {
+     "all": 4128.0,
+     "black": 239.0,
+     "white": 1390.0,
+     "hispanic": 2324.0
+    },
+    "31055006202": {
+     "all": 4854.0,
+     "black": 1682.0,
+     "white": 2171.0,
+     "hispanic": 496.0
+    },
+    "31055007436": {
+     "all": 4548.0,
+     "black": 877.0,
+     "white": 2813.0,
+     "hispanic": 289.0
+    },
+    "31055007310": {
+     "all": 2809.0,
+     "black": 452.0,
+     "white": 1863.0,
+     "hispanic": 185.0
+    },
+    "31055000500": {
+     "all": 3411.0,
+     "black": 640.0,
+     "white": 2077.0,
+     "hispanic": 461.0
+    },
+    "31055004900": {
+     "all": 4665.0,
+     "black": 903.0,
+     "white": 2433.0,
+     "hispanic": 569.0
+    },
+    "31055002500": {
+     "all": 2684.0,
+     "black": 53.0,
+     "white": 1032.0,
+     "hispanic": 1496.0
+    },
+    "31055002000": {
+     "all": 3647.0,
+     "black": 94.0,
+     "white": 706.0,
+     "hispanic": 2729.0
+    },
+    "31055003800": {
+     "all": 3891.0,
+     "black": 363.0,
+     "white": 2209.0,
+     "hispanic": 1112.0
+    },
+    "31055003000": {
+     "all": 7656.0,
+     "black": 221.0,
+     "white": 2238.0,
+     "hispanic": 4921.0
+    },
+    "31055002400": {
+     "all": 3928.0,
+     "black": 157.0,
+     "white": 986.0,
+     "hispanic": 2656.0
+    }
+   },
+   "county_pop": {
+    "all": 584526.0,
+    "black": 64721.0,
+    "white": 381427.0,
+    "hispanic": 80820.0
+   },
+   "staged": {
+    "pop:all": 202921.0,
+    "pop:black": 43468.0,
+    "pop:white": 83934.0,
+    "pop:hispanic": 53610.0,
+    "pop_share:all": 34.7155,
+    "pop_share:black": 67.1621,
+    "pop_share:white": 22.0053,
+    "pop_share:hispanic": 66.3326,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 21.4211,
+    "pop_composition:white": 41.3629,
+    "pop_composition:hispanic": 26.4191
+   },
+   "staged_count": 64
+  },
+  {
+   "programme": "nmtc_lic",
+   "year": 2020,
+   "vintage": "2020",
+   "county": "31109",
+   "designated_tracts": [
+    "31109003002",
+    "31109000201",
+    "31109003005",
+    "31109002002",
+    "31109000800",
+    "31109003301",
+    "31109001003",
+    "31109001900",
+    "31109000500",
+    "31109003104",
+    "31109002001",
+    "31109003003",
+    "31109003103",
+    "31109003704",
+    "31109000202",
+    "31109000400",
+    "31109000600",
+    "31109001700",
+    "31109002100",
+    "31109002200",
+    "31109002900",
+    "31109000700",
+    "31109003202",
+    "31109000100",
+    "31109001002",
+    "31109001800",
+    "31109002701",
+    "31109000300"
+   ],
+   "tract_pop": {
+    "31109003002": {
+     "all": 3264.0,
+     "black": 235.0,
+     "white": 2282.0,
+     "hispanic": 399.0
+    },
+    "31109000201": {
+     "all": 4670.0,
+     "black": 113.0,
+     "white": 3899.0,
+     "hispanic": 312.0
+    },
+    "31109003005": {
+     "all": 4809.0,
+     "black": 327.0,
+     "white": 3242.0,
+     "hispanic": 272.0
+    },
+    "31109002002": {
+     "all": 2405.0,
+     "black": 332.0,
+     "white": 1264.0,
+     "hispanic": 510.0
+    },
+    "31109000800": {
+     "all": 3597.0,
+     "black": 352.0,
+     "white": 1977.0,
+     "hispanic": 766.0
+    },
+    "31109003301": {
+     "all": 4237.0,
+     "black": 249.0,
+     "white": 3103.0,
+     "hispanic": 434.0
+    },
+    "31109001003": {
+     "all": 3590.0,
+     "black": 127.0,
+     "white": 2612.0,
+     "hispanic": 427.0
+    },
+    "31109001900": {
+     "all": 1841.0,
+     "black": 46.0,
+     "white": 1518.0,
+     "hispanic": 86.0
+    },
+    "31109000500": {
+     "all": 2292.0,
+     "black": 219.0,
+     "white": 1625.0,
+     "hispanic": 194.0
+    },
+    "31109003104": {
+     "all": 6093.0,
+     "black": 295.0,
+     "white": 3696.0,
+     "hispanic": 1392.0
+    },
+    "31109002001": {
+     "all": 2473.0,
+     "black": 353.0,
+     "white": 1420.0,
+     "hispanic": 381.0
+    },
+    "31109003003": {
+     "all": 5185.0,
+     "black": 529.0,
+     "white": 3227.0,
+     "hispanic": 845.0
+    },
+    "31109003103": {
+     "all": 2730.0,
+     "black": 232.0,
+     "white": 1568.0,
+     "hispanic": 608.0
+    },
+    "31109003704": {
+     "all": 5233.0,
+     "black": 194.0,
+     "white": 4205.0,
+     "hispanic": 378.0
+    },
+    "31109000202": {
+     "all": 4250.0,
+     "black": 293.0,
+     "white": 3094.0,
+     "hispanic": 437.0
+    },
+    "31109000400": {
+     "all": 4991.0,
+     "black": 638.0,
+     "white": 2916.0,
+     "hispanic": 677.0
+    },
+    "31109000600": {
+     "all": 6828.0,
+     "black": 245.0,
+     "white": 5384.0,
+     "hispanic": 574.0
+    },
+    "31109001700": {
+     "all": 5207.0,
+     "black": 519.0,
+     "white": 2756.0,
+     "hispanic": 880.0
+    },
+    "31109002100": {
+     "all": 2578.0,
+     "black": 120.0,
+     "white": 1438.0,
+     "hispanic": 719.0
+    },
+    "31109002200": {
+     "all": 5550.0,
+     "black": 490.0,
+     "white": 3557.0,
+     "hispanic": 843.0
+    },
+    "31109002900": {
+     "all": 5603.0,
+     "black": 319.0,
+     "white": 4000.0,
+     "hispanic": 596.0
+    },
+    "31109000700": {
+     "all": 2498.0,
+     "black": 262.0,
+     "white": 1148.0,
+     "hispanic": 258.0
+    },
+    "31109003202": {
+     "all": 3054.0,
+     "black": 214.0,
+     "white": 2069.0,
+     "hispanic": 414.0
+    },
+    "31109000100": {
+     "all": 3410.0,
+     "black": 96.0,
+     "white": 2737.0,
+     "hispanic": 314.0
+    },
+    "31109001002": {
+     "all": 1658.0,
+     "black": 84.0,
+     "white": 1200.0,
+     "hispanic": 156.0
+    },
+    "31109001800": {
+     "all": 2136.0,
+     "black": 199.0,
+     "white": 1139.0,
+     "hispanic": 382.0
+    },
+    "31109002701": {
+     "all": 3017.0,
+     "black": 107.0,
+     "white": 2311.0,
+     "hispanic": 352.0
+    },
+    "31109000300": {
+     "all": 3491.0,
+     "black": 233.0,
+     "white": 2470.0,
+     "hispanic": 360.0
+    }
+   },
+   "county_pop": {
+    "all": 322608.0,
+    "black": 13759.0,
+    "white": 251962.0,
+    "hispanic": 25844.0
+   },
+   "staged": {
+    "pop:all": 106690.0,
+    "pop:black": 7422.0,
+    "pop:white": 71857.0,
+    "pop:hispanic": 13966.0,
+    "pop_share:all": 33.0711,
+    "pop_share:black": 53.9429,
+    "pop_share:white": 28.519,
+    "pop_share:hispanic": 54.0396,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 6.9566,
+    "pop_composition:white": 67.3512,
+    "pop_composition:hispanic": 13.0903
+   },
+   "staged_count": 28
+  },
+  {
+   "programme": "nmtc_lic",
+   "year": 2020,
+   "vintage": "2020",
+   "county": "31157",
+   "designated_tracts": [
+    "31157953600",
+    "31157953500",
+    "31157953300",
+    "31157953000",
+    "31157953700"
+   ],
+   "tract_pop": {
+    "31157953600": {
+     "all": 2972.0,
+     "black": 23.0,
+     "white": 2018.0,
+     "hispanic": 777.0
+    },
+    "31157953500": {
+     "all": 2959.0,
+     "black": 27.0,
+     "white": 1897.0,
+     "hispanic": 846.0
+    },
+    "31157953300": {
+     "all": 3407.0,
+     "black": 55.0,
+     "white": 2610.0,
+     "hispanic": 562.0
+    },
+    "31157953000": {
+     "all": 3017.0,
+     "black": 2.0,
+     "white": 2372.0,
+     "hispanic": 493.0
+    },
+    "31157953700": {
+     "all": 3812.0,
+     "black": 20.0,
+     "white": 1290.0,
+     "hispanic": 2260.0
+    }
+   },
+   "county_pop": {
+    "all": 36084.0,
+    "black": 287.0,
+    "white": 25711.0,
+    "hispanic": 8203.0
+   },
+   "staged": {
+    "pop:all": 16167.0,
+    "pop:black": 127.0,
+    "pop:white": 10187.0,
+    "pop:hispanic": 4938.0,
+    "pop_share:all": 44.8038,
+    "pop_share:black": 44.2509,
+    "pop_share:white": 39.6212,
+    "pop_share:hispanic": 60.1975,
+    "pop_composition:all": 100.0,
+    "pop_composition:black": 0.7856,
+    "pop_composition:white": 63.0111,
+    "pop_composition:hispanic": 30.5437
+   },
+   "staged_count": 5
+  }
+ ],
+ "designation_totals": {
+  "oz_2018": 44,
+  "oz_2027": 28,
+  "qct_2024": 58,
+  "qct_2025": 74,
+  "qct_2027": 68,
+  "nmtc_lic": 181,
+  "persistent_poverty": 31,
+  "oz_eligible_2027": 112,
+  "cdfi_ne": 10,
+  "oz_national_cdfi_shapefile": 8764
+ },
+ "state_pop_2020": {
+  "all": 1961504.0,
+  "white": 1484687.0,
+  "black": 96535.0,
+  "aian": 23102.0,
+  "asian": 52951.0,
+  "nhpi": 1534.0,
+  "other": 105167.0,
+  "multiracial": 144163.0,
+  "hispanic": 234715.0,
+  "black_nonhispanic": 94405.0,
+  "name": "Nebraska"
+ },
+ "fcc_cells": [
+  {
+   "indicator_id": "fcc477_fixed_any_25_3",
+   "geography_id": "31077",
+   "year": 2016,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "1687",
+     "has_1": "709",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 29.591,
+   "staged_numerator": 709,
+   "staged_denominator": 2396,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_fixed_any_25_3",
+   "geography_id": "31079",
+   "year": 2020,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "19",
+     "has_3more": "10327"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "0",
+     "has_3more": "50682"
+    }
+   ],
+   "staged_value": 100.0,
+   "staged_numerator": 61028,
+   "staged_denominator": 61028,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_fiber_any_25_3",
+   "geography_id": "31139",
+   "year": 2021,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "4832",
+     "has_1": "2351",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 32.7301,
+   "staged_numerator": 2351,
+   "staged_denominator": 7183,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_terrestrial_any_100_10",
+   "geography_id": "31147",
+   "year": 2020,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "628",
+     "has_1": "2449",
+     "has_2": "858",
+     "has_3more": "0"
+    },
+    {
+     "urban_rural": "R",
+     "tribal_non": "T",
+     "has_0": "0",
+     "has_1": "113",
+     "has_2": "0",
+     "has_3more": "0"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "3743",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 91.9394,
+   "staged_numerator": 7163,
+   "staged_denominator": 7791,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_terrestrial_2plus_25_3",
+   "geography_id": "31033",
+   "year": 2021,
+   "mode": "two",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "9",
+     "has_2": "216",
+     "has_3more": "3612"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "1",
+     "has_3more": "5271"
+    }
+   ],
+   "staged_value": 99.9012,
+   "staged_numerator": 9100,
+   "staged_denominator": 9109,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_terrestrial_any_25_3",
+   "geography_id": "31163",
+   "year": 2020,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "390",
+     "has_1": "1329",
+     "has_2": "951",
+     "has_3more": "316"
+    }
+   ],
+   "staged_value": 86.939,
+   "staged_numerator": 2596,
+   "staged_denominator": 2986,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_fixed_any_25_3",
+   "geography_id": "31",
+   "year": 2020,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "2",
+     "has_2": "29002",
+     "has_3more": "487968"
+    },
+    {
+     "urban_rural": "R",
+     "tribal_non": "T",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "516",
+     "has_3more": "8133"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "1469",
+     "has_3more": "1410409"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "T",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 100.0,
+   "staged_numerator": 1937499,
+   "staged_denominator": 1937499,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_terrestrial_any_1000_100",
+   "geography_id": "31019",
+   "year": 2016,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "32114",
+     "has_1": "0",
+     "has_2": "0",
+     "has_3more": "0"
+    },
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "17188",
+     "has_1": "0",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 0.0,
+   "staged_numerator": 0,
+   "staged_denominator": 49302,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_terrestrial_any_1000_100",
+   "geography_id": "31023",
+   "year": 2020,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "5399",
+     "has_1": "15",
+     "has_2": "0",
+     "has_3more": "0"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "281",
+     "has_1": "2265",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 28.6432,
+   "staged_numerator": 2280,
+   "staged_denominator": 7960,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_terrestrial_2plus_25_3",
+   "geography_id": "31087",
+   "year": 2021,
+   "mode": "two",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "66",
+     "has_1": "1510",
+     "has_2": "1197",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 43.1662,
+   "staged_numerator": 1197,
+   "staged_denominator": 2773,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_fixed_any_25_3",
+   "geography_id": "31129",
+   "year": 2021,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "0",
+     "has_2": "453",
+     "has_3more": "3681"
+    }
+   ],
+   "staged_value": 100.0,
+   "staged_numerator": 4134,
+   "staged_denominator": 4134,
+   "suppressed": false
+  },
+  {
+   "indicator_id": "fcc477_terrestrial_any_1000_100",
+   "geography_id": "31163",
+   "year": 2020,
+   "mode": "any",
+   "raw_rows": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "2986",
+     "has_1": "0",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ],
+   "staged_value": 0.0,
+   "staged_numerator": 0,
+   "staged_denominator": 2986,
+   "suppressed": false
+  }
+ ],
+ "acs_cells": [
+  {
+   "indicator_id": "econdev_acs5_b28005_adults18_64_no_computer_pct",
+   "geography_id": "31015",
+   "geography_level": "county",
+   "race_group": "all",
+   "year": 2019,
+   "num_cells": [
+    13
+   ],
+   "den_cells": [
+    8
+   ],
+   "raw_tables": [
+    {
+     "8": [
+      "959",
+      "42"
+     ],
+     "13": [
+      "60",
+      "23"
+     ]
+    }
+   ],
+   "staged_value": 6.257,
+   "staged_moe": 2.383,
+   "staged_numerator": 60.0,
+   "staged_denominator": 959.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs5_b28002_fixed_broadband_pct",
+   "geography_id": "31",
+   "geography_level": "state",
+   "race_group": "all",
+   "year": 2022,
+   "num_cells": [
+    7
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "776379",
+      "2049"
+     ],
+     "7": [
+      "565447",
+      "2790"
+     ]
+    }
+   ],
+   "staged_value": 72.831,
+   "staged_moe": 0.304,
+   "staged_numerator": 565447.0,
+   "staged_denominator": 776379.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs5_b28002_fixed_broadband_pct",
+   "geography_id": "31",
+   "geography_level": "state",
+   "race_group": "all",
+   "year": 2017,
+   "num_cells": [
+    7
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "748405",
+      "2213"
+     ],
+     "7": [
+      "493606",
+      "3178"
+     ]
+    }
+   ],
+   "staged_value": 65.954,
+   "staged_moe": 0.377,
+   "staged_numerator": 493606.0,
+   "staged_denominator": 748405.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs5_b28005_seniors65_no_broadband_pct",
+   "geography_id": "31027",
+   "geography_level": "county",
+   "race_group": "all",
+   "year": 2019,
+   "num_cells": [
+    16,
+    18,
+    19
+   ],
+   "den_cells": [
+    14
+   ],
+   "raw_tables": [
+    {
+     "14": [
+      "1670",
+      "51"
+     ],
+     "16": [
+      "8",
+      "8"
+     ],
+     "18": [
+      "109",
+      "59"
+     ],
+     "19": [
+      "478",
+      "72"
+     ]
+    }
+   ],
+   "staged_value": 35.629,
+   "staged_moe": 5.488,
+   "staged_numerator": 595.0,
+   "staged_denominator": 1670.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs5_b28002_fixed_broadband_pct",
+   "geography_id": "31135",
+   "geography_level": "county",
+   "race_group": "all",
+   "year": 2018,
+   "num_cells": [
+    7
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "1225",
+      "59"
+     ],
+     "7": [
+      "754",
+      "74"
+     ]
+    }
+   ],
+   "staged_value": 61.551,
+   "staged_moe": 5.263,
+   "staged_numerator": 754.0,
+   "staged_denominator": 1225.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs5_b28005_seniors65_no_broadband_pct",
+   "geography_id": "31005",
+   "geography_level": "county",
+   "race_group": "all",
+   "year": 2017,
+   "num_cells": [
+    16,
+    18,
+    19
+   ],
+   "den_cells": [
+    14
+   ],
+   "raw_tables": [
+    {
+     "14": [
+      "92",
+      "16"
+     ],
+     "16": [
+      "4",
+      "3"
+     ],
+     "18": [
+      "13",
+      "6"
+     ],
+     "19": [
+      "34",
+      "12"
+     ]
+    }
+   ],
+   "staged_value": null,
+   "staged_moe": null,
+   "staged_numerator": 51.0,
+   "staged_denominator": 92.0,
+   "suppressed": true,
+   "suppression_reason": "small_denominator"
+  },
+  {
+   "indicator_id": "econdev_acs1_b28009_persons_no_computer_pct",
+   "geography_id": "31055",
+   "geography_level": "county",
+   "race_group": "black",
+   "year": 2024,
+   "num_cells": [
+    6
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "64386",
+      "3654"
+     ],
+     "6": [
+      "1991",
+      "1104"
+     ]
+    }
+   ],
+   "staged_value": 3.092,
+   "staged_moe": 1.706,
+   "staged_numerator": 1991.0,
+   "staged_denominator": 64386.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs1_b28009_persons_no_computer_pct",
+   "geography_id": "31109",
+   "geography_level": "county",
+   "race_group": "black",
+   "year": 2013,
+   "num_cells": [
+    6
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "11517",
+      "1237"
+     ],
+     "6": [
+      "871",
+      "579"
+     ]
+    }
+   ],
+   "staged_value": 7.563,
+   "staged_moe": 4.961,
+   "staged_numerator": 871.0,
+   "staged_denominator": 11517.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs1_b28009_persons_no_computer_pct",
+   "geography_id": "31109",
+   "geography_level": "county",
+   "race_group": "hispanic",
+   "year": 2021,
+   "num_cells": [
+    6
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "24290",
+      "463"
+     ],
+     "6": [
+      "439",
+      "440"
+     ]
+    }
+   ],
+   "staged_value": 1.807,
+   "staged_moe": 1.811,
+   "staged_numerator": 439.0,
+   "staged_denominator": 24290.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs1_b28009_persons_no_computer_pct",
+   "geography_id": "31055",
+   "geography_level": "county",
+   "race_group": "asian",
+   "year": 2021,
+   "num_cells": [
+    6
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "23066",
+      "2182"
+     ],
+     "6": [
+      "382",
+      "450"
+     ]
+    }
+   ],
+   "staged_value": 1.656,
+   "staged_moe": 1.945,
+   "staged_numerator": 382.0,
+   "staged_denominator": 23066.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs1_b28009_persons_no_computer_pct",
+   "geography_id": "31055",
+   "geography_level": "county",
+   "race_group": "other",
+   "year": 2014,
+   "num_cells": [
+    6
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      "9384",
+      "2536"
+     ],
+     "6": [
+      "1302",
+      "1276"
+     ]
+    }
+   ],
+   "staged_value": 13.875,
+   "staged_moe": 13.07,
+   "staged_numerator": 1302.0,
+   "staged_denominator": 9384.0,
+   "suppressed": false,
+   "suppression_reason": null
+  },
+  {
+   "indicator_id": "econdev_acs1_b28009_persons_no_computer_pct",
+   "geography_id": "31",
+   "geography_level": "state",
+   "race_group": "nhpi",
+   "year": 2013,
+   "num_cells": [
+    6
+   ],
+   "den_cells": [
+    1
+   ],
+   "raw_tables": [
+    {
+     "1": [
+      null,
+      null
+     ],
+     "6": [
+      null,
+      null
+     ]
+    }
+   ],
+   "staged_value": null,
+   "staged_moe": null,
+   "staged_numerator": null,
+   "staged_denominator": null,
+   "suppressed": true,
+   "suppression_reason": "no_estimate"
+  }
+ ]
+}

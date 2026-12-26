@@ -6,11 +6,15 @@ import { DOMAIN_OPTIONS } from '@/lib/domain-constants';
 import { getIndicatorDirection } from '@/lib/indicator-directions';
 import { AlertTriangle } from 'lucide-react';
 import RaceBasisNote from '@/components/race-basis-note';
+import PrecisionNote from '@/components/precision-note';
+import RaceGroupNote from '@/components/race-group-note';
+import CoverageNotes from '@/components/coverage-notes';
 import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
-import { canonicalDomain, domainLabel } from '@/lib/data-guards';
+import { canonicalDomain, canonicalUnit, domainLabel } from '@/lib/data-guards';
+import { inferSourceFamily } from '@/lib/reliability';
 import { niceTicks } from '@/lib/compare-axis';
 import {
-  COMPARE_LEVELS, compareCsv, compareYears, defaultCompareYear, idForYear, formatCompareDiff, formatCompareValue, measureLabel, measuresFor,
+  COMPARE_LEVELS, compareCsv, compareVerdict, compareYears, defaultCompareYear, idForYear, formatCompareDiff, formatCompareValue, measureLabel, measuresFor,
   raceColor, raceFullLabel, raceLabel, RACE_ORDER, seriesFor,
   type CatalogEntry, type CompareGeo, type CompareLevel, type CompareRow, type SeriesCell,
 } from '@/lib/compare-data';
@@ -77,6 +81,8 @@ interface Props {
   legacyOnly?: number;
   /** the visible indicators behind `legacyOnly`, by name, so nothing is hidden */
   unavailable?: Array<{ id: string; label: string; domain: string }>;
+  /** series that exist only for pooled areas (several counties combined), named so nothing is hidden: not places, so not comparable here */
+  pooledAreaOnly?: Array<{ id: string; label: string; domain: string }>;
   /** fetches the rows of one geography (one shard); without it only `data` is used */
   loadGeo?: (geo: CompareGeo) => Promise<CompareRow[]>;
 }
@@ -86,7 +92,7 @@ const selectStyle = { fontSize: 16, padding: '8px 10px', minHeight: 40, border: 
 const fieldStyle = { flex: '1 1 240px', minWidth: 0 } as const;
 const labelStyle = { display: 'block', fontSize: 12, color: '#565c65', marginBottom: 4 } as const;
 
-export default function CompareClient({ data = [], geoNames = {}, geos, catalog, legacyOnly = 0, unavailable = [], loadGeo }: Props) {
+export default function CompareClient({ data = [], geoNames = {}, geos, catalog, legacyOnly = 0, unavailable = [], pooledAreaOnly = [], loadGeo }: Props) {
   const [geoA, setGeoA] = useState('');
   const [geoB, setGeoB] = useState('');
   const [domain, setDomain] = useState('');
@@ -247,7 +253,7 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
         </div>
       );
     } else if (series.cells.length > 0) {
-      body = <CompareChart cells={series.cells} title={indicatorLabel} unit={indicatorUnit} axis={axis} formatValue={(v) => fmt(v)} />;
+      body = <CompareChart cells={series.cells} title={indicatorLabel} unit={indicatorUnit} axis={axis} formatValue={(v) => fmt(v)} level={geoById.get(id)?.level ?? null} sourceFamily={inferSourceFamily(meta?.source)} />;
     } else if (series.suppressed.length > 0) {
       body = <p style={{ color: '#565c65', fontSize: 13 }}>Every figure for {name} is suppressed (small sample or wide margin of error), so none is shown.</p>;
     } else {
@@ -361,6 +367,20 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
           )}
         </div>
       )}
+      {catalog && pooledAreaOnly.length > 0 && !domain && (
+        <div style={{ fontSize: 12, color: '#565c65', margin: '-0.75rem 0 1rem' }}>
+          <p style={{ margin: 0 }}>
+            {pooledAreaOnly.length.toLocaleString('en-US')} more series exist only for pooled areas (several counties combined, such as Rural Nebraska or Frontier counties), not for any single place, so they are not offered here and no rate ratio, ranking or equity score is made from them.
+            {' '}They can be downloaded on the <a href="/downloads">Downloads page</a>.
+          </p>
+          <details style={{ marginTop: 4 }}>
+            <summary style={{ cursor: 'pointer' }}>Which series are these?</summary>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+              {pooledAreaOnly.map((u) => <li key={u.id}>{u.label} <span style={{ color: '#71767a' }}>({domainLabel(u.domain)})</span></li>)}
+            </ul>
+          </details>
+        </div>
+      )}
       {geoA && geoA === geoB && (
         <p role="note" style={{ fontSize: 12, color: '#565c65', margin: '0 0 1rem' }}>Geography A and Geography B are the same place; choose a different one to see a difference.</p>
       )}
@@ -403,6 +423,9 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
       )}
 
       {selectedIndicator && <RaceBasisNote ids={activeIds} registry={registry} />}
+      {selectedIndicator && <PrecisionNote ids={activeIds} registry={registry} />}
+      {selectedIndicator && <RaceGroupNote ids={activeIds} registry={registry} />}
+      {selectedIndicator && <CoverageNotes ids={activeIds} registry={registry} />}
 
       {/* Difference table */}
       {selectedIndicator && geoA && geoB && seriesA.cells.length > 0 && seriesB.cells.length > 0 && (
@@ -424,9 +447,18 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
                 // Color and words reflect whether Geo A is actually worse/better off than Geo B on this indicator's own
                 // direction, not just the raw sign of (A - B): for a higher_better indicator a positive diff means A is better.
                 // a difference that prints as zero ("+0.0 pts") is not "worse" or "better"
-                const shownZero = diffNum != null && Math.abs(diffNum) < 0.5 * 10 ** -(meta?.decimals ?? 2) * (meta?.unit === 'proportion' ? 0.01 : 1);
-                const aIsWorse = diffNum != null && !shownZero && (direction === 'higher_better' ? diffNum < 0 : direction === 'lower_better' ? diffNum > 0 : false);
-                const aIsBetter = diffNum != null && !shownZero && (direction === 'higher_better' ? diffNum > 0 : direction === 'lower_better' ? diffNum < 0 : false);
+                // Only a difference larger than the two margins of error allow is called better or worse (Census 90% rule,
+                // compareVerdict); counts, ratios and indices get no verdict; no published margin of error -> marked untested.
+                const zeroBelow = 0.5 * 10 ** -(meta?.decimals ?? 2) * (meta?.unit === 'proportion' ? 0.01 : 1);
+                const cellA = seriesA.cells.find((c) => c.race === race); const cellB = seriesB.cells.find((c) => c.race === race);
+                const rel = { unit: canonicalUnit(meta?.unit ?? indicatorUnit) ?? null, source_family: inferSourceFamily(meta?.source), race, year };
+                const verdict = compareVerdict({
+                  a, b, moeA: cellA?.moe, moeB: cellB?.moe, direction, comparable, zeroBelow,
+                  inputA: { ...rel, geography_level: geoById.get(geoA)?.level ?? null }, inputB: { ...rel, geography_level: geoById.get(geoB)?.level ?? null },
+                });
+                const aIsWorse = verdict.status === 'worse_a';
+                const aIsBetter = verdict.status === 'better_a';
+                const untested = (aIsWorse || aIsBetter) && !(verdict as { tested: boolean }).tested;
                 return (
                   <tr key={race} style={{ borderBottom: '1px solid #f0f4f8' }}>
                     <th scope="row" style={{ padding: '4px 8px', textAlign: 'left', fontWeight: 400 }} title={raceFullLabel(race)}>
@@ -437,18 +469,20 @@ export default function CompareClient({ data = [], geoNames = {}, geos, catalog,
                     <td style={{ padding: '4px 8px' }}>{b == null ? '—' : fmt(b)}</td>
                     <td
                       style={{ padding: '4px 8px', color: aIsWorse ? '#b73a08' : aIsBetter ? '#005ea2' : undefined }}
-                      title={`${getGeoName(geoA)} vs ${getGeoName(geoB)}; ${direction === 'neutral' ? 'no equity direction classified for this indicator' : direction.replace('_', ' ')}`}
+                      title={`${getGeoName(geoA)} vs ${getGeoName(geoB)}; ${verdict.status === 'not_comparable' ? 'a count, ratio or index has no better or worse between places' : direction === 'neutral' ? 'no equity direction classified for this indicator' : direction.replace('_', ' ')}${verdict.status === 'within_moe' ? `; the difference is smaller than the combined margin of error (${verdict.threshold.toFixed(2)})` : ''}${untested ? '; no margin of error is published for this indicator, so the difference could not be tested' : ''}`}
                     >
                       {diffNum == null ? '—' : formatCompareDiff(registry, activeId, measure, diffNum, indicatorUnit)}
-                      {aIsWorse && <small> (worse for A)</small>}
-                      {aIsBetter && <small> (better for A)</small>}
+                      {aIsWorse && <small> (worse for A{untested ? ', untested' : ''})</small>}
+                      {aIsBetter && <small> (better for A{untested ? ', untested' : ''})</small>}
+                      {verdict.status === 'within_moe' && <small> (within margin of error)</small>}
+                      {verdict.status === 'not_enough_reliable_data' && <small> (not enough reliable data to compare)</small>}
                     </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
-          <p style={{ fontSize: 11, color: '#565c65', marginTop: 6 }}>A dash means no published estimate: the figure is suppressed (small sample or wide margin of error) or not available. Race and ethnicity groups overlap, so they are never added together.</p>
+          <p style={{ fontSize: 11, color: '#565c65', marginTop: 6 }}>A dash means no published estimate: the figure is suppressed (small sample or wide margin of error) or not available. Race and ethnicity groups overlap, so they are never added together. &ldquo;Worse&rdquo; or &ldquo;better&rdquo; is shown only when the difference is larger than the two published margins of error allow (90% confidence); &ldquo;untested&rdquo; means no margin of error is published for that figure.</p>
         </div>
       )}
     </div>

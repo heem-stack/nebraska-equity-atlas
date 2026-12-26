@@ -31,7 +31,8 @@ const cell = (id: string, label: string, race: string, value: number, extra: Rec
 });
 const FIXTURE = encodeShard({ level: 'county', id: '31005', gid: '31005' }, [
   // a normal gap: Black 31 against an average of 10 (a real, large ratio, so the gap cards are not empty)
-  cell('zz_ok_rate', 'Zz Ordinary Rate', 'all', 10), cell('zz_ok_rate', 'Zz Ordinary Rate', 'white', 9), cell('zz_ok_rate', 'Zz Ordinary Rate', 'black', 31),
+  // published margins of error (the reliability standard needs them for a race-specific county ratio to be shown at all)
+  cell('smoking_prevalence', 'Zz Ordinary Rate', 'all', 10, { moe: 0.5 }), cell('smoking_prevalence', 'Zz Ordinary Rate', 'white', 9, { moe: 1.2 }), cell('smoking_prevalence', 'Zz Ordinary Rate', 'black', 31, { moe: 3 }),
   // zero reference: the Nebraska-average and White cells are 0, Black is 6
   cell('zz_zero_ref_rate', 'Zz Zero Reference Rate', 'all', 0), cell('zz_zero_ref_rate', 'Zz Zero Reference Rate', 'white', 0), cell('zz_zero_ref_rate', 'Zz Zero Reference Rate', 'black', 6),
   // suppressed Black cell that still carries a raw value in the data

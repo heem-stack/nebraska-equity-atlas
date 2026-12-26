@@ -31,10 +31,11 @@ const BAR_GAP = 8;       // gap between bars
 
 /** Sequential blue: low parity → dark, high parity → light */
 function barColor(score: number): string {
-  if (score < 40) return '#d54309'; // high disparity → red-orange
-  if (score < 60) return '#ffbe2e'; // moderate → gold
-  if (score < 80) return '#73b3e7'; // slight → light blue
-  return '#1a4480';                 // near parity → navy
+  // cut points are the site's rate-ratio bands as parity (100 / RR): RR 2.0 = 50, RR 1.5 = 67, RR 1.1 = 91 (lib/rei-tier.ts)
+  if (score < 50) return '#d54309'; // RR above 2.0 → severe
+  if (score < 67) return '#ffbe2e'; // RR 1.5-2.0 → large
+  if (score < 91) return '#73b3e7'; // RR 1.1-1.5 → moderate
+  return '#1a4480';                 // within RR 1.1 → near parity
 }
 
 // Verified against each indicator's own `indicator`/`indicator_label` field in
@@ -108,7 +109,7 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
 
         {/* Y-axis label */}
         <text x={W / 2} y={16} textAnchor="middle" fontSize={11} fill="#71767a">
-          Parity Score (0 = maximum disparity · 100 = full parity) — worst race shown
+          Parity vs White (0 = no outcome · 100 = at parity or better) — worst group shown
         </text>
 
         {/* Grid lines */}
@@ -200,7 +201,7 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
         >
           <div style={{ fontWeight: 700, marginBottom: 4 }}>{humanLabel(tooltip.item.label) || cleanIndicatorId(tooltip.item.indicator_id)}</div>
           <div style={{ color: '#005ea2', marginBottom: 4 }}>Domain: {tooltip.item.domain}</div>
-          <div style={{ marginBottom: 4 }}>Ref (NE State Avg): {tooltip.item.refValue?.toFixed(2)}</div>
+          <div style={{ marginBottom: 4 }}>White (reference): {tooltip.item.refValue?.toFixed(2)}</div>
           <div style={{ borderTop: '1px solid #dfe1e2', paddingTop: 4, marginBottom: 4 }}>
             {NON_REF_RACES.map(race => {
               const rr = tooltip.item.raceRatios[race];
@@ -209,7 +210,7 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
               const isWorst = race === tooltip.item.worstRace;
               return (
                 <div key={race} style={{ fontWeight: isWorst ? 700 : 400, color: isWorst ? '#d54309' : undefined }}>
-                  {RACE_DISPLAY_NAMES[race]}: RR {rr.toFixed(3)} (score {ps?.toFixed(0) ?? '—'}){isWorst ? ' ← worst' : ''}
+                  {RACE_DISPLAY_NAMES[race]}: RR {rr.toFixed(3)} vs White (score {ps?.toFixed(0) ?? '—'}){isWorst ? ' ← worst' : ''}
                 </div>
               );
             })}
@@ -221,10 +222,10 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
       {/* Legend */}
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '0.5rem', fontSize: 11, color: '#3d4551' }}>
         {[
-          { color: '#d54309', label: '< 40 — High disparity' },
-          { color: '#ffbe2e', label: '40–60 — Moderate' },
-          { color: '#73b3e7', label: '60–80 — Slight' },
-          { color: '#1a4480', label: '≥ 80 — Near parity' },
+          { color: '#d54309', label: '< 50 — Severe (RR above 2.0)' },
+          { color: '#ffbe2e', label: '50–66 — Large (RR 1.5–2.0)' },
+          { color: '#73b3e7', label: '67–90 — Moderate (RR 1.1–1.5)' },
+          { color: '#1a4480', label: '≥ 91 — Near parity (RR within 1.1)' },
         ].map(({ color, label }) => (
           <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             <span style={{ display: 'inline-block', width: 12, height: 12, borderRadius: 2, background: color }} />
@@ -242,10 +243,10 @@ export default function EquityIndexBarChart({ indicators, maxItems = 20, height 
               <tr>
                 <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>Indicator</th>
                 <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>Domain</th>
-                <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>NE Avg</th>
+                <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>White</th>
                 {NON_REF_RACES.map(r => (
                   <th key={r} style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>
-                    {RACE_DISPLAY_NAMES[r]} RR
+                    {RACE_DISPLAY_NAMES[r]} RR (&gt;1 worse)
                   </th>
                 ))}
                 <th style={{ textAlign: 'left', padding: '2px 6px', borderBottom: '1px solid #dfe1e2' }}>Worst Race</th>

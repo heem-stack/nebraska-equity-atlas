@@ -61,14 +61,17 @@ const GEO_DATA = geoDataJson as unknown as GeoEntry[];
 const DOMAINS_META = domainsMetaJson as unknown as DomainMeta[];
 const STATEWIDE_SUPPLEMENT = statewideSupplementJson as unknown as StatewideSupplements;
 
+// counties and cities/places travel with the page (the state is added by the client); the 1,300 ZIP code areas and census tracts are loaded
+// from geo_crosswalk.json by the client's search box on first use, which keeps the page about 150 KB lighter
+const LEVEL_ORDER: Record<string, number> = { county: 0, place: 1 };
+
 function buildGeoOptions(): GeoEntry[] {
-  return GEO_DATA.filter(
-    (g) => g.geography_type === 'county' || g.geography_type === 'place'
-  ).sort((a, b) => {
-    if (a.geography_type !== b.geography_type)
-      return a.geography_type === 'county' ? -1 : 1;
-    return a.name.localeCompare(b.name);
-  });
+  return GEO_DATA.filter((g) => g.geography_type in LEVEL_ORDER)
+    .map((g) => ({ geography_id: g.geography_id, geography_type: g.geography_type, name: g.geography_type === 'zcta' ? `ZIP ${g.geography_id.slice(-5)}` : g.name, parent_county: g.parent_county, parent_cbsa: g.parent_cbsa }))
+    .sort((a, b) => {
+      if (a.geography_type !== b.geography_type) return LEVEL_ORDER[a.geography_type] - LEVEL_ORDER[b.geography_type];
+      return a.name.localeCompare(b.name);
+    });
 }
 
 export default function CNAPage() {

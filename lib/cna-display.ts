@@ -21,8 +21,8 @@ const PERCENT_UNITS = new Set(['percent', 'percent_0_100', 'pct']);
 const DOLLAR_UNITS = new Set(['usd', 'dollars', 'dollar']);
 
 /** An HP2030 / benchmark target with its unit ("7.5%", "$229,300", "73.8 per 100k", "83.7 years"). */
-export function formatHp2030Target(value: number, unit?: string | null): string {
-  if (!Number.isFinite(value)) return 'n/a';
+export function formatHp2030Target(value: number | null | undefined, unit?: string | null): string {
+  if (value == null || !Number.isFinite(value)) return 'n/a';
   const plain = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
   if (unit && PERCENT_UNITS.has(unit)) return `${plain(value)}%`;
   if (unit && DOLLAR_UNITS.has(unit)) return `$${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;

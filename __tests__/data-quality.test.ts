@@ -109,7 +109,10 @@ describe('registry units vs the app\'s name-based unit guesser (lib/results-form
     fs.mkdirSync(path.join(DQ, 'reports'), { recursive: true });
     fs.writeFileSync(path.join(DQ, 'reports', 'unit-disagreements.json'), JSON.stringify({ count: rows.length, rows }, null, 1));
     for (const r of rows) expect(UNITS).toContain(r.registry);
-    expect(rows.length).toBeLessThan(2000);
+    // Diagnostic bound, scaled to the registry (it was a flat 2000 when the registry held 1,457 id/measure pairs; it now holds thousands of
+    // provider-declared units the name guesser never sees). The registry unit always wins, so a disagreement is not a data fault.
+    const totalPairs = Object.values(registryDoc.indicators).reduce((n, m) => n + 1 + Object.keys(m.measures ?? {}).length, 0);
+    expect(rows.length).toBeLessThan(0.7 * totalPairs);
   });
 });
 
@@ -142,7 +145,7 @@ describe('results file index', () => {
     const idx = readJson(path.join(DATA, 'results_file_geo_index.json')) as { files: Record<string, unknown> };
     const missing = [...urls].filter((u) => !(u in idx.files));
     expect(missing).toEqual([]);
-    expect(urls.size).toBeGreaterThan(80);
+    expect(urls.size).toBeGreaterThan(60); // a parse-failure floor, not a count to maintain: retiring empty legacy files (2026-12-25: 78 left) lowers it
   });
 });
 
@@ -151,7 +154,7 @@ describe('fix log', () => {
   test('every rule has id, class, reason and evidence; ids unique', () => {
     const ids = new Set<string>();
     for (const r of fixes) {
-      expect(r.id).toMatch(/^F\d+$/);
+      expect(r.id).toMatch(/^F(\d+|-[A-Z]+\d*-\d+)$/); // F123, or a session-scoped id such as F-S11-1 / F-RC-1
       expect(ids.has(r.id)).toBe(false);
       ids.add(r.id);
       expect(r.reason.length).toBeGreaterThan(10);

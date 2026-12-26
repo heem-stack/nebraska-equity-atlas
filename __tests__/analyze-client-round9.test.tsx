@@ -45,6 +45,8 @@ function installFetch() {
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
     const u = decodeURIComponent(url);
     fetched.push(u);
+    const gs = geoShardBody(u);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county|place)\/([^/]+)\.json/.exec(u);
     if (m) return { ok: true, status: 200, json: async () => readJson(`geo_shards/${m[1]}/${m[2]}.json`) };
     if (/geo_crosswalk\.json/.test(u)) return { ok: true, status: 200, json: async () => crosswalk };
@@ -230,7 +232,14 @@ async function pickPlace(q: string, name: string) {
   await flush();
   await flush();
 }
-const placeShardFetches = () => fetched.filter((u) => /geo_shards\/place\//.test(u));
+const placeShardFetches = () => fetched.filter((u) => /geo_shards\/place\//.test(u)).sort();
+// A place's shard is its core file plus the overflow parts the level's manifest (geo_shards/place-parts.json) names for it (Omaha: .economy, .health,
+// .education), so "loads only that shard" means exactly those files and nothing of any other place.
+const placeParts = (readJson('geo_shards/place-parts.json') as { parts?: Array<{ key: string; file?: string; ids?: string[] }> }).parts ?? [];
+const ownPlaceShards = (id: string) => [
+  `/data/geo_shards/place/${id}.json`,
+  ...placeParts.filter((p) => !p.ids || p.ids.includes(id)).map((p) => `/data/geo_shards/${(p.file ?? `place/{id}.${p.key}.json`).replace(/^\/+/, '').replace(/\{id\}/g, id)}`),
+].sort();
 
 describe('R9 F4 the geography search offers every place that has a shard', () => {
   it('the select keeps its short list (Nebraska, 93 counties, 10 cities); 622 plain options are never rendered', async () => {
@@ -251,11 +260,12 @@ describe('R9 F4 the geography search offers every place that has a shard', () =>
     expect(fetched.filter((u) => /geo_crosswalk/.test(u))).toHaveLength(1);
   });
 
-  it('typing "arch" lists Archer and Archer CDP in the proper casing, at most 8 options', async () => {
+  it('typing "arch" lists Archer in the proper casing (its empty twin "Archer CDP" was merged into it), at most 8 options', async () => {
     await mount();
     await typePlace('arch');
     const names = options().map((o) => o.textContent);
-    expect(names).toEqual(expect.arrayContaining(['Archer, NE', 'Archer CDP, NE']));
+    expect(names).toEqual(expect.arrayContaining(['Archer, NE']));
+    expect(names).not.toContain('Archer CDP, NE');
     expect(names.length).toBeLessThanOrEqual(8);
     expect(placeInput().getAttribute('role')).toBe('combobox');
     expect(placeInput().getAttribute('aria-expanded')).toBe('true');
@@ -291,50 +301,51 @@ describe('R9 F4 the geography search offers every place that has a shard', () =>
 
   it('Archer CDP: selecting it loads only that shard; every figure is "not published", none is a Nebraska number', async () => {
     await mount();
-    await pickPlace('archer cdp', 'Archer CDP, NE');
-    expect(banner('az-banner-geo').value).toBe('city_archer_cdp');
-    expect(banner('az-banner-geo').selectedOptions[0].textContent).toBe('Archer CDP, NE');
-    expect(placeShardFetches()).toEqual(['/data/geo_shards/place/city_archer_cdp.json']);
+    await pickPlace('archer', 'Archer, NE');
+    expect(banner('az-banner-geo').value).toBe('city_archer');
+    expect(banner('az-banner-geo').selectedOptions[0].textContent).toBe('Archer, NE');
+    expect(placeShardFetches()).toEqual(ownPlaceShards('city_archer'));
     const cfw = await run('CFW-1');
     const t = spaced(cfw);
-    expect(t).toMatch(/Not published for Archer CDP, NE/i);
+    expect(t).toMatch(/Not published for Archer, NE/i);
     expect(t).not.toMatch(/Poverty Rate — Black\s*\d/);
     expect(t).not.toMatch(/Uninsured Rate — Black\s*\d/);
-    expect(counts(cfw)).toMatchObject({ local: 0, place: 'Archer CDP, NE' });
+    expect(counts(cfw)).toMatchObject({ local: 0, place: 'Archer, NE' });
     expect(counts(cfw)!.missing).toBeGreaterThanOrEqual(2);
     const dm5 = spaced(await run('DM-5'));
-    expect(dm5).toContain("Archer CDP's Black population");
-    expect(dm5).toMatch(/not published for Black in Archer CDP/);
+    expect(dm5).toContain("Archer's Black population"); // the place is now named Archer (its CDP class is in the noun: "of the CDP")
+    expect(dm5).toMatch(/not published for Black in Archer/);
     expect(dm5).not.toMatch(/Nebraska's Black population/);
     expect(findRawIdText(t + dm5)).toEqual([]);
   });
 
   it('Archer CDP GW-2: no row is published, so each county / city series is "not published for Archer CDP" and the card still names the place', async () => {
     await mount();
-    await pickPlace('archer cdp', 'Archer CDP, NE');
+    await pickPlace('archer', 'Archer, NE');
     const out = await run('GW-2');
     const c = counts(out)!;
-    expect(c).toMatchObject({ local: 0, place: 'Archer CDP, NE' });
+    expect(c).toMatchObject({ local: 0, place: 'Archer, NE' });
     expect(c.missing).toBeGreaterThanOrEqual(5);
     const t = spaced(out);
-    expect(t).toMatch(/No Black value is published for Archer CDP, NE in this domain/);
-    expect(t).toMatch(/Not published for Archer CDP, NE: [^.]*Poverty Rate \(%\)/);
+    expect(t).toMatch(/No Black value is published for Archer, NE in this domain/);
+    expect(t).toMatch(/Not published for Archer, NE: [^.]*Poverty Rate \(%\)/);
     expect(t).not.toMatch(/published for Nebraska statewide in this domain/);
     expect(findRawIdText(t)).toEqual([]);
   });
 
   it('after a place is picked the status line does not claim "No place matches" for the picked name', async () => {
     await mount();
-    await pickPlace('archer cdp', 'Archer CDP, NE');
+    await pickPlace('archer', 'Archer, NE');
     expect(container.querySelector('.az-place-status')!.textContent).not.toMatch(/No place matches/);
-    expect(placeInput().value).toBe('Archer CDP, NE');
+    expect(placeInput().value).toBe('Archer, NE');
   });
 
   it('Omaha: picking it in the search is the same selection as the select\'s Omaha', async () => {
     await mount();
     await pickPlace('omaha', 'Omaha, NE');
     expect(banner('az-banner-geo').value).toBe('City:Omaha');
-    expect(placeShardFetches()).toEqual(['/data/geo_shards/place/city_omaha.json']);
+    expect(placeShardFetches()).toEqual(ownPlaceShards('city_omaha'));
+    expect(placeShardFetches().length).toBeGreaterThan(1); // Omaha has overflow parts: the core alone is not its data
     const t = spaced(await run('CFW-1'));
     expect(t).toContain('Geography: Omaha, NE (local estimates)');
   });
@@ -343,7 +354,7 @@ describe('R9 F4 the geography search offers every place that has a shard', () =>
     await mount();
     await pickPlace('mccook', 'McCook, NE');
     expect(banner('az-banner-geo').value).toBe('city_mccook');
-    expect(placeShardFetches()).toEqual(['/data/geo_shards/place/city_mccook.json']);
+    expect(placeShardFetches()).toEqual(ownPlaceShards('city_mccook'));
     const out = await run('GW-2');
     const c = counts(out)!;
     expect(c.place).toBe('McCook, NE');
@@ -367,8 +378,13 @@ describe('R9 F4 the geography search offers every place that has a shard', () =>
 // ---------------------------------------------------------------------------------------------------------------------------------
 import { buildLocalPopulation } from '@/lib/analyze-geo-shard';
 import type { GeoShard } from '@/lib/geo-shard';
+import { geoShardBody, mergedShard, stubEmptyPlace } from './helpers/geo-shard-serve';
+
+// Archer used to be two places: the real one and an empty twin ("Archer CDP", every cell suppressed). The twin was merged into Archer, which now has its own data, so the
+// "place with no published value" scenario these tests prove (a card says "Not published for <group> in <place>" and never stands a Nebraska figure in) is served as a fixture.
+stubEmptyPlace('city_archer', 'City:Archer', 'Archer');
 const sharePct = (level: string, key: string, race: string) => {
-  const p = buildLocalPopulation(readJson(`geo_shards/${level}/${key}.json`) as GeoShard)!;
+  const p = buildLocalPopulation(mergedShard<GeoShard>(level, key))!;
   return (p.byRace[race] / p.total) * 100;
 };
 
@@ -464,7 +480,7 @@ describe('R9 GW-4 shows no typed cost, wage or overhead benchmark', () => {
 });
 
 describe('R9 every card at a searched place prints no raw indicator id', () => {
-  for (const [q, name] of [['archer cdp', 'Archer CDP, NE'], ['mccook', 'McCook, NE']] as const) {
+  for (const [q, name] of [['archer', 'Archer, NE'], ['mccook', 'McCook, NE']] as const) {
     it(`${name}: all cards`, async () => {
       await mount();
       await pickPlace(q, name);

@@ -19,6 +19,7 @@ jest.mock('@/lib/api', () => ({ fetchAvailableYears: async () => [2024, 2023] })
 import AnalyzeClient from '@/components/analyze-client';
 import { buildLocalRows } from '@/lib/analyze-geo-shard';
 import type { GeoShard } from '@/lib/geo-shard';
+import { geoShardBody, mergedShard } from './helpers/geo-shard-serve';
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -29,7 +30,7 @@ const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), '
 const readSrc = (f: string) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const data = readJson('canonical_extended_allrace.json');
 const toolData = readJson('analyze_tools_data.json');
-const shardBody = (level: string, id: string) => readJson(`geo_shards/${level}/${id}.json`);
+const shardBody = (level: string, id: string) => mergedShard(level, id);
 
 // the DM-2 sweep mounts the tool once per focus group; on a loaded machine (full jest run on 8 workers) it ran past the default 5 s and the timeout cascaded into the later tests
 jest.setTimeout(30000);
@@ -38,6 +39,8 @@ const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0))
 
 function installFetch() {
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
+    const gs = geoShardBody(url);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county)\/(\d+)\.json/.exec(url);
     return { ok: true, status: 200, json: async () => (m ? shardBody(m[1], m[2]) : /rei_scores/.test(url) ? readJson('rei_scores.json') : {}) };
   });
@@ -148,8 +151,10 @@ describe('R4-3 one poverty / uninsured series, one vintage', () => {
     await mount();
     await run('FC-5');
     const t = spaced('FC-5');
-    expect(t).toContain(`${neVal('acs5_2024.poverty_rate', /black/i)}% vs 7.5% target`);
-    expect(t).toContain(`${neVal('acs5_2024.uninsured', /black/i)}% vs 7.7% target`);
+    // the targets are read from hp2030_benchmarks.json (they were typed here as 7.5 and 7.7; the objectives are 8.0 and 7.6)
+    const bm = readJson('hp2030_benchmarks.json');
+    expect(t).toContain(`${neVal('acs5_2024.poverty_rate', /black/i)}% vs ${bm['economics.acs_ne_poverty_rate_black_vs_white_2023'].target}% target`);
+    expect(t).toContain(`${neVal('acs5_2024.uninsured', /black/i)}% vs ${bm['health.acs_ne_uninsured_black_vs_white_nh_2023'].target}% target`);
     expect(t).not.toContain('24.1%');
     expect(t).not.toContain('13.2%');
   });
@@ -299,17 +304,17 @@ describe('R4-2 a chart never outlives the result it belongs to', () => {
 describe('R4-5 UP-4 source line and invalid ZIP', () => {
   const setZip = async (v: string) => { const el = card('UP-4').querySelector('input[type="text"]') as HTMLInputElement; await act(async () => { setInput(el, v); }); };
 
-  it('ZIP 69101 (Douglas block hidden): the source line does not cite ALICE', async () => {
+  it('ZIP 69101 (Douglas block hidden): the source line does not cite the Douglas ALICE benchmark', async () => {
     await mount(); await setZip('69101');
     await run('UP-4');
-    expect(spaced('UP-4')).not.toMatch(/ALICE/);
     expect(spaced('UP-4')).not.toMatch(/Douglas Co\./);
   });
 
-  it('ZIP 68104 (Omaha area): the source line still cites the ALICE Douglas benchmark', async () => {
+  it('ZIP 68104 (Omaha area): the ALICE figure is the Nebraska statewide Black value and the source line says so, not a Douglas benchmark', async () => {
     await mount(); await setZip('68104');
     await run('UP-4');
-    expect(spaced('UP-4')).toMatch(/ALICE 2024 \(Douglas Co\., NE\)/);
+    expect(spaced('UP-4')).toMatch(/ALICE 2024 \(NE statewide\)/);
+    expect(spaced('UP-4')).not.toMatch(/Douglas Co\./);
   });
 
   it('an invalid ZIP shows only the prompt: no "No data" panel, no statewide rows, no Omaha-area note', async () => {

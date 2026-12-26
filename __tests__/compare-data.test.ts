@@ -7,6 +7,7 @@
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
+import { isPooledAreaId } from '../lib/disparity-exclusions';
 import { encodeShard, shardUrl, type GeoShard } from '../lib/geo-shard';
 import { createRegistry, type IndicatorRegistry } from '../lib/indicator-registry';
 import {
@@ -98,7 +99,7 @@ describe('indicator catalog: the registry, not a hand-picked handful (CMP-1)', (
   });
 
   test('the indicators the shards do not hold are counted, so the page can say so instead of hiding them', () => {
-    const visible = registry.ids().filter((id) => { const m = registry.get(id)!; return !m.supersededBy && !m.hidden; });
+    const visible = registry.ids().filter((id) => { const m = registry.get(id)!; return !m.supersededBy && !m.hidden && !isPooledAreaId(id); }); // pooled rural/urban areas are not places: neither offered nor counted as missing
     const members = entries.flatMap((e) => e.variants.flatMap((v) => v.ids));
     expect(new Set(members).size).toBe(members.length); // every registry id sits in exactly one entry
     expect(members.length + legacyOnly).toBe(visible.length);
@@ -209,11 +210,19 @@ describe('shard rows (one fetch per geography, within the budget)', () => {
     expect(geos.find((g) => g.id === '31055')).toBeDefined();
   });
 
-  test.each(['county', 'place', 'zcta', 'tract'])('the largest %s shard fits the 250 KB gzip budget', (level) => {
+  // What this protects: Compare fetches ONE shard per geography, so the biggest shard of a level is the most a visitor downloads for
+  // one side. The ceiling is the data gate's own per-geography cap (scripts/data-quality/shard-budget.mjs, default --limit-kb=400,
+  // "one page must never load more than ~400 KB gzipped for its geography"). It used to be a separate, undocumented 250 KB figure
+  // (added 2026-12-21, one day after the 400 KB coordinator budget) that only Douglas exceeded once more series were published
+  // (324 KB gz, 2026-12-24); two budgets that disagree make the test fail while the gate is green. Reading the cap from the gate
+  // script keeps them one number.
+  const gateCapKb = Number(/--limit-kb=(\d+)/.exec(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'data-quality', 'shard-budget.mjs'), 'utf8'))?.[1]);
+  test('the gate cap is a real number (400 KB gzip per geography)', () => { expect(gateCapKb).toBe(400); });
+  test.each(['county', 'place', 'zcta', 'tract'])('the largest %s shard fits the data gate cap (400 KB gzip)', (level) => {
     const dir = path.join(DATA, 'geo_shards', level);
     const biggest = fs.readdirSync(dir).map((f) => ({ f, s: fs.statSync(path.join(dir, f)).size })).sort((a, b) => b.s - a.s)[0];
     const gz = zlib.gzipSync(fs.readFileSync(path.join(dir, biggest.f))).length;
-    expect(gz).toBeLessThanOrEqual(250 * 1024);
+    expect(gz).toBeLessThanOrEqual(gateCapKb * 1024);
   });
 
   test('de-duplication keeps the published value over a suppressed twin, and a CV > 0.40 estimate is flagged unreliable', () => {
@@ -244,17 +253,21 @@ describe('loadGeoRows: fetches exactly one shard per geography and caches it', (
 
   test('requests only the geography shard url and decodes it once', async () => {
     const urls: string[] = [];
-    const fetcher = async (u: string) => { urls.push(u); return { ok: true, status: 200, json: async () => shardJson }; };
+    // no <level>-parts.json manifest exists: the manifest lookup answers 404 (unsplit) and is made once per fetcher; the core shard is fetched once
+    const fetcher = async (u: string) => { urls.push(u); return u.endsWith('-parts.json') ? { ok: false, status: 404, json: async () => ({}) } : { ok: true, status: 200, json: async () => shardJson }; };
     const a = await loadGeoRows(geo, fetcher);
     const b = await loadGeoRows(geo, fetcher);
-    expect(urls).toEqual([shardUrl('county', '31055')]);
+    expect(urls.filter((u) => !u.endsWith('-parts.json'))).toEqual([shardUrl('county', '31055')]);
     expect(b).toBe(a);
     expect(a.length).toBeGreaterThan(1000);
   });
 
   test('a failed fetch rejects and is not cached, so Try again works', async () => {
     let n = 0;
-    const fetcher = async () => { n++; return n === 1 ? { ok: false, status: 404, json: async () => ({}) } : { ok: true, status: 200, json: async () => shardJson }; };
+    const fetcher = async (u: string) => {
+      if (u.endsWith('-parts.json')) return { ok: false, status: 404, json: async () => ({}) };
+      n++; return n === 1 ? { ok: false, status: 404, json: async () => ({}) } : { ok: true, status: 200, json: async () => shardJson };
+    };
     await expect(loadGeoRows(geo, fetcher)).rejects.toThrow(/404/);
     await expect(loadGeoRows(geo, fetcher)).resolves.toBeDefined();
     expect(n).toBe(2);

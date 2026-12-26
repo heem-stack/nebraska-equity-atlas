@@ -18,7 +18,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'rei',
     term: 'REI',
     definition:
-      "Racial Equity Index — the Atlas's composite 0–100 score summarizing how closely a racial/ethnic group's outcomes align with the reference population (NE State Average, or White/non-Hispanic by convention) across a domain's indicators. 100 means perfect parity; lower scores mean greater disparity. This is the REI-NE score shown on the Results page (precomputed per geography). The Analyze section's \"Nebraska Racial Equity Index\" page shows a differently-computed \"Parity Score\" under a similar name — see that entry for how the two differ.",
+      "Racial Equity Index (REI-NE) — the Atlas's composite 0–100 parity score. For each indicator a group's value is compared with White's in the same place and year, applying the indicator's direction, and scored 100 × the smaller of (value ÷ White value, or White value ÷ value when lower is better) and 1: 100 means at parity with or better than White, 50 means twice as bad. Indicator scores average into domain scores, and domain scores into the REI. A place without enough reliable race-by-race data is Not rated. This is the REI-NE score shown on the Results page; the Analyze page scores use the same parity rule for each component.",
     related: ['index-of-disparity', 'black-white-gap', 'analyze-parity-score'],
   },
   {
@@ -39,7 +39,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'par',
     term: 'PAR% (Population Attributable Risk)',
     definition:
-      "An estimate of how much of a negative outcome's STATEWIDE burden could theoretically be reduced if a disadvantaged group's rate matched the reference population's rate. Calculated with Levin's formula: p(RR − 1) / [1 + p(RR − 1)] × 100, where p is the group's share of the total population and RR is the (direction-adjusted) Rate Ratio — unlike RR, it depends on how large the group actually is, not just how disparate its rate is. PAR% is only meaningful when the Rate Ratio is greater than 1 (the focal group's rate exceeds the reference rate); it is mathematically bounded at 100%; it is shown only where a real population-share figure exists for that race at that geography level (state, and county/ZCTA via total population by race) — omitted elsewhere rather than estimated.",
+      "An estimate of how much of a negative outcome's STATEWIDE burden could theoretically be reduced if a group's rate matched the rate of everyone else. Levin's formula: p(RR − 1) / [1 + p(RR − 1)] × 100, where p is the group's share of the population and RR is the group's rate divided by the rate of everyone OUTSIDE the group (the Atlas derives that from the group rate, the all-population rate and p). Unlike RR it depends on how large the group is, not just how disparate its rate is. It is defined only for rate indicators (percentages, shares, rates per population) where the group is worse off; a good-outcome percentage is restated as its opposite (for example, non-graduation). It is not shown for medians, dollar amounts, counts, indexes or indicators with no better or worse direction, or where no population share is on file for that race at that geography level.",
     related: ['rr', 'rate-diff', 'par-chart'],
   },
   {
@@ -67,7 +67,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'analyze-parity-score',
     term: 'Parity Score (Equity Index page)',
     definition:
-      "The score shown on the Analyze section's \"Nebraska Racial Equity Index\" page — not the same number or formula as the REI shown on the Results page, despite the similar name. It's computed directly from each indicator's Rate Ratio: 100 ÷ RR when RR is 1 or more, or RR × 100 when RR is below 1, averaged across indicators for the domain and composite scores. 100 means full parity; lower means greater disparity. Because the formula differs from the Results page's REI-NE pipeline, the two scores for the same race group and domain won't generally match — treat them as two different equity measures, not two readings of the same one.",
+      "The score shown on the Analyze section's \"Nebraska Racial Equity Index\" page. It is the same REI-NE score the Results page shows, read from the same file (rei_scores.json): each group's value compared with White's on every indicator in the same place and year, direction applied, scored 100 × the smaller of the ratio and 1, then averaged by domain and into the composite. 100 means at parity with or better than White; 50 means twice as bad. A place without enough reliable race-by-race data is Not rated and has no score.",
     related: ['rei', 'rr'],
   },
   {
@@ -81,14 +81,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     key: 'ln-rr',
     term: 'ln(RR)',
     definition:
-      'The natural log of the Rate Ratio, used to build a symmetric confidence interval around it. In the main Results table, the Atlas estimates the 95% confidence interval as ln(RR) ± 1.96 × SE, with SE approximated at 0.30 — a conservative assumption for ACS 5-year sub-county estimates, since exact sample sizes are not available there. This interval is an approximation, not an exact calculation. The "Race/Ethnicity Disparity Breakdown" panel you get by clicking a row uses a more precise, data-driven SE instead, calculated from real sample sizes when they are available for that indicator and race group — so its 95% CI can differ from the main table\'s. When sample sizes aren\'t available, that panel shows "95% CI unavailable" rather than falling back to the 0.30 approximation.',
+      "The natural log of the Rate Ratio, used to build a symmetric 95% confidence interval around it: ln(RR) ± 1.96 × SE. The SE comes from the published 90% margins of error of the two figures (SE = margin of error ÷ 1.645, then the delta method: SE of ln(RR) = square root of (SE of the group ÷ its rate)² + (SE of the average ÷ its rate)²). Where a margin of error is not published for a figure, the Atlas shows no interval and no significance star for that comparison ('not tested') instead of assuming a standard error. The group and the state average are treated as independent, so the interval is somewhat wide for a group that is a large share of the state.",
     related: ['rr', 'bh-fdr'],
   },
   {
     key: 'bh-fdr',
     term: 'BH-FDR',
     definition:
-      "Benjamini-Hochberg False Discovery Rate correction — a statistical adjustment applied when testing many racial/ethnic group comparisons at once, to control how many of the differences flagged as 'statistically significant' are false positives. The Atlas applies the BH step-up procedure at a false discovery rate of q = 0.05: a disparity marked BH-FDR significant has survived this correction, making it a more conservative signal than an uncorrected p-value.",
+      "Benjamini-Hochberg False Discovery Rate correction — a statistical adjustment applied when testing many racial/ethnic group comparisons at once, to control how many of the differences flagged as 'statistically significant' are false positives. The Atlas applies the BH step-up procedure at a false discovery rate of q = 0.05 across the comparisons that could be tested on the list you are looking at (a comparison needs published margins of error to be tested). A disparity marked significant has survived this correction, making it a more conservative signal than an uncorrected p-value.",
     related: ['ln-rr'],
   },
   {

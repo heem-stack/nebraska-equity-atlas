@@ -21,14 +21,15 @@ const DATA = path.join(process.cwd(), 'public/data');
 const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const data = readJson('canonical_extended_allrace.json');
 const toolData = readJson('analyze_tools_data.json');
-const shardBody = (level: string, id: string) => readJson(`geo_shards/${level}/${id}.json`);
 
 const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 
 function installFetch() {
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
-    const m = /geo_shards\/(state|county)\/(\d+)\.json/.exec(url);
-    return { ok: true, status: 200, json: async () => (m ? shardBody(m[1], m[2]) : /rei_scores/.test(url) ? readJson('rei_scores.json') : {}) };
+    // a shard core, its overflow parts (county/31055.economy.json) and the level's parts manifest (county-parts.json), as the site serves them
+    const m = /geo_shards\/((?:state|county)\/[\w.]+\.json|(?:state|county)-parts\.json)/.exec(url);
+    const onDisk = m && fs.existsSync(path.join(DATA, 'geo_shards', m[1]));
+    return { ok: true, status: 200, json: async () => (onDisk ? readJson(`geo_shards/${m![1]}`) : /rei_scores/.test(url) ? readJson('rei_scores.json') : {}) };
   });
 }
 
@@ -223,7 +224,10 @@ describe('D-09 formatting', () => {
   it('the HP2030 benchmark has thousands separators', async () => {
     await mount();
     const text = await run('EC-1');
-    expect(text).toContain('↑ $77,418 by 2030'); // was "↑ 77418 by 2030", then "↑ 77,418" without a unit (re-test B-05)
+    // was "↑ 77418 by 2030", then "↑ 77,418" without a unit (re-test B-05); the target is now a parity benchmark (White non-Hispanic median, $78,072), which has no year
+    const mhi = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/hp2030_benchmarks.json'), 'utf8'))['economics.median_household_income_2023'].target as number;
+    expect(text).toContain(`White non-Hispanic Nebraska value (parity benchmark): $${mhi.toLocaleString('en-US')}`);
+    expect(text).not.toMatch(/by null/);
     expect(text).not.toMatch(/↑ \$?\d{5,}/);
   });
 });
@@ -257,10 +261,11 @@ describe('D-08 civic: voter registration and turnout come from the CPS shard, no
     expect(text).toMatch(/sample too small for Black in 2024/);
     expect(text).toMatch(/Voter Registration \(2024 presidential\) — White78\.5% \(±4\.0 pts/);
   });
-  it('CV-2 labels its roster counts as static reference values', async () => {
+  it('CV-2 prints no roster counts it cannot verify and says so', async () => {
     await mount('civic');
     const text = await run('CV-2');
-    expect(text).toMatch(/Static statewide reference values/);
+    expect(text).toMatch(/have not been verified against a published roster/);
+    expect(text).not.toMatch(/4 of 49|2 of 7|0 of 93|0 of 3 House/); // typed counts the atlas could not source (its legislation file lists Black legislators at 2%, not 8.2%)
   });
 });
 

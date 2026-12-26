@@ -20,7 +20,7 @@ export function needsStatementParagraphs(lines: readonly string[]): NeedsStateme
     for (const raw of line.split(/\r?\n/)) {
       const text = raw.trim();
       if (!text) { spacer(); continue; }
-      if (/^SECTION [A-Z] — /.test(text)) { spacer(); items.push({ kind: 'heading', text }); }
+      if (/^SECTION [A-Z][0-9]? — /.test(text)) { spacer(); items.push({ kind: 'heading', text }); }
       else if (/^NARRATIVE PART [A-Z] — /.test(text)) { spacer(); items.push({ kind: 'subheading', text }); }
       else if (text.startsWith('- ')) items.push({ kind: 'bullet', text: text.slice(2).trim() });
       else items.push({ kind: 'text', text });

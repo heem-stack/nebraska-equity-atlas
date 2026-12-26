@@ -1,0 +1,344 @@
+{
+ "knownGaps": [
+  "analyze|/analyze/* banner geography picker|place|612 of 622||",
+  "analyze|/analyze/* banner geography picker|tract|711 of 711||",
+  "analyze|/analyze/* banner geography picker|zcta|611 of 611||",
+  "analyze|/analyze/*|*|*|child_family_welfare|",
+  "analyze|/analyze/*|*|*|civic|",
+  "analyze|/analyze/*|*|*|criminal_justice|",
+  "analyze|/analyze/*|*|*|demographics|",
+  "analyze|/analyze/*|*|*|economics|",
+  "analyze|/analyze/*|*|*|education|",
+  "analyze|/analyze/*|*|*|environmental_health|",
+  "analyze|/analyze/*|*|*|health_insurance|",
+  "analyze|/analyze/*|*|*|health|",
+  "analyze|/analyze/*|*|*|housing|",
+  "analyze|/analyze/*|*|*|infrastructure|",
+  "analyze|/analyze/*|*|*|social_justice|",
+  "analyze|/analyze/*|*|*|social_services|",
+  "analyze|/analyze/*|*|*|workforce|",
+  "analyze|/analyze/trends|*|*||",
+  "race_labels|/results,/analyze/compare|*|*||",
+  "results|/results|*|*|civic|nea_broadband_access",
+  "results|/results|*|*|demographics|nea_demographics_enrollment_2025",
+  "results|/results|*|*|demographics|nea_demographics_school_mobility_2024",
+  "results|/results|*|*|economics|nea.poverty_rate",
+  "results|/results|*|*|health_insurance|uninsured_rate",
+  "results|/results|*|*|health|diabetes_prevalence",
+  "results|/results|*|*|housing|nea_housing_omaha_homeownership",
+  "results|/results|*|*|social_justice|nea_sj_alice_pct_below_threshold",
+  "results|/results|*|*|workforce|nea.unemployment_rate"
+ ],
+ "note": "recorded floor: the gate fails when a metric drops below (or, for lower-is-better, rises above) these values. Raise only via run.mjs --update-baseline after a full exhaustive run.",
+ "recordedAt": "2026-12-24T07:38:50.336Z",
+ "metrics": {
+  "sitemap.urls_resolving": {
+   "value": 333,
+   "of": 333,
+   "higherIsBetter": true
+  },
+  "sitemap.url_count": {
+   "value": 333,
+   "of": null,
+   "higherIsBetter": true
+  },
+  "seo_geo.pages": {
+   "value": 300,
+   "of": null,
+   "higherIsBetter": true
+  },
+  "seo_geo.counties_with_page": {
+   "value": 93,
+   "of": 93,
+   "higherIsBetter": true
+  },
+  "seo_geo.cells_shown": {
+   "value": 8345,
+   "of": 8572,
+   "higherIsBetter": true
+  },
+  "results.crosswalk_county_with_shard": {
+   "value": 93,
+   "of": 93,
+   "higherIsBetter": true
+  },
+  "results.crosswalk_place_with_shard": {
+   "value": 622,
+   "of": 622,
+   "higherIsBetter": true
+  },
+  "results.crosswalk_zcta_with_shard": {
+   "value": 611,
+   "of": 611,
+   "higherIsBetter": true
+  },
+  "results.crosswalk_tract_with_shard": {
+   "value": 711,
+   "of": 711,
+   "higherIsBetter": true
+  },
+  "reach.results_indicators": {
+   "value": 1142,
+   "of": 1174,
+   "higherIsBetter": true
+  },
+  "reach.compare_indicators": {
+   "value": 1142,
+   "of": 1142,
+   "higherIsBetter": true
+  },
+  "reach.downloads_indicators": {
+   "value": 1169,
+   "of": 1169,
+   "higherIsBetter": true
+  },
+  "reach.analyze_indicators": {
+   "value": 54,
+   "of": 1174,
+   "higherIsBetter": true
+  },
+  "reach.registry_visible": {
+   "value": 1169,
+   "of": null,
+   "higherIsBetter": true
+  },
+  "reach.registry_with_shard_rows": {
+   "value": 1142,
+   "of": 1174,
+   "higherIsBetter": true
+  },
+  "domain.economics.results": {
+   "value": 105,
+   "of": 108,
+   "higherIsBetter": true
+  },
+  "domain.workforce.results": {
+   "value": 48,
+   "of": 49,
+   "higherIsBetter": true
+  },
+  "domain.education.results": {
+   "value": 112,
+   "of": 117,
+   "higherIsBetter": true
+  },
+  "domain.infrastructure.results": {
+   "value": 27,
+   "of": 27,
+   "higherIsBetter": true
+  },
+  "domain.demographics.results": {
+   "value": 43,
+   "of": 46,
+   "higherIsBetter": true
+  },
+  "domain.housing.results": {
+   "value": 103,
+   "of": 105,
+   "higherIsBetter": true
+  },
+  "domain.social_services.results": {
+   "value": 12,
+   "of": 12,
+   "higherIsBetter": true
+  },
+  "domain.health.results": {
+   "value": 408,
+   "of": 414,
+   "higherIsBetter": true
+  },
+  "domain.health_insurance.results": {
+   "value": 13,
+   "of": 14,
+   "higherIsBetter": true
+  },
+  "domain.criminal_justice.results": {
+   "value": 144,
+   "of": 144,
+   "higherIsBetter": true
+  },
+  "domain.child_family_welfare.results": {
+   "value": 16,
+   "of": 25,
+   "higherIsBetter": true
+  },
+  "domain.civic.results": {
+   "value": 23,
+   "of": 24,
+   "higherIsBetter": true
+  },
+  "domain.environmental_health.results": {
+   "value": 5,
+   "of": 5,
+   "higherIsBetter": true
+  },
+  "domain.social_justice.results": {
+   "value": 83,
+   "of": 84,
+   "higherIsBetter": true
+  },
+  "analyze.domain_pages_with_tools": {
+   "value": 17,
+   "of": 17,
+   "higherIsBetter": true
+  },
+  "search.levels_with_geo_type": {
+   "value": 5,
+   "of": 5,
+   "higherIsBetter": true
+  },
+  "race.noncanonical_keys": {
+   "value": 1,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "downloads.catalog_files_existing": {
+   "value": 62,
+   "of": 62,
+   "higherIsBetter": true
+  },
+  "topic.vital-births.indicators_on_results": {
+   "value": 9,
+   "of": 9,
+   "higherIsBetter": true
+  },
+  "topic.vital-deaths.indicators_on_results": {
+   "value": 54,
+   "of": 57,
+   "higherIsBetter": true
+  },
+  "topic.cancer.indicators_on_results": {
+   "value": 26,
+   "of": 26,
+   "higherIsBetter": true
+  },
+  "topic.providers-ems.indicators_on_results": {
+   "value": 9,
+   "of": 9,
+   "higherIsBetter": true
+  },
+  "topic.disability-dd.indicators_on_results": {
+   "value": 29,
+   "of": 29,
+   "higherIsBetter": true
+  },
+  "topic.medicaid.indicators_on_results": {
+   "value": 3,
+   "of": 3,
+   "higherIsBetter": true
+  },
+  "topic.education.indicators_on_results": {
+   "value": 112,
+   "of": 117,
+   "higherIsBetter": true
+  },
+  "topic.demographics.indicators_on_results": {
+   "value": 43,
+   "of": 46,
+   "higherIsBetter": true
+  },
+  "topic.workforce-jobs.indicators_on_results": {
+   "value": 48,
+   "of": 49,
+   "higherIsBetter": true
+  },
+  "topic.econ-dev.indicators_on_results": {
+   "value": 17,
+   "of": 18,
+   "higherIsBetter": true
+  },
+  "topic.environment.indicators_on_results": {
+   "value": 5,
+   "of": 5,
+   "higherIsBetter": true
+  },
+  "analyze.banner_places_selectable": {
+   "value": 10,
+   "of": 622,
+   "higherIsBetter": true
+  },
+  "analyze.banner_counties_selectable": {
+   "value": 93,
+   "of": 93,
+   "higherIsBetter": true
+  },
+  "year.state.indicators_reaching_2010": {
+   "value": 210,
+   "of": 977,
+   "higherIsBetter": true
+  },
+  "year.state.missing_year_cells": {
+   "value": 3,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.state.level_backfill_gaps": {
+   "value": 0,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.county.indicators_reaching_2010": {
+   "value": 113,
+   "of": 505,
+   "higherIsBetter": true
+  },
+  "year.county.missing_year_cells": {
+   "value": 403,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.county.level_backfill_gaps": {
+   "value": 0,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.place.indicators_reaching_2010": {
+   "value": 109,
+   "of": 343,
+   "higherIsBetter": true
+  },
+  "year.place.missing_year_cells": {
+   "value": 436,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.place.level_backfill_gaps": {
+   "value": 0,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.zcta.indicators_reaching_2010": {
+   "value": 8,
+   "of": 244,
+   "higherIsBetter": true
+  },
+  "year.zcta.missing_year_cells": {
+   "value": 1229,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.zcta.level_backfill_gaps": {
+   "value": 54,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.tract.indicators_reaching_2010": {
+   "value": 62,
+   "of": 186,
+   "higherIsBetter": true
+  },
+  "year.tract.missing_year_cells": {
+   "value": 54,
+   "of": null,
+   "higherIsBetter": false
+  },
+  "year.tract.level_backfill_gaps": {
+   "value": 0,
+   "of": null,
+   "higherIsBetter": false
+  }
+ },
+ "floorNotes": {
+  "downloads.catalog_files_existing": "63 -> 62 on 2026-12-25 with evidence: geo_indicators_health_nchs_mortality.json (legacy, 558 rows) was emptied to [] by fix F301 and no longer listed in the catalog; all 558 cells (indicator, county, race, year) are served by the county shards with identical values (checked against git HEAD of the file: 558 of 558 same, nulls included); 62 of 62 listed files exist."
+ }
+}

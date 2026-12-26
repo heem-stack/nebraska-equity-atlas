@@ -15,6 +15,7 @@ jest.mock('@/lib/api', () => ({ fetchAvailableYears: async () => [2024, 2023] })
 import AnalyzeClient from '@/components/analyze-client';
 import { resetGeoShardCache } from '@/lib/analyze-geo-shard';
 import { resetPlaceOptionsCache } from '@/lib/analyze-places';
+import { geoShardBody } from './helpers/geo-shard-serve';
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -41,6 +42,8 @@ async function mount(defaultDomain = 'all') {
   resetPlaceOptionsCache();
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
     const u = decodeURIComponent(url);
+    const gs = geoShardBody(u);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county|place)\/([^/]+)\.json/.exec(u);
     if (m) return { ok: true, status: 200, json: async () => readJson(`geo_shards/${m[1]}/${m[2]}.json`) };
     if (/geo_crosswalk\.json/.test(u)) return { ok: true, status: 200, json: async () => crosswalk };

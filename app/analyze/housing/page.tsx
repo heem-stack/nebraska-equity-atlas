@@ -5,9 +5,9 @@ import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
 
 
 export const metadata: Metadata = {
-  title: 'Nebraska Housing Equity Tools by Race — Segregation, Transit & Displacement Risk',
+  title: 'Nebraska Housing Equity Tools by Race — Segregation, Transit & Housing Costs',
   description:
-    'Free tools on racial housing equity in Nebraska: residential segregation and redlining, transit dependency, housing instability and environmental burden, displacement risk by ZIP code, and infrastructure investment gaps.',
+    'Free tools on racial housing equity in Nebraska: residential segregation and redlining, transit dependency, housing instability and environmental burden, ZIP-level housing costs and lending by ZIP code, and infrastructure investment gaps.',
   keywords: [
     'Nebraska housing disparities by race',
     'Nebraska homeownership rate by race',
@@ -17,7 +17,6 @@ export const metadata: Metadata = {
     'housing equity Nebraska',
     'Nebraska mortgage denial race',
     'housing disparity data Nebraska free',
-    'Nebraska displacement risk by race',
     'Nebraska housing data by county',
     'Nebraska housing data by city',
     'Nebraska housing data by ZIP code',
@@ -30,9 +29,9 @@ export const metadata: Metadata = {
     'housing equity Nebraska state county city ZIP',
   ],
   openGraph: {
-    title: 'Nebraska Housing Equity Tools by Race — Segregation, Transit & Displacement Risk',
+    title: 'Nebraska Housing Equity Tools by Race — Segregation, Transit & Housing Costs',
     description:
-      'Free tools: racial housing equity in Nebraska — segregation, transit dependency, housing instability, displacement risk, and infrastructure gaps by race group.',
+      'Free tools: racial housing equity in Nebraska — segregation, transit dependency, housing instability, ZIP housing context, and infrastructure gaps by race group.',
     type: 'website',
     url: 'https://neequityatlas.com/analyze/housing',
     siteName: 'Nebraska Equity Atlas',
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Nebraska Housing Disparities by Race',
-    description: 'Free housing equity tools for Nebraska: segregation, transit, displacement risk, and infrastructure gaps by race.',
+    description: 'Free housing equity tools for Nebraska: segregation, transit, ZIP housing context, and infrastructure gaps by race.',
   },
   alternates: {
     canonical: 'https://neequityatlas.com/analyze/housing',
@@ -57,7 +56,7 @@ const breadcrumbLd = breadcrumbJsonLd([
 const datasetLd = datasetJsonLd({
   name: 'Nebraska Housing Disparities by Race',
   description:
-    'Race-disaggregated housing indicators for Nebraska: homeownership rates, housing cost burden, eviction rates, mortgage denial rates, and displacement risk — sourced from ACS, HMDA, and HUD data.',
+    'Race-disaggregated housing indicators for Nebraska: homeownership rates, housing cost burden, eviction rates, and mortgage denial rates — sourced from ACS, HMDA, and HUD data.',
   url: 'https://neequityatlas.com/analyze/housing',
   keywords: [
     'Nebraska housing disparities',
@@ -78,7 +77,7 @@ export default function AnalyzeHousingPage() {
         <div className="page-header__inner">
           <h1>Housing Equity Analysis</h1>
           <p className="page-header__lead">
-            Explore racial equity gaps in residential segregation and redlining, transit dependency, housing instability and environmental burden, displacement risk by ZIP code, and infrastructure investment across Nebraska. Homeownership, cost-burden and mortgage-denial indicators are in the Economics and Geographic &amp; Spatial tool groups.
+            Explore racial equity gaps in residential segregation and redlining, transit dependency, housing instability and environmental burden, ZIP-level housing costs, lending and Black population concentration, and infrastructure investment across Nebraska. Homeownership, cost-burden and mortgage-denial indicators are in the Economics and Geographic &amp; Spatial tool groups.
           </p>
         </div>
       </header>

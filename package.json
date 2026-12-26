@@ -22,7 +22,9 @@
     "indexnow": "node scripts/indexnow-submit.mjs",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest"
+    "test": "jest",
+    "data:page-coverage": "node scripts/audits/page-coverage/run.mjs --check",
+    "data:page-coverage:sample": "node scripts/audits/page-coverage/run.mjs --per-level 8 --check"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "^1.29.0",

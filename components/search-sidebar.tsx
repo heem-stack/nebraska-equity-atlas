@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { resolveCityToGeographies, getCityCountyFips } from '@/lib/city-search';
 import { VALID_NE_ZCTAS } from '@/lib/valid-zctas';
 import { domainChips } from '@/lib/domain-chips';
+import { PEOPLE_OF_COLOR_COMPOSITE_LABEL, TWO_OR_MORE_RACES_LABEL } from '@/lib/race-label-constants';
 
 // S6: 9 race groups including NE State Average (raceth='00') and People of Color aggregate
 // 2026-12-17: added 'Other' (slug 'other') -- results-client.tsx's CANONICAL_RACE_ORDER has 10
@@ -24,8 +25,8 @@ const RACES: Array<{ label: string; slug: string }> = [
   { label: 'Asian', slug: 'asian' },
   { label: 'American Indian/Alaska Native', slug: 'aian' },
   { label: 'Native Hawaiian / Pacific Islander', slug: 'nhpi' },
-  { label: 'Two or More Races', slug: 'multiracial' },
-  { label: 'People of Color', slug: 'people_of_color' },
+  { label: TWO_OR_MORE_RACES_LABEL, slug: 'multiracial' },
+  { label: PEOPLE_OF_COLOR_COMPOSITE_LABEL, slug: 'people_of_color' },
   { label: 'Other', slug: 'other' },
 ];
 const ALL_RACE_SLUGS = RACES.map(r => r.slug);

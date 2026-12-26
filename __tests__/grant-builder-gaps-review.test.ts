@@ -52,7 +52,7 @@ describe('R2/R4/R5: buildShardGaps refuses what it cannot state honestly', () =>
       pct: meta({ label: 'Rate', unit: 'percent_0_100', kind: 'share', measureType: 'share' }),
     },
   } as unknown as IndicatorRegistry);
-  const r = (indicator_id: string, race_group: string, year: number, value: number, measure?: string) => ({ indicator_id, race_group, year, value, measure });
+  const r = (indicator_id: string, race_group: string, year: number, value: number, measure?: string) => ({ indicator_id, race_group, year, value, measure, moe: Math.max(Math.abs(value) * 0.02, 0.001) });
   const base = { registry, domainOf: (d: string) => d, scope: 'zip' as const, domains: ['economics'], primaryRaceKey: 'black', comparisonRaceKey: 'white' };
 
   test('R2: a measure with no label of its own is skipped, a measure with its own label is kept under that label', () => {
@@ -139,7 +139,7 @@ describe('R7b: the homeownership clause also works at county, city and statewide
   });
   test('uses the gap that is on screen, in its own target and reference words, with its citation', () => {
     const c = homeownershipClauseFromGaps([gap({}), own({})], 'Black/African American', 'Nebraska State Average', null);
-    expect(c?.startsWith('Black/African American homeownership trails Nebraska State Average homeownership by 31.0 percentage points. Source: U.S. Census Bureau, American Community Survey 5-Year Estimates. Vintage: ACS 2020–2024. Race basis:')).toBe(true);
+    expect(c?.startsWith('Black/African American homeownership trails Nebraska State Average homeownership by 31.0 percentage points. Geography: County. Source: U.S. Census Bureau, American Community Survey 5-Year Estimates. Vintage: ACS 2020–2024. Race basis:')).toBe(true);
   });
   test('a target at or above the reference is not called a gap; no homeownership gap in the list gives null', () => {
     expect(homeownershipClauseFromGaps([own({ black: 70, white: 69, rate_ratio: 1.01 })], 'A', 'B', null)).toMatch(/^A homeownership is not below B homeownership/);

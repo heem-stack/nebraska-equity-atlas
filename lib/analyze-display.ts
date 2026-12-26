@@ -159,7 +159,7 @@ export function formatByUnit(value: number | null | undefined, unit: string, dp 
 export function overlapNote(sharesPct: Array<number | null | undefined>): string | null {
   const total = sharesPct.reduce<number>((s, v) => s + (typeof v === 'number' && Number.isFinite(v) ? v : 0), 0);
   if (total <= 100.5) return null;
-  return 'Basis: these groups overlap (Hispanic origin is counted alongside race, and Multiracial and Other overlap the single-race groups), so the shares do not add to 100%. Do not add them together.';
+  return 'Basis: these groups overlap (Hispanic origin is counted alongside race, and Two or more races and Other overlap the single-race groups), so the shares do not add to 100%. Do not add them together.';
 }
 
 // ─── geography ──────────────────────────────────────────────────────────────────
@@ -267,4 +267,47 @@ export function tableCellText(indicatorId: string, value: number | null | undefi
   // a count (a population, a number of firms) is a whole number: thousands separators, no decimal
   if (Number.isInteger(value) && Math.abs(value) >= 1000) return formatNumber(value, 0);
   return formatNumber(value, 1);
+}
+
+// ─── parity score ───────────────────────────────────────────────────────────────
+
+/**
+ * The REI-NE parity rule for ONE indicator (scripts/data-quality/rei-method.mjs steps 3-4, lib/rei-tier.ts): `ratio` = the focus group's value / the
+ * comparison group's value. perf = ratio for a higher-is-better indicator, 1 / ratio for a lower-is-better one; parity = 100 x min(1, perf).
+ * 100 = at parity with, or better than, the comparison group; 50 = the group fares twice as badly. Null when the ratio is missing or not positive and finite.
+ */
+export function parityScore(ratio: number | null | undefined, higherIsBetter: boolean): number | null {
+  if (ratio == null || !Number.isFinite(ratio) || ratio <= 0) return null;
+  const perf = higherIsBetter ? ratio : 1 / ratio;
+  return 100 * Math.min(1, perf);
+}
+
+/**
+ * A traffic-stop disparity figure from analyze_supplemental_data.json: a number (0.91) or a published range ("0.91-0.96" or "0.91–0.96").
+ * Returns { min, max } (equal for a single number) or null when it cannot be read; never invents a point value for a range.
+ */
+export function parseDisparityRange(v: number | string | null | undefined): { min: number; max: number } | null {
+  if (typeof v === 'number') return Number.isFinite(v) ? { min: v, max: v } : null;
+  if (typeof v !== 'string') return null;
+  const m = /^\s*(\d+(?:\.\d+)?)\s*(?:[-\u2013\u2014]\s*(\d+(?:\.\d+)?))?\s*$/.exec(v);
+  if (!m) return null;
+  const a = Number(m[1]); const b = m[2] != null ? Number(m[2]) : a;
+  return { min: Math.min(a, b), max: Math.max(a, b) };
+}
+
+/**
+ * Wording for a residential dissimilarity index (0-100), derived from the value, never typed: the Massey and Denton convention is above 60 high, 30 to 60 moderate,
+ * below 30 low. Returns null for a missing or out-of-range value.
+ */
+export function dissimilarityBand(index: number | null | undefined): 'high' | 'moderate' | 'low' | null {
+  if (index == null || !Number.isFinite(index) || index < 0 || index > 100) return null;
+  return index > 60 ? 'high' : index >= 30 ? 'moderate' : 'low';
+}
+
+/** a figure the atlas cannot trace to the Census or another API-served source, printed with this tag wherever it appears */
+export const NOT_VERIFIED_TAG = 'not independently verified';
+
+/** a year range in a data string ("ACS 2020-2024", "2019-2023") printed with an en dash, the way every other range on the site is */
+export function rangeDash(text: string): string {
+  return text.replace(/(?<![\w-])(\d{4})-(\d{2,4})(?![\w-])/g, "$1\u2013$2");
 }

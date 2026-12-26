@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { IndicatorRow } from '@/lib/types';
-import AnalyzeClient from '@/components/analyze-client';
+import AnalyzeClient, { type ZctaBwGap } from '@/components/analyze-client';
 import AnalyzeLoadStatus from '@/components/analyze-load-status';
 import { fetchData } from '@/lib/fetch-data';
 
@@ -15,9 +15,10 @@ interface Loaded {
   countyData: IndicatorRow[];
   toolData: ToolDataMap;
   zctaGaps: Record<string, number>;
+  zctaBwGap: Record<string, ZctaBwGap>;
 }
 
-const EMPTY: Loaded = { data: [], countyData: [], toolData: {}, zctaGaps: {} };
+const EMPTY: Loaded = { data: [], countyData: [], toolData: {}, zctaGaps: {}, zctaBwGap: {} };
 
 async function getJson<T>(file: string): Promise<T> {
   const res = await fetchData(`/data/${file}`);
@@ -51,15 +52,19 @@ function loadAnalyzeData(includeCities: boolean): Promise<Loaded> {
     cached = Promise.all([
       getJson<IndicatorRow[]>('canonical_extended_allrace.json'),
       getJson<ToolDataMap>('analyze_tools_data.json'),
-      getJson<Record<string, number>>('equity_gap_by_zcta.json'),
+      getJson<{ zctas: Record<string, { percentile: number | null }> }>('zcta_black_population_concentration.json'),
       getJson<IndicatorRow[]>('geo_indicators_acs_allrace_county.json'),
       getJson<IndicatorRow[]>('geo_indicators_education_allrace_county.json'),
       getJson<IndicatorRow[]>('geo_indicators_health_allrace_county.json'),
       includeCities ? getJson<CityRaw[]>('geo_city_data.json') : Promise.resolve([] as CityRaw[]),
-    ]).then(([data, toolData, zctaGaps, acs, edu, health, city]) => ({
+      // the Black vs White gap per ZIP is an addition to the ZIP tool: a failed load leaves the tool without that row, never without the page
+      getJson<{ zctas: Record<string, ZctaBwGap> }>('zcta_black_white_gap.json').catch(() => ({ zctas: {} as Record<string, ZctaBwGap> })),
+    ]).then(([data, toolData, conc, acs, edu, health, city, bw]) => ({
       data,
       toolData,
-      zctaGaps,
+      // percentile of the ZIP's Black population share; 0 = none estimated, a ZIP with no estimate maps to 0 too (the card says "no estimate" for both)
+      zctaGaps: Object.fromEntries(Object.entries(conc.zctas ?? {}).map(([z, v]) => [z, v?.percentile ?? 0])) as Record<string, number>,
+      zctaBwGap: bw.zctas ?? {},
       countyData: [...acs, ...edu, ...health, ...cityRows(city)].filter((r) => r.geography_id !== 'NE'),
     }));
     cache[key] = cached;
@@ -93,7 +98,7 @@ export default function AnalyzeDataLoader({ defaultDomain, includeCities = false
         errorLabel="Could not load the equity data."
       />
       {/* the tools render (empty) while the files download so the page never shifts, but they must not run on the empty tables: R6-1 */}
-      <AnalyzeClient data={d.data} countyData={d.countyData} toolData={d.toolData} zctaGaps={d.zctaGaps} defaultDomain={defaultDomain} dataStatus={loaded ? 'ready' : failed ? 'failed' : 'loading'} />
+      <AnalyzeClient data={d.data} countyData={d.countyData} toolData={d.toolData} zctaGaps={d.zctaGaps} zctaBwGap={d.zctaBwGap} defaultDomain={defaultDomain} dataStatus={loaded ? 'ready' : failed ? 'failed' : 'loading'} />
     </>
   );
 }

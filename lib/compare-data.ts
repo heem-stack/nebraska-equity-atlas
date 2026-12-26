@@ -11,12 +11,15 @@
  * Rules every function here keeps (docs/data-standard.md): a suppressed or unreliable cell never carries a number
  * (publishedValue), groups are never added together, a cell appears once, every number is shown in its own unit.
  */
-import { decodeShard, shardUrl, type DecodedRow, type GeoShard } from './geo-shard';
+import { decodeShard, loadGeoRows as loadShardRows, type DecodedRow, type GeoShard } from './geo-shard';
 import { SHARD_V2_ENABLED, loadShardV2Rows } from './shard-v2-loader';
 import { publishedValue, isSuppressedRow, canonicalUnit, canonicalDomain, type GuardRow } from './data-guards';
+import { PEOPLE_OF_COLOR_COMPOSITE_LABEL, TWO_OR_MORE_RACES_LABEL } from './race-label-constants';
 import { formatIndicatorDiff, type Registry } from './indicator-registry';
 import { resolveGeoName } from './geo-name';
 import { fetchData } from './fetch-data';
+import { isPooledAreaId } from './disparity-exclusions';
+import { classifyDifference, classifyReliability, usagePolicy, type ReliabilityInput } from './reliability';
 
 // ─── geographies ────────────────────────────────────────────────────────────────
 
@@ -69,8 +72,8 @@ export function buildCompareGeos(index: ShardIndexLike, crosswalk: CrosswalkEntr
 export const RACE_ORDER = ['black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial', 'other', 'people_of_color', 'unknown', 'all', 'ne_state_avg'];
 
 const RACE_SHORT: Record<string, string> = {
-  black: 'Black', white: 'White', hispanic: 'Hispanic', asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
-  other: 'Other', people_of_color: 'People of color', unknown: 'Unknown', all: 'All races', ne_state_avg: 'NE State Avg',
+  black: 'Black', white: 'White', hispanic: 'Hispanic', asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: TWO_OR_MORE_RACES_LABEL,
+  other: 'Other', people_of_color: PEOPLE_OF_COLOR_COMPOSITE_LABEL, unknown: 'Unknown', all: 'All races', ne_state_avg: 'NE State Avg',
 };
 const RACE_FULL: Record<string, string> = {
   aian: 'American Indian / Alaska Native', nhpi: 'Native Hawaiian / Pacific Islander', hispanic: 'Hispanic or Latino',
@@ -163,9 +166,10 @@ async function fetchGeoRows(geo: CompareGeo, fetcher: Fetcher): Promise<CompareR
     const v2 = await loadShardV2Rows(fetcher as never, [{ level: geo.level, id: geo.id }]);
     if (v2) return decodedToCompareRows(v2.rows, geo.id);
   }
-  const res = await fetcher(shardUrl(geo.level, geo.id));
-  if (!res.ok) throw new Error(`${geo.level} shard ${geo.id}: HTTP ${res.status}`);
-  return shardToCompareRows((await res.json()) as GeoShard);
+  // Every level reads its core shard plus all overflow parts (geo_shards/<level>-parts.json; no manifest = the core holds everything). Compare can pick any
+  // indicator, so no domain filter. A missing core rejects (HTTP status); a part that cannot be loaded rejects with GeoPartUnavailableError, so the picker
+  // shows "could not load, try again", never an empty success.
+  return decodedToCompareRows(await loadShardRows(fetcher as never, geo.level, geo.id), geo.id);
 }
 
 /** The rows of one geography: one shard fetch, cached (a few geographies are kept; a failure is not). */
@@ -279,7 +283,14 @@ export function seriesFor(
 export interface CatalogVariant { key: string; label: string; ids: string[] }
 /** ONE row of the indicator picker. */
 export interface CatalogEntry { id: string; label: string; domain: string; levels: CompareLevel[]; variants: CatalogVariant[] }
-export interface DownloadsIndicatorLike { id: string; levels?: Record<string, number> }
+export interface DownloadsIndicatorLike {
+  id: string;
+  /** rows per level in the shards (published or not) */
+  levels?: Record<string, number>;
+  /** PUBLISHED (non-suppressed, numeric) rows per level; when present it decides what the picker offers: an indicator whose rows are all
+   *  suppressed or empty at a level must not be offered there (the user would pick an empty indicator) */
+  published?: Record<string, number>;
+}
 
 const YEAR_TAIL = /\s*\((?:19|20)\d\d(?:\s*[-–]\s*(?:19|20)?\d\d)?\)\s*$/;
 const ACS1 = /\s*\(ACS 1-year\)/i;
@@ -288,6 +299,9 @@ const SURVEY_LABEL: Record<string, string> = { '': 'ACS 5-year estimates', '1yr'
 /** A registry title without the parts that are really other controls: a trailing year or year range, and "(ACS 1-year)". */
 function splitTitle(title: string): { stem: string; survey: string; hadYear: boolean } {
   let s = title.trim();
+  // a registry title shortened in the MIDDLE ("... question text ... rest", e.g. the Medicaid core-set measures) is cut back to its heading, before the first colon:
+  // the middle cut also drops parentheses, which left the label unbalanced and unreadable
+  if (/\s\.\.\.\s/.test(s)) { const c = s.indexOf(':'); if (c > 0) s = s.slice(0, c).trim(); }
   let survey = '';
   if (ACS1.test(s)) { survey = '1yr'; s = s.replace(ACS1, ''); }
   const hadYear = YEAR_TAIL.test(s);
@@ -313,19 +327,23 @@ function shortSource(src: string | undefined): string {
 export function buildCatalog(
   registry: Pick<Registry, 'ids' | 'get' | 'label'>,
   downloads: ReadonlyArray<DownloadsIndicatorLike>,
-): { entries: CatalogEntry[]; legacyOnly: number; servableIds: Set<string>; unavailable: Array<{ id: string; label: string; domain: string }> } {
+): { entries: CatalogEntry[]; legacyOnly: number; servableIds: Set<string>; unavailable: Array<{ id: string; label: string; domain: string }>; pooledAreaOnly: Array<{ id: string; label: string; domain: string }> } {
   const levelsOf = new Map<string, CompareLevel[]>();
   for (const d of downloads) {
-    const lv = COMPARE_LEVELS.map((l) => l.level).filter((l) => (d.levels?.[l] ?? 0) > 0);
+    const counts = d.published ?? d.levels;
+    const lv = COMPARE_LEVELS.map((l) => l.level).filter((l) => (counts?.[l] ?? 0) > 0);
     if (lv.length) levelsOf.set(d.id, lv);
   }
   type Item = { id: string; domain: string; stem: string; survey: string; hadYear: boolean; levels: CompareLevel[] };
   const families = new Map<string, Item[]>();
   let visible = 0;
   const unavailable: Array<{ id: string; label: string; domain: string }> = [];
+  // series that exist only for pooled areas (region level): not places, so never offered and never counted as missing, but NAMED so the page can say they exist (page-coverage gate)
+  const pooledAreaOnly: Array<{ id: string; label: string; domain: string }> = [];
   for (const id of registry.ids()) {
     const m = registry.get(id);
     if (!m || m.supersededBy || m.hidden) continue;
+    if (m.pooled_area === true || isPooledAreaId(id)) { pooledAreaOnly.push({ id, label: registry.label(id), domain: canonicalDomain(m.domain) }); continue; } // pooled rural/urban areas are not places (region level is not a Compare level): never offered, never counted as missing, but named in `pooledAreaOnly`
     visible++;
     const levels = levelsOf.get(id);
     if (!levels) { unavailable.push({ id, label: registry.label(id), domain: canonicalDomain(m.domain) }); continue; }
@@ -383,7 +401,60 @@ export function buildCatalog(
   }
   entries.sort((a, b) => a.label.localeCompare(b.label));
   const servableIds = new Set(entries.flatMap((e) => e.variants.flatMap((v) => v.ids)));
-  return { entries, legacyOnly: visible - servableIds.size, servableIds, unavailable: unavailable.sort((a, b) => a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label)) };
+  const byDomainLabel = (a: { domain: string; label: string }, b: { domain: string; label: string }) => a.domain.localeCompare(b.domain) || a.label.localeCompare(b.label);
+  return { entries, legacyOnly: visible - servableIds.size, servableIds, unavailable: unavailable.sort(byDomainLabel), pooledAreaOnly: pooledAreaOnly.sort(byDomainLabel) };
+}
+
+// ─── is A really better or worse than B? ────────────────────────────────────────
+
+export type CompareVerdict =
+  | { status: 'none' }
+  /** the two cells print the same difference: neither is better or worse */
+  | { status: 'tie' }
+  /** counts, totals, ratios and indices have no better/worse between two places of different size */
+  | { status: 'not_comparable' }
+  | { status: 'no_direction' }
+  /** the reliability standard: a figure on either side is unreliable / suppressed / has no residents / unreported at this geography, so the two cannot be compared */
+  | { status: 'not_enough_reliable_data' }
+  /** both margins of error are published and the difference is smaller than they allow: not a real difference at 90% confidence */
+  | { status: 'within_moe'; threshold: number }
+  | { status: 'worse_a' | 'better_a'; tested: boolean; threshold: number | null };
+
+/**
+ * The verdict for one row of the Value Comparison table (same indicator, same year, same group, two geographies).
+ *
+ * Census rule for comparing two published estimates (ACS Handbook, "Statistical Testing"): the difference is real at 90% confidence
+ * only when |A - B| > sqrt(MOE_A^2 + MOE_B^2) (the MOEs are 1.645 x SE, so this is z = 1.645 on SE_diff = sqrt(SE_A^2 + SE_B^2)).
+ * Without a published MOE on both sides the direction is still reported but marked untested. A difference that prints as zero is
+ * a tie. Indicators that are counts / ratios / indices (comparable === false) get no verdict at all: a bigger county simply has
+ * more of everything.
+ */
+export function compareVerdict(o: {
+  a: number | null; b: number | null; moeA?: number | null; moeB?: number | null;
+  direction: 'higher_better' | 'lower_better' | 'neutral'; comparable: boolean;
+  /** half of the last printed digit: |diff| below it prints as zero */
+  zeroBelow: number;
+  /** reliability-standard inputs of the two figures (value and margin of error are taken from a / b / moeA / moeB when omitted); when both are given the standard applies */
+  inputA?: Omit<ReliabilityInput, 'value'>;
+  inputB?: Omit<ReliabilityInput, 'value'>;
+}): CompareVerdict {
+  if (o.a == null || o.b == null || !Number.isFinite(o.a) || !Number.isFinite(o.b)) return { status: 'none' };
+  if (!o.comparable) return { status: 'not_comparable' };
+  if (o.inputA && o.inputB) {
+    const ia: ReliabilityInput = { moe: o.moeA ?? null, ...o.inputA, value: o.a };
+    const ib: ReliabilityInput = { moe: o.moeB ?? null, ...o.inputB, value: o.b };
+    const usable = (i: ReliabilityInput) => usagePolicy(classifyReliability(i), { level: i.geography_level, unit: i.unit, race: i.race ?? null }).derived;
+    const d = classifyDifference(ia, ib);
+    if (!usable(ia) || !usable(ib) || d.status === 'suppressed' || d.status === 'not_applicable') return { status: 'not_enough_reliable_data' };
+  }
+  const diff = o.a - o.b;
+  if (Math.abs(diff) < o.zeroBelow) return { status: 'tie' };
+  if (o.direction === 'neutral') return { status: 'no_direction' };
+  const haveMoe = typeof o.moeA === 'number' && typeof o.moeB === 'number' && o.moeA > 0 && o.moeB > 0;
+  const threshold = haveMoe ? Math.sqrt((o.moeA as number) ** 2 + (o.moeB as number) ** 2) : null;
+  if (threshold != null && Math.abs(diff) <= threshold) return { status: 'within_moe', threshold };
+  const aWorse = o.direction === 'higher_better' ? diff < 0 : diff > 0;
+  return { status: aWorse ? 'worse_a' : 'better_a', tested: haveMoe, threshold };
 }
 
 // ─── number formatting ──────────────────────────────────────────────────────────

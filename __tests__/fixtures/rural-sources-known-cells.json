@@ -1,0 +1,416 @@
+{
+ "note": "Raw NASS Quick Stats bulk-file values (qs.census2022/2017.txt.gz), Nebraska, domain TOTAL. Read by an independent parser (scripts/data-pull/rural/sources/verify-nass-usaspending-dhc.mjs matches them 100%).",
+ "nass": [
+  {
+   "year": 2022,
+   "geography_id": "31153",
+   "short_desc": "PRODUCERS, BLACK OR AFRICAN AMERICAN - ACRES OPERATED",
+   "raw_value": "(D)",
+   "raw_cv": "(D)"
+  },
+  {
+   "year": 2022,
+   "geography_id": "31153",
+   "short_desc": "PRODUCERS, BLACK OR AFRICAN AMERICAN - NUMBER OF OPERATIONS",
+   "raw_value": "1",
+   "raw_cv": "(L)"
+  },
+  {
+   "year": 2022,
+   "geography_id": "31055",
+   "short_desc": "PRODUCERS, BLACK OR AFRICAN AMERICAN - NUMBER OF PRODUCERS",
+   "raw_value": "3",
+   "raw_cv": "96.0"
+  },
+  {
+   "year": 2022,
+   "geography_id": "31055",
+   "short_desc": "PRODUCERS, HISPANIC - NUMBER OF PRODUCERS",
+   "raw_value": "5",
+   "raw_cv": "48.7"
+  },
+  {
+   "year": 2022,
+   "geography_id": "31",
+   "short_desc": "PRODUCERS, (ALL) - NUMBER OF PRODUCERS",
+   "raw_value": "82,277",
+   "raw_cv": "4.8"
+  },
+  {
+   "year": 2022,
+   "geography_id": "31",
+   "short_desc": "FARM OPERATIONS - NUMBER OF OPERATIONS",
+   "raw_value": "44,479",
+   "raw_cv": "4.4"
+  },
+  {
+   "year": 2017,
+   "geography_id": "31105",
+   "short_desc": "PRODUCERS, BLACK OR AFRICAN AMERICAN - NUMBER OF PRODUCERS",
+   "raw_value": "1",
+   "raw_cv": "(H)"
+  }
+ ],
+ "nass_operators": [
+  {
+   "year": 2007,
+   "geography_id": "31007",
+   "short_desc": "OPERATORS, WHITE - NUMBER OF OPERATORS",
+   "raw_value": "333",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31007",
+   "short_desc": "FARM OPERATIONS - ACRES OPERATED",
+   "raw_value": "394,906",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31007",
+   "short_desc": "FARM OPERATIONS - NUMBER OF OPERATIONS",
+   "raw_value": "218",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31007",
+   "short_desc": "OPERATORS, HISPANIC - NUMBER OF OPERATORS",
+   "raw_value": "2",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31013",
+   "short_desc": "OPERATORS, MULTI-RACE - NUMBER OF OPERATORS",
+   "raw_value": "2",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31013",
+   "short_desc": "OPERATORS, WHITE - NUMBER OF OPERATORS",
+   "raw_value": "728",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31013",
+   "short_desc": "FARM OPERATIONS - ACRES OPERATED",
+   "raw_value": "670,815",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31013",
+   "short_desc": "FARM OPERATIONS - NUMBER OF OPERATIONS",
+   "raw_value": "466",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31013",
+   "short_desc": "OPERATORS, HISPANIC - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31033",
+   "short_desc": "OPERATORS, MULTI-RACE - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31045",
+   "short_desc": "OPERATORS, AMERICAN INDIAN OR ALASKA NATIVE - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31157",
+   "short_desc": "OPERATORS, AMERICAN INDIAN OR ALASKA NATIVE - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31019",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - ACRES OPERATED",
+   "raw_value": "1,544",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31019",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - NUMBER OF OPERATORS",
+   "raw_value": "4",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31077",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - ACRES OPERATED",
+   "raw_value": "(D)",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31077",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31055",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - ACRES OPERATED",
+   "raw_value": "(D)",
+   "raw_cv": ""
+  },
+  {
+   "year": 2007,
+   "geography_id": "31055",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": ""
+  },
+  {
+   "year": 2012,
+   "geography_id": "31007",
+   "short_desc": "OPERATORS, WHITE - NUMBER OF OPERATORS",
+   "raw_value": "310",
+   "raw_cv": "8.3"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31007",
+   "short_desc": "FARM OPERATIONS - ACRES OPERATED",
+   "raw_value": "422,276",
+   "raw_cv": "4.4"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31007",
+   "short_desc": "FARM OPERATIONS - NUMBER OF OPERATIONS",
+   "raw_value": "193",
+   "raw_cv": "7.8"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31007",
+   "short_desc": "OPERATORS, HISPANIC - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": "(H)"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31013",
+   "short_desc": "OPERATORS, WHITE - NUMBER OF OPERATORS",
+   "raw_value": "738",
+   "raw_cv": "8.3"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31013",
+   "short_desc": "FARM OPERATIONS - ACRES OPERATED",
+   "raw_value": "675,405",
+   "raw_cv": "4.4"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31013",
+   "short_desc": "FARM OPERATIONS - NUMBER OF OPERATIONS",
+   "raw_value": "466",
+   "raw_cv": "7.8"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31013",
+   "short_desc": "OPERATORS, HISPANIC - NUMBER OF OPERATORS",
+   "raw_value": "5",
+   "raw_cv": "(H)"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31033",
+   "short_desc": "OPERATORS, AMERICAN INDIAN OR ALASKA NATIVE - NUMBER OF OPERATORS",
+   "raw_value": "3",
+   "raw_cv": "48.2"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31045",
+   "short_desc": "OPERATORS, AMERICAN INDIAN OR ALASKA NATIVE - NUMBER OF OPERATORS",
+   "raw_value": "6",
+   "raw_cv": "48.2"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31045",
+   "short_desc": "OPERATORS, MULTI-RACE - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": "63.7"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31105",
+   "short_desc": "OPERATORS, MULTI-RACE - NUMBER OF OPERATORS",
+   "raw_value": "1",
+   "raw_cv": "63.7"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31157",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - ACRES OPERATED",
+   "raw_value": "(D)",
+   "raw_cv": "(D)"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31157",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - NUMBER OF OPERATORS",
+   "raw_value": "5",
+   "raw_cv": "(H)"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31161",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - ACRES OPERATED",
+   "raw_value": "612",
+   "raw_cv": "86.1"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31161",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - NUMBER OF OPERATORS",
+   "raw_value": "4",
+   "raw_cv": "(H)"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31039",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - ACRES OPERATED",
+   "raw_value": "(D)",
+   "raw_cv": "(D)"
+  },
+  {
+   "year": 2012,
+   "geography_id": "31039",
+   "short_desc": "OPERATORS, BLACK OR AFRICAN AMERICAN - NUMBER OF OPERATORS",
+   "raw_value": "2",
+   "raw_cv": "(H)"
+  }
+ ],
+ "fcc": [
+  {
+   "period": "December 2020",
+   "dataset": "ymd4-xaiz",
+   "geography_id": "31055",
+   "parts": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "674",
+     "has_2": "2458",
+     "has_3more": "16594"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "4570",
+     "has_2": "64729",
+     "has_3more": "485290"
+    }
+   ]
+  },
+  {
+   "period": "December 2020",
+   "dataset": "ymd4-xaiz",
+   "geography_id": "31117",
+   "parts": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "188",
+     "has_1": "277",
+     "has_2": "9",
+     "has_3more": "0"
+    }
+   ]
+  },
+  {
+   "period": "December 2020",
+   "dataset": "ymd4-xaiz",
+   "geography_id": "31105",
+   "parts": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "0",
+     "has_1": "7",
+     "has_2": "418",
+     "has_3more": "3070"
+    }
+   ]
+  },
+  {
+   "period": "December 2016",
+   "dataset": "xv2f-wqqz",
+   "geography_id": "31055",
+   "parts": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "526",
+     "has_1": "4599",
+     "has_2": "6344",
+     "has_3more": "3044"
+    },
+    {
+     "urban_rural": "U",
+     "tribal_non": "N",
+     "has_0": "6212",
+     "has_1": "146402",
+     "has_2": "206818",
+     "has_3more": "179449"
+    }
+   ]
+  },
+  {
+   "period": "December 2016",
+   "dataset": "xv2f-wqqz",
+   "geography_id": "31117",
+   "parts": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "495",
+     "has_1": "0",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ]
+  },
+  {
+   "period": "December 2016",
+   "dataset": "xv2f-wqqz",
+   "geography_id": "31105",
+   "parts": [
+    {
+     "urban_rural": "R",
+     "tribal_non": "N",
+     "has_0": "1148",
+     "has_1": "2532",
+     "has_2": "0",
+     "has_3more": "0"
+    }
+   ]
+  }
+ ]
+}

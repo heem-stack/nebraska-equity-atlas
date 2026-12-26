@@ -19,6 +19,11 @@ import AnalyzeClient from '@/components/analyze-client';
 import { resetGeoShardCache, buildLocalRows, buildLocalPopulation } from '@/lib/analyze-geo-shard';
 import { resetPlaceOptionsCache } from '@/lib/analyze-places';
 import type { GeoShard } from '@/lib/geo-shard';
+import { geoShardBody, mergedShard, stubEmptyPlace } from './helpers/geo-shard-serve';
+
+// Archer used to be two places: the real one and an empty twin ("Archer CDP", every cell suppressed). The twin was merged into Archer, which now has its own data, so the
+// "place with no published value" scenario these tests prove (a card says "Not published for <group> in <place>" and never stands a Nebraska figure in) is served as a fixture.
+stubEmptyPlace('city_archer', 'City:Archer', 'Archer');
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -45,6 +50,8 @@ async function mount(defaultDomain = 'all') {
   resetPlaceOptionsCache();
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
     const u = decodeURIComponent(url);
+    const gs = geoShardBody(u);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county|place)\/([^/]+)\.json/.exec(u);
     if (m) return { ok: true, status: 200, json: async () => readJson(`geo_shards/${m[1]}/${m[2]}.json`) };
     if (/geo_crosswalk\.json/.test(u)) return { ok: true, status: 200, json: async () => crosswalk };
@@ -117,13 +124,13 @@ const PLACES: Place[] = [
   { name: 'Arthur County', setup: async () => geography('31005'), shard: { level: 'county', key: '31005', gid: '31005' } },
   { name: 'Omaha', setup: async () => geography('City:Omaha'), shard: { level: 'place', key: 'city_omaha', gid: 'City:Omaha' } },
   { name: 'McCook', setup: async () => pickPlace('mccook', 'McCook, NE'), shard: { level: 'place', key: 'city_mccook', gid: 'city_mccook' } },
-  { name: 'Archer CDP', setup: async () => pickPlace('archer cdp', 'Archer CDP, NE'), shard: { level: 'place', key: 'city_archer_cdp', gid: 'city_archer_cdp' } },
+  { name: 'Archer CDP', setup: async () => pickPlace('archer', 'Archer, NE'), shard: { level: 'place', key: 'city_archer', gid: 'city_archer' } },
 ];
 
 /** every number the shard of the place can print: rates (1 decimal), dollars (whole), counts, the group's share of the place */
 function allowedNumbers(p: Place): { pct: Set<string>; dollars: Set<string>; counts: Set<string> } {
   const pct = new Set<string>(); const dollars = new Set<string>(); const counts = new Set<string>();
-  const shard = readJson(`geo_shards/${p.shard!.level}/${p.shard!.key}.json`) as GeoShard;
+  const shard = mergedShard<GeoShard>(p.shard!.level, p.shard!.key);
   for (const r of buildLocalRows(shard, p.shard!.gid)) {
     const v = r.value as number;
     pct.add(v.toFixed(1));

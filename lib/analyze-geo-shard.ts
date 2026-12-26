@@ -1,6 +1,7 @@
 import type { IndicatorRow } from '@/lib/types';
-import { decodeShard, shardUrl, type GeoShard } from '@/lib/geo-shard';
+import { decodeShard, loadGeoRows, type DecodedRow, type GeoShard, type ShardFetcher } from '@/lib/geo-shard';
 import { fetchData } from '@/lib/fetch-data';
+import { resolvePlaceSlug } from '@/lib/place-alias';
 
 /**
  * County and city values for the /analyze tools, read from the selected geography's own shard
@@ -61,13 +62,16 @@ const SHARD_TO_ANALYZE = new Map(LOCAL_SERIES.map((s) => [s.shardId, s.analyzeId
 /** The one source and race basis of every series in LOCAL_SERIES (the registry says `acs_iteration` for each). */
 export const LOCAL_SERIES_SOURCE = {
   name: 'U.S. Census Bureau, American Community Survey 5-year estimates (county / place shard)',
-  raceBasis: 'White = White alone, not Hispanic; Hispanic = any race; Black, AIAN, Asian, NHPI and Multiracial = race alone, any ethnicity',
+  raceBasis: 'White = White alone, not Hispanic; Hispanic = any race; Black, AIAN, Asian, NHPI and Two or more races = race alone, any ethnicity',
 } as const;
 
 /** "ACS 2020–2024" for the 5-year estimate that ends in `year` */
 export function acsFiveYearLabel(year: number): string {
   return `ACS ${year - 4}–${year}`;
 }
+
+/** a shard, or the rows loadGeoRows already assembled from its core and parts */
+const decodedRows = (s: GeoShard | DecodedRow[]): DecodedRow[] => (Array.isArray(s) ? s : decodeShard(s));
 
 export const SHARD_RACES = new Set(['black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial']);
 
@@ -79,10 +83,11 @@ export type GeoShardTarget = { level: 'county' | 'place'; key: string };
  */
 export function geoShardTarget(geoId: string): GeoShardTarget | null {
   if (/^31\d{3}$/.test(geoId)) return { level: 'county', key: geoId };
-  if (/^city_[^/\\?#]+$/.test(geoId)) return { level: 'place', key: geoId };
+  // a twin place ("city_archer_cdp" beside "city_archer") reads its sibling's shard (lib/place-aliases.json); the rows keep the id the caller chose
+  if (/^city_[^/\\?#]+$/.test(geoId)) return { level: 'place', key: resolvePlaceSlug(geoId) };
   if (geoId.startsWith('City:')) {
     const slug = geoId.slice(5).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-    return slug ? { level: 'place', key: `city_${slug}` } : null;
+    return slug ? { level: 'place', key: resolvePlaceSlug(`city_${slug}`) } : null;
   }
   return null;
 }
@@ -94,10 +99,10 @@ export function geoShardTarget(geoId: string): GeoShardTarget | null {
  * buildCanMap's CV > 0.40 rule (publishedValue) still applies. The "all" group is not carried: a county average must never be
  * labelled "NE State Avg".
  */
-export function buildLocalRows(shard: GeoShard, geoId: string): IndicatorRow[] {
+export function buildLocalRows(shard: GeoShard | DecodedRow[], geoId: string, level?: 'county' | 'place'): IndicatorRow[] {
   const published: Array<{ shardId: string; race: string; value: number; yr: number; moe: number | null; unit?: string; domain?: string }> = [];
   const newest = new Map<string, number>();
-  for (const r of decodeShard(shard)) {
+  for (const r of decodedRows(shard)) {
     if (!SHARD_TO_ANALYZE.has(r.indicator_id) || !SHARD_RACES.has(r.race_group) || r.value == null || r.suppressed) continue;
     const yr = Number(r.year) || 0;
     const moe = typeof r.moe === 'number' && Number.isFinite(r.moe) ? r.moe : null;
@@ -112,11 +117,11 @@ export function buildLocalRows(shard: GeoShard, geoId: string): IndicatorRow[] {
     if (p.yr !== newest.get(p.shardId) || p.yr < currentYear) continue;
     best.set(`${p.shardId}|${p.race}`, { p });
   }
-  const level = shard.level === 'place' ? 'place' : 'county';
+  const rowLevel = level ?? ((Array.isArray(shard) ? geoShardTarget(geoId)?.level : shard.level) === 'place' ? 'place' : 'county');
   const rows: IndicatorRow[] = [];
   for (const { p } of best.values()) {
     for (const id of SHARD_TO_ANALYZE.get(p.shardId)!) {
-      rows.push({ indicator_id: id, domain: p.domain ?? 'economics', geography_id: geoId, geography_level: level, race_group: p.race, value: p.value, year: p.yr, moe: p.moe ?? undefined, unit: p.unit } as unknown as IndicatorRow);
+      rows.push({ indicator_id: id, domain: p.domain ?? 'economics', geography_id: geoId, geography_level: rowLevel, race_group: p.race, value: p.value, year: p.yr, moe: p.moe ?? undefined, unit: p.unit } as unknown as IndicatorRow);
     }
   }
   return rows;
@@ -134,8 +139,9 @@ export interface LocalPopulation {
 }
 
 /** The newest year's population by race of the shard, or null when the shard has no published total (Archer CDP: every value suppressed). */
-export function buildLocalPopulation(shard: GeoShard): LocalPopulation | null {
-  const rows = decodeShard(shard).filter((r) => r.indicator_id === 'acs5_b01001_population' && r.value != null && !r.suppressed);
+export function buildLocalPopulation(shard: GeoShard | DecodedRow[]): LocalPopulation | null {
+  const all = decodedRows(shard);
+  const rows = all.filter((r) => r.indicator_id === 'acs5_b01001_population' && r.value != null && !r.suppressed);
   const year = Math.max(0, ...rows.map((r) => Number(r.year) || 0));
   if (!year) return null;
   const newest = rows.filter((r) => Number(r.year) === year);
@@ -143,7 +149,7 @@ export function buildLocalPopulation(shard: GeoShard): LocalPopulation | null {
   if (typeof total !== 'number' || !(total > 0)) return null;
   const byRace: Record<string, number> = {};
   for (const r of newest) if (SHARD_RACES.has(r.race_group)) byRace[r.race_group] = r.value as number;
-  const census = decodeShard(shard).find((r) => r.indicator_id === 'dec_pl94171_population' && r.race_group === 'all' && Number(r.year) === 2020 && typeof r.value === 'number' && !r.suppressed)?.value;
+  const census = all.find((r) => r.indicator_id === 'dec_pl94171_population' && r.race_group === 'all' && Number(r.year) === 2020 && typeof r.value === 'number' && !r.suppressed)?.value;
   return { year, total, byRace, census2020: typeof census === 'number' && census > 0 ? census : null };
 }
 
@@ -157,12 +163,9 @@ export function loadGeoShard(geoId: string): Promise<LoadedGeoShard> {
   if (!t) return Promise.resolve({ rows: [], population: null });
   let p = cache.get(geoId);
   if (!p) {
-    p = fetchData(shardUrl(t.level, t.key))
-      .then((r) => { if (!r.ok) throw new Error(`${t.level} shard ${t.key}: HTTP ${r.status}`); return r.json() as Promise<GeoShard>; })
-      .then((shard) => {
-        if (!shard || !Array.isArray(shard.rows) || !Array.isArray(shard.ind)) throw new Error(`${t.level} shard ${t.key}: not a shard`);
-        return { rows: buildLocalRows(shard, geoId), population: buildLocalPopulation(shard) };
-      });
+    // the core plus the parts of the level's manifest, when it has one (lib/geo-shard.ts loadGeoRows); a part that cannot be loaded rejects, it is not "no data"
+    p = loadGeoRows(fetchData as unknown as ShardFetcher, t.level, t.key)
+      .then((decoded) => ({ rows: buildLocalRows(decoded, geoId, t.level), population: buildLocalPopulation(decoded) }));
     p.catch(() => { cache.delete(geoId); });
     cache.set(geoId, p);
   }

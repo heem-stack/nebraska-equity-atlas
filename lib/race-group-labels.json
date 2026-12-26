@@ -1,0 +1,98 @@
+{
+  "_doc": "Per-series race-group naming, matched against metadata only (an indicator's registry id prefix or `source`, and the year or period of the figure). A series listed here serves a COMBINED group under a single-group race key; the screen must name the group the source published. No component writes these sentences. Evidence: fix-reports/topic-race-counts-code-sweep.csv (rows cancer_uscs_*, education_naep_t1/t2, disability_hcbs_dd_*), register topic-race-counts-19. Lift candidate for stat-datawriter: a registry field race_group_labels with the same shape. The people_of_color rules name the composite by what the SOURCE says it is: National Equity Atlas series define it (all groups other than non-Hispanic White); every other series falls back to 'definition not published by the source'.",
+  "rules": [
+    {
+      "id": "uscs_incidence_api_combined",
+      "race": "asian",
+      "label": "Asian and Pacific Islander combined",
+      "applies": {
+        "idPrefixes": [
+          "cancer.incidence_",
+          "cancer.late_stage_"
+        ],
+        "source": []
+      },
+      "seriesName": "CDC U.S. Cancer Statistics incidence and stage at diagnosis",
+      "startBefore": null,
+      "evidence": "USCS RaceID 13 'Asian and Pacific Islander (non-Hispanic)' is the only Asian group published for incidence and stage; the shards serve it as race key 'asian' under the label 'Asian American' (6 of 6 live USCS race codes checked).",
+      "note": "In CDC cancer incidence and stage-at-diagnosis figures, the group shown as Asian is Asian and Pacific Islander combined: the cancer registries report the two together. It is not Asian alone, so do not compare it with Asian-alone figures from other series."
+    },
+    {
+      "id": "uscs_mortality_api_combined_before_2018",
+      "race": "asian",
+      "label": "Asian and Pacific Islander combined",
+      "applies": {
+        "idPrefixes": [
+          "cancer.mortality_"
+        ],
+        "source": []
+      },
+      "seriesName": "CDC U.S. Cancer Statistics mortality",
+      "startBefore": 2018,
+      "evidence": "USCS mortality publishes Asian alone (RaceID 14) only from 2018; earlier years, and any period that starts before 2018, are the combined group (RaceID 13).",
+      "note": "In CDC cancer mortality figures for periods starting before 2018, the group shown as Asian is Asian and Pacific Islander combined; Asian alone is published only from 2018. Do not compare it with Asian-alone figures."
+    },
+    {
+      "id": "naep_api_combined_before_2011",
+      "race": "asian",
+      "label": "Asian and Pacific Islander combined",
+      "applies": {
+        "idPrefixes": [],
+        "source": [
+          "National Assessment of Educational Progress"
+        ]
+      },
+      "seriesName": "NAEP",
+      "startBefore": 2011,
+      "evidence": "NAEP reported 'Asian/Pacific Islander' as one group before the 2011 assessment and Asian alone afterwards; the series label before 2011 is 'Asian and Pacific Islander' (education_naep_t1).",
+      "note": "In NAEP results for years before 2011, the group shown as Asian is Asian and Pacific Islander combined; NAEP reported Asian alone only from 2011. Do not compare the two periods as one series."
+    },
+    {
+      "id": "hcbs_taf_api_combined",
+      "race": "asian",
+      "label": "Asian and Pacific Islander combined",
+      "applies": {
+        "idPrefixes": [],
+        "source": [
+          "T-MSIS Analytic Files"
+        ]
+      },
+      "seriesName": "Medicaid HCBS (T-MSIS Analytic Files)",
+      "startBefore": null,
+      "evidence": "T-MSIS TAF race labels report Asian and Pacific Islander as one group; the HCBS series serve it as race key 'asian' (disability_hcbs_dd_taf_ltss, disability_hcbs_dd_cms_enrollment).",
+      "note": "In Medicaid HCBS figures from the T-MSIS Analytic Files, the group shown as Asian is Asian and Pacific Islander combined: the source reports the two together. It is not Asian alone, so do not compare it with Asian-alone figures from other series."
+    },
+    {
+      "id": "poc_defined_national_equity_atlas",
+      "race": "people_of_color",
+      "label": "People of color (all groups other than non-Hispanic White, per source)",
+      "applies": {
+        "idPrefixes": [],
+        "idPatterns": [
+          "^nea_.+_(19|20)\\d{6}$"
+        ],
+        "source": [
+          "National Equity Atlas"
+        ]
+      },
+      "seriesName": "National Equity Atlas",
+      "startBefore": null,
+      "evidence": "The National Equity Atlas (PolicyLink and USC Equity Research Institute) defines 'people of color' as all people other than non-Hispanic White; its downloads carry the composite as a separate row beside the single groups.",
+      "note": "People of color here follows the National Equity Atlas definition: all groups other than non-Hispanic White. It overlaps the other groups (a Hispanic resident is counted in it and in the group's own race), so it is not ranked, not put in a ratio against them and not part of the Racial Equity Index."
+    },
+    {
+      "id": "poc_definition_not_published",
+      "race": "people_of_color",
+      "label": "Composite of groups of color (definition not published by the source)",
+      "fallback": true,
+      "applies": {
+        "idPrefixes": [],
+        "source": []
+      },
+      "seriesName": "series without a published definition",
+      "startBefore": null,
+      "evidence": "Every other series that serves a 'people_of_color' row (fold_demographics, fold_housing, fold_infrastructure, fold_health and others): the source publishes no definition, so the site does not supply one.",
+      "note": "The composite shown here is a combination of groups of color whose definition the source does not publish. It overlaps the other groups, so it is not ranked, not put in a ratio against them and not part of the Racial Equity Index."
+    }
+  ]
+}

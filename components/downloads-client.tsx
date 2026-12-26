@@ -2,9 +2,17 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { normalizeRace } from '@/lib/canonical/race';
+import { TWO_OR_MORE_RACES_LABEL } from '@/lib/race-label-constants';
+import { displayRaceName, raceGroupMatch } from '@/lib/race-labels';
 import { resolveGeo, type GeoLevel } from '@/lib/canonical/geography';
 import { fetchData } from '@/lib/fetch-data';
-import { decodeShard, type GeoShard } from '@/lib/geo-shard';
+import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
+import CoverageNotes from '@/components/coverage-notes';
+import RaceGroupNote from '@/components/race-group-note';
+import { registryPublishesNoPrecision, registryIsModeled, MODELED_BADGE, MODELED_NOTE, SOURCE_NO_PRECISION_BADGE, SOURCE_NO_PRECISION_NOTE } from '@/lib/cell-precision';
+import { applyExportUnits } from '@/lib/export-units';
+import { loadGeoRowsDetailed, type ShardFetcher } from '@/lib/geo-shard';
+import { resolvePlaceSlug } from '@/lib/place-alias';
 import { CANONICAL_DOMAINS, canonicalDomain, domainLabel, isSuppressedRow, publishedValue } from '@/lib/data-guards';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { BarChart3, Database, Hourglass, Map as MapIcon, MapPin, Scale, Target } from 'lucide-react';
@@ -95,7 +103,7 @@ const RACE_GROUPS = [
     match: (r: string) => matchRace(r, 'aian') },
   { code: 'NHPI', label: 'NHPI',
     match: (r: string) => matchRace(r, 'nhpi') },
-  { code: 'Multiracial', label: 'Multiracial',
+  { code: 'Multiracial', label: TWO_OR_MORE_RACES_LABEL,
     match: (r: string) => matchRace(r, 'multiracial') },
   { code: 'Total', label: 'NE State Avg',
     match: (r: string) => r.trim() === '' || matchRace(r, 'all') },
@@ -477,7 +485,8 @@ export function shardIdFor(level: string, geoId: string): string {
   const raw = geoId.trim();
   if (level === 'place') {
     const norm = raw.replace(/[\s:]+/g, '_').toLowerCase();
-    return norm.startsWith('city_') ? norm : `city_${norm}`;
+    // a twin spelling ("Archer CDP", "Boys Town") has no shard of its own: its rows are in its sibling's (lib/place-alias.ts)
+    return resolvePlaceSlug(norm.startsWith('city_') ? norm : `city_${norm}`);
   }
   return raw;
 }
@@ -502,16 +511,39 @@ export async function planShardLoad(geoFilter: GeoFilterOption, geoId: string, a
   return { level, ids, rows };
 }
 
-async function fetchShardRows(level: string, ids: string[], onShard: (rows: RawRow[]) => void): Promise<void> {
+/** one geography whose rows could not all be loaded: `parts` names the overflow parts that failed; empty = its core file (or the whole shard) failed */
+export type ShardLoadFailure = { id: string; parts: string[] };
+
+/**
+ * Loads the rows of each listed geography: its core file plus the overflow parts of the level's manifest, when it has one (lib/geo-shard.ts
+ * loadGeoRowsDetailed; no manifest = one file). The geographies come from the shard index, so a file that does not load is a fault, never "no data":
+ * every failure is RETURNED (the caller must not hand out a file that looks complete but has gaps), none is swallowed.
+ */
+export async function fetchShardRows(level: string, ids: string[], onShard: (rows: RawRow[]) => void): Promise<ShardLoadFailure[]> {
   let next = 0;
+  const failures: ShardLoadFailure[] = [];
   const worker = async () => {
     while (next < ids.length) {
       const id = ids[next++];
-      const shard = await fetchData(`/data/geo_shards/${level}/${encodeURIComponent(id)}.json`).then((r) => (r.ok ? (r.json() as Promise<GeoShard>) : null)).catch(() => null);
-      if (shard) onShard(decodeShard(shard) as unknown as RawRow[]);
+      try {
+        const res = await loadGeoRowsDetailed(fetchData as unknown as ShardFetcher, level, id);
+        if (res.rows.length > 0) onShard(res.rows as unknown as RawRow[]);
+        if (res.unavailable.length > 0) failures.push({ id, parts: res.unavailable });
+      } catch {
+        failures.push({ id, parts: [] });
+      }
     }
   };
   await Promise.all(Array.from({ length: Math.min(8, Math.max(1, ids.length)) }, worker));
+  return failures;
+}
+
+/** the alert text for a download that could not be completed because some figures did not load */
+export function shardFailureMessage(failures: ShardLoadFailure[]): string {
+  const name = (f: ShardLoadFailure) => (f.id === '31' ? 'Nebraska' : f.id.replace(/^city_/, '').replace(/_/g, ' '));
+  const shown = failures.slice(0, 5).map((f) => `${name(f)}${f.parts.length ? ` (${f.parts.join(', ')})` : ''}`).join('; ');
+  const more = failures.length > 5 ? ` and ${failures.length - 5} more` : '';
+  return `Some figures could not be loaded: ${shown}${more}. No file was made, because a download with gaps would look complete. This is a loading problem, not an absence of data. Check your connection and try again.`;
 }
 
 export function mapShardRow(raw: RawRow, domain: string): ExportRow {
@@ -565,6 +597,20 @@ export const EXPORT_FORMATS = [
   { value: 'pdf', label: 'PDF Report' },
 ] as const;
 type ExportFormat = (typeof EXPORT_FORMATS)[number]['value'];
+
+/**
+ * The race group a file row names: the plain label, 'Two or more races' for the multiracial group (never 'Mixed/other'),
+ * and 'Asian and Pacific Islander combined' for a series that serves the combined group under the key 'asian'
+ * (lib/race-group-labels.json, matched on the registry and the row's year).
+ */
+export function exportRaceLabel(row: { indicator_id: string; race_group: string; year: number }, registry: Registry | null): string {
+  const slug = normalizeRace({ label: row.race_group }).race;
+  if (slug === 'asian' || slug === 'people_of_color') {
+    const m = raceGroupMatch(row.indicator_id, slug, { registry, year: row.year || null });
+    if (m?.certain) return m.rule.label;
+  }
+  return displayRaceName(row.race_group, slug === 'multiracial' || slug === 'people_of_color' ? slug : null);
+}
 
 export const EXPORT_COLUMNS = [
   { key: 'indicator_id', label: 'Indicator ID', type: 'string', description: 'Unique indicator identifier (domain-prefixed)', example: 'nea_health_diabetes_prevalence' },
@@ -1115,6 +1161,13 @@ export default function DownloadsClient() {
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [meta, setMeta] = useState<DownloadsMeta | null>(null);
+  // the registry says which series' sources publish no precision: those rows are marked in the list (the same words as Results and Analyze)
+  const [precisionRegistry, setPrecisionRegistry] = useState<Registry | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadIndicatorRegistry().then((r) => { if (live) setPrecisionRegistry(r); }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
   const [activeDomain, setActiveDomain] = useState<string>('all');
   const [format, setFormat] = useState<ExportFormat>('xlsx');
 
@@ -1368,13 +1421,14 @@ export default function DownloadsClient() {
       // too large for one in-browser download: stop before building anything (a missing geography is not an error: legacy rows may still exist)
       if (shardPlan && shardPlan.rows > MAX_SHARD_EXPORT_ROWS && shardPlan.message) { alert(shardPlan.message); return; }
       if (shardPlan && shardPlan.ids.length > 0) {
-        await fetchShardRows(shardPlan.level, shardPlan.ids, (rows) => {
+        const failures = await fetchShardRows(shardPlan.level, shardPlan.ids, (rows) => {
           for (const row of rows) {
             const domain = (row.domain as string | undefined) ?? 'other';
             if (techDomains && !techDomains.has(domain)) continue;
             exportRows.push(mapShardRow(row, domain));
           }
         });
+        if (failures.length > 0) { alert(shardFailureMessage(failures)); return; }
       }
 
       // Catalog-membership filter: some ids (poverty_rate, total_population, owner_occupancy_rate
@@ -1409,10 +1463,13 @@ export default function DownloadsClient() {
       // ('percent', 'dollars', 'persons_per_household', ...). Entries without a registry unit keep the row's own.
       const catalogUnits = new Map(filtered.map(i => [`${i.domain}|${i.id}`, (i as { unit?: string }).unit]));
       const catalogCanon = new Map(filtered.map(i => [`${i.domain}|${i.id}`, canonicalOf(i)]));
+      // per row: the registry's unit of the exported VALUE for this (indicator, measure) (lib/export-units.ts); a 0-1 proportion is exported as "proportion (0 to 1)", not "percent"
+      const exportRegistry = await loadIndicatorRegistry().catch(() => null);
+      exportRows = applyExportUnits(exportRows, exportRegistry, catalogUnits);
       exportRows = exportRows.map(r => {
         const key = `${r.domain}|${r.indicator_id}`;
         // the exported domain column is the canonical domain, never the legacy tag ('zcta', 'other', 'geographic' ...)
-        return { ...r, indicator_name: catalogNames.get(key) || r.indicator_name, unit: catalogUnits.get(key) || r.unit, domain: catalogCanon.get(key) || canonicalDomain(r.domain) };
+        return { ...r, indicator_name: catalogNames.get(key) || r.indicator_name, domain: catalogCanon.get(key) || canonicalDomain(r.domain) };
       });
 
       // D1: filter by selected race groups
@@ -1423,6 +1480,9 @@ export default function DownloadsClient() {
           return RACE_GROUPS.some(g => selectedRaces.includes(g.code) && g.match(rg));
         });
       }
+
+      // the group is named for what it is (Two or more races; Asian and Pacific Islander combined) in every format
+      exportRows = exportRows.map(r => ({ ...r, race_group: exportRaceLabel(r, precisionRegistry) }));
 
       // identical rows can arrive from more than one source file: every format gets each row once
       exportRows = dedupeExportRows(exportRows).rows;
@@ -1835,6 +1895,16 @@ export default function DownloadsClient() {
                     <div style={{ fontSize: '0.75rem', color: 'var(--g-ink-light)', marginTop: '2px', fontFamily: 'monospace', ...WRAP_LABEL_STYLE }}>
                       {chosen.id}
                     </div>
+                    {registryIsModeled(precisionRegistry, chosen.id) && (
+                      <div data-modeled="true" title={MODELED_NOTE} style={{ fontSize: '0.75rem', color: '#7a4a00', fontWeight: 600, marginTop: '2px', ...WRAP_LABEL_STYLE }}>
+                        {MODELED_BADGE}
+                      </div>
+                    )}
+                    {registryPublishesNoPrecision(precisionRegistry, chosen.id) && (
+                      <div data-no-precision="true" title={SOURCE_NO_PRECISION_NOTE} style={{ fontSize: '0.75rem', color: '#7a4a00', fontWeight: 600, marginTop: '2px', ...WRAP_LABEL_STYLE }}>
+                        {SOURCE_NO_PRECISION_BADGE}
+                      </div>
+                    )}
                   </td>
                   <td>
                     <span
@@ -1871,6 +1941,8 @@ export default function DownloadsClient() {
           </tbody>
         </table>
       </div>
+      <RaceGroupNote ids={pageGroups.flatMap((g) => g.variants.map((v) => v.id))} registry={precisionRegistry} />
+      <CoverageNotes ids={pageGroups.flatMap((g) => g.variants.map((v) => v.id))} domains={activeDomain === 'all' ? [] : [activeDomain]} registry={precisionRegistry} />
       <nav aria-label="Indicator table pages" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginTop: 'var(--space-3)', flexWrap: 'wrap' }}>
         <p id="dl-table-status" role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.85rem', color: 'var(--g-ink-light)' }}>
           {groups.length === 0
@@ -1922,7 +1994,7 @@ export default function DownloadsClient() {
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapIcon} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
               <strong>geo_indicators_zcta_comprehensive.json</strong> — ZCTA ZIP-level equity indicators
-              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · 592 Nebraska ZCTAs · Equity gap scores + key indicators</div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Nebraska ZCTAs · Black population concentration percentile + key indicators</div>
             </div>
             <a href="/data/geo_indicators_zcta_comprehensive.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
@@ -1937,18 +2009,26 @@ export default function DownloadsClient() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={Target} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
-              <strong>hp2030_benchmarks.json</strong> — Healthy People 2030 benchmark targets
-              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Federal HP2030 targets for Nebraska health indicators</div>
+              <strong>hp2030_benchmarks.json</strong> — Healthy People 2030 targets, White-parity values and U.S. comparison values
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Each entry says whether it is an HP2030 objective, a parity value or a U.S. comparison (benchmark_type)</div>
             </div>
             <a href="/data/hp2030_benchmarks.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapPin} size="1.25rem" /></span>
             <div style={{ flex: 1 }}>
-              <strong>equity_gap_by_zcta.json</strong> — Composite equity gap scores by ZIP code
-              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Racial equity gap composite per ZCTA · Best for grant/policy mapping</div>
+              <strong>zcta_black_population_concentration.json</strong> — Black population concentration percentile by ZIP code (0 = none estimated, null = no estimate; not a disparity measure)
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Black share of residents and its percentile among Nebraska ZCTAs · ACS 5-year</div>
             </div>
-            <a href="/data/equity_gap_by_zcta.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
+            <a href="/data/zcta_black_population_concentration.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapPin} size="1.25rem" /></span>
+            <div style={{ flex: 1 }}>
+              <strong>zcta_black_white_gap.json</strong> — Black vs White gap by ZIP code
+              <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Direction-aware rate ratios from published estimates with margins of error; ZIP codes without enough reliable data are marked not_enough_data with a reason</div>
+            </div>
+            <a href="/data/zcta_black_white_gap.json" download className="btn btn--secondary" style={{ fontSize: '0.85rem' }}>Download JSON</a>
           </div>
         </div>
       </div>
@@ -1958,6 +2038,8 @@ export default function DownloadsClient() {
         <h3>Data Dictionary &amp; Codebook</h3>
         <p style={{ fontSize: '0.875rem', color: 'var(--g-ink-light)', marginBottom: 'var(--space-4)' }}>
           Every exported file uses the same {EXPORT_COLUMNS.length}-column schema. Race group codes match across all formats and geographies.
+          A group, year or place with no row in a file has no value to export: the source either suppressed it (small numbers) or did not publish it for that group or year. The Results table says which.
+          A series marked &ldquo;{SOURCE_NO_PRECISION_BADGE}&rdquo; in the list has values with no margin of error, standard error or counts to export: {SOURCE_NO_PRECISION_NOTE} A series marked &ldquo;{MODELED_BADGE}&rdquo; is a model-based estimate, not a direct count.
         </p>
         <div className="gov-table-wrap">
           <table className="gov-table" style={{ fontSize: '0.82rem' }}>
@@ -1987,7 +2069,7 @@ export default function DownloadsClient() {
             <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)', marginTop: 'var(--space-1)', lineHeight: 1.6 }}>
               Black/African American · White (Non-Hispanic) · Hispanic/Latino ·
               Asian · <GlossaryTerm glossaryKey="aian">AIAN</GlossaryTerm> ·{' '}
-              <GlossaryTerm glossaryKey="nhpi">NHPI</GlossaryTerm> · Multiracial · NE State Avg (Total)
+              <GlossaryTerm glossaryKey="nhpi">NHPI</GlossaryTerm> · Two or more races · NE State Avg (Total)
             </div>
           </div>
           <div style={{ padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)' }}>

@@ -1,0 +1,421 @@
+{
+ "note": "ABS relative standard errors and BDS rate counts re-queried per geography from api.census.gov by make_precision_fixture.py (seed 20261224, key-free).",
+ "abs": [
+  {
+   "indicator_id": "abs_employer_firms",
+   "geography_id": "31033",
+   "year": 2017,
+   "race_group": "all",
+   "var": "FIRMPDEMP",
+   "unit_multiplier": 1,
+   "api_value": 299.0,
+   "api_flag": null,
+   "api_rse": 18.9,
+   "staged_value": 299.0,
+   "staged_moe": 92.96,
+   "staged_rse": 18.9,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firms",
+   "geography_id": "31109",
+   "year": 2017,
+   "race_group": "hispanic",
+   "var": "FIRMPDEMP",
+   "unit_multiplier": 1,
+   "api_value": 87.0,
+   "api_flag": null,
+   "api_rse": 40.7,
+   "staged_value": 87.0,
+   "staged_moe": 58.25,
+   "staged_rse": 40.7,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firms",
+   "geography_id": "31147",
+   "year": 2017,
+   "race_group": "white",
+   "var": "FIRMPDEMP",
+   "unit_multiplier": 1,
+   "api_value": 252.0,
+   "api_flag": null,
+   "api_rse": 26.5,
+   "staged_value": 252.0,
+   "staged_moe": 109.85,
+   "staged_rse": 26.5,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_employment",
+   "geography_id": "31181",
+   "year": 2017,
+   "race_group": "white",
+   "var": "EMP",
+   "unit_multiplier": 1,
+   "api_value": 284.0,
+   "api_flag": null,
+   "api_rse": 24.8,
+   "staged_value": 284.0,
+   "staged_moe": 115.86,
+   "staged_rse": 24.8,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_employment",
+   "geography_id": "31155",
+   "year": 2017,
+   "race_group": "all",
+   "var": "EMP",
+   "unit_multiplier": 1,
+   "api_value": 3754.0,
+   "api_flag": null,
+   "api_rse": 20.1,
+   "staged_value": 3754.0,
+   "staged_moe": 1241.24,
+   "staged_rse": 20.1,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_employment",
+   "geography_id": "31079",
+   "year": 2017,
+   "race_group": "white",
+   "var": "EMP",
+   "unit_multiplier": 1,
+   "api_value": 15932.0,
+   "api_flag": null,
+   "api_rse": 10.4,
+   "staged_value": 15932.0,
+   "staged_moe": 2725.65,
+   "staged_rse": 10.4,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_payroll",
+   "geography_id": "31001",
+   "year": 2017,
+   "race_group": "all",
+   "var": "PAYANN",
+   "unit_multiplier": 1000,
+   "api_value": 499671.0,
+   "api_flag": null,
+   "api_rse": 13.2,
+   "staged_value": 499671000.0,
+   "staged_moe": 108498560.94,
+   "staged_rse": 13.2,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_payroll",
+   "geography_id": "31091",
+   "year": 2017,
+   "race_group": "all",
+   "var": "PAYANN",
+   "unit_multiplier": 1000,
+   "api_value": 3012.0,
+   "api_flag": null,
+   "api_rse": 9.7,
+   "staged_value": 3012000.0,
+   "staged_moe": 480609.78,
+   "staged_rse": 9.7,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_payroll",
+   "geography_id": "31155",
+   "year": 2017,
+   "race_group": "all",
+   "var": "PAYANN",
+   "unit_multiplier": 1000,
+   "api_value": 134401.0,
+   "api_flag": null,
+   "api_rse": 32.0,
+   "staged_value": 134401000.0,
+   "staged_moe": 70748686.4,
+   "staged_rse": 32.0,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_receipts",
+   "geography_id": "31047",
+   "year": 2017,
+   "race_group": "hispanic",
+   "var": "RCPPDEMP",
+   "unit_multiplier": 1000,
+   "api_value": 3519.0,
+   "api_flag": null,
+   "api_rse": 41.4,
+   "staged_value": 3519000.0,
+   "staged_moe": 2396544.57,
+   "staged_rse": 41.4,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_receipts",
+   "geography_id": "31",
+   "year": 2017,
+   "race_group": "all",
+   "var": "RCPPDEMP",
+   "unit_multiplier": 1000,
+   "api_value": 251019280.0,
+   "api_flag": null,
+   "api_rse": 1.2,
+   "staged_value": 251019280000.0,
+   "staged_moe": 4955120587.2,
+   "staged_rse": 1.2,
+   "staged_moe_level": 0.9
+  },
+  {
+   "indicator_id": "abs_employer_firm_receipts",
+   "geography_id": "31169",
+   "year": 2017,
+   "race_group": "all",
+   "var": "RCPPDEMP",
+   "unit_multiplier": 1000,
+   "api_value": 462027.0,
+   "api_flag": null,
+   "api_rse": 5.3,
+   "staged_value": 462027000.0,
+   "staged_moe": 40281823.99,
+   "staged_rse": 5.3,
+   "staged_moe_level": 0.9
+  }
+ ],
+ "bds": [
+  {
+   "indicator_id": "econdev_bds_job_creation_rate",
+   "geography_id": "31",
+   "year": 2019,
+   "staged_value": 10.92,
+   "staged_numerator": 92652.0,
+   "staged_denominator": 848482.0,
+   "num_var": "JOB_CREATION",
+   "den_var": "DENOM",
+   "api": {
+    "2019": {
+     "JOB_CREATION": 92652.0,
+     "DENOM": 848482.0,
+     "JOB_CREATION_RATE": 10.92
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_job_creation_rate",
+   "geography_id": "31055",
+   "year": 2012,
+   "staged_value": 12.272,
+   "staged_numerator": 34892.0,
+   "staged_denominator": 284321.0,
+   "num_var": "JOB_CREATION",
+   "den_var": "DENOM",
+   "api": {
+    "2012": {
+     "JOB_CREATION": 34892.0,
+     "DENOM": 284321.0,
+     "JOB_CREATION_RATE": 12.272
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_job_creation_rate",
+   "geography_id": "31025",
+   "year": 2015,
+   "staged_value": 11.999,
+   "staged_numerator": 416.0,
+   "staged_denominator": 3467.0,
+   "num_var": "JOB_CREATION",
+   "den_var": "DENOM",
+   "api": {
+    "2015": {
+     "JOB_CREATION": 416.0,
+     "DENOM": 3467.0,
+     "JOB_CREATION_RATE": 11.999
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_job_destruction_rate",
+   "geography_id": "31065",
+   "year": 2020,
+   "staged_value": 12.69,
+   "staged_numerator": 117.0,
+   "staged_denominator": 922.0,
+   "num_var": "JOB_DESTRUCTION",
+   "den_var": "DENOM",
+   "api": {
+    "2020": {
+     "JOB_DESTRUCTION": 117.0,
+     "DENOM": 922.0,
+     "JOB_DESTRUCTION_RATE": 12.69
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_job_destruction_rate",
+   "geography_id": "31095",
+   "year": 2010,
+   "staged_value": 12.445,
+   "staged_numerator": 310.0,
+   "staged_denominator": 2491.0,
+   "num_var": "JOB_DESTRUCTION",
+   "den_var": "DENOM",
+   "api": {
+    "2010": {
+     "JOB_DESTRUCTION": 310.0,
+     "DENOM": 2491.0,
+     "JOB_DESTRUCTION_RATE": 12.445
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_job_destruction_rate",
+   "geography_id": "31089",
+   "year": 2021,
+   "staged_value": 10.945,
+   "staged_numerator": 354.0,
+   "staged_denominator": 3235.0,
+   "num_var": "JOB_DESTRUCTION",
+   "den_var": "DENOM",
+   "api": {
+    "2021": {
+     "JOB_DESTRUCTION": 354.0,
+     "DENOM": 3235.0,
+     "JOB_DESTRUCTION_RATE": 10.945
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_establishment_entry_rate",
+   "geography_id": "31161",
+   "year": 2013,
+   "staged_value": 7.921,
+   "staged_numerator": 12.0,
+   "staged_denominator": 151.5,
+   "num_var": "ESTABS_ENTRY",
+   "den_var": "ESTAB",
+   "api": {
+    "2013": {
+     "ESTABS_ENTRY": 12.0,
+     "ESTAB": 150.0,
+     "ESTABS_ENTRY_RATE": 7.921
+    },
+    "2012": {
+     "ESTABS_ENTRY": 13.0,
+     "ESTAB": 153.0,
+     "ESTABS_ENTRY_RATE": 8.469
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_establishment_entry_rate",
+   "geography_id": "31067",
+   "year": 2011,
+   "staged_value": 7.666,
+   "staged_numerator": 45.0,
+   "staged_denominator": 587.5,
+   "num_var": "ESTABS_ENTRY",
+   "den_var": "ESTAB",
+   "api": {
+    "2011": {
+     "ESTABS_ENTRY": 45.0,
+     "ESTAB": 588.0,
+     "ESTABS_ENTRY_RATE": 7.666
+    },
+    "2010": {
+     "ESTABS_ENTRY": 38.0,
+     "ESTAB": 587.0,
+     "ESTABS_ENTRY_RATE": 6.441
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_establishment_entry_rate",
+   "geography_id": "31175",
+   "year": 2011,
+   "staged_value": 7.927,
+   "staged_numerator": 13.0,
+   "staged_denominator": 164.0,
+   "num_var": "ESTABS_ENTRY",
+   "den_var": "ESTAB",
+   "api": {
+    "2011": {
+     "ESTABS_ENTRY": 13.0,
+     "ESTAB": 164.0,
+     "ESTABS_ENTRY_RATE": 7.927
+    },
+    "2010": {
+     "ESTABS_ENTRY": 9.0,
+     "ESTAB": 164.0,
+     "ESTABS_ENTRY_RATE": 5.488
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_establishment_exit_rate",
+   "geography_id": "31071",
+   "year": 2015,
+   "staged_value": 5.556,
+   "staged_numerator": 5.0,
+   "staged_denominator": 90.0,
+   "num_var": "ESTABS_EXIT",
+   "den_var": "ESTAB",
+   "api": {
+    "2015": {
+     "ESTABS_EXIT": 5.0,
+     "ESTAB": 91.0,
+     "ESTABS_EXIT_RATE": 5.556
+    },
+    "2014": {
+     "ESTABS_EXIT": 5.0,
+     "ESTAB": 89.0,
+     "ESTABS_EXIT_RATE": 5.618
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_establishment_exit_rate",
+   "geography_id": "31039",
+   "year": 2017,
+   "staged_value": 6.801,
+   "staged_numerator": 22.0,
+   "staged_denominator": 323.5,
+   "num_var": "ESTABS_EXIT",
+   "den_var": "ESTAB",
+   "api": {
+    "2017": {
+     "ESTABS_EXIT": 22.0,
+     "ESTAB": 322.0,
+     "ESTABS_EXIT_RATE": 6.801
+    },
+    "2016": {
+     "ESTABS_EXIT": 17.0,
+     "ESTAB": 325.0,
+     "ESTABS_EXIT_RATE": 5.239
+    }
+   }
+  },
+  {
+   "indicator_id": "econdev_bds_establishment_exit_rate",
+   "geography_id": "31141",
+   "year": 2021,
+   "staged_value": 5.024,
+   "staged_numerator": 48.0,
+   "staged_denominator": 955.5,
+   "num_var": "ESTABS_EXIT",
+   "den_var": "ESTAB",
+   "api": {
+    "2021": {
+     "ESTABS_EXIT": 48.0,
+     "ESTAB": 967.0,
+     "ESTABS_EXIT_RATE": 5.024
+    },
+    "2020": {
+     "ESTABS_EXIT": 70.0,
+     "ESTAB": 944.0,
+     "ESTABS_EXIT_RATE": 7.368
+    }
+   }
+  }
+ ]
+}

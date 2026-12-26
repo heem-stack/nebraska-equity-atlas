@@ -24,6 +24,13 @@ const foldNames: string[] = report.outFiles.map((o: any) => o.name);
 const foldSrc = (s?: string) => !!s && /\/data\/geo_indicators_fold_/.test(s);
 const shard = (level: string, id: string): GeoShard => readJson(path.join(DATA, 'geo_shards', level, `${id}.json`));
 const folded = new Set<string>(report.foldedIdList.map((x: any) => x.id));
+/** every piece of ONE geography's shard: the core plus the parts the manifest geo_shards/<level>-parts.json names (state: one file per part; county/place: `ids` lists the shards that have the part, file <level>/<id>.<key>.json) */
+function pieces(level: string, id: string): GeoShard[] {
+  const root = path.join(DATA, 'geo_shards'); const out = [shard(level, id)];
+  const mf = path.join(root, `${level}-parts.json`);
+  if (fs.existsSync(mf)) for (const p of readJson(mf).parts as { key: string; file?: string; ids?: string[] }[]) { if (p.ids && !p.ids.includes(id)) continue; out.push(readJson(path.join(root, p.file ? p.file.replace('{id}', id) : `${level}/${id}.${p.key}.json`)) as GeoShard); }
+  return out;
+}
 
 jest.setTimeout(180000);
 
@@ -40,7 +47,8 @@ describe('fold rows are in the shards, exactly (in = out) for the pages people o
   ];
   test.each(cases)('%s: every folded row is in %s/%s with the same count, value sum and suppressed count', (_n, level, id, pick) => {
     const want = foldRows.filter(pick);
-    const got = decodeShard(shard(level, id)).filter((r) => foldSrc(r.source_file));
+    // state, county and place shards may be split into a core and domain parts (geo_shards/<level>-parts.json): a geography's rows are the core plus every part it has
+    const got = pieces(level, id).flatMap((p) => decodeShard(p)).filter((r) => foldSrc(r.source_file));
     expect(want.length).toBeGreaterThan(0);
     expect(got.length).toBe(want.length);
     const sum = (a: any[]) => a.reduce((s, r) => s + (typeof r.value === 'number' ? r.value : 0), 0);
@@ -50,11 +58,11 @@ describe('fold rows are in the shards, exactly (in = out) for the pages people o
 
   test('cities: Omaha and Lincoln carry folded rows (7-digit Census place codes were bridged to City:<Name>)', () => {
     for (const id of ['city_omaha', 'city_lincoln']) {
-      const got = decodeShard(shard('place', id)).filter((r) => foldSrc(r.source_file));
+      const got = pieces('place', id).flatMap((p) => decodeShard(p)).filter((r) => foldSrc(r.source_file));
       expect(got.length).toBeGreaterThan(50);
     }
     const want = foldRows.filter((r) => r.geography_level === 'place' && /^City:Omaha$/.test(r.geography_id)).length;
-    expect(decodeShard(shard('place', 'city_omaha')).filter((r) => foldSrc(r.source_file)).length).toBe(want);
+    expect(pieces('place', 'city_omaha').flatMap((p) => decodeShard(p)).filter((r) => foldSrc(r.source_file)).length).toBe(want);
   });
 
   test('the three domains that had zero shard data now have it at state level and for Douglas County', () => {
@@ -62,7 +70,7 @@ describe('fold rows are in the shards, exactly (in = out) for the pages people o
       const ids = new Set(shard('state', '31').ind.filter((i) => registry[i[0]]?.domain === d).map((i) => i[0]));
       expect(ids.size).toBeGreaterThan(0);
     }
-    const dg = new Set(shard('county', '31055').ind.map((i) => registry[i[0]]?.domain));
+    const dg = new Set(pieces('county', '31055').flatMap((p) => p.ind).map((i) => registry[i[0]]?.domain));
     expect(dg.has('environmental_health')).toBe(true);
     const zip = foldRows.find((r) => r.geography_level === 'zcta' && r.domain === 'child_family_welfare')!.geography_id;
     expect(new Set(shard('zcta', zip).ind.map((i) => registry[i[0]]?.domain)).has('child_family_welfare')).toBe(true);
@@ -100,12 +108,21 @@ describe('Compare, Downloads and the headline numbers agree', () => {
   const reg = createRegistry(registryDoc);
   const visible = Object.entries(registry).filter(([, e]) => !e.hidden && !e.supersededBy).map(([id]) => id);
 
-  test('Compare offers every folded indicator and says exactly how many it cannot (and names them)', () => {
+  test('Compare offers every folded indicator that has a published row and names, with a count, every one it cannot offer', () => {
     const cat = buildCatalog(reg, downloads.indicators);
     const servable = cat.servableIds;
-    for (const id of folded) expect(servable.has(id)).toBe(true);
-    expect(cat.legacyOnly).toBe(report.unresolved);
-    expect(new Set(cat.unavailable.map((u) => u.id))).toEqual(new Set(report.unresolvedList.map((u: any) => u.id)));
+    // an indicator whose rows are all suppressed or empty (downloads_meta `published` sums to 0) is not offered: the user would pick an empty indicator
+    const noPublishedRow = new Set<string>(downloads.indicators
+      .filter((i: any) => i.published && Object.values<number>(i.published).reduce((a, b) => a + b, 0) === 0).map((i: any) => i.id));
+    expect(noPublishedRow.size).toBeGreaterThan(0);
+    for (const id of folded) expect(servable.has(id)).toBe(!noPublishedRow.has(id));
+    // every id that is dropped for having no published row is listed as unavailable, and nothing else is newly dropped
+    const unavailable = new Set(cat.unavailable.map((u) => u.id));
+    for (const id of noPublishedRow) if (visible.includes(id)) expect(unavailable.has(id)).toBe(true);
+    // nothing else is dropped: every unavailable id is a known unresolved id (the fold report) or has no published row, and the count says so
+    const known = new Set<string>([...report.unresolvedList.map((u: any) => u.id), ...noPublishedRow]);
+    for (const id of unavailable) expect(known.has(id)).toBe(true);
+    expect(cat.legacyOnly).toBe(unavailable.size);
     const domains = new Set(cat.entries.map((e) => e.domain));
     expect(domains.size).toBe(14);
   });

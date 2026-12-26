@@ -22,7 +22,7 @@ function mockFetch(ok: boolean) {
   const fn = jest.fn(async (url: string) => ({
     ok,
     status: ok ? 200 : 503,
-    json: async () => (/analyze_tools_data|equity_gap_by_zcta/.test(url) ? {} : [{ geography_id: '31055' }]),
+    json: async () => (/analyze_tools_data|zcta_black_population_concentration|zcta_black_white_gap/.test(url) ? {} : [{ geography_id: '31055' }]),
   }));
   (global as unknown as { fetch: unknown }).fetch = fn;
   return fn;

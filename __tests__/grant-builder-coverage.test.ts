@@ -22,8 +22,44 @@ const ALL_DOMAINS = [
 ];
 const domainOf = (raw: string) => resolveUiFilterSlug(resolveDomainAlias(raw));
 
-const shard = (level: string, id: string): ShardRowLike[] =>
-  decodeShard(JSON.parse(fs.readFileSync(path.join(DATA, 'geo_shards', level, `${id}.json`), 'utf8')) as GeoShard) as unknown as ShardRowLike[];
+// the shard as served: the core plus every part of geo_shards/<level>-parts.json that applies to the id (no manifest = the core alone), lookup
+// tables unioned and each row's indicator / race / measure index remapped. The state shard is split, so the core alone lacks whole topics.
+const mergedShard = (level: string, id: string): GeoShard => {
+  const core = JSON.parse(fs.readFileSync(path.join(DATA, 'geo_shards', level, `${id}.json`), 'utf8')) as GeoShard;
+  const mp = path.join(DATA, 'geo_shards', `${level}-parts.json`);
+  const parts: { key: string; file?: string; ids?: string[] }[] = fs.existsSync(mp) ? (JSON.parse(fs.readFileSync(mp, 'utf8')).parts ?? []) : [];
+  const files: GeoShard[] = [core];
+  for (const part of parts) {
+    if (Array.isArray(part.ids) && !part.ids.includes(id)) continue;
+    const file = (part.file ?? `${level}/{id}.${part.key}.json`).replace(/\{id\}/g, id);
+    const pp = path.join(DATA, 'geo_shards', file);
+    if (!fs.existsSync(pp)) throw new Error(`${level}/${id}: part ${part.key} is listed in the manifest but its file is missing`);
+    files.push(JSON.parse(fs.readFileSync(pp, 'utf8')) as GeoShard);
+  }
+  if (files.length === 1) return core;
+  const out = { ...core, ind: [] as unknown[], race: [] as unknown[], meas: [] as unknown[], rows: [] as unknown[][] };
+  const seen: Record<'ind' | 'race' | 'meas', Map<string, number>> = { ind: new Map(), race: new Map(), meas: new Map() };
+  const slot = (t: 'ind' | 'race' | 'meas', e: unknown): number => {
+    const k = JSON.stringify(e);
+    let i = seen[t].get(k);
+    if (i === undefined) { i = out[t].length; out[t].push(e); seen[t].set(k, i); }
+    return i;
+  };
+  for (const x of files) {
+    const im = (x.ind as unknown[]).map((e) => slot('ind', e));
+    const rm = (x.race as unknown[]).map((e) => slot('race', e));
+    const mm = ((x.meas ?? []) as unknown[]).map((e) => slot('meas', e));
+    for (const r of x.rows as unknown as unknown[][]) {
+      const n = r.slice();
+      n[0] = im[r[0] as number];
+      n[1] = rm[r[1] as number];
+      if (n[5] != null && (n[5] as number) >= 0) n[5] = mm[n[5] as number];
+      out.rows.push(n);
+    }
+  }
+  return out as unknown as GeoShard;
+};
+const shard = (level: string, id: string): ShardRowLike[] => decodeShard(mergedShard(level, id)) as unknown as ShardRowLike[];
 
 const state = shard('state', '31');
 const tractId = fs.readdirSync(path.join(DATA, 'geo_shards', 'tract')).find((f) => f.startsWith('31055'))!.replace('.json', '');
@@ -39,10 +75,14 @@ const SHARDS_DO_NOT_CARRY = ['social_justice', 'child_family_welfare', 'environm
 // Domains whose shard indicators are, per the registry, all-races-only or not comparable across races at that geography
 // (checked indicator by indicator: acs5_b09010 / b19057 / b22003 carry only an all-races row; the rest are descriptive). Not a wiring gap.
 const SPARSE: Record<string, string[]> = {
-  county: ['social_services', 'civic_engagement'],
-  city: ['social_services', 'civic_engagement'],
-  zip: ['demographics', 'social_services', 'civic_engagement'],
+  county: ['social_services', 'criminal_justice'],
+  city: ['social_services', 'criminal_justice'],
+  zip: ['demographics', 'social_services', 'civic_engagement', 'criminal_justice'],
 };
+// (criminal_justice below state level, since the reliability gate of 2026-12-23: the justice series (BJS, FBI, CRDC, jail counts) ship neither a
+// margin of error nor counts, so the reliability standard classes them 'unknown', and an unknown value is derivable only at state level or for
+// county all-races rows. The statewide figure is used and labelled. The stale-exemption test below fails the day stat-datawriter carries
+// numerator/denominator for these series (reliability standard section 4).)
 // (civic_engagement at ZIP level: the only comparable ZIP civic series is ACS 2010-2014, older than MIN_GAP_YEAR, so the builder uses the statewide figure and says so.)
 // (civic_engagement at county and city level, after the Release 1 data freeze: the race-complete limited-English series moved to the demographics
 // domain as acs5_b16005_limited_english_rate and its civic twin nea_civ_lep_share_pct is superseded; what remains in civic at these levels is

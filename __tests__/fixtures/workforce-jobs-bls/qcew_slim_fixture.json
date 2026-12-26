@@ -1,0 +1,7 @@
+[
+ {"area_fips":"31001","own_code":"0","industry_code":"10","agglvl_code":"70","size_code":"0","year":"2024","disclosure_code":"","annual_avg_estabs":"1000","annual_avg_emplvl":"15862","total_annual_wages":"800000000","annual_avg_wkly_wage":"970"},
+ {"area_fips":"31001","own_code":"5","industry_code":"11","agglvl_code":"74","size_code":"0","year":"2024","disclosure_code":"N","annual_avg_estabs":"0","annual_avg_emplvl":"0","total_annual_wages":"0","annual_avg_wkly_wage":"0"},
+ {"area_fips":"31001","own_code":"1","industry_code":"10","agglvl_code":"71","size_code":"0","year":"2024","disclosure_code":"","annual_avg_estabs":"1","annual_avg_emplvl":"0","total_annual_wages":"0","annual_avg_wkly_wage":"0"},
+ {"area_fips":"31001","own_code":"5","industry_code":"99","agglvl_code":"74","size_code":"0","year":"2024","disclosure_code":"","annual_avg_estabs":"0","annual_avg_emplvl":"0","total_annual_wages":"0","annual_avg_wkly_wage":"0"},
+ {"area_fips":"31001","own_code":"5","industry_code":"23","agglvl_code":"74","size_code":"0","year":"2024","disclosure_code":"","annual_avg_estabs":"120","annual_avg_emplvl":"1226","total_annual_wages":"70000000","annual_avg_wkly_wage":"1098"}
+]

@@ -45,8 +45,10 @@ function ind(over: Partial<BPRSIndicator> = {}): BPRSIndicator {
     domain: 'Economics',
     domainSlug: 'economics',
     hp2030ObjectiveId: 'SDOH-01',
-    hp2030Target: 7.5,
+    hp2030Target: 8,
     hp2030Year: 2030,
+    benchmarkType: 'hp2030',
+    benchmarkDirection: 'decrease',
     hp2030Description:
       'Reduce the proportion of people living in poverty to 8.0 percent, using the national baseline of 11.8 percent from the American Community Survey in 2019 and the Nebraska comparison year.',
     unit: 'percent_0_100',

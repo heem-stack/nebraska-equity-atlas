@@ -17,6 +17,8 @@ import supplementJson from '../public/data/cna_hp2030_statewide_supplement.json'
 import fs from 'fs';
 import path from 'path';
 
+// the setup step mounts ~2,000 geography options (counties, places, ZIP code areas, tracts): allow for a loaded machine
+jest.setTimeout(30000);
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -28,7 +30,7 @@ beforeAll(() => {
   };
 });
 
-const GEO = (geoJson as unknown as CNAPageProps['geoOptions']).filter((g) => g.geography_type === 'county' || g.geography_type === 'place');
+const GEO = (geoJson as unknown as CNAPageProps['geoOptions']).filter((g) => ['county', 'place', 'zcta', 'tract'].includes(g.geography_type));
 const PROPS: CNAPageProps = {
   homeStats: homeStatsJson as unknown as HomeStats,
   hp2030: hp2030Json as unknown as CNAPageProps['hp2030'],
@@ -96,7 +98,10 @@ describe('/cna live re-test fixes', () => {
     expect(opts).toContain('Nebraska (statewide)');
     const text = container.textContent ?? '';
     expect(text).toMatch(/statewide/i);
-    expect(text).toMatch(/ZIP/);
+    expect(text).toMatch(/Nebraska statewide/);
+    // every Atlas geography level is selectable: counties, places, ZIP code areas and census tracts
+    expect(container.querySelector('optgroup[label^="ZIP code areas"]')).not.toBeNull();
+    expect(container.querySelector('optgroup[label^="Census tracts"]')).not.toBeNull();
     // choosing the statewide option is enough to continue
     await fillSetup('nebraska_statewide');
     expect(buttonLike(/Next: Prioritize/).disabled).toBe(false);
@@ -158,10 +163,28 @@ describe('/cna live re-test fixes', () => {
     await fillSetup();
     await toStep(/Next: Prioritize/);
     const text = container.textContent ?? '';
-    expect(text).toContain('HP2030 target: 7.5% by 2030');
-    expect(text).toMatch(/HP2030 target: \$77,418 by/);
-    expect(text).toMatch(/HP2030 target: \$229,300 by/);
+    expect(text).toContain('HP2030 target: 8% by 2030'); // SDOH-01 (was typed 7.5)
+    expect(text).toContain('HP2030 target: 7.6% by 2030'); // AHS-01 (was 7.7)
+    expect(text).toContain('HP2030 target: 90.7% by 2030'); // AH-08 (was AH-R01 90.0)
+    // the White non-Hispanic parity values are benchmarks, never called an HP2030 target and never given a year
+    const hpJson = hp2030Json as unknown as Record<string, { target: number }>;
+    const usd = (n: number) => '$' + n.toLocaleString('en-US');
+    expect(text).toContain('Benchmark (not an HP2030 objective): ' + usd(hpJson['economics.median_household_income_2023'].target));
+    expect(text).toContain('Benchmark (not an HP2030 objective): ' + usd(hpJson['economics.acs_ne_median_home_value_black_vs_white_2023'].target));
+    expect(text).not.toMatch(/HP2030 target: \$/);
     expect(text).not.toMatch(/HP2030 target: \d+(\.\d+)? by/);
+    expect(text).not.toMatch(/by null|NaN|undefined/);
+    // an indicator with no numeric target says so instead of printing one
+    expect(text).toContain('No numeric target is published for this indicator');
+  });
+
+  it('an unverified Black/White pair (HUD PIT homelessness rate) carries its caveat on the card', async () => {
+    await mount();
+    await fillSetup();
+    await toStep(/Next: Prioritize/);
+    const flags = Array.from(container.querySelectorAll('[data-testid="cna-unverified"]')).map((n) => n.textContent ?? '');
+    expect(flags.length).toBeGreaterThanOrEqual(1); // HUD PIT (HMDA, graduation, LILA now come from the served shard)
+    expect(flags.join(' ')).toMatch(/not independently verified against its source/i);
   });
 
   it('the BPRS card never prints a Nebraska rate the guards withheld (descriptions keep the objective only)', async () => {
@@ -200,18 +223,23 @@ describe('/cna live re-test fixes', () => {
     expect(labelOf(sliders()[2])).toMatch(/1\/10/);
   });
 
-  it('(R3-6) the fixed Black/White comparison is read-only text, not two disabled one-option selects', async () => {
+  it('(R3-6) the focal and reference groups are real selects over all eight race groups (default Black vs White), never disabled', async () => {
     await mount();
     expect(container.querySelector('select[disabled]')).toBeNull();
-    const focal = container.querySelector('#cna-focal')!;
-    const ref = container.querySelector('#cna-reference')!;
-    expect(focal.tagName).not.toBe('SELECT');
-    expect(ref.tagName).not.toBe('SELECT');
-    expect(focal.textContent).toMatch(/Black/);
-    expect(ref.textContent).toMatch(/White/);
-    // each is named by its visible label and is not presented as an editable control
+    const focal = container.querySelector('#cna-focal') as HTMLSelectElement;
+    const ref = container.querySelector('#cna-reference') as HTMLSelectElement;
+    expect(focal.tagName).toBe('SELECT');
+    expect(ref.tagName).toBe('SELECT');
+    expect(focal.value).toBe('black');
+    expect(ref.value).toBe('white');
+    const names = (s: HTMLSelectElement) => Array.from(s.options).map((o) => o.value);
+    for (const g of ['white', 'black', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial', 'other']) {
+      expect(names(focal)).toContain(g);
+      expect(names(ref)).toContain(g);
+    }
+    // each is named by its visible label
     expect(accessibleName(focal) + accessibleName(ref)).toMatch(/Focal/i);
-    expect(focal.getAttribute('role')).not.toBe('combobox');
+    expect(accessibleName(ref)).toMatch(/Reference/i);
   });
 
   it('(R3-7) the step tabs are at least 44px tall', async () => {

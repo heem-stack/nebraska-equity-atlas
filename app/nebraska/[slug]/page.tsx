@@ -325,8 +325,7 @@ function CountyView({ geo }: { geo: CountyGeo }) {
             </p>
           ) : (
             <p style={noteStyle}>
-              A Disparity Index is not available for {geo.name}: the county is too small to compute reliable comparisons across race
-              groups.
+              A Disparity Index is not shown for {geo.name}: too few race groups here have published population counts of at least 100. The race-by-race table below still lists every value that is published.
             </p>
           )}
         </section>

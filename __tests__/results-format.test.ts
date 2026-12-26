@@ -342,7 +342,7 @@ describe('suppression categories, source and measure labels', () => {
       api_bracket_floor: 'coded', api_bracket_cap: 'coded', bottom_coded: 'coded', top_coded: 'coded',
       zero_population: 'zero_population',
       api_no_estimate: 'not_published', no_estimate: 'not_published', not_published: 'not_published', source_month_missing: 'not_published',
-      incomplete_year: 'not_published', agency_not_reporting: 'not_published', zcta_not_defined_for_vintage: 'not_published',
+      incomplete_year: 'not_published', agency_not_reporting: 'not_reported', zcta_not_defined_for_vintage: 'not_published',
     };
     for (const [code, cat] of Object.entries(expected)) expect([code, f.suppressionCategory(code)]).toEqual([code, cat]);
     expect(f.suppressionCategory(undefined)).toBe('small_sample');

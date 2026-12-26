@@ -5,32 +5,37 @@ import fs from 'fs';
 import path from 'path';
 import { placesFromCrosswalk, searchPlaces, placeGeoId, plain } from '@/lib/analyze-places';
 import { geoShardTarget } from '@/lib/analyze-geo-shard';
+import { resolvePlaceSlug } from '@/lib/place-alias';
 import GEO_OPTIONS from '@/public/data/analyze_geo_options.json';
 
 const DATA = path.join(process.cwd(), 'public/data');
 const crosswalk = JSON.parse(fs.readFileSync(path.join(DATA, 'geo_crosswalk.json'), 'utf8'));
 const places = placesFromCrosswalk(crosswalk);
+// The crosswalk is the list: its place entries (593 once the 28 twin "X CDP" spellings and "Boys Town" were folded into their siblings by
+// public/data/place_aliases.json), never a number typed here.
+const CROSSWALK_PLACES = (crosswalk as Array<{ geography_type?: string }>).filter((e) => e.geography_type === 'place').length;
 
 describe('placesFromCrosswalk', () => {
-  it('lists every place of the crosswalk (622 incl. CDPs) and nothing else', () => {
-    expect(places).toHaveLength(622);
-    expect(new Set(places.map((p) => p.id)).size).toBe(622);
+  it('lists every place of the crosswalk (incl. the census-designated places) and nothing else', () => {
+    expect(CROSSWALK_PLACES).toBeGreaterThan(500);
+    expect(places).toHaveLength(CROSSWALK_PLACES);
+    expect(new Set(places.map((p) => p.id)).size).toBe(CROSSWALK_PLACES);
     expect(places.some((p) => /^\d/.test(p.name) || /ZCTA|Tract/i.test(p.name))).toBe(false);
   });
 
   it('every place has a place shard under its id', () => {
-    const missing = places.filter((p) => !fs.existsSync(path.join(DATA, 'geo_shards', 'place', `${p.id}.json`)));
+    const missing = places.filter((p) => !fs.existsSync(path.join(DATA, 'geo_shards', 'place', `${resolvePlaceSlug(p.id)}.json`))); // a twin place ("Archer CDP") has no shard of its own: its rows are in its sibling's
     expect(missing).toEqual([]);
   });
 
-  it('CDP names are spelled "Archer CDP, NE": CDP in capitals, the name in its own casing', () => {
+  it('CDP names are spelled "Berea CDP, NE": CDP in capitals, the name in its own casing', () => {
     const cdps = places.filter((p) => /\bCDP\b/i.test(p.name));
-    expect(cdps).toHaveLength(39);
+    expect(cdps.length).toBeGreaterThan(0);
     for (const p of cdps) {
       expect(p.name).toMatch(/^[A-Z][^,]* CDP, NE$/);
       expect(p.name).not.toBe(p.name.toUpperCase());
     }
-    expect(places.find((p) => p.id === 'city_archer_cdp')!.name).toBe('Archer CDP, NE');
+    expect(places.find((p) => p.id === 'city_berea_cdp')!.name).toBe('Berea CDP, NE');
   });
 
   it('names keep their own casing: McCook, O\'Neill, St. Paul', () => {
@@ -45,9 +50,10 @@ describe('placesFromCrosswalk', () => {
 });
 
 describe('searchPlaces', () => {
-  it('"arch" finds Archer first, then Archer CDP; never more than 8', () => {
+  it('"arch" finds Archer first (its twin spelling "Archer CDP" is folded into it); never more than 8', () => {
     const r = searchPlaces(places, 'arch');
-    expect(r.map((p) => p.name).slice(0, 2)).toEqual(['Archer, NE', 'Archer CDP, NE']);
+    expect(r[0].name).toBe('Archer, NE');
+    expect(r.some((p) => p.id === 'city_archer_cdp')).toBe(false);
     expect(r.length).toBeLessThanOrEqual(8);
   });
 
@@ -85,14 +91,14 @@ describe('placeGeoId and geoShardTarget', () => {
   });
 
   it('every other place uses its shard id, and that id is its shard', () => {
-    const archer = places.find((p) => p.id === 'city_archer_cdp')!;
-    expect(placeGeoId(archer, known)).toBe('city_archer_cdp');
-    expect(geoShardTarget('city_archer_cdp')).toEqual({ level: 'place', key: 'city_archer_cdp' });
-    expect(geoShardTarget('city_st._libory_cdp')).toEqual({ level: 'place', key: 'city_st._libory_cdp' });
+    const berea = places.find((p) => p.id === 'city_berea_cdp')!;
+    expect(placeGeoId(berea, known)).toBe('city_berea_cdp');
+    expect(geoShardTarget('city_berea_cdp')).toEqual({ level: 'place', key: 'city_berea_cdp' });
+    expect(geoShardTarget('city_archer_cdp')).toEqual({ level: 'place', key: 'city_archer' }); // a twin id (an old link) reads its sibling's shard (lib/place-aliases.json)
     expect(geoShardTarget("city_o'neill")).toEqual({ level: 'place', key: "city_o'neill" });
   });
 
-  it('every one of the 622 places resolves to a shard that exists', () => {
+  it('every place of the crosswalk resolves to a shard that exists', () => {
     for (const p of places) {
       const id = placeGeoId(p, known);
       const t = geoShardTarget(id)!;

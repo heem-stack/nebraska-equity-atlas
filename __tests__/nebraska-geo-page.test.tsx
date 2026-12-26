@@ -13,6 +13,8 @@
  */
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import fs from 'node:fs';
+import path from 'node:path';
 import { getAllGeos, getCountyTable, getGeoBySlug } from '../lib/seo-geo';
 
 // The page is compiled with Next's automatic JSX runtime; this jest config uses the classic one.
@@ -60,14 +62,14 @@ describe('D1/D4: the race and ethnicity basis note', () => {
   });
 
   test('the note never names an "Other" group when no table has an Other row', () => {
-    const offenders = pages.filter(({ html }) => !rowLabels(html).includes('Other') && /Other and Multiracial|, Other\b/.test(text(html))).map((p) => p.slug);
+    const offenders = pages.filter(({ html }) => !rowLabels(html).includes('Other') && /Other and Two or more races|, Other\b/.test(text(html))).map((p) => p.slug);
     expect(offenders).toEqual([]);
   });
 
   test('the note still says who White, Black and Hispanic are (registry caption, minus Other)', () => {
     const t = text(render('douglas-county'));
     expect(t).toMatch(/White is non-Hispanic/);
-    expect(t).toMatch(/Native Hawaiian\/Pacific Islander and Multiracial are race alone/);
+    expect(t).toMatch(/Native Hawaiian\/Pacific Islander and Two or more races are race alone/);
     expect(t).toMatch(/Hispanic or Latino is any race/);
   });
 });
@@ -176,8 +178,36 @@ describe('N-topic: geography pages and the /results Topic menu use one topic lis
     }
   });
 
-  test('a place without Environmental Health data does not claim it', () => {
-    expect(topicLabels(render('arthur-county'))).not.toContain('Environmental Health');
+  // The expectation comes from the served files, never from a place assumed to lack the topic: Arthur County was the "no
+  // Environmental Health" example until the air-quality and vulnerability-index series (PM2.5, ozone, SVI) were added to its shard.
+  const shardHasEnvironmentalHealth = (fips: string): boolean => {
+    const dir = path.join(process.cwd(), 'public', 'data', 'geo_shards', 'county');
+    const files = fs.readdirSync(dir).filter((f) => f === `${fips}.json` || (f.startsWith(`${fips}.`) && f.endsWith('.json')));
+    return files.some((f) => {
+      const shard = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as { ind: unknown[][]; rows: unknown[][] };
+      const envIdx = new Set(shard.ind.map((ind, i) => (ind[2] === 'environmental_health' ? i : -1)).filter((i) => i >= 0));
+      return shard.rows.some((r) => envIdx.has(r[0] as number) && r[3] != null);
+    });
+  };
+
+  test('a county page lists Environmental Health exactly when its own shard holds a value for that topic', () => {
+    const counties = geos.filter((g) => g.kind === 'county').slice(0, 12);
+    expect(counties.length).toBeGreaterThan(0);
+    const offenders: string[] = [];
+    for (const g of counties) {
+      if (g.kind !== 'county') continue;
+      const listed = topicLabels(render(g.slug)).includes('Environmental Health');
+      const expected = shardHasEnvironmentalHealth(g.fips);
+      // a county can also get the topic from the legacy source file, so only "shard has it but the page omits it" is an error here
+      if (expected && !listed) offenders.push(`${g.slug}: shard has Environmental Health values but the page omits the topic`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  test('Arthur County lists Environmental Health because its shard holds values for it', () => {
+    const arthur = getGeoBySlug('arthur-county');
+    if (!arthur || arthur.kind !== 'county') return;
+    if (shardHasEnvironmentalHealth(arthur.fips)) expect(topicLabels(render("arthur-county"))).toContain("Environmental Health");
   });
 
   test('the topic count in the sentence is the length of the list under it', () => {

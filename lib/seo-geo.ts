@@ -11,6 +11,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createRegistry, type IndicatorRegistry, type Registry } from './indicator-registry';
 import { domainChips } from './domain-chips';
+import { TWO_OR_MORE_RACES_LABEL } from './race-label-constants';
+import { getPlaceAliases, resolvePlaceSlug, withoutPlaceAliasTwins } from './place-alias';
 import {
   CANONICAL_DOMAINS,
   canonicalDomain,
@@ -71,7 +73,7 @@ export const RACE_LABELS: Record<TableRace, string> = {
   asian: 'Asian American',
   aian: 'American Indian/Alaska Native',
   nhpi: 'Native Hawaiian/Pacific Islander',
-  multiracial: 'Multiracial',
+  multiracial: TWO_OR_MORE_RACES_LABEL,
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -124,19 +126,23 @@ export interface ShardTable {
   indicatorCount: number; // distinct registered, non-hidden, non-superseded indicators with a published value
   dataPoints: number; // published values (suppressed, unreliable and hidden rows are not counted)
   domains: DomainTally[]; // canonical domains, most indicators first
+  admitted: boolean; // passesQualityGate on each group's newest value (see decodeShard): whether the place or ZIP area gets a page
 }
 
 // ---------------------------------------------------------------------------------------------
 // Shard reading
 // ---------------------------------------------------------------------------------------------
-const EMPTY_SHARD_TABLE: ShardTable = { name: null, table: {}, year: 0, indicatorCount: 0, dataPoints: 0, domains: [] };
+const EMPTY_SHARD_TABLE: ShardTable = { name: null, table: {}, year: 0, indicatorCount: 0, dataPoints: 0, domains: [], admitted: false };
 
 interface RawShard {
   v: number;
   gn?: string;
   ind: [string, string | null, string | null, string | null, number][];
   race: [string, string | null][];
-  rows: [number, number, number | string, number | null, number, number][];
+  src?: unknown[];
+  meas?: string[];
+  why?: unknown[];
+  rows: [number, number, number | string, number | null, number, number, ...unknown[]][];
 }
 
 const shardCache = new Map<string, ShardTable | null>();
@@ -171,7 +177,8 @@ function progressDir(): string {
   return progressDirCache;
 }
 
-function readShardTableFromDisk(level: ShardLevel, id: string): ShardTable | null {
+function readShardTableFromDisk(level: ShardLevel, rawId: string): ShardTable | null {
+  const id = level === 'place' ? resolvePlaceSlug(rawId) : rawId; // a twin id reads its sibling's shard
   const key = `${level}/${id}`;
   if (shardCache.has(key)) return shardCache.get(key)!;
   const file = path.join(SHARD_DIR, level, `${id}.json`);
@@ -179,7 +186,8 @@ function readShardTableFromDisk(level: ShardLevel, id: string): ShardTable | nul
     shardCache.set(key, null);
     return null;
   }
-  const stamp = fileStamp(file);
+  // a table is built from the core AND its parts (any level): the progress cache must notice a change in any of them
+  const stamp = [fileStamp(file), fileStamp(path.join(SHARD_DIR, `${level}-parts.json`)), ...partFilesFor(SHARD_DIR, level, id).map(fileStamp)].join('|');
   const progressFile = path.join(progressDir(), `${level}__${id}.json`);
   try {
     const saved = JSON.parse(fs.readFileSync(progressFile, 'utf8')) as { stamp: string; out: ShardTable };
@@ -243,9 +251,84 @@ function envHealthFor(level: ShardLevel, id: string, name: string | null): Legac
   return envHealthCounts().get(key) ?? null;
 }
 
-function decodeShard(level: ShardLevel, id: string, file: string): ShardTable {
+// ─── Overflow parts (any level) ─────────────────────────────────────────────────────────────────────────────────────
+// geo_shards/<level>-parts.json: { v: 1, parts: [{ key, file?, ids?, domains }] } (contract: integration-runbook.md section 7). A part holds more rows of the SAME
+// geography, so it is never a geography of its own: the default part file is <level>/<id>.<key>.json beside the core, and `ids` (when given) names the shards that have it.
+interface PartRef { key: string; file?: string; ids?: string[] }
+
+function readPartRefs(shardsRoot: string, level: string): PartRef[] {
+  const manifestFile = path.join(shardsRoot, `${level}-parts.json`);
+  if (!fs.existsSync(manifestFile)) return [];
+  return readJsonFile<{ parts?: PartRef[] }>(manifestFile).parts ?? [];
+}
+
+/** the part's path under geo_shards, forward slashes: its `file` ({id} replaced) or <level>/<id>.<key>.json */
+function partRelPath(level: string, id: string, p: PartRef): string {
+  return (p.file ?? `${level}/{id}.${p.key}.json`).replace(/^\/+/, '').replace(/\{id\}/g, id);
+}
+
+/** absolute paths of the part files that belong to this shard, in manifest order (none when the level is not split or the shard is not in a part's `ids`) */
+export function partFilesFor(shardsRoot: string, level: string, id: string): string[] {
+  return readPartRefs(shardsRoot, level)
+    .filter((p) => !p.ids || p.ids.includes(id))
+    .map((p) => path.join(shardsRoot, ...partRelPath(level, id, p).split('/')));
+}
+
+/**
+ * The geographies that have a core shard in geo_shards/<level>: every <id>.json EXCEPT the part files the level's manifest names. A part file sits beside its
+ * core (county/31055.health.json), so listing the directory alone would count it as a second geography (a duplicate city, a county with a dotted id). Place
+ * ids may legitimately contain a dot (city_st._paul), so a part is recognised by the manifest, never by a dot in the name.
+ */
+export function shardIdsOnDisk(shardsRoot: string, level: string): string[] {
+  const dir = path.join(shardsRoot, level);
+  const names = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+  const parts = readPartRefs(shardsRoot, level);
+  if (!parts.length) return names;
+  const partNames = new Set<string>();
+  for (const id of names) {
+    for (const p of parts) {
+      if (p.ids && !p.ids.includes(id)) continue;
+      const rel = partRelPath(level, id, p);
+      if (path.posix.dirname(rel) === level) partNames.add(path.posix.basename(rel).replace(/\.json$/, ''));
+    }
+  }
+  return names.filter((n) => !partNames.has(n));
+}
+
+/**
+ * One geography's core shard plus its overflow parts. Each part is a v1 shard with its own indicator, race, source, measure and reason dictionaries, so its
+ * rows are re-indexed onto the core's lists. No manifest (or an id outside a part's `ids`) = the core is everything. A part the manifest names for this id that
+ * is missing on disk is an error (a silently shorter table would read as no data), never skipped.
+ */
+export function readShardWithParts(level: ShardLevel, id: string, file: string): RawShard {
+  const core = readJsonFile<RawShard>(file);
+  const root = path.dirname(path.dirname(file));
+  for (const partFile of partFilesFor(root, level, id)) {
+    const p = readJsonFile<RawShard>(partFile);
+    if (p.v !== 1) throw new Error(`${level}/${id} part ${path.basename(partFile)}: unsupported shard version ${p.v}`);
+    const iOff = core.ind.length;
+    const rOff = core.race.length;
+    const sOff = (core.src ??= []).length;
+    const meas = (core.meas ??= ['']);
+    const mOff = meas.length - 1; // meas[0] is the "no measure" slot in every shard; a part's meas[k>0] becomes core index k + mOff
+    const why = (core.why ??= []);
+    const wOff = why.length;
+    for (const e of p.ind) core.ind.push([e[0], e[1], e[2], e[3], e[4] + sOff]);
+    core.race.push(...p.race);
+    (core.src as unknown[]).push(...(p.src ?? []));
+    meas.push(...(p.meas ?? ['']).slice(1));
+    why.push(...(p.why ?? []));
+    for (const r of p.rows) {
+      const [i, ri, y, v, s, mi, ...extra] = r;
+      core.rows.push([i + iOff, ri + rOff, y, v, s > 1 ? s + wOff : s, mi > 0 ? mi + mOff : mi, ...extra]);
+    }
+  }
+  return core;
+}
+
+export function decodeShard(level: ShardLevel, id: string, file: string): ShardTable {
   const key = `${level}/${id}`;
-  const shard = readJsonFile<RawShard>(file);
+  const shard = readShardWithParts(level, id, file);
   if (shard.v !== 1) throw new Error(`${key}: unsupported shard version ${shard.v}`);
   const registry = getRegistry();
   const measureOfInd = shard.ind.map((i) => SHARD_TO_MEASURE.get(i[0]) ?? null);
@@ -258,7 +341,10 @@ function decodeShard(level: ShardLevel, id: string, file: string): ShardTable {
   // A shard lists the same indicator id once per source, so distinct ids (not entries) are counted.
   const publishedInds = new Set<string>();
   let dataPoints = 0;
-  const best = new Map<string, { year: number; value: number }>(); // `${measure}|${race}` -> latest value
+  // `${measure}|${race}` -> every published value by year; the page shows ONE vintage (the newest year of any page measure), so a cell
+  // is that year's value or nothing: a group suppressed in the page year must not show an older year's value (Adams County Black
+  // median household income $115,946 was the 2021 figure under a 2020-2024 heading; 8-10% of county, place and ZIP cells were older)
+  const cells = new Map<string, Map<number, number>>();
   let year = 0;
   for (const [i, ri, y, value, suppressed] of shard.rows) {
     // publishedValue is the one guard every page uses: suppressed rows (any reason) return null, so a
@@ -275,8 +361,9 @@ function decodeShard(level: ShardLevel, id: string, file: string): ShardTable {
     const yr = Number(y);
     if (!Number.isFinite(yr)) continue;
     const k = `${m.id}|${race}`;
-    const cur = best.get(k);
-    if (!cur || yr > cur.year) best.set(k, { year: yr, value: pv });
+    let byYear = cells.get(k);
+    if (!byYear) { byYear = new Map(); cells.set(k, byYear); }
+    byYear.set(yr, pv);
     if (yr > year) year = yr;
   }
   // indicators that /results reads from a source file with no shard (see envHealthCounts); never double-counted
@@ -298,11 +385,18 @@ function decodeShard(level: ShardLevel, id: string, file: string): ShardTable {
     .map(([slug, indicators]) => ({ slug, label: domainLabel(slug), indicators }))
     .sort((a, b) => b.indicators - a.indicators || a.label.localeCompare(b.label));
   const table: RaceTable = {};
-  for (const [k, { value }] of Array.from(best)) {
+  const admission: RaceTable = {};
+  for (const [k, byYear] of Array.from(cells)) {
     const [mid, race] = k.split('|');
-    (table[mid] ??= {})[race as TableRace] = value;
+    const value = byYear.get(year);
+    if (value !== undefined) (table[mid] ??= {})[race as TableRace] = value;
+    // admission: the long-standing rule that decides which places and ZIP areas get a page counts a group's newest published value, whatever its year.
+    // The page itself prints only the page year's cells (above), so a place whose other groups are published only in older years keeps its URL and
+    // shows what is current (its all-resident and White figures) with the comparison columns blank; its URL never depends on a stale number being shown.
+    const newest = Math.max(...Array.from(byYear.keys()));
+    (admission[mid] ??= {})[race as TableRace] = byYear.get(newest);
   }
-  const out: ShardTable = { name: shard.gn ?? null, table, year, indicatorCount: publishedInds.size, dataPoints, domains };
+  const out: ShardTable = { name: shard.gn ?? null, table, year, indicatorCount: publishedInds.size, dataPoints, domains, admitted: passesQualityGate(admission) };
   return out;
 }
 
@@ -721,14 +815,13 @@ function computeCities(): CityGeo[] {
   }
   const taken = new Set<string>(counties.map((c) => c.slug));
   const cities: CityGeo[] = [];
-  const ids = fs
-    .readdirSync(path.join(SHARD_DIR, 'place'))
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => f.slice(0, -5))
+  const ids = withoutPlaceAliasTwins(shardIdsOnDisk(SHARD_DIR, 'place')) // part files (place-parts.json) are not places
+    // a twin place ("Archer CDP" beside "Archer", "Boys Town" beside "Boys") is the same place as its sibling: one page, never two
+    // (lib/place-aliases.json); once the shards are rebuilt no twin shard exists, and until then a leftover one is not listed
     .sort();
   for (const shardId of ids) {
     const st = readShardTableFromDisk('place', shardId);
-    if (!st || !passesQualityGate(st.table)) continue;
+    if (!st || !st.admitted) continue;
     const name = placeDisplayName(st.name, shardId);
     let slug = slugify(name);
     if (!slug) continue;
@@ -785,7 +878,7 @@ function computeZips(): ZipGeo[] {
   for (const f of gj.features) {
     const zip = f.properties.ZCTA5;
     const st = readShardTableFromDisk('zcta', zip);
-    if (!st || !passesQualityGate(st.table)) continue;
+    if (!st || !st.admitted) continue;
     const lon = Number(f.properties.INTPTLON);
     const lat = Number(f.properties.INTPTLAT);
     const shape = shapes.find((s) => pointInRing(lon, lat, s.ring));
@@ -855,10 +948,12 @@ function fileStamp(abs: string): string {
 function indexFingerprint(): string {
   const parts: string[] = [`v${INDEX_VERSION}`, process.env.SEO_ZIP_PAGES ?? ''];
   for (const lvl of ['state', 'county', 'place', 'zcta']) parts.push(dirStamp(path.join(SHARD_DIR, lvl)));
+  for (const lvl of ['state', 'county', 'place', 'zcta']) parts.push(fileStamp(path.join(SHARD_DIR, `${lvl}-parts.json`))); // every table is core + parts
   for (const f of ['indicator_registry.json', 'geo_crosswalk.json', 'county_equity_index.json', 'nebraska-counties.geojson', 'nebraska-zips.geojson', 'domains_meta.json', ENV_HEALTH_FILE]) {
     parts.push(fileStamp(path.join(DATA_DIR, f)));
   }
   for (const f of ['seo-geo.ts', 'data-guards.ts', 'indicator-registry.ts', 'data-standard-constants.json', 'domain-chips.ts']) parts.push(fileStamp(path.join(ROOT, 'lib', f)));
+  parts.push(JSON.stringify(getPlaceAliases())); // the twin-place map decides which place pages exist
   return parts.join('|');
 }
 

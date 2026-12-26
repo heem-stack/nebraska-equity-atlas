@@ -1,0 +1,595 @@
+[
+ {
+  "id": "SS003",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B22005",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "unit": "fraction",
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2015,
+   2024
+  ],
+  "hints": {
+   "2": "Food Stamps/SNAP"
+  },
+  "_recovered": "discover.mjs: 459/459 county 2022"
+ },
+ {
+  "id": "SS003",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B22003",
+  "mode": "all",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "unit": "fraction",
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2015,
+   2024
+  ]
+ },
+ {
+  "id": "SS005",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B25003",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "unit": "fraction",
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2015,
+   2024
+  ],
+  "_recovered": "discover.mjs: 459/459"
+ },
+ {
+  "id": "SS005",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B25003",
+  "mode": "all",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "unit": "fraction",
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2015,
+   2024
+  ]
+ },
+ {
+  "id": "SS006",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B18101",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   3,
+   6,
+   9
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "unit": "fraction",
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2015,
+   2024
+  ],
+  "_recovered": "race-scan 538/538"
+ },
+ {
+  "id": "INF003",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B28009",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "unit": "fraction",
+  "levels": [
+   "county"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "raceLetters": {
+   "white": "A"
+  },
+  "_recovered": "discover.mjs: 527/527 with White ALONE (A), not non-Hispanic"
+ },
+ {
+  "id": "acs_poverty_zcta",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B17001",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_recovered": "810/810"
+ },
+ {
+  "id": "acs_edu_bachelors_zcta",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "C15002",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   6,
+   11
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_recovered": "789/789"
+ },
+ {
+  "id": "acs_renter_rate_zcta",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B25003",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_recovered": "704/704"
+ },
+ {
+  "id": "acs_no_internet_zcta",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B28009",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   6
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "hints": {
+   "6": "No [Cc]omputer"
+  },
+  "_recovered": "788/788: the formula is \"No Computer\", not \"no internet subscription\" (label mismatch)"
+ },
+ {
+  "id": "acs_snap_zcta",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B22005",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_recovered": "704/704"
+ },
+ {
+  "id": "bachelor_degree_rate",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "C15002",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   6,
+   11
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "place"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "_recovered": "white/hispanic/asian/black exact; aian rows equal iteration A (White alone): wrong race code"
+ },
+ {
+  "id": "owner_occupancy_rate",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B25003",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "place"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "_recovered": "white/hispanic/asian/black exact; aian rows equal iteration A (White alone): wrong race code"
+ },
+ {
+  "id": "owner_occupancy_rate",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B25003",
+  "mode": "all",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "place"
+  ],
+  "years": [
+   2022,
+   2022
+  ]
+ },
+ {
+  "id": "acs_commute_share_walked",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B08105",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   5
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "state",
+   "county",
+   "place",
+   "zcta",
+   "tract"
+  ],
+  "years": [
+   2015,
+   2024
+  ],
+  "_recovered": "347/347 county 2022"
+ },
+ {
+  "id": "acs_commute_share_walked",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B08301",
+  "mode": "all",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   19
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "state",
+   "county",
+   "place",
+   "zcta",
+   "tract"
+  ],
+  "years": [
+   2015,
+   2024
+  ],
+  "_recovered": "93/93"
+ },
+ {
+  "id": "DEM003",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B01002",
+  "mode": "iter",
+  "kind": "median",
+  "survey": "acs5",
+  "var": 1,
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2010,
+   2023
+  ],
+  "unit": "years"
+ },
+ {
+  "id": "DEM003",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B01002",
+  "mode": "all",
+  "kind": "median",
+  "survey": "acs5",
+  "var": 1,
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2010,
+   2023
+  ],
+  "unit": "years"
+ },
+ {
+  "id": "population_white",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B01001",
+  "mode": "iter",
+  "kind": "count",
+  "survey": "acs5",
+  "vars": [
+   1
+  ],
+  "levels": [
+   "tract"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "unit": "count",
+  "_recovered": "White alone count (iteration A) as table B01001A",
+  "raceLetters": {
+   "white": "A"
+  }
+ },
+ {
+  "id": "black_population",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B01001",
+  "mode": "iter",
+  "kind": "count",
+  "survey": "acs5",
+  "vars": [
+   1
+  ],
+  "levels": [
+   "place"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "unit": "count"
+ },
+ {
+  "id": "nea_sj_acs_pct_poverty",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B17001",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_recovered": "discover.mjs 6/6"
+ },
+ {
+  "id": "nea_sj_acs_pct_child_poverty",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B17020",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   3,
+   4,
+   5
+  ],
+  "den": [
+   3,
+   4,
+   5,
+   11,
+   12,
+   13
+  ],
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_recovered": "race-scan 6/6"
+ },
+ {
+  "id": "acs5_2023_b25014_overcrowded_pct",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B25014",
+  "mode": "iter",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "raceLetters": {
+   "white": "A"
+  },
+  "_recovered": "93/93 county with White ALONE (A)"
+ },
+ {
+  "id": "acs5_2023_b25014_overcrowded_pct",
+  "family": "cfg-recovered",
+  "domain": "",
+  "table": "B25014",
+  "mode": "all",
+  "kind": "rate",
+  "survey": "acs5",
+  "num": [
+   5,
+   6,
+   7,
+   11,
+   12,
+   13
+  ],
+  "den": [
+   1
+  ],
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ]
+ }
+]

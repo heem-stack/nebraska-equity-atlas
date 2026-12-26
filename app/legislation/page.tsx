@@ -221,7 +221,7 @@ export default function LegislationPage() {
             })}
           </div>
           <div className="leg-panel-note" style={{ marginTop: '0.5rem' }}>
-            Source: ACS 2023 · NE Legislature
+            Unverified: the population shares in this table match no published Census table (the rows add to 101.7%) and the legislator shares come from the Legislature&apos;s own disclosures. Use the Results page for verified population shares.
           </div>
           <div className="leg-panel-note" style={{ marginTop: '0.25rem', fontSize: '0.7rem', opacity: 0.75 }}>
             * Demographic data not publicly disclosed for some legislators.

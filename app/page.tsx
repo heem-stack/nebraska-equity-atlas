@@ -195,7 +195,7 @@ export default function Home() {
           Nebraska Equity Atlas is a free, public data tool from PPRP Innovations in Omaha, Nebraska. It shows how
           outcomes differ by race and ethnicity across the state, with about {indicatorCountApprox} indicators in{' '}
           {domainCount} domains, covering {raceGroupCount} race and ethnicity groups and{' '}
-          {geoUnitCount.toLocaleString()} geographic units: Nebraska as a whole, all 93 counties, cities and towns, and ZIP codes.
+          {geoUnitCount.toLocaleString()} geographic units: Nebraska as a whole, all 93 counties, cities and towns, ZIP codes and census tracts.
         </p>
         <p style={{ marginTop: '0.75rem' }}>
           Every indicator comes from public sources: {SOURCE_LIST}, along with state and federal education,

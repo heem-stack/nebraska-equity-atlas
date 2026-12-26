@@ -11,8 +11,14 @@
 import { useState, useMemo, useId, useEffect } from 'react';
 import type { IndicatorRow } from '@/lib/types';
 import { RACE_COLORS } from '@/lib/types';
+import { TWO_OR_MORE_RACES_LABEL } from '@/lib/race-label-constants';
 import RaceBasisNote from '@/components/race-basis-note';
+import PrecisionNote from '@/components/precision-note';
+import RaceGroupNote from '@/components/race-group-note';
+import CoverageNotes from '@/components/coverage-notes';
 import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
+import { fetchData } from '@/lib/fetch-data';
+import { loadCellAvailability, groupsWithoutLine, type AvailabilityData } from '@/lib/cell-availability';
 import { publishedValue, canonicalDomain, domainLabel as guardDomainLabel } from '@/lib/data-guards';
 import HP2030_RAW from '@/public/data/hp2030_benchmarks.json';
 
@@ -35,7 +41,7 @@ const IND_TO_HP2030_KEY: Record<string, string> = {
 const RACE_LABELS: Record<string, string> = {
   ne_state_avg: 'NE State Avg',
   black: 'Black', white: 'White', hispanic: 'Hispanic',
-  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: 'Multiracial',
+  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multiracial: TWO_OR_MORE_RACES_LABEL,
 };
 
 const domainLabel = guardDomainLabel;
@@ -75,6 +81,13 @@ export default function TrendsClient({ data }: Props) {
   const clipId = useId();
   // The registry names superseded ids (their cells live under the replacement id): keep them out of the picker.
   const [registry, setRegistry] = useState<Registry | null>(null);
+  // why a group has no line (suppressed by the source for small numbers, not published ...): the pipeline's availability files
+  const [availability, setAvailability] = useState<AvailabilityData | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadCellAvailability((u) => fetchData(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })).then((a) => { if (live) setAvailability(a); });
+    return () => { live = false; };
+  }, []);
   useEffect(() => {
     let live = true;
     loadIndicatorRegistry().then(r => { if (live) setRegistry(r); }).catch(() => undefined);
@@ -190,13 +203,21 @@ export default function TrendsClient({ data }: Props) {
   }
 
   const activeSeries = RACE_ORDER.filter((r) => series.has(r));
+  const noLine = useMemo(
+    () => (indicatorId ? groupsWithoutLine(availability, indicatorId, 'state', RACE_ORDER.filter((r) => r !== 'ne_state_avg'), new Set(series.keys()), (r) => RACE_LABELS[r] ?? r) : []),
+    [availability, indicatorId, series],
+  );
 
   const hp2030Target = useMemo(() => {
     if (!indicatorId) return null;
     const key = IND_TO_HP2030_KEY[indicatorId];
     if (!key) return null;
-    const entry = (HP2030_RAW as unknown as Record<string, { value: number }>)[key];
-    return entry?.value ?? null;
+    // the benchmark file's field is `target` (this read `value`, which does not exist, so the reference line never showed); a parity or U.S. comparison
+    // entry is labelled as such, never as an HP2030 objective
+    const entry = (HP2030_RAW as unknown as Record<string, { target: number | null; benchmark_type?: string }>)[key];
+    if (!entry || entry.target == null || !Number.isFinite(Number(entry.target))) return null;
+    const type = entry.benchmark_type ?? 'hp2030';
+    return { value: Number(entry.target), label: type === 'parity' ? 'White non-Hispanic' : type === 'national_comparison' ? 'U.S. comparison' : 'HP2030' };
   }, [indicatorId]);
 
   function handleMouseMove(e: React.MouseEvent<SVGSVGElement>) {
@@ -244,6 +265,9 @@ export default function TrendsClient({ data }: Props) {
       </div>
 
       {indicatorId && <RaceBasisNote ids={[indicatorId]} registry={registry} />}
+      {indicatorId && <PrecisionNote ids={[indicatorId]} registry={registry} />}
+      {indicatorId && <RaceGroupNote ids={[indicatorId]} registry={registry} />}
+      {(indicatorId || domain) && <CoverageNotes ids={indicatorId ? [indicatorId] : []} domains={domain ? [domain] : []} registry={registry} />}
 
       {!indicatorId ? (
         <p style={{ color: '#71767a', fontSize: 13 }}>Select an indicator to view its trend over time.</p>
@@ -303,18 +327,18 @@ export default function TrendsClient({ data }: Props) {
             )}
 
             {/* HP2030 target reference line */}
-            {hp2030Target != null && hp2030Target >= minVal && hp2030Target <= maxVal * 1.05 && (
+            {hp2030Target != null && hp2030Target.value >= minVal && hp2030Target.value <= maxVal * 1.05 && (
               <g>
                 <line
-                  x1={PAD.left} y1={yPos(hp2030Target)}
-                  x2={PAD.left + plotW} y2={yPos(hp2030Target)}
+                  x1={PAD.left} y1={yPos(hp2030Target.value)}
+                  x2={PAD.left + plotW} y2={yPos(hp2030Target.value)}
                   stroke="#2e7d32" strokeWidth={1.5} strokeDasharray="6 3"
                 />
                 <text
-                  x={PAD.left + plotW - 2} y={yPos(hp2030Target) - 3}
+                  x={PAD.left + plotW - 2} y={yPos(hp2030Target.value) - 3}
                   textAnchor="end" fontSize={8} fill="#2e7d32"
                 >
-                  HP2030: {hp2030Target}
+                  {hp2030Target.label}: {hp2030Target.value}
                 </text>
               </g>
             )}
@@ -372,6 +396,11 @@ export default function TrendsClient({ data }: Props) {
             ))}
           </div>
         </div>
+      )}
+      {indicatorId && years.length >= 2 && noLine.length > 0 && (
+        <ul data-testid="trend-no-line" aria-label="Groups with no line" style={{ margin: '0.5rem 0 0', paddingLeft: '1.25rem', fontSize: 12, color: '#565c65', lineHeight: 1.5 }}>
+          {noLine.map((g) => <li key={g.race} data-availability={g.kind}><strong>{g.label}:</strong> no line. {g.text}.</li>)}
+        </ul>
       )}
     </div>
   );

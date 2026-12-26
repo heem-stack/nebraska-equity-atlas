@@ -20,7 +20,7 @@ const FAQS: FAQ[] = [
   {
     category: 'search',
     q: 'What does the REI (Racial Equity Index) score mean?',
-    a: 'The REI (Racial Equity Index) score measures parity between a focal racial or ethnic group and a selected reference population (White/non-Hispanic by convention) across all indicators in a domain. Higher scores indicate less disparity — scores closer to 100 mean the group\'s outcomes align more closely with the reference population benchmark. A score of 100 represents perfect parity; a score of 0 represents the maximum observed disparity. Scores are capped at 100. REI is a composite built from each indicator\'s individual Equity Gap Score — see the Glossary for that per-indicator measure.',
+    a: 'The REI (Racial Equity Index, REI-NE) is a 0 to 100 parity score for a place: a score of 100 means the group is at parity with, or better than, White (the reference group) on every indicator, and 50 means the group fares on average as badly as a rate ratio of 2.0 against White. Each group is compared with White on each indicator using the same year and the indicator\'s direction (higher or lower is better); indicator scores are averaged into domain scores and domain scores into the REI. Higher is more equitable. Places with too little reliable race-by-race data are shown as Not rated, never as a low score. Tiers: 91 or more Strong equity, 67 to 90 Moderate equity, 50 to 66 Significant disparity, under 50 Severe disparity; a strong score is labelled Mixed equity when any domain scores below 67.',
   },
   {
     category: 'search',
@@ -65,7 +65,7 @@ const FAQS: FAQ[] = [
   {
     category: 'analyze',
     q: 'How is the REI composite score calculated?',
-    a: 'The REI composite score averages the absolute percentage-point gaps (each indicator\'s Equity Gap Score) between a focal population and the White (non-Hispanic) reference population across all available indicators in a domain. For example, if Black or African American residents have a poverty rate 10 points above the White (non-Hispanic) rate and a graduation rate 8 points below, the composite gap for those two indicators is 9 points. The White (non-Hispanic) population is used as the reference group by methodological convention — it is not a normative judgment. The score is intended as a summary signal, not a precise index.',
+    a: 'For each indicator, a group\'s performance is its value divided by White\'s value (or White\'s divided by the group\'s when lower is better), and its parity score is 100 times the smaller of that number and 1. Example: if Black residents have a poverty rate twice White\'s, the parity score for that indicator is 50. A place needs at least two indicators in a domain and at least two domains to be rated, and a group value is used only when it is not suppressed and rests on at least 100 people. The White (non-Hispanic) population is the reference by methodological convention, not a normative judgment. The score is a summary signal, not a precise index; the 95% range shown with it reflects which indicators are available, not sampling error.',
   },
   {
     category: 'analyze',
@@ -134,7 +134,7 @@ const GLOSSARY_TERMS: GlossaryItem[] = [
   {
     term: 'REI',
     definition:
-      "Racial Equity Index — a composite score used in this atlas to summarize the magnitude of racial disparities across a domain. Higher REI scores indicate closer alignment with the selected reference population (White/non-Hispanic by default) — less disparity. A score of 100 represents perfect parity; a score of zero represents the maximum observed disparity. Scores are capped at 100 — when a group's outcomes exceed the reference population benchmark for a given indicator, that indicator's parity contribution is treated as 100.",
+      "Racial Equity Index (REI-NE) — a composite 0–100 parity score. Each group's value is compared with White's on every indicator in the same place and year, applying the indicator's direction; the indicator score is 100 × the smaller of the resulting ratio and 1, so 100 means at parity with or better than White and 50 means twice as bad. Indicator scores average into domain scores and domain scores into the REI. A place without enough reliable race-by-race data is Not rated.",
   },
   {
     term: 'RR (Rate Ratio)',
@@ -364,7 +364,7 @@ export default function HelpClient({ stats }: HelpClientProps) {
             <p>
               Demographic and economic indicators from the{' '}
               <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener noreferrer">U.S. Census Bureau American Community Survey</a>,
-              2024 vintage (2019–2023 reference period). Race/ethnicity categories follow OMB standards.
+              the 2020–2024 release (the latest), with earlier releases kept by year. Race/ethnicity categories follow OMB standards.
             </p>
           </div>
           <div className="help-method-card">

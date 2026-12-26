@@ -42,8 +42,9 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'acs5_2024.female_householder_no_spouse_households': 'lower_better',
   // Homeownership: wealth-building indicator — higher = better
   'acs5_2024.homeownership': 'higher_better',
-  // Median age: demographic indicator, no equity direction — default lower_better
-  'acs5_2024.median_age': 'lower_better',
+  // Median age: demographic indicator with no equity direction. 2026-12-23 stat-disparity: was 'lower_better' (a younger
+  // group is not "better off"); a directional label made every race gap on it a spurious disparity.
+  'acs5_2024.median_age': 'neutral',
   // Wages: higher = better
   'acs5_2024.median_earnings_workers_16': 'higher_better',
   // Home equity/asset value: higher = better for owners
@@ -54,14 +55,15 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'acs5_2024.moved_in_past_year': 'lower_better',
   // Income: higher = better
   'acs5_2024.per_capita_income': 'higher_better',
-  // Population count: demographic baseline, no directional equity interpretation — default lower_better
-  'acs5_2024.population': 'lower_better',
+  // Population count: demographic baseline, no directional equity interpretation (2026-12-23: was 'lower_better')
+  'acs5_2024.population': 'neutral',
   // Poverty: lower = better
   'acs5_2024.poverty_rate': 'lower_better',
   // Public transit commute: proxy for car-access inequality — lower = better (fewer forced to use transit)
   'acs5_2024.public_transit_commute': 'lower_better',
   // Food insecurity/poverty proxy: lower = better
-  'acs5_2024.snap_households': 'lower_better',
+  // SNAP receipt tracks need AND access, so a share of households receiving SNAP has no better/worse direction (stat-datawriter decision 2026-12-23)
+  'acs5_2024.snap_households': 'neutral',
   // Uninsured rate: lower = better
   'acs5_2024.uninsured': 'lower_better',
 
@@ -221,11 +223,13 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // Automation risk score: lower = better (less risk of job displacement)
   'nea_automation_risk_20230705': 'lower_better',
   // Vehicle access rate: higher = better (mobility)
-  'nea_car_access_20230113': 'higher_better',
+  // Zero-vehicle household rate: lacking a vehicle is the adverse outcome (acs5_b25044_no_vehicle_pct is lower_better). 2026-12-23: was 'higher_better'.
+  'nea_car_access_20230113': 'lower_better',
   // Disconnected youth (not in school or work): lower = better
   'nea_disconnected_youth_20230120': 'lower_better',
   // Diversity index: higher = better (more inclusive community)
-  'nea_diversity_index_20230109': 'higher_better',
+  // Diversity index describes the population mix; no outcome is better (2026-12-23: was 'higher_better')
+  'nea_diversity_index_20230109': 'neutral',
   // Rent burden rate: lower = better (less housing cost stress)
   'nea_eliminate_rent_burden_20221027': 'lower_better',
   // Future-ready jobs percentage: higher = better (high-wage, high-demand)
@@ -241,7 +245,7 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // Lead exposure risk index: lower = better
   'nea_lead_exposure_20251209': 'lower_better',
   // Median age: demographic baseline
-  'nea_median_age_20221117': 'lower_better',
+  'nea_median_age_20221117': 'neutral',
   // Neighborhood poverty rate: lower = better
   'nea_neighborhood_poverty_20230105': 'lower_better',
   // Share of people of color: demographic baseline
@@ -367,7 +371,9 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
 
   // ── BRFSS nea_health_brfss_* indicators ──────────────────────────────────
   // Age: demographic baseline
-  'nea_health_brfss_age': 'lower_better',
+  // 2026-12-23: BRFSS survey-question category shares (age band, education, employment, income, marital status, children,
+  // general health, veteran status) are a composition of the answers, not an outcome rate: no direction.
+  'nea_health_brfss_age': 'neutral',
   // Alcohol consumption: lower = better
   'nea_health_brfss_alcohol_consumption': 'lower_better',
   // Arthritis prevalence: lower = better
@@ -397,9 +403,9 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // E-cigarette use rate: lower = better
   'nea_health_brfss_e-cigarette_use': 'lower_better',
   // Education attainment (BRFSS): higher = better
-  'nea_health_brfss_education': 'higher_better',
+  'nea_health_brfss_education': 'neutral',
   // Employment rate (BRFSS): higher = better
-  'nea_health_brfss_employment': 'higher_better',
+  'nea_health_brfss_employment': 'neutral',
   // Physical exercise rate: higher = better (HP2030 PA-01)
   'nea_health_brfss_exercise': 'higher_better',
   // Fair/poor health rate: lower = better
@@ -407,7 +413,8 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // Flu vaccination rate: higher = better (HP2030 IID-12)
   'nea_health_brfss_flu_shot': 'higher_better',
   // Fruit consumption rate: higher = better (HP2030 NWS-07)
-  'nea_health_brfss_fruit_consumption': 'higher_better',
+  // "Consumed fruit LESS than one time per day": the adverse answer, so lower is better (2026-12-23: was 'higher_better')
+  'nea_health_brfss_fruit_consumption': 'lower_better',
   // Health care cost barrier: lower = better
   'nea_health_brfss_health_care_cost': 'lower_better',
   // Health care coverage rate: higher = better
@@ -423,19 +430,19 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // HIV testing rate: higher = better (HP2030 HIVAIDS-01)
   'nea_health_brfss_hiv_test': 'higher_better',
   // Income level (BRFSS): higher = better
-  'nea_health_brfss_income': 'higher_better',
+  'nea_health_brfss_income': 'neutral',
   // Kidney disease prevalence: lower = better
   'nea_health_brfss_kidney': 'lower_better',
   // Had routine checkup: higher = better (preventive care access)
   'nea_health_brfss_last_checkup': 'higher_better',
   // Marital status: demographic baseline
-  'nea_health_brfss_marital_status': 'lower_better',
+  'nea_health_brfss_marital_status': 'neutral',
   // Number of children: demographic baseline
-  'nea_health_brfss_number_of_children': 'lower_better',
+  'nea_health_brfss_number_of_children': 'neutral',
   // Other cancer prevalence: lower = better
   'nea_health_brfss_other_cancer': 'lower_better',
   // Overall/general health (% good or better): higher = better
-  'nea_health_brfss_overall_health': 'higher_better',
+  'nea_health_brfss_overall_health': 'neutral',
   // Has personal care provider: higher = better (HP2030 AHS-06)
   'nea_health_brfss_personal_care_provider': 'higher_better',
   // Pneumonia vaccination rate: higher = better (HP2030 IID-07)
@@ -453,7 +460,7 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // Vegetable consumption rate: higher = better (HP2030 NWS-07)
   'nea_health_brfss_vegetable_consumption': 'higher_better',
   // Veteran status: demographic baseline
-  'nea_health_brfss_veteran_status': 'lower_better',
+  'nea_health_brfss_veteran_status': 'neutral',
 
   // ── Housing expanded ─────────────────────────────────────────────────────
   // CHAS housing cost burden rate: lower = better
@@ -525,7 +532,8 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // Unbanked households rate: lower = better (HP2030 STR-01)
   'nea_economics_unbanked_households': 'lower_better',
   // SNAP takeup rate: lower = better (reflects poverty/need)
-  'nea_economics_snap_takeup': 'lower_better',
+  // take-up of the ELIGIBLE: more eligible households served is better
+  'nea_economics_snap_takeup': 'higher_better',
 
   // ── Demographics ─────────────────────────────────────────────────────────
   // Disability/SPED enrollment share: lower = better
@@ -557,7 +565,8 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   // Renter-occupied rate (ZCTA): lower = better (less forced renting)
   'acs_renter_rate_zcta': 'lower_better',
   // SNAP households share (ZCTA): lower = better
-  'acs_snap_zcta': 'lower_better',
+  'acs_snap_zcta': 'neutral',
+  'acs_snap_receipt_rate': 'neutral',
   // Racial composition share (ZCTA): demographic baseline
   'acs_racial_composition_zcta': 'lower_better',
   // Black share of childcare users (ZCTA): demographic baseline
@@ -597,10 +606,15 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'nea_sj_acs_pct_poverty': 'lower_better',
   'nea_sj_acs_pct_poverty_60plus': 'lower_better',
   // HUD AFFH tenant share in subsidized housing: lower = better (less overrepresentation)
-  'nea_sj_affh_tenants_all_programs': 'lower_better',
-  'nea_sj_affh_tenants_other_multifamily': 'lower_better',
-  'nea_sj_affh_tenants_project_based_section_8': 'lower_better',
-  'nea_sj_affh_tenants_public_housing': 'lower_better',
+  'nea_sj_affh_tenants_all_programs': 'neutral',
+  'nea_sj_affh_tenants_other_multifamily': 'neutral',
+  'nea_sj_affh_tenants_project_based_section_8': 'neutral',
+  'nea_sj_affh_tenants_public_housing': 'neutral',
+  // 2026-12-23 stat-disparity direction audit (values checked against the data, not just the label):
+  // CDC BRFSS "Under 65 Coverage" holds the share WITH coverage (White Nebraska 90.5%, median across rows 80.8%), so higher is better.
+  'cdc_brfss_under_65_coverage': 'higher_better',
+  // "Adults 25+ ... household income under $25,000" is the low-income share: lower is better (its ACS twin is lower_better).
+  'brfss.household_income_under_25000': 'lower_better',
   // ALICE threshold (asset limited, income constrained): lower = better
   'nea_sj_alice_pct_below_threshold': 'lower_better',
   // Incarceration rate per 100k: lower = better
@@ -632,8 +646,11 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'nea_sj_pit_homelessness_count': 'lower_better',
   'nea_sj_pit_homelessness_rate_per10k': 'lower_better',
   // SNAP takeup indicators: lower = better (reflects poverty context)
-  'nea_sj_snap_takeup_proxy': 'lower_better',
-  'nea_sj_snap_takeup_rate': 'lower_better',
+  'nea_sj_snap_takeup_proxy': 'neutral',
+  'nea_sj_snap_takeup_rate': 'higher_better',
+  // "ever tested for HIV": testing is the protective behaviour (all three spellings agree)
+  'brfss_q.hivtst6': 'higher_better',
+  'brfss_q.hivtst7': 'higher_better',
   // Traffic stop disparity index: lower = better (less racial disparity)
   'nea_sj_traffic_stop_disparity_index': 'lower_better',
   // ── Canonical WF/DEM/SS/justice indicators (race_data_* exports) 2026-12-12 ──

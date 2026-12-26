@@ -20,6 +20,16 @@
 
 import type { IndicatorRow } from './types';
 import { getIndicatorDirection } from './indicator-directions';
+import { PEOPLE_OF_COLOR_COMPOSITE_LABEL, TWO_OR_MORE_RACES_LABEL } from './race-label-constants';
+import {
+  Z_95,
+  benjaminiHochbergFull,
+  directionalRatio,
+  parPercent,
+} from './disparity-stats';
+
+// Every disparity formula (ratio, difference, PAR%, ln(RR) CI, p-value, BH-FDR) lives in ./disparity-stats: the one
+// implementation. This file keeps the equity-gap SCORE, suppression, HP2030 and multi-race orchestration on top of it.
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -29,7 +39,7 @@ export type IndicatorDirection = 'higher_better' | 'lower_better' | 'neutral';
 export interface DirectionalEquityGap {
   disadvantage_ratio: number | null; // >1 = Black disadvantaged, <1 = at parity or better; null = cannot compute (zero denominator or neutral direction)
   absolute_gap: number;       // black - white (raw units)
-  pct_gap: number;            // ((black - white) / |white|) * 100
+  pct_gap: number | null;     // ((black - white) / |white|) * 100; null when white is 0 (a percent change from zero is undefined, not 0%)
   direction: IndicatorDirection;
   /** BUG-INVERSE-LABEL: 'disparity' = Black is worse off given indicator direction
    *  (e.g. lower income on a higher_better indicator); 'favorable' = Black better off;
@@ -44,11 +54,13 @@ export interface SuppressionResult {
 
 export interface HP2030Row {
   target: number;
-  year: number;
+  /** null on non-hp2030 benchmarks (parity / national comparison have no HP2030 target year) */
+  year: number | null;
   objective_id: string;
   description: string;
   direction: 'decrease' | 'increase';
-  benchmark_type: 'hp2030' | 'evidence_based';
+  /** 'hp2030' = an official Healthy People 2030 target; 'parity' = parity with a reference group; 'national_comparison' = a national figure. Only 'hp2030' may be called an HP2030 target. */
+  benchmark_type: string;
   applies_to: 'black' | 'rate_ratio';
   baseline_national?: number;
   baseline_year?: number;
@@ -136,20 +148,10 @@ export function computeRateRatio(
   const compat = validateUnitCompatibility(blackRow, whiteRow);
   if (compat === 'mixed_units') return null;
 
-  const b = blackRow.value;
-  const w = whiteRow.value;
-  if (b === null || b === undefined || w === null || w === undefined || w === 0) return null;
-
-  // Apply direction: white/black for higher_better so >1 always means disadvantaged
-  if (direction === 'higher_better') {
-    if (b < 0) return null; // not a meaningful ratio for this scale
-    // b === 0 is the most severe possible higher_better disparity (complete absence of a good
-    // outcome), not "unknown" — return Infinity, not null, so it surfaces as the worst case
-    // instead of being silently dropped by callers that treat null as missing data.
-    if (b === 0) return w > 0 ? Infinity : null; // w also 0 → indeterminate, not severe
-    return w / b;
-  }
-  return b / w; // lower_better and neutral: black/white
+  // One shared implementation (disparity-stats directionalRatio): white/black for higher_better so >1 always means
+  // disadvantaged; a higher_better group value of exactly 0 is Infinity (the worst case, not "unknown"); a negative or
+  // missing value or a zero denominator is null.
+  return directionalRatio(blackRow.value, whiteRow.value, direction);
 }
 
 // ─── STAT-BUG-4: Directional equity gap ────────────────────────────────────
@@ -184,20 +186,18 @@ export function computeDirectionalEquityGap(
   const absolute_gap = blackValue - whiteValue;
   const pct_gap = whiteValue !== 0
     ? (absolute_gap / Math.abs(whiteValue)) * 100
-    : 0;
+    : null;
 
   let disadvantage_ratio: number | null;
-  if (direction === 'lower_better') {
-    // CR-L1: return null when white denominator is 0 — division would produce Infinity/NaN, not parity
-    disadvantage_ratio = whiteValue > 0 ? blackValue / whiteValue : null;
-  } else if (direction === 'higher_better') {
-    // CR-L1: return null when black denominator is 0
-    disadvantage_ratio = blackValue > 0 ? whiteValue / blackValue : null;
-  } else {
+  if (direction === 'neutral') {
     // CR-M4: neutral direction is ambiguous — callers should resolve direction via
     // getIndicatorDirection() before calling this function; return null so neutral
     // indicators are excluded from aggregate scores rather than treated as lower_better
     disadvantage_ratio = null;
+  } else {
+    // CR-L1: a zero denominator (or a zero higher_better group, an infinite ratio) is "cannot compute", not parity
+    const raw = directionalRatio(blackValue, whiteValue, direction);
+    disadvantage_ratio = raw != null && Number.isFinite(raw) ? raw : null;
   }
 
   // BUG-INVERSE-LABEL: derive gapLabel from disadvantage_ratio and direction so callers
@@ -254,7 +254,7 @@ export function computeIndexOfDisparity(
   if (refValue == null || refValue === 0) return null;
 
   const comparisons = Object.entries(groupValues).filter(
-    ([g, v]) => g !== referenceGroup && v != null,
+    ([g, v]) => g !== referenceGroup && v != null && isComparisonGroup(g),
   ) as [string, number][];
 
   if (comparisons.length === 0) return null;
@@ -264,8 +264,17 @@ export function computeIndexOfDisparity(
     0,
   );
 
-  return Math.round((sumDeviations / comparisons.length) * 1000) / 10; // 1 decimal, % units
+  // Unrounded: rounding happens once, where the number is displayed (callers use toFixed(1)).
+  return (sumDeviations / comparisons.length) * 100; // % units
 }
+
+/**
+ * Keys of a groupValues map that are NOT race/ethnicity groups of their own: totals and aggregates that overlap the real
+ * groups ('people_of_color' is every non-White group together, 'all'/'ne_state_avg' the whole population). Counting them as
+ * "a group" in an index or a "worst group" search double counts people.
+ */
+const NON_GROUP_KEYS = new Set(['all', 'ne_state_avg', 'people_of_color', 'unknown', '__ref__']);
+export const isComparisonGroup = (key: string): boolean => !NON_GROUP_KEYS.has(key);
 
 /**
  * Find the group furthest from equity relative to the reference group.
@@ -283,12 +292,12 @@ export function findWorstGroup(
   let worstRatio = -Infinity;
 
   for (const [group, value] of Object.entries(groupValues)) {
-    if (group === referenceGroup || value == null) continue;
-    const ratio =
-      direction === 'higher_better'
-        ? (value > 0 ? refValue / value : Infinity)
-        : (value / refValue); // refValue !== 0 already guaranteed above
-    if (ratio > worstRatio) {
+    if (group === referenceGroup || value == null || !isComparisonGroup(group)) continue;
+    const ratio = directionalRatio(value, refValue, direction);
+    if (ratio == null) continue;
+    // a tie is broken by the canonical race order, never by object insertion order
+    const better = ratio > worstRatio || (ratio === worstRatio && worstGroup != null && raceOrderIndex(group) < raceOrderIndex(worstGroup));
+    if (better) {
       worstRatio = ratio;
       worstGroup = group;
     }
@@ -300,7 +309,13 @@ export function findWorstGroup(
   // unknown. Do NOT coerce to null: null gets silently absorbed by `?? 0`-style fallbacks in
   // callers, which would make the single most severe row disappear from "Top Gaps" instead of
   // topping it (verified against this branch's TopGapsPanel below before choosing this design).
-  return { group: worstGroup, ratio: isFinite(worstRatio) ? Math.round(worstRatio * 100) / 100 : Infinity };
+  // unrounded (Infinity stays Infinity): the ratio is rounded where it is displayed, so a ranking by it never ties on rounding
+  return { group: worstGroup, ratio: worstRatio };
+}
+
+function raceOrderIndex(group: string): number {
+  const i = (RACE_GROUPS as string[]).indexOf(group);
+  return i < 0 ? RACE_GROUPS.length : i;
 }
 
 // ─── STAT-BUG-3: Suppression rules ──────────────────────────────────────────
@@ -394,8 +409,8 @@ export function formatSuppressedDisplay(reason: string | null): string {
  *     gap = target − value  (positive = how much below target)
  *
  * Example (poverty):
- *   Black NE poverty rate = 24.1%, HP2030 target = 7.5% (direction: decrease)
- *   gap = 24.1 − 7.5 = +16.6 pp → does not meet target
+ *   Black NE poverty rate = 24.1%, HP2030 target (SDOH-01) = 8.0% (direction: decrease)
+ *   gap = 24.1 − 8.0 = +16.1 pp → does not meet target
  */
 export function compareToHP2030Benchmark(
   value: number,
@@ -419,9 +434,13 @@ export function compareToHP2030Benchmark(
   }
 
   const absGap = Math.abs(gap);
+  // only an official HP2030 objective is an "HP2030 target"; other benchmark kinds are named for what they are
+  const what = bench.benchmark_type === 'parity' ? 'parity benchmark'
+    : bench.benchmark_type === 'national_comparison' ? 'national comparison'
+    : bench.benchmark_type === 'hp2030' ? 'HP2030 target' : 'benchmark';
   const interpretation = meetsTarget
-    ? `Meets HP2030 target (${objective_id}): ${value.toFixed(1)} ${direction === 'decrease' ? '≤' : '≥'} ${target}`
-    : `Does not meet HP2030 target (${objective_id}): ${absGap.toFixed(1)} ${direction === 'decrease' ? 'above' : 'below'} target of ${target}`;
+    ? `Meets ${what} (${objective_id}): ${value.toFixed(1)} ${direction === 'decrease' ? '≤' : '≥'} ${target}`
+    : `Does not meet ${what} (${objective_id}): ${absGap.toFixed(1)} ${direction === 'decrease' ? 'above' : 'below'} ${what === 'HP2030 target' ? 'target' : 'the benchmark'} of ${target}`;
 
   return { meetsTarget, gap, targetValue: target, direction, objective_id, interpretation };
 }
@@ -446,7 +465,9 @@ export function compareToHP2030Benchmark(
 function ratioToScore(disadvantage_ratio: number): number {
   if (disadvantage_ratio <= 0) return 0;
   const LOG_CEILING = Math.log(10); // ≈ 2.303
-  return Math.min(100, (Math.abs(Math.log(disadvantage_ratio)) / LOG_CEILING) * 100);
+  // Only a DISADVANTAGE scores: ratio <= 1 (Black at parity or better off) is 0. The previous |ln(ratio)| gave a group that
+  // is twice as well off the same score as one twice as badly off ("Substantial disparity" for an advantage).
+  return Math.min(100, (Math.max(0, Math.log(disadvantage_ratio)) / LOG_CEILING) * 100);
 }
 
 /**
@@ -463,7 +484,26 @@ function ratioToScore(disadvantage_ratio: number): number {
  * a gradated disparity.
  */
 function cohensDtoScore(cohensD: number): number {
-  return Math.min(100, (Math.abs(cohensD) / 2.0) * 100);
+  // cohensD is oriented so that POSITIVE = Black worse off; an advantage scores 0 (see computeEquityGapScoreRaw)
+  return Math.min(100, (Math.max(0, cohensD) / 2.0) * 100);
+}
+
+/**
+ * Cohen's h effect size between two proportions (Cohen 1988 ch. 6): h = 2 asin(sqrt(p1)) - 2 asin(sqrt(p2)), oriented so
+ * POSITIVE = the first group is worse off. The 0.2 / 0.5 / 0.8 benchmarks apply to h. Defined only for percent / proportion
+ * units: for any other unit there is no standard deviation on file, so there is no effect size (null). The old
+ * IndicatorRow.cohens_d for non-proportions divided by sqrt((a^2+b^2)/2), which is a root-mean-square of the two VALUES, not
+ * a standard deviation, and was therefore not an effect size at all.
+ */
+export function cohensHDisadvantage(blackValue: number, whiteValue: number, unit: string | null | undefined, direction: IndicatorDirection): number | null {
+  if (direction === 'neutral') return null;
+  const u = (unit ?? '').trim().toLowerCase();
+  const top = u === 'percent_0_100' || u === 'percent' ? 100 : u === 'proportion' ? 1 : null;
+  if (top == null) return null;
+  const pb = Math.min(1, Math.max(0, blackValue / top));
+  const pw = Math.min(1, Math.max(0, whiteValue / top));
+  const h = 2 * (Math.asin(Math.sqrt(pb)) - Math.asin(Math.sqrt(pw)));
+  return direction === 'lower_better' ? h : -h;
 }
 
 /**
@@ -503,6 +543,17 @@ export function computeEquityGapScore(
   direction: IndicatorDirection = 'neutral',
   hp2030?: Record<string, HP2030Row>
 ): number | null {
+  const raw = computeEquityGapScoreRaw(black, white, direction, hp2030);
+  return raw == null ? null : Math.round(raw);
+}
+
+/** The composite score before display rounding (0-100); aggregate it, rank by it, round once at the end. */
+export function computeEquityGapScoreRaw(
+  black: IndicatorRow,
+  white: IndicatorRow,
+  direction: IndicatorDirection = 'neutral',
+  hp2030?: Record<string, HP2030Row>
+): number | null {
   // Resolve direction from per-indicator map when neutral/unspecified
   const resolvedDirection: IndicatorDirection =
     direction === 'neutral'
@@ -530,15 +581,20 @@ export function computeEquityGapScore(
     }
   }
 
-  // Component 2: Cohen's d (weight 0.30)
+  // Component 2: Cohen's h effect size (weight 0.30), recomputed here from the two published values (proportion units only)
+  // so it always describes THIS Black/White pair and is oriented by direction. row.cohens_d is ignored: it was computed
+  // against the all-race reference, unsigned, and for non-proportions was not an effect size (see cohensHDisadvantage).
   let comp2: number | null = null;
-  if (black.cohens_d !== null && black.cohens_d !== undefined) {
-    comp2 = cohensDtoScore(black.cohens_d);
+  if (compat !== 'mixed_units') {
+    const h = cohensHDisadvantage(bVal, wVal, black.unit ?? white.unit, resolvedDirection);
+    if (h !== null) comp2 = cohensDtoScore(h);
   }
 
   // Component 3: HP2030 benchmark miss (weight 0.20)
   let comp3: number | null = null;
-  if (hp2030) {
+  // only an official HP2030 target is something to "miss": 'parity' and 'national_comparison' entries are comparison values
+  // (a parity benchmark such as White median income would score every Black value 100 by construction)
+  if (hp2030 && hp2030[black.indicator_id]?.benchmark_type === 'hp2030') {
     const bench = compareToHP2030Benchmark(bVal, black.indicator_id, hp2030);
     if (bench !== null) {
       comp3 = bench.meetsTarget ? 0 : 100;
@@ -559,7 +615,7 @@ export function computeEquityGapScore(
   const totalWeight = slots.reduce((s, c) => s + c.weight, 0);
   const weightedSum = slots.reduce((s, c) => s + c.score * c.weight, 0);
 
-  return Math.round(Math.max(0, Math.min(100, weightedSum / totalWeight)));
+  return Math.max(0, Math.min(100, weightedSum / totalWeight));
 }
 
 /**
@@ -587,7 +643,7 @@ export function computeEquityGapScoreFromRows(
     // Use per-indicator direction when caller passes 'neutral' (the default)
     const perIndicatorDir: IndicatorDirection =
       direction === 'neutral' ? getIndicatorDirection(f.indicator_id) : direction;
-    return computeEquityGapScore(f, r, perIndicatorDir, hp2030);
+    return computeEquityGapScoreRaw(f, r, perIndicatorDir, hp2030); // unrounded: the mean is rounded once, below
   }).filter((s): s is number => s !== null);
 
   // BUG-EGS-ZERO-1 + BUG-RURAL-SCORE: return null (not 0) when fewer than 2 valid
@@ -666,8 +722,8 @@ export const RACE_LABELS: Record<RaceGroup, string> = {
   asian:            'Asian American',
   aian:             'Native American',
   nhpi:             'Pacific Islander',
-  multiracial:      'Mixed / Other',
-  people_of_color:  'People of Color',
+  multiracial:      TWO_OR_MORE_RACES_LABEL,
+  people_of_color:  PEOPLE_OF_COLOR_COMPOSITE_LABEL,
   other:            'Other',
 };
 
@@ -717,7 +773,7 @@ export interface MultiRaceEquityGap {
  * @param n  Sample size
  * @param z  z-score for desired confidence level (default 1.96 → 95% CI)
  */
-export function wilsonCI(p: number, n: number, z = 1.96): [number, number] | null {
+export function wilsonCI(p: number, n: number, z = Z_95): [number, number] | null {
   if (n <= 0 || p < 0 || p > 1) return null;
   const denom = 1 + (z * z) / n;
   const centre = (p + (z * z) / (2 * n)) / denom;
@@ -726,9 +782,11 @@ export function wilsonCI(p: number, n: number, z = 1.96): [number, number] | nul
 }
 
 /**
- * 95% CI for a 2×2 table Rate Ratio via log method.
- *   se = sqrt(1/a + 1/b + 1/c + 1/d)
+ * 95% CI for a 2×2 table RISK (rate) ratio via the log method (Katz).
+ *   RR = [a/(a+b)] / [c/(c+d)]
+ *   se(ln RR) = sqrt(1/a - 1/(a+b) + 1/c - 1/(c+d))
  *   CI = exp(ln(RR) ± 1.96 × se)
+ * (The previous sqrt(1/a + 1/b + 1/c + 1/d) is the standard error of the ODDS ratio and made every risk-ratio interval too wide.)
  *
  * @param a  Exposed cases
  * @param b  Exposed non-cases
@@ -741,8 +799,8 @@ export function rateRatioCI(
   if (a <= 0 || b <= 0 || c <= 0 || d <= 0) return null;
   const rr = (a / (a + b)) / (c / (c + d));
   if (rr <= 0) return null;
-  const se = Math.sqrt(1 / a + 1 / b + 1 / c + 1 / d);
-  return [Math.exp(Math.log(rr) - 1.96 * se), Math.exp(Math.log(rr) + 1.96 * se)];
+  const se = Math.sqrt(1 / a - 1 / (a + b) + 1 / c - 1 / (c + d));
+  return [Math.exp(Math.log(rr) - Z_95 * se), Math.exp(Math.log(rr) + Z_95 * se)];
 }
 
 /**
@@ -754,20 +812,16 @@ export function computeGroupRateRatio(
   refRate: number,
   direction: IndicatorDirection,
 ): number | null {
-  if (refRate === 0) return null;
-  if (direction === 'higher_better') {
-    return groupRate > 0 ? refRate / groupRate : null;
-  }
-  return groupRate / refRate;
+  return directionalRatio(groupRate, refRate, direction);
 }
 
 /**
- * Compute Population Attributable Risk % using Levin's formula.
+ * Levin's formula, as published: PAR% = p(r−1) / [p(r−1)+1] × 100, where p = the exposed group's share of the population
+ * and r = the rate ratio of the exposed group to the UNEXPOSED group (everyone outside it).
  *
- * PAR% = p(r−1) / [p(r−1)+1] × 100
- *
- * where p = proportion of total population in the race group,
- *       r = rate_ratio (must be > 0).
+ * Do NOT pass a ratio to the all-race total: the total contains the group, so that ratio is not Levin's r and the result
+ * is too small. Use parPercent() (disparity-stats), which takes the group rate, the all-race rate and the share and does
+ * the conversion, gates on unit and direction, and is what every page must call. Kept only for the textbook formula.
  */
 export function computePAR(
   rateRatio: number | null,
@@ -792,6 +846,7 @@ export function computeBetweenGroupVariance(
 ): number | null {
   const pairs: Array<{ rate: number; share: number }> = [];
   for (const g of RACE_GROUPS) {
+    if (!isComparisonGroup(g)) continue; // 'people_of_color' overlaps the other groups: counting it double-weights people
     const r = groupRates[g];
     const p = populationShares[g];
     if (r != null && p != null && p >= 0) {
@@ -820,21 +875,8 @@ export function benjaminiHochberg(
   pValues: number[],
   fdr = 0.05,
 ): Array<{ pValue: number; significant: boolean }> {
-  const m = pValues.length;
-  if (m === 0) return [];
-
-  const indexed = pValues.map((p, i) => ({ p, i })).sort((a, b) => a.p - b.p);
-  const significant = new Array(m).fill(false);
-
-  let lastSig = -1;
-  for (let k = 0; k < m; k++) {
-    if (indexed[k].p <= ((k + 1) / m) * fdr) lastSig = k;
-  }
-  for (let k = 0; k <= lastSig; k++) {
-    significant[indexed[k].i] = true;
-  }
-
-  return pValues.map((p, i) => ({ pValue: p, significant: significant[i] }));
+  const { reject } = benjaminiHochbergFull(pValues, fdr);
+  return pValues.map((p, i) => ({ pValue: p, significant: reject[i] === true }));
 }
 
 // ─── Main multi-race equity gap computation ───────────────────────────────────
@@ -856,6 +898,8 @@ export function computeMultiRaceEquityGap(
   direction: IndicatorDirection,
   nebraskaAvgValue?: number | null,
   populationShares?: Partial<Record<RaceGroup, number | null>>,
+  /** canonical unit of the values; needed for PAR% (rate units only), omitted -> no PAR% */
+  unit?: string | null,
 ): MultiRaceEquityGap {
   const whiteValue = groupValues['white'] ?? null;
   const refValue: number | null =
@@ -875,7 +919,7 @@ export function computeMultiRaceEquityGap(
     const rate_ratio = computeGroupRateRatio(gVal, refValue, direction);
     const rate_difference = gVal - refValue;
     const pShare = populationShares?.[group] ?? null;
-    const par_pct = computePAR(rate_ratio, pShare);
+    const par_pct = parPercent({ rate: gVal, refRate: refValue, share: pShare, direction, unit });
 
     let gap_label: RaceGroupMetrics['gap_label'];
     if (direction === 'neutral') {

@@ -1,0 +1,25 @@
+"Notes"	"Year"	"Year Code"	"Mother's Single Race"	"Mother's Single Race Code"	"Infant Birth Weight 12"	"Infant Birth Weight 12 Code"	Births
+	"2020"	"2020"	"Martian"	"2106-3"	"499 grams or less"	"01"	20
+	"2020"	"2020"	"Martian"	"2106-3"	"500 - 999 grams"	"02"	30
+	"2020"	"2020"	"Martian"	"2106-3"	"1000 - 1499 grams"	"03"	40
+	"2020"	"2020"	"Martian"	"2106-3"	"1500 - 1999 grams"	"04"	50
+	"2020"	"2020"	"Martian"	"2106-3"	"2000 - 2499 grams"	"05"	60
+	"2020"	"2020"	"Martian"	"2106-3"	"2500 - 2999 grams"	"06"	300
+	"2020"	"2020"	"Martian"	"2106-3"	"3000 - 3499 grams"	"07"	600
+	"2020"	"2020"	"Martian"	"2106-3"	"3500 - 3999 grams"	"08"	500
+	"2020"	"2020"	"Martian"	"2106-3"	"4000 - 4499 grams"	"09"	300
+	"2020"	"2020"	"Martian"	"2106-3"	"4500 - 4999 grams"	"10"	80
+	"2020"	"2020"	"Martian"	"2106-3"	"5000 - 8165 grams"	"11"	20
+"---"
+"Dataset: Natality, 2007-2024"
+"Query Parameters:"
+"Title: fixture (synthetic; layout copied from a real CDC WONDER export)"
+"States: Nebraska (31)"
+"Year: 2020"
+"Group By: Year; Mother's Single Race; Infant Birth Weight 12"
+"Show Totals: Disabled"
+"Show Zero Values: False"
+"Show Suppressed: False"
+"---"
+"Query Date: Dec 23, 2026 1:00:00 PM"
+"---"

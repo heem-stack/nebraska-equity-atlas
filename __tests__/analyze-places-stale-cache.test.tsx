@@ -11,6 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import { loadPlaceOptions, resetPlaceOptionsCache } from '@/lib/analyze-places';
 import PlaceSearch from '@/components/analyze-place-search';
+const PLACE_COUNT = (JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/geo_crosswalk.json'), 'utf8')) as Array<{ geography_type: string }>).filter((x) => x.geography_type === 'place').length; // the twin merge took it from 622 to 593
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -48,11 +49,12 @@ describe('loadPlaceOptions with a stale cached crosswalk', () => {
     expect(calls[0].cache).toBeUndefined();
   });
 
-  it('asks for revalidation, so the 622 places load even though a default request is stale', async () => {
+  it('asks for revalidation, so the places load even though a default request is stale', async () => {
     const calls = installFetch('revalidate');
     const places = await loadPlaceOptions();
-    expect(places).toHaveLength(622);
-    expect(places.some((p) => p.name === 'Archer CDP, NE')).toBe(true);
+    expect(places).toHaveLength(PLACE_COUNT);
+    expect(places.some((p) => p.name === 'Archer, NE')).toBe(true);
+    expect(places.some((p) => p.name === 'Archer CDP, NE')).toBe(false); // the empty twin was merged into Archer
     expect(calls).toHaveLength(1);
     expect(calls[0].cache).toBe('no-cache');
   });
@@ -60,7 +62,7 @@ describe('loadPlaceOptions with a stale cached crosswalk', () => {
   it('self-heals: when the revalidated list still has no place it refetches once with cache "reload"', async () => {
     const calls = installFetch('reload-only');
     const places = await loadPlaceOptions();
-    expect(places).toHaveLength(622);
+    expect(places).toHaveLength(PLACE_COUNT);
     expect(calls.map((c) => c.cache)).toEqual(['no-cache', 'reload']);
   });
 
@@ -70,7 +72,7 @@ describe('loadPlaceOptions with a stale cached crosswalk', () => {
     expect(calls.map((c) => c.cache)).toEqual(['no-cache', 'reload']);
     // a later use tries again, and succeeds once the file is right
     installFetch('revalidate');
-    await expect(loadPlaceOptions()).resolves.toHaveLength(622);
+    await expect(loadPlaceOptions()).resolves.toHaveLength(PLACE_COUNT);
   });
 });
 
@@ -102,7 +104,7 @@ describe('PlaceSearch with a stale cached crosswalk', () => {
     await mount();
     await type('archer');
     const options = Array.from(container.querySelectorAll('[role="option"]')).map((o) => o.textContent);
-    expect(options).toEqual(expect.arrayContaining(['Archer, NE', 'Archer CDP, NE']));
+    expect(options).toEqual(expect.arrayContaining(['Archer, NE']));
     expect(container.querySelector('.az-place-status')!.textContent).not.toMatch(/No place matches/);
   });
 

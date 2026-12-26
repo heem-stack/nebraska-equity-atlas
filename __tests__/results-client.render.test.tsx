@@ -243,7 +243,10 @@ describe('collapsed extras open without errors (Douglas County)', () => {
 });
 
 describe('latest year skips trailing years where every cell is empty (statewide)', () => {
-  test('BLS LAUS unemployment (2025 unpublished) shows its real latest year, not an all-dash 2025 row', async () => {
+  // BLS publishes a 2025 annual average (an 11-month average that excludes October 2025, not collected during the
+  // federal shutdown; LAUST310000000000003 M13 = 3.0, verified against the BLS API). The workforce generator serves it
+  // flagged annual_basis=bls_published_annual_average, so the latest year is 2025 with a real value, never an all-dash row.
+  test('BLS LAUS unemployment (2025 published as an 11-month annual average) shows 2025 with its value, not an all-dash 2025 row', async () => {
     const { container, root } = await renderUntilHeadline({ geo: 'NE', geoType: 'state' });
     const inp = container.querySelector('input[placeholder*="Search indicators"]') as HTMLInputElement;
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
@@ -254,7 +257,8 @@ describe('latest year skips trailing years where every cell is empty (statewide)
     act(() => root.unmount()); container.remove();
     expect(lead).toBeDefined();
     expect(lead).not.toMatch(/2025.*—†/);
-    expect(lead).toMatch(/202[0-4]/);
+    expect(lead).toMatch(/2025/);
+    expect(lead).toMatch(/3\.0/);
   }, 200_000);
 });
 

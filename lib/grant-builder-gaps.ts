@@ -14,6 +14,10 @@
 import { getIndicatorDirection, type IndicatorDirection } from './indicator-directions';
 import { canonicalUnit, publishedValue, safeRateRatio } from './data-guards';
 import { RACE_BASIS_CAPTION, humanizeIndicatorId, type IndicatorMeta, type RaceBasis, type Registry } from './indicator-registry';
+import { cellIsDerivable, classifyGapCell, gapReliability, isGapRatioUsable, reliabilityClause } from './grant-builder-reliability';
+import type { ReliabilityResult, ReliabilityStatus } from './reliability';
+import { PEOPLE_OF_COLOR_COMPOSITE_LABEL, TWO_OR_MORE_RACES_LABEL } from './race-label-constants';
+import { dropCoveredSuperseded } from './superseded-cells';
 
 /** gaps from data older than this are not used: a 2012 business-revenue ratio must not outrank 2024 data in a current needs statement */
 export const MIN_GAP_YEAR = 2015;
@@ -38,6 +42,8 @@ export interface GapBase {
   registry_id?: string;
   /** registry direction when known (otherwise lib/indicator-directions decides) */
   direction?: IndicatorDirection;
+  /** worst reliability status of the gap's two cells (lib/reliability.ts); undefined for a legacy gap that carries none */
+  reliability?: ReliabilityStatus;
 }
 
 // ─── race roles ─────────────────────────────────────────────────────────────────
@@ -54,8 +60,11 @@ export const RACE_LABEL_TO_KEY: Record<string, string> = {
   Asian: 'asian',
   'American Indian/Alaska Native': 'aian',
   'Native Hawaiian/Pacific Islander': 'nhpi',
+  // legacy spellings stay readable (saved selections); the names below are the ones shown (the later entry wins in RACE_KEY_TO_LABEL)
   Multiracial: 'multiracial',
   'People of Color': 'people_of_color',
+  [TWO_OR_MORE_RACES_LABEL]: 'multiracial',
+  [PEOPLE_OF_COLOR_COMPOSITE_LABEL]: 'people_of_color',
   Other: 'other',
 };
 
@@ -71,6 +80,9 @@ export const RACE_KEY_TO_LABEL: Record<string, string> = Object.fromEntries(
  * comparisonRaceKey null = nothing to compare (nothing ticked, or only the State Average).
  */
 export function deriveRaceKeys(selected: readonly string[]): { primaryRaceKey: string | null; comparisonRaceKey: string | null } {
+  // the overlapping composite ('People of color') can be ticked, but it is never the target or the reference of a ratio: it overlaps the
+  // other groups and its definition is source-specific, so it is shown with its own value (lib/grant-builder-race-year.ts) and nothing else
+  selected = selected.filter((r) => RACE_LABEL_TO_KEY[r] !== 'people_of_color');
   if (selected.length === 0) return { primaryRaceKey: null, comparisonRaceKey: null };
   const key = (label: string): string | null => RACE_LABEL_TO_KEY[label] ?? null;
   const others = selected.filter((r) => r !== REFERENCE_RACE_LABEL);
@@ -79,6 +91,25 @@ export function deriveRaceKeys(selected: readonly string[]): { primaryRaceKey: s
     return { primaryRaceKey: key(others[0]), comparisonRaceKey: REFERENCE_RACE_KEY };
   }
   return { primaryRaceKey: key(selected[0]), comparisonRaceKey: selected.length > 1 ? key(selected[1]) : REFERENCE_RACE_KEY };
+}
+
+/** true when the overlapping composite ('People of color') is among the ticked groups */
+export function compositeSelected(selected: readonly string[]): boolean {
+  return selected.some((r) => RACE_LABEL_TO_KEY[r] === 'people_of_color');
+}
+
+/**
+ * The ticked groups that deriveRaceKeys() does not use as the target or the reference of the ranked ratios (only two groups are
+ * compared in a ratio: ticking a third used to change nothing and say nothing). They are still carried, in full, by the race-by-race
+ * tables (lib/grant-builder-race-year.ts); the page and the Word file say so.
+ */
+export function unusedRaceSelections(selected: readonly string[]): string[] {
+  const { primaryRaceKey, comparisonRaceKey } = deriveRaceKeys(selected);
+  const used = new Set([primaryRaceKey, comparisonRaceKey]);
+  return selected.filter((label) => {
+    const key = RACE_LABEL_TO_KEY[label];
+    return key != null && !used.has(key);
+  });
 }
 
 // ─── de-duplication ─────────────────────────────────────────────────────────────
@@ -195,7 +226,7 @@ export function homeownershipGapFigure(
       registry,
     );
     const cite = `Source: ${c.source}. Vintage: ${c.vintage}. Race basis: ${c.raceBasis}.`;
-    if (pts > 0) return { kind: 'gap', clause: `${label} homeownership trails White homeownership by ${pts.toFixed(1)} percentage points. ${cite}` };
+    if (Number(pts.toFixed(1)) > 0) return { kind: 'gap', clause: `${label} homeownership trails White homeownership by ${pts.toFixed(1)} percentage points. ${cite}` };
     return { kind: 'none', clause: `${label} homeownership is not below White homeownership in the latest data. ${cite}` };
   }
   return { kind: 'unavailable', clause: 'Homeownership-gap data is not available at this geography (verify before use).' };
@@ -216,9 +247,11 @@ export function homeownershipClauseFromGaps(
   const c = citationFor(g, registry);
   const cite = `Source: ${cleanSource(c.source)}. Vintage: ${c.vintage}. Race basis: ${c.raceBasis}.`;
   const pts = g.white - g.black;
-  return pts > 0
-    ? `${targetLabel} homeownership trails ${referenceLabel} homeownership by ${pts.toFixed(1)} percentage points. ${cite}`
-    : `${targetLabel} homeownership is not below ${referenceLabel} homeownership in the latest data. ${cite}`;
+  // a gap that rounds to 0.0 is not a gap: never print "trails by 0.0 percentage points"
+  const geo = gapGeographyText(g);
+  return Number(pts.toFixed(1)) > 0
+    ? `${targetLabel} homeownership trails ${referenceLabel} homeownership by ${pts.toFixed(1)} percentage points. ${geo} ${cite}`
+    : `${targetLabel} homeownership is not below ${referenceLabel} homeownership in the latest data. ${geo} ${cite}`;
 }
 
 // ─── direction and plain-language reading ───────────────────────────────────────
@@ -276,7 +309,9 @@ function verdictOf(g: GapBase): GapVerdict {
 /** gaps where the group fares worse first, then unclassified or equal ones, then the ones where it fares better; largest ratio first within each */
 export function rankGaps<T extends GapBase>(gaps: readonly T[]): T[] {
   const tier = (g: T) => { const v = verdictOf(g); return v === 'worse' ? 0 : v === 'better' ? 2 : 1; };
-  return [...gaps].sort((a, b) => tier(a) - tier(b) || magnitude(b.rate_ratio) - magnitude(a.rate_ratio));
+  // a modeled estimate (CDC PLACES, SAHIE) is ranked only among modeled values, never mixed with observed ones (reliability standard): after them
+  const modeled = (g: T) => (g.reliability === 'modeled' ? 1 : 0);
+  return [...gaps].sort((a, b) => modeled(a) - modeled(b) || tier(a) - tier(b) || magnitude(b.rate_ratio) - magnitude(a.rate_ratio));
 }
 
 /**
@@ -288,6 +323,7 @@ export function strongestWorseOffGap<T extends GapBase>(gaps: readonly T[], incl
   for (const g of gaps) {
     if (include && !include(g)) continue;
     if (verdictOf(g) !== 'worse') continue;
+    if (!isGapRatioUsable(g.reliability)) continue; // only reliable / use_with_caution ratios can be the key figure (reliability standard)
     if (!best || magnitude(g.rate_ratio) > magnitude(best.rate_ratio)) best = g;
   }
   return best;
@@ -362,6 +398,26 @@ export function citationFor(gap: GapBase, registry?: Pick<Registry, 'get' | 'rac
   return { source, vintage, raceBasisCode: code, raceBasis: RACE_BASIS_SHORT[code] };
 }
 
+/** reader wording of a gap's geography scope: a statewide figure inside a ZIP or city statement must say so (stat-grant-cna) */
+export const GAP_SCOPE_LABEL: Record<GapScope, string> = {
+  tract: 'Census tract',
+  zip: 'ZIP code',
+  city: 'City',
+  county: 'County',
+  statewide: 'Nebraska (statewide)',
+};
+
+/**
+ * "Geography: ..." for one figure. A gap with no scope came from a legacy file that only holds statewide values (home_stats.json),
+ * so it is labelled Nebraska (statewide) rather than left unlabelled.
+ */
+export function gapGeographyText(gap: Pick<GapBase, 'scope'>, areaName?: string): string {
+  const scope = gap.scope ?? 'statewide';
+  if (scope === 'statewide') return 'Geography: Nebraska (statewide).';
+  const name = areaName ? ` (${areaName})` : '';
+  return `Geography: ${GAP_SCOPE_LABEL[scope]}${name}.`;
+}
+
 /** the one line a gap becomes in the Word document, the copy text and the Excel notes */
 export function formatGapLine(
   gap: GapBase,
@@ -369,11 +425,32 @@ export function formatGapLine(
   targetLabel: string,
   referenceLabel: string,
   registry?: Pick<Registry, 'get' | 'raceBasis'> | null,
+  areaName?: string,
 ): string {
   const c = citationFor(gap, registry);
   const r = describeGap(gap, targetLabel, referenceLabel);
   const end = (s: string) => (s.endsWith('.') ? s : `${s}.`);
-  return `${position == null ? "" : `${position}. `}${gap.label} — ${r.sentence} Source: ${end(c.source)} Vintage: ${end(c.vintage)} Race basis: ${end(c.raceBasis)}`;
+  return `${position == null ? "" : `${position}. `}${gap.label} — ${r.sentence} ${gapGeographyText(gap, areaName)}${reliabilityClause(gap.reliability) ? ` ${reliabilityClause(gap.reliability)}` : ''} Source: ${end(c.source)} Vintage: ${end(c.vintage)} Race basis: ${end(c.raceBasis)}`;
+}
+
+/**
+ * The "Key figure" sentence of a needs statement. When the figure is a Nebraska statewide value but the statement is about a smaller
+ * service area, it says so in words: the template's "for {primaryRace} residents of {serviceArea}" must never be read as a local measurement.
+ * serviceArea is the place the statement is about ('' / 'Nebraska' / 'Nebraska (Statewide)' = the state itself).
+ */
+export function formatKeyFigureLine(
+  gap: GapBase,
+  targetLabel: string,
+  referenceLabel: string,
+  registry: Pick<Registry, 'get' | 'raceBasis'> | null | undefined,
+  serviceArea: string,
+): string {
+  const line = formatGapLine(gap, null, targetLabel, referenceLabel, registry, serviceArea || undefined);
+  const stateWide = !serviceArea || /^nebraska\b/i.test(serviceArea.trim());
+  if ((gap.scope ?? 'statewide') === 'statewide' && !stateWide) {
+    return `${line} This is a Nebraska statewide figure, not a measurement of ${serviceArea}: the Atlas has no ${serviceArea}-level figure for this indicator.`;
+  }
+  return line;
 }
 
 /** distinct race-basis captions (full registry wording) for the gaps shown, for a footnote */
@@ -419,26 +496,84 @@ export interface BuildShardGapsArgs {
   minYear?: number;
 }
 
-type Cell = { value: number; moe: number | null };
-interface IndicatorIndex { id: string; measure: string; byRace: Map<string, Map<number, Cell>> }
+type Cell = { value: number; moe: number | null; /** the row's own period label ("2024", "2019-2023") */ period: string; /** reliability of this cell (lib/reliability.ts) */ rel: ReliabilityResult };
+/** race -> period label -> cell. Keyed by the period's OWN label, never its end year: "2016" and "2002-2016" are different measurements. */
+interface IndicatorIndex { id: string; measure: string; byRace: Map<string, Map<string, Cell>> }
+
+// ─── periods ────────────────────────────────────────────────────────────────────
+
+/** the row's period label as published: "2024", "2019-2023", "2023-24" */
+export function periodLabel(year: string | number | null | undefined): string {
+  return String(year ?? '').trim();
+}
+
+/** end year of a period label (the same number vintageYear gives); 0 when there is none */
+export function periodEndYear(period: string | number): number {
+  return vintageYear(period);
+}
+
+/** first four-digit year in a period label; equals the end year for a single year, 0 when there is none */
+export function periodStartYear(period: string | number): number {
+  const m = String(period).match(/(?:19|20)\d{2}/);
+  return m ? Number(m[0]) : 0;
+}
+
+/** number of calendar years a period spans (a single year = 1) */
+export function periodSpan(period: string | number): number {
+  const end = periodEndYear(period);
+  const start = periodStartYear(period);
+  return end && start ? end - start + 1 : 1;
+}
+
+/** latest end year first, then the shorter period, then label order: one deterministic order whatever the row order was */
+export function comparePeriodsNewestFirst(a: string, b: string): number {
+  return periodEndYear(b) - periodEndYear(a) || periodSpan(a) - periodSpan(b) || (a < b ? -1 : a > b ? 1 : 0);
+}
+
+/**
+ * Pairs the periods of two series of one indicator. The identical period label pairs first; a period with no identical partner pairs on
+ * its end year only when exactly one period of each side ends that year ("2023" with "2019-2023"). Where a side holds several periods
+ * that end the same year ("2016" and "2002-2016") and no identical label exists, nothing is paired: they are different measurements.
+ * Returns [targetPeriod, referencePeriod] newest first.
+ */
+export function pairPeriods(target: ReadonlyMap<string, unknown>, reference: ReadonlyMap<string, unknown>): [string, string][] {
+  const endCount = (m: ReadonlyMap<string, unknown>) => {
+    const c = new Map<number, string[]>();
+    for (const k of m.keys()) c.set(periodEndYear(k), [...(c.get(periodEndYear(k)) ?? []), k]);
+    return c;
+  };
+  const tEnds = endCount(target);
+  const rEnds = endCount(reference);
+  const out: [string, string][] = [];
+  for (const t of target.keys()) {
+    if (reference.has(t)) { out.push([t, t]); continue; }
+    const te = tEnds.get(periodEndYear(t)) ?? [];
+    const re = rEnds.get(periodEndYear(t)) ?? [];
+    if (te.length === 1 && re.length === 1 && !target.has(re[0]) && !reference.has(t)) out.push([t, re[0]]);
+  }
+  return out.sort((x, y) => comparePeriodsNewestFirst(x[0], y[0]));
+}
 
 const COMPARABLE_UNITS = new Set(['percent_0_100', 'proportion', 'usd', 'rate_per_100k', 'rate']);
 const RATE_MEASURE_TYPES = new Set(['rate', 'share', 'median', 'mean', 'per_capita']);
 
+// A superseded id is not excluded here: indexRows first drops the superseded series whose replacement carries every cell (lib/superseded-cells.ts);
+// a series the replacement does not fully carry stays, so a published value is never lost to a thinner replacement.
 function eligible(meta: IndicatorMeta | undefined): meta is IndicatorMeta {
   if (!meta) return false;
-  if (meta.hidden || meta.supersededBy || meta.composition || meta.comparableAcrossRaces !== true) return false;
+  if (meta.hidden || meta.composition || meta.comparableAcrossRaces !== true) return false;
   if (meta.measureType && !RATE_MEASURE_TYPES.has(meta.measureType)) return false;
   return COMPARABLE_UNITS.has(meta.unit);
 }
 
-function indexRows(rows: readonly ShardRowLike[], registry: Pick<Registry, 'get'>, minYear: number): Map<string, IndicatorIndex> {
+function indexRows(allRows: readonly ShardRowLike[], registry: Pick<Registry, 'get'>, minYear: number, scope: GapScope): Map<string, IndicatorIndex> {
   const out = new Map<string, IndicatorIndex>();
-  for (const r of rows) {
+  for (const r of dropCoveredSuperseded(allRows, registry)) {
     const measure = r.measure ?? '';
     const meta = registry.get(r.indicator_id, measure || undefined);
     if (!eligible(meta)) continue;
-    const year = vintageYear(r.year);
+    const period = periodLabel(r.year);
+    const year = periodEndYear(period);
     if (!year || year < minYear) continue;
     const v = publishedValue({ value: r.value, suppressed: r.suppressed as never, suppression_reason: r.suppression_reason, moe: r.moe as never, unit: meta.unit }, meta.unit);
     if (v == null) continue;
@@ -446,18 +581,36 @@ function indexRows(rows: readonly ShardRowLike[], registry: Pick<Registry, 'get'
     let e = out.get(key);
     if (!e) { e = { id: r.indicator_id, measure, byRace: new Map() }; out.set(key, e); }
     let years = e.byRace.get(r.race_group);
-    if (!years) { years = new Map(); e.byRace.set(r.race_group, years); }
+    if (!years) { years = new Map<string, Cell>(); e.byRace.set(r.race_group, years); }
     const moe = typeof r.moe === 'number' ? r.moe : r.moe != null && Number.isFinite(Number(r.moe)) ? Number(r.moe) : null;
-    years.set(year, { value: v, moe });
+    // classified lazily and once: classifyReliability costs milliseconds per cell, and only the cells of the two compared groups are ever read
+    const cellInput = { value: v, moe, unit: meta.unit, source: meta.source, scope, race: r.race_group, year: period, suppressed: null, suppression_reason: null };
+    let memo: ReliabilityResult | undefined;
+    years.set(period, { value: v, moe, period, get rel() { return (memo ??= classifyGapCell(cellInput)); } });
   }
   // one id published under several measures that the registry labels alike (QWI earnings "by industry") cannot be told apart on
-  // screen: printing one of them unnamed would state a figure for an industry the reader cannot see, so none is used
-  const measuresOf = new Map<string, string[]>();
-  for (const [key, e] of out) measuresOf.set(e.id, [...(measuresOf.get(e.id) ?? []), key]);
-  for (const keys of measuresOf.values()) {
-    if (keys.length < 2) continue;
-    const labels = new Set(keys.map((k) => { const e = out.get(k)!; return registry.get(e.id, e.measure || undefined)?.label; }));
-    if (labels.size === 1) for (const k of keys) out.delete(k);
+  // screen: printing one of them unnamed would state a figure for an industry the reader cannot see, so none is ranked here.
+  // (They are NOT lost: lib/grant-builder-race-year.ts carries every one of them under "<label>: <measure>".)
+  // Decided from every row of the geography, published or not, so the rule never depends on which cells happen to be published.
+  const shared = measureLabelCollisions(allRows, registry);
+  for (const key of [...out.keys()]) if (shared.has(key)) out.delete(key);
+  return out;
+}
+
+/** keys ("<id>\0<measure>") of the indicators published under several measures that the registry labels identically; computed over every row, published or not */
+export function measureLabelCollisions(rows: readonly ShardRowLike[], registry: Pick<Registry, 'get'>): Set<string> {
+  const measuresOf = new Map<string, Set<string>>();
+  const labelsOf = new Map<string, Set<string | undefined>>();
+  for (const r of rows) {
+    const measure = r.measure ?? '';
+    const meta = registry.get(r.indicator_id, measure || undefined);
+    if (!eligible(meta)) continue;
+    (measuresOf.get(r.indicator_id) ?? measuresOf.set(r.indicator_id, new Set()).get(r.indicator_id)!).add(measure);
+    (labelsOf.get(r.indicator_id) ?? labelsOf.set(r.indicator_id, new Set()).get(r.indicator_id)!).add(meta.label);
+  }
+  const out = new Set<string>();
+  for (const [id, measures] of measuresOf) {
+    if (measures.size > 1 && labelsOf.get(id)!.size === 1) for (const m of measures) out.add(`${id}\u0000${m}`);
   }
   return out;
 }
@@ -472,11 +625,23 @@ function shortSource(src: string): string | null {
   return null;
 }
 
-function shardVintage(meta: IndicatorMeta, year: number): string {
+/**
+ * Reader label of a period: "ACS 2020–2024" for the 5-year ACS row that ends 2024, "ACS 2024" for a 1-year series, "BLS 2024" or
+ * "Data year 2024" for a single year and "Data years 2002–2016" for a range that is not an ACS window (never a 5-year window it is not).
+ */
+export function periodVintage(meta: Pick<IndicatorMeta, 'source'>, period: string | number): string {
+  const label = periodLabel(period);
+  const end = periodEndYear(label);
+  const start = periodStartYear(label);
+  const isRange = periodSpan(label) > 1;
   const src = meta.source ?? '';
-  if (/American Community Survey|\bACS\b/i.test(src)) return /1-?year/i.test(src) ? `ACS ${year}` : `ACS ${year - 4}–${year}`;
+  if (/American Community Survey|\bACS\b/i.test(src)) {
+    if (/1-?year/i.test(src)) return `ACS ${end}`;
+    return isRange ? `ACS ${start}–${end}` : `ACS ${end - 4}–${end}`;
+  }
   const abbr = shortSource(src);
-  return abbr ? `${abbr} ${year}` : `Data year ${year}`;
+  if (isRange) return abbr ? `${abbr} ${start}–${end}` : `Data years ${start}–${end}`;
+  return abbr ? `${abbr} ${end}` : `Data year ${end}`;
 }
 
 /**
@@ -490,11 +655,11 @@ export function buildShardGaps(args: BuildShardGapsArgs): GapBase[] {
   if (primaryRaceKey == null || comparisonRaceKey == null) return [];
   const wanted = new Set(args.domains);
   const minYear = args.minYear ?? MIN_GAP_YEAR;
-  const local = indexRows(args.rows, args.registry, minYear);
-  const ref = args.scope === 'statewide' ? local : args.referenceRows ? indexRows(args.referenceRows, args.registry, minYear) : new Map<string, IndicatorIndex>();
+  const local = indexRows(args.rows, args.registry, minYear, args.scope);
+  const ref = args.scope === 'statewide' ? local : args.referenceRows ? indexRows(args.referenceRows, args.registry, minYear, 'statewide') : new Map<string, IndicatorIndex>();
   const maxRatio = args.maxRatio ?? 20;
 
-  const cells = (entryKey: string, race: string): Map<number, Cell> | undefined =>
+  const cells = (entryKey: string, race: string): Map<string, Cell> | undefined =>
     race === REFERENCE_RACE_KEY ? ref.get(entryKey)?.byRace.get('all') : local.get(entryKey)?.byRace.get(race);
 
   const out: GapBase[] = [];
@@ -505,10 +670,12 @@ export function buildShardGaps(args: BuildShardGapsArgs): GapBase[] {
     const target = cells(entryKey, primaryRaceKey);
     const reference = cells(entryKey, comparisonRaceKey);
     if (!target || !reference) continue;
-    const years = [...target.keys()].filter((y) => reference.has(y)).sort((a, b) => b - a);
-    if (years.length === 0) continue;
-    const year = years[0];
-    const t = target.get(year)!, c = reference.get(year)!;
+    // the newest period pair in which BOTH cells may enter a derived value (reliability standard: usagePolicy derived); a cell that is
+    // unreliable, suppressed, has no residents, or has no margin of error below state level never enters a gap
+    const refScope: GapScope = comparisonRaceKey === REFERENCE_RACE_KEY ? 'statewide' : args.scope;
+    const pair = pairPeriods(target, reference).find(([tp, cp]) => cellIsDerivable(target.get(tp)!.rel, args.scope, primaryRaceKey) && cellIsDerivable(reference.get(cp)!.rel, refScope, comparisonRaceKey));
+    if (!pair) continue;
+    const t = target.get(pair[0])!, c = reference.get(pair[1])!;
     const unit = canonicalUnit(meta.unit) ?? meta.unit;
     const rr = safeRateRatio({ value: t.value, unit, moe: t.moe }, { value: c.value, unit, moe: c.moe }, { unit, meta });
     if (rr == null || rr <= 1 / maxRatio || rr >= maxRatio) continue;
@@ -523,11 +690,24 @@ export function buildShardGaps(args: BuildShardGapsArgs): GapBase[] {
       white: c.value * scale,
       rate_ratio: rr,
       unit: meta.unit === 'proportion' ? 'percent_0_100' : meta.unit,
-      vintage: shardVintage(meta, year),
+      vintage: periodVintage(meta, t.period),
       scope: args.scope,
       source: meta.source,
       direction: meta.direction === 'neutral' ? undefined : meta.direction,
+      reliability: gapReliability(t.rel, c.rel),
     });
   }
   return out;
+}
+
+/**
+ * The rate ratio of a legacy (home_stats.json / canonical file) gap pair: finite, both sides positive, and inside the same band the
+ * shard path uses (1/maxRatio < ratio < maxRatio). The legacy loops used three different one-sided bounds (< 100, < 100, < 20), so a
+ * 0.004 ratio or a 60x ratio from a handful of people was shown as a finding in one place and dropped in another.
+ */
+export function legacyGapRatio(target: number | null | undefined, reference: number | null | undefined, maxRatio = 20): number | null {
+  if (target == null || reference == null || !Number.isFinite(target) || !Number.isFinite(reference)) return null;
+  if (target <= 0 || reference <= 0) return null;
+  const rr = target / reference;
+  return rr > 1 / maxRatio && rr < maxRatio ? rr : null;
 }

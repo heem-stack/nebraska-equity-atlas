@@ -10,6 +10,7 @@ import { Icon } from '@/components/icon';
 import MapLegend, { type MapLegendStop } from '@/components/map-legend';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { getRaceLabel } from '@/lib/canonical/race';
+import { PEOPLE_OF_COLOR_COMPOSITE_LABEL } from '@/lib/race-label-constants';
 import { safeRateRatio, canonicalDomain, domainLabel as guardDomainLabel } from '@/lib/data-guards';
 import { publishedPerCapita, guardedRatio } from '@/lib/budget-guards';
 import RaceBasisNote from '@/components/race-basis-note';
@@ -91,7 +92,7 @@ const RACE_GROUPS = [
   { value: 'nhpi',     label: getRaceLabel('nhpi') },
   { value: 'multiracial', label: getRaceLabel('multiracial') },
   { value: 'other',    label: getRaceLabel('other') },
-  { value: 'poc',      label: 'People of Color' },
+  { value: 'poc',      label: PEOPLE_OF_COLOR_COMPOSITE_LABEL },
 ] as const;
 
 type RaceValue = typeof RACE_GROUPS[number]['value'];
@@ -1308,7 +1309,7 @@ export default function BudgetClient() {
         {[
           { label: 'Total Federal (filtered)', value: fmt(stats.fedTotal), sub: `FY${yearMin}–FY${yearMax}` },
           { label: 'Top Domain', value: stats.topDomain, sub: 'by spending' },
-          { label: 'Least-Served County', value: stats.lowestCounty, sub: 'lowest per-capita federal spending', glossaryKey: 'least-served-county' as const },
+          { label: 'Least-Served County (estimate)', value: stats.lowestCounty, sub: 'lowest per-capita allocated federal spending (allocated estimate, not a source total)', glossaryKey: 'least-served-county' as const },
         ].map(tile => (
           <div key={tile.label} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 10, padding: '1rem 1.25rem', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
             <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 600, marginBottom: 4 }}>
@@ -1551,6 +1552,11 @@ export default function BudgetClient() {
               <p style={{ fontSize: 13, color: '#6b7280', marginBottom: '0.75rem' }}>
                 Federal spending per resident, FY{yearMin}–FY{yearMax}. Per-capita equalizes for population size, revealing true geographic resource distribution.
                 Range: <strong>{fmt(countyRankings[countyRankings.length - 1]?.perCapita ?? 0)}</strong> (lowest) → <strong>{fmt(countyRankings[0]?.perCapita ?? 0)}</strong> (highest) per person.
+              </p>
+              <p role="note" data-budget-allocated-note style={{ fontSize: 12, color: '#92400e', fontWeight: 600, margin: '0 0 0.75rem' }}>
+                Allocated estimates, not source totals: county dollars on this page are a proportional allocation of the national awards file and run about 1.0 to 2.4 times the amounts USAspending reports for the county
+                (Douglas County FY2024: about $1.0 billion here against about $465 million at USAspending). The county ranking, the per-capita map and the least-served county are estimates built on that allocation.
+                State-level totals are source totals.
               </p>
               <BudgetChoropleth spendingByFips={perCapitaByFips} colors={['#d1fae5', '#6ee7b7', '#10b981', '#065f46']} legendTitle="Per-Capita Spending" />
               <p style={{ fontSize: 11, color: federalIsSynthetic ? '#92400e' : '#9ca3af', margin: '6px 0 1rem', fontWeight: federalIsSynthetic ? 600 : 400 }}>

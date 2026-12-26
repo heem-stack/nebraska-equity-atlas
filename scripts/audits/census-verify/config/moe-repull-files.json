@@ -1,0 +1,13 @@
+{
+ "nea_hi_acs_c27001_uninsured_18_64_pct": ["geo_indicators_health_insurance_acs5", "geo_indicators_fold_health_insurance"],
+ "nea_hi_acs_c27001_uninsured_under18_pct": ["geo_indicators_health_insurance_acs5", "geo_indicators_fold_health_insurance"],
+ "nea_hi_acs_public_noncitizen_pct": ["geo_indicators_health_insurance_acs5", "geo_indicators_fold_health_insurance"],
+ "nea_hi_acs_public_pov_lt138_u19_pct": ["geo_indicators_health_insurance_acs5", "geo_indicators_fold_health_insurance"],
+ "nea_hi_acs_uninsured_emp_unemployed_pct": ["geo_indicators_health_insurance_acs5", "geo_indicators_fold_health_insurance"],
+ "nea_hi_acs_uninsured_naturalized_pct": ["geo_indicators_health_insurance_acs5", "geo_indicators_fold_health_insurance"],
+ "nea_hi_acs_uninsured_noncitizen_pct": ["geo_indicators_health_insurance_acs5", "geo_indicators_fold_health_insurance"],
+ "acs5_b18135_private_coverage_with_disability_under19_pct": ["geo_indicators_disability_acs", "geo_indicators_fold_"],
+ "acs5_b18135_public_coverage_with_disability_under19_pct": ["geo_indicators_disability_acs", "geo_indicators_fold_"],
+ "acs5_b18135_uninsured_with_disability_under19_pct": ["geo_indicators_disability_acs", "geo_indicators_fold_"],
+ "acs5_c18130_poverty_with_disability_under18_pct": ["geo_indicators_disability_acs", "geo_indicators_fold_"]
+}

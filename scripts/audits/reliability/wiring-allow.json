@@ -1,0 +1,10 @@
+{
+ "_doc": "Display files that read margins of error but are not yet wired to lib/reliability.ts (baseline 2026-12-23). The list may only shrink: wire a file, delete its line. See __tests__/reliability-gate.test.ts.",
+ "unwired": [
+  "app/analyze/trends/trends-client.tsx",
+  "components/analyze-client.tsx",
+  "components/downloads-client.tsx",
+  "components/grant-builder-client.tsx",
+  "components/race-comparison-chart.tsx"
+ ]
+}

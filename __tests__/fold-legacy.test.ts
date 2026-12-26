@@ -170,8 +170,15 @@ describe('legacy files: the moved rows are gone, nothing else changed, and it is
   test('rows removed from the legacy files = rows MOVED + redundant copies in moved files; copied rows stay in their files (other readers use them)', () => {
     const removed = foldRules.reduce((n, r) => n + (lock[r.file]?.perRule?.[r.id] ?? 0), 0);
     expect(removed).toBe(report.rowsMoved + report.redundantRemovedFromMovedFiles);
-    expect(report.rowsMoved + report.rowsCopied).toBe(foldRows.length);
-    expect(foldRows.length).toBe(report.rowsFolded);
+    // The fold wrote report.rowsFolded rows. Rules written AFTER the fold also act on the fold files: removals (race-code contamination F-RC-*, legacy cells that duplicate a measure series, F455)
+    // and appended cells (F318/F319, AIAN place cells the Census API publishes). The served count is the fold's count minus those removals plus those appends, each taken from the engine's lock
+    // (the count it really applied), so a silent loss of fold rows still fails here.
+    const later = fixes.filter((r) => r.generatedBy !== 'fold-legacy.mjs' && foldNames.includes(r.file) && (r.action === 'remove' || r.action === 'append_rows'));
+    const laterRemoved = later.filter((r) => r.action === 'remove').reduce((n, r) => n + (lock[r.file]?.perRule?.[r.id] ?? 0), 0);
+    const laterAppended = later.filter((r) => r.action === 'append_rows').reduce((n, r) => n + (lock[r.file]?.perRule?.[r.id] ?? 0), 0);
+    expect(later.length).toBeGreaterThan(0); expect(laterRemoved).toBeGreaterThan(0);
+    expect(report.rowsMoved + report.rowsCopied).toBe(report.rowsFolded);
+    expect(foldRows.length).toBe(report.rowsFolded - laterRemoved + laterAppended);
     for (const r of foldRules) expect(report.keepFiles).not.toContain(r.file); // a file other code reads is never rewritten by the fold
   });
 

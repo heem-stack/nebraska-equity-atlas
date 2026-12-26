@@ -17,6 +17,7 @@ jest.mock('@/components/race-basis-note', () => ({ __esModule: true, default: ()
 jest.mock('@/lib/api', () => ({ fetchAvailableYears: async () => [2024, 2023] }));
 
 import AnalyzeClient from '@/components/analyze-client';
+import { geoShardBody, mergedShard } from './helpers/geo-shard-serve';
 
 (global as unknown as { React: typeof React }).React = React;
 (global as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -27,12 +28,14 @@ const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), '
 const readSrc = (f: string) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const data = readJson('canonical_extended_allrace.json');
 const toolData = readJson('analyze_tools_data.json');
-const shardBody = (level: string, id: string) => readJson(`geo_shards/${level}/${id}.json`);
+const shardBody = (level: string, id: string) => mergedShard(level, id);
 
 const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 
 function installFetch() {
   (global as unknown as { fetch: unknown }).fetch = jest.fn(async (url: string) => {
+    const gs = geoShardBody(url);
+    if (gs !== undefined) return { ok: true, status: 200, json: async () => gs };
     const m = /geo_shards\/(state|county)\/(\d+)\.json/.exec(url);
     return { ok: true, status: 200, json: async () => (m ? shardBody(m[1], m[2]) : /rei_scores/.test(url) ? readJson('rei_scores.json') : {}) };
   });
@@ -109,7 +112,7 @@ describe('B-01 policy-legislation: the Vera jail head count is never printed as 
     await mount();
     const text = await run('FC-5');
     expect(text).not.toContain('728.62');
-    expect(text).toMatch(/Incarceration Parity[^|]*≈ 1\d\.\d+x \(estimate\) vs 1x target/);
+    expect(text).toMatch(/Incarceration Parity[^|]*≈ 1\d\.\d+x \(estimate\) vs 1x parity benchmark/);
   });
 
   it('FC-4 for a group Vera does not tabulate says so instead of printing a ratio', async () => {
@@ -124,7 +127,9 @@ describe('B-01 policy-legislation: the Vera jail head count is never printed as 
     await mount();
     const text = await run('FC-4');
     expect(text).not.toMatch(/↓ 1% by 2030/);
-    expect(text).toMatch(/↓ 1x by 2030/);
+    // hp2030_benchmarks.json now types this entry 'parity' (the White non-Hispanic value, no year): the line says so and prints no "by null"
+    expect(text).toMatch(/White non-Hispanic Nebraska value \(parity benchmark\): 1x/);
+    expect(text).not.toMatch(/by null/);
   });
 
   it('no source file outside the tool cards reads the Vera count as a ratio any more', () => {
@@ -201,11 +206,12 @@ describe('B-03 / B-04 ratio formatting and direction-aware wording', () => {
 });
 
 describe('B-05 the HP2030 income and home-value targets carry a dollar sign', () => {
-  it('EC-1 median household income target is "$77,418"', async () => {
+  it('EC-1 median household income parity benchmark is the White non-Hispanic median from hp2030_benchmarks.json', async () => {
     await mount();
     const text = await run('EC-1');
-    expect(text).toContain('$77,418');
-    expect(text).not.toMatch(/↑ 77,418/);
+    const mhi = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/hp2030_benchmarks.json'), 'utf8'))['economics.median_household_income_2023'].target as number;
+    expect(text).toContain(`$${mhi.toLocaleString('en-US')}`);
+    expect(text).not.toMatch(/↑ \d{2},\d{3}/);
   });
   it('no card prints a bare 5- or 6-digit HP2030 target', async () => {
     await mount();
@@ -280,7 +286,7 @@ describe('B-08 page intros and tool sets', () => {
     expect(lead).not.toMatch(/affordability/i);
     expect(lead).toMatch(/segregation/i);
     expect(lead).toMatch(/transit/i);
-    expect(lead).toMatch(/displacement/i);
+    expect(lead).toMatch(/ZIP-level housing costs/i); // the ZIP tool no longer claims displacement risk
     const desc = /description:\s*'([^']+)'/.exec(src)![1];
     expect(desc).not.toMatch(/eviction rates/i);
   });

@@ -5,19 +5,31 @@ import Link from 'next/link';
 import ResultsClient from '@/components/results-client';
 import Breadcrumb from '@/components/breadcrumb';
 import JsonLd, { breadcrumbJsonLd, datasetJsonLd } from '@/components/json-ld';
-import { resolveGeoName } from '@/lib/geo-name';
+import { isKnownGeo, resolveGeoName } from '@/lib/geo-name';
+import { normalizeResultsParams, type ResultsSearchParams } from '@/lib/results-params';
 import ReiScoreBadge from '@/components/rei-score-badge';
 import SeoIntro from '@/components/seo-intro';
 import { subjectDomains } from '@/lib/seo-site';
+import { isPooledAreaGeo, POOLED_AREA_CAVEAT } from '@/lib/pooled-areas';
 
 
 interface Props {
-  searchParams: { geo?: string; geos?: string; races?: string; domains?: string; geoType?: string; fundingProgram?: string };
+  // a repeated query parameter arrives as string[]: normalizeResultsParams (lib/results-params.ts) turns every one into a string
+  searchParams: ResultsSearchParams;
+}
+
+// A geo value that is not a real place (zzz, 99999, markup, a very long string) must not be dressed up as one: resolveGeoName would name
+// a plain word "<Word>, Nebraska" and five digits "ZIP Code <digits>, Nebraska". An unresolvable value gets no name here, so the title, the
+// h1, the breadcrumb and the SEO block fall back to the same generic text as an empty value (the client then shows "We could not find that place").
+function namedGeo(geo: string, geoType: string | undefined): string {
+  return isKnownGeo(geo, geoType) ? resolveGeoName(geo, geoType) : '';
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const geo = searchParams.geo ?? '';
-  const geoName = resolveGeoName(geo, searchParams.geoType);
+  const { geo, geoType } = normalizeResultsParams(searchParams);
+  const geoName = namedGeo(geo, geoType);
+  // a value that names no place is a not-found page: keep it out of the index (an empty value is the plain /results page and stays indexable)
+  const unresolved = geo.trim() !== '' && !geoName;
   const title = geoName
     ? `${geoName} Equity Data`
     : 'Nebraska Equity Data by Place';
@@ -28,6 +40,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title,
     description,
+    ...(unresolved ? { robots: { index: false, follow: true } } : {}),
     keywords: [
       'Nebraska equity data',
       'racial equity indicators Nebraska',
@@ -94,10 +107,12 @@ const resultsBreadcrumbLd = breadcrumbJsonLd([
 // Moving it inside ResultsClient, or making it conditional on client state, blanks the page for search.
 // __tests__/seo-pages.test.ts checks the markup contract.
 export default function ResultsPage({ searchParams }: Props) {
-  const { geo = '', geos = '', races = '', domains = '', geoType = '', fundingProgram = '' } = searchParams;
+  const { geo, geos, races, domains, geoType, fundingProgram } = normalizeResultsParams(searchParams);
   const geosArray = geos ? geos.split(',').filter(Boolean) : undefined;
-  const geoName = resolveGeoName(geo, geoType);
+  const geoName = namedGeo(geo, geoType);
   const isStatewide = geoType === 'state' || geo.toUpperCase() === 'NE';
+  // a pooled rural / urban area has no REI score and is not a place: no badge, and the page says what it is
+  const isPooledArea = isPooledAreaGeo(geo, geoType);
 
   return (
     <main id="main-content" tabIndex={-1}>
@@ -108,7 +123,7 @@ export default function ResultsPage({ searchParams }: Props) {
         <div className="page-header__inner">
           <h1>
             Nebraska Equity Data{geoName ? ` — ${geoName}` : ''}{' '}
-            {geo && <ReiScoreBadge geo={geo} />}
+            {geoName && !isPooledArea && <ReiScoreBadge geo={geo} />}
           </h1>
           <p className="page-header__lead">
             Nebraska Equity Atlas race and ethnicity indicators for {geoName || 'the selected place'}.
@@ -155,6 +170,7 @@ export default function ResultsPage({ searchParams }: Props) {
           reliability rules, such as a very small group, is suppressed and never shown. Race and ethnicity categories
           differ by source; the <Link href="/methodology#race-basis">methodology page</Link> explains each.
         </p>
+        {isPooledArea && <p style={{ marginTop: '0.75rem' }}>{POOLED_AREA_CAVEAT}</p>}
         <p style={{ marginTop: '0.75rem' }}>
           Domains include {subjectDomains.map((d) => d.label).join(', ')}. Not every indicator is available for every
           place; smaller geographies have fewer indicators than the state as a whole. In the counts on this site, an

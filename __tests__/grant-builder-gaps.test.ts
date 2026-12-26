@@ -14,6 +14,7 @@ import {
   deriveRaceKeys,
   describeGap,
   rankGaps,
+  periodVintage,
   strongestWorseOffGap,
   citationFor,
   cleanSource,
@@ -213,7 +214,9 @@ describe('shard gaps: every geography level reads the same registry-driven rows'
     },
   } as unknown as IndicatorRegistry);
   const r = (indicator_id: string, race_group: string, year: number, value: number | null, extra: Record<string, unknown> = {}) =>
-    ({ indicator_id, race_group, year, value, ...extra });
+    // a fixture cell carries a tight margin of error unless a test sets its own: these tests are about WHICH pair is used, not about reliability
+    // (the reliability gate is tested in stat-grant-cna-reliability.test.ts and below)
+    ({ indicator_id, race_group, year, value, moe: value == null ? null : Math.max(Math.abs(value) * 0.02, 0.001), ...extra });
   const domainOf = (d: string) => d;
   const base = { registry, domainOf, scope: 'zip' as const };
 
@@ -280,5 +283,65 @@ describe('shard gaps: every geography level reads the same registry-driven rows'
   test('a null race key (nothing to compare) returns nothing', () => {
     expect(buildShardGaps({ ...base, rows: local, domains: ['economics'], primaryRaceKey: null, comparisonRaceKey: 'white' })).toEqual([]);
     expect(buildShardGaps({ ...base, rows: local, domains: ['economics'], primaryRaceKey: 'black', comparisonRaceKey: null })).toEqual([]);
+  });
+});
+
+describe('reliability gate in buildShardGaps (stat-grant-cna, reliability standard)', () => {
+  const registry = createRegistry({
+    schemaVersion: 1,
+    indicators: {
+      pov: { label: 'Poverty rate', domain: 'economics', unit: 'percent_0_100', decimals: 1, kind: 'share', direction: 'lower_better', comparableAcrossRaces: true, measureType: 'share', source: 'U.S. Census Bureau, American Community Survey 5-Year Estimates', race_basis: 'acs_iteration' },
+    },
+  } as unknown as IndicatorRegistry);
+  const row = (race_group: string, year: number, value: number, moe: number | null) => ({ indicator_id: 'pov', race_group, year, value, moe });
+  const build = (rows: ReturnType<typeof row>[], scope: 'zip' | 'county' = 'zip') =>
+    buildShardGaps({ rows, referenceRows: [row('all', 2024, 10, 0.4)], domains: ['economics'], domainOf: (d) => d, primaryRaceKey: 'black', comparisonRaceKey: 'ne_state_avg', registry, scope });
+
+  test('tight cells make a reliable gap', () => {
+    const g = build([row('black', 2024, 30, 2)]);
+    expect(g).toHaveLength(1);
+    expect(g[0].reliability).toBe('reliable');
+  });
+  test('a wide margin of error keeps the gap but marks it use_with_caution, and the line says so', () => {
+    const g = build([row('black', 2024, 30, 8)]);
+    expect(g).toHaveLength(1);
+    expect(g[0].reliability).toBe('use_with_caution');
+    expect(formatGapLine(g[0], 1, 'Black', 'Nebraska State Average', registry)).toContain('Estimate with a wide margin of error.');
+  });
+  test('an unreliable target cell never makes a gap', () => {
+    expect(build([row('black', 2024, 30, 25)])).toEqual([]);
+  });
+  test('the newest period with an unusable cell falls back to the newest period whose two cells are usable (never a mixed pair)', () => {
+    const rows = [row('black', 2024, 30, 25), row('black', 2023, 28, 2)];
+    const g = buildShardGaps({ rows, referenceRows: [row('all', 2024, 10, 0.4), row('all', 2023, 10, 0.4)], domains: ['economics'], domainOf: (d) => d, primaryRaceKey: 'black', comparisonRaceKey: 'ne_state_avg', registry, scope: 'zip' });
+    expect(g).toHaveLength(1);
+    expect(g[0].black).toBe(28);
+    expect(g[0].vintage).toMatch(/2023/);
+  });
+  test('a cell with no margin of error is not used below state level', () => {
+    expect(build([row('black', 2024, 30, null)])).toEqual([]);
+  });
+  test('the strongest-gap picker ignores a gap whose reliability is not usable', () => {
+    const base = { indicator_id: 'pov', label: 'x', domain: 'economics', black: 30, white: 10, rate_ratio: 3, unit: 'percent_0_100' as const, direction: 'lower_better' as const };
+    expect(strongestWorseOffGap([{ ...base, reliability: 'modeled' as const }])).toBeNull();
+    expect(strongestWorseOffGap([{ ...base, reliability: 'unknown' as const }])).toBeNull();
+    expect(strongestWorseOffGap([{ ...base, reliability: 'use_with_caution' as const }])).not.toBeNull();
+    expect(strongestWorseOffGap([{ ...base, rate_ratio: 5, reliability: 'modeled' as const }, { ...base, rate_ratio: 2, reliability: 'reliable' as const }])!.rate_ratio).toBe(2);
+  });
+
+  test('a modeled gap is ranked after every observed gap, whatever its ratio (modeled values are never mixed with observed ones)', () => {
+    const base = { indicator_id: 'pov', label: 'x', domain: 'economics', black: 30, white: 10, unit: 'percent_0_100' as const, direction: 'lower_better' as const };
+    const ranked = rankGaps([
+      { ...base, indicator_id: 'm1', rate_ratio: 9, reliability: 'modeled' as const },
+      { ...base, indicator_id: 'o1', rate_ratio: 2, reliability: 'reliable' as const },
+      { ...base, indicator_id: 'o2', rate_ratio: 3, reliability: 'use_with_caution' as const },
+    ]);
+    expect(ranked.map((g) => g.indicator_id)).toEqual(['o2', 'o1', 'm1']);
+  });
+
+  test('cancer stage-at-diagnosis keeps its source-confirmed 2019-2023 period (CDC USCS chart title), no longer inferred', () => {
+    const meta = { source: 'CDC U.S. Cancer Statistics' };
+    expect(periodVintage(meta, '2019-2023')).toBe('CDC 2019–2023');
+    expect(periodVintage(meta, '2019-2023')).not.toBe('recent five-year period');
   });
 });

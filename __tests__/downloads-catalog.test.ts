@@ -13,7 +13,7 @@ const rd = (f: string) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')
 
 describe('downloads catalog', () => {
   const meta = rd('downloads_meta.json');
-  const registry = rd('indicator_registry.json').indicators as Record<string, { supersededBy?: string; hidden?: boolean }>;
+  const registry = rd('indicator_registry.json').indicators as Record<string, { supersededBy?: string; hidden?: boolean; staged?: boolean }>;
 
   test('every entry has a canonical domain, one of the 14 slugs', () => {
     const bad = meta.indicators.filter((i: { canonical_domain?: string }) => !i.canonical_domain || !CANONICAL_DOMAINS.includes(i.canonical_domain));
@@ -22,7 +22,8 @@ describe('downloads catalog', () => {
 
   test('every registry id is downloadable (has a catalog entry)', () => {
     const have = new Set(meta.indicators.map((i: { id: string }) => i.id));
-    expect(Object.keys(registry).filter((id) => !have.has(id))).toEqual([]);
+    // a STAGED id (supplied by a topic session's provider manifest, not integrated yet: hidden + staged, no rows served) has nothing to download until its batch is integrated
+    expect(Object.keys(registry).filter((id) => !have.has(id) && !(registry[id].hidden && registry[id].staged))).toEqual([]);
   });
 
   test('registry-backed entries are named from the registry labels and legacy ones are flagged', () => {

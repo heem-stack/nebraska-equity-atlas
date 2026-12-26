@@ -17,6 +17,8 @@
  *    decode the numeric code at all.
  */
 
+import { PEOPLE_OF_COLOR_COMPOSITE_LABEL, TWO_OR_MORE_RACES_LABEL } from '../race-label-constants';
+
 export type CanonicalRace =
   | 'white'
   | 'black'
@@ -317,8 +319,8 @@ export const RACE_LABELS: Record<CanonicalRace, string> = {
   asian: 'Asian',
   aian: 'American Indian/Alaska Native',
   nhpi: 'Native Hawaiian/Pacific Islander',
-  multiracial: 'Multiracial',
-  people_of_color: 'People of Color',
+  multiracial: TWO_OR_MORE_RACES_LABEL,
+  people_of_color: PEOPLE_OF_COLOR_COMPOSITE_LABEL,
   other: 'Other',
 };
 

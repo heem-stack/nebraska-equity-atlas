@@ -96,7 +96,7 @@ export default function HelpPage() {
           </div>
         </div>
         <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--g-ink-light, #555)' }}>
-          Data freshness: ACS 2019–2023 5-year estimates (published 2024). Updated annually.
+          Data freshness: ACS 2020–2024 5-year estimates (the latest release; earlier releases are kept by year). Updated annually.
         </p>
       </div>
 

@@ -1518,6 +1518,8 @@ footer a { color: rgba(255,255,255,0.8); }
   .nebraska-map-wrapper button { min-height: 44px !important; min-width: 44px !important; }
   /* the zoom group is now 88 px tall (top 10 px), so the Satellite button (inline top: 92px) moves below it */
   .nebraska-map-wrapper > button { top: 108px !important; }
+  /* /results, place not found: the "Return to search" link was 26 px tall; it becomes a 44 px target (class set in components/results-client.tsx; the link keeps its inline display: inline-block, so the line height centres the text) */
+  .rc-notfound-link { min-height: 44px; min-width: 44px; line-height: 44px; }
 }
 
 /* ROUND 9 (touch targets, release-7 live re-test): phone breakpoint only, desktop untouched.

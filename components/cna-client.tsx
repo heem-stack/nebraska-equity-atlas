@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { buildGrantDoc } from '@/lib/grant-doc';
 import { cleanHp2030Label, fullLabel, isKeyDerivedLabel } from '@/lib/indicator-display';
 import {
@@ -16,15 +16,39 @@ import { Check, Circle, Compass, Download, Printer, Sparkles, TriangleAlert, typ
 import { Icon } from '@/components/icon';
 import RaceBasisNote from '@/components/race-basis-note';
 import { loadIndicatorRegistry, type Registry } from '@/lib/indicator-registry';
+import { fetchData } from '@/lib/fetch-data';
+import { loadGeoRows, type ShardFetcher } from '@/lib/geo-shard';
+import {
+  CNA_RACE_GROUPS,
+  SHARD_LEVEL_LABEL,
+  type ShardLevel,
+  blocksForCurated,
+  buildCoverage,
+  catalogBlocks,
+  coverageExportLines,
+  focalReading,
+  NO_RELIABLE_MESSAGE,
+  RELIABILITY_LEGEND,
+  raceLabel,
+  shardRefFor,
+  type CoverageRow,
+  type IndicatorCoverage,
+} from '@/lib/cna-coverage';
+import CnaCoveragePanel, { type CoverageLoad } from '@/components/cna-coverage-panel';
+import { thinDataSentence } from '@/lib/reliability-display';
 import { canonicalDomain, domainLabel, indicatorCount, raceBasisCaption } from '@/lib/data-guards';
 import {
+  benchmarkLine,
+  buildAtlasIndicators,
   buildIndicatorList,
+  localProblemStatement,
   domainFilterFromSearch,
   domainIndicatorCounts,
   formatRate,
   formatRatio,
   pairSummary,
   problemStatement,
+  unverifiedCaveat,
   supplementSummary,
   NOT_AVAILABLE,
   type BPRSIndicator,
@@ -68,10 +92,14 @@ export interface HomeStats {
 }
 
 export interface HP2030Benchmark {
-  target: number;
-  year: number;
+  target: number | null;
+  year: number | null;
   objective_id: string;
   description: string;
+  /** 'hp2030' = a direct HP2030 objective; 'evidence_based' = another published benchmark (never labelled an HP2030 target) */
+  benchmark_type?: string;
+  /** 'decrease' = lower is better, 'increase' = higher is better */
+  direction?: 'increase' | 'decrease';
 }
 
 export type HP2030Benchmarks = Record<string, HP2030Benchmark>;
@@ -116,6 +144,11 @@ export interface StatewideSupplement extends RaceSuppressionFlags {
   unit?: string;
   vintage?: string;
   note?: string;
+  /** 'census_api' (recomputed from the Census API) or 'unverified' (typed from the named source, flagged) */
+  verification?: string;
+  verification_note?: string;
+  /** the benchmark record of an indicator that has no numeric target (so it is not in hp2030_benchmarks.json) */
+  benchmark?: HP2030Benchmark;
 }
 
 export type StatewideSupplements = Record<string, StatewideSupplement>;
@@ -155,11 +188,59 @@ const DOMAIN_COLORS: Record<string, string> = {
   infrastructure: '#607D8B',
   social_justice: '#D54309',
   civic: '#1976D2',
+  demographics: '#00838F',
+  housing: '#8D6E63',
+  health_insurance: '#2E7D32',
+  criminal_justice: '#B71C1C',
+  social_services: '#5E35B1',
+  child_family_welfare: '#C2185B',
+  environmental_health: '#558B2F',
 };
 
 function domainColor(slug: string) {
   return DOMAIN_COLORS[canonicalDomain(slug)] ?? '#3D4551';
 }
+
+// ZIP code areas and census tracts (1,300 entries) are not shipped in the page: the search box loads the crosswalk the first time it is used.
+let crosswalkPromise: Promise<GeoEntry[]> | null = null;
+function loadFineGeographies(): Promise<GeoEntry[]> {
+  if (!crosswalkPromise) {
+    crosswalkPromise = (async () => {
+      const res = await fetchData('/data/geo_crosswalk.json');
+      if (!res.ok) throw new Error(`crosswalk: HTTP ${res.status}`);
+      const all = (await res.json()) as GeoEntry[];
+      return all
+        .filter((g) => g.geography_type === 'zcta' || g.geography_type === 'tract')
+        .map((g) => ({ ...g, name: g.geography_type === 'zcta' ? `ZIP ${g.geography_id.slice(-5)}` : g.name }));
+    })();
+    crosswalkPromise.catch(() => { crosswalkPromise = null; });
+  }
+  return crosswalkPromise;
+}
+
+// One fetch per geography shard per page load. null = the Atlas has no shard for that geography (404); a network or parse failure throws and is not cached.
+// Any geography's shard may be split into a core and domain parts (lib/geo-shard.ts loadGeoRows; manifest geo_shards/<level>-parts.json, 404 = not split):
+// loadGeoRows rejects (GeoPartUnavailableError) when a part is missing, so a missing part shows as a load error ("could not be loaded"), never as an empty or
+// partial data set read as "no data". A 404 on the core is the one rejection read as "the Atlas has no shard for that geography" (null). The loader decodes v1 and v2 files.
+const shardRowCache = new Map<string, Promise<CoverageRow[] | null>>();
+function loadShardRows(level: string, id: string): Promise<CoverageRow[] | null> {
+  const key = `${level}/${id}`;
+  let pending = shardRowCache.get(key);
+  if (!pending) {
+    pending = loadGeoRows(fetchData as unknown as ShardFetcher, level, id).then(
+      (rows) => rows as unknown as CoverageRow[],
+      (e: unknown) => {
+        if (e instanceof Error && /HTTP 404$/.test(e.message)) return null;
+        throw e;
+      },
+    );
+    shardRowCache.set(key, pending);
+    pending.catch(() => shardRowCache.delete(key));
+  }
+  return pending;
+}
+
+const DIRECTION_OF: Record<string, 'increase' | 'decrease' | undefined> = { higher_better: 'increase', lower_better: 'decrease', neutral: undefined };
 
 const STEPS: { key: StepKey; label: string; short: string }[] = [
   { key: 'setup', label: '1. Community Setup', short: 'Setup' },
@@ -209,6 +290,11 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   const [orgName, setOrgName] = useState('');
   const [orgMission, setOrgMission] = useState('');
   const [selectedGeoId, setSelectedGeoId] = useState('');
+  // ZIP code areas and census tracts found through the search box (loaded on first use), and the one the user picked
+  const [fineGeos, setFineGeos] = useState<GeoEntry[] | null>(null);
+  const [fineGeoState, setFineGeoState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [fineGeoQuery, setFineGeoQuery] = useState('');
+  const allGeos = useMemo(() => (fineGeos ? [...geoOptions, ...fineGeos] : geoOptions), [geoOptions, fineGeos]);
   const [assessmentYear] = useState(new Date().getFullYear());
   const [contactName, setContactName] = useState('');
 
@@ -248,15 +334,88 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     return () => { live = false; };
   }, []);
 
+  // Focal and reference race groups for every all-race comparison (the statewide typed pairs stay Black vs White: that is all their sources hold).
+  const [focalRace, setFocalRace] = useState<string>('black');
+  const [referenceRace, setReferenceRace] = useState<string>('white');
+
+  // The assessed geography's own shard: every indicator x race group x year the Atlas publishes there.
+  const [geoRows, setGeoRows] = useState<CoverageRow[] | null>(null);
+  const [geoLevel, setGeoLevel] = useState<ShardLevel>('state');
+  // the Nebraska rows: the estimate offered where a local value is too thin or unreliable (standard section 6), and the whole data set at state level
+  const [stateRows, setStateRows] = useState<CoverageRow[] | null>(null);
+  const [geoLoad, setGeoLoad] = useState<CoverageLoad>('idle');
+  const [catalogLimit, setCatalogLimit] = useState(25);
+  const [indicatorQuery, setIndicatorQuery] = useState('');
+  useEffect(() => {
+    if (!selectedGeoId) { setGeoRows(null); setGeoLoad('idle'); return; }
+    const geo = isStatewideGeo(selectedGeoId) ? STATEWIDE_GEO : allGeos.find((g) => g.geography_id === selectedGeoId);
+    const ref = shardRefFor(geo);
+    if (!ref) { setGeoRows(null); setGeoLoad('missing'); return; }
+    let live = true;
+    setGeoLoad('loading');
+    setGeoRows(null);
+    setGeoLevel(ref.level);
+    setCatalogLimit(25);
+    loadShardRows(ref.level, ref.id)
+      .then((rows) => { if (!live) return; if (rows) { setGeoRows(rows); setGeoLoad('ready'); } else { setGeoRows(null); setGeoLoad('missing'); } })
+      .catch(() => { if (live) { setGeoRows(null); setGeoLoad('error'); } });
+    // the Nebraska shard (cached after the first fetch); a failure only removes the fallback estimate, never the local data
+    if (ref.level !== 'state') {
+      loadShardRows('state', '31').then((rows) => { if (live) setStateRows(rows); }).catch(() => { if (live) setStateRows(null); });
+    } else {
+      setStateRows(null);
+    }
+    return () => { live = false; };
+  }, [selectedGeoId, allGeos]);
+
+  // Coverage waits for the registry (it says which indicators may be compared across races); if the registry cannot load, values are still
+  // listed but nothing is compared.
+  const coverage = useMemo(
+    () => (geoRows && (registry || registryFailed) ? buildCoverage(geoRows, registry, { level: geoLevel }) : null),
+    [geoRows, registry, registryFailed, geoLevel],
+  );
+  const stateCoverage = useMemo(
+    () => (stateRows && geoLevel !== 'state' && (registry || registryFailed) ? buildCoverage(stateRows, registry, { level: 'state' }) : null),
+    [stateRows, registry, registryFailed, geoLevel],
+  );
+  /** the Nebraska series of the same indicator and measure, or null */
+  const fallbackFor = useCallback((cov: IndicatorCoverage): IndicatorCoverage | null => stateCoverage?.entries[cov.key] ?? null, [stateCoverage]);
+
   // R1: every indicator shows a clean, complete title (no raw keys such as "Acs Ne Poverty Rate Black Vs White").
-  const indicators = useMemo(
-    () => buildIndicatorList(hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed).map((ind) => ({
+  const indicators = useMemo(() => {
+    const curated = buildIndicatorList(hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed).map((ind) => ({
       ...ind,
+      origin: 'curated' as const,
       // a curated registry / home-stats label is kept; a label that is only the raw key gets the clean title
       label: isKeyDerivedLabel(ind.label, ind.id) ? (cleanHp2030Label(ind.id) ?? fullLabel(ind.label, ind.id)) : fullLabel(ind.label, ind.id),
-    })),
-    [hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed],
-  );
+    }));
+    // every other indicator of the assessed geography (no whitelist): scorable like the curated ones, with its race groups and years
+    const atlas = coverage ? buildAtlasIndicators(catalogBlocks(coverage), domainsMeta) : [];
+    return [...curated, ...atlas];
+  }, [hp2030, homeStats, domainsMeta, statewideSupplement, registry, registryFailed, coverage]);
+
+  const curatedCount = useMemo(() => indicators.filter((i) => i.origin !== 'atlas').length, [indicators]);
+
+  // coverage blocks (one per series) of every indicator at the assessed geography, computed once per geography: the cards re-render on
+  // every keystroke of the search box and every slider move, and these arrays are the props of their memoized tables
+  const blocksIndex = useMemo(() => {
+    const m = new Map<string, { blocks: IndicatorCoverage[]; missing: string[] }>();
+    if (!coverage) return m;
+    for (const ind of indicators) {
+      if (ind.origin === 'atlas') {
+        const e = ind.coverageKey ? coverage.entries[ind.coverageKey] : undefined;
+        m.set(ind.id, { blocks: e ? [e] : [], missing: [] });
+      } else {
+        m.set(ind.id, blocksForCurated(coverage, ind.id));
+      }
+    }
+    return m;
+  }, [coverage, indicators]);
+  const NO_BLOCKS = useMemo(() => ({ blocks: [] as IndicatorCoverage[], missing: [] as string[] }), []);
+  /** coverage blocks of an indicator at the assessed geography; empty when the geography's shard does not carry it */
+  function blocksFor(ind: BPRSIndicator): { blocks: IndicatorCoverage[]; missing: string[] } {
+    return blocksIndex.get(ind.id) ?? NO_BLOCKS;
+  }
 
   // Legacy / alternate domain slugs in the URL (?domain=justice, ?domains=workforce) resolve through canonicalDomain.
   useEffect(() => {
@@ -268,9 +427,20 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   }, []);
 
   const selectedGeo = useMemo(
-    () => (isStatewideGeo(selectedGeoId) ? STATEWIDE_GEO : geoOptions.find((g) => g.geography_id === selectedGeoId)),
-    [geoOptions, selectedGeoId],
+    () => (isStatewideGeo(selectedGeoId) ? STATEWIDE_GEO : allGeos.find((g) => g.geography_id === selectedGeoId)),
+    [allGeos, selectedGeoId],
   );
+  const hasFineGeosInProps = useMemo(() => geoOptions.some((g) => g.geography_type === 'zcta' || g.geography_type === 'tract'), [geoOptions]);
+  function openFineSearch() {
+    if (hasFineGeosInProps || fineGeos || fineGeoState === 'loading') return;
+    setFineGeoState('loading');
+    loadFineGeographies().then((g) => { setFineGeos(g); setFineGeoState('idle'); }).catch(() => setFineGeoState('error'));
+  }
+  const fineMatches = useMemo(() => {
+    const q = fineGeoQuery.trim().toLowerCase();
+    if (!fineGeos || q.length < 2) return [];
+    return fineGeos.filter((g) => g.name.toLowerCase().includes(q) || g.geography_id.includes(q)).slice(0, 12);
+  }, [fineGeos, fineGeoQuery]);
 
   // Exclude only domains with genuinely zero data ('coming_soon'); domains mid-rollout ('partial') already have
   // real indicators. Per-domain counts come from home_stats.json `domains` (written by the build from the
@@ -288,10 +458,25 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   // build-time figure in home_stats.json. Never a typed-in number.
   const totalIndicators = registry ? indicatorCount(registry) : homeStats.totalIndicators;
   const totalRaceGroups = homeStats.totalRaceGroups;
-  const visibleIndicators = useMemo(
-    () => indicators.filter((ind) => !domainFilter || ind.domainSlug === domainFilter),
-    [indicators, domainFilter],
+  const matchingIndicators = useMemo(() => {
+    const q = indicatorQuery.trim().toLowerCase();
+    return indicators.filter(
+      (ind) => (!domainFilter || ind.domainSlug === domainFilter) && (!q || `${ind.label} ${ind.domain}`.toLowerCase().includes(q)),
+    );
+  }, [indicators, domainFilter, indicatorQuery]);
+  // the curated indicators always show; the Atlas catalog opens in pages so a thousand cards are never mounted at once
+  const visibleIndicators = useMemo(() => {
+    const curated = matchingIndicators.filter((i) => i.origin !== 'atlas');
+    const atlas = matchingIndicators.filter((i) => i.origin === 'atlas');
+    return [...curated, ...atlas.slice(0, catalogLimit)];
+  }, [matchingIndicators, catalogLimit]);
+  const hiddenCatalogCount = matchingIndicators.length - visibleIndicators.length;
+  // a score given to an Atlas indicator that the current geography does not carry is not lost silently: it is counted and named here
+  const orphanedScores = useMemo(
+    () => Object.entries(bprs).filter(([id, sc]) => sc.magnitude * sc.concern > 0 && !indicators.some((i) => i.id === id)).map(([id]) => id.replace(/^atlas:/, '').replace(/::.*$/, '')),
+    [bprs, indicators],
   );
+  const domainSlugs = useMemo(() => Array.from(new Set(indicators.map((i) => i.domainSlug))), [indicators]);
   const bprsDomainLabels = useMemo(() => Array.from(new Set(indicators.map((i) => i.domain))), [indicators]);
 
   // Fixed Black/White comparison. NOTE: the premise the Tier-1 fix (commit 9788d32) was written
@@ -314,6 +499,10 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   // cna-universal-framework-gap-analysis.md for the longer-term plug-in framing.
   const fLabel = getRaceLabel('black');
   const cLabel = getRaceLabel('white');
+  // the all-race comparisons use the chosen pair; the statewide typed pairs above stay Black vs White
+  const focalLabel = raceLabel(focalRace);
+  const referenceLabel = raceLabel(referenceRace);
+  const geoLabel = selectedGeo?.name ?? 'Nebraska';
 
   // Compute BPRS score for an indicator
   function getBPRS(ind: BPRSIndicator): number {
@@ -370,7 +559,35 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
     const ind = indicators.find((x) => x.id === topId);
     if (!ind) return;
     const geo = selectedGeo?.name ?? 'Nebraska';
-    setLogicProblem(problemStatement(ind, geo, fLabel, cLabel));
+    // from the assessed geography's own data when a series has a published focal AND reference value in one year; otherwise the
+    // statewide statement (scoped as statewide) plus an honest line about why no local figure is used
+    let problem: string | null = null;
+    let localNote = '';
+    let nebraskaStatement: string | null = null;
+    for (const cov of blocksFor(ind).blocks) {
+      const fb = fallbackFor(cov);
+      const reading = focalReading(cov, focalRace, referenceRace, registry, null, { fallback: fb, areaName: geo });
+      if (reading?.complete) { problem = localProblemStatement(ind, geo, cov, reading, registry); break; }
+      if (reading) {
+        const blockedRow = !reading.focal.derivable ? reading.focal : reading.reference;
+        const blockedLabel = !reading.focal.derivable ? focalLabel : referenceLabel;
+        if (!localNote) localNote = ` [${geo}: no usable ${blockedLabel} figure for ${cov.label} in ${reading.vintage} (${blockedRow.reason ?? 'no value'}); the figures above are not a ${geo} measurement. ${fb ? '' : NO_RELIABLE_MESSAGE}]`;
+        // the standard's remedy for a thin or unreliable local value: the Nebraska estimate, named as such (never presented as the local value)
+        if (!nebraskaStatement && fb && (reading.focal.fallback || reading.reference.fallback)) {
+          const sr = focalReading(fb, focalRace, referenceRace, registry);
+          if (sr?.complete) nebraskaStatement = `${thinDataSentence(blockedLabel, geo, 'Nebraska')} ${localProblemStatement(ind, 'Nebraska', fb, sr, registry)} These are Nebraska figures, not a ${geo} measurement.`;
+        }
+      }
+    }
+    if (!problem && nebraskaStatement) problem = nebraskaStatement;
+    // the statewide typed pairs are Black vs White only: for any other focal / reference pair they cannot back a statement
+    const statewideBW = focalRace === 'black' && referenceRace === 'white';
+    setLogicProblem(
+      problem ??
+        (statewideBW
+          ? `${problemStatement(ind, geo, fLabel, cLabel)}${localNote}`
+          : `${ind.label} in ${geo} is a locally identified priority for ${focalLabel} residents. [The Atlas has no published ${focalLabel} and ${referenceLabel} pair for this indicator${geo === 'Nebraska' ? '' : ` in ${geo}`} in one year, and its statewide typed figures cover only Black and White residents, so no comparison is stated; cite local data or another source for any disparity claim before submission.]${localNote}`),
+    );
     // Name the domains of the indicators actually scored, not an arbitrary fixed slice of
     // the statewide "Available Data" catalog -- that always named the same 3 domains
     // (Civic Engagement / Economics / Education, domains_meta.json's own file order)
@@ -388,7 +605,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
       `Number of residents served; referrals completed; educational sessions delivered; policy briefs produced; community partners engaged`,
     );
     setLogicOutcomes(
-      `Reduced ${ind.label} disparity; increased community awareness; improved access to services for ${fLabel} residents in ${geo}; measurable progress toward HP2030 ${ind.hp2030ObjectiveId} target`,
+      `Reduced ${ind.label} disparity; increased community awareness; improved access to services for ${focalLabel} residents in ${geo}; ${ind.benchmarkType === 'hp2030' ? `measurable progress toward the HP2030 ${ind.hp2030ObjectiveId} target` : ind.hp2030Target != null ? 'measurable progress toward the benchmark shown for this indicator (not an HP2030 objective)' : 'measurable improvement from the current Nebraska value (no numeric target is published)'}`,
     );
     setLogicLongTerm(
       `Elimination of racial disparity in ${ind.label}; equitable health outcomes across all racial groups in ${geo}; sustained community capacity for data-driven health equity work`,
@@ -398,10 +615,21 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
   // The race and ethnicity basis captions for the indicators in the export (same text as <RaceBasisNote />).
   function raceBasisLines(): string[] {
     if (!registry) return [];
-    const ids = scoredIndicators.slice(0, 5).map((i) => i.raceId).filter((x): x is string => !!x);
+    const ids = scoredIndicators.slice(0, 5).flatMap((i) => [i.raceId, ...blocksFor(i).blocks.map((b) => b.id)]).filter((x): x is string => !!x);
     const caps = raceBasisCaption(ids, registry);
     if (caps.length === 0) return [];
-    return ['RACE AND ETHNICITY BASIS', ...caps.map((c) => c.caption), 'Rate ratios are Black ÷ White; "n/a" means the value was suppressed, unreliable or not comparable.', ''];
+    return ['RACE AND ETHNICITY BASIS', ...caps.map((c) => c.caption), `Statewide Black/White pairs give Black ÷ White rate ratios; the all-group tables compare each group with ${referenceLabel}. "n/a" means the value was suppressed, unreliable, not published or not comparable.`, ''];
+  }
+
+  /** the all-group, all-year lines of an indicator at the assessed geography (or the stated reason there are none) */
+  function coverageLines(ind: BPRSIndicator): string[] {
+    const geo = selectedGeo?.name ?? 'Nebraska';
+    if (geoLoad === 'error') return [`   ${geo}: the geography data could not be loaded, so no race-group or year figures are included.`];
+    if (geoLoad === 'missing') return [`   ${geo}: the Atlas has no data file for this geography, so no race-group or year figures are included.`];
+    if (!coverage) return [`   ${geo}: the race-group and year figures were not loaded.`];
+    const { blocks } = blocksFor(ind);
+    if (blocks.length === 0) return [`   ${geo}: the Atlas holds no series for this indicator at this geography; only the statewide figure above applies.`];
+    return coverageExportLines(blocks, geo, referenceRace, registry, '   ', fallbackFor);
   }
 
   // Export report as plain text
@@ -420,6 +648,9 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
         'submitting this assessment to a funder or regulator. ' + geoScopePhrase(geo) + '.',
       '',
       ...raceBasisLines(),
+      'RELIABILITY OF THE FIGURES',
+      RELIABILITY_LEGEND,
+      '',
       '═══════════════════════════════════════',
       'SECTION 1 — BPRS PRIORITY INDICATORS',
       '═══════════════════════════════════════',
@@ -430,11 +661,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
         `${i + 1}. ${ind.label} [${ind.domain}]`,
         `   BPRS Score: ${score} (Magnitude × Community Concern)`,
         ind.pair
-          ? `   ${pairSummary(ind.pair, ind.unit, fLabel, cLabel)}`
+          ? `   Nebraska statewide, Black vs White: ${pairSummary(ind.pair, ind.unit, fLabel, cLabel, unverifiedCaveat(ind))}`
           : ind.supplement
-            ? `   ${supplementSummary(ind.supplement, fLabel)}`
+            ? `   Nebraska statewide: ${supplementSummary(ind.supplement, fLabel, blocksFor(ind).blocks.some((b) => b.races.some((r) => r !== 'all')))}`
             : '',
-        `   HP2030 Target (${ind.hp2030ObjectiveId}): ${targetText(ind)} by ${ind.hp2030Year}`,
+        ...coverageLines(ind),
+        ind.origin === 'atlas' ? '' : `   ${benchmarkLine(ind, targetText(ind))}`,
         '',
       );
     });
@@ -500,11 +732,13 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
         'Equity Atlas data and HP2030 benchmarks. Verify all claims, rates, and ratios before ' +
         'submitting this assessment to a funder or regulator. ' + geoScopePhrase(geo) + '.\n',
       ...raceBasisLines(),
+      `RELIABILITY OF THE FIGURES\n${RELIABILITY_LEGEND}\n`,
       'SECTION 1 — BPRS PRIORITY INDICATORS',
       ...scoredIndicators.slice(0, 5).map((ind, i) => {
         const score = getBPRS(ind);
-        const rates = ind.pair ? `\n   ${pairSummary(ind.pair, ind.unit, fLabel, cLabel)}` : ind.supplement ? `\n   ${supplementSummary(ind.supplement, fLabel)}` : '';
-        return `${i + 1}. ${ind.label} [${ind.domain}]\n   BPRS Score: ${score}${rates}\n   HP2030 Target (${ind.hp2030ObjectiveId}): ${targetText(ind)} by ${ind.hp2030Year}`;
+        const rates = ind.pair ? `\n   Nebraska statewide, Black vs White: ${pairSummary(ind.pair, ind.unit, fLabel, cLabel, unverifiedCaveat(ind))}` : ind.supplement ? `\n   Nebraska statewide: ${supplementSummary(ind.supplement, fLabel, blocksFor(ind).blocks.some((b) => b.races.some((r) => r !== 'all')))}` : '';
+        const all = coverageLines(ind).join('\n');
+        return `${i + 1}. ${ind.label} [${ind.domain}]\n   BPRS Score: ${score}${rates}${all ? `\n${all}` : ''}${ind.origin === 'atlas' ? '' : `\n   ${benchmarkLine(ind, targetText(ind))}`}`;
       }),
       '\nSECTION 2 — PEARL SCREENING',
       ...selectedPriorities.map((id) => {
@@ -605,9 +839,36 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
 
   // ============= Step renders ===================================================
 
-  function renderSetup() {
+  // ~2,000 <option>s: built once per geography list so typing in the other fields never re-diffs them
+  const geoSelectGroups = useMemo(() => {
     const counties = geoOptions.filter((g) => g.geography_type === 'county');
     const places = geoOptions.filter((g) => g.geography_type === 'place');
+    const zips = geoOptions.filter((g) => g.geography_type === 'zcta');
+    const tracts = geoOptions.filter((g) => g.geography_type === 'tract');
+    const group = (label: string, list: GeoEntry[]) => (
+      <optgroup label={label}>
+        {list.map((g) => (
+          <option key={g.geography_id} value={g.geography_id}>
+            {g.name}
+          </option>
+        ))}
+      </optgroup>
+    );
+    return {
+      counties,
+      geoOptionGroups: (
+        <>
+          {group('Cities / Places', places)}
+          {group(`Counties (${counties.length})`, counties)}
+          {zips.length > 0 && group(`ZIP code areas (${zips.length})`, zips)}
+          {tracts.length > 0 && group(`Census tracts (${tracts.length})`, tracts)}
+        </>
+      ),
+    };
+  }, [geoOptions]);
+
+  function renderSetup() {
+    const { counties, geoOptionGroups } = geoSelectGroups;
     return (
       <div style={stepStyle}>
         <h2 style={{ margin: '0 0 20px', fontSize: '20px', color: '#1B1B1B' }}>
@@ -655,27 +916,53 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             >
               <option value="">— Select geography —</option>
               <option value={NEBRASKA_STATEWIDE_ID}>Nebraska (statewide)</option>
-              <optgroup label="Cities / Places">
-                {places.map((g) => (
-                  <option key={g.geography_id} value={g.geography_id}>
-                    {g.name}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label={`Counties (${counties.length})`}>
-                {counties.map((g) => (
-                  <option key={g.geography_id} value={g.geography_id}>
-                    {g.name}
-                  </option>
-                ))}
-              </optgroup>
+              {selectedGeo && fineGeos?.some((g) => g.geography_id === selectedGeo.geography_id) && (
+                <option value={selectedGeo.geography_id}>{selectedGeo.name}</option>
+              )}
+              {geoOptionGroups}
             </select>
+            {!hasFineGeosInProps && (
+              <div style={{ marginTop: '8px' }}>
+                <label htmlFor="cna-geo-search" style={{ ...labelStyle, fontSize: '12px' }}>Or find a ZIP code area or census tract</label>
+                <input
+                  id="cna-geo-search"
+                  type="search"
+                  style={inputStyle}
+                  value={fineGeoQuery}
+                  onFocus={openFineSearch}
+                  onChange={(e) => { openFineSearch(); setFineGeoQuery(e.target.value); }}
+                  placeholder="Type a ZIP code (68104) or part of a tract name"
+                  aria-describedby="cna-geo-search-status"
+                />
+                <p id="cna-geo-search-status" role="status" style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
+                  {fineGeoState === 'loading' ? 'Loading ZIP codes and census tracts…' : fineGeoState === 'error' ? 'The ZIP code and tract list could not be loaded; reload the page to try again.' : fineGeoQuery.trim().length >= 2 && fineGeos ? `${fineMatches.length === 12 ? '12 or more' : fineMatches.length} match${fineMatches.length === 1 ? '' : 'es'}` : ''}
+                </p>
+                {fineMatches.length > 0 && (
+                  <ul style={{ listStyle: 'none', margin: '4px 0 0', padding: 0 }} data-testid="cna-geo-matches">
+                    {fineMatches.map((g) => (
+                      <li key={g.geography_id}>
+                        <button
+                          type="button"
+                          style={{ ...btnSecondary, width: '100%', textAlign: 'left', marginBottom: '4px' }}
+                          aria-pressed={selectedGeoId === g.geography_id}
+                          onClick={() => { setSelectedGeoId(g.geography_id); setFineGeoQuery(''); }}
+                        >
+                          {g.name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
             <p id="cna-geography-note" style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
-              The place you pick is named in your exported report, but it does not change any value below: all{' '}
-              {indicators.length} are Nebraska statewide figures, so a county, city or ZIP code gets the same
-              numbers as the state. Their sources (HMDA, Vera Institute, CPS, Eviction Lab, HUD, USDA, NDE, and
-              state-level ACS tables) never published a county-, city- or ZIP-level race breakdown for these specific
-              measures. For local figures, use <a href="/nebraska">Browse by place</a>.
+              The geography you pick sets the data: every indicator the Atlas publishes for it, with every race group and every year, is
+              loaded from that geography&apos;s own data file{selectedGeo ? ` (${SHARD_LEVEL_LABEL[shardRefFor(selectedGeo)?.level ?? 'state']})` : ''}.
+              {geoLoad === 'loading' ? ' Loading…' : ''}
+              {geoLoad === 'error' ? ' The data for this geography could not be loaded; reload the page to try again.' : ''}
+              {geoLoad === 'missing' ? ' The Atlas has no data file for this geography.' : ''}
+              {' '}A few indicators exist only as Nebraska statewide figures (their sources never published them by place or race); those are
+              labelled &ldquo;Nebraska statewide&rdquo; and are never presented as a local measurement.
             </p>
           </div>
           <div>
@@ -684,22 +971,27 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           </div>
         </div>
 
-        {/* Race Comparison — fixed to Black/White, the only pair the underlying
-            data actually supports (see note at fLabel/cLabel above). */}
+        {/* Race comparison: any of the Atlas race groups against any other (default Black vs White). */}
         <div className="cna-2col-grid" style={{ marginTop: '16px', display: 'grid', gap: '12px' }}>
           <div>
-            <div id="cna-focal-label" style={labelStyle}>Focal Population</div>
-            <div id="cna-focal" role="group" aria-labelledby="cna-focal-label" style={readOnlyStyle}>{fLabel}</div>
+            <label htmlFor="cna-focal" style={labelStyle}>Focal Population</label>
+            <select id="cna-focal" style={inputStyle} value={focalRace} onChange={(e) => setFocalRace(e.target.value)}>
+              {CNA_RACE_GROUPS.map((g) => <option key={g} value={g}>{raceLabel(g)}</option>)}
+            </select>
             <p style={{ fontSize: '11px', color: '#71767A', margin: '4px 0 0' }}>
-              <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization currently scores
-              Black and White rates only, even though the Atlas tracks{' '}
-              {totalRaceGroups != null ? `${totalRaceGroups} ` : 'more '}race/ethnicity
-              groups. Comparing other groups is not available in this builder yet.
+              <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization shows every race group the Atlas tracks
+              {totalRaceGroups != null ? ` (${totalRaceGroups} groups)` : ''} for the geography you pick, and compares the focal group with the
+              reference group wherever both have a published value in the same year.
             </p>
           </div>
           <div>
-            <div id="cna-reference-label" style={labelStyle}>Reference Population</div>
-            <div id="cna-reference" role="group" aria-labelledby="cna-reference-label" style={readOnlyStyle}>{cLabel}</div>
+            <label htmlFor="cna-reference" style={labelStyle}>Reference Population</label>
+            <select id="cna-reference" style={inputStyle} value={referenceRace} onChange={(e) => setReferenceRace(e.target.value)}>
+              {CNA_RACE_GROUPS.map((g) => <option key={g} value={g}>{raceLabel(g)}</option>)}
+            </select>
+            {focalRace === referenceRace && (
+              <p role="alert" style={{ fontSize: '11px', color: '#D54309', margin: '4px 0 0' }}>The focal and reference groups are the same, so no comparison can be made. Pick two different groups.</p>
+            )}
           </div>
         </div>
 
@@ -720,10 +1012,10 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             These counts reflect the Atlas&apos;s statewide catalog, not confirmed coverage for the
             geography you picked above — smaller places often have less data than the state or
             county level does. The next step,{' '}
-            <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization, draws from a fixed
-            set of {indicators.length} Healthy People 2030-aligned indicators spanning only{' '}
-            {bprsDomainLabels.length} of these {activeDomains.length} domains — {bprsDomainLabels.join(', ')} — so
-            indicators in the remaining domains shown above aren&apos;t scored there.
+            <GlossaryTerm glossaryKey="bprs">BPRS</GlossaryTerm> Prioritization, lists the {curatedCount} Healthy
+            People 2030-aligned indicators first
+            {indicators.length > curatedCount ? `, then the other ${(indicators.length - curatedCount).toLocaleString('en-US')} indicators the Atlas publishes for ${selectedGeo?.name ?? 'the geography you pick'}` : ''}
+            {' '}(searchable, across {bprsDomainLabels.length} domains), so every domain above can be scored.
           </p>
           <div
             style={{
@@ -799,7 +1091,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
               × All
             </button>
           )}
-          {Object.keys(DOMAIN_COLORS).map((dom) => {
+          {domainSlugs.map((dom) => {
             const count = indicators.filter((i) => i.domainSlug === dom).length;
             if (count === 0) return null;
             const active = domainFilter === dom;
@@ -826,11 +1118,32 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
           })}
         </div>
 
+        {orphanedScores.length > 0 && geoLoad === 'ready' && (
+          <p role="status" style={{ margin: '0 0 12px', fontSize: '12px', color: '#D54309', fontWeight: 600 }} data-testid="cna-orphaned-scores">
+            {orphanedScores.length} indicator{orphanedScores.length === 1 ? '' : 's'} you scored for another geography {orphanedScores.length === 1 ? 'is' : 'are'} not published for {geoLabel}, so {orphanedScores.length === 1 ? 'its score is' : 'their scores are'} not counted here ({orphanedScores.slice(0, 5).join(', ')}{orphanedScores.length > 5 ? ', …' : ''}). The scores return if you switch back.
+          </p>
+        )}
+
         <div style={{ marginBottom: '12px' }}>
-          <RaceBasisNote registry={registry} ids={visibleIndicators.map((i) => i.raceId).filter((x): x is string => !!x)} />
+          <label htmlFor="cna-indicator-search" style={{ ...labelStyle, fontSize: '12px' }}>Search indicators</label>
+          <input
+            id="cna-indicator-search"
+            type="search"
+            style={inputStyle}
+            value={indicatorQuery}
+            onChange={(e) => { setIndicatorQuery(e.target.value); setCatalogLimit(25); }}
+            placeholder={`Search ${indicators.length.toLocaleString('en-US')} indicators by name or domain`}
+          />
+          <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#71767A' }} aria-live="polite">
+            {geoLoad === 'loading' ? `Loading every indicator for ${geoLabel}…` : `${matchingIndicators.length.toLocaleString('en-US')} indicator${matchingIndicators.length === 1 ? '' : 's'} match; ${visibleIndicators.length.toLocaleString('en-US')} shown.`}
+          </p>
+        </div>
+
+        <div style={{ marginBottom: '12px' }}>
+          <RaceBasisNote registry={registry} ids={visibleIndicators.flatMap((i) => [i.raceId, ...blocksFor(i).blocks.map((b) => b.id)]).filter((x): x is string => !!x)} />
           <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#71767A' }}>
-            Rate ratios are {fLabel} ÷ {cLabel}. &ldquo;{NOT_AVAILABLE}&rdquo; means the value was suppressed, unreliable or not
-            comparable across race groups.
+            The statewide typed pairs give {fLabel} ÷ {cLabel} rate ratios; the all-group tables compare each group with {referenceLabel}.
+            &ldquo;{NOT_AVAILABLE}&rdquo; means the value was suppressed, unreliable, not published or not comparable across race groups.
           </p>
         </div>
 
@@ -865,7 +1178,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                         {ind.domain}
                       </span>
                       <span style={{ fontSize: '11px', color: '#71767A' }}>
-                        <GlossaryTerm glossaryKey="hp2030">HP2030</GlossaryTerm> {ind.hp2030ObjectiveId}
+                        {ind.origin === 'atlas' ? 'Atlas indicator' : ind.benchmarkType === 'hp2030' ? <><GlossaryTerm glossaryKey="hp2030">HP2030</GlossaryTerm> {ind.hp2030ObjectiveId}</> : 'Benchmark'}
                       </span>
                     </div>
                     <div style={{ fontSize: '14px', fontWeight: 700, color: '#1B1B1B', marginTop: '4px' }}>
@@ -873,7 +1186,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     </div>
                     {pair && (
                       <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
-                        {fLabel}: <strong>{formatRate(pair.black, ind.unit)}</strong> · {cLabel}:{' '}
+                        <span style={{ color: '#71767A' }}>Nebraska statewide: </span>{fLabel}: <strong>{formatRate(pair.black, ind.unit)}</strong> · {cLabel}:{' '}
                         {formatRate(pair.white, ind.unit)}
                         {pair.ratio !== undefined && (
                           <>
@@ -886,7 +1199,12 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                             </span>
                           </>
                         )}
-                        {' '}· HP2030 target: {targetText(ind)} by {ind.hp2030Year}
+                        {' '}· {benchmarkLine(ind, targetText(ind), false)}
+                        {ind.verification === 'unverified' && (
+                          <div style={{ fontSize: '11px', color: '#71767A', fontStyle: 'italic', marginTop: '2px' }} data-testid="cna-unverified">
+                            {ind.note ?? 'Not independently verified against its source.'}
+                          </div>
+                        )}
                         {pair.withheld && (
                           <div style={{ fontSize: '11px', color: '#71767A', fontStyle: 'italic', marginTop: '2px' }}>
                             A value for this indicator is withheld because the estimate is suppressed or unreliable.
@@ -896,8 +1214,8 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                     )}
                     {!pair && ind.supplement && (
                       <div style={{ fontSize: '12px', color: '#3D4551', marginTop: '2px' }}>
-                        <strong>{supplementSummary(ind.supplement, fLabel)}</strong> · HP2030 target:{' '}
-                        {targetText(ind)} by {ind.hp2030Year}
+                        <span style={{ color: '#71767A' }}>Nebraska statewide: </span><strong>{supplementSummary(ind.supplement, fLabel, blocksFor(ind).blocks.some((b) => b.races.some((r) => r !== 'all')))}</strong> ·{' '}
+                        {benchmarkLine(ind, targetText(ind), false)}
                         {ind.supplement.note && (
                           <div style={{ fontSize: '11px', color: '#71767A', fontStyle: 'italic', marginTop: '2px' }}>
                             {ind.supplement.note}
@@ -905,10 +1223,23 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
                         )}
                       </div>
                     )}
-                    {!pair && !ind.supplement && (
+                    {!pair && !ind.supplement && ind.origin !== 'atlas' && (
                       <div style={{ fontSize: '12px', color: '#71767A', marginTop: '2px', fontStyle: 'italic' }}>
                         {hp2030ObjectiveText(ind.hp2030Description)}
                       </div>
+                    )}
+                    {selectedGeoId && (
+                      <CnaCoveragePanel
+                        blocks={blocksFor(ind).blocks}
+                        missingIds={blocksFor(ind).missing}
+                        geoName={geoLabel}
+                        focal={focalRace}
+                        reference={referenceRace}
+                        registry={registry}
+                        load={coverage ? 'ready' : geoLoad === 'ready' ? 'loading' : geoLoad}
+                        idPrefix={`cna-cov-${ind.id.replace(/[^a-z0-9]+/gi, '-')}`}
+                        fallbackFor={fallbackFor}
+                      />
                     )}
                   </div>
                   {bprsScore > 0 && (
@@ -978,6 +1309,14 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
             );
           })}
         </div>
+
+        {hiddenCatalogCount > 0 && (
+          <div style={{ marginTop: '12px', textAlign: 'center' }}>
+            <button type="button" style={btnSecondary} onClick={() => setCatalogLimit((n) => n + 25)}>
+              Show 25 more of {hiddenCatalogCount.toLocaleString('en-US')} remaining indicators
+            </button>
+          </div>
+        )}
 
         {scoredIndicators.length > 0 && (
           <div
@@ -1299,7 +1638,7 @@ export default function CNAClient({ homeStats, hp2030, geoOptions, domainsMeta, 
         </div>
 
         <div style={{ marginBottom: '16px' }}>
-          <RaceBasisNote registry={registry} ids={topPriorities.map((i) => i.raceId).filter((x): x is string => !!x)} />
+          <RaceBasisNote registry={registry} ids={topPriorities.flatMap((i) => [i.raceId, ...blocksFor(i).blocks.map((b) => b.id)]).filter((x): x is string => !!x)} />
         </div>
 
         <div

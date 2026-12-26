@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { GlossaryTerm } from '@/components/glossary-term';
 import { RACE_LABELS } from '@/lib/canonical/race';
+import { getIndicatorDirection } from '@/lib/indicator-directions';
 
 interface RaceEntry {
   label: string;
@@ -20,6 +21,8 @@ interface HeadlineIndicator {
   rate_ratio: number | null;
   vintage?: string;
   rates_by_race?: Record<string, RaceEntry>;
+  /** higher_better | lower_better, when the generator carries it */
+  direction?: 'higher_better' | 'lower_better' | 'neutral';
 }
 
 interface TopEquityGap {
@@ -290,7 +293,16 @@ export default function HomeStats() {
             // is NOT symmetric under r -> 1/r and would rank a 1.8x gap above an equally-real
             // 2.5x gap in the opposite direction (0.4 = 1/2.5).
             const magnitude = (r: number) => (r >= 1 ? r : 1 / r);
-            const worst = entries.sort((a, b) =>
+            // only the ADVERSE side competes: a higher ratio is worse for poverty-type indicators, a lower one for income and homeownership. A group doing
+            // far better than average (poverty ratio 0.4) is never the "highest disparity group".
+            // direction: the file's own field when it carries one, else the shared direction map (lib/indicator-directions.ts); an indicator whose direction
+            // is unknown has no adverse side and is left out of this table rather than guessed
+            const dir = h.direction ?? getIndicatorDirection(h.indicator_id);
+            if (dir === 'neutral') return null;
+            const lowerIsWorse = dir === 'higher_better';
+            const adverse = entries.filter((e) => (lowerIsWorse ? (e.rr ?? 1) < 1 : (e.rr ?? 1) > 1));
+            if (!adverse.length) return null;
+            const worst = adverse.sort((a, b) =>
               magnitude(b.rr ?? 1) - magnitude(a.rr ?? 1)
             )[0];
             return {

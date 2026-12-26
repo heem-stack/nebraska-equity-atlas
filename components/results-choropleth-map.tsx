@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Geometry } from 'geojson';
 import { fetchData } from '@/lib/fetch-data';
+import { TWO_OR_MORE_RACES_LABEL } from '@/lib/race-label-constants';
 // 2026-12-18: reverted back to a nested dynamic import() here (see results-client.tsx's import
 // comment for the real story). This component is now a plain static import in results-client.tsx
 // (no more next/dynamic(..., { ssr: false }) -- that wrapper itself was the actual bug), so its
@@ -40,7 +41,7 @@ interface Props {
 
 const RACE_LABELS: Record<string, string> = {
   total: 'All/Total', black: 'Black', white: 'White', hispanic: 'Hispanic',
-  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multi: 'Multiracial',
+  asian: 'Asian', aian: 'AIAN', nhpi: 'NHPI', multi: TWO_OR_MORE_RACES_LABEL,
 };
 
 const RACE_ORDER = ['total', 'black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multi'];

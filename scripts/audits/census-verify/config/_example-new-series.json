@@ -1,0 +1,18 @@
+[
+  {
+    "_comment": "Copy to config/<topic>.json (names starting with '_' are ignored). Example: ACS B01001 share of Black residents aged 65+ for a NEW served indicator id.",
+    "id": "acs5_example_pct_65plus",
+    "family": "cfg-example",
+    "domain": "demographics",
+    "table": "B01001",
+    "mode": "iter",
+    "kind": "rate",
+    "unit": "percent",
+    "survey": "acs5",
+    "num": [14, 15, 16, 29, 30, 31],
+    "den": [1],
+    "levels": ["state", "county", "place", "zcta", "tract"],
+    "years": [2015, 2024],
+    "hints": { "14": "65 to 74", "31": "85 years" }
+  }
+]

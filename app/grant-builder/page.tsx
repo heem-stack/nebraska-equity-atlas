@@ -2,7 +2,7 @@
 import type { IndicatorRow } from '@/lib/types';
 import { getGeoCrosswalk } from '@/lib/data';
 import canonicalAllrace from '@/public/data/canonical_extended_allrace.json';
-import equityGapByZcta from '@/public/data/equity_gap_by_zcta.json';
+import zctaConcentration from '@/public/data/zcta_black_population_concentration.json';
 import homeStatsJson from '@/public/data/home_stats.json';
 import Breadcrumb from '@/components/breadcrumb';
 import GrantBuilderClient from '@/components/grant-builder-client';
@@ -54,10 +54,14 @@ export const metadata: Metadata = {
 };
 
 const ALL_ROWS = canonicalAllrace as unknown as IndicatorRow[];
-const EQUITY_GAP = equityGapByZcta as unknown as Record<string, number>;
+// Black population concentration percentile by ZIP (scripts/zcta-gap/build-zcta-gap.py): where Black residents live, NOT a disparity
+// measure. null = no estimate, 0 = no Black residents estimated: kept apart here; the ZIP list shows a score only for percentile > 0.
+const EQUITY_GAP: Record<string, number | null> = Object.fromEntries(
+  Object.entries((zctaConcentration as unknown as { zctas: Record<string, { percentile: number | null }> }).zctas).map(([z, v]) => [z, v.percentile]),
+);
 const HOME_STATS = homeStatsJson as unknown as HomeStats;
 
-// Build the ZIP list from already-imported equity_gap_by_zcta.json + geo crosswalk.
+// Build the ZIP list from already-imported zcta_black_population_concentration.json + geo crosswalk.
 // The previous version fetched geo_indicators_zcta_indicators.json (9MB) from an
 // absolute production URL — that URL is unreachable in Cloudflare edge runtime,
 // causing the entire page to throw and fire React hydration error #419.
@@ -71,13 +75,8 @@ function buildZctaList(): ZctaItem[] {
     if (geo.geography_type !== 'zcta') continue;
     const zcta = geo.geography_id;
     const raw = EQUITY_GAP[zcta];
-    // A stored 0 is the upstream pipeline's "insufficient primary-race ACS
-    // sample to compute a score" sentinel (341 of 582 ZCTAs carry a literal
-    // 0, concentrated in ZCTAs with no non-null Black-race ACS row), not a
-    // real zero-disparity score. Treat "key absent" and "stored 0" as the
-    // same no-data case, matching the guard already used in
-    // grant-builder-client.tsx's handleBuild() for the same underlying file.
-    const score = raw != null && raw !== 0 ? raw : null;
+    // percentile null = no estimate for this ZIP; 0 = no Black residents estimated: neither has a score to show
+    const score = raw != null && raw > 0 ? raw : null;
     zctas.push({ code: zcta, name: `ZIP ${zcta}`, score });
   }
   zctas.sort((a, b) => a.code.localeCompare(b.code));

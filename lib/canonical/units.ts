@@ -99,18 +99,5 @@ export function formatRateDiff(rd: number | null | undefined, unit: UnitKind | s
   return `${sign}${rd.toFixed(2)}${suffix}`;
 }
 
-/** PAR% (Levin's formula) formatter — only meaningful when RR > 1. */
-export function formatPAR(rr: number | null | undefined): string {
-  if (rr == null || Number.isNaN(rr) || rr <= 1) return '—';
-  return `${(((rr - 1) / rr) * 100).toFixed(1)}%`;
-}
-
-/** 95% CI formatter from ln(RR) ± 1.96 × SE (SE approximated at 0.30 — see
- *  results-client.tsx's DisparityMetricsPanel for the same assumption). */
-export function formatCI(rr: number | null | undefined, se = 0.30): string {
-  if (rr == null || Number.isNaN(rr) || rr <= 0) return 'N/A';
-  const lnRR = Math.log(rr);
-  const lo = Math.exp(lnRR - 1.96 * se);
-  const hi = Math.exp(lnRR + 1.96 * se);
-  return `${lo.toFixed(2)}–${hi.toFixed(2)}`;
-}
+// formatPAR (excess fraction) and formatCI (assumed SE 0.30) were removed 2026-12-23: both computed a different quantity or an assumed
+// number under the names PAR% / 95% CI. Use parPercent / lnRRStats in lib/disparity-stats.ts.

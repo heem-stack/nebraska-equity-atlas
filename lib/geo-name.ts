@@ -1,4 +1,6 @@
 // Resolves raw geo IDs (FIPS, ZIP, 'NE') to human-readable location names.
+import { KNOWN_ZCTAS, KNOWN_TRACTS } from './known-geo-ids';
+import { pooledAreaKey, pooledAreaLabel } from './pooled-areas';
 const COUNTY_NAMES: Record<string, string> = {
   '31001': 'Adams County, Nebraska',
   '31003': 'Antelope County, Nebraska',
@@ -757,6 +759,9 @@ export function placeShardIdForFips(fips: string): string | null {
 
 export function resolveGeoName(rawGeoId: string, geoType?: string): string {
   if (!rawGeoId) return '';
+  // a pooled rural / urban area (shard level 'region'): its own name, never a place name
+  const poolKey = pooledAreaKey(rawGeoId, geoType);
+  if (poolKey) return pooledAreaLabel(poolKey) ?? '';
   // 2026-12-18 (Census Tract / QCT page-title bug): checked before the generic ">5-digit FIPS"
   // truncation below, which was built for a different purpose (search-sidebar.tsx's fixed
   // National/CBSA geo ids) and silently ate every tract/QCT id's trailing 6 digits, truncating
@@ -833,4 +838,46 @@ export function resolveGeoName(rawGeoId: string, geoType?: string): string {
     return `${titled}, Nebraska`;
   }
   return rawGeoId;
+}
+
+let countyNameKeys: Set<string> | null = null;
+/** Lower-cased county names without the word County ("douglas", "keya paha"). */
+function isCountyName(lower: string): boolean {
+  if (!countyNameKeys) countyNameKeys = new Set(Object.values(COUNTY_NAMES).map((full) => full.split(' County')[0].toLowerCase()));
+  return countyNameKeys.has(lower.replace(/ county$/, ''));
+}
+
+/**
+ * Whether a /results geo value names a real place, as opposed to a value resolveGeoName would still dress up as a name (any plain word
+ * becomes "<Word>, Nebraska", any five digits "ZIP Code <digits>, Nebraska"). True for: the state (NE or 31, or geoType state with those); the
+ * fixed national / metro ids (geoType us, national, cbsa, msa); a Nebraska county FIPS or name; a Nebraska ZIP (geo_crosswalk.json ZCTAs plus
+ * every ZIP with a data shard); an 11-digit census or QCT tract id that exists; a 7-digit Nebraska place code (geo_place_bridge.json); a place id
+ * (city_omaha) or a place name typed in Search (Omaha, City:Omaha, Omaha, NE) that is a place of geo_crosswalk.json. Anything else, an empty
+ * value, a very long one and markup included, is not a place: the page must not name it in the title or the heading.
+ * Tables: COUNTY_NAMES and PLACE_NAMES above, KNOWN_ZCTAS and KNOWN_TRACTS (lib/known-geo-ids.ts), each checked against public/data by tests.
+ */
+export function isKnownGeo(rawGeo: string, geoType?: string): boolean {
+  // a repeated query parameter (?geo=a&geo=b) arrives as an array: that is no place either
+  const g = (typeof rawGeo === 'string' ? rawGeo : '').trim().replace(/\s+/g, ' ');
+  const t = (typeof geoType === 'string' ? geoType : '').trim().toLowerCase();
+  if (!g || g.length > 80) return false;
+  if (/^(NE|31)$/i.test(g)) return true;
+  if (t === 'state') return false;
+  // a pooled rural / urban area is a geography /results can show (lib/pooled-areas.ts); its id is never a place or a name
+  if (/^rural_pool[_:]/i.test(g)) return pooledAreaKey(g, t) !== null;
+  const bare = g.replace(/^QCT:/i, '');
+  if (/^\d+$/.test(bare)) {
+    if (/^(us|national|cbsa|msa)$/.test(t)) return true;
+    if (bare !== g && !/^\d{11}$/.test(bare)) return false;
+    if (/^\d{5}$/.test(bare)) return COUNTY_NAMES[bare] !== undefined || KNOWN_ZCTAS.has(bare);
+    if (/^\d{7}$/.test(bare)) return placeShardIdForFips(bare) !== null;
+    if (/^\d{11}$/.test(bare)) return KNOWN_TRACTS.has(bare);
+    return false;
+  }
+  // parentheses: the place id city_howard_city_(boelus) is in the crosswalk
+  if (!/^[A-Za-z][A-Za-z0-9 .:'_,()-]*$/.test(g)) return false;
+  if (/^city_/i.test(g)) return placeNameById(g) !== undefined;
+  const name = g.replace(/^city:\s*/i, '').replace(/,\s*(NE|Nebraska)$/i, '').trim();
+  if (!name) return false;
+  return placeNameById(placeIdOfName(name)) !== undefined || isCountyName(name.toLowerCase());
 }

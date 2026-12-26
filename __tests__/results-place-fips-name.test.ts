@@ -11,6 +11,7 @@ import path from 'path';
 jest.mock('@/components/results-client', () => ({ __esModule: true, default: () => null }));
 
 import { resolveGeoName } from '@/lib/geo-name';
+import placeAliases from '../lib/place-aliases.json';
 import { generateMetadata } from '../app/results/page';
 
 interface BridgeRow { place_fips: string; name: string; city_id: string; crosswalk_id: string; in_crosswalk: boolean }
@@ -96,11 +97,26 @@ describe('resolveGeoName: place ids keep the name the crosswalk gives them', () 
   });
 
   test('every place in geo_crosswalk.json resolves to its own name, "Name, Nebraska"', () => {
-    expect(crosswalkPlaces.length).toBeGreaterThan(600);
+    // 593 places: the crosswalk held 622 until the 29 twin spellings ("City:Archer CDP" beside "City:Archer", "City:Boys Town" beside "City:Boys") were retired on purpose: they are ONE place each, so the
+    // sibling keeps the crosswalk entry and lib/place-aliases.json maps the twin id to it (every reader and the shard builder resolve the alias). The next test pins that the drop is exactly the alias list.
+    expect(crosswalkPlaces.length).toBeGreaterThanOrEqual(593);
     const wrong = crosswalkPlaces
       .filter((p) => resolveGeoName(p.geography_id) !== p.name.replace(/,\s*NE$/, ', Nebraska'))
       .map((p) => `${p.geography_id} -> ${resolveGeoName(p.geography_id)} (want ${p.name.replace(/,\s*NE$/, ', Nebraska')})`);
     expect(wrong).toEqual([]);
+  });
+
+  test('the 29 retired twin places are exactly the alias list: no twin in the crosswalk, every sibling in it, and the twin id still resolves to its own name', () => {
+    const ids = new Set(crosswalkPlaces.map((p) => p.geography_id));
+    const slug = (x: string) => x.replace(/[\s:]+/g, '_').toLowerCase();
+    const pairs = Object.entries(placeAliases as Record<string, string>);
+    expect(pairs.length).toBe(29);
+    for (const [twin, sibling] of pairs) {
+      expect(ids.has(slug(twin))).toBe(false);
+      expect(ids.has(slug(sibling))).toBe(true);
+      expect(resolveGeoName(slug(twin))).toMatch(/, Nebraska$/);
+    }
+    expect(ids.size).toBe(crosswalkPlaces.length); // no duplicate place id
   });
 
   test('an id the tables do not know still reads as a name, with CDP in capitals', () => {
