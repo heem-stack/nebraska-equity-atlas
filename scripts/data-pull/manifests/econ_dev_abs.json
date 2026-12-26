@@ -1,0 +1,39 @@
+{
+  "domain": "econ_dev_abs",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_abs_state_county_place_2017_2024.json",
+      "source": "U.S. Census Bureau, Annual Business Survey (ABS), Company Summary; U.S. Census Bureau, Nonemployer Statistics by Demographics (NES-D), Company Summary",
+      "tables": "ABSCS, ABSNESD (all NAICS)",
+      "vintages": [
+        2017,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "place",
+        "state"
+      ],
+      "indicators": [
+        "abs_employer_firm_employment",
+        "abs_employer_firm_payroll",
+        "abs_employer_firm_receipts",
+        "abs_employer_firm_share",
+        "abs_employer_firms",
+        "abs_nonemployer_firm_share",
+        "abs_nonemployer_firms",
+        "abs_nonemployer_receipts"
+      ],
+      "rows": 7366,
+      "suppressed_rows": 2268,
+      "script": "scripts/data-pull/econ_dev/abs.py",
+      "pulled_at": "2026-12-24T20:10:58Z",
+      "note": "Adds 2017 vintage state/county/place and economic place for 2022 and 2024; existing file keeps state 2018-2024 and county 2022-2024"
+    }
+  ],
+  "updated_at": "2026-12-24T20:10:58Z"
+}

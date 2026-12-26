@@ -1,0 +1,1 @@
+{"generated":"2026-12-25T00:05:59Z","datasets":{"ui_state_weekly_claims":{"catalog_columns":25,"live_columns":25,"missing_in_live":[],"extra_in_live":[],"metadata_keys":"list[25]"},"apprenticeship_data":{"catalog_columns":34,"live_columns":34,"missing_in_live":[],"extra_in_live":[],"metadata_keys":"list[34]"}},"auth_mode":"query"}

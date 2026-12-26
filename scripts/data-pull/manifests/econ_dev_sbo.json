@@ -1,0 +1,43 @@
+{
+  "domain": "econ_dev_sbo",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_sbo_ase_state_county_place_2012_2016.json",
+      "source": "U.S. Census Bureau, Survey of Business Owners (SBO) 2012, Company Summary; U.S. Census Bureau, Annual Survey of Entrepreneurs (ASE), Company Summary",
+      "tables": "SBO 2012 cs (state, county, place), ASE csa 2014-2016 (state)",
+      "vintages": [
+        2012,
+        2014,
+        2015,
+        2016
+      ],
+      "geo_levels": [
+        "county",
+        "place",
+        "state"
+      ],
+      "indicators": [
+        "econdev_ase_employer_firm_employment",
+        "econdev_ase_employer_firm_payroll",
+        "econdev_ase_employer_firm_receipts",
+        "econdev_ase_employer_firms",
+        "econdev_sbo_all_firm_receipts",
+        "econdev_sbo_all_firm_share",
+        "econdev_sbo_all_firms",
+        "econdev_sbo_employer_firm_employment",
+        "econdev_sbo_employer_firm_payroll",
+        "econdev_sbo_employer_firm_receipts",
+        "econdev_sbo_employer_firms",
+        "econdev_sbo_nonemployer_firm_receipts",
+        "econdev_sbo_nonemployer_firms"
+      ],
+      "rows": 3603,
+      "suppressed_rows": 576,
+      "script": "scripts/data-pull/econ_dev/sbo.py",
+      "pulled_at": "2026-12-24T08:53:41Z",
+      "note": "SBO 2012 and ASE 2014-2016 are separate ids from the ABS ids on purpose (different survey designs)"
+    }
+  ],
+  "updated_at": "2026-12-24T08:53:41Z"
+}

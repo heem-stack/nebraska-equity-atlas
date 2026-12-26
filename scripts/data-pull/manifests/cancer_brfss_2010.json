@@ -1,0 +1,14 @@
+{
+ "domain": "cancer_brfss_2010",
+ "pulled_at": "2026-12-24T04:34:02Z",
+ "source": "https://data.cdc.gov/resource/y4ft-s73h.json (locationabbr=NE, year=2010)",
+ "rows_pulled": 72,
+ "file": {
+  "geo_indicators_cancer_brfss_2010.json": {
+   "rows": 36,
+   "indicator_ids": 6,
+   "suppressed_rows": 21
+  }
+ },
+ "note": "ids that already exist in geo_indicators_health_cdc_brfss_state_2011_2025.json (rfmam2y, mam502y, rfpap32, rfsigm2) gain the year 2010; their label vintage in metadata is the extended range (override of the 2011+ loader label)"
+}

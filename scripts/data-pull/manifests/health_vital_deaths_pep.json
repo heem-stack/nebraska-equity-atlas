@@ -1,0 +1,29 @@
+{
+ "domain": "health_vital_deaths_pep",
+ "file": {
+  "geo_indicators_health_vital_deaths_pep_state_county_2011_2024.json": {
+   "rows": 2444,
+   "suppressed_rows": 0,
+   "ids": [
+    "nea_vital_pep_death_rate",
+    "nea_vital_pep_deaths"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "pep",
+   "id": "co-est2019-alldata.csv",
+   "period": "2011-2019"
+  },
+  {
+   "kind": "pep",
+   "id": "co-est2024-alldata.csv",
+   "period": "2021-2024"
+  }
+ ],
+ "pulled_at": "2026-12-24T06:24:55Z",
+ "notes": {
+  "partial_years_not_loaded": "DEATHS2010 and DEATHS2020 (Apr-Jun only)"
+ }
+}

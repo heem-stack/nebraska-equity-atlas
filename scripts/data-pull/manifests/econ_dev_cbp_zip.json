@@ -1,0 +1,43 @@
+{
+  "domain": "econ_dev_cbp_zip",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_cbp_zip_2010_2023.json",
+      "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+      "tables": "ZBP totals 2010-2017, CBP/ZBP zip totals 2018-2023",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "cbp_annual_payroll",
+        "cbp_employment",
+        "cbp_establishments",
+        "econdev_cbp_average_annual_pay",
+        "econdev_cbp_first_quarter_payroll"
+      ],
+      "rows": 40035,
+      "suppressed_rows": 3946,
+      "script": "scripts/data-pull/econ_dev/cbp.py",
+      "pulled_at": "2026-12-24T09:14:56Z",
+      "note": "ZIP code business patterns for ZIPs that match the site's ZCTA ids; a ZIP absent from the source has no published establishments (not zero)"
+    }
+  ],
+  "updated_at": "2026-12-24T09:14:56Z"
+}

@@ -1,0 +1,13 @@
+{
+ "files": [
+  "geo_indicators_disability_benefits_hud_state_county_place.json",
+  "geo_indicators_disability_benefits_hud_tract.json",
+  "geo_indicators_disability_benefits_medicare.json",
+  "geo_indicators_disability_benefits_ssa_oasdi.json",
+  "geo_indicators_disability_benefits_ssa_oasdi_zcta.json",
+  "geo_indicators_disability_benefits_ssa_ssi.json"
+ ],
+ "rows": 109051,
+ "classes": {},
+ "samples": {}
+}

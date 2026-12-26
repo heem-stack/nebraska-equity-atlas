@@ -1,0 +1,28 @@
+{
+ "domain": "disability_vehss",
+ "pulled_at": "2026-12-24T05:03:18Z",
+ "source": "CDC Vision and Eye Health Surveillance System (VEHSS) modeled estimates (data.cdc.gov qeru-k2y2)",
+ "script": "scripts/data-pull/disability/vehss_pull.py",
+ "files": {
+  "geo_indicators_disability_vehss_state_county_2024.json": {
+   "rows": 2027,
+   "indicator_ids": 8,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "all",
+    "black",
+    "hispanic",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 0
+  }
+ },
+ "note": "Nebraska rows exist for data year 2024 only. Age-adjusted values are the ones to compare across places and races."
+}

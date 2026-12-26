@@ -1,0 +1,38 @@
+{
+ "verified_at": "2026-12-24T06:08:14Z",
+ "all_agree": true,
+ "results": [
+  {
+   "name": "FCC county cells vs independent live re-pull (seeded sample, stratified by indicator x period)",
+   "compared": 450,
+   "disagreements": 0,
+   "agreement": 100.0,
+   "examples": [],
+   "detail": "seed 20261224"
+  },
+  {
+   "name": "FCC pooled rows vs recomputation from staged county rows (all rows, counts summed before shares)",
+   "compared": 2520,
+   "disagreements": 0,
+   "agreement": 100.0,
+   "examples": [],
+   "detail": ""
+  },
+  {
+   "name": "Rural part + urban part = whole county (population and no-provider counts, every county and period)",
+   "compared": 2790,
+   "disagreements": 0,
+   "agreement": 100.0,
+   "examples": [],
+   "detail": ""
+  },
+  {
+   "name": "Every staged share equals 100 x numerator / denominator (county rows)",
+   "compared": 4540,
+   "disagreements": 0,
+   "agreement": 100.0,
+   "examples": [],
+   "detail": ""
+  }
+ ]
+}

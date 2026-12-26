@@ -1,0 +1,104 @@
+{
+ "economics.hmda_home_purchase_denial_race_2018": {
+  "label": "Home purchase loan denial rate, 2018 applications",
+  "domain": "housing",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Share of home-purchase loan applications decided in 2018 (originated or denied, approved-not-accepted excluded) that were denied, Nebraska, by applicant race (HMDA applicant race, any ethnicity; Hispanic is ethnicity of any race and overlaps the race rows, never sum). The all-applicant row is the source total, not a mean of the groups. Groups with fewer than 100 decided applications are suppressed.",
+  "vintage": "2018",
+  "source": "FFIEC / CFPB, Home Mortgage Disclosure Act (HMDA) data browser API",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "HMDA: applicant race as reported, ethnicity is a separate field (CFPB HMDA data browser)",
+  "files": [
+   "geo_indicators_housing_hmda_state_additions_2018_2025.json"
+  ]
+ },
+ "economics.hmda_home_purchase_denial_race_2019": {
+  "label": "Home purchase loan denial rate, 2019 applications",
+  "domain": "housing",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Share of home-purchase loan applications decided in 2019 (originated or denied, approved-not-accepted excluded) that were denied, Nebraska, by applicant race (HMDA applicant race, any ethnicity; Hispanic is ethnicity of any race and overlaps the race rows, never sum). The all-applicant row is the source total, not a mean of the groups. Groups with fewer than 100 decided applications are suppressed.",
+  "vintage": "2019",
+  "source": "FFIEC / CFPB, Home Mortgage Disclosure Act (HMDA) data browser API",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "HMDA: applicant race as reported, ethnicity is a separate field (CFPB HMDA data browser)",
+  "files": [
+   "geo_indicators_housing_hmda_state_additions_2018_2025.json"
+  ]
+ },
+ "economics.hmda_home_purchase_denial_race_2020": {
+  "label": "Home purchase loan denial rate, 2020 applications",
+  "domain": "housing",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Share of home-purchase loan applications decided in 2020 (originated or denied, approved-not-accepted excluded) that were denied, Nebraska, by applicant race (HMDA applicant race, any ethnicity; Hispanic is ethnicity of any race and overlaps the race rows, never sum). The all-applicant row is the source total, not a mean of the groups. Groups with fewer than 100 decided applications are suppressed.",
+  "vintage": "2020",
+  "source": "FFIEC / CFPB, Home Mortgage Disclosure Act (HMDA) data browser API",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "HMDA: applicant race as reported, ethnicity is a separate field (CFPB HMDA data browser)",
+  "files": [
+   "geo_indicators_housing_hmda_state_additions_2018_2025.json"
+  ]
+ },
+ "economics.hmda_home_purchase_denial_race_2021": {
+  "label": "Home purchase loan denial rate, 2021 applications",
+  "domain": "housing",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Share of home-purchase loan applications decided in 2021 (originated or denied, approved-not-accepted excluded) that were denied, Nebraska, by applicant race (HMDA applicant race, any ethnicity; Hispanic is ethnicity of any race and overlaps the race rows, never sum). The all-applicant row is the source total, not a mean of the groups. Groups with fewer than 100 decided applications are suppressed.",
+  "vintage": "2021",
+  "source": "FFIEC / CFPB, Home Mortgage Disclosure Act (HMDA) data browser API",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "HMDA: applicant race as reported, ethnicity is a separate field (CFPB HMDA data browser)",
+  "files": [
+   "geo_indicators_housing_hmda_state_additions_2018_2025.json"
+  ]
+ },
+ "economics.hmda_home_purchase_denial_race_2022": {
+  "label": "Home purchase loan denial rate, 2022 applications",
+  "domain": "housing",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Share of home-purchase loan applications decided in 2022 (originated or denied, approved-not-accepted excluded) that were denied, Nebraska, by applicant race (HMDA applicant race, any ethnicity; Hispanic is ethnicity of any race and overlaps the race rows, never sum). The all-applicant row is the source total, not a mean of the groups. Groups with fewer than 100 decided applications are suppressed.",
+  "vintage": "2022",
+  "source": "FFIEC / CFPB, Home Mortgage Disclosure Act (HMDA) data browser API",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "HMDA: applicant race as reported, ethnicity is a separate field (CFPB HMDA data browser)",
+  "files": [
+   "geo_indicators_housing_hmda_state_additions_2018_2025.json"
+  ]
+ },
+ "economics.hmda_home_purchase_denial_race_2023": {
+  "label": "Home purchase loan denial rate, 2023 applications",
+  "domain": "housing",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Share of home-purchase loan applications decided in 2023 (originated or denied, approved-not-accepted excluded) that were denied, Nebraska, by applicant race (HMDA applicant race, any ethnicity; Hispanic is ethnicity of any race and overlaps the race rows, never sum). The all-applicant row is the source total, not a mean of the groups. Groups with fewer than 100 decided applications are suppressed.",
+  "vintage": "2023",
+  "source": "FFIEC / CFPB, Home Mortgage Disclosure Act (HMDA) data browser API",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "HMDA: applicant race as reported, ethnicity is a separate field (CFPB HMDA data browser)",
+  "files": [
+   "geo_indicators_housing_hmda_state_additions_2018_2025.json"
+  ]
+ }
+}

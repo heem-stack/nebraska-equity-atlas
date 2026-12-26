@@ -1,0 +1,92 @@
+{
+ "verified_at": "2026-12-24T06:28:16.509Z",
+ "all_agree": true,
+ "results": [
+  {
+   "name": "RUCC 2023 vs fresh ERS download (93 counties)",
+   "compared": 93,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "UIC 2024 vs fresh ERS download (93 counties)",
+   "compared": 93,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "County 2020 population (DHC P1) vs ERS-published 2020 population",
+   "compared": 93,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "RUCA 2020 primary code per tract vs official file",
+   "compared": 553,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "Tract 2020 population (DHC P1) vs RUCA file Population",
+   "compared": 553,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "Tract land area (Gazetteer) vs RUCA file LandArea (tolerance 0.06 sq mi: ERS rounds to 0.1)",
+   "compared": 553,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "RUCA 2020 ZIP primary code per ZCTA vs official file",
+   "compared": 610,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "FAR 2020 levels 1-4 per tract vs official file",
+   "compared": 553,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "Census 2020 P1/P2 counties vs fresh API pull",
+   "compared": 93,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "Census 2020 P1/P2 tracts vs fresh API pull",
+   "compared": 553,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": []
+  },
+  {
+   "name": "State urban/rural: sum of 93 counties equals the Census state row",
+   "compared": 1,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": [],
+   "detail": "urban 1432003/1432003 rural 529501/529501"
+  },
+  {
+   "name": "Frontier flag (<=6 persons/sq mi) recomputed from stored population and land area",
+   "compared": 93,
+   "disagreements": 0,
+   "agreement": 100,
+   "examples": [],
+   "detail": "land area itself is Gazetteer ALAND_SQMI"
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "domain": "health (subTopic hcbs_dd) and health_insurance (subTopic medicaid_disability)",
+ "script": "scripts/data-pull/disability/hcbs_dd/build_stage.py (fetch_sources.py first)",
+ "pulled_at": "2026-12-24",
+ "note": "Nebraska state level only (no county or place table exists for these sources). Suppressed cells are null + reason. Nebraska 2019 and 2020 LTSS spending is withheld (state-reported underestimate). See README.md.",
+ "files": {
+  "geo_indicators_disability_hcbs_dd_taf_ltss_2019_2023.json": {
+   "output_file": "geo_indicators_disability_hcbs_dd_taf_ltss_2019_2023.json",
+   "source": "CMS/Mathematica Medicaid LTSS Annual Expenditures and Users data tables (T-MSIS Analytic Files)",
+   "tables": [
+    "A1/A2/B1/B2/C1/C2 Excel workbooks 2019-2023"
+   ],
+   "vintages": "CY2019-CY2023",
+   "geo_levels": [
+    "state"
+   ],
+   "indicators": [
+    "dd.hcbs.hcbs_share_spending",
+    "dd.hcbs.hcbs_share_spending_rural",
+    "dd.hcbs.hcbs_share_spending_urban",
+    "dd.hcbs.hcbs_share_users",
+    "dd.hcbs.hcbs_share_users_idd",
+    "dd.hcbs.hcbs_share_users_rural",
+    "dd.hcbs.hcbs_share_users_urban",
+    "dd.hcbs.hcbs_spending",
+    "dd.hcbs.hcbs_spending_per_user",
+    "dd.hcbs.hcbs_spending_share_idd",
+    "dd.hcbs.hcbs_users",
+    "dd.hcbs.icf_iid_spending",
+    "dd.hcbs.icf_iid_users",
+    "dd.hcbs.institutional_users",
+    "dd.hcbs.ltss_spending",
+    "dd.hcbs.ltss_users",
+    "dd.hcbs.nursing_facility_users",
+    "dd.hcbs.waiver_1915c_spending",
+    "dd.hcbs.waiver_1915c_spending_per_user",
+    "dd.hcbs.waiver_1915c_users",
+    "dd.hcbs.waiver_1915c_users_idd"
+   ],
+   "indicator_ids": 21,
+   "rows": 515,
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "white"
+   ],
+   "years": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "script": "scripts/data-pull/disability/hcbs_dd/build_stage.py",
+   "pulled_at": "2026-12-24",
+   "suppressed_rows": 128
+  },
+  "geo_indicators_disability_hcbs_dd_cms_enrollment_2016_2022.json": {
+   "output_file": "geo_indicators_disability_hcbs_dd_cms_enrollment_2016_2022.json",
+   "source": "CMS data.medicaid.gov T-MSIS datasets",
+   "tables": [
+    "Section 1915(c) waiver program participants (4d4eaf55-33d3-4468-80b4-63553f4530ae)",
+    "Major Eligibility Group Information for Medicaid and CHIP Beneficiaries by Year (bffd757a-3ae9-42fc-809a-820c2919496b)"
+   ],
+   "vintages": "CY2016-CY2022",
+   "geo_levels": [
+    "state"
+   ],
+   "indicators": [
+    "dd.hcbs.medicaid_disability_group_avg_monthly",
+    "dd.hcbs.medicaid_disability_group_ever_enrolled",
+    "dd.hcbs.medicaid_enrolled_1915c_count",
+    "dd.hcbs.medicaid_enrolled_1915c_share"
+   ],
+   "indicator_ids": 4,
+   "rows": 20,
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "script": "scripts/data-pull/disability/hcbs_dd/build_stage.py",
+   "pulled_at": "2026-12-24",
+   "suppressed_rows": 0
+  },
+  "geo_indicators_disability_hcbs_dd_nebraska_ddd_fy2023_2025.json": {
+   "output_file": "geo_indicators_disability_hcbs_dd_nebraska_ddd_fy2023_2025.json",
+   "source": "Nebraska DHHS Division of Developmental Disabilities published reports",
+   "tables": [
+    "ne_ddd_annual_fy2023.pdf",
+    "ne_ddd_annual_fy2024.pdf",
+    "ne_ddd_annual_fy2025.pdf",
+    "ne_ddd_biennial_2021_22.pdf",
+    "ne_ddd_biennial_2024.pdf",
+    "ne_dd_waitlist_pres.pdf"
+   ],
+   "vintages": "FY2023-FY2025 (waiting list 2020-2024)",
+   "geo_levels": [
+    "state"
+   ],
+   "indicators": [
+    "dd.nebraska_ddd.applications_ad_waiver",
+    "dd.nebraska_ddd.applications_dd_waivers",
+    "dd.nebraska_ddd.bsdc_census",
+    "dd.nebraska_ddd.cost_per_person_ad_waiver",
+    "dd.nebraska_ddd.cost_per_person_bsdc",
+    "dd.nebraska_ddd.cost_per_person_cdd_waiver",
+    "dd.nebraska_ddd.cost_per_person_ddad_waiver",
+    "dd.nebraska_ddd.cost_per_person_tbi_waiver",
+    "dd.nebraska_ddd.dd_funding_offers",
+    "dd.nebraska_ddd.dd_waitlist_count",
+    "dd.nebraska_ddd.expenditure_ad_waiver",
+    "dd.nebraska_ddd.expenditure_bsdc",
+    "dd.nebraska_ddd.expenditure_cdd_waiver",
+    "dd.nebraska_ddd.expenditure_ddad_waiver",
+    "dd.nebraska_ddd.expenditure_tbi_waiver",
+    "dd.nebraska_ddd.expenditure_total",
+    "dd.nebraska_ddd.served_ad_waiver",
+    "dd.nebraska_ddd.served_cdd_waiver",
+    "dd.nebraska_ddd.served_ddad_waiver",
+    "dd.nebraska_ddd.served_family_support_waiver",
+    "dd.nebraska_ddd.served_race_share",
+    "dd.nebraska_ddd.served_tbi_waiver",
+    "dd.nebraska_ddd.served_total"
+   ],
+   "indicator_ids": 23,
+   "rows": 73,
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "white"
+   ],
+   "years": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "script": "scripts/data-pull/disability/hcbs_dd/build_stage.py",
+   "pulled_at": "2026-12-24",
+   "suppressed_rows": 0
+  },
+  "geo_indicators_disability_hcbs_dd_rsa_vr_2017_2025.json": {
+   "output_file": "geo_indicators_disability_hcbs_dd_rsa_vr_2017_2025.json",
+   "source": "U.S. Department of Education RSA ETA-9169 statewide performance reports, Nebraska",
+   "tables": [
+    "rsa_eta9169_py2017_ne.pdf",
+    "rsa_eta9169_py2018_ne.pdf",
+    "rsa_eta9169_py2019_ne.pdf",
+    "rsa_eta9169_py2020_ne.pdf",
+    "rsa_eta9169_py2021_ne.pdf",
+    "rsa_eta9169_py2022_ne.pdf",
+    "rsa_eta9169_py2023_ne.pdf",
+    "rsa_eta9169_py2024_ne.pdf",
+    "rsa_eta9169_py2025_ne.pdf"
+   ],
+   "vintages": "PY2017-PY2025",
+   "geo_levels": [
+    "state"
+   ],
+   "indicators": [
+    "dd.rsa_vr.participants_exited",
+    "dd.rsa_vr.participants_served"
+   ],
+   "indicator_ids": 2,
+   "rows": 144,
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "white"
+   ],
+   "years": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "script": "scripts/data-pull/disability/hcbs_dd/build_stage.py",
+   "pulled_at": "2026-12-24",
+   "suppressed_rows": 6
+  },
+  "geo_indicators_disability_hcbs_dd_cms64_ltss_fy2010_2020.json": {
+   "output_file": "geo_indicators_disability_hcbs_dd_cms64_ltss_fy2010_2020.json",
+   "source": "CMS Medicaid LTSS Annual Expenditures reports (CMS-64 based)",
+   "tables": [
+    "ltss_ltss-expenditures-2014.pdf",
+    "ltss_ltssexpendituresffy2015final.pdf",
+    "ltss_ltssexpenditures2016.pdf",
+    "ltss_ltssexpenditures-2017-2018.pdf",
+    "ltss_ltssexpenditures2019.pdf",
+    "ltss_ltssexpenditures2020.pdf"
+   ],
+   "vintages": "FFY2010-FFY2020",
+   "geo_levels": [
+    "state"
+   ],
+   "indicators": [
+    "dd.hcbs.cms64_hcbs_share_ltss_spending",
+    "dd.hcbs.cms64_hcbs_share_ltss_spending_idd",
+    "dd.hcbs.cms64_hcbs_spending",
+    "dd.hcbs.cms64_ltss_spending",
+    "dd.hcbs.cms64_waiver_1915c_dd_spending"
+   ],
+   "indicator_ids": 5,
+   "rows": 49,
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "script": "scripts/data-pull/disability/hcbs_dd/build_stage.py",
+   "pulled_at": "2026-12-24",
+   "suppressed_rows": 0
+  },
+  "geo_indicators_disability_hcbs_dd_cms372_waiver_2010_2019.json": {
+   "output_file": "geo_indicators_disability_hcbs_dd_cms372_waiver_2010_2019.json",
+   "source": "CMS CMS-372 1915(c) waiver annual report summaries",
+   "tables": [
+    "cms372_2015-2017-cms-reports.zip",
+    "cms372_2017-2018-cms-reports.zip",
+    "cms372_2018-2019-cms-reports.zip",
+    "cms372_cms-372-report-2011.pdf",
+    "cms372_cms-372-report-2012.pdf",
+    "cms372_cms-372-report-2013.pdf",
+    "cms372_cms-372-report-2014.pdf",
+    "cms372_cms-372-report-2015.pdf",
+    "cms372_cms-372-report.pdf"
+   ],
+   "vintages": "report years 2010-2019",
+   "geo_levels": [
+    "state"
+   ],
+   "indicators": [
+    "dd.hcbs.cms372_waiver_participants",
+    "dd.hcbs.cms372_waiver_participants_dd",
+    "dd.hcbs.cms372_waiver_spending_per_participant",
+    "dd.hcbs.cms372_waiver_spending_per_participant_dd"
+   ],
+   "indicator_ids": 4,
+   "rows": 40,
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019"
+   ],
+   "script": "scripts/data-pull/disability/hcbs_dd/build_stage.py",
+   "pulled_at": "2026-12-24",
+   "suppressed_rows": 2
+  }
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "domain": "providers_ems",
+ "pulled_at": "2026-12-24T17:14:59Z",
+ "topic": "Licensed providers, health facilities, shortage areas and EMS (supply and access measures)",
+ "files": {
+  "geo_indicators_providers_ems_npi_supply_statecounty_2026.json": {
+   "rows": 6956,
+   "suppressed_companion_rows": 0,
+   "indicators": 74,
+   "levels": {
+    "state": 74,
+    "county": 6882
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "bytes": 3660586,
+   "gzip_bytes": 117128
+  },
+  "geo_indicators_providers_ems_npi_supply_zcta_2026.json": {
+   "rows": 31339,
+   "suppressed_companion_rows": 0,
+   "indicators": 74,
+   "levels": {
+    "zcta": 31339
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "bytes": 14569903,
+   "gzip_bytes": 280080
+  },
+  "geo_indicators_providers_ems_npi_supply_place_2026.json": {
+   "rows": 26344,
+   "suppressed_companion_rows": 0,
+   "indicators": 74,
+   "levels": {
+    "place": 26344
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "bytes": 12875763,
+   "gzip_bytes": 373095
+  },
+  "geo_indicators_providers_ems_npi_supply_tract_2026.json": {
+   "rows": 40330,
+   "suppressed_companion_rows": 0,
+   "indicators": 74,
+   "levels": {
+    "tract": 40330
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "bytes": 22480212,
+   "gzip_bytes": 616302
+  },
+  "geo_indicators_providers_ems_facilities_2026.json": {
+   "rows": 36403,
+   "suppressed_companion_rows": 0,
+   "indicators": 44,
+   "levels": {
+    "state": 44,
+    "county": 2976,
+    "zcta": 11609,
+    "place": 11267,
+    "tract": 10507
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "bytes": 15194869,
+   "gzip_bytes": 313169
+  },
+  "geo_indicators_providers_ems_shortage_areas_2026.json": {
+   "rows": 1110,
+   "suppressed_companion_rows": 0,
+   "indicators": 21,
+   "levels": {
+    "county": 1049,
+    "state": 61
+   },
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "bytes": 542593,
+   "gzip_bytes": 13558
+  },
+  "geo_indicators_providers_ems_cbp_county_2010_2023.json": {
+   "rows": 22178,
+   "suppressed_companion_rows": 0,
+   "indicators": 24,
+   "levels": {
+    "county": 22178
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2010,
+    2023
+   ],
+   "bytes": 9151995,
+   "gzip_bytes": 219524
+  },
+  "geo_indicators_providers_ems_cbp_zcta_2018_2023.json": {
+   "rows": 43992,
+   "suppressed_companion_rows": 0,
+   "indicators": 12,
+   "levels": {
+    "zcta": 43992
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2018,
+    2023
+   ],
+   "bytes": 16017943,
+   "gzip_bytes": 180805
+  },
+  "geo_indicators_providers_ems_access_distance_2026.json": {
+   "rows": 5655,
+   "suppressed_companion_rows": 3618,
+   "indicators": 12,
+   "levels": {
+    "tract": 1659,
+    "county": 3915,
+    "state": 81
+   },
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "bytes": 3620174,
+   "gzip_bytes": 97209
+  },
+  "geo_indicators_providers_ems_shortage_areas_2010_2025.json": {
+   "rows": 12400,
+   "suppressed_companion_rows": 0,
+   "indicators": 11,
+   "levels": {
+    "county": 11904,
+    "state": 496
+   },
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "bytes": 6716218,
+   "gzip_bytes": 136314
+  },
+  "geo_indicators_providers_ems_facilities_county_2011_2025.json": {
+   "rows": 25474,
+   "suppressed_companion_rows": 0,
+   "indicators": 19,
+   "levels": {
+    "state": 271,
+    "county": 25203
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2011,
+    2025
+   ],
+   "bytes": 11471145,
+   "gzip_bytes": 387284
+  },
+  "geo_indicators_providers_ems_cbp_zcta_2010_2017.json": {
+   "rows": 58656,
+   "suppressed_companion_rows": 0,
+   "indicators": 12,
+   "levels": {
+    "zcta": 58656
+   },
+   "races": [
+    "all"
+   ],
+   "years": [
+    2010,
+    2017
+   ],
+   "bytes": 22881788,
+   "gzip_bytes": 253387
+  }
+ }
+}

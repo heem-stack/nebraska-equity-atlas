@@ -1,0 +1,54 @@
+{
+ "domain": "health_vital_deaths_counts",
+ "file": {
+  "geo_indicators_health_vital_deaths_counts_state_county_2014_2023.json": {
+   "rows": 220,
+   "suppressed_rows": 33,
+   "ids": [
+    "nea_vital_all_deaths_county_pooled_2020_2023",
+    "nea_vital_covid19_deaths_county_pooled",
+    "nea_vital_covid19_deaths_race_state",
+    "nea_vital_covid19_deaths_race_state_pooled",
+    "nea_vital_nchs_weekly_deaths_all_causes_state",
+    "nea_vital_nchs_weekly_deaths_cancer_state",
+    "nea_vital_nchs_weekly_deaths_clrd_state",
+    "nea_vital_nchs_weekly_deaths_heart_disease_state"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "weekly",
+   "id": "3yf8-kanr",
+   "period": "2014-2019"
+  },
+  {
+   "kind": "weekly",
+   "id": "muzy-jte6",
+   "period": "2020-2023"
+  },
+  {
+   "kind": "covid_race",
+   "id": "pj7m-y5uh",
+   "period": "2020-2023"
+  },
+  {
+   "kind": "covid_county",
+   "id": "kn79-hsxy",
+   "period": "2020-2023"
+  }
+ ],
+ "pulled_at": "2026-12-24T03:41:35Z",
+ "notes": {
+  "weekly_not_loaded_due_to_suppressed_weeks": [
+   "diabetes_mellitus",
+   "alzheimer_disease",
+   "cerebrovascular_diseases",
+   "covid_19",
+   "influenza_and_pneumonia",
+   "nephritis"
+  ],
+  "weekly_year_2023": "partial (to 2023-09-09): not loaded",
+  "covid_asian_pacific_islander_combined_not_loaded": "source publishes Asian and Pacific Islander as one group; not a canonical race group"
+ }
+}

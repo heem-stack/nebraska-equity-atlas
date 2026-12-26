@@ -1,0 +1,81 @@
+{
+ "domain": "health_vital_deaths_atlas_cvd",
+ "file": {
+  "geo_indicators_health_vital_deaths_atlas_cvd_county_2010_2019.json": {
+   "rows": 55800,
+   "suppressed_rows": 35840,
+   "ids": [
+    "nea_vital_atlas_chd_death_rate_35_64",
+    "nea_vital_atlas_chd_death_rate_65plus",
+    "nea_vital_atlas_cvd_death_rate_35_64",
+    "nea_vital_atlas_cvd_death_rate_65plus",
+    "nea_vital_atlas_heart_disease_death_rate_35_64",
+    "nea_vital_atlas_heart_disease_death_rate_65plus",
+    "nea_vital_atlas_heart_failure_death_rate_35_64",
+    "nea_vital_atlas_heart_failure_death_rate_65plus",
+    "nea_vital_atlas_hypertension_related_cvd_death_rate_35_64",
+    "nea_vital_atlas_hypertension_related_cvd_death_rate_65plus",
+    "nea_vital_atlas_stroke_death_rate_35_64",
+    "nea_vital_atlas_stroke_death_rate_65plus"
+   ]
+  },
+  "geo_indicators_health_vital_deaths_atlas_cvd_county_2010_2014.json": {
+   "rows": 27900,
+   "suppressed_rows": 17920,
+   "ids": [
+    "nea_vital_atlas_chd_death_rate_35_64",
+    "nea_vital_atlas_chd_death_rate_65plus",
+    "nea_vital_atlas_cvd_death_rate_35_64",
+    "nea_vital_atlas_cvd_death_rate_65plus",
+    "nea_vital_atlas_heart_disease_death_rate_35_64",
+    "nea_vital_atlas_heart_disease_death_rate_65plus",
+    "nea_vital_atlas_heart_failure_death_rate_35_64",
+    "nea_vital_atlas_heart_failure_death_rate_65plus",
+    "nea_vital_atlas_hypertension_related_cvd_death_rate_35_64",
+    "nea_vital_atlas_hypertension_related_cvd_death_rate_65plus",
+    "nea_vital_atlas_stroke_death_rate_35_64",
+    "nea_vital_atlas_stroke_death_rate_65plus"
+   ]
+  },
+  "geo_indicators_health_vital_deaths_atlas_cvd_county_2015_2019.json": {
+   "rows": 27900,
+   "suppressed_rows": 17920,
+   "ids": [
+    "nea_vital_atlas_chd_death_rate_35_64",
+    "nea_vital_atlas_chd_death_rate_65plus",
+    "nea_vital_atlas_cvd_death_rate_35_64",
+    "nea_vital_atlas_cvd_death_rate_65plus",
+    "nea_vital_atlas_heart_disease_death_rate_35_64",
+    "nea_vital_atlas_heart_disease_death_rate_65plus",
+    "nea_vital_atlas_heart_failure_death_rate_35_64",
+    "nea_vital_atlas_heart_failure_death_rate_65plus",
+    "nea_vital_atlas_hypertension_related_cvd_death_rate_35_64",
+    "nea_vital_atlas_hypertension_related_cvd_death_rate_65plus",
+    "nea_vital_atlas_stroke_death_rate_35_64",
+    "nea_vital_atlas_stroke_death_rate_65plus"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "atlas",
+   "id": "7b9s-s8ck",
+   "period": "2010-2019"
+  },
+  {
+   "kind": "atlas",
+   "id": "uc9k-vc2j",
+   "period": "2010-2019"
+  }
+ ],
+ "pulled_at": "2026-12-24T02:53:23Z",
+ "notes": {
+  "skipped": {
+   "race:Asian/Pacific Islander": 10230,
+   "year_not_single:2010 - 2019": 4650,
+   "year_not_single:2010-2019": 930,
+   "race:Asian and Pacific Islander": 2046
+  },
+  "not_loaded": "2000-2009, Male/Female strata, Asian/Pacific Islander combined group, multi-year trend rows"
+ }
+}

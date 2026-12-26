@@ -219,6 +219,20 @@ for (const [id, e] of [...byInd.entries()].sort(([a], [b]) => a.localeCompare(b)
     u.reasons.forEach((r) => review.push(`${m}:${r}`));
     if (Object.keys(o).length) mo[m] = o;
   }
+  // measures that would print under one identical reader label (same base label, no per-measure label): each gets its own label derived from its
+  // OWN key, so tables, block titles and the Grant Builder / CNA can tell them apart (stat-coverage-harness: 21 ids / ~150 measures collided and the
+  // Grant Builder dropped those indicators). The text is the source's own key, humanized (never a guessed codebook meaning); flagged for owner review.
+  {
+    const keyText = (k) => String(k).split('__').filter((s, i) => !(i > 0 && /^data_format_(percent|number)$/.test(s))).map((s) => s.replace(/^[a-z]+_ipums_*/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean).join(', ');
+    const eff = new Map();
+    for (const [m] of ms) { if (mo[m]?.hidden) continue; const l = mo[m]?.label ?? lbl; if (!eff.has(l)) eff.set(l, []); eff.get(l).push(m); }
+    for (let [l, keys] of eff) {
+      keys = keys.filter((m) => m !== ''); // a blank measure is a duplicate row family, never labelled
+      if (keys.length < 2) continue;
+      const marker = (m) => (/data_format_percent|^p[A-Z_]|^p_/.test(m) ? ' (percent)' : /data_format_number|^n[A-Z_]|^n_/.test(m) ? ' (count)' : '');
+      for (const m of keys) { const t = keyText(m) || m; mo[m] = { ...(mo[m] ?? {}), label: `${l}: ${t}${marker(m)}` }; review.push(`${m}:measure_label_from_key`); }
+    }
+  }
   if (Object.keys(mo).length) entry.measures = mo;
   if (review.length) entry.review = [...new Set(review)];
   if (prev?.reviewed === false) entry.reviewed = false;
@@ -235,6 +249,7 @@ if (fs.existsSync(OV_PATH)) {
     if (base.reviewed === true && base.reviewedBy !== 'registry-overrides.json') continue; // hand-edited registry entry wins
     const { why, measures, ...fields } = o;
     Object.assign(base, fields);
+    if (fields.supersededBy === null) delete base.supersededBy; // an override of null LIFTS a supersession (the pair review found it lossy or cyclic)
     if (fields.unit) {
       base.decimals = fields.decimals ?? DECIMALS[fields.unit];
       base.kind = fields.kind ?? KIND_OF[fields.unit];
@@ -293,12 +308,23 @@ for (const [id, e] of Object.entries(out)) {
 const MANIFEST_DIR = path.join(ROOT, 'scripts', 'data-pull', 'manifests');
 const UNIT_ALIAS = { 'percent (0-100)': 'percent_0_100', percent: 'percent_0_100', 'per 100k': 'rate_per_100k', per_100k: 'rate_per_100k', dollars: 'usd', persons_per_household: 'ratio', usd_thousands: 'usd' };
 const DIR_ALIAS = { higher_is_better: 'higher_better', lower_is_better: 'lower_better' };
+// An id defined by SEVERAL provider manifests keeps the definition of the OLDEST manifest (the established, already-served series) unless
+// registry-overrides.json providerPrecedence names the manifest that wins ({ id: 'file_indicator_metadata.json' }): a later topic session must not
+// silently re-define a verified series (comparableAcrossRaces, vintage, race basis ...).
+// registry-overrides.json indicators[id].signed:true also declares a PROVIDER id signed (a provider manifest that forgot to; each entry carries its why)
+const OVERRIDE_SIGNED = (() => { try { const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'registry-overrides.json'), 'utf8')).indicators ?? {}; return new Set(Object.entries(o).filter(([, v]) => v?.signed === true).map(([k]) => k)); } catch { return new Set(); } })();
+const PROVIDER_PRECEDENCE = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'registry-overrides.json'), 'utf8')).providerPrecedence?.ids ?? {}; } catch { return {}; } })();
+const PROVIDER_DUPLICATES = [];
+// precision_basis (main's decision 2026-12-24): moe | se | counts | exact_count | modeled | source_publishes_none; topic sessions' own words are mapped, anything else is kept as written and the gate warns
+const PRECISION_BASIS_MAP = { published_moe: 'moe', complete_count_no_sampling_error: 'exact_count', counts_carried: 'counts', source_publishes_no_precision: 'source_publishes_none' };
+const MANIFEST_PB = new Set(); // ids whose provider manifest states precision_basis (the only values kept besides the evidence file)
 function loadProviders() {
-  const res = {};
+  const res = {}; const mtOf = {};
   if (!fs.existsSync(MANIFEST_DIR)) return res;
   for (const f of fs.readdirSync(MANIFEST_DIR)) {
     if (!/(_registry|_indicator_metadata)\.json$/.test(f) && f !== 'health_social_infra.json') continue;
     let j; try { j = JSON.parse(fs.readFileSync(path.join(MANIFEST_DIR, f), 'utf8')); } catch { continue; }
+    const mt = fs.statSync(path.join(MANIFEST_DIR, f)).mtimeMs;
     const tbl = j.indicators && typeof j.indicators === 'object' ? j.indicators : j;
     for (const [id, m] of Object.entries(tbl)) {
       if (!m || typeof m !== 'object') continue;
@@ -310,18 +336,24 @@ function loadProviders() {
         direction: DIR_ALIAS[m.direction] ?? m.direction ?? (UNITS[unit].comparable ? inferDirection(id, m.label ?? m.indicator) : null) ?? 'neutral', comparableAcrossRaces: m.comparableAcrossRaces ?? UNITS[unit].comparable,
         definition: m.definition, source: m.source ?? (m.source_tables ? 'U.S. Census Bureau ACS 5-year, tables ' + m.source_tables.join(', ') : undefined), vintage: m.vintage ?? (m.years ? `${m.years[0]}-${m.years[m.years.length - 1]}` : undefined), files: m.files, race_basis: m.race_basis, source_table: m.source_table, signed: m.signed,
         provider: f,
+        ...(m.precision_basis ? (MANIFEST_PB.add(id), { precision_basis: PRECISION_BASIS_MAP[m.precision_basis] ?? m.precision_basis }) : {}),
+        ...(m.pooled === true && /rural_pool/.test(id) ? { pooled_area: true } : {}), // a POOLED AREA id (rural_pool_*): excluded from rankings, REI, ratios (stat-disparity keys on this; `pooled` alone also marks series pooled over TIME)
+        ...(m.pooled === true ? { pooled: true } : {}), // pooled rural/urban areas (region level): excluded from rankings, REI and cross-geography ratios
+        ...(m.signed === true || OVERRIDE_SIGNED.has(id) ? { signed: true } : {}), // a provider that declares negative values legitimate (CMS net of rebates)
         // a provider that explicitly declares direction 'neutral' says the id describes the population (housing stock, age, commute mode,
         // occupation mix ...), not an outcome: it has no 'worse' end, so it is never ranked as a gap
         ...(m.direction === 'neutral' && ['percent_0_100', 'proportion', 'rate', 'rate_per_100k', 'usd', 'years'].includes(unit) ? { measureType: 'descriptive' } : {}),
       };
       if (unit0 === 'usd_thousands') e.note = 'provider unit usd_thousands: values are in thousands of dollars -> must be rescaled to dollars before wiring';
       for (const k of Object.keys(e)) if (e[k] === undefined) delete e[k];
-      res[id] = e;
+      if (res[id]) { const pref = PROVIDER_PRECEDENCE[id]; const keepPrior = pref ? pref === res[id].provider : mtOf[id] <= mt; PROVIDER_DUPLICATES.push(`${id}: ${res[id].provider} vs ${f} -> ${keepPrior ? res[id].provider : f}`); if (keepPrior) continue; }
+      mtOf[id] = mt; res[id] = e;
     }
   }
   return res;
 }
 const providers = loadProviders();
+if (PROVIDER_DUPLICATES.length) console.log(`${PROVIDER_DUPLICATES.length} ids defined in several provider manifests (oldest wins unless providerPrecedence):\n  ` + PROVIDER_DUPLICATES.join('\n  '));
 // domain per id from the rows of the (unwired) data files that carry it; cached by file mtime
 function idDomains(ids) {
   const cachePath = path.join(__dirname, 'reports', 'ext-id-domains.json');
@@ -329,7 +361,7 @@ function idDomains(ids) {
   const want = new Set(ids.filter((i) => !cache.ids[i]));
   for (const f of fs.readdirSync(DATA_DIR)) {
     if (!/^geo_indicators_.*\.json$/.test(f)) continue;
-    const st = fs.statSync(path.join(DATA_DIR, f));
+    let st; try { st = fs.statSync(path.join(DATA_DIR, f)); } catch { continue; } // a producer may rename/replace a file mid-scan
     if (cache.files[f] === st.mtimeMs) continue;
     let rows; try { rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8').replace(/^\uFEFF/, '')); } catch { continue; }
     if (!Array.isArray(rows)) continue;
@@ -341,6 +373,7 @@ function idDomains(ids) {
   fs.writeFileSync(cachePath, JSON.stringify(cache));
   return cache.ids;
 }
+const KEEP_VISIBLE_PROVIDER = new Set((() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'registry-overrides.json'), 'utf8')).keepVisibleProviderIds?.ids ?? []; } catch { return []; } })());
 if (Object.keys(providers).length) {
   const doms = idDomains(Object.keys(providers));
   for (const [id, p] of Object.entries(providers)) {
@@ -353,6 +386,8 @@ if (Object.keys(providers).length) {
     entry.reviewed = true; entry.reviewedBy = 'data-pull provider manifest'; entry.reviewNote = `metadata supplied and verified by the data-pull session (${p.provider})`;
     if (COMPOSITION_RE.test(id)) { entry.comparableAcrossRaces = false; entry.composition = true; entry.note = 'composition: a group\'s share of a total, tracks population size, not an outcome'; }
     delete entry.provider; if (!prev) entry.files = entry.files ?? [];
+    // a provider id with no served rows yet (not in the profile of wired files) is STAGED: kept in the registry so the intake gate can judge its files, but hidden from every count and list (home totals, Downloads, Compare, search) until the batch is integrated and the profile sees its rows
+    if (!prev && !KEEP_VISIBLE_PROVIDER.has(id)) { entry.hidden = true; entry.staged = true; entry.stagedNote = 'staged by a topic session; not integrated: no rows are served yet'; } else { delete entry.staged; delete entry.stagedNote; if (!p.hidden) delete entry.hidden; } // integrated (rows served now): a staged id becomes visible
     delete entry.review;
     out[id] = entry;
   }
@@ -397,10 +432,19 @@ for (const [id, e] of Object.entries(out)) {
 if (fs.existsSync(OV_PATH)) {
   const ov2 = JSON.parse(fs.readFileSync(OV_PATH, 'utf8')).indicators;
   // provider-manifest ids are skipped by the main override pass (they do not exist yet at that point): their hand decisions land here
-  for (const [id, o] of Object.entries(ov2)) if (out[id]) for (const k of ['definition', 'supersededBy', 'source', 'label']) if (o[k] !== undefined && out[id][k] !== o[k]) { out[id][k] = o[k]; if (k === 'label' || k === 'source') out[id][k + 'Override'] = true; }
+  for (const [id, o] of Object.entries(ov2)) if (out[id]) for (const k of ['definition', 'supersededBy', 'source', 'label', 'vintage', 'files']) if (o[k] === null && k === 'supersededBy') { delete out[id][k]; } else if (o[k] !== undefined && out[id][k] !== o[k]) { out[id][k] = o[k]; if (k === 'label' || k === 'source') out[id][k + 'Override'] = true; }
   for (const [id, o] of Object.entries(ov2)) if (o.direction && out[id]) { out[id].direction = o.direction; if (out[id].measureType === 'descriptive' && o.direction !== 'neutral' && !o.measureType) { out[id].measureType = out[id].unit === 'rate' || out[id].unit === 'rate_per_100k' ? 'rate' : 'share'; out[id].comparableAcrossRaces = true; } /* a hand-set direction means it IS an outcome */ if (out[id].review) out[id].review = out[id].review.filter((r) => !/direction_/.test(r)); }
 }
 
+// ── precision_basis for legacy/shard series: scripts/audits/reliability/precision-basis.generated.json (id -> moe|se|counts|exact_count|modeled|source_publishes_none; EVIDENCE-backed by topic-reliability, replaces the retracted scripts/data-quality/precision-basis.json); a provider manifest value wins ──
+{
+  let pb = {}; try { pb = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'audits', 'reliability', 'precision-basis.generated.json'), 'utf8')); } catch { /* optional */ }
+  // retraction: a value that is neither stated by a provider manifest nor backed by the evidence file does not survive a rebuild (earlier heuristic files / builds)
+  let dropped = 0; for (const [id, e] of Object.entries(out)) { if (e.precision_basis && !MANIFEST_PB.has(id) && pb[id] === undefined) { delete e.precision_basis; dropped++; } }
+  let n = 0; for (const [id, v] of Object.entries(pb)) { if (out[id] && !MANIFEST_PB.has(id)) { if (out[id].precision_basis !== v) n++; out[id].precision_basis = v; } else if (out[id] && !out[id].precision_basis) { out[id].precision_basis = v; n++; } }
+  console.log(`precision_basis: ${dropped} unsupported values retracted`);
+  console.log(`precision_basis: ${n} ids set from precision-basis.generated.json`);
+}
 // ── files: shard-served producer files are not in ALL_DATA_FILES, so analysis leaves `files` empty for their ids; fill it from the provider manifests ──
 {
   const mf = manifestFiles();
@@ -465,6 +509,29 @@ for (const [id, e] of Object.entries(out)) {
   const dir = Object.entries(out).filter(([, e]) => e.direction === 'higher_better' || e.direction === 'lower_better').sort(([a], [b]) => a.localeCompare(b));
   const body = dir.map(([id, e]) => `  ${JSON.stringify(id)}: '${e.direction}',`).join('\n');
   writeFileRetry(path.join(ROOT, 'lib', 'indicator-directions.generated.ts'), `/* GENERATED by scripts/data-quality/build-registry.mjs from public/data/indicator_registry.json -- do not edit */\nexport const GENERATED_DIRECTIONS: Record<string, 'higher_better' | 'lower_better'> = {\n${body}\n};\n`);
+}
+
+// ── final label-collision pass over EVERY id, including provider-manifest entries the derivation loop never rewrites: measures that would print
+// under one identical reader label get their own label from their own key (same rule as the derivation loop above) ──
+{
+  const keyText = (k) => String(k).split('__').filter((s, i) => !(i > 0 && /^data_format_(percent|number)$/.test(s))).map((s) => s.replace(/^[a-z]+_ipums_*/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean).join(', ');
+  const marker = (m) => (/data_format_percent|^p[A-Z_]|^p_/.test(m) ? ' (percent)' : /data_format_number|^n[A-Z_]|^n_/.test(m) ? ' (count)' : '');
+  for (const [id, e] of Object.entries(out)) {
+    const info = byInd.get(id); if (!info || e.hidden || e.supersededBy) continue;
+    // a measure label built on a placeholder base label ("Undefined: December": the 21 rural_fcc_* row files carry their text in `label`, not `indicator`, so the first pass saw none) names nothing:
+    // drop it so the pass below rebuilds it on the entry's final label
+    if (e.measures) for (const [m, mo] of Object.entries(e.measures)) if (typeof mo?.label === 'string' && /^undefined\b/i.test(mo.label)) { delete mo.label; if (!Object.keys(mo).length) delete e.measures[m]; }
+    let keys = [...info.measures.keys()].filter((m) => !e.measures?.[m]?.hidden);
+    if (keys.length < 2) continue;
+    const eff = new Map();
+    for (const m of keys) { const l = e.measures?.[m]?.label ?? e.label; if (!eff.has(l)) eff.set(l, []); eff.get(l).push(m); }
+    for (let [l, ms2] of eff) {
+      ms2 = ms2.filter((m) => m !== ''); // a blank measure beside named ones is a duplicate row family (F270/F272 suppress it), never labelled
+      if (ms2.length < 2) continue;
+      e.measures = e.measures ?? {};
+      for (const m of ms2) { if (!m) continue; e.measures[m] = { ...(e.measures[m] ?? {}), label: `${l}: ${keyText(m) || m}${marker(m)}` }; }
+    }
+  }
 }
 
 const doc = {

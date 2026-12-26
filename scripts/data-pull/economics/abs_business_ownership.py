@@ -11,6 +11,14 @@ MAP = {"all": ("00", "001"), "white": ("30", "001"), "black": ("40", "001"), "ai
        "asian": ("60", "001"), "nhpi": ("70", "001"), "hispanic": ("00", "020")}
 
 
+def V(r, var):
+    """Value of ABS variable `var` for row r: None when Census flagged the cell (`<var>_F` non-empty). A flagged cell carries 0 in the value column,
+    which is a suppression marker, never a measured zero (stat-apidata ledger: state aian/nhpi/black cells read as 0 firms)."""
+    if r.get(var + "_F") not in (None, "", " "):
+        return None
+    return L.num(r[var])
+
+
 def K(v):
     """Census publishes ABS dollars in $1,000; the site vocabulary is plain dollars."""
     return None if v is None else v * 1000
@@ -19,7 +27,9 @@ def K(v):
 def fetch(ds, vint, geo_for, geo_in):
     naics = "NAICS2017" if vint < 2022 else "NAICS2022"
     base = "NAME,YEAR,RACE_GROUP,ETH_GROUP,SEX,VET_GROUP,"
-    var = "FIRMPDEMP,EMP,PAYANN,RCPPDEMP," if ds == "abscs" else "FIRMNOPD,RCPNOPD,"
+    # every measure is requested WITH its *_F flag column: Census ships a withheld cell as value 0 + flag (D = withheld to avoid disclosing a firm,
+    # S = does not meet publication standards, X/N/W/O/T = not applicable/available; EMP_F a-h = employment-size band instead of a count).
+    var = "FIRMPDEMP,FIRMPDEMP_F,EMP,EMP_F,PAYANN,PAYANN_F,RCPPDEMP,RCPPDEMP_F," if ds == "abscs" else "FIRMNOPD,FIRMNOPD_F,RCPNOPD,RCPNOPD_F,"
     p = {"get": base + var + naics, "for": geo_for, naics: "00"}
     if geo_in:
         p["in"] = geo_in
@@ -53,12 +63,12 @@ def run():
                         yr = int(r["YEAR"])
                         name = "Nebraska" if gt == "state" else r["NAME"]
                         if ds == "abscs":
-                            vals = {"abs_employer_firms": (L.num(r["FIRMPDEMP"]), "count"), "abs_employer_firm_employment": (L.num(r["EMP"]), "count"),
-                                    "abs_employer_firm_payroll": (K(L.num(r["PAYANN"])), "usd"), "abs_employer_firm_receipts": (None if vint < 2022 else K(L.num(r["RCPPDEMP"])), "usd")   # RCPPDEMP is a placeholder 0 in the 2018-2021 vintages (receipts not published)}
-                            n, tot, shid = vals["abs_employer_firms"][0], L.num(tot_row["FIRMPDEMP"]) if tot_row else None, "abs_employer_firm_share"
+                            vals = {"abs_employer_firms": (V(r, "FIRMPDEMP"), "count"), "abs_employer_firm_employment": (V(r, "EMP"), "count"),
+                                    "abs_employer_firm_payroll": (K(V(r, "PAYANN")), "usd"), "abs_employer_firm_receipts": (None if vint < 2022 else K(V(r, "RCPPDEMP")), "usd")}   # RCPPDEMP is a placeholder 0 in the 2018-2021 vintages (receipts not published)
+                            n, tot, shid = vals["abs_employer_firms"][0], V(tot_row, "FIRMPDEMP") if tot_row else None, "abs_employer_firm_share"
                         else:
-                            vals = {"abs_nonemployer_firms": (L.num(r["FIRMNOPD"]), "count"), "abs_nonemployer_receipts": (K(L.num(r["RCPNOPD"])), "usd")}
-                            n, tot, shid = vals["abs_nonemployer_firms"][0], L.num(tot_row["FIRMNOPD"]) if tot_row else None, "abs_nonemployer_firm_share"
+                            vals = {"abs_nonemployer_firms": (V(r, "FIRMNOPD"), "count"), "abs_nonemployer_receipts": (K(V(r, "RCPNOPD")), "usd")}
+                            n, tot, shid = vals["abs_nonemployer_firms"][0], V(tot_row, "FIRMNOPD") if tot_row else None, "abs_nonemployer_firm_share"
                         vals[shid] = (None if n is None or not tot else round(100 * n / tot, 2), "percent")
                         for ind, (v, unit) in vals.items():
                             if gt == "county" and vint in (2022, 2023) and v == 0:

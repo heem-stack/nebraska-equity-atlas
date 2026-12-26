@@ -1,0 +1,287 @@
+{
+ "summary": {
+  "counties": 93,
+  "places": 622,
+  "zctas": 611,
+  "tracts": 553,
+  "legacy_tracts": 158,
+  "tracts_2010": 532,
+  "nonmetro_counties": 82,
+  "metro_counties": 11,
+  "frontier_counties": 38,
+  "rucc_counts": {
+   "1": 0,
+   "2": 7,
+   "3": 4,
+   "4": 3,
+   "5": 4,
+   "6": 4,
+   "7": 7,
+   "8": 13,
+   "9": 51
+  },
+  "nchs_counts": {
+   "1": 0,
+   "2": 0,
+   "3": 7,
+   "4": 4,
+   "5": 18,
+   "6": 64
+  },
+  "ne_urban_pop_2020": 1432003,
+  "ne_rural_pop_2020": 529501,
+  "nonmetro_pop_2020": 677796,
+  "metro_pop_2020": 1283708,
+  "frontier_pop_2020": 100209,
+  "ruca_rural_tracts": 224,
+  "forhp_rural_tracts_derived": 242
+ },
+ "checks": [
+  {
+   "name": "state_total_2020",
+   "hard": true,
+   "detail": "NE 2020 population 1961504 (published 1,961,504)",
+   "pass": true
+  },
+  {
+   "name": "state_urban_rural_sum",
+   "hard": true,
+   "detail": "urban 1432003 + rural 529501",
+   "pass": true
+  },
+  {
+   "name": "counties_93",
+   "hard": true,
+   "detail": "93",
+   "pass": true
+  },
+  {
+   "name": "counties_sum_to_state",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "tracts_sum_to_state",
+   "hard": true,
+   "detail": "553 tracts",
+   "pass": true
+  },
+  {
+   "name": "tract_pop_by_county_matches_county",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "urban_rural_sum_every_tract",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "urban_rural_sum_every_county",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "site_tracts_all_in_dhc",
+   "hard": true,
+   "detail": "0 missing",
+   "pass": true
+  },
+  {
+   "name": "site_tracts_all_in_ruca",
+   "hard": true,
+   "detail": "0 missing",
+   "pass": true
+  },
+  {
+   "name": "ruca_tract_population_equals_census_2020",
+   "hard": false,
+   "detail": "0 tracts differ (RUCA file population vs DHC P1)",
+   "pass": true
+  },
+  {
+   "name": "site_tracts_all_in_far",
+   "hard": true,
+   "detail": "0 missing",
+   "pass": true
+  },
+  {
+   "name": "rucc_1_3_equals_omb_metro",
+   "hard": true,
+   "detail": "disagree: []",
+   "pass": true
+  },
+  {
+   "name": "uic_1_4_equals_omb_metro",
+   "hard": true,
+   "detail": "disagree: []",
+   "pass": true
+  },
+  {
+   "name": "no_metro_county_is_frontier",
+   "hard": true,
+   "detail": "[]",
+   "pass": true
+  },
+  {
+   "name": "rucc_file_population_equals_dhc",
+   "hard": true,
+   "detail": "[]",
+   "pass": true
+  },
+  {
+   "name": "nchs_metro_equals_rucc_2_3",
+   "hard": true,
+   "detail": "[]",
+   "pass": true
+  },
+  {
+   "name": "nchs_medium_equals_rucc_2_small_equals_rucc_3",
+   "hard": true,
+   "detail": "[]",
+   "pass": true
+  },
+  {
+   "name": "nchs_micro_equals_omb_micro",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "frontier_subset_of_nonmetro",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "place_county_parts_sum_to_place_pop",
+   "hard": true,
+   "detail": "0 places: []",
+   "pass": true
+  },
+  {
+   "name": "places_matched",
+   "hard": false,
+   "detail": "0 crosswalk places without a Census place: []",
+   "pass": true
+  },
+  {
+   "name": "zctas_have_dhc",
+   "hard": false,
+   "detail": "25 missing",
+   "pass": false
+  },
+  {
+   "name": "zctas_have_ruca_zip",
+   "hard": false,
+   "detail": "1 ZCTAs without a RUCA ZIP row (ZIP code != ZCTA)",
+   "pass": false
+  },
+  {
+   "name": "zctas_have_county",
+   "hard": false,
+   "detail": "1 missing",
+   "pass": false
+  },
+  {
+   "name": "pools_rural_plus_urban_equals_nebraska",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "pools_frontier_subset_of_rural",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "pools_micro_noncore_partition_rural",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "pools_rucc_groups_partition_state",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "pools_tract_ruca_partition",
+   "hard": false,
+   "detail": "224+329 of 553 (tracts without a RUCA code fall in neither)",
+   "pass": true
+  },
+  {
+   "name": "pools_tract_census_partition",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "pools_county_population_sum_nebraska",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "hrsa_hpsa_never_calls_a_nonmetro_county_non_rural",
+   "hard": true,
+   "detail": "[]",
+   "pass": true
+  },
+  {
+   "name": "hrsa_hpsa_rural_metro_counties_listed",
+   "hard": true,
+   "detail": "metro counties HRSA marks Rural (outlying-county rule): ['31025', '31093', '31121', '31155', '31177']",
+   "pass": true
+  },
+  {
+   "name": "tracts10_532_sum_to_state_2010",
+   "hard": true,
+   "detail": "532 tracts, state 1826341",
+   "pass": true
+  },
+  {
+   "name": "tracts10_urban_rural_sum",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "ruca2010_population_equals_sf1_2010",
+   "hard": true,
+   "detail": "0 differ",
+   "pass": true
+  },
+  {
+   "name": "tracts10_all_have_ruca2010",
+   "hard": true,
+   "detail": "0 missing",
+   "pass": true
+  },
+  {
+   "name": "tracts10_pools_partition",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "county_2010_sum",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  },
+  {
+   "name": "forhp_all_nonmetro_county_tracts_eligible",
+   "hard": true,
+   "detail": "",
+   "pass": true
+  }
+ ]
+}

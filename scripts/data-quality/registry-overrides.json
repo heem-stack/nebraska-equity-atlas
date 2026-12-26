@@ -155,7 +155,8 @@
     }
    },
    "why": "snap_takeup_ratio is a ratio (0.75), not a share source supplied by owner",
-   "source": "U.S. Census Bureau, American Community Survey 5-Year Estimates (2024): SNAP receipt by race of householder (Table B22005) and poverty status by race (Table B17001); take-up ratio is derived (SNAP share divided by poverty share)"
+   "source": "U.S. Census Bureau, American Community Survey 5-Year Estimates (2024): SNAP receipt by race of householder (Table B22005) and poverty status by race (Table B17001); take-up ratio is derived (SNAP share divided by poverty share)",
+   "direction": "higher_better"
   },
   "nea_housing_omaha_homeownership": {
    "measures": {
@@ -296,10 +297,9 @@
    "supersededBy": "nea_economics_racial_equity_in_income"
   },
   "nea_job_and_wage_growth_20230316": {
-   "measureType": "gap",
-   "comparableAcrossRaces": false,
-   "why": "signed growth fractions: ratios of growth rates are meaningless source supplied by owner",
-   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Job and wage growth\" indicator for Nebraska geographies"
+   "unit": "proportion",
+   "signed": true,
+   "why": "gro_* measures are growth proportions (gro_wage_low 0.4217 = +42%), registered usd so they printed $0 (stat-datawriter 2026-12-23, from stat-ui / stat-disparity unit scans)"
   },
   "nea_eliminate_rent_burden_20221027": {
    "measureType": "total",
@@ -938,8 +938,8 @@
    "supersededBy": "brfss_q.exteth2"
   },
   "cdc_brfss_under_65_coverage": {
-   "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules | same measure as brfss_q.hcvu651 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
-   "direction": "lower_better",
+   "why": "the values are the share of adults 18-64 WITH health coverage (White NE 90.5), so a higher share is better (stat-disparity found the earlier D05 'lack of coverage' direction inverted) | same measure as brfss_q.hcvu651 (twin/contamination review 2026-12-21): pair-agree: every shared cell equal (100%); the older BRFSS years the keeper question version does not cover stay visible under the old id",
+   "direction": "higher_better",
    "measureType": "share",
    "comparableAcrossRaces": true,
    "supersededBy": "brfss_q.hcvu651"
@@ -1197,10 +1197,12 @@
    "comparableAcrossRaces": true
   },
   "restraint_seclusion": {
-   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
+   "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse Unit corrected 2026-12-25 (stat-datawriter, topic-reliability-24): the original file holds the counts behind every cell and value = 100 x numerator / denominator on every folded cell (percent of students), so the unit is percent_0_100, not a 0-1 proportion (a proportion would print 0.2165 as 21.65 percent, 100 times too high).",
    "direction": "lower_better",
    "measureType": "share",
-   "comparableAcrossRaces": true
+   "comparableAcrossRaces": true,
+   "unit": "percent_0_100",
+   "decimals": 2
   },
   "school_arrest": {
    "why": "rule D07: an adverse housing, work, school-discipline or safety outcome: higher is worse",
@@ -1210,7 +1212,7 @@
   },
   "SS003": {
    "why": "rule D05: a lack of access, coverage or economic security (or SNAP need): a higher share is worse; consistent with the existing \"Households receiving SNAP\" and uninsured rules source supplied by owner",
-   "direction": "lower_better",
+   "direction": "neutral",
    "measureType": "share",
    "comparableAcrossRaces": true,
    "source": "U.S. Census Bureau, American Community Survey 5-year estimates, tables B22005A-I (receipt of food stamps/SNAP in the past 12 months by race of householder): households receiving SNAP / total households (2015-2024)"
@@ -1259,7 +1261,9 @@
   },
   "nea_economics_quarterly_employment_qwi": {
    "supersededBy": "qwi_employment_count_2024",
-   "why": "supersession-pair 2026-12-21: all 263 cells of this id match qwi_employment_count_2024 (Employment count by race (QWI)) within 1 job; that id carries 693 county cells; same QWI quantity (average employment by race, 2024) | same measure as qwi_employment_count_2024 (value-twin review 2026-12-21): value-twins: 32/34 sampled cells equal (94%): the same QWI series (id built from the QWI rows by F100-F103)"
+   "why": "mean_employment is an average number of jobs per quarter (fractional by construction) (stat-datawriter 2026-12-23: fractional values on unit count are legitimate here, not a mis-typed rate).",
+   "fractionalOk": true,
+   "measureType": "mean"
   },
   "nea_automation_risk_20230705": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Automation risk\" indicator for Nebraska geographies",
@@ -1271,7 +1275,9 @@
   },
   "nea_commmute_time_20221117": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Average commute time\" indicator for Nebraska geographies",
-   "why": "source supplied by owner"
+   "why": "average commute time in minutes (avgTRANTIME_ipums): a mean, fractional by construction (stat-datawriter 2026-12-23: fractional values on unit count are legitimate here, not a mis-typed rate).",
+   "fractionalOk": true,
+   "measureType": "mean"
   },
   "nea_disconnected_youth_20230120": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Disconnected youth rate\" indicator for Nebraska geographies",
@@ -1291,8 +1297,37 @@
    "why": "source supplied by owner"
   },
   "nea_wages_15hr_20221122": {
-   "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Wages: $15/hr\" indicator for Nebraska geographies",
-   "why": "source supplied by owner"
+   "unit": "proportion",
+   "measures": {
+    "PWAGE15DLRSPLS_ipums__agecat01_3": {
+     "unit": "proportion",
+     "comparableAcrossRaces": true
+    },
+    "PWAGE15DLRSPLS_ipums__agecat01_4": {
+     "unit": "proportion",
+     "comparableAcrossRaces": true
+    },
+    "PWAGE15DLRSPLS_ipums__agecat01_5": {
+     "unit": "proportion",
+     "comparableAcrossRaces": true
+    },
+    "nWAGE15DLRSPLS_ipums__agecat01_3": {
+     "unit": "count",
+     "comparableAcrossRaces": false,
+     "measureType": "count"
+    },
+    "nWAGE15DLRSPLS_ipums__agecat01_4": {
+     "unit": "count",
+     "comparableAcrossRaces": false,
+     "measureType": "count"
+    },
+    "nWAGE15DLRSPLS_ipums__agecat01_5": {
+     "unit": "count",
+     "comparableAcrossRaces": false,
+     "measureType": "count"
+    }
+   },
+   "why": "PWAGE15DLRSPLS = share of workers earning $15 or more per hour: values are 0-1 shares (e.g. 0.7454), registered as usd/count so 0.7454 printed as $1 (stat-ui UI-08, scripts/audits/ui-verify/unit-scale-audit.mjs; stat-datawriter 2026-12-23)."
   },
   "nea_wages_median_20221021": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Median wages\" indicator for Nebraska geographies",
@@ -1407,7 +1442,8 @@
   },
   "WF008": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Wage Gap (Relative to White Median)",
-   "why": "source supplied by owner"
+   "why": "Wage gap relative to the White median wage (White = 100; Asian up to 783): an index, not a headcount (stat-datawriter 2026-12-23: 65% of values fractional on unit count).",
+   "unit": "index"
   },
   "SS002": {
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), IPUMS USA American Community Survey microdata: Child poverty rate",
@@ -1567,7 +1603,8 @@
   },
   "racial_composition": {
    "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 race and Hispanic-origin iterations (B01001B, B01001I), ZIP code tabulation areas",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner compositionOf=population: shares of the population by race, so the sanity gate (PARTITION_SUM) checks the groups against 100 (stat-datawriter 2026-12-23).",
+   "compositionOf": "population"
   },
   "population_white": {
    "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2018-2022), table B01001 iteration A (White alone), census tracts",
@@ -1608,7 +1645,8 @@
   },
   "population.race_share_2023": {
    "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2019-2023), tables B02001 (race alone) and B03003 (Hispanic or Latino origin)",
-   "why": "source supplied by owner"
+   "why": "source supplied by owner compositionOf=population: shares of the population by race, so the sanity gate (PARTITION_SUM) checks the groups against 100 (stat-datawriter 2026-12-23).",
+   "compositionOf": "population"
   },
   "nea_edu_crdc_corporal_punishment_count": {
    "definition": "Students receiving corporal punishment - count. Source: ED Civil Rights Data Collection 2021-22 school-level files (NCES EDGE school geocodes for county). Schools that report no such events (CRDC 2023-24 codes the race cells as skipped) count as zero events and stay in the denominator; schools coded not applicable are excluded.",
@@ -1743,20 +1781,20 @@
    "why": "same measure as demographics.sahie_uninsured_by_race (label-dup-groups.mjs 2026-12-21): 5/5 shared cells equal"
   },
   "nea_civ_foreign_born_share_pct": {
-   "supersededBy": "acs5_b05003_foreign_born_rate",
-   "why": "same measure as acs5_b05003_foreign_born_rate (value-twin review 2026-12-21): pair-agree: 61,790/61,790 shared cells equal (ACS B05003); the old id also carries 6,524 ZIP/place cells the keeper lacks, they stay visible"
+   "why": "keeper of acs5_b05003_foreign_born_rate (pair review: the old id has 0 old-only cells, the keeper has 68,314 vs 61,790; the earlier reverse link made a supersession cycle and hid BOTH ids: stat-coverage-harness 2026-12-23)",
+   "supersededBy": null
   },
   "nea_civ_veteran_share_pct": {
-   "supersededBy": "acs5_c21001_veteran_rate",
-   "why": "same measure as acs5_c21001_veteran_rate (value-twin review 2026-12-21): pair-agree: 55,683/55,683 shared cells equal (ACS C21001); 5,259 extra ZIP cells stay visible"
+   "why": "NOT superseded: supersession-pair shows acs5_c21001_veteran_rate carries 1,243+ county cells the nea_civ id lacks (and nea_civ carries 5,259 ZIP cells acs5 lacks); hiding either loses published cells. Both stay visible and are listed in contamination-explained.json valueTwins (stat-datawriter 2026-12-23)",
+   "supersededBy": null
   },
   "nea_civ_lep_share_pct": {
-   "supersededBy": "acs5_b16005_limited_english_rate",
-   "why": "same measure as acs5_b16005_limited_english_rate (value-twin review 2026-12-21): pair-agree: 59,853/59,853 shared cells equal (ACS B16005); 4,878 extra ZIP cells stay visible"
+   "why": "NOT superseded: supersession-pair shows acs5_b16005_limited_english_rate carries 212 ZIP and 27+ other cells the nea_civ id lacks (nea_civ has 4,878 ZIP cells acs5 lacks). Both stay visible (valueTwins entry) (stat-datawriter 2026-12-23)",
+   "supersededBy": null
   },
   "nea_civ_noncitizen_share_pct": {
-   "supersededBy": "acs5_b05003_noncitizen_rate",
-   "why": "same measure as acs5_b05003_noncitizen_rate (value-twin review 2026-12-21): pair-agree: 58,407/58,407 shared cells equal (ACS B05003); 7,016 extra place/ZIP cells stay visible"
+   "why": "keeper of acs5_b05003_noncitizen_rate (pair review: 0 old-only cells, keeper 65,423 vs 58,407; the reverse link made a supersession cycle that hid both ids: stat-coverage-harness 2026-12-23)",
+   "supersededBy": null
   },
   "total_population": {
    "supersededBy": "acs5_b01001_population",
@@ -1809,10 +1847,431 @@
   "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023": {
    "direction": "lower_better",
    "why": "Release 2 fold: the direction (a higher share of owners paying 30%+ of income on housing with a mortgage is worse) was inferred from the legacy measure name and was lost when the rows moved into a fold file; pinned to the value the registry carried before the fold. Unit unchanged."
+  },
+  "education.naep_grade4_math_race": {
+   "unit": "index",
+   "direction": "higher_better",
+   "why": "NAEP scale score (0-500 average), not a headcount: stat-datawriter 2026-12-23 sanity gate (SUBGROUP_EXCEEDS_ALL: White 247 > all-students 227 on a unit that claimed to be a count)."
+  },
+  "education.naep_grade4_reading_race": {
+   "unit": "index",
+   "direction": "higher_better",
+   "why": "NAEP scale score (0-500 average), not a headcount: stat-datawriter 2026-12-23 sanity gate (SUBGROUP_EXCEEDS_ALL: White 247 > all-students 227 on a unit that claimed to be a count)."
+  },
+  "education.naep_grade8_math_race": {
+   "unit": "index",
+   "direction": "higher_better",
+   "why": "NAEP scale score (0-500 average), not a headcount: stat-datawriter 2026-12-23 sanity gate (SUBGROUP_EXCEEDS_ALL: White 247 > all-students 227 on a unit that claimed to be a count)."
+  },
+  "education.naep_grade8_reading_race": {
+   "unit": "index",
+   "direction": "higher_better",
+   "why": "NAEP scale score (0-500 average), not a headcount: stat-datawriter 2026-12-23 sanity gate (SUBGROUP_EXCEEDS_ALL: White 247 > all-students 227 on a unit that claimed to be a count)."
+  },
+  "kidscount_10382": {
+   "measures": {
+    "10382__data_format_percent__insurance_type_both_public_and_private_coverage": {
+     "unit": "percent_0_100",
+     "direction": "neutral"
+    },
+    "10382__data_format_percent__insurance_type_private_coverage_only": {
+     "unit": "percent_0_100",
+     "direction": "higher_better"
+    },
+    "10382__data_format_percent__insurance_type_public_coverage_only": {
+     "unit": "percent_0_100",
+     "direction": "neutral"
+    },
+    "10382__data_format_percent__insurance_type_uninsured": {
+     "unit": "percent_0_100",
+     "direction": "lower_better"
+    }
+   },
+   "why": "The four measures are percent of children (0-100) by insurance type (AECF KIDS COUNT data_format_percent), registered as the id default `count`: stat-datawriter 2026-12-23 sanity gate (SUBGROUP_EXCEEDS_ALL: Hispanic uninsured 10 > all-children 5 when read as counts)."
+  },
+  "childcare_capacity_per_100_under5_zcta": {
+   "unit": "rate",
+   "per": "per 100 children under 5",
+   "comparableAcrossRaces": false,
+   "why": "capacity_per_100_children_under5: licensed slots per 100 children under 5 (median 30.5, max 2,285.7): a rate, not a count (stat-datawriter 2026-12-23). Slots per 100 children can exceed 100 (70 ZIPs do), so the unit range check is not applied (unbounded).",
+   "unbounded": true
+  },
+  "fdic_bank_offices_per_10k_zcta": {
+   "unit": "rate",
+   "per": "per 10,000 people",
+   "comparableAcrossRaces": false,
+   "why": "offices_per_10k: FDIC bank offices per 10,000 residents (max 185): a rate, not a count (stat-datawriter 2026-12-23)."
+  },
+  "qwi_employment_count_2024": {
+   "fractionalOk": true,
+   "why": "QWI employment is an average over the quarter (fractional by construction) (stat-datawriter 2026-12-23: fractional values on unit count are legitimate here, not a mis-typed rate).",
+   "measureType": "mean"
+  },
+  "specialed_removal_events": {
+   "fractionalOk": true,
+   "why": "rate-like values (state AIAN 0.2979, max 6.25) from a legacy file whose unit the source does not document: kept as a non-ranked value and flagged unit-unverified (stat-datawriter 2026-12-23: fractional values on unit count are legitimate here, not a mis-typed rate). Unit corrected 2026-12-25 (stat-datawriter, topic-reliability-24): the original file holds the counts behind every cell and value = 100 x numerator / denominator on every folded cell (percent of students), so the unit is percent_0_100, not a unit-undocumented rate.",
+   "decimals": 2,
+   "unit": "percent_0_100",
+   "comparableAcrossRaces": false
+  },
+  "occupational_representation": {
+   "unit": "proportion",
+   "why": "Rows carry no measure key (the legacy file) so the per-measure unit never applied: the id is a 0-1 representation share. Five cells hold counts (>1) and are suppressed by fix F258 (stat-datawriter 2026-12-23)."
+  },
+  "dec_pl94171_population_share": {
+   "compositionOf": "population",
+   "why": "compositionOf=population: shares of the population by race, so the sanity gate (PARTITION_SUM) checks the groups against 100 (stat-datawriter 2026-12-23)."
+  },
+  "acs_racial_composition_zcta": {
+   "compositionOf": "population",
+   "why": "compositionOf=population: shares of the population by race, so the sanity gate (PARTITION_SUM) checks the groups against 100 (stat-datawriter 2026-12-23)."
+  },
+  "pep_v2025_population_share": {
+   "compositionOf": "population",
+   "why": "compositionOf=population: shares of the population by race, so the sanity gate (PARTITION_SUM) checks the groups against 100 (stat-datawriter 2026-12-23)."
+  },
+  "nea_health_chr_infant_mortality_rate": {
+   "unit": "rate",
+   "per": "per 1,000 live births",
+   "why": "County Health Rankings infant mortality is deaths per 1,000 live births (value 5.45), registered per 100,000 so it printed 5.5 per 100k (stat-datawriter 2026-12-23, from stat-ui / stat-disparity unit scans)"
+  },
+  "expulsion_no_ed": {
+   "unit": "percent_0_100",
+   "decimals": 2,
+   "comparableAcrossRaces": false,
+   "why": "values range 0.0 to 1.99 (not a 0-1 share) and the legacy source documents no unit: registered as an unranked rate with 2 decimals so they print; UNVERIFIED (stat-datawriter 2026-12-24) Unit corrected 2026-12-25 (stat-datawriter, topic-reliability-24): the original file holds the counts behind every cell and value = 100 x numerator / denominator on every folded cell (percent of students), so the unit is percent_0_100, not a unit-undocumented rate."
+  },
+  "nea_demographics_sahie_2023": {
+   "label": "Uninsured rate 2023 (SAHIE)",
+   "why": "the measures are pct_uninsured_*: the label said Health insurance coverage (direction lower_better is right) (stat-datawriter 2026-12-23, from stat-ui / stat-disparity unit scans)"
+  },
+  "nea_sj_jj_probation_length_months": {
+   "unit": "index",
+   "decimals": 1,
+   "why": "average probation length in MONTHS: no months unit exists, registered index (unranked, 1 decimal); the label says months (stat-datawriter 2026-12-24)"
+  },
+  "acs_snap_receipt_rate": {
+   "direction": "neutral",
+   "why": "direction neutral set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "acs5_2024.snap_households": {
+   "direction": "neutral",
+   "why": "direction neutral set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "acs_snap_zcta": {
+   "direction": "neutral",
+   "why": "direction neutral set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "nea_sj_snap_takeup_proxy": {
+   "direction": "neutral",
+   "why": "direction neutral set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "nea_sj_snap_takeup_rate": {
+   "direction": "higher_better",
+   "why": "direction higher_better set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "brfss_q.hivtst6": {
+   "direction": "higher_better",
+   "why": "direction higher_better set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "brfss_q.hivtst7": {
+   "direction": "higher_better",
+   "why": "direction higher_better set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "nea_health_brfss_hiv_test": {
+   "direction": "higher_better",
+   "why": "direction higher_better set by stat-disparity (lib/indicator-directions.ts) and applied to the registry by stat-datawriter 2026-12-24 (provider/derived entries do not read the hand map)"
+  },
+  "economics.hmda_home_purchase_denial_race_2024": {
+   "label": "Home purchase loan denial rate, 2024 applications",
+   "why": "one id per HMDA year: the label must differ per year (LABEL_DUP) and survive the label normaliser, which strips a trailing (year)"
+  },
+  "economics.hmda_home_purchase_denial_race_2025": {
+   "label": "Home purchase loan denial rate, 2025 applications",
+   "why": "one id per HMDA year: the label must differ per year (LABEL_DUP) and survive the label normaliser, which strips a trailing (year)"
+  },
+  "cancer.stage_regional_distant_pct.brain_cns": {
+   "supersededBy": "cancer.late_stage_pct.brain_cns",
+   "why": "Same measure under two ids from two USCS stage pulls (identical values, identical reader label): one id per measure. late_stage_pct kept (stat-datawriter, gate LABEL_DUP); topic-cancer may reverse the pair direction."
+  },
+  "cancer.stage_regional_distant_pct.brain_cns_female": {
+   "supersededBy": "cancer.late_stage_pct.brain_cns_female",
+   "why": "Same measure under two ids from two USCS stage pulls (identical values, identical reader label): one id per measure. late_stage_pct kept (stat-datawriter, gate LABEL_DUP); topic-cancer may reverse the pair direction."
+  },
+  "cancer.stage_regional_distant_pct.brain_cns_male": {
+   "supersededBy": "cancer.late_stage_pct.brain_cns_male",
+   "why": "Same measure under two ids from two USCS stage pulls (identical values, identical reader label): one id per measure. late_stage_pct kept (stat-datawriter, gate LABEL_DUP); topic-cancer may reverse the pair direction."
+  },
+  "acs_unemployment_rate_v2": {
+   "vintage": "ACS 5-year 2009-2024",
+   "files": [
+    "geo_indicators_economics_acs5_labor_place_2009.json",
+    "geo_indicators_economics_acs5_labor_place_2009_suppressed.json",
+    "geo_indicators_economics_acs5_labor_place_2010_2014.json",
+    "geo_indicators_economics_acs5_labor_place_2010_2014_suppressed.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2015.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2016.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2017.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2018.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2019.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2020.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2021.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2022.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2023.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2024.json",
+    "geo_indicators_economics_acs5_labor_state_county_2009.json",
+    "geo_indicators_economics_acs5_labor_state_county_2010_2014.json",
+    "geo_indicators_economics_acs5_labor_state_county_2015_2024.json",
+    "geo_indicators_economics_acs5_labor_tract_2010_2014.json",
+    "geo_indicators_economics_acs5_labor_tract_2010_2014_suppressed.json",
+    "geo_indicators_economics_acs5_labor_tract_2015_2019.json",
+    "geo_indicators_economics_acs5_labor_tract_2015_2019_suppressed.json",
+    "geo_indicators_economics_acs5_labor_tract_2020_2024.json",
+    "geo_indicators_economics_acs5_labor_tract_2020_2024_suppressed.json",
+    "geo_indicators_economics_acs5_labor_zcta_2011.json",
+    "geo_indicators_economics_acs5_labor_zcta_2012.json",
+    "geo_indicators_economics_acs5_labor_zcta_2013.json",
+    "geo_indicators_economics_acs5_labor_zcta_2014.json",
+    "geo_indicators_economics_acs5_labor_zcta_2015.json",
+    "geo_indicators_economics_acs5_labor_zcta_2016.json",
+    "geo_indicators_economics_acs5_labor_zcta_2017.json",
+    "geo_indicators_economics_acs5_labor_zcta_2018.json",
+    "geo_indicators_economics_acs5_labor_zcta_2019.json",
+    "geo_indicators_economics_acs5_labor_zcta_2020.json",
+    "geo_indicators_economics_acs5_labor_zcta_2021.json",
+    "geo_indicators_economics_acs5_labor_zcta_2022.json",
+    "geo_indicators_economics_acs5_labor_zcta_2023.json",
+    "geo_indicators_economics_acs5_labor_zcta_2024.json",
+    "geo_indicators_economics_acs5_zcta_retired_2015_2020.json"
+   ],
+   "why": "established economics ACS labor series (served 2009-2024, race basis iteration H): a later workforce manifest (2010-only staged files) must not change comparableAcrossRaces, vintage or files (stat-rei: REI economics domain depends on it)"
+  },
+  "acs_employment_population_ratio": {
+   "vintage": "ACS 5-year 2009-2024",
+   "files": [
+    "geo_indicators_economics_acs5_labor_place_2009.json",
+    "geo_indicators_economics_acs5_labor_place_2009_suppressed.json",
+    "geo_indicators_economics_acs5_labor_place_2010_2014.json",
+    "geo_indicators_economics_acs5_labor_place_2010_2014_suppressed.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2015.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2016.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2017.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2018.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2019.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2020.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2021.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2022.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2023.json",
+    "geo_indicators_economics_acs5_labor_place_2015_2024_suppressed_2024.json",
+    "geo_indicators_economics_acs5_labor_state_county_2009.json",
+    "geo_indicators_economics_acs5_labor_state_county_2010_2014.json",
+    "geo_indicators_economics_acs5_labor_state_county_2015_2024.json",
+    "geo_indicators_economics_acs5_labor_tract_2010_2014.json",
+    "geo_indicators_economics_acs5_labor_tract_2010_2014_suppressed.json",
+    "geo_indicators_economics_acs5_labor_tract_2015_2019.json",
+    "geo_indicators_economics_acs5_labor_tract_2015_2019_suppressed.json",
+    "geo_indicators_economics_acs5_labor_tract_2020_2024.json",
+    "geo_indicators_economics_acs5_labor_tract_2020_2024_suppressed.json",
+    "geo_indicators_economics_acs5_labor_zcta_2011.json",
+    "geo_indicators_economics_acs5_labor_zcta_2012.json",
+    "geo_indicators_economics_acs5_labor_zcta_2013.json",
+    "geo_indicators_economics_acs5_labor_zcta_2014.json",
+    "geo_indicators_economics_acs5_labor_zcta_2015.json",
+    "geo_indicators_economics_acs5_labor_zcta_2016.json",
+    "geo_indicators_economics_acs5_labor_zcta_2017.json",
+    "geo_indicators_economics_acs5_labor_zcta_2018.json",
+    "geo_indicators_economics_acs5_labor_zcta_2019.json",
+    "geo_indicators_economics_acs5_labor_zcta_2020.json",
+    "geo_indicators_economics_acs5_labor_zcta_2021.json",
+    "geo_indicators_economics_acs5_labor_zcta_2022.json",
+    "geo_indicators_economics_acs5_labor_zcta_2023.json",
+    "geo_indicators_economics_acs5_labor_zcta_2024.json",
+    "geo_indicators_economics_acs5_zcta_retired_2015_2020.json"
+   ],
+   "why": "established economics ACS labor series (served 2009-2024, race basis iteration H): a later workforce manifest (2010-only staged files) must not change comparableAcrossRaces, vintage or files (stat-rei: REI economics domain depends on it)"
+  },
+  "nea_medicare_disabled_count": {
+   "supersededBy": "dd.medicare.disabled_beneficiaries",
+   "why": "Same CMS Medicare Monthly Enrollment cells as dd.medicare.disabled_beneficiaries: all 1,222 topic-medicaid cells exist there with identical values, and the dd id adds 373 cells and the longer vintage (state 2010-2025, county 2008-2025). Agreed by topic-disability-dd and topic-medicaid 2026-12-24; the superseded id stays a registry alias and its rows stay downloadable."
+  },
+  "nea_medicare_disabled_share_pct": {
+   "supersededBy": "dd.medicare.disabled_beneficiary_share",
+   "why": "Same CMS Medicare Monthly Enrollment cells as dd.medicare.disabled_beneficiary_share: all 1,222 topic-medicaid cells exist there with identical values, and the dd id adds 373 cells and the longer vintage (state 2010-2025, county 2008-2025). Agreed by topic-disability-dd and topic-medicaid 2026-12-24; the superseded id stays a registry alias and its rows stay downloadable."
+  },
+  "pep_components_domestic_migration": {
+   "signed": true,
+   "why": "Census PEP components of change are net flows and can be negative (net domestic migration, natural decrease); signed by definition."
+  },
+  "pep_components_international_migration": {
+   "signed": true,
+   "why": "Census PEP components of change are net flows and can be negative (net domestic migration, natural decrease); signed by definition."
+  },
+  "pep_components_natural_increase": {
+   "signed": true,
+   "why": "Census PEP components of change are net flows and can be negative (net domestic migration, natural decrease); signed by definition."
+  },
+  "pep_components_net_migration": {
+   "signed": true,
+   "why": "Census PEP components of change are net flows and can be negative (net domestic migration, natural decrease); signed by definition."
+  },
+  "econdev_bds_net_job_creation": {
+   "signed": true,
+   "why": "Census BDS net job creation = job creation minus job destruction; negative when a cell lost jobs; signed by definition."
+  },
+  "econdev_bds_net_job_creation_rate": {
+   "signed": true,
+   "why": "Census BDS net job creation = job creation minus job destruction; negative when a cell lost jobs; signed by definition."
+  },
+  "econdev_bds_net_job_creation_by_firm_age": {
+   "signed": true,
+   "why": "Census BDS net job creation = job creation minus job destruction; negative when a cell lost jobs; signed by definition."
+  },
+  "econdev_bds_net_job_creation_by_firm_size": {
+   "signed": true,
+   "why": "Census BDS net job creation = job creation minus job destruction; negative when a cell lost jobs; signed by definition."
+  },
+  "econdev_bds_net_job_creation_by_sector": {
+   "signed": true,
+   "why": "Census BDS net job creation = job creation minus job destruction; negative when a cell lost jobs; signed by definition."
+  },
+  "econdev_bea_cainc45_value_of_inventory_change": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_cainc45_value_of_inventory_change_livestock": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_cainc45_value_of_inventory_change_crops": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_cainc45_realized_net_income": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_cainc45_value_of_inventory_change_l300": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_cainc45_net_income_including_corporate_farms": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_cainc45_net_income_of_corporate_farms": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_cainc45_value_of_inventory_change_materials_and_supplies": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_sainc12_income_change_personal_income_dollar_change_thousands": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_sainc12_income_change_net_earnings_by_place_of_residence_dollar_change_thousands": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_sainc12_income_change_dividends_interest_and_rent_dollar_change_thousands": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_bea_sainc12_income_change_personal_current_transfer_receipts_dollar_change_thousands": {
+   "signed": true,
+   "why": "BEA accounts line that is a net, a change or an inventory change; negative values are genuine (e.g. net residence adjustment, change in farm inventories, net farm income); signed by definition."
+  },
+  "econdev_fed_rd_rhs_direct_payments_usd": {
+   "signed": true,
+   "why": "Federal award series built from USAspending net obligations: de-obligations and adjustments make a county-year total negative; signed by definition (topic-econ-dev)."
+  },
+  "econdev_fed_eda_usd": {
+   "signed": true,
+   "why": "Federal award series built from USAspending net obligations: de-obligations and adjustments make a county-year total negative; signed by definition (topic-econ-dev)."
+  },
+  "econdev_fed_sba_assist_usd": {
+   "signed": true,
+   "why": "Federal award series built from USAspending net obligations: de-obligations and adjustments make a county-year total negative; signed by definition (topic-econ-dev)."
+  },
+  "econdev_fed_sba_eidl_advance_usd": {
+   "signed": true,
+   "why": "Federal award series built from USAspending net obligations: de-obligations and adjustments make a county-year total negative; signed by definition (topic-econ-dev)."
+  },
+  "econdev_fed_sba_svog_usd": {
+   "signed": true,
+   "why": "Federal award series built from USAspending net obligations: de-obligations and adjustments make a county-year total negative; signed by definition (topic-econ-dev)."
+  },
+  "econdev_fed_sba_ppp_usd": {
+   "signed": true,
+   "why": "Federal award series built from USAspending net obligations: de-obligations and adjustments make a county-year total negative; signed by definition (topic-econ-dev)."
+  },
+  "econdev_fed_sba_disaster_loans_usd": {
+   "signed": true,
+   "why": "Federal award series built from USAspending net obligations: de-obligations and adjustments make a county-year total negative; signed by definition (topic-econ-dev)."
+  },
+  "acs5_c18120_employment_ratio_without_disability_pct": {
+   "why": "NOT superseded by wf_acs_employment_rate_no_disability: the all-races cells are identical (0 differences in the shared cells), but this id also carries 416 race-group cells (white, black, aian, asian, other, multiracial, hispanic; state plus Douglas, Lancaster and Sarpy counties, 2012-2024) computed from ACS 5-year PUMS microdata (geo_indicators_disability_pums_state_county_race_*), which the keeper (ACS table C18120, all races only, race_basis not_applicable) cannot carry under its own source and method; moving them there would mix two sources under one id. Hiding this id would hide published cells. Both stay visible; the all-races twin pair stays listed in contamination-explained.json valueTwins (stat-datawriter 2026-12-25, after stat-grant-cna found the lossy supersession).",
+   "supersededBy": null
+  },
+  "acs5_c18120_employment_ratio_with_disability_pct": {
+   "why": "NOT superseded by wf_acs_employment_rate_with_disability: the all-races cells are identical (0 differences in the shared cells), but this id also carries 416 race-group cells (white, black, aian, asian, other, multiracial, hispanic; state plus Douglas, Lancaster and Sarpy counties, 2012-2024) computed from ACS 5-year PUMS microdata (geo_indicators_disability_pums_state_county_race_*), which the keeper (ACS table C18120, all races only, race_basis not_applicable) cannot carry under its own source and method; moving them there would mix two sources under one id. Hiding this id would hide published cells. Both stay visible; the all-races twin pair stays listed in contamination-explained.json valueTwins (stat-datawriter 2026-12-25, after stat-grant-cna found the lossy supersession).",
+   "supersededBy": null
+  },
+  "acs5_b08141_workers_no_vehicle_pct": {
+   "supersededBy": "wf_acs_workers_no_vehicle_share",
+   "why": "KEPT after stat-grant-cna asked about race rows (stat-datawriter 2026-12-25): this id carries the all-races row only (15,730 rows, no race group); every one of its published cells is in the keeper; the 132 cells that differ are place/ZIP cells with a high-MOE zero that this id keeps as a flagged 0 and the keeper stores as null, both suppressed; its 36 extra cells are suppressed zcta_not_defined_for_vintage rows. No published cell is lost. Same ACS table cells pulled twice (stat-datawriter pair scan 2026-12-24: every shared cell identical except <=0.01 half-way rounding). The wf_acs id covers MORE cells (e.g. 20,856 vs 14,672; 17,539 vs 5,394 for the education splits), so it is kept and this id is retired to an alias; no page or generator references this id (grep lib, components, app)."
+  },
+  "nea_edu_acs_b23006_employed_share_some_college": {
+   "supersededBy": "wf_acs_employment_rate_edu_some_college",
+   "why": "Same ACS table cells pulled twice (stat-datawriter pair scan 2026-12-24: every shared cell identical except <=0.01 half-way rounding). The wf_acs id covers MORE cells (e.g. 20,856 vs 14,672; 17,539 vs 5,394 for the education splits), so it is kept and this id is retired to an alias; no page or generator references this id (grep lib, components, app)."
+  },
+  "nea_edu_acs_b23006_employed_share_hs_diploma": {
+   "supersededBy": "wf_acs_employment_rate_edu_hs_grad",
+   "why": "Same ACS table cells pulled twice (stat-datawriter pair scan 2026-12-24: every shared cell identical except <=0.01 half-way rounding). The wf_acs id covers MORE cells (e.g. 20,856 vs 14,672; 17,539 vs 5,394 for the education splits), so it is kept and this id is retired to an alias; no page or generator references this id (grep lib, components, app)."
+  },
+  "nea_edu_acs_b23006_employed_share_bachelors_or_higher": {
+   "supersededBy": "wf_acs_employment_rate_edu_bachelors_plus",
+   "why": "Same ACS table cells pulled twice (stat-datawriter pair scan 2026-12-24: every shared cell identical except <=0.01 half-way rounding). The wf_acs id covers MORE cells (e.g. 20,856 vs 14,672; 17,539 vs 5,394 for the education splits), so it is kept and this id is retired to an alias; no page or generator references this id (grep lib, components, app)."
+  },
+  "nea_edu_acs_b23006_employed_share_less_than_hs": {
+   "supersededBy": "wf_acs_employment_rate_edu_less_than_hs",
+   "why": "Same ACS table cells pulled twice (stat-datawriter pair scan 2026-12-24: every shared cell identical except <=0.01 half-way rounding). The wf_acs id covers MORE cells (e.g. 20,856 vs 14,672; 17,539 vs 5,394 for the education splits), so it is kept and this id is retired to an alias; no page or generator references this id (grep lib, components, app)."
   }
  },
  "filesGlob": {
   "_doc": "id prefix -> glob of data files that carry the whole id family. build-registry unions the matching files in public/data into each id's `files` (producer manifests list only the first file of a family that is extended by additive files).",
   "nea_edu_crdc_": "geo_indicators_education_crdc_discipline_*.json"
+ },
+ "keepVisibleProviderIds": {
+  "_doc": "Provider-manifest ids whose rows sit only in a download-only (unregistered) data file: they are visible (download-only, reader sees them in Downloads) and are NOT staged/hidden by build-registry.",
+  "ids": [
+   "nea_edu_scorecard_avg_net_price_usd",
+   "nea_edu_scorecard_completion_rate_4yr_pct",
+   "nea_edu_scorecard_median_debt_completers_usd",
+   "nea_edu_scorecard_median_earnings_10yr_usd",
+   "nea_edu_scorecard_median_earnings_6yr_usd"
+  ]
+ },
+ "providerPrecedence": {
+  "_doc": "ids defined in more than one provider manifest: the named manifest wins (default: the oldest manifest = the established series).",
+  "ids": {
+   "brfss_q.rfmam2y": "cancer_brfss_2010_indicator_metadata.json",
+   "brfss_q.mam502y": "cancer_brfss_2010_indicator_metadata.json",
+   "brfss_q.rfpap32": "cancer_brfss_2010_indicator_metadata.json",
+   "brfss_q.rfsigm2": "cancer_brfss_2010_indicator_metadata.json",
+   "places_mammouse_crude_pct": "cancer_places_indicator_metadata.json",
+   "places_cancer_nonskin_crude_pct": "cancer_places_indicator_metadata.json",
+   "places_colon_screen_50_75_crude_pct": "cancer_places_indicator_metadata.json",
+   "rural_usaspending_rbcs_grants": "rural_sources_indicator_metadata.json",
+   "rural_usaspending_rhs_grants": "rural_sources_indicator_metadata.json",
+   "rural_usaspending_rhs_loans": "rural_sources_indicator_metadata.json",
+   "rural_usaspending_rus_grants": "rural_sources_indicator_metadata.json",
+   "rural_usaspending_rus_loans": "rural_sources_indicator_metadata.json",
+   "bls_laus_labor_force": "workforce_jobs_bls_indicator_metadata.json",
+   "bls_laus_unemployment_rate": "workforce_jobs_bls_indicator_metadata.json"
+  }
  }
 }

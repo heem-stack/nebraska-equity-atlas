@@ -1,0 +1,15 @@
+# Environment and environmental safety (topic-environment)
+
+Owner: session `topic-environment` (Phase 2). Staging only: files are written to `public/data/geo_indicators_environment_*.json` by these scripts and are
+integrated later by `stat-datawriter`. Nothing is committed, pushed or deployed. Keys (none are needed so far) are read in-process from `.env.local`, never printed.
+
+## Conventions (every script here follows them)
+* `common.py`: cached HTTP (raw key-free responses under `C:\Users\meeha\gate-scratch\stat-verify\topic-environment\cache`), <= 4 requests/s, retry/backoff. `epht_json()` is for the CDC Tracking API (throttled hard: one call per 5-20 s).
+* `stage.py`: `row(...)` builds a staged row, `write_rows(file, rows, manifest_entry)` writes `public/data/<file>` (one file <= 25 MB: split by year or level), `add_meta(indicator_id, ...)` records registry-style metadata (merged later by `build_metadata.py` into `scripts/data-pull/manifests/environment*.json`).
+* Domain is always `environmental_health` (it already exists). Indicator ids start `nea_env_`. Labels: sentence case, readable in full, UNIQUE across the whole registry (check `public/data/indicator_registry.json`; finding stat-datawriter-15 was a LABEL_DUP against existing health ids), no unit words that conflict with the unit.
+* Units must be one of `scripts/data-quality/standard.mjs` UNITS (percent_0_100, proportion, usd, rate_per_100k, count, index, zscore, quintile, percentile, rate [+ `per` text], ratio, years). A concentration is `rate` with `per` ("micrograms per cubic meter"). `count`, `index`, `ratio` ids must have `comparableAcrossRaces: false`; a `usd` total must too unless measureType is median/mean/per_capita. Direction: higher_better | lower_better | neutral.
+* Row fields: `indicator_id, indicator (label), domain, geography_id, geography_level (state|county|place|zcta|tract), geography_name, race_group, raceth_label, value, unit, year` plus (whenever the source gives them) `moe, numerator, denominator, suppressed, suppression_reason, source, vintage, estimate_type, quality_flag`. Suppressed/unpublished cells: `value: null` + reason, never 0. Geography ids: state `31`; county 5-digit FIPS; tract 11-digit FIPS (ids must exist in `public/data/geo_crosswalk.json`); ZCTA 5-digit (in the crosswalk); place `City:<Name>` (see `geo_place_bridge.json`, `place_fips` is the 7-digit FIPS).
+* Race: say exactly what the source publishes. Facility, hazard and water data have no race of person: stage them as area/access measures (race_group `all`), never as race-specific rates. Race-weighted exposure is derived only in `derive_race_exposure.py` (mine).
+* Shard budget is tight (state shard 329 of 400 KB gz): prefer county/place/ZIP/tract rows; no state rows unless asked.
+* Intake gate before handing over: `node scripts/data-pull/wiring/lint-new-file.mjs <file>`; `node scripts/data-quality/validate.mjs --file public/data/<file>`.
+* Independent verification: re-pull a seeded random sample (>= 300 cells, or all) through a DIFFERENT code path (different endpoint/parser) and compare every value; report agreement rate and explain every difference.

@@ -34,6 +34,8 @@ import {
   BUCKETS, DataRejected, StaleInputs, PieceCorrupt, PieceReader, atomicWrite, buildPiece, codecIdFor, dropPiece, iterLevelShards,
   loadMeta, pieceKey, renameRetry, rowsOf, sha256, sourceHashOfBuffer,
 } from './lib/pieces.mjs';
+import { loadStatePartsConfig, splitStateShard, stateManifest } from './lib/state-parts.mjs';
+import zlib from 'node:zlib';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -41,7 +43,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 class UsageError extends Error { constructor(m) { super(m); this.name = 'UsageError'; this.exitCode = 30; } }
 
 // ------------------------------------------------------------------------------------------------ options
-const VALUE = new Set(['data-dir', 'out', 'cache', 'files', 'registry', 'codec', 'seed-from', 'live', 'lock', 'wave-pid']);
+const VALUE = new Set(['data-dir', 'out', 'cache', 'files', 'registry', 'codec', 'seed-from', 'live', 'lock', 'wave-pid', 'state-parts', 'county-parts', 'place-parts']);
 const FLAG = new Set(['publish', 'dry-run', 'no-seed', 'trust-stat', 'verify-cache', 'gc', 'allow-live-out']);
 function parseArgs(argv) {
   const o = {};
@@ -146,8 +148,23 @@ async function main() {
   if (samePath(cache, outDir) || samePath(cache, liveDir)) throw new UsageError('--cache must not be an output folder');
   if (opts.publish) checkWaveLock(lockFile, opts['wave-pid']); // refuse early, before any work
 
+  // carry list (topic-reliability precision_basis pass): series whose rows keep numerator / denominator / se in the shard extras; the file is part of the cache key below
+  const carryFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'carry-fields.json');
+  const carryText = fs.existsSync(carryFile) ? fs.readFileSync(carryFile, 'utf8') : '';
+  globalThis.__GEO_SHARD_CARRY = carryText ? new Set(JSON.parse(carryText).ids ?? []) : undefined;
+  if (globalThis.__GEO_SHARD_CARRY) log(`carry list: ${globalThis.__GEO_SHARD_CARRY.size} series keep numerator/denominator/se`);
   const codec = await loadCodec(codecFile);
-  const codecHash = sha256(fs.readFileSync(codecFile)).slice(0, 16);
+  const SP = loadStatePartsConfig(opts['state-parts'] ? path.resolve(opts['state-parts']) : undefined); // null = no state split
+  if (SP) log(`state split enabled: ${SP.cfg.parts.map((p) => p.key).join(', ')}`);
+  // county parts: only counties whose assembled shard exceeds cfg.minGzKB are split (config file absent = off); same manifest shape as state-parts.json, per stat-ui's loader (geo_shards/county-parts.json, `ids` = counties that have the part)
+  const CP = loadStatePartsConfig(opts['county-parts'] ? path.resolve(opts['county-parts']) : path.join(path.dirname(fileURLToPath(import.meta.url)), 'county-parts.json'));
+  if (CP) log(`county split enabled above ${CP.cfg.minGzKB ?? 0} KB gz: ${CP.cfg.parts.map((p) => p.key).join(', ')}`);
+  // place parts: same contract for the few places whose shard outgrows the budget (a city the size of Omaha); geo_shards/place-parts.json, ids = place shard names; config absent = off
+  const PP = loadStatePartsConfig(opts['place-parts'] ? path.resolve(opts['place-parts']) : path.join(path.dirname(fileURLToPath(import.meta.url)), 'place-parts.json'));
+  if (PP) log(`place split enabled above ${PP.cfg.minGzKB ?? 0} KB gz: ${PP.cfg.parts.map((p) => p.key).join(', ')}`);
+  const PARTS_BY_LEVEL = { county: CP, place: PP };
+  const gzKBOf = (shard) => zlib.gzipSync(Buffer.from(JSON.stringify(shard)), { level: 6 }).length / 1024;
+  const codecHash = sha256(Buffer.concat([fs.readFileSync(codecFile), Buffer.from(carryText)])).slice(0, 16);
   const codecId = codecIdFor(codecHash);
   R.codecHash = codecHash;
 
@@ -256,6 +273,8 @@ async function main() {
     const partsOf = (L) => levelPieces[L].map((p) => p.meta.levels[L].sha256);
     const isClean = (L) => {
       const pl = prev?.levels?.[L]; if (!pl || !sameList(pl.parts, partsOf(L))) return false;
+      if (L === 'state' && (pl.cfg ?? null) !== (SP?.hash ?? null)) return false; // the state split changed
+      if ((L === 'county' || L === 'place') && (pl.cfg ?? null) !== (PARTS_BY_LEVEL[L]?.hash ?? null)) return false; // the county / place split changed
       const dir = path.join(outDir, L); let names;
       try { names = fs.readdirSync(dir).filter((n) => n.endsWith('.json')); } catch { return false; }
       const ids = Object.keys(pl.shards);
@@ -281,27 +300,52 @@ async function main() {
       try { fs.unlinkSync(idxPath); } catch { /* none yet */ }          // out is "in progress" until index.json is written last
       for (const L of removed) { fs.rmSync(path.join(outDir, L), { recursive: true, force: true }); log(`  removed level ${L}`); }
     }
+    function writeStateParts() {
+      const f = path.join(outDir, 'state-parts.json');
+      if (SP && entriesByLevel.state) atomicWrite(f, JSON.stringify(stateManifest(SP.cfg, entriesByLevel.state)));
+      else { try { fs.unlinkSync(f); } catch { /* none */ } }
+      // <level>-parts.json (county, place): { v:1, level, parts:[{ key, domains, ids:[geographies that have the part], rows, gzKB }] }
+      const withParts = [];
+      for (const lv of ['county', 'place']) {
+        const PL = PARTS_BY_LEVEL[lv]; const ent = entriesByLevel[lv]; const cf = path.join(outDir, `${lv}-parts.json`); const parts = [];
+        if (PL && ent) for (const p of PL.cfg.parts) {
+          const ids = Object.keys(ent).filter((k) => ent[k].part === p.key).map((k) => k.replace(/\.[^.]+$/, '')).sort();
+          if (ids.length) parts.push({ key: p.key, domains: p.domains, ...(p.idRegex ? { idRegex: p.idRegex } : {}), ids, rows: ids.reduce((n, i) => n + ent[`${i}.${p.key}`].rows, 0), gzKB: Math.max(...ids.map((i) => ent[`${i}.${p.key}`].gzKB)) });
+        }
+        if (parts.length) { atomicWrite(cf, JSON.stringify({ v: 1, level: lv, parts })); withParts.push(lv); } else { try { fs.unlinkSync(cf); } catch { /* none */ } }
+      }
+      R.partsLevels = [SP && entriesByLevel.state ? 'state' : null, ...withParts].filter(Boolean);
+    }
     const reader = new PieceReader(cache);
     for (const L of curLevels) {
       if (noop || !dirty.includes(L)) { entriesByLevel[L] = prev.levels[L].shards; R.shardsReused += Object.keys(prev.levels[L].shards).length; continue; }
       const dir = path.join(outDir, L); fs.mkdirSync(dir, { recursive: true });
       const entries = {}; const bad = [];
-      for (const { id, shard, stats } of iterLevelShards(reader, L, levelPieces[L], timed)) {
-        // in = out: decode what we are about to write and compare with the counters taken from the SOURCE rows
-        timed('decode_verify', () => {
-          const dec = codec.decodeShard(shard); let sum = 0, supp = 0;
-          for (const d of dec) { if (typeof d.value === 'number') sum += d.value; if (d.suppressed) supp++; }
-          if (dec.length !== stats.rows || Math.abs(sum - stats.sum) > 1e-6 * Math.max(1, Math.abs(stats.sum)) || supp !== stats.supp) bad.push(`MISMATCH ${L}/${id}: rows ${dec.length}/${stats.rows} sum ${sum}/${stats.sum} supp ${supp}/${stats.supp}`);
-          entries[id] = { rows: stats.rows, sum: +sum.toFixed(4), supp: stats.supp };   // decode-order sum == the legacy source-order sum
-        });
-        const body = timed('stringify', () => JSON.stringify(shard));
-        const buf = Buffer.from(body, 'utf8'); const bytes = buf.length; const h = sha256(buf); const file = path.join(dir, `${id}.json`);
-        Object.assign(entries[id], { bytes, sha: h });
-        // leave a shard alone (and keep its hard link to the live folder) when the file already holds exactly these bytes;
-        // decided by comparing the actual bytes, never by trusting a manifest
-        let same = false;
-        try { same = fs.statSync(file).size === bytes && buf.equals(fs.readFileSync(file)); } catch { same = false; }
-        if (same) R.shardsUnchanged++; else { timed('write_shards', () => atomicWrite(file, body)); R.shardsWritten++; }
+      for (const { id, shard: whole, stats } of iterLevelShards(reader, L, levelPieces[L], timed)) {
+        const split = L === 'state' && SP ? SP : ((L === 'county' || L === 'place') && PARTS_BY_LEVEL[L] && gzKBOf(whole) > (PARTS_BY_LEVEL[L].cfg.minGzKB ?? 0) ? PARTS_BY_LEVEL[L] : null);
+        const outs = split ? splitStateShard(whole, split.cfg) : [{ key: null, id, shard: whole }];
+        let tRows = 0, tSum = 0, tSupp = 0;
+        for (const o of outs) {
+          const shard = o.shard;
+          // in = out: decode what we are about to write; the parts of a split state shard are compared with the source counters as a whole
+          timed('decode_verify', () => {
+            const dec = codec.decodeShard(shard); let sum = 0, supp = 0;
+            for (const d of dec) { if (typeof d.value === 'number') sum += d.value; if (d.suppressed) supp++; }
+            tRows += dec.length; tSum += sum; tSupp += supp;
+            entries[o.id] = { rows: dec.length, sum: +sum.toFixed(4), supp };   // decode-order sum == the legacy source-order sum
+          });
+          const body = timed('stringify', () => JSON.stringify(shard));
+          const buf = Buffer.from(body, 'utf8'); const bytes = buf.length; const h = sha256(buf); const file = path.join(dir, `${o.id}.json`);
+          Object.assign(entries[o.id], { bytes, sha: h });
+          if (o.key) Object.assign(entries[o.id], { part: o.key, gzKB: Math.round(zlib.gzipSync(buf, { level: 6 }).length / 1024) });
+          // leave a shard alone (and keep its hard link to the live folder) when the file already holds exactly these bytes;
+          // decided by comparing the actual bytes, never by trusting a manifest
+          let same = false;
+          try { same = fs.statSync(file).size === bytes && buf.equals(fs.readFileSync(file)); } catch { same = false; }
+          if (same) R.shardsUnchanged++; else { timed('write_shards', () => atomicWrite(file, body)); R.shardsWritten++; }
+        }
+        if (tRows !== stats.rows || Math.abs(tSum - stats.sum) > 1e-6 * Math.max(1, Math.abs(stats.sum)) || tSupp !== stats.supp) bad.push(`MISMATCH ${L}/${id}: rows ${tRows}/${stats.rows} sum ${tSum}/${stats.sum} supp ${tSupp}/${stats.supp}`);
+        if (outs.length > 1) { if (outs[0].id !== id) log(`  note: yielded shard id '${id}' differs from the shard's own id '${outs[0].id}' (${L})`); entries[outs[0].id].parts = outs.filter((o) => o.key).map((o) => o.id); }
       }
       if (bad.length) throw new DataRejected(`${bad.length} shard(s) failed in = out:\n${bad.slice(0, 5).join('\n')}`);
       const want = new Set(Object.keys(entries).map((id) => `${id}.json`));
@@ -320,15 +364,24 @@ async function main() {
     log(`rows in ${rowsIn}, sharded ${rowsSharded}, skipped (no usable geography) ${skipped} ${skippedSamples.join(' ')}`);
     if (rowsSharded + skipped !== rowsIn) throw new DataRejected(`in != out: ${rowsIn} rows in, ${rowsSharded} sharded + ${skipped} skipped`);
 
-    if (noop) { R.runId = prevIndex.runId; R.indexWritten = false; return { entriesByLevel, curLevels, hashes, runId: R.runId }; }
+    if (noop) { writeStateParts(); R.runId = prevIndex.runId; R.indexWritten = false; return { entriesByLevel, curLevels, hashes, runId: R.runId }; }
     const runId = `${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}-${crypto.randomBytes(3).toString('hex')}`;
     const levelsIndex = {};
-    for (const L of curLevels) { levelsIndex[L] = {}; for (const id of Object.keys(entriesByLevel[L]).sort()) { const { rows, sum, supp } = entriesByLevel[L][id]; levelsIndex[L][id] = { rows, sum, supp }; } }
-    const index = { generatedAt: new Date().toISOString(), sources: files, sourceHashes: hashes, levels: levelsIndex, codecHash, runId };
+    for (const L of curLevels) {
+      levelsIndex[L] = {};
+      for (const id of Object.keys(entriesByLevel[L]).sort()) {
+        const e = entriesByLevel[L][id]; if (e.part) continue; // a state part is not a geography
+        let { rows, sum, supp } = e;
+        for (const pid of e.parts ?? []) { const pe = entriesByLevel[L][pid]; rows += pe.rows; sum += pe.sum; supp += pe.supp; } // core + parts = the geography
+        levelsIndex[L][id] = { rows, sum: +sum.toFixed(4), supp };
+      }
+    }
+    const index = { generatedAt: new Date().toISOString(), sources: files, sourceHashes: hashes, levels: levelsIndex, codecHash, runId, ...(R.partsLevels?.length ? { partsLevels: R.partsLevels } : {}) };
     const manifest = {
       fmt: 1, runId, codecId, codecHash, generatedAt: index.generatedAt, sources: files, pieceKeys: keys,
-      levels: Object.fromEntries(curLevels.map((L) => [L, { parts: partsOf(L), shards: entriesByLevel[L] }])),
+      levels: Object.fromEntries(curLevels.map((L) => [L, { parts: partsOf(L), shards: entriesByLevel[L], ...(L === 'state' ? { cfg: SP?.hash ?? null } : L === 'county' || L === 'place' ? { cfg: PARTS_BY_LEVEL[L]?.hash ?? null } : {}) }])),
     };
+    writeStateParts();
     atomicWrite(path.join(cache, 'manifests', `${runId}.json`), JSON.stringify(manifest));   // cache side first ...
     atomicWrite(idxPath, JSON.stringify(index));                                              // ... index.json LAST
     R.runId = runId; R.indexWritten = true;
@@ -380,6 +433,12 @@ function verifyOut(outDir, out, codec) {
       const want = out.entriesByLevel[L]?.[id];
       if (!want || sha256(buf) !== want.sha) { bad.push(`${L}/${id}: bytes differ from what was assembled`); continue; }
       let dec; try { dec = codec.decodeShard(JSON.parse(buf.toString('utf8'))); } catch (err) { bad.push(`${L}/${id}: does not decode (${err.message})`); continue; }
+      for (const pid of want.parts ?? []) { // the parts of a split state shard belong to this geography
+        names.delete(`${pid}.json`);
+        let pbuf; try { pbuf = fs.readFileSync(path.join(dir, `${pid}.json`)); } catch { bad.push(`${L}/${pid}: part file missing`); continue; }
+        if (sha256(pbuf) !== out.entriesByLevel[L][pid]?.sha) { bad.push(`${L}/${pid}: bytes differ from what was assembled`); continue; }
+        try { dec = dec.concat(codec.decodeShard(JSON.parse(pbuf.toString('utf8')))); } catch (err) { bad.push(`${L}/${pid}: does not decode (${err.message})`); }
+      }
       let sum = 0, supp = 0; for (const d of dec) { if (typeof d.value === 'number') sum += d.value; if (d.suppressed) supp++; }
       if (dec.length !== e.rows || supp !== e.supp || Math.abs(sum - e.sum) > 1e-6 * Math.max(1, Math.abs(e.sum)) + 1e-4) bad.push(`${L}/${id}: decodes to ${dec.length}/${sum}/${supp}, index says ${e.rows}/${e.sum}/${e.supp}`);
     }

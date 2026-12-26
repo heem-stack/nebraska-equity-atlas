@@ -1,0 +1,485 @@
+{
+ "econdev_bfs_applications_with_planned_wages": {
+  "label": "Business applications with planned wages",
+  "indicator": "Business applications with planned wages",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications that report a planned date of first wages. Annual sum of unadjusted monthly counts. State level from the monthly file; county level (applications only) from the annual county file.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2025",
+  "first_year": 2010,
+  "last_year": 2025,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 16,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 16,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_applications_with_planned_wages_through_latest_month": {
+  "label": "Business applications with planned wages, January through the latest published month",
+  "indicator": "Business applications with planned wages, January through the latest published month",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications that report a planned date of first wages. Sum of unadjusted monthly counts from January through the latest month the Census has published for the latest year, shown for every year over the same months so the current year is comparable. State only.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2026",
+  "first_year": 2010,
+  "last_year": 2026,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 17,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 17,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_business_applications": {
+  "label": "Business applications",
+  "indicator": "Business applications",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications (EIN applications for new businesses, IRS Form SS-4), a leading indicator of new business formation. Annual sum of unadjusted monthly counts. State level from the monthly file; county level (applications only) from the annual county file.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2025",
+  "first_year": 2010,
+  "last_year": 2025,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1504,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1504,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_business_applications_through_latest_month": {
+  "label": "Business applications, January through the latest published month",
+  "indicator": "Business applications, January through the latest published month",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications (EIN applications for new businesses, IRS Form SS-4), a leading indicator of new business formation. Sum of unadjusted monthly counts from January through the latest month the Census has published for the latest year, shown for every year over the same months so the current year is comparable. State only.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2026",
+  "first_year": 2010,
+  "last_year": 2026,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 17,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 17,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_corporate_applications": {
+  "label": "Business applications by corporations",
+  "indicator": "Business applications by corporations",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications filed by corporations. Annual sum of unadjusted monthly counts. State level from the monthly file; county level (applications only) from the annual county file.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2025",
+  "first_year": 2010,
+  "last_year": 2025,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 16,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 16,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "source_publishes_none",
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'."
+ },
+ "econdev_bfs_corporate_applications_through_latest_month": {
+  "label": "Business applications by corporations, January through the latest published month",
+  "indicator": "Business applications by corporations, January through the latest published month",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications filed by corporations. Sum of unadjusted monthly counts from January through the latest month the Census has published for the latest year, shown for every year over the same months so the current year is comparable. State only.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2026",
+  "first_year": 2010,
+  "last_year": 2026,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 17,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 17,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "source_publishes_none",
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'."
+ },
+ "econdev_bfs_formations_4q": {
+  "label": "Business formations within four quarters of application",
+  "indicator": "Business formations within four quarters of application",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Formation Statistics: Business applications that became employer businesses (first payroll) within four quarters of the application quarter. Available only for applications old enough to be observed. Annual sum of unadjusted monthly counts. State level from the monthly file; county level (applications only) from the annual county file.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 14,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 14,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_formations_4q_through_latest_month": {
+  "label": "Business formations within four quarters of application, January through the latest published month",
+  "indicator": "Business formations within four quarters of application, January through the latest published month",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Formation Statistics: Business applications that became employer businesses (first payroll) within four quarters of the application quarter. Available only for applications old enough to be observed. Sum of unadjusted monthly counts from January through the latest month the Census has published for the latest year, shown for every year over the same months so the current year is comparable. State only.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 14,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 14,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_formations_8q": {
+  "label": "Business formations within eight quarters of application",
+  "indicator": "Business formations within eight quarters of application",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Formation Statistics: Business applications that became employer businesses within eight quarters of the application quarter. Available only for applications old enough to be observed. Annual sum of unadjusted monthly counts. State level from the monthly file; county level (applications only) from the annual county file.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2022",
+  "first_year": 2010,
+  "last_year": 2022,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 13,
+  "suppressed_rows": 2,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 11,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_formations_8q_through_latest_month": {
+  "label": "Business formations within eight quarters of application, January through the latest published month",
+  "indicator": "Business formations within eight quarters of application, January through the latest published month",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Formation Statistics: Business applications that became employer businesses within eight quarters of the application quarter. Available only for applications old enough to be observed. Sum of unadjusted monthly counts from January through the latest month the Census has published for the latest year, shown for every year over the same months so the current year is comparable. State only.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2011-2022",
+  "first_year": 2011,
+  "last_year": 2022,
+  "years_missing_within_range": [
+   2012
+  ],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 11,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 11,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_high_propensity_applications": {
+  "label": "High-propensity business applications",
+  "indicator": "High-propensity business applications",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications with a high propensity of turning into a business with payroll (the Census model flags those with planned wages, corporation form, specific industries or other characteristics). Annual sum of unadjusted monthly counts. State level from the monthly file; county level (applications only) from the annual county file.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2025",
+  "first_year": 2010,
+  "last_year": 2025,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 16,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 16,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bfs_high_propensity_applications_through_latest_month": {
+  "label": "High-propensity business applications, January through the latest published month",
+  "indicator": "High-propensity business applications, January through the latest published month",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Formation Statistics: Business applications with a high propensity of turning into a business with payroll (the Census model flags those with planned wages, corporation form, specific industries or other characteristics). Sum of unadjusted monthly counts from January through the latest month the Census has published for the latest year, shown for every year over the same months so the current year is comparable. State only.",
+  "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BFS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_formation",
+  "kind": "count",
+  "sub_topic": "Business formation",
+  "pooled": false,
+  "vintage": "2010-2026",
+  "first_year": 2010,
+  "last_year": 2026,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 17,
+  "suppressed_rows": 0,
+  "reliability_note": "Counts of applications and formations (administrative); latest year only as same-months series; no sampling error.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 17,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ }
+}

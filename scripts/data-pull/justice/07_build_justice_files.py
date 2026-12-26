@@ -61,7 +61,7 @@ st_rows = []; notes = {'asian_nhpi_combined_years_excluded': {}, 'race_total_vs_
 for ys, r in sorted(fb.items()):
     y = int(ys); race = r.get('race') or {}
     cov = r.get('coverage_pct_mean')
-    cflag = None if cov is None or cov >= 90 else ('low_agency_coverage_lt80pct' if cov < 80 else 'agency_coverage_80_90pct')
+    cflag = None if cov is None or cov >= 99 else ('low_agency_coverage_lt80pct' if cov < 80 else 'agency_coverage_80_90pct' if cov < 90 else 'agency_coverage_90_99pct_rate_understated')   # rate = reported arrests / FULL-state population: understated by (100 - coverage)% (stat-apidata 2026-12-23: 93% coverage in 2010 -> rate 6.9% low), so every year under 99% is flagged
     comb = race.get('Asian, Native Hawaiian, or Other Pacific Islander', 0) or 0
     if comb: notes['asian_nhpi_combined_years_excluded'][ys] = comb
     tot = sum(v or 0 for k, v in race.items())
@@ -244,7 +244,8 @@ for r_ in gqz_rows:                                                    # lean ZC
     else: r_.pop('quality_flag', None)
 check_unique(gq_rows, 'gq')
 write_json('geo_indicators_criminal_justice_census_gq_2010_2020.json', gq_rows)
-check_unique(gqz_rows, 'gq_zcta'); write_json('geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json', gqz_rows)
+check_unique(gqz_rows, 'gq_zcta')
+for _y in (2010, 2020): write_json(f'geo_indicators_criminal_justice_census_gq_zcta_{_y}.json', [r_ for r_ in gqz_rows if r_['year'] == _y])   # one file per census year: the 2010+2020 file was 28 MB, over the 25 MiB Cloudflare Pages per-file limit
 
 # ───────────────────────── 4. ACS civic -> built by 07c_build_civic_acs_grid.py (grid-complete incl. places + ZCTAs) ─────────────────────────
 

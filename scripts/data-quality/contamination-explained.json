@@ -1,43 +1,382 @@
 {
- "_doc": "CONTAMINATION pairs (two visible indicators sharing >= 90% identical cells) that are NOT copies of each other. validate.mjs skips a pair listed here. Every entry needs the reason and the evidence; a pair that is really a copy is fixed by supersededBy in registry-overrides.json instead.",
- "pairs": [
-  {
-   "a": "acs5_2023_b25024_units_in_structure",
-   "b": "acs5_b25024_single_family_rate",
-   "reason": "acs5_2023_b25024_units_in_structure is a multi-measure county id (ACS B25024, 2023); its single-family share measure is the same quantity as acs5_b25024_single_family_rate, but its other measures (mobile home, multifamily 5+) have no counterpart in the keeper, so the id is kept and the overlap is documented.",
-   "evidence": "value-twins/analyze 2026-12-21: 94 shared cells (all county 2023); the id also shares 64 and 60 cells with acs5_b25024_mobile_home_rate / multifamily_5plus_rate (different measures of the same table)."
-  }
- ],
- "valueTwins": [
-  {
-   "a": "nea_economics_unemployment",
-   "b": "nea_unemployment_20230110",
-   "reason": "the economics copy (geo_indicators_economics__full_coverage.json) restores the extra IPUMS dimension strata (491 vs 181 cells per measure) and every cell the wired id has is identical; it is excluded from every page by results-client excludeIndicatorIds, so it is not served twice",
-   "evidence": "value-twins 46/46 sampled cells; row counts per measure 491 vs 181"
-  },
-  {
-   "a": "nea_economics_workforce",
-   "b": "nea_workforce_20220729",
-   "reason": "same: the economics copy keeps the extra dimension strata (495 vs 56 cells per measure) and is excluded from the pages",
-   "evidence": "value-twins 31/31; row counts per measure"
-  },
-  {
-   "a": "nea_economics_disconnected_youth",
-   "b": "nea_disconnected_youth_20230120",
-   "reason": "same: extra dimension strata (406 vs 154 cells per measure), excluded from the pages",
-   "evidence": "value-twins 34/34; row counts per measure"
-  },
-  {
-   "a": "nea_economics_business_ownership",
-   "b": "nea_business_ownership_20230111",
-   "reason": "same: extra dimension strata (939 vs 313 cells), excluded from the pages",
-   "evidence": "value-twins 28/28; row counts"
-  },
-  {
-   "a": "nea_employment_20220725",
-   "b": "nea_unemployment_20230110",
-   "reason": "the Atlas employment indicator carries the unemployment count as one of its measures by source design (data-gap-econ answer 2026-12-20); the unemployment id publishes the same measure as its own indicator",
-   "evidence": "value-twins 46/46 sampled cells; owner answer"
-  }
- ]
+  "_doc": "CONTAMINATION pairs (two visible indicators sharing >= 90% identical cells) that are NOT copies of each other. validate.mjs skips a pair listed here. Every entry needs the reason and the evidence; a pair that is really a copy is fixed by supersededBy in registry-overrides.json instead.",
+  "pairs": [
+    {
+      "a": "acs5_2023_b25024_units_in_structure",
+      "b": "acs5_b25024_single_family_rate",
+      "reason": "acs5_2023_b25024_units_in_structure is a multi-measure county id (ACS B25024, 2023); its single-family share measure is the same quantity as acs5_b25024_single_family_rate, but its other measures (mobile home, multifamily 5+) have no counterpart in the keeper, so the id is kept and the overlap is documented.",
+      "evidence": "value-twins/analyze 2026-12-21: 94 shared cells (all county 2023); the id also shares 64 and 60 cells with acs5_b25024_mobile_home_rate / multifamily_5plus_rate (different measures of the same table)."
+    },
+    {
+      "a": "nea_prov_fac_hospitals_per100k",
+      "b": "nea_prov_fac_hospitals_cah_per100k",
+      "reason": "In 52 of the 66 Nebraska counties with a hospital every hospital is a critical access hospital, so the all-hospital and CAH numerators are the same number. CMS Provider of Services 2026: 100 active hospitals, 61 CAH (subtype 11), 25 acute, 2 rural emergency, 12 other; the Medicare CAH enrollment file has the same 61. Identical cells: 826/826 county cells (2011-2025) and 52/52 (2026) have count_all == count_cah; zero identical state cells (2026 5.05 vs 3.08 per 100k). Evidence: topic-providers-ems.md section 15, finding topic-providers-ems-28."
+    },
+    {
+      "a": "nea_env_water_pce_systems_tested",
+      "b": "nea_env_water_tce_systems_tested",
+      "reason": "CDC EPHT publishes one row per community water system per year per measure; the same 3,351 system-years are tested for PCE and TCE (807 / 812 values); live API Adams/Buffalo/Douglas 2012-2021 205 vs 205 identical sets. Evidence: topic-environment.md section 13 (1)."
+    },
+    {
+      "a": "nea_env_water_atrazine_systems_tested",
+      "b": "nea_env_water_dehp_systems_tested",
+      "reason": "Same 2,875 system-years in CDC measures 797 and 802 (one synthetic organic sampling event); live 233 vs 233. Evidence: topic-environment.md section 13 (2)."
+    },
+    {
+      "a": "nea_env_water_tthm_systems_tested",
+      "b": "nea_env_water_haa5_systems_tested",
+      "reason": "Stage 2 disinfection byproduct sites: 997 vs 993 system-years, 6 only in TTHM, 2 only in HAA5; live 72 vs 72. Evidence: topic-environment.md section 13 (3)."
+    },
+    {
+      "a": "nea_env_water_hb_inorganic",
+      "b": "nea_env_water_hb_nitrate",
+      "reason": "The SDWIS inorganic family holds nitrate, arsenic, selenium, fluoride: where nitrate is the only inorganic health-based violation in a county-year the counts are equal (inorganic > nitrate in 159 of 2,418 cells). Evidence: topic-environment.md section 13 (4)."
+    },
+    {
+      "a": "nea_env_water_hb_radionuclide",
+      "b": "nea_env_water_hb_uranium",
+      "reason": "The radionuclide family holds uranium (2,090 violations), gross alpha (58), radium (113): 2,404 of 2,418 county-years are equal. Evidence: topic-environment.md section 13 (5)."
+    },
+    {
+      "a": "nea_env_eji_dom_water_pollution",
+      "b": "nea_env_eji_rank_impaired_watershed",
+      "reason": "EJI domain 5 (water pollution) has one indicator, so the domain rank equals the indicator rank: raw CDC EJI 2024 RPL_EBM_DOM5 == EPL_IMPWTR in 553 of 553 tracts. Evidence: topic-environment.md section 13 (6)."
+    },
+    {
+      "a": "nea_env_fema_declarations_all",
+      "b": "nea_env_fema_declarations_flood",
+      "reason": "declarations_all counts every DR and EM declaration of the county-year; declarations_flood counts only incidentType = Flood. Where a county-year's only declaration was a flood the two are equal by definition (checked against live OpenFEMA DisasterDeclarationsSummaries, e.g. Dodge County 31053: 1991 1/1, 1993 2/2, 2019 1/1 versus 1990 1/0, 1997 1/0, 2010 2/0). Evidence: topic-environment.md section 14."
+    },
+    {
+      "a": "nea_edu_crdc_access_ap_pct",
+      "b": "nea_edu_crdc_access_calculus_pct",
+      "reason": "Two different school-level offering indicators (the school offers AP courses / the school offers calculus) weighted by enrollment. In ZIP codes served by the same schools the offering sets coincide: in the ZIP 2016 and 2021 files only 47 of 65 and 48 of 57 non-binary ZIP-by-race cells are identical, calculus access exceeds AP access in 183 and 152 of 432 and 434 ZIP-by-race pairs, and the county and state rows differ. Identical cells carry identical numerator and denominator, i.e. the same schools.",
+      "evidence": "stat-datawriter scan of geo_indicators_education_crdc_ext_t1_zcta_{2016,2021}.json 2026-12-24; topic-education-crdc verification (numerators equal the Urban CRDC API in 94.7 percent of sampled cells)."
+    },
+    {
+      "a": "cen_population_race_alone_any_origin",
+      "b": "cen_population_total",
+      "reason": "The same decennial count (total population or households) is published under two ids (Census redistricting file, DHC file and the census-detail table); the all-race cells are the same Census numbers.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3610 shared cells, 3610 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "cen_population_total",
+      "b": "dec_pl94171_population",
+      "reason": "The same decennial count (total population or households) is published under two ids (Census redistricting file, DHC file and the census-detail table); the all-race cells are the same Census numbers.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3610 shared cells, 3610 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "cen_households_total",
+      "b": "dec_dhc2020_households",
+      "reason": "The same decennial count (total population or households) is published under two ids (Census redistricting file, DHC file and the census-detail table); the all-race cells are the same Census numbers.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1823 shared cells, 1823 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b01001_population",
+      "b": "acs5_b01003_population_total",
+      "reason": "Total population is the universe total of ACS tables B01001, B01003 and B03002; each id carries its own table's total and they are equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3236 shared cells, 3236 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b01003_population_total",
+      "b": "acs5_b03002_population",
+      "reason": "Total population is the universe total of ACS tables B01001, B01003 and B03002; each id carries its own table's total and they are equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3236 shared cells, 3236 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b21001_veteran_population",
+      "b": "acs5_c21001_veterans",
+      "reason": "B21001 (veteran status by sex and age) and C21001 (collapsed age groups) both total the civilian veteran population; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3142 shared cells, 3142 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b05005_foreign_born_total",
+      "b": "acs5_b05006_foreign_born_population",
+      "reason": "B05005 (year of entry) and B05006 (place of birth) both total the foreign-born population; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2954 shared cells, 2954 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b16005_limited_english_rate",
+      "b": "acs5_c16001_limited_english_rate",
+      "reason": "B16005 (nativity by language ability) and C16001 (language by ability) both give the share of the population 5 and over that speaks a language other than English / speaks English less than very well; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2147 shared cells, 2147 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b11001_living_alone_pct",
+      "b": "acs5_b11016_one_person_household_rate",
+      "reason": "Householders living alone (B11001) and one-person households (B11016) are the same households; 2,297 of 2,298 cells identical, the one differing cell comes from the different tables' rounding.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2298 shared cells, 2297 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b16005_other_language_rate",
+      "b": "acs5_c16001_speak_other_than_english_rate",
+      "reason": "B16005 (nativity by language ability) and C16001 (language by ability) both give the share of the population 5 and over that speaks a language other than English / speaks English less than very well; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2278 shared cells, 2278 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs1_b01003_population_total",
+      "b": "acs1_b03002_population",
+      "reason": "Total population is the universe total of ACS tables B01001, B01003 and B03002; each id carries its own table's total and they are equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 88 shared cells, 88 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs1_b16005_other_language_rate",
+      "b": "acs1_c16001_speak_other_than_english_rate",
+      "reason": "B16005 (nativity by language ability) and C16001 (language by ability) both give the share of the population 5 and over that speaks a language other than English / speaks English less than very well; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 46 shared cells, 46 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs1_b16005_limited_english_rate",
+      "b": "acs1_c16001_limited_english_rate",
+      "reason": "B16005 (nativity by language ability) and C16001 (language by ability) both give the share of the population 5 and over that speaks a language other than English / speaks English less than very well; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 46 shared cells, 46 identical, only race 'all' cells coincide"
+    }
+  ],
+  "valueTwins": [
+    {
+      "a": "nea_economics_unemployment",
+      "b": "nea_unemployment_20230110",
+      "reason": "the economics copy (geo_indicators_economics__full_coverage.json) restores the extra IPUMS dimension strata (491 vs 181 cells per measure) and every cell the wired id has is identical; it is excluded from every page by results-client excludeIndicatorIds, so it is not served twice",
+      "evidence": "value-twins 46/46 sampled cells; row counts per measure 491 vs 181"
+    },
+    {
+      "a": "nea_economics_workforce",
+      "b": "nea_workforce_20220729",
+      "reason": "same: the economics copy keeps the extra dimension strata (495 vs 56 cells per measure) and is excluded from the pages",
+      "evidence": "value-twins 31/31; row counts per measure"
+    },
+    {
+      "a": "nea_economics_disconnected_youth",
+      "b": "nea_disconnected_youth_20230120",
+      "reason": "same: extra dimension strata (406 vs 154 cells per measure), excluded from the pages",
+      "evidence": "value-twins 34/34; row counts per measure"
+    },
+    {
+      "a": "nea_economics_business_ownership",
+      "b": "nea_business_ownership_20230111",
+      "reason": "same: extra dimension strata (939 vs 313 cells), excluded from the pages",
+      "evidence": "value-twins 28/28; row counts"
+    },
+    {
+      "a": "nea_employment_20220725",
+      "b": "nea_unemployment_20230110",
+      "reason": "the Atlas employment indicator carries the unemployment count as one of its measures by source design (data-gap-econ answer 2026-12-20); the unemployment id publishes the same measure as its own indicator",
+      "evidence": "value-twins 46/46 sampled cells; owner answer"
+    },
+    {
+      "a": "acs5_c21001_veteran_rate",
+      "b": "nea_civ_veteran_share_pct",
+      "reason": "same ACS C21001 cells where both exist (55,683 equal); each id carries cells the other lacks (acs5: county/other cells; nea_civ: 5,259 ZIP cells), so neither can be superseded without losing published values.",
+      "evidence": "supersession-pair.mjs 2026-12-23"
+    },
+    {
+      "a": "acs5_b16005_limited_english_rate",
+      "b": "nea_civ_lep_share_pct",
+      "reason": "same ACS B16005 cells where both exist (59,853 equal); acs5 has 212 ZIP + 27 other cells nea_civ lacks, nea_civ has 4,878 ZIP cells acs5 lacks.",
+      "evidence": "supersession-pair.mjs 2026-12-23"
+    },
+    {
+      "a": "nea_prov_fac_hospitals_per100k",
+      "b": "nea_prov_fac_hospitals_cah_per100k",
+      "reason": "In 52 of the 66 Nebraska counties with a hospital every hospital is a critical access hospital, so the all-hospital and CAH numerators are the same number. CMS Provider of Services 2026: 100 active hospitals, 61 CAH (subtype 11), 25 acute, 2 rural emergency, 12 other; the Medicare CAH enrollment file has the same 61. Identical cells: 826/826 county cells (2011-2025) and 52/52 (2026) have count_all == count_cah; zero identical state cells (2026 5.05 vs 3.08 per 100k). Evidence: topic-providers-ems.md section 15, finding topic-providers-ems-28."
+    },
+    {
+      "a": "nea_env_water_pce_systems_tested",
+      "b": "nea_env_water_tce_systems_tested",
+      "reason": "CDC EPHT publishes one row per community water system per year per measure; the same 3,351 system-years are tested for PCE and TCE (807 / 812 values); live API Adams/Buffalo/Douglas 2012-2021 205 vs 205 identical sets. Evidence: topic-environment.md section 13 (1)."
+    },
+    {
+      "a": "nea_env_water_atrazine_systems_tested",
+      "b": "nea_env_water_dehp_systems_tested",
+      "reason": "Same 2,875 system-years in CDC measures 797 and 802 (one synthetic organic sampling event); live 233 vs 233. Evidence: topic-environment.md section 13 (2)."
+    },
+    {
+      "a": "nea_env_water_tthm_systems_tested",
+      "b": "nea_env_water_haa5_systems_tested",
+      "reason": "Stage 2 disinfection byproduct sites: 997 vs 993 system-years, 6 only in TTHM, 2 only in HAA5; live 72 vs 72. Evidence: topic-environment.md section 13 (3)."
+    },
+    {
+      "a": "nea_env_water_hb_inorganic",
+      "b": "nea_env_water_hb_nitrate",
+      "reason": "The SDWIS inorganic family holds nitrate, arsenic, selenium, fluoride: where nitrate is the only inorganic health-based violation in a county-year the counts are equal (inorganic > nitrate in 159 of 2,418 cells). Evidence: topic-environment.md section 13 (4)."
+    },
+    {
+      "a": "nea_env_water_hb_radionuclide",
+      "b": "nea_env_water_hb_uranium",
+      "reason": "The radionuclide family holds uranium (2,090 violations), gross alpha (58), radium (113): 2,404 of 2,418 county-years are equal. Evidence: topic-environment.md section 13 (5)."
+    },
+    {
+      "a": "nea_env_eji_dom_water_pollution",
+      "b": "nea_env_eji_rank_impaired_watershed",
+      "reason": "EJI domain 5 (water pollution) has one indicator, so the domain rank equals the indicator rank: raw CDC EJI 2024 RPL_EBM_DOM5 == EPL_IMPWTR in 553 of 553 tracts. Evidence: topic-environment.md section 13 (6)."
+    },
+    {
+      "a": "cen_population_race_alone_any_origin",
+      "b": "cen_population_total",
+      "reason": "The same decennial count (total population or households) is published under two ids (Census redistricting file, DHC file and the census-detail table); the all-race cells are the same Census numbers.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3610 shared cells, 3610 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "cen_population_total",
+      "b": "dec_pl94171_population",
+      "reason": "The same decennial count (total population or households) is published under two ids (Census redistricting file, DHC file and the census-detail table); the all-race cells are the same Census numbers.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3610 shared cells, 3610 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b01001_population",
+      "b": "acs5_b01003_population_total",
+      "reason": "Total population is the universe total of ACS tables B01001, B01003 and B03002; each id carries its own table's total and they are equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3236 shared cells, 3236 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b01003_population_total",
+      "b": "acs5_b03002_population",
+      "reason": "Total population is the universe total of ACS tables B01001, B01003 and B03002; each id carries its own table's total and they are equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3236 shared cells, 3236 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b21001_veteran_population",
+      "b": "acs5_c21001_veterans",
+      "reason": "B21001 (veteran status by sex and age) and C21001 (collapsed age groups) both total the civilian veteran population; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 3142 shared cells, 3142 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b05005_foreign_born_total",
+      "b": "acs5_b05006_foreign_born_population",
+      "reason": "B05005 (year of entry) and B05006 (place of birth) both total the foreign-born population; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2954 shared cells, 2954 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b16005_limited_english_rate",
+      "b": "acs5_c16001_limited_english_rate",
+      "reason": "B16005 (nativity by language ability) and C16001 (language by ability) both give the share of the population 5 and over that speaks a language other than English / speaks English less than very well; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2147 shared cells, 2147 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b16005_other_language_rate",
+      "b": "acs5_c16001_speak_other_than_english_rate",
+      "reason": "B16005 (nativity by language ability) and C16001 (language by ability) both give the share of the population 5 and over that speaks a language other than English / speaks English less than very well; equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2278 shared cells, 2278 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_c18120_employment_ratio_without_disability_pct",
+      "b": "wf_acs_employment_rate_no_disability",
+      "reason": "The same ACS table cells were pulled by two topic sessions (workforce and disability / education / housing) and carry identical values (verified 99.7-100 percent of cells); both are source-faithful. Follow-up: retire one id of each pair.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 18690 shared cells, 18690 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b08141_workers_no_vehicle_pct",
+      "b": "wf_acs_workers_no_vehicle_share",
+      "reason": "The same ACS table cells were pulled by two topic sessions (workforce and disability / education / housing) and carry identical values (verified 99.7-100 percent of cells); both are source-faithful. Follow-up: retire one id of each pair.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 14672 shared cells, 14672 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_c18120_employment_ratio_with_disability_pct",
+      "b": "wf_acs_employment_rate_with_disability",
+      "reason": "The same ACS table cells were pulled by two topic sessions (workforce and disability / education / housing) and carry identical values (verified 99.7-100 percent of cells); both are source-faithful. Follow-up: retire one id of each pair.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 9172 shared cells, 9172 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "nea_edu_acs_b23006_employed_share_some_college",
+      "b": "wf_acs_employment_rate_edu_some_college",
+      "reason": "The same ACS table cells were pulled by two topic sessions (workforce and disability / education / housing) and carry identical values (verified 99.7-100 percent of cells); both are source-faithful. Follow-up: retire one id of each pair.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 5394 shared cells, 5389 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "nea_edu_acs_b23006_employed_share_hs_diploma",
+      "b": "wf_acs_employment_rate_edu_hs_grad",
+      "reason": "The same ACS table cells were pulled by two topic sessions (workforce and disability / education / housing) and carry identical values (verified 99.7-100 percent of cells); both are source-faithful. Follow-up: retire one id of each pair.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 4882 shared cells, 4875 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "nea_edu_acs_b23006_employed_share_bachelors_or_higher",
+      "b": "wf_acs_employment_rate_edu_bachelors_plus",
+      "reason": "The same ACS table cells were pulled by two topic sessions (workforce and disability / education / housing) and carry identical values (verified 99.7-100 percent of cells); both are source-faithful. Follow-up: retire one id of each pair.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 4601 shared cells, 4591 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "nea_edu_acs_b23006_employed_share_less_than_hs",
+      "b": "wf_acs_employment_rate_edu_less_than_hs",
+      "reason": "The same ACS table cells were pulled by two topic sessions (workforce and disability / education / housing) and carry identical values (verified 99.7-100 percent of cells); both are source-faithful. Follow-up: retire one id of each pair.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 2217 shared cells, 2211 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc5n_federal_civilian",
+      "b": "econdev_bea_cainc6n_federal_civilian",
+      "reason": "BEA earnings by place of work (CAINC5N) equals compensation of employees (CAINC6N) for government and private-household sectors because those sectors have no proprietors' income; identical by definition (1,504 of 1,504 cells).",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1504 shared cells, 1504 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc5n_state_and_local",
+      "b": "econdev_bea_cainc6n_state_and_local",
+      "reason": "BEA earnings by place of work (CAINC5N) equals compensation of employees (CAINC6N) for government and private-household sectors because those sectors have no proprietors' income; identical by definition (1,504 of 1,504 cells).",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1504 shared cells, 1504 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc5n_military",
+      "b": "econdev_bea_cainc6n_military",
+      "reason": "BEA earnings by place of work (CAINC5N) equals compensation of employees (CAINC6N) for government and private-household sectors because those sectors have no proprietors' income; identical by definition (1,504 of 1,504 cells).",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1504 shared cells, 1504 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc5n_government_and_government_enterprises",
+      "b": "econdev_bea_cainc6n_government_and_government_enterprises",
+      "reason": "BEA earnings by place of work (CAINC5N) equals compensation of employees (CAINC6N) for government and private-household sectors because those sectors have no proprietors' income; identical by definition (1,504 of 1,504 cells).",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1504 shared cells, 1504 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc4_adjustment_for_residence_net",
+      "b": "econdev_bea_cainc91_adjustment_for_residence_net",
+      "reason": "The BEA adjustment for residence is published as a line in two tables (CAINC4 and CAINC91); identical by source.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1488 shared cells, 1488 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc5n_local_government",
+      "b": "econdev_bea_cainc6n_local_government",
+      "reason": "BEA earnings by place of work (CAINC5N) equals compensation of employees (CAINC6N) for government and private-household sectors because those sectors have no proprietors' income; identical by definition (1,504 of 1,504 cells).",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1268 shared cells, 1268 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc45_value_of_inventory_change",
+      "b": "econdev_bea_cainc45_value_of_inventory_change_l300",
+      "reason": "The BEA adjustment for residence is published as a line in two tables (CAINC4 and CAINC91); identical by source.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1222 shared cells, 1222 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc45_production_expenses",
+      "b": "econdev_bea_cainc45_production_expenses_l280",
+      "reason": "The BEA adjustment for residence is published as a line in two tables (CAINC4 and CAINC91); identical by source.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1222 shared cells, 1222 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc5n_state_government",
+      "b": "econdev_bea_cainc6n_state_government",
+      "reason": "BEA earnings by place of work (CAINC5N) equals compensation of employees (CAINC6N) for government and private-household sectors because those sectors have no proprietors' income; identical by definition (1,504 of 1,504 cells).",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 1268 shared cells, 1268 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc5n_private_households",
+      "b": "econdev_bea_cainc6n_private_households",
+      "reason": "BEA earnings by place of work (CAINC5N) equals compensation of employees (CAINC6N) for government and private-household sectors because those sectors have no proprietors' income; identical by definition (1,504 of 1,504 cells).",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 879 shared cells, 879 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "acs5_b03002_population_share",
+      "b": "acs_racial_composition_zcta",
+      "reason": "Total population is the universe total of ACS tables B01001, B01003 and B03002; each id carries its own table's total and they are equal by definition.",
+      "evidence": "stat-datawriter cell comparison 2026-12-24: 0 shared cells, 0 identical, only race 'all' cells coincide"
+    },
+    {
+      "a": "econdev_bea_cainc6n_forestry_fishing_and_related_activities",
+      "b": "econdev_bea_cainc6n_support_activities_for_agriculture_and_forestry",
+      "reason": "BEA CAINC6N line 100 (forestry, fishing, and related activities) equals line 101 (forestry and logging) + 102 (fishing, hunting and trapping) + 103 (support activities for agriculture and forestry). In Nebraska 101 and 102 are small or withheld, so line 100 is almost entirely line 103: 219 of 234 county-years where both are published are exactly equal (93.6 percent); the other 15 differ by the forestry-and-logging amount. They are distinct BEA lines, not a copy.",
+      "evidence": "topic-econ-dev 2026-12-24: BEA Regional API CAINC6N, 94 geographies x 16 years; staged cells equal the API cells (api_verification.json). CAINC5N lines 100 and 103 do not match (4 of 234)."
+    },
+    {
+      "a": "econdev_nmtc_hm_pop_composition",
+      "b": "econdev_nmtc_lic_pop_composition",
+      "reason": "The high-migration flag (HI_MI_CNTY_LIC_TRACT) marks 43 tracts in 34 counties, a different set from the 181 NMTC low-income-community tracts (10 flagged tracts are not LIC tracts). Where every LIC tract of a county also carries the flag (216 county-race cells) the composition is identical by construction; the 27 cells with different tract sets differ. Equal cells where the sets differ are only race group all (100) and one zero.",
+      "evidence": "topic-econ-dev 2026-12-24: CDFI Fund NMTC LIC table (designations_raw.json) tract sets vs staged geo_indicators_econdev_place_designations_2018_2027.json; 221 of 252 comparable county-state cells equal (87.7 percent)."
+    }
+  ]
 }

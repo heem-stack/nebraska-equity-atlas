@@ -1,0 +1,62 @@
+{
+ "domain": "health_vital_deaths_miov",
+ "file": {
+  "geo_indicators_health_vital_deaths_miov_state_county_2019_2024.json": {
+   "rows": 6768,
+   "suppressed_rows": 1489,
+   "ids": [
+    "nea_vital_miov_drug_overdose_death_rate",
+    "nea_vital_miov_drug_overdose_deaths",
+    "nea_vital_miov_firearm_death_rate",
+    "nea_vital_miov_firearm_deaths",
+    "nea_vital_miov_firearm_homicide_death_rate",
+    "nea_vital_miov_firearm_homicide_deaths",
+    "nea_vital_miov_firearm_suicide_death_rate",
+    "nea_vital_miov_firearm_suicide_deaths",
+    "nea_vital_miov_homicide_death_rate",
+    "nea_vital_miov_homicide_deaths",
+    "nea_vital_miov_suicide_death_rate",
+    "nea_vital_miov_suicide_deaths"
+   ]
+  },
+  "geo_indicators_health_vital_deaths_miov_tract_group_2022_2024.json": {
+   "rows": 9954,
+   "suppressed_rows": 394,
+   "ids": [
+    "nea_vital_miov_drug_overdose_tract_group_death_rate",
+    "nea_vital_miov_firearm_homicide_tract_group_death_rate",
+    "nea_vital_miov_firearm_suicide_tract_group_death_rate",
+    "nea_vital_miov_firearm_tract_group_death_rate",
+    "nea_vital_miov_homicide_tract_group_death_rate",
+    "nea_vital_miov_suicide_tract_group_death_rate"
+   ],
+   "clusters": 114
+  }
+ },
+ "datasets": [
+  {
+   "kind": "miov",
+   "id": "fpsi-y8tj",
+   "period": "2019-2024"
+  },
+  {
+   "kind": "miov",
+   "id": "psx4-wq38",
+   "period": "2019-2024"
+  },
+  {
+   "kind": "miov",
+   "id": "4day-mt2f",
+   "period": "2019-2024"
+  }
+ ],
+ "pulled_at": "2026-12-24T03:24:03Z",
+ "notes": {
+  "skipped": {
+   "ttm_state": 6,
+   "ttm_county": 558,
+   "ttm_tract": 684
+  },
+  "tract_clusters_note": "aggregations of contiguous tracts"
+ }
+}

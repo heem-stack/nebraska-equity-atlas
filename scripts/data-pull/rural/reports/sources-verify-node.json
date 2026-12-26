@@ -1,0 +1,36 @@
+{
+ "verified_at": "2026-12-24T03:46:55.258Z",
+ "results": [
+  {
+   "name": "NASS Census of Ag: seeded random sample of staged cells vs raw bulk file (value + CV)",
+   "compared": 600,
+   "disagreements": 0,
+   "agreement_pct": 100,
+   "examples": [],
+   "seed": 20261223
+  },
+  {
+   "name": "NASS Census of Ag: completeness (raw Nebraska race/farm rows vs staged rows, both directions)",
+   "compared": 2631,
+   "disagreements": 0,
+   "agreement_pct": 100,
+   "examples": [],
+   "raw_rows": 2631,
+   "staged_rows": 2631
+  },
+  {
+   "name": "USAspending RD county awards: every staged cell vs spending_by_geography (different endpoint)",
+   "compared": 3134,
+   "disagreements": 0,
+   "agreement_pct": 100,
+   "examples": []
+  },
+  {
+   "name": "ERS Atlas 2020 race counts (NH White/Black/AIAN/Asian, Hispanic, two-or-more any origin) vs Census DHC API table P5 direct",
+   "compared": 651,
+   "disagreements": 0,
+   "agreement_pct": 100,
+   "examples": []
+  }
+ ]
+}

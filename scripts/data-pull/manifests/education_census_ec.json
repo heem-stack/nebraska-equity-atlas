@@ -1,0 +1,37 @@
+{
+ "domain": "education_census_ec",
+ "pulled_at": "2026-12-24T09:10:31Z",
+ "owner": "topic-education / census (scope B early childhood)",
+ "note": "Staged only; integration (registry, shards) is done by stat-datawriter. State-level NIEER series are in the state shard; roster series are county/place/ZIP single-snapshot.",
+ "file": {
+  "geo_indicators_education_census_ec_nieer_state_2002_2025.json": {
+   "rows": 430,
+   "indicator_ids": 22,
+   "size_mb": 0.28,
+   "suppressed_rows": 0,
+   "source": "https://nieer.org/data-explorer (open xlsx workbooks, Yearbook 2025)",
+   "script": "scripts/data-pull/education/census/ec/build_ec.mjs"
+  },
+  "geo_indicators_education_census_ec_dhhs_licensing_statecounty_2026.json": {
+   "rows": 376,
+   "indicator_ids": 4,
+   "size_mb": 0.26,
+   "source": "https://dhhs.ne.gov/licensure/Documents/ChildCareRoster.pdf (open PDF roster)",
+   "script": "scripts/data-pull/education/census/ec/build_ec.mjs"
+  },
+  "geo_indicators_education_census_ec_dhhs_licensing_place_2026.json": {
+   "rows": 1044,
+   "indicator_ids": 4,
+   "size_mb": 0.73,
+   "source": "https://dhhs.ne.gov/licensure/Documents/ChildCareRoster.pdf (open PDF roster)",
+   "script": "scripts/data-pull/education/census/ec/build_ec.mjs"
+  },
+  "geo_indicators_education_census_ec_dhhs_licensing_zcta_2026.json": {
+   "rows": 1276,
+   "indicator_ids": 4,
+   "size_mb": 0.82,
+   "source": "https://dhhs.ne.gov/licensure/Documents/ChildCareRoster.pdf (open PDF roster)",
+   "script": "scripts/data-pull/education/census/ec/build_ec.mjs"
+  }
+ }
+}

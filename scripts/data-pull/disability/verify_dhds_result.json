@@ -1,0 +1,12 @@
+{
+ "verified_at": "2026-12-24T06:18:05Z",
+ "csv_rows": 11712,
+ "csv_duplicate_keys": 0,
+ "staged_rows_checked": 3761,
+ "agree": 3761,
+ "agreement_rate": 1.0,
+ "disagreements": [],
+ "semantic_mismatches": [],
+ "any_vs_type_violations": [],
+ "method": "SODA CSV re-download parsed with csv module; keyed by source id columns; every staged row compared; semantic mapping re-derived from text columns"
+}

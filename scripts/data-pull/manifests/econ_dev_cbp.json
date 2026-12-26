@@ -1,0 +1,45 @@
+{
+  "domain": "econ_dev_cbp",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_cbp_state_county_2010_2023.json",
+      "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+      "tables": "CBP bulk st/co files (all NAICS totals and size classes)",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "cbp_annual_payroll",
+        "cbp_employment",
+        "cbp_establishments",
+        "econdev_cbp_average_annual_pay",
+        "econdev_cbp_establishments_by_size",
+        "econdev_cbp_first_quarter_payroll"
+      ],
+      "rows": 15886,
+      "suppressed_rows": 3016,
+      "script": "scripts/data-pull/econ_dev/cbp.py",
+      "pulled_at": "2026-12-24T09:14:52Z",
+      "note": "2010-2014 back-fill of existing cbp_* ids plus new ids for all years; 2015-2023 totals live in geo_indicators_economics_cbp_nonemployer_state_county_2015_2024.json"
+    }
+  ],
+  "updated_at": "2026-12-24T09:14:52Z"
+}

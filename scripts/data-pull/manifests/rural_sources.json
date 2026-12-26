@@ -1,0 +1,50 @@
+{
+ "domain": "rural_sources",
+ "pulled_at": "2026-12-24T23:05:57Z",
+ "owner": "topic-rural-data",
+ "note": "Staged only; integration (registry, shards) is done by stat-datawriter. Pooled/rural-vs-urban series are in the parent rural.json manifest.",
+ "file": {
+  "geo_indicators_rural_nass_census_ag_2007_2022.json": {
+   "rows": 4214,
+   "indicator_ids": 11,
+   "suppressed_rows": 0,
+   "source": "https://www.nass.usda.gov/sites/default/files/datasets/qs.census2022 / 2017 / 2012 / 2007 .txt.gz (open QuickStats bulk files)",
+   "script": "scripts/data-pull/rural/sources/nass_census_ag.py"
+  },
+  "geo_indicators_rural_usaspending_rd_county_2010_2025.json": {
+   "rows": 3134,
+   "indicator_ids": 6,
+   "suppressed_rows": 0,
+   "source": "https://api.usaspending.gov/api/v2/search/spending_by_category/county/ (open API, no key)",
+   "script": "scripts/data-pull/rural/sources/usaspending-rd.mjs"
+  },
+  "geo_indicators_rural_ers_atlas_county_2010_2021.json": {
+   "rows": 2307,
+   "indicator_ids": 10,
+   "suppressed_rows": 0,
+   "source": "https://www.ers.usda.gov/media/5776/download-the-data-in-csv.zip (USDA ERS Atlas, 2024 release)",
+   "script": "scripts/data-pull/rural/sources/ers_atlas.py"
+  },
+  "geo_indicators_rural_ccd_locale_county_2010_2024.json": {
+   "rows": 16160,
+   "indicator_ids": 4,
+   "suppressed_rows": 0,
+   "source": "https://educationdata.urban.org/api/v1/schools/ccd/ (NCES CCD via Urban Institute Education Data Portal, open, no key)",
+   "script": "scripts/data-pull/rural/sources/ccd-locale.mjs"
+  },
+  "geo_indicators_rural_fcc_area_table_county_2016_2021.json": {
+   "rows": 15890,
+   "indicator_ids": 21,
+   "suppressed_rows": 0,
+   "source": "https://opendata.fcc.gov/resource/<dataset>.json (FCC Form 477 Area Tables, Socrata, public domain; datasets listed in reports/fcc-area-table-build.json)",
+   "script": "scripts/data-pull/rural/sources/fcc_area_table.mjs"
+  },
+  "geo_indicators_rural_fcc_area_table_pooled_2016_2021.json": {
+   "rows": 2520,
+   "indicator_ids": 21,
+   "suppressed_rows": 0,
+   "source": "same as the county file, summed over the pools of geo_rural_classification.json (county pools)",
+   "script": "scripts/data-pull/rural/sources/fcc_area_table.mjs"
+  }
+ }
+}

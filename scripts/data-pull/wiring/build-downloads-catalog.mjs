@@ -42,7 +42,7 @@ const registry = rd('indicator_registry.json').indicators;
 const before = { files: Object.values(meta.domainFiles).flat().length, indicators: meta.indicators.length, rows: meta.totalRows };
 meta.indicators = meta.indicators.filter((i) => i.pipeline !== 'shard');
 // `levels` is what the shards hold for an id, set again below on every run; a legacy entry must not keep the levels of an earlier run (an id that left the shards would still look servable by place)
-for (const i of meta.indicators) delete i.levels;
+for (const i of meta.indicators) { delete i.levels; delete i.published; }
 // Files that must be downloadable but are not served through shards (institution-level rows have no atlas geography):
 // College Scorecard institutions carry 5 registry ids (net price, debt, earnings, completion) at geography_level 'institution'.
 const EXTRA_DOMAIN_FILES = { education: ['/data/geo_indicators_education_college_scorecard_institutions_2012_2023.json'] };
@@ -135,17 +135,22 @@ console.log(`legacy sources rewritten to reader-facing text: ${cleanedSources}`)
 // ---- 2. shard part
 const byId = new Map(); // id -> {rows, years:Set, levels:Map, domain}
 const shardLevels = {};
+const pubByRace = {}; // id -> level -> race_group -> rows with a numeric, non-suppressed value (public/data/published_by_race.json; read with suppression_summary.json)
 const SH = path.join(DATA, 'geo_shards');
-for (const level of ['state', 'county', 'place', 'zcta', 'tract']) {
+for (const level of ['state', 'county', 'place', 'zcta', 'tract', 'region']) { // region = pooled rural/urban areas (rural_pool:<key>)
+  if (!fs.existsSync(path.join(SH, level))) continue;
   let lvRows = 0;
   for (const f of fs.readdirSync(path.join(SH, level))) {
     const s = JSON.parse(fs.readFileSync(path.join(SH, level, f), 'utf8'));
     const perInd = new Map();
-    for (const [i, , y] of s.rows) { const e = perInd.get(i) ?? { n: 0, years: new Set() }; e.n++; if (y) e.years.add(Number(y)); perInd.set(i, e); lvRows++; }
+    for (const [i, ri, y, v, sup] of s.rows) {
+      const e = perInd.get(i) ?? { n: 0, p: 0, years: new Set() }; e.n++; if (typeof v === 'number' && !sup) { e.p++; const rg = s.race[ri][0] || 'unknown'; const m = ((pubByRace[s.ind[i][0]] ??= {})[level] ??= {}); m[rg] = (m[rg] ?? 0) + 1; }
+      if (y) e.years.add(Number(y)); perInd.set(i, e); lvRows++;
+    }
     for (const [i, e] of perInd) {
       const id = s.ind[i][0];
-      const t = byId.get(id) ?? { rows: 0, years: new Set(), levels: {}, domain: s.ind[i][2], label: s.ind[i][1], unit: s.ind[i][3] };
-      t.rows += e.n; e.years.forEach((y) => t.years.add(y)); t.levels[level] = (t.levels[level] ?? 0) + e.n;
+      const t = byId.get(id) ?? { rows: 0, years: new Set(), levels: {}, published: {}, domain: s.ind[i][2], label: s.ind[i][1], unit: s.ind[i][3] };
+      t.rows += e.n; e.years.forEach((y) => t.years.add(y)); t.levels[level] = (t.levels[level] ?? 0) + e.n; if (e.p) t.published[level] = (t.published[level] ?? 0) + e.p; // published = rows with a numeric, non-suppressed value (Compare picker, page-coverage gate)
       byId.set(id, t);
     }
   }
@@ -179,14 +184,14 @@ for (const [id, t] of byId) {
   const ys = [...t.years].sort((a, b) => a - b);
   const vintage = reg.vintage || (ys.length ? (ys.length === 1 ? String(ys[0]) : `${ys[0]}-${ys[ys.length - 1]}`) : '');
   let existing = meta.indicators.find((i) => i.id === id && i.domain === domain);
-  if (existing) { existing.rowCount += t.rows; existing.levels = t.levels; merged++; }
+  if (existing) { existing.rowCount += t.rows; existing.levels = t.levels; existing.published = t.published; merged++; }
   else {
     existing = {
       id, domain, rowCount: t.rows,
       name: reg.label || t.label || id,
       description: reg.definition || reg.label || t.label || id,
       vintage, source: sourceFor(id, reg), data_year: ys.length ? ys[ys.length - 1] : undefined,
-      unit: reg.unit || t.unit || '', levels: t.levels, pipeline: 'shard',
+      unit: reg.unit || t.unit || '', levels: t.levels, published: t.published, pipeline: 'shard',
     };
     meta.indicators.push(existing);
     added++;
@@ -219,7 +224,9 @@ meta.totalRows = meta.indicators.reduce((s, i) => s + i.rowCount, 0);
 // one domain list for the whole site: the registry's canonical domain wins over the legacy catalog tag (zcta/other/geographic ...)
 meta.totalDomains = new Set(meta.indicators.map((i) => i.canonical_domain ?? (registry[i.id]?.domain || i.domain))).size;
 meta.shardLevels = shardLevels;
-meta.shardGeos = Object.fromEntries(['state', 'county', 'place', 'zcta', 'tract'].map((l) => [l, fs.readdirSync(path.join(SH, l)).length]));
+meta.shardGeos = Object.fromEntries(['state', 'county', 'place', 'zcta', 'tract', 'region'].filter((l) => fs.existsSync(path.join(SH, l))).map((l) => [l, fs.readdirSync(path.join(SH, l)).filter((f) => !(l === 'state' && f !== '31.json')).length])); // state parts (31.<part>.json) are not geographies
+fs.writeFileSync(path.join(DATA, 'published_by_race.json'), JSON.stringify({ note: 'rows with a numeric, non-suppressed value in the served shards, per indicator x level x race_group; suppressed-only rows are counted in suppression_summary.json; a cell in neither was not collected or not published', ids: pubByRace }));
+console.log(`published_by_race.json: ${Object.keys(pubByRace).length} indicators`);
 meta.generatedAt = new Date().toISOString();
 
 console.log(`legacy: files ${before.files} -> ${Object.values(meta.domainFiles).flat().length} (dropped ${droppedFiles.length}); indicators ${before.indicators} -> kept ${meta.indicators.filter((i) => i.pipeline !== 'shard').length - merged} (removed ${removedIds.length}, recounted ${recounted}, kept-unmapped ${keptUnmapped})`);

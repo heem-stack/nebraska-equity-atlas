@@ -1,0 +1,216 @@
+{
+ "seed": 20261224,
+ "staged_rows": 8966,
+ "compared": 8966,
+ "agree": 8966,
+ "no_oracle": 0,
+ "disagreements": [],
+ "by_family": {
+  "dd.idea_b.child_count": {
+   "compared": 2030,
+   "agree": 2030,
+   "no_oracle": 0
+  },
+  "dd.idea_b.category_share": {
+   "compared": 1885,
+   "agree": 1885,
+   "no_oracle": 0
+  },
+  "dd.idea_b.served_rate": {
+   "compared": 120,
+   "agree": 120,
+   "no_oracle": 0
+  },
+  "dd.idea_b.env_school_age": {
+   "compared": 1001,
+   "agree": 1001,
+   "no_oracle": 0
+  },
+  "dd.idea_b.env_early_childhood": {
+   "compared": 872,
+   "agree": 872,
+   "no_oracle": 0
+  },
+  "dd.idea_c.child_count": {
+   "compared": 145,
+   "agree": 145,
+   "no_oracle": 0
+  },
+  "dd.idea_c.served_rate": {
+   "compared": 120,
+   "agree": 120,
+   "no_oracle": 0
+  },
+  "dd.idea_c.setting_share": {
+   "compared": 375,
+   "agree": 375,
+   "no_oracle": 0
+  },
+  "dd.idea_b.exit_share": {
+   "compared": 854,
+   "agree": 854,
+   "no_oracle": 0
+  },
+  "dd.idea_b.exit_leaver_share": {
+   "compared": 274,
+   "agree": 274,
+   "no_oracle": 0
+  },
+  "dd.idea_b.exit_count": {
+   "compared": 122,
+   "agree": 122,
+   "no_oracle": 0
+  },
+  "dd.idea_b.discipline_count": {
+   "compared": 528,
+   "agree": 528,
+   "no_oracle": 0
+  },
+  "dd.idea_b.discipline_rate": {
+   "compared": 528,
+   "agree": 528,
+   "no_oracle": 0
+  },
+  "dd.idea_c.exit_count": {
+   "compared": 112,
+   "agree": 112,
+   "no_oracle": 0
+  }
+ },
+ "agreement_rate_all_compared": 1.0,
+ "sample": {
+  "size": 600,
+  "agree": 600,
+  "rate": 1.0
+ },
+ "non_suppressed_values": {
+  "n": 7936,
+  "agree": 7936,
+  "rate": 1.0
+ },
+ "reconciliation": {
+  "partb_sum_of_7_races_equals_total (2012+, category x band)": {
+   "checked": 350,
+   "failed": 0,
+   "examples": []
+  },
+  "partb_sum_of_13_categories_equals_all_disabilities (2012+, race x band)": {
+   "checked": 200,
+   "failed": 0,
+   "examples": []
+  },
+  "partb_sum_of_environments_equals_band_total (2012+, race x band)": {
+   "checked": 200,
+   "failed": 0,
+   "examples": []
+  },
+  "partb_sum_of_13_categories_equals_all_disabilities (2005-2011, 3-21)": {
+   "checked": 3,
+   "failed": 0,
+   "examples": []
+  },
+  "partc_settings_sum_equals_total (2012+, all race)": {
+   "checked": 13,
+   "failed": 0,
+   "examples": []
+  },
+  "partc_sum_of_7_races_equals_total (2012+)": {
+   "checked": 9,
+   "failed": 0,
+   "examples": []
+  }
+ },
+ "static_cross_check": {
+  "checked": 972,
+  "agree": 972,
+  "disagreements": [],
+  "skipped_suppressed": 0,
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "kinds": {
+   "race_x_category_counts": 588,
+   "race_totals": 48,
+   "race_x_environment_school_age": 336
+  },
+  "part_c_population": {
+   "count_checked": 11,
+   "count_agree": 11,
+   "pop_checked": 11,
+   "pop_equal": 1,
+   "pop_diffs": [
+    {
+     "year": 2015,
+     "osep_population": 77922,
+     "staged_pep_denominator": 78314,
+     "rel_diff": 0.00503
+    },
+    {
+     "year": 2016,
+     "osep_population": 78546,
+     "staged_pep_denominator": 79423,
+     "rel_diff": 0.01117
+    },
+    {
+     "year": 2017,
+     "osep_population": 80192,
+     "staged_pep_denominator": 80032,
+     "rel_diff": -0.002
+    },
+    {
+     "year": 2018,
+     "osep_population": 79828,
+     "staged_pep_denominator": 79704,
+     "rel_diff": -0.00155
+    },
+    {
+     "year": 2019,
+     "osep_population": 78751,
+     "staged_pep_denominator": 78354,
+     "rel_diff": -0.00504
+    },
+    {
+     "year": 2020,
+     "osep_population": 76974,
+     "staged_pep_denominator": 77112,
+     "rel_diff": 0.00179
+    },
+    {
+     "year": 2021,
+     "osep_population": 75742,
+     "staged_pep_denominator": 76198,
+     "rel_diff": 0.00602
+    },
+    {
+     "year": 2022,
+     "osep_population": 73542,
+     "staged_pep_denominator": 74513,
+     "rel_diff": 0.0132
+    },
+    {
+     "year": 2023,
+     "osep_population": 73212,
+     "staged_pep_denominator": 73730,
+     "rel_diff": 0.00708
+    },
+    {
+     "year": 2024,
+     "osep_population": 73004,
+     "staged_pep_denominator": 73716,
+     "rel_diff": 0.00975
+    }
+   ]
+  },
+  "agreement_rate": 1.0
+ }
+}

@@ -1,0 +1,336 @@
+{
+ "domain": "health_vital_deaths_chr",
+ "file": {
+  "geo_indicators_health_vital_deaths_chr_trend_county_1997_2022.json": {
+   "rows": 3666,
+   "suppressed_rows": 991,
+   "ids": [
+    "nea_vital_chr_alcohol_impaired_driving_deaths_pct",
+    "nea_vital_chr_premature_death_trend"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "chr_analytic",
+   "id": "analytic_data2025_v3.csv",
+   "period": "2025 release"
+  },
+  {
+   "kind": "chr_trends",
+   "id": "chr_trends_csv_2025.csv",
+   "period": "1997-2022"
+  }
+ ],
+ "pulled_at": "2026-12-24T04:54:09Z",
+ "notes": {
+  "cells_by_measure_race": {
+   "Premature Death": {
+    "all": {
+     "written": 94
+    },
+    "aian": {
+     "written": 94
+    },
+    "asian": {
+     "written": 94
+    },
+    "black": {
+     "written": 91,
+     "already_served": 3
+    },
+    "hispanic": {
+     "written": 94
+    },
+    "white": {
+     "written": 91,
+     "already_served": 3
+    },
+    "nhpi": {
+     "written": 94
+    }
+   },
+   "Premature Age-Adjusted Mortality": {
+    "all": {
+     "written": 80,
+     "not_published": 14
+    },
+    "aian": {
+     "written": 6,
+     "not_published": 88
+    },
+    "asian": {
+     "written": 4,
+     "not_published": 90
+    },
+    "black": {
+     "written": 1,
+     "not_published": 90,
+     "already_served": 3
+    },
+    "hispanic": {
+     "written": 14,
+     "not_published": 80
+    },
+    "white": {
+     "written": 77,
+     "not_published": 14,
+     "already_served": 3
+    },
+    "nhpi": {
+     "written": 1,
+     "not_published": 93
+    }
+   },
+   "Life Expectancy": {
+    "all": {
+     "written": 79,
+     "not_published": 15
+    },
+    "aian": {
+     "written": 4,
+     "not_published": 90
+    },
+    "asian": {
+     "written": 4,
+     "not_published": 90
+    },
+    "black": {
+     "written": 1,
+     "not_published": 89,
+     "already_served": 4
+    },
+    "hispanic": {
+     "written": 13,
+     "not_published": 81
+    },
+    "white": {
+     "written": 74,
+     "not_published": 16,
+     "already_served": 4
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   },
+   "Child Mortality": {
+    "all": {
+     "written": 24,
+     "not_published": 70
+    },
+    "aian": {
+     "written": 1,
+     "not_published": 93
+    },
+    "asian": {
+     "written": 1,
+     "not_published": 93
+    },
+    "black": {
+     "written": 1,
+     "not_published": 91,
+     "already_served": 2
+    },
+    "hispanic": {
+     "written": 4,
+     "not_published": 90
+    },
+    "white": {
+     "written": 13,
+     "not_published": 79,
+     "already_served": 2
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   },
+   "Injury Deaths": {
+    "all": {
+     "written": 74,
+     "not_published": 20
+    },
+    "aian": {
+     "written": 5,
+     "not_published": 89
+    },
+    "asian": {
+     "written": 3,
+     "not_published": 91
+    },
+    "black": {
+     "written": 1,
+     "not_published": 90,
+     "already_served": 3
+    },
+    "hispanic": {
+     "written": 10,
+     "not_published": 84
+    },
+    "white": {
+     "written": 69,
+     "not_published": 22,
+     "already_served": 3
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   },
+   "Drug Overdose Deaths": {
+    "all": {
+     "written": 8,
+     "not_published": 86
+    },
+    "aian": {
+     "not_published": 94
+    },
+    "asian": {
+     "not_published": 94
+    },
+    "black": {
+     "written": 1,
+     "not_published": 91,
+     "already_served": 2
+    },
+    "hispanic": {
+     "written": 2,
+     "not_published": 92
+    },
+    "white": {
+     "written": 4,
+     "not_published": 88,
+     "already_served": 2
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   },
+   "Firearm Fatalities": {
+    "all": {
+     "written": 22,
+     "not_published": 72
+    },
+    "aian": {
+     "written": 1,
+     "not_published": 93
+    },
+    "asian": {
+     "not_published": 94
+    },
+    "black": {
+     "written": 1,
+     "not_published": 91,
+     "already_served": 2
+    },
+    "hispanic": {
+     "written": 2,
+     "not_published": 92
+    },
+    "white": {
+     "written": 19,
+     "not_published": 73,
+     "already_served": 2
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   },
+   "Homicides": {
+    "all": {
+     "written": 4,
+     "not_published": 90
+    },
+    "aian": {
+     "written": 1,
+     "not_published": 93
+    },
+    "asian": {
+     "not_published": 94
+    },
+    "black": {
+     "written": 1,
+     "not_published": 91,
+     "already_served": 2
+    },
+    "hispanic": {
+     "written": 2,
+     "not_published": 92
+    },
+    "white": {
+     "written": 2,
+     "not_published": 90,
+     "already_served": 2
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   },
+   "Suicides": {
+    "all": {
+     "written": 26,
+     "not_published": 68
+    },
+    "aian": {
+     "written": 1,
+     "not_published": 93
+    },
+    "asian": {
+     "written": 1,
+     "not_published": 93
+    },
+    "black": {
+     "written": 1,
+     "not_published": 92,
+     "already_served": 1
+    },
+    "hispanic": {
+     "written": 4,
+     "not_published": 90
+    },
+    "white": {
+     "written": 22,
+     "not_published": 71,
+     "already_served": 1
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   },
+   "Motor Vehicle Crash Deaths": {
+    "all": {
+     "written": 41,
+     "not_published": 53
+    },
+    "aian": {
+     "written": 2,
+     "not_published": 92
+    },
+    "asian": {
+     "written": 1,
+     "not_published": 93
+    },
+    "black": {
+     "written": 1,
+     "not_published": 91,
+     "already_served": 2
+    },
+    "hispanic": {
+     "written": 8,
+     "not_published": 86
+    },
+    "white": {
+     "written": 30,
+     "not_published": 62,
+     "already_served": 2
+    },
+    "nhpi": {
+     "not_published": 94
+    }
+   }
+  },
+  "totals": {
+   "written": 1424,
+   "not_published": 5108,
+   "already_served": 48
+  }
+ }
+}

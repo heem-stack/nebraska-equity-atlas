@@ -1,0 +1,125 @@
+{
+ "econdev_cbp_annual_payroll_by_sector": {
+  "label": "Annual payroll, employer establishments by industry sector",
+  "indicator": "Annual payroll, employer establishments by industry sector",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "County Business Patterns annual payroll, employer establishments by NAICS 2-digit economic sector (the measure field names the sector; sector definitions follow the NAICS edition of the data year: 2007 for 2010-2011, 2012 for 2012-2016, 2017 for 2017-2023). NOMINAL dollars of the data year.",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_by_industry",
+  "kind": "amount",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 18652,
+  "suppressed_rows": 4022,
+  "reliability_note": "Census noise infusion; sector cells flagged D or S are withheld (null + reason); employment size range in value_band.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 14630,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_cbp_employment_by_sector": {
+  "label": "Employer-establishment employment by industry sector",
+  "indicator": "Employer-establishment employment by industry sector",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "County Business Patterns employer-establishment employment by NAICS 2-digit economic sector (the measure field names the sector; sector definitions follow the NAICS edition of the data year: 2007 for 2010-2011, 2012 for 2012-2016, 2017 for 2017-2023).",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_industry",
+  "kind": "count",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 18652,
+  "suppressed_rows": 4965,
+  "reliability_note": "Census noise infusion; sector cells flagged D or S are withheld (null + reason); employment size range in value_band.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 13687,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_cbp_establishments_by_sector": {
+  "label": "Employer establishments by industry sector",
+  "indicator": "Employer establishments by industry sector",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "County Business Patterns employer establishments by NAICS 2-digit economic sector (the measure field names the sector; sector definitions follow the NAICS edition of the data year: 2007 for 2010-2011, 2012 for 2012-2016, 2017 for 2017-2023).",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_industry",
+  "kind": "count",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 18652,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion; sector cells flagged D or S are withheld (null + reason); employment size range in value_band.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 18652,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ }
+}

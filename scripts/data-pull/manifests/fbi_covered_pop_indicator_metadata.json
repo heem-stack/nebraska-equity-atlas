@@ -1,0 +1,422 @@
+{
+ "nea_cj_fbi_arrest_rate_per100k_covered_pop": {
+  "indicator": "Arrests per 100,000 residents of the covered population (all offenses), covered-population basis",
+  "label": "Arrests per 100,000 residents of the covered population (all offenses), covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests per 100,000 residents of the covered population (all offenses), covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_homicide_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Homicide (murder + negligent manslaughter) per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_rape_legacy_definition_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Rape (legacy definition) per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Rape (legacy definition) per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Rape (legacy definition) per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_robbery_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Robbery per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Robbery per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Robbery per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_aggravated_assault_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Aggravated assault per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Aggravated assault per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Aggravated assault per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_simple_assault_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Simple assault per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Simple assault per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Simple assault per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_burglary_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Burglary per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Burglary per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Burglary per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_larceny_theft_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Larceny-theft per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Larceny-theft per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Larceny-theft per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Motor vehicle theft per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Motor vehicle theft per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Motor vehicle theft per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_arson_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Arson per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Arson per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Arson per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_stolen_property_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Stolen property per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Stolen property per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Stolen property per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_vandalism_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Vandalism per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Vandalism per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Vandalism per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_weapons_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Weapon law violations per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Weapon law violations per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Weapon law violations per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Drug possession - marijuana per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Drug possession - marijuana per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - marijuana per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_possession_other_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Drug possession - other per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Drug possession - other per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug possession - other per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Drug sale/manufacturing per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Drug sale/manufacturing per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Drug sale/manufacturing per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_drug_all_rate_per100k_covered_pop": {
+  "indicator": "Arrests for All drug arrests per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for All drug arrests per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for All drug arrests per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_dui_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Driving under the influence per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Driving under the influence per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Driving under the influence per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_liquor_law_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Liquor law violations per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Liquor law violations per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Liquor law violations per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Disorderly conduct per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Disorderly conduct per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Disorderly conduct per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_vagrancy_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Vagrancy per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Vagrancy per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Vagrancy per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_family_offenses_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Offenses against family and children per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Offenses against family and children per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Offenses against family and children per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_fraud_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Fraud per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Fraud per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Fraud per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_all_other_rate_per100k_covered_pop": {
+  "indicator": "Arrests for All other offenses per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for All other offenses per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for All other offenses per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_forgery_counterfeiting_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Forgery and counterfeiting per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Forgery and counterfeiting per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Forgery and counterfeiting per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_embezzlement_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Embezzlement per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Embezzlement per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Embezzlement per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_sex_offenses_nonforcible_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Sex offenses (non-forcible) per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Sex offenses (non-forcible) per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Sex offenses (non-forcible) per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ },
+ "nea_cj_fbi_arrests_human_trafficking_rate_per100k_covered_pop": {
+  "indicator": "Arrests for Human trafficking per 100,000 residents of the covered population, covered-population basis",
+  "label": "Arrests for Human trafficking per 100,000 residents of the covered population, covered-population basis",
+  "domain": "justice",
+  "unit": "per_100k",
+  "scale": "rate per 100,000",
+  "decimals": 1,
+  "direction": "lower_is_better",
+  "definition": "Arrests for Human trafficking per 100,000 residents of the covered population, covered-population basis. Arrests reported by the contributing agencies divided by the population those agencies cover (Census PEP state total x the FBI mean monthly \"Percent of Population Coverage\"), all races combined, Nebraska, FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage). The race-specific served rates keep the full-state population as denominator because the FBI publishes no population coverage by race, so do not compare this all-race rate with race-specific rates. Years 2021-2023 are suppressed because Omaha PD was not reporting.",
+  "source": "FBI Crime Data Explorer (cde.ucr.cjis.gov/LATEST/arrest/state/NE/all?type=counts: Percent of Population Coverage) + Census PEP total population",
+  "race_basis": "All races combined (FBI arrest race is not used). Numerator = the same race-attributed arrest count as the served rate for that year; only the denominator changes.",
+  "files": [
+   "geo_indicators_criminal_justice_fbi_cde_covered_pop_state_2010_2024.json"
+  ]
+ }
+}

@@ -1,0 +1,1017 @@
+{
+ "econdev_bds_employment": {
+  "label": "Employment (BDS)",
+  "indicator": "Employment (BDS)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS paid employment in March of the year.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_employment_by_firm_age": {
+  "label": "Employment (BDS) by firm age",
+  "indicator": "Employment (BDS) by firm age",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS paid employment in March of the year. Broken out by firm age (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 196,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 196,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_employment_by_firm_size": {
+  "label": "Employment (BDS) by firm employment size",
+  "indicator": "Employment (BDS) by firm employment size",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS paid employment in March of the year. Broken out by firm employment size (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 182,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 182,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_employment_by_sector": {
+  "label": "Employment (BDS) by industry sector",
+  "indicator": "Employment (BDS) by industry sector",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS paid employment in March of the year. Broken out by industry sector (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 266,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 266,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_establishment_entry": {
+  "label": "Establishments opened in the year",
+  "indicator": "Establishments opened in the year",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: Establishments with paid employees that did not exist the prior March and exist this March.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 142,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1174,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_establishment_entry_rate": {
+  "label": "Establishment entry rate",
+  "indicator": "Establishment entry rate",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Establishments opened divided by the average number of establishments in the prior and current year, percent.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "rate",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 142,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1174,
+   "with_moe": 0,
+   "with_counts": 1166,
+   "moe_level": null
+  },
+  "precision_basis": "counts",
+  "precision_note": "No margin of error is published; the counts behind the rate or share (numerator and denominator) are carried so a proportion interval can be computed."
+ },
+ "econdev_bds_establishment_exit": {
+  "label": "Establishments closed in the year",
+  "indicator": "Establishments closed in the year",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: Establishments that existed the prior March and have no paid employees this March.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 129,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1187,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_establishment_exit_rate": {
+  "label": "Establishment exit rate",
+  "indicator": "Establishment exit rate",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: Establishments closed divided by the average number of establishments in the prior and current year, percent.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "rate",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 129,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1187,
+   "with_moe": 0,
+   "with_counts": 1177,
+   "moe_level": null
+  },
+  "precision_basis": "counts",
+  "precision_note": "No margin of error is published; the counts behind the rate or share (numerator and denominator) are carried so a proportion interval can be computed."
+ },
+ "econdev_bds_establishments": {
+  "label": "Establishments (BDS)",
+  "indicator": "Establishments (BDS)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS number of establishments with paid employees in March of the year.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_establishments_by_sector": {
+  "label": "Establishments (BDS) by industry sector",
+  "indicator": "Establishments (BDS) by industry sector",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS number of establishments with paid employees in March of the year. Broken out by industry sector (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 266,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 266,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_firm_exits": {
+  "label": "Firms that exited in the year",
+  "indicator": "Firms that exited in the year",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: Firms (all establishments closed) that existed the prior March and have no paid employees this March.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 157,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1159,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_firms": {
+  "label": "Firms (BDS)",
+  "indicator": "Firms (BDS)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS number of firms with paid employees in March of the year.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_firms_by_firm_age": {
+  "label": "Firms (BDS) by firm age",
+  "indicator": "Firms (BDS) by firm age",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS number of firms with paid employees in March of the year. Broken out by firm age (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 196,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 196,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_firms_by_firm_size": {
+  "label": "Firms (BDS) by firm employment size",
+  "indicator": "Firms (BDS) by firm employment size",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS number of firms with paid employees in March of the year. Broken out by firm employment size (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 182,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 182,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_firms_by_sector": {
+  "label": "Firms (BDS) by industry sector",
+  "indicator": "Firms (BDS) by industry sector",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: BDS number of firms with paid employees in March of the year. Broken out by industry sector (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 266,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 266,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_job_creation": {
+  "label": "Jobs created in the year",
+  "indicator": "Jobs created in the year",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Jobs added from March of the prior year to March of the year by opening and expanding establishments.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_job_creation_rate": {
+  "label": "Job creation rate",
+  "indicator": "Job creation rate",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Jobs created divided by the average of employment in the prior and current year (BDS DHS denominator), percent.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "rate",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 1243,
+   "moe_level": null
+  },
+  "precision_basis": "counts",
+  "precision_note": "No margin of error is published; the counts behind the rate or share (numerator and denominator) are carried so a proportion interval can be computed."
+ },
+ "econdev_bds_job_destruction": {
+  "label": "Jobs lost in the year",
+  "indicator": "Jobs lost in the year",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "lower_better",
+  "definition": "Business Dynamics Statistics: Jobs lost from March of the prior year to March of the year by closing and contracting establishments.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_job_destruction_rate": {
+  "label": "Job destruction rate",
+  "indicator": "Job destruction rate",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "lower_better",
+  "definition": "Business Dynamics Statistics: Jobs lost divided by the average of employment in the prior and current year, percent.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "rate",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 1242,
+   "moe_level": null
+  },
+  "precision_basis": "counts",
+  "precision_note": "No margin of error is published; the counts behind the rate or share (numerator and denominator) are carried so a proportion interval can be computed."
+ },
+ "econdev_bds_net_job_creation": {
+  "label": "Net jobs created in the year",
+  "indicator": "Net jobs created in the year",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Jobs created minus jobs lost over the 12 months ending March of the year (can be negative).",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_net_job_creation_by_firm_age": {
+  "label": "Net jobs created in the year by firm age",
+  "indicator": "Net jobs created in the year by firm age",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Jobs created minus jobs lost over the 12 months ending March of the year (can be negative). Broken out by firm age (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 196,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 196,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_net_job_creation_by_firm_size": {
+  "label": "Net jobs created in the year by firm employment size",
+  "indicator": "Net jobs created in the year by firm employment size",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Jobs created minus jobs lost over the 12 months ending March of the year (can be negative). Broken out by firm employment size (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 182,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 182,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_net_job_creation_by_sector": {
+  "label": "Net jobs created in the year by industry sector",
+  "indicator": "Net jobs created in the year by industry sector",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Jobs created minus jobs lost over the 12 months ending March of the year (can be negative). Broken out by industry sector (the measure field names the class). State only.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "count",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 266,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 266,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_bds_net_job_creation_rate": {
+  "label": "Net job creation rate",
+  "indicator": "Net job creation rate",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "higher_better",
+  "definition": "Business Dynamics Statistics: Net jobs created divided by the average of employment in the prior and current year, percent (can be negative).",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "rate",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 1261,
+   "moe_level": null
+  },
+  "precision_basis": "counts",
+  "precision_note": "No margin of error is published; the counts behind the rate or share (numerator and denominator) are carried so a proportion interval can be computed."
+ },
+ "econdev_bds_reallocation_rate": {
+  "label": "Job reallocation rate",
+  "indicator": "Job reallocation rate",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "Business Dynamics Statistics: Sum of the job creation and job destruction rates minus the absolute value of the net rate: churn of jobs across establishments.",
+  "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in BDS.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_dynamics",
+  "kind": "rate",
+  "sub_topic": "Business dynamics",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 1316,
+  "suppressed_rows": 0,
+  "reliability_note": "BDS counts are administrative aggregates (no sampling error); county cells carry noise protection and D cells are withheld (null). Rates carry numerator (published counts) and the published DHS denominator (establishment rates: mean of the published establishment counts of t-1 and t) wherever those reproduce the published rate within 0.06 points; a county cell whose noised counts do not reproduce it carries no counts.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 1316,
+   "with_moe": 0,
+   "with_counts": 1237,
+   "moe_level": null
+  },
+  "precision_basis": "counts",
+  "precision_note": "No margin of error is published; the counts behind the rate or share (numerator and denominator) are carried so a proportion interval can be computed."
+ }
+}

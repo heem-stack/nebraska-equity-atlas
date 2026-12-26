@@ -32,6 +32,7 @@ const REGISTRY = path.join(DATA_DIR, 'indicator_registry.json');
 const registry = fs.existsSync(REGISTRY) ? JSON.parse(fs.readFileSync(REGISTRY, 'utf8')).indicators : {};
 const baseline = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : { violations: {} };
 
+const SANITY_ALLOW = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'sanity-allow.json'), 'utf8')); } catch { return {}; } })();
 const report = analyze({ files: fileArgs.length ? fileArgs : null });
 const wiredIntake = (f) => f.wired || fileArgs.length > 0; // intake files are not wired yet: still judged as if served
 
@@ -103,13 +104,16 @@ for (const g of report.groups) {
       else if (Number.isFinite(U.min) && s.min < U.min - tol && !meta.signed) bad = `min ${fmt(s.min, 4)} < ${U.min} for unit ${meta.unit}`;
       else if (meta.unit === 'percent_0_100' && s.n >= 20 && s.p99 <= 1 && s.median > 0) bad = `values look like 0-1 proportions (p99 ${fmt(s.p99, 4)}) but unit is percent_0_100`;
       else if (meta.unit === 'proportion' && s.n >= 20 && s.median > 1) bad = `values look like 0-100 (median ${fmt(s.median)}) but unit is proportion`;
-      if (bad) add('UNIT_MISMATCH', g.file, g.ind, g.measure, g.nServed, bad);
+      if (bad && !SANITY_ALLOW.unitMismatchIds?.[g.ind]) add('UNIT_MISMATCH', g.file, g.ind, g.measure, g.nServed, bad);
     }
   }
+  // a headcount is an integer: a 'count' id whose values are mostly fractional is a rate, score or average typed as a count (stat-datawriter 2026-12-23: NAEP scale scores, wage-gap index, per-10k offices)
+  if (meta && meta.unit === 'count' && meta.measureType !== 'mean' && !meta.fractionalOk && !meta.hidden && !SANITY_ALLOW.fractionalCountIds?.[g.ind] && s && s.n >= 20 && (g.nonIntShare ?? 0) > 0.1 && !(meta.composition))
+    add('COUNT_NOT_INTEGER', g.file, g.ind, g.measure, g.nServed, `${Math.round((g.nonIntShare ?? 0) * 100)}% of values are fractional (median ${fmt(s.median, 3)}, max ${fmt(s.max, 3)}) but unit is count`);
   if (g.flags?.includes('SCALE_MIX')) {
     const rateLike = meta && ['percent_0_100', 'proportion', 'rate_per_100k'].includes(meta.unit);
     // counts legitimately differ by geography level and race size; only year-over-year jumps matter for them
-    const hits = meta?.composition ? [] : (g.detail.scale ?? []).filter((h) => rateLike);
+    const hits = meta?.composition || SANITY_ALLOW.scaleMixIds?.[g.ind] ? [] : (g.detail.scale ?? []).filter((h) => rateLike); // scaleMixIds: genuine sub-1 percents / zero-inflated small-n shares, each with its source-level reason in sanity-allow.json
     if (hits.length) add('SCALE_MIX', g.file, g.ind, g.measure, hits.length, JSON.stringify(hits[0]));
   }
   if (g.detail?.labelAlt?.length) add('LABEL_CONFLICT', g.file, g.ind, g.measure, g.detail.labelAlt.length, `${g.label} || ${g.detail.labelAlt[0]}`);
@@ -131,6 +135,22 @@ for (const g of report.groups) {
   }
   for (const [ind, m] of byInd) if (m.size > 1) add('UNIT_INCONSISTENT', [...m.values()][0][0].split('@')[1], ind, '', m.size, [...m.entries()].map(([u, a]) => `${u}: ${a.slice(0, 2).join(', ')}`).join(' || '));
 }
+// MEASURE_LABEL_COLLISION: two served measures of one visible id print under one identical reader label (tables, block titles and the
+// Grant Builder / CNA cannot tell them apart; the Grant Builder drops such indicators). Every measure needs its own registry label.
+{
+  const seen = new Map();
+  for (const g of report.groups) {
+    if (!g.wired || !g.nServed) continue;
+    const e = registry[g.ind]; if (!e || e.hidden || e.supersededBy) continue;
+    const mm = e.measures?.[g.measure]; if (mm?.hidden) continue;
+    if (!(g.stats?.n > 0)) continue; // a measure with no served value (all suppressed) prints nothing, so its label cannot collide
+    const label = mm?.label ?? e.label;
+    const k = `${g.ind}\u0001${label}`;
+    if (!seen.has(k)) seen.set(k, new Set());
+    seen.get(k).add(g.measure);
+  }
+  for (const [k, ms] of seen) if (ms.size > 1) { const [ind, label] = k.split('\u0001'); add('MEASURE_LABEL_COLLISION', '', ind, '', ms.size, `${ms.size} measures share the label '${label}': ${[...ms].slice(0, 3).join(' | ')}`); }
+}
 // cross-file: same (indicator, measure) with contradicting unit-range class across files
 {
   // a group is '0-1 scale' when its values lie in 0-1 and it has some positive median; for an id whose unit IS proportion a zero median (a sparse series, most cells 0) does not make it another scale
@@ -146,7 +166,7 @@ for (const g of report.groups) {
     const meta = metaFor(gs[0].ind, gs[0].measure);
     const c = new Set(gs.map((g) => cls(g, meta?.unit)).filter(Boolean));
     // only flag when the unit says "0-100" (share/rate) yet one file stores fractions, or the reverse
-    if (c.size > 1 && meta && ['percent_0_100', 'proportion'].includes(meta.unit)) {
+    if (c.size > 1 && meta && ['percent_0_100', 'proportion'].includes(meta.unit) && !SANITY_ALLOW.scaleMixIds?.[gs[0].ind]) {
       const odd = gs.filter((g) => cls(g, meta.unit) === (meta.unit === 'percent_0_100' ? 'frac01' : 'other')).map((g) => g.file);
       add('SCALE_MIX', odd[0], gs[0].ind, gs[0].measure, odd.length, `cross-file scale mix; offending: ${odd.join(', ')}`);
     }
@@ -172,17 +192,27 @@ for (const [id, e] of Object.entries(registry)) {
   for (const [m, o] of Object.entries(e.measures ?? {})) if (o.unit && ['count', 'ratio', 'index'].includes(o.unit) && o.comparableAcrossRaces !== false) bad.push(`measure ${m}: ${o.unit} must be comparableAcrossRaces:false`);
   if (bad.length) add('GAP_ELIGIBILITY', '', id, '', bad.length, bad.join('; '));
 }
+// ── SUPERSESSION_CYCLE: an id that names a replacement which is itself superseded by it (or by a chain back to it) hides BOTH ids from every page ──
+for (const [id, e] of Object.entries(registry)) {
+  if (!e.supersededBy) continue;
+  const seen = new Set([id]); let cur = e.supersededBy; let bad = null;
+  for (let i = 0; i < 20 && cur; i++) { if (!registry[cur]) { bad = `replacement '${cur}' is not a registered id`; break; } if (seen.has(cur)) { bad = `supersession cycle: ${[...seen, cur].join(' -> ')}`; break; } seen.add(cur); cur = registry[cur].supersededBy; }
+  if (bad) add('SUPERSESSION_CYCLE', '', id, '', 1, bad);
+}
 // ── reader-facing label + format for EVERY registered id (docs/data-standard.md section 11): one source for results, analyze, compare, trends, downloads, SEO ──
 {
   const byLabel = new Map();
+  // intake mode (--file): the per-id label/format checks judge only the ids the intake files carry; other sessions' still-staged ids are judged when their intake files are validated, not by the full gate (they are hidden from readers until integrated)
+  const inIntake = (e) => !fileArgs.length || (e.files ?? []).some((rf) => fileArgs.some((a) => String(a).replace(/\\/g, '/').endsWith('/' + rf) || a === rf));
   for (const [id, e] of Object.entries(registry)) {
+    if (!inIntake(e) || (e.staged && !fileArgs.length)) { if (e.hidden || e.supersededBy) continue; const k0 = String(e.label).toLowerCase(); if (!byLabel.has(k0)) byLabel.set(k0, []); byLabel.get(k0).push(id); continue; }
     if (looksRawLabel(e.label)) add('LABEL_RAW', '', id, '', 1, `label '${e.label}' looks like an id/table code`);
     else if (looksTitleCase(e.label)) add('LABEL_CASE', '', id, '', 1, `label '${e.label}' is Title Case (use sentence case)`);
     const lu = labelUnitConflict(e.label, e.unit);
     if (lu) add('LABEL_UNIT', '', id, '', 1, `'${e.label}': ${lu}`);
     if (!e.unitLabel || e.unitLabel !== unitLabel(e)) add('UNITLABEL_MISSING', '', id, '', 1, `unitLabel '${e.unitLabel}' should be '${unitLabel(e)}'`);
     const f = FORMAT_BY_UNIT[e.unit];
-    if (f && (!Number.isInteger(e.decimals) || e.decimals < f.min || e.decimals > f.max)) add('FORMAT_DECIMALS', '', id, '', 1, `decimals ${e.decimals} outside ${f.min}-${f.max} for ${e.unit}`);
+    if (f && !(e.unit === 'count' && SANITY_ALLOW.fractionalCountIds?.[id]) && (!Number.isInteger(e.decimals) || e.decimals < f.min || e.decimals > f.max)) add('FORMAT_DECIMALS', '', id, '', 1, `decimals ${e.decimals} outside ${f.min}-${f.max} for ${e.unit}`);
     if (e.hidden || e.supersededBy) continue; // hidden and superseded twins are not shown to readers: only visible ids can make a label ambiguous
     const k = String(e.label).toLowerCase();
     if (!byLabel.has(k)) byLabel.set(k, []);
@@ -220,6 +250,17 @@ if (!fileArgs.length) {
     else if (e.race_basis === 'unverified') { unv++; if (unv <= 400) add('RACE_BASIS_UNVERIFIED', '', id, '', 1, 'source basis not established'); }
   }
   if (!fileArgs.length) {
+    // precision_basis: every VISIBLE id states how its precision is known (moe | se | counts | exact_count | modeled | source_publishes_none); absent = unknown, listed in a report (not an error yet)
+    // LABEL_UNDEFINED: no visible id may carry the words undefined / null / NaN in its label or definition (a generator wrote a missing field as text)
+    { const reLabel = /\b(undefined|null|NaN)\b/; const reDef = /\b(undefined|NaN)\b/; /* a definition may legitimately say 'null' (suppressed cells are null with a reason); only a generator artifact reads undefined / NaN there */ const off = []; for (const [id, e] of Object.entries(registry)) { if (e.hidden || e.supersededBy) continue; if (reLabel.test(String(e.label ?? '')) || reDef.test(String(e.definition ?? ''))) off.push(id); }
+      for (const id of off) add('LABEL_UNDEFINED', '', id, '', 1, `label '${String(registry[id].label).slice(0, 60)}' / definition '${String(registry[id].definition).slice(0, 60)}' contains undefined, null or NaN`);
+      try { fs.writeFileSync(path.join(__dirname, 'reports', 'label-undefined.json'), JSON.stringify({ generatedAt: new Date().toISOString(), offenders: off }, null, 1)); } catch { /* report only */ } }
+    const PB = ['moe', 'se', 'counts', 'exact_count', 'modeled', 'source_publishes_none'];
+    const missing = []; const byDom = {}; const bad = [];
+    for (const [id, e] of Object.entries(registry)) { if (e.hidden || e.supersededBy) continue; if (e.precision_basis === undefined) { missing.push(id); byDom[e.domain ?? '?'] = (byDom[e.domain ?? '?'] ?? 0) + 1; } else if (!PB.includes(e.precision_basis)) bad.push(`${id}=${e.precision_basis}`); }
+    if (missing.length) add('PRECISION_BASIS_MISSING', '', `(${missing.length} visible ids)`, '', missing.length, `by domain: ${Object.entries(byDom).sort((a, b) => b[1] - a[1]).map(([d, n]) => `${d} ${n}`).join(', ')}; full list scripts/data-quality/reports/precision-basis.json`);
+    if (bad.length) add('PRECISION_BASIS_BAD', '', bad[0], '', bad.length, bad.slice(0, 6).join(', '));
+    try { fs.mkdirSync(path.join(__dirname, 'reports'), { recursive: true }); fs.writeFileSync(path.join(__dirname, 'reports', 'precision-basis.json'), JSON.stringify({ generatedAt: new Date().toISOString(), vocabulary: PB, visible: Object.values(registry).filter((e) => !e.hidden && !e.supersededBy).length, missing: missing.length, missingByDomain: byDom, missingIds: missing, bad }, null, 1)); } catch { /* report only */ }
     const OVERCLAIM = [/\b(black|asian|aian|nhpi|multiracial|all (race|racial|single-race) (groups|categories))\b[^.\n<]{0,70}\b(mean|means|are|is|=)\s+(all\s+)?non-?hispanic/i];
     const walk = (d) => { for (const en of fs.readdirSync(d, { withFileTypes: true })) { if (['node_modules', '.next'].includes(en.name) || en.name.startsWith('.')) continue; const p = path.join(d, en.name); if (en.isDirectory()) walk(p); else if (/\.(tsx?|md)$/.test(en.name) && en.name !== 'data-standard.md') { const t = fs.readFileSync(p, 'utf8'); for (const re of OVERCLAIM) { const m = re.exec(t); if (m) add('RACE_BASIS_COPY', path.relative(ROOT, p), '', '', 1, m[0].slice(0, 120)); } } } };
     for (const d of ['app', 'components', 'lib', 'docs']) if (fs.existsSync(path.join(ROOT, d))) walk(path.join(ROOT, d));
@@ -289,6 +330,12 @@ if (!fileArgs.length) {
       if (n > max) { const [id, level] = k.split('|'); add('COVERAGE_COMPLETE', '', id, level, n - max, `${n} open gap cells (allowance ${max}): source publishes them, we do not carry them`); }
     }
   }
+}
+// ── STATISTICAL SANITY (sanity.mjs, fed by analyze.mjs): sentinels, ranges, num/den, vintage, subgroup/partition/additivity, year gaps; outliers go to the review file ──
+if (report.sanity) {
+  for (const v of report.sanity.violations) add(v.cls, v.file, v.ind, v.measure, v.count, v.sample);
+  if (!fileArgs.length) { try { fs.writeFileSync(path.join(__dirname, 'reports', 'sanity-review.json'), JSON.stringify({ generatedBy: 'validate.mjs (sanity.mjs)', note: 'OUTLIER_REVIEW: robust modified-z (|z|>=8) AND outside 3 x IQR fences, cross-sectional per (indicator, measure, level, year, race); a prompt for a human check against the source, never an auto-delete. yearGaps lists interior missing years per annual series.', stats: report.sanity.stats, ...report.sanity.review }, null, 1) + '\n'); } catch { /* reports dir missing */ } }
+  if (report.sanity.review.outlierTotal) add('OUTLIER_REVIEW', '', '', '', report.sanity.review.outlierTotal, 'see scripts/data-quality/reports/sanity-review.json');
 }
 // data evidence: integer-valued, count-sized numbers under a comparable non-dollar unit
 for (const g of report.groups) {

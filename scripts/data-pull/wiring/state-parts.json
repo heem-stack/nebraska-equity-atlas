@@ -1,0 +1,37 @@
+{
+ "v": 1,
+ "parts": [
+  {
+   "key": "health_disability",
+   "domains": [
+    "health"
+   ],
+   "idRegex": "disab|^dd[._]|(^|_)(idea|dhds|vehss|hcbs|nsch)(_|$)"
+  },
+  {
+   "key": "health",
+   "domains": [
+    "health"
+   ]
+  },
+  {
+   "key": "workforce",
+   "domains": [
+    "workforce"
+   ]
+  },
+  {
+   "key": "economy",
+   "domains": [
+    "economics",
+    "housing"
+   ]
+  },
+  {
+   "key": "education",
+   "domains": [
+    "education"
+   ]
+  }
+ ]
+}

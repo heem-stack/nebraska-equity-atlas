@@ -1,0 +1,129 @@
+{
+ "note": "ACS 1-year (acs1) county estimates are published only for counties with 65,000+ residents. Nebraska has 3 such counties every year (Douglas 31055, Lancaster 31109, Sarpy 31153); no pooled rural or urban area can be formed from 1-year data (urban_metro has 11 members, rural_nonmetro 82). The 2020 ACS 1-year standard tables were not released (experimental only).",
+ "years": {
+  "2010": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2011": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2012": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2013": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2014": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2015": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2016": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2017": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2018": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2019": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2020": {
+   "counties": 0,
+   "error": "HTTP 404 https://api.census.gov/data/2020/acs/acs1?get=NAME,"
+  },
+  "2021": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2022": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2023": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2024": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  },
+  "2025": {
+   "counties": 3,
+   "fips": [
+    "31055",
+    "31109",
+    "31153"
+   ]
+  }
+ }
+}

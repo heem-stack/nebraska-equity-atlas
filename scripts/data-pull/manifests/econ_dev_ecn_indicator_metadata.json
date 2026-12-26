@@ -1,0 +1,206 @@
+{
+ "econdev_ecn_annual_payroll_by_sector": {
+  "label": "Annual payroll by industry sector (Economic Census)",
+  "indicator": "Annual payroll by industry sector (Economic Census)",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Economic Census annual payroll by NAICS sector, NOMINAL dollars of the census year (published in $1,000). Economic Census 5-year census of establishments with paid employees (non-employer businesses and some sectors are excluded).",
+  "source": "U.S. Census Bureau, Economic Census of the United States, Core Statistics (ecnbasic)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_by_industry",
+  "kind": "amount",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2012-2022",
+  "first_year": 2012,
+  "last_year": 2022,
+  "years_missing_within_range": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "geographies": [
+   "county",
+   "place",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 4652,
+  "suppressed_rows": 1425,
+  "reliability_note": "Economic Census is a complete census of establishments (no sampling error) with disclosure suppression; cells the Census does not return are not published (never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 3227,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_ecn_employment_by_sector": {
+  "label": "Paid employees by industry sector (Economic Census)",
+  "indicator": "Paid employees by industry sector (Economic Census)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Economic Census paid employees for the pay period including March 12, by NAICS sector. Economic Census 5-year census of establishments with paid employees (non-employer businesses and some sectors are excluded).",
+  "source": "U.S. Census Bureau, Economic Census of the United States, Core Statistics (ecnbasic)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_industry",
+  "kind": "count",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2012-2022",
+  "first_year": 2012,
+  "last_year": 2022,
+  "years_missing_within_range": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "geographies": [
+   "county",
+   "place",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 4652,
+  "suppressed_rows": 1485,
+  "reliability_note": "Economic Census is a complete census of establishments (no sampling error) with disclosure suppression; cells the Census does not return are not published (never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 3167,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_ecn_establishments_by_sector": {
+  "label": "Establishments by industry sector (Economic Census)",
+  "indicator": "Establishments by industry sector (Economic Census)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Economic Census number of establishments by NAICS sector (measure field). Economic Census 5-year census of establishments with paid employees (non-employer businesses and some sectors are excluded).",
+  "source": "U.S. Census Bureau, Economic Census of the United States, Core Statistics (ecnbasic)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_industry",
+  "kind": "count",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2012-2022",
+  "first_year": 2012,
+  "last_year": 2022,
+  "years_missing_within_range": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "geographies": [
+   "county",
+   "place",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 4652,
+  "suppressed_rows": 636,
+  "reliability_note": "Economic Census is a complete census of establishments (no sampling error) with disclosure suppression; cells the Census does not return are not published (never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 4016,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_ecn_sales_by_sector": {
+  "label": "Sales, value of shipments or revenue by industry sector (Economic Census)",
+  "indicator": "Sales, value of shipments or revenue by industry sector (Economic Census)",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Economic Census sales, value of shipments or revenue by NAICS sector, NOMINAL dollars of the census year (published in $1,000). Economic Census 5-year census of establishments with paid employees (non-employer businesses and some sectors are excluded).",
+  "source": "U.S. Census Bureau, Economic Census of the United States, Core Statistics (ecnbasic)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_by_industry",
+  "kind": "amount",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2012-2022",
+  "first_year": 2012,
+  "last_year": 2022,
+  "years_missing_within_range": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "geographies": [
+   "county",
+   "place",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 4652,
+  "suppressed_rows": 1758,
+  "reliability_note": "Economic Census is a complete census of establishments (no sampling error) with disclosure suppression; cells the Census does not return are not published (never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 2894,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ }
+}

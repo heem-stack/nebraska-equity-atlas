@@ -1,0 +1,57 @@
+{
+ "domain": "health_vital_deaths_overdose",
+ "file": {
+  "geo_indicators_health_vital_deaths_overdose_2003_2026.json": {
+   "rows": 2471,
+   "suppressed_rows": 262,
+   "ids": [
+    "nea_vital_nchs_drug_poisoning_death_rate_county",
+    "nea_vital_nchs_drug_poisoning_death_rate_state",
+    "nea_vital_nchs_drug_poisoning_deaths_state",
+    "nea_vital_vsrr_overdose_deaths_all_drugs",
+    "nea_vital_vsrr_overdose_deaths_cocaine",
+    "nea_vital_vsrr_overdose_deaths_county",
+    "nea_vital_vsrr_overdose_deaths_heroin",
+    "nea_vital_vsrr_overdose_deaths_methadone",
+    "nea_vital_vsrr_overdose_deaths_natural_semisynthetic_methadone",
+    "nea_vital_vsrr_overdose_deaths_natural_semisynthetic_opioids",
+    "nea_vital_vsrr_overdose_deaths_opioids",
+    "nea_vital_vsrr_overdose_deaths_prescription_and_synthetic_opioids",
+    "nea_vital_vsrr_overdose_deaths_psychostimulants",
+    "nea_vital_vsrr_overdose_deaths_synthetic_opioids"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "overdose",
+   "id": "xkb8-kh2a",
+   "period": "see notes"
+  },
+  {
+   "kind": "overdose",
+   "id": "gb4e-yj24",
+   "period": "see notes"
+  },
+  {
+   "kind": "overdose",
+   "id": "rpvx-m2md",
+   "period": "see notes"
+  },
+  {
+   "kind": "overdose",
+   "id": "jx6g-fdh6",
+   "period": "see notes"
+  },
+  {
+   "kind": "overdose",
+   "id": "xbxb-epbu",
+   "period": "see notes"
+  }
+ ],
+ "pulled_at": "2026-12-24T04:45:36Z",
+ "notes": {
+  "state_latest_month_with_value": "2026-07",
+  "state_rate_years": "1999-2016"
+ }
+}

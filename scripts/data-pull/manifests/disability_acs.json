@@ -1,0 +1,1268 @@
+{
+ "domain": "disability_acs",
+ "pulled_at": "2026-12-24T10:55:42Z",
+ "source": "api.census.gov /data/<yr>/acs/acs5 (tables B18102-B18107, B18135, B18140, C18108, C18120, C18121, C18130, C18131) and /acs/acs5/pums (race split)",
+ "script": [
+  "scripts/data-pull/disability/acs_pull.py",
+  "scripts/data-pull/disability/pums_pull.py"
+ ],
+ "files": {
+  "geo_indicators_disability_acs_b18101_race_2012.json": {
+   "rows": 27185,
+   "indicator_ids": 4,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2012"
+   ],
+   "suppressed_rows": 18541,
+   "published_rows": 8644
+  },
+  "geo_indicators_disability_acs_b18101_race_2013.json": {
+   "rows": 33063,
+   "indicator_ids": 4,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "tract",
+    "zcta"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2013"
+   ],
+   "suppressed_rows": 18491,
+   "published_rows": 14572
+  },
+  "geo_indicators_disability_acs_b18101_race_2014.json": {
+   "rows": 33155,
+   "indicator_ids": 4,
+   "levels": [
+    "county",
+    "place",
+    "state",
+    "tract",
+    "zcta"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2014"
+   ],
+   "suppressed_rows": 18414,
+   "published_rows": 14741
+  },
+  "geo_indicators_disability_acs_place_2012.json": {
+   "rows": 15239,
+   "indicator_ids": 55,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2012"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 15239
+  },
+  "geo_indicators_disability_acs_place_2013.json": {
+   "rows": 15132,
+   "indicator_ids": 55,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2013"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 15132
+  },
+  "geo_indicators_disability_acs_place_2014.json": {
+   "rows": 15260,
+   "indicator_ids": 55,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2014"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 15260
+  },
+  "geo_indicators_disability_acs_place_2015.json": {
+   "rows": 14577,
+   "indicator_ids": 55,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2015"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 14577
+  },
+  "geo_indicators_disability_acs_place_2016.json": {
+   "rows": 15046,
+   "indicator_ids": 55,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2016"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 15046
+  },
+  "geo_indicators_disability_acs_place_2017.json": {
+   "rows": 17711,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2017"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 17711
+  },
+  "geo_indicators_disability_acs_place_2018.json": {
+   "rows": 17853,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2018"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 17853
+  },
+  "geo_indicators_disability_acs_place_2019.json": {
+   "rows": 17844,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 17844
+  },
+  "geo_indicators_disability_acs_place_2020.json": {
+   "rows": 17967,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2020"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 17967
+  },
+  "geo_indicators_disability_acs_place_2021.json": {
+   "rows": 17909,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2021"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 17909
+  },
+  "geo_indicators_disability_acs_place_2022.json": {
+   "rows": 17857,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2022"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 17857
+  },
+  "geo_indicators_disability_acs_place_2023.json": {
+   "rows": 18025,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2023"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 18025
+  },
+  "geo_indicators_disability_acs_place_2024.json": {
+   "rows": 18041,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 18041
+  },
+  "geo_indicators_disability_acs_state_county_2012.json": {
+   "rows": 6674,
+   "indicator_ids": 71,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2012"
+   ],
+   "suppressed_rows": 272,
+   "published_rows": 6402
+  },
+  "geo_indicators_disability_acs_state_county_2013.json": {
+   "rows": 6674,
+   "indicator_ids": 71,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2013"
+   ],
+   "suppressed_rows": 257,
+   "published_rows": 6417
+  },
+  "geo_indicators_disability_acs_state_county_2014.json": {
+   "rows": 6674,
+   "indicator_ids": 71,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2014"
+   ],
+   "suppressed_rows": 259,
+   "published_rows": 6415
+  },
+  "geo_indicators_disability_acs_state_county_2015_2019_p1.json": {
+   "rows": 31242,
+   "indicator_ids": 89,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019"
+   ],
+   "suppressed_rows": 1959,
+   "published_rows": 29283
+  },
+  "geo_indicators_disability_acs_state_county_2015_2019_p2.json": {
+   "rows": 7204,
+   "indicator_ids": 83,
+   "levels": [
+    "county"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 593,
+   "published_rows": 6611
+  },
+  "geo_indicators_disability_acs_state_county_2020_2024_p1.json": {
+   "rows": 31092,
+   "indicator_ids": 89,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "suppressed_rows": 2133,
+   "published_rows": 28959
+  },
+  "geo_indicators_disability_acs_state_county_2020_2024_p2.json": {
+   "rows": 10738,
+   "indicator_ids": 89,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2023",
+    "2024"
+   ],
+   "suppressed_rows": 818,
+   "published_rows": 9920
+  },
+  "geo_indicators_disability_acs_suppressed_place_2019.json": {
+   "rows": 24496,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 24496,
+   "published_rows": 0
+  },
+  "geo_indicators_disability_acs_suppressed_place_2024.json": {
+   "rows": 25248,
+   "indicator_ids": 73,
+   "levels": [
+    "place"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 25248,
+   "published_rows": 0
+  },
+  "geo_indicators_disability_acs_suppressed_tract_2019.json": {
+   "rows": 4195,
+   "indicator_ids": 73,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 4195,
+   "published_rows": 0
+  },
+  "geo_indicators_disability_acs_suppressed_tract_2024.json": {
+   "rows": 4147,
+   "indicator_ids": 73,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 4147,
+   "published_rows": 0
+  },
+  "geo_indicators_disability_acs_suppressed_zcta_2019.json": {
+   "rows": 15813,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 15813,
+   "published_rows": 0
+  },
+  "geo_indicators_disability_acs_suppressed_zcta_2024.json": {
+   "rows": 16089,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 16089,
+   "published_rows": 0
+  },
+  "geo_indicators_disability_acs_tract_2013.json": {
+   "rows": 27199,
+   "indicator_ids": 55,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2013"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27199
+  },
+  "geo_indicators_disability_acs_tract_2014.json": {
+   "rows": 27265,
+   "indicator_ids": 55,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2014"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27265
+  },
+  "geo_indicators_disability_acs_tract_2015.json": {
+   "rows": 26622,
+   "indicator_ids": 55,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2015"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26622
+  },
+  "geo_indicators_disability_acs_tract_2016.json": {
+   "rows": 27261,
+   "indicator_ids": 55,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2016"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27261
+  },
+  "geo_indicators_disability_acs_tract_2017_p1.json": {
+   "rows": 27803,
+   "indicator_ids": 61,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2017"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27803
+  },
+  "geo_indicators_disability_acs_tract_2017_p2.json": {
+   "rows": 6707,
+   "indicator_ids": 16,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2017"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 6707
+  },
+  "geo_indicators_disability_acs_tract_2018_p1.json": {
+   "rows": 27806,
+   "indicator_ids": 61,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2018"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27806
+  },
+  "geo_indicators_disability_acs_tract_2018_p2.json": {
+   "rows": 6805,
+   "indicator_ids": 16,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2018"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 6805
+  },
+  "geo_indicators_disability_acs_tract_2019_p1.json": {
+   "rows": 27794,
+   "indicator_ids": 61,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27794
+  },
+  "geo_indicators_disability_acs_tract_2019_p2.json": {
+   "rows": 6847,
+   "indicator_ids": 16,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 6847
+  },
+  "geo_indicators_disability_acs_tract_2020_p1.json": {
+   "rows": 27772,
+   "indicator_ids": 57,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2020"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27772
+  },
+  "geo_indicators_disability_acs_tract_2020_p2.json": {
+   "rows": 7935,
+   "indicator_ids": 22,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2020"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 7935
+  },
+  "geo_indicators_disability_acs_tract_2021_p1.json": {
+   "rows": 27774,
+   "indicator_ids": 57,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2021"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27774
+  },
+  "geo_indicators_disability_acs_tract_2021_p2.json": {
+   "rows": 8069,
+   "indicator_ids": 22,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2021"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 8069
+  },
+  "geo_indicators_disability_acs_tract_2022_p1.json": {
+   "rows": 27767,
+   "indicator_ids": 57,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2022"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27767
+  },
+  "geo_indicators_disability_acs_tract_2022_p2.json": {
+   "rows": 8335,
+   "indicator_ids": 22,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2022"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 8335
+  },
+  "geo_indicators_disability_acs_tract_2023_p1.json": {
+   "rows": 27767,
+   "indicator_ids": 57,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2023"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27767
+  },
+  "geo_indicators_disability_acs_tract_2023_p2.json": {
+   "rows": 8278,
+   "indicator_ids": 22,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2023"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 8278
+  },
+  "geo_indicators_disability_acs_tract_2024_p1.json": {
+   "rows": 27764,
+   "indicator_ids": 57,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 27764
+  },
+  "geo_indicators_disability_acs_tract_2024_p2.json": {
+   "rows": 8458,
+   "indicator_ids": 22,
+   "levels": [
+    "tract"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 8458
+  },
+  "geo_indicators_disability_acs_zcta_2012.json": {
+   "rows": 22066,
+   "indicator_ids": 55,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2012"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 22066
+  },
+  "geo_indicators_disability_acs_zcta_2013.json": {
+   "rows": 22010,
+   "indicator_ids": 55,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2013"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 22010
+  },
+  "geo_indicators_disability_acs_zcta_2014.json": {
+   "rows": 22154,
+   "indicator_ids": 55,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2014"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 22154
+  },
+  "geo_indicators_disability_acs_zcta_2015.json": {
+   "rows": 21539,
+   "indicator_ids": 55,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2015"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 21539
+  },
+  "geo_indicators_disability_acs_zcta_2016.json": {
+   "rows": 21939,
+   "indicator_ids": 55,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2016"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 21939
+  },
+  "geo_indicators_disability_acs_zcta_2017.json": {
+   "rows": 26596,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2017"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26596
+  },
+  "geo_indicators_disability_acs_zcta_2018.json": {
+   "rows": 26579,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2018"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26579
+  },
+  "geo_indicators_disability_acs_zcta_2019.json": {
+   "rows": 26600,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2019"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26600
+  },
+  "geo_indicators_disability_acs_zcta_2020.json": {
+   "rows": 26631,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2020"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26631
+  },
+  "geo_indicators_disability_acs_zcta_2021.json": {
+   "rows": 26595,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2021"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26595
+  },
+  "geo_indicators_disability_acs_zcta_2022.json": {
+   "rows": 26613,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2022"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26613
+  },
+  "geo_indicators_disability_acs_zcta_2023.json": {
+   "rows": 26619,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2023"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26619
+  },
+  "geo_indicators_disability_acs_zcta_2024.json": {
+   "rows": 26689,
+   "indicator_ids": 73,
+   "levels": [
+    "zcta"
+   ],
+   "races": [
+    "all"
+   ],
+   "years": [
+    "2024"
+   ],
+   "suppressed_rows": 0,
+   "published_rows": 26689
+  },
+  "geo_indicators_disability_pums_state_county_race_2012.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2012"
+   ],
+   "suppressed_rows": 977,
+   "published_rows": 207
+  },
+  "geo_indicators_disability_pums_state_county_race_2013.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2013"
+   ],
+   "suppressed_rows": 976,
+   "published_rows": 208
+  },
+  "geo_indicators_disability_pums_state_county_race_2014.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2014"
+   ],
+   "suppressed_rows": 977,
+   "published_rows": 207
+  },
+  "geo_indicators_disability_pums_state_county_race_2015.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2015"
+   ],
+   "suppressed_rows": 976,
+   "published_rows": 208
+  },
+  "geo_indicators_disability_pums_state_county_race_2016.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2016"
+   ],
+   "suppressed_rows": 974,
+   "published_rows": 210
+  },
+  "geo_indicators_disability_pums_state_county_race_2017.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2017"
+   ],
+   "suppressed_rows": 974,
+   "published_rows": 210
+  },
+  "geo_indicators_disability_pums_state_county_race_2018.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2018"
+   ],
+   "suppressed_rows": 968,
+   "published_rows": 216
+  },
+  "geo_indicators_disability_pums_state_county_race_2019_2024.json": {
+   "rows": 2368,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2019",
+    "2024"
+   ],
+   "suppressed_rows": 1456,
+   "published_rows": 912
+  },
+  "geo_indicators_disability_pums_state_county_race_2020.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2020"
+   ],
+   "suppressed_rows": 952,
+   "published_rows": 232
+  },
+  "geo_indicators_disability_pums_state_county_race_2021.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2021"
+   ],
+   "suppressed_rows": 531,
+   "published_rows": 653
+  },
+  "geo_indicators_disability_pums_state_county_race_2022.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2022"
+   ],
+   "suppressed_rows": 567,
+   "published_rows": 617
+  },
+  "geo_indicators_disability_pums_state_county_race_2023.json": {
+   "rows": 1184,
+   "indicator_ids": 37,
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2023"
+   ],
+   "suppressed_rows": 503,
+   "published_rows": 681
+  }
+ },
+ "note": "Back-filled to the first vintage the Census API serves (2012 = 2008-2012; the API holds no B18 disability tables for 2009-2011). State and county 2012-2024; place and ZCTA 2012-2024; tract 2013-2024 (vintages 2013-2019 on 2010 boundaries, 2020+ on 2020 boundaries; `tract_boundaries`). Suppressed cells at place, ZCTA and tract are staged as rows only for the 2019 and 2024 vintages (`geo_indicators_disability_acs_suppressed_*`); for the other vintages their counts per reason are in scripts/data-pull/.cache/disability/out/acs_backfill_summary.json. geo_indicators_disability_acs_b18101_race_2012..2014.json EXTEND the four existing ids acs5_b18101_disability*_pct (any disability by race, same labels) back to 2012: add them to those registry entries, do not create new ids. B18135 is published from 2017: earlier vintages use different age bands and are not mixed in."
+}

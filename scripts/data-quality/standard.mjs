@@ -138,6 +138,9 @@ export const SEVERITY = {
   MOJIBAKE: 'error',        // garbled text (UTF-8 read as cp1252, U+FFFD, control chars) in a user-facing string
   RACE_BASIS: 'error',      // registry id without a valid race_basis code
   RACE_BASIS_COPY: 'error', // page/doc copy claims all race groups are non-Hispanic (or equivalent overclaim)
+  LABEL_UNDEFINED: 'error', // a visible registry id whose label or definition contains undefined / null / NaN: a generator wrote a missing field as text
+  PRECISION_BASIS_MISSING: 'warn', // a visible id with no registry precision_basis (moe | se | counts | exact_count | modeled | source_publishes_none): reliability unknown until the owner states it
+  PRECISION_BASIS_BAD: 'warn', // precision_basis outside the vocabulary
   RACE_BASIS_UNVERIFIED: 'warn', // race_basis 'unverified': the owner must state the source basis
   RETIRED_REFERENCED: 'error', // code/test/catalog names a data file that is retired (legacy_file_decisions.json / fileDeletedAfter) or missing from public/data
   LABEL_DUP: 'error',        // the same reader label under 2+ ids (ambiguous in lists; usually vintage/duplicate ids)
@@ -156,6 +159,21 @@ export const SEVERITY = {
   SOURCE_MISSING: 'warn',    // registry entry without a real source string (warn while owners backfill; becomes an error at zero)
   PLACE_CLASS: 'error',       // a geo_crosswalk.json place entry without a valid place_class (city | village | CDP | null), or an _cdp/CDP place that is not class CDP
   ZERO_PCT_HIGH_MOE: 'error', // an unsuppressed percent of exactly 0 with MOE > STATS.ZERO_PCT_MAX_MOE_PTS points (fix F97 flags existing files; new files must arrive suppressed)
+  SENTINEL_VALUE: 'error',  // a Census/ACS sentinel (-666666666 ...) or any value <= -1e8 in value/moe/numerator/denominator (sanity.mjs)
+  VALUE_RANGE: 'error',     // value outside the declared unit's plausible range (percent 0-100, proportion 0-1, rate per N 0-N, ...) or a negative/non-finite MOE
+  NUM_EXCEEDS_DEN: 'error', // numerator larger than its denominator on a share/rate row
+  DERIVED_MISMATCH: 'error', // value != scale x numerator / denominator (within one display step / 0.5 percent; a percent STORED AT INTEGER PRECISION may differ by half a unit of its own precision, never more: the acs5_2022.* place cells, stat-census 2026-12-25 'not wrong', Grand Island AIAN 40 vs 59/149 = 39.597; pinned in __tests__/data-sanity.test.ts)
+  VINTAGE_MISMATCH: 'error', // period label ('2006-2010') whose end year is not the row's year
+  SUBGROUP_EXCEEDS_ALL: 'error', // a race-subgroup count larger than the all-race total of the same cell
+  PARTITION_SUM: 'error',   // shares of mutually exclusive race groups do not sum to ~100 (registry compositionOf: population)
+  ADDITIVITY: 'error',      // statewide count differs from the sum of the 93 counties beyond tolerance
+  WEIGHTED_AGGREGATE: 'error', // statewide rate differs from the denominator-weighted aggregate of its counties
+  YEAR_GAP: 'error',        // missing interior year of an annual series that sanity-allow.json does not explain
+  ALL_EQUALS_MEAN_OF_GROUPS: 'error', // the all-race value of a rate/mean is the unweighted mean of the group rows: derived-from-derived, not a source total
+  COUNT_NOT_INTEGER: 'error', // a registry 'count' id whose served values are mostly fractions: it is a rate/score/average mis-typed as a headcount (the unit drives ranking eligibility and display)
+  MEASURE_LABEL_COLLISION: 'error', // 2+ served measures of one visible id print under the same reader label
+  SUPERSESSION_CYCLE: 'error', // supersededBy chain loops or names an unregistered id: both ids vanish from every page
+  OUTLIER_REVIEW: 'warn',   // robust (median/MAD + IQR) outliers: listed in reports/sanity-review.json for review, never auto-deleted
   NULLS: 'warn',
   CONTAMINATION: 'error',
   UNWIRED: 'warn',

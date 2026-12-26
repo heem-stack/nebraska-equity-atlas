@@ -139,6 +139,7 @@ const SCOPE_TO_LEVEL = {
   zcta: 'zcta', ZCTA: 'zcta', zip: 'zcta',
   tract: 'tract', census_tract: 'tract', qct: 'tract',
   school: 'school', district: 'district',
+  region: 'region', // pooled rural/urban areas (rural_pool:<key>)
 };
 export function classifyLevel(v) {
   if (v == null) return undefined;
@@ -171,7 +172,7 @@ let _geoSets = null;
 export function loadGeoSets() {
   if (_geoSets) return _geoSets;
   const { json } = readJson(path.join(DATA_DIR, 'geo_crosswalk.json'));
-  const sets = { county: new Set(), zcta: new Set(), tract: new Set(), place: new Set(), placeNames: new Set() };
+  const sets = { county: new Set(), zcta: new Set(), tract: new Set(), place: new Set(), region: new Set(), placeNames: new Set() };
   for (const r of json) {
     if (sets[r.geography_type]) sets[r.geography_type].add(String(r.geography_id));
     if (r.geography_type === 'place') sets.placeNames.add(String(r.name).replace(/, NE$/, '').toLowerCase());
@@ -209,6 +210,7 @@ export function resolveGeo(raw) {
     if (resolves && !sets.zcta.has(id)) scheme = 'zcta_not_in_crosswalk';
   }
   else if (level === 'tract') resolves = sets.tract.has(id);
+  else if (level === 'region') resolves = sets.region.has(id); // pooled rural/urban areas: 'rural_pool:<key>' ids of geo_crosswalk.json (geography_type 'region')
   else if (level === 'place') {
     if (/^city_/i.test(id)) { scheme = 'city_slug'; resolves = sets.place.has(id); }
     else if (id.includes(':')) {

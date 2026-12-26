@@ -1,0 +1,325 @@
+{
+ "retiredAt": "2026-12-24T17:23:05.751Z",
+ "boysNameBefore": "Boys, NE",
+ "removed": [
+  {
+   "index": 1267,
+   "entry": {
+    "geography_id": "city_archer_cdp",
+    "geography_type": "place",
+    "name": "Archer CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1274,
+   "entry": {
+    "geography_id": "city_aten_cdp",
+    "geography_type": "place",
+    "name": "Aten CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1298,
+   "entry": {
+    "geography_id": "city_belmar_cdp",
+    "geography_type": "place",
+    "name": "Belmar CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1315,
+   "entry": {
+    "geography_id": "city_bow_valley_cdp",
+    "geography_type": "place",
+    "name": "Bow Valley CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1317,
+   "entry": {
+    "geography_id": "city_boys_town",
+    "geography_type": "place",
+    "name": "Boys Town, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": null
+   }
+  },
+  {
+   "index": 1351,
+   "entry": {
+    "geography_id": "city_chalco_cdp",
+    "geography_type": "place",
+    "name": "Chalco CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1357,
+   "entry": {
+    "geography_id": "city_cheney_cdp",
+    "geography_type": "place",
+    "name": "Cheney CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1437,
+   "entry": {
+    "geography_id": "city_fontanelle_cdp",
+    "geography_type": "place",
+    "name": "Fontanelle CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1453,
+   "entry": {
+    "geography_id": "city_glenwood_cdp",
+    "geography_type": "place",
+    "name": "Glenwood CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1473,
+   "entry": {
+    "geography_id": "city_harrisburg_cdp",
+    "geography_type": "place",
+    "name": "Harrisburg CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1493,
+   "entry": {
+    "geography_id": "city_holmesville_cdp",
+    "geography_type": "place",
+    "name": "Holmesville CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1509,
+   "entry": {
+    "geography_id": "city_inavale_cdp",
+    "geography_type": "place",
+    "name": "Inavale CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1522,
+   "entry": {
+    "geography_id": "city_keystone_cdp",
+    "geography_type": "place",
+    "name": "Keystone CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1526,
+   "entry": {
+    "geography_id": "city_king_lake_cdp",
+    "geography_type": "place",
+    "name": "King Lake CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1529,
+   "entry": {
+    "geography_id": "city_lakeview_cdp",
+    "geography_type": "place",
+    "name": "Lakeview CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1564,
+   "entry": {
+    "geography_id": "city_martell_cdp",
+    "geography_type": "place",
+    "name": "Martell CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1566,
+   "entry": {
+    "geography_id": "city_martin_cdp",
+    "geography_type": "place",
+    "name": "Martin CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1581,
+   "entry": {
+    "geography_id": "city_melia_cdp",
+    "geography_type": "place",
+    "name": "Melia CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1621,
+   "entry": {
+    "geography_id": "city_odessa_cdp",
+    "geography_type": "place",
+    "name": "Odessa CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1623,
+   "entry": {
+    "geography_id": "city_offutt_afb_cdp",
+    "geography_type": "place",
+    "name": "Offutt AFB CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1635,
+   "entry": {
+    "geography_id": "city_overland_cdp",
+    "geography_type": "place",
+    "name": "Overland CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1712,
+   "entry": {
+    "geography_id": "city_st._libory_cdp",
+    "geography_type": "place",
+    "name": "St. Libory CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1747,
+   "entry": {
+    "geography_id": "city_tryon_cdp",
+    "geography_type": "place",
+    "name": "Tryon CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1759,
+   "entry": {
+    "geography_id": "city_venice_cdp",
+    "geography_type": "place",
+    "name": "Venice CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1770,
+   "entry": {
+    "geography_id": "city_walton_cdp",
+    "geography_type": "place",
+    "name": "Walton CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1772,
+   "entry": {
+    "geography_id": "city_wann_cdp",
+    "geography_type": "place",
+    "name": "Wann CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1797,
+   "entry": {
+    "geography_id": "city_woodland_hills_cdp",
+    "geography_type": "place",
+    "name": "Woodland Hills CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1799,
+   "entry": {
+    "geography_id": "city_woodland_park_cdp",
+    "geography_type": "place",
+    "name": "Woodland Park CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  },
+  {
+   "index": 1803,
+   "entry": {
+    "geography_id": "city_yankee_hill_cdp",
+    "geography_type": "place",
+    "name": "Yankee Hill CDP, NE",
+    "parent_county": "",
+    "parent_cbsa": "",
+    "place_class": "CDP"
+   }
+  }
+ ]
+}

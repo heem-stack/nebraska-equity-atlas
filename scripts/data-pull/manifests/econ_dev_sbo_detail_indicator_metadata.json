@@ -1,0 +1,96 @@
+{
+ "econdev_sbo_all_firm_receipts_by_sector": {
+  "label": "Sales/receipts of all firms by owner race and industry sector, 2012",
+  "indicator": "Sales/receipts of all firms by owner race and industry sector, 2012",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Survey of Business Owners 2012 by NAICS 2-digit sector (measure field) and owner race. NOMINAL 2012 dollars (published in $1,000).",
+  "source": "U.S. Census Bureau, Survey of Business Owners (SBO) 2012, Company Summary",
+  "domain": "economics",
+  "race_basis": "owner_race_any_ethnicity",
+  "race_basis_note": "Race and ethnicity of the business OWNER(S), not of workers. A firm is counted in each race group represented among its owners, so groups overlap and must not be summed; Hispanic is any race; White is not limited to non-Hispanic.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_ownership_by_industry",
+  "kind": "amount",
+  "sub_topic": "Business ownership by industry",
+  "pooled": false,
+  "vintage": "2012",
+  "first_year": 2012,
+  "last_year": 2012,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "white"
+  ],
+  "rows": 133,
+  "suppressed_rows": 23,
+  "reliability_note": "Relative standard errors carried; flagged cells null.",
+  "topic_session": "topic-econ-dev",
+  "race_basis_rule": "owner_race_overlapping",
+  "precision_coverage": {
+   "value_rows": 110,
+   "with_moe": 110,
+   "with_counts": 0,
+   "moe_level": 0.9
+  },
+  "precision_basis": "moe",
+  "precision_note": "The source publishes a relative standard error; staged as rse_percent and a 90% margin of error (1.645 x RSE x value). Rows whose cell is withheld carry none."
+ },
+ "econdev_sbo_all_firms_by_sector": {
+  "label": "Firms (with or without paid employees) by owner race and industry sector, 2012",
+  "indicator": "Firms (with or without paid employees) by owner race and industry sector, 2012",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Survey of Business Owners 2012 by NAICS 2-digit sector (measure field) and owner race.",
+  "source": "U.S. Census Bureau, Survey of Business Owners (SBO) 2012, Company Summary",
+  "domain": "economics",
+  "race_basis": "owner_race_any_ethnicity",
+  "race_basis_note": "Race and ethnicity of the business OWNER(S), not of workers. A firm is counted in each race group represented among its owners, so groups overlap and must not be summed; Hispanic is any race; White is not limited to non-Hispanic.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_ownership_by_industry",
+  "kind": "count",
+  "sub_topic": "Business ownership by industry",
+  "pooled": false,
+  "vintage": "2012",
+  "first_year": 2012,
+  "last_year": 2012,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "white"
+  ],
+  "rows": 133,
+  "suppressed_rows": 0,
+  "reliability_note": "Relative standard errors carried; flagged cells null.",
+  "topic_session": "topic-econ-dev",
+  "race_basis_rule": "owner_race_overlapping",
+  "precision_coverage": {
+   "value_rows": 133,
+   "with_moe": 133,
+   "with_counts": 0,
+   "moe_level": 0.9
+  },
+  "precision_basis": "moe",
+  "precision_note": "The source publishes a relative standard error; staged as rse_percent and a 90% margin of error (1.645 x RSE x value). Rows whose cell is withheld carry none."
+ }
+}

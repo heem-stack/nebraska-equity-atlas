@@ -2,7 +2,7 @@
   A. ACS civic by race at TRACT level, vintages 2020-2024     -> geo_indicators_civic_acs5_tract_race_{v}.json        (553 tracts x 46 cells)
   (ACS PLACE vintages 2015-2024 are built by 07c; existing registered files are skipped unless FORCE_REWRITE=1)
   C. Decennial group quarters by race, TRACT 2020             -> geo_indicators_criminal_justice_census_gq_tract_2020.json   (2010 tracts differ from the site's 2020 crosswalk -> not emitted)
-  D. Decennial group quarters by race, PLACE 2010 + 2020      -> geo_indicators_criminal_justice_census_gq_place_2010_2020.json
+  D. Decennial group quarters by race, PLACE 2010 + 2020      -> geo_indicators_criminal_justice_census_gq_place_2010.json + _2020.json (one file per census year, under the 25 MiB per-file limit)
 Run order: 07 -> 07b -> 07c(state/county/zcta) -> 07d.   07c no longer writes place files (this script does)."""
 import sys, re, collections, importlib.util, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -113,7 +113,9 @@ for y in ('2010', '2020'):
         f = gk.split(':')[1]
         if f in f2c: pnm[f2c[f]] = (rec.get('_name') or '').replace(', Nebraska', '')
 rows = gq_grid(dqp, 'place', CITY, lambda g, rec: pnm.get(g) or g.replace('City:', ''), [2010, 2020], idmap=f2c, extra=lambda g, gid0: {'place_fips': c2f[g]})
-uniq_dup(rows, 'gq_place'); write_json('geo_indicators_criminal_justice_census_gq_place_2010_2020.json', rows); summary['gq_place'] = len(rows)
+uniq_dup(rows, 'gq_place')
+for _y in (2010, 2020): write_json(f'geo_indicators_criminal_justice_census_gq_place_{_y}.json', [r for r in rows if r['year'] == _y])   # one file per census year: the 2010+2020 file was 29.9 MB, over the 25 MiB Cloudflare Pages per-file limit
+summary['gq_place'] = len(rows)
 summary['gq_place_ids_not_in_bridge'] = {k: len(v) for k, v in miss.items()}
 mp = MANIFEST_DIR / 'justice.json'; m = json.loads(mp.read_text(encoding='utf8')); reg = m['sources'].get('indicator_registry', {}); reg.update(REG); m['sources']['indicator_registry'] = reg
 m['sources']['phase2_tract_place'] = {'script': '05c_census_acs_civic_tract.py, 04_census_decennial_gq.py tract|place, 07d_build_tract_place_files.py', 'pulled_at': now_iso(), 'summary': summary,

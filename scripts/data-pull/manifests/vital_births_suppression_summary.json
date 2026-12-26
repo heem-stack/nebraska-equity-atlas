@@ -1,0 +1,505 @@
+{
+ "format": "suppression-summary/1",
+ "generated": "2026-12-24T11:53:21Z",
+ "standard": "fix-reports/reliability-standard.md section 4",
+ "rule": "rows with suppressed=true have value null and suppression_reason; they are for downloads only (decided option 3) and must not be sharded; valued rows keep moe/ci/numerator/denominator when the source publishes them",
+ "fields_per_file": [
+  "rows",
+  "valued (shard candidates)",
+  "suppressed (downloads only)",
+  "reasons {reason: count}",
+  "bytes",
+  "bytes_if_suppressed_rows_dropped (estimate: bytes x valued/rows)"
+ ],
+ "files": {
+  "geo_indicators_vital_births_acs1_2010_2025.json": {
+   "rows": 4794,
+   "valued": 4187,
+   "suppressed": 607,
+   "reasons": {
+    "api_no_estimate": 547,
+    "high_moe": 59,
+    "zero_population": 1
+   },
+   "bytes": 2291804,
+   "bytes_if_suppressed_rows_dropped": 2001623
+  },
+  "geo_indicators_vital_births_acs5_place_2010.json": {
+   "rows": 7299,
+   "valued": 7299,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3439828,
+   "bytes_if_suppressed_rows_dropped": 3439828
+  },
+  "geo_indicators_vital_births_acs5_place_2011.json": {
+   "rows": 7325,
+   "valued": 7325,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3452411,
+   "bytes_if_suppressed_rows_dropped": 3452411
+  },
+  "geo_indicators_vital_births_acs5_place_2012.json": {
+   "rows": 7301,
+   "valued": 7301,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3440761,
+   "bytes_if_suppressed_rows_dropped": 3440761
+  },
+  "geo_indicators_vital_births_acs5_place_2013.json": {
+   "rows": 7297,
+   "valued": 7297,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3434551,
+   "bytes_if_suppressed_rows_dropped": 3434551
+  },
+  "geo_indicators_vital_births_acs5_place_2014.json": {
+   "rows": 7306,
+   "valued": 7306,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3439159,
+   "bytes_if_suppressed_rows_dropped": 3439159
+  },
+  "geo_indicators_vital_births_acs5_place_2015.json": {
+   "rows": 7331,
+   "valued": 7331,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3451502,
+   "bytes_if_suppressed_rows_dropped": 3451502
+  },
+  "geo_indicators_vital_births_acs5_place_2016.json": {
+   "rows": 7313,
+   "valued": 7313,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3442954,
+   "bytes_if_suppressed_rows_dropped": 3442954
+  },
+  "geo_indicators_vital_births_acs5_place_2017.json": {
+   "rows": 7390,
+   "valued": 7390,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3479731,
+   "bytes_if_suppressed_rows_dropped": 3479731
+  },
+  "geo_indicators_vital_births_acs5_place_2018.json": {
+   "rows": 7389,
+   "valued": 7389,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3479435,
+   "bytes_if_suppressed_rows_dropped": 3479435
+  },
+  "geo_indicators_vital_births_acs5_place_2019.json": {
+   "rows": 7469,
+   "valued": 7469,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3520022,
+   "bytes_if_suppressed_rows_dropped": 3520022
+  },
+  "geo_indicators_vital_births_acs5_place_2020.json": {
+   "rows": 7572,
+   "valued": 7572,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3568460,
+   "bytes_if_suppressed_rows_dropped": 3568460
+  },
+  "geo_indicators_vital_births_acs5_place_2021.json": {
+   "rows": 7637,
+   "valued": 7637,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3599611,
+   "bytes_if_suppressed_rows_dropped": 3599611
+  },
+  "geo_indicators_vital_births_acs5_place_2022.json": {
+   "rows": 7606,
+   "valued": 7606,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3583989,
+   "bytes_if_suppressed_rows_dropped": 3583989
+  },
+  "geo_indicators_vital_births_acs5_place_2023.json": {
+   "rows": 7577,
+   "valued": 7577,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3570450,
+   "bytes_if_suppressed_rows_dropped": 3570450
+  },
+  "geo_indicators_vital_births_acs5_place_2024.json": {
+   "rows": 7586,
+   "valued": 7586,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 3573713,
+   "bytes_if_suppressed_rows_dropped": 3573713
+  },
+  "geo_indicators_vital_births_acs5_statecounty_2010_2024.json": {
+   "rows": 80088,
+   "valued": 46796,
+   "suppressed": 33292,
+   "reasons": {
+    "low_n": 18434,
+    "zero_population": 12132,
+    "high_moe": 2726
+   },
+   "bytes": 36504529,
+   "bytes_if_suppressed_rows_dropped": 21329861
+  },
+  "geo_indicators_vital_births_acs5_tract_2010.json": {
+   "rows": 14109,
+   "valued": 14109,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7103822,
+   "bytes_if_suppressed_rows_dropped": 7103822
+  },
+  "geo_indicators_vital_births_acs5_tract_2011.json": {
+   "rows": 13949,
+   "valued": 13949,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7024686,
+   "bytes_if_suppressed_rows_dropped": 7024686
+  },
+  "geo_indicators_vital_births_acs5_tract_2012.json": {
+   "rows": 14063,
+   "valued": 14063,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7080515,
+   "bytes_if_suppressed_rows_dropped": 7080515
+  },
+  "geo_indicators_vital_births_acs5_tract_2013.json": {
+   "rows": 14222,
+   "valued": 14222,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7159471,
+   "bytes_if_suppressed_rows_dropped": 7159471
+  },
+  "geo_indicators_vital_births_acs5_tract_2014.json": {
+   "rows": 14183,
+   "valued": 14183,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7140150,
+   "bytes_if_suppressed_rows_dropped": 7140150
+  },
+  "geo_indicators_vital_births_acs5_tract_2015.json": {
+   "rows": 14261,
+   "valued": 14261,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7180972,
+   "bytes_if_suppressed_rows_dropped": 7180972
+  },
+  "geo_indicators_vital_births_acs5_tract_2016.json": {
+   "rows": 14252,
+   "valued": 14252,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7174976,
+   "bytes_if_suppressed_rows_dropped": 7174976
+  },
+  "geo_indicators_vital_births_acs5_tract_2017.json": {
+   "rows": 14309,
+   "valued": 14309,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7206509,
+   "bytes_if_suppressed_rows_dropped": 7206509
+  },
+  "geo_indicators_vital_births_acs5_tract_2018.json": {
+   "rows": 14222,
+   "valued": 14222,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7160943,
+   "bytes_if_suppressed_rows_dropped": 7160943
+  },
+  "geo_indicators_vital_births_acs5_tract_2019.json": {
+   "rows": 14793,
+   "valued": 14793,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7448032,
+   "bytes_if_suppressed_rows_dropped": 7448032
+  },
+  "geo_indicators_vital_births_acs5_tract_2020.json": {
+   "rows": 14928,
+   "valued": 14928,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7516207,
+   "bytes_if_suppressed_rows_dropped": 7516207
+  },
+  "geo_indicators_vital_births_acs5_tract_2021.json": {
+   "rows": 14897,
+   "valued": 14897,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7497401,
+   "bytes_if_suppressed_rows_dropped": 7497401
+  },
+  "geo_indicators_vital_births_acs5_tract_2022.json": {
+   "rows": 14906,
+   "valued": 14906,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7500047,
+   "bytes_if_suppressed_rows_dropped": 7500047
+  },
+  "geo_indicators_vital_births_acs5_tract_2023.json": {
+   "rows": 14868,
+   "valued": 14868,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7478608,
+   "bytes_if_suppressed_rows_dropped": 7478608
+  },
+  "geo_indicators_vital_births_acs5_tract_2024.json": {
+   "rows": 14840,
+   "valued": 14840,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 7462524,
+   "bytes_if_suppressed_rows_dropped": 7462524
+  },
+  "geo_indicators_vital_births_acs5_zcta_2011.json": {
+   "rows": 32536,
+   "valued": 9744,
+   "suppressed": 22792,
+   "reasons": {
+    "low_n": 12288,
+    "zero_population": 9924,
+    "high_moe": 580
+   },
+   "bytes": 13422842,
+   "bytes_if_suppressed_rows_dropped": 4019921
+  },
+  "geo_indicators_vital_births_acs5_zcta_2012.json": {
+   "rows": 32536,
+   "valued": 9772,
+   "suppressed": 22764,
+   "reasons": {
+    "low_n": 12369,
+    "zero_population": 9866,
+    "high_moe": 529
+   },
+   "bytes": 13419118,
+   "bytes_if_suppressed_rows_dropped": 4030354
+  },
+  "geo_indicators_vital_births_acs5_zcta_2013.json": {
+   "rows": 32536,
+   "valued": 9796,
+   "suppressed": 22740,
+   "reasons": {
+    "low_n": 12413,
+    "zero_population": 9825,
+    "high_moe": 502
+   },
+   "bytes": 13415474,
+   "bytes_if_suppressed_rows_dropped": 4039156
+  },
+  "geo_indicators_vital_births_acs5_zcta_2014.json": {
+   "rows": 32536,
+   "valued": 9744,
+   "suppressed": 22792,
+   "reasons": {
+    "low_n": 12750,
+    "zero_population": 9544,
+    "high_moe": 498
+   },
+   "bytes": 13412947,
+   "bytes_if_suppressed_rows_dropped": 4016958
+  },
+  "geo_indicators_vital_births_acs5_zcta_2015.json": {
+   "rows": 32536,
+   "valued": 9719,
+   "suppressed": 22817,
+   "reasons": {
+    "low_n": 13038,
+    "zero_population": 9350,
+    "high_moe": 429
+   },
+   "bytes": 13411120,
+   "bytes_if_suppressed_rows_dropped": 4006106
+  },
+  "geo_indicators_vital_births_acs5_zcta_2016.json": {
+   "rows": 32536,
+   "valued": 9728,
+   "suppressed": 22808,
+   "reasons": {
+    "low_n": 12816,
+    "zero_population": 9509,
+    "high_moe": 483
+   },
+   "bytes": 13413180,
+   "bytes_if_suppressed_rows_dropped": 4010431
+  },
+  "geo_indicators_vital_births_acs5_zcta_2017.json": {
+   "rows": 32536,
+   "valued": 9835,
+   "suppressed": 22701,
+   "reasons": {
+    "low_n": 12605,
+    "zero_population": 9568,
+    "high_moe": 528
+   },
+   "bytes": 13413300,
+   "bytes_if_suppressed_rows_dropped": 4054579
+  },
+  "geo_indicators_vital_births_acs5_zcta_2018.json": {
+   "rows": 32536,
+   "valued": 9874,
+   "suppressed": 22662,
+   "reasons": {
+    "low_n": 12366,
+    "zero_population": 9646,
+    "high_moe": 650
+   },
+   "bytes": 13414558,
+   "bytes_if_suppressed_rows_dropped": 4071039
+  },
+  "geo_indicators_vital_births_acs5_zcta_2019.json": {
+   "rows": 33698,
+   "valued": 10072,
+   "suppressed": 23626,
+   "reasons": {
+    "low_n": 12915,
+    "zero_population": 10101,
+    "high_moe": 610
+   },
+   "bytes": 13886830,
+   "bytes_if_suppressed_rows_dropped": 4150636
+  },
+  "geo_indicators_vital_births_acs5_zcta_2020.json": {
+   "rows": 33698,
+   "valued": 10015,
+   "suppressed": 23683,
+   "reasons": {
+    "low_n": 12779,
+    "zero_population": 10247,
+    "high_moe": 657
+   },
+   "bytes": 13887895,
+   "bytes_if_suppressed_rows_dropped": 4127463
+  },
+  "geo_indicators_vital_births_acs5_zcta_2021.json": {
+   "rows": 33988,
+   "valued": 10094,
+   "suppressed": 23894,
+   "reasons": {
+    "low_n": 12721,
+    "zero_population": 10509,
+    "high_moe": 664
+   },
+   "bytes": 14008854,
+   "bytes_if_suppressed_rows_dropped": 4160449
+  },
+  "geo_indicators_vital_births_acs5_zcta_2022.json": {
+   "rows": 33988,
+   "valued": 10146,
+   "suppressed": 23842,
+   "reasons": {
+    "low_n": 12724,
+    "zero_population": 10366,
+    "high_moe": 752
+   },
+   "bytes": 14007274,
+   "bytes_if_suppressed_rows_dropped": 4181411
+  },
+  "geo_indicators_vital_births_acs5_zcta_2023.json": {
+   "rows": 33988,
+   "valued": 10126,
+   "suppressed": 23862,
+   "reasons": {
+    "low_n": 12930,
+    "zero_population": 10199,
+    "high_moe": 733
+   },
+   "bytes": 14005439,
+   "bytes_if_suppressed_rows_dropped": 4172621
+  },
+  "geo_indicators_vital_births_acs5_zcta_2024.json": {
+   "rows": 33988,
+   "valued": 10220,
+   "suppressed": 23768,
+   "reasons": {
+    "low_n": 12910,
+    "zero_population": 10023,
+    "high_moe": 835
+   },
+   "bytes": 14003806,
+   "bytes_if_suppressed_rows_dropped": 4210865
+  },
+  "geo_indicators_vital_births_chr_county_2010_2025.json": {
+   "rows": 3790,
+   "valued": 3790,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 2069112,
+   "bytes_if_suppressed_rows_dropped": 2069112
+  },
+  "geo_indicators_vital_births_nchs_statecounty.json": {
+   "rows": 4906,
+   "valued": 4829,
+   "suppressed": 77,
+   "reasons": {
+    "source_suppressed: Prevalence suppressed due to small numbers to prote": 63,
+    "source_suppressed (NCHS flag *: relative standard error 30% or more or": 8,
+    "top-coded by source: Prevalence shown as >=90% to protect privacy": 6
+   },
+   "bytes": 2686574,
+   "bytes_if_suppressed_rows_dropped": 2644408
+  },
+  "geo_indicators_vital_births_prams_state_2010_2011.json": {
+   "rows": 70,
+   "valued": 70,
+   "suppressed": 0,
+   "reasons": {},
+   "bytes": 41085,
+   "bytes_if_suppressed_rows_dropped": 41085
+  },
+  "geo_indicators_vital_births_wonder_birthweight_state_2016_2024.json": {
+   "rows": 140,
+   "valued": 22,
+   "suppressed": 118,
+   "reasons": {
+    "distribution has hidden cells (counts 1-9 are suppressed by WONDER)": 100,
+    "fewer than 100 visible births": 18
+   },
+   "bytes": 102042,
+   "bytes_if_suppressed_rows_dropped": 16035
+  },
+  "geo_indicators_vital_births_wonder_gestation_state_2016_2024.json": {
+   "rows": 140,
+   "valued": 15,
+   "suppressed": 125,
+   "reasons": {
+    "distribution has hidden cells (counts 1-9 are suppressed by WONDER)": 107,
+    "fewer than 100 visible births": 18
+   },
+   "bytes": 102980,
+   "bytes_if_suppressed_rows_dropped": 11033
+  }
+ },
+ "totals": {
+  "rows": 885764,
+  "valued": 526794,
+  "suppressed": 358970,
+  "bytes": 396532203,
+  "bytes_if_suppressed_rows_dropped": 246976586
+ }
+}

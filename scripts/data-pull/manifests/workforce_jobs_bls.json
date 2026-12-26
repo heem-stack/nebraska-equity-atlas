@@ -1,0 +1,81 @@
+{
+ "domain": "workforce_jobs_bls",
+ "pulled_at": "2026-12-25T22:27:47Z",
+ "topic": "BLS series for Nebraska: LAUS, QCEW, CES, JOLTS, OEWS",
+ "files": {
+  "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json": {
+   "rows": 1451,
+   "gzip_kb": 16
+  },
+  "geo_indicators_workforce_bls_ces_jolts_state_2010_2026_suppressed.json": {
+   "rows": 13,
+   "gzip_kb": 0
+  },
+  "geo_indicators_workforce_bls_laus_annual_2010_2026.json": {
+   "rows": 6016,
+   "gzip_kb": 46
+  },
+  "geo_indicators_workforce_bls_laus_annual_2010_2026_suppressed.json": {
+   "rows": 376,
+   "gzip_kb": 3
+  },
+  "geo_indicators_workforce_bls_laus_monthly_2010_2026.json": {
+   "rows": 37790,
+   "gzip_kb": 427
+  },
+  "geo_indicators_workforce_bls_laus_monthly_2010_2026_suppressed.json": {
+   "rows": 188,
+   "gzip_kb": 2
+  },
+  "geo_indicators_workforce_bls_oews_state_2010_2025.json": {
+   "rows": 46,
+   "gzip_kb": 1
+  },
+  "geo_indicators_workforce_bls_qcew_2010_2013.json": {
+   "rows": 18082,
+   "gzip_kb": 225
+  },
+  "geo_indicators_workforce_bls_qcew_2010_2013_suppressed.json": {
+   "rows": 7432,
+   "gzip_kb": 69
+  },
+  "geo_indicators_workforce_bls_qcew_2014_2017.json": {
+   "rows": 17849,
+   "gzip_kb": 221
+  },
+  "geo_indicators_workforce_bls_qcew_2014_2017_suppressed.json": {
+   "rows": 7893,
+   "gzip_kb": 75
+  },
+  "geo_indicators_workforce_bls_qcew_2018_2021.json": {
+   "rows": 17652,
+   "gzip_kb": 218
+  },
+  "geo_indicators_workforce_bls_qcew_2018_2021_suppressed.json": {
+   "rows": 7999,
+   "gzip_kb": 75
+  },
+  "geo_indicators_workforce_bls_qcew_2022_2025.json": {
+   "rows": 17853,
+   "gzip_kb": 223
+  },
+  "geo_indicators_workforce_bls_qcew_2022_2025_suppressed.json": {
+   "rows": 7767,
+   "gzip_kb": 70
+  },
+  "geo_indicators_workforce_bls_qcew_size_state_2014_2025.json": {
+   "rows": 216,
+   "gzip_kb": 3
+  }
+ },
+ "total_rows": 148623,
+ "indicator_ids": 26,
+ "sources": [
+  "U.S. Bureau of Labor Statistics, Current Employment Statistics (CES), state series via the public data API (v1 and keyed v2)",
+  "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), public data API (v1 and keyed v2; not seasonally adjusted)",
+  "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), state estimates via the public data API (v1 and keyed v2)",
+  "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), annual averages (open data area slices and annual by-area files)"
+ ],
+ "rerun": "cd scripts/data-pull/workforce_jobs/bls && python fetch_v1.py && python fetch_v2.py && python reconcile_v2.py && python qcew.py && python build_v1.py && python build_metadata.py"
+}

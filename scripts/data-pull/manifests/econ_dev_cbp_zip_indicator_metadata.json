@@ -1,0 +1,205 @@
+{
+ "cbp_annual_payroll": {
+  "label": "Annual payroll, employer establishments",
+  "indicator": "Annual payroll, employer establishments",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "County Business Patterns annual payroll in NOMINAL dollars of the data year (published in $1,000, converted to dollars; not adjusted for inflation).",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_counts",
+  "extends_existing_id": "cbp_annual_payroll",
+  "kind": "amount",
+  "sub_topic": "Business counts and payroll",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "zcta"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 8007,
+  "suppressed_rows": 788,
+  "reliability_note": "Census noise infusion; ZIPs absent from the source have no published establishments (not zero); withheld cells null with reason.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 7219,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "cbp_employment": {
+  "label": "Employer-establishment employment",
+  "indicator": "Employer-establishment employment",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "County Business Patterns paid employees for the pay period including March 12, all industries. A withheld cell has no value; its employment size range (when the source gives one) is in value_band. Values carry Census noise infusion (quality_flag shows the noise band).",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_counts",
+  "extends_existing_id": "cbp_employment",
+  "kind": "count",
+  "sub_topic": "Business counts and payroll",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "zcta"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 8007,
+  "suppressed_rows": 1128,
+  "reliability_note": "Census noise infusion; ZIPs absent from the source have no published establishments (not zero); withheld cells null with reason.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 6879,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "cbp_establishments": {
+  "label": "Employer establishments",
+  "indicator": "Employer establishments",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "County Business Patterns: number of employer establishments (single physical locations with paid employees), all industries. Employer establishments only (businesses with no paid employees are in Nonemployer Statistics).",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail exists in the source (race of business owner is in the ABS and SBO series).",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_counts",
+  "extends_existing_id": "cbp_establishments",
+  "kind": "count",
+  "sub_topic": "Business counts and payroll",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "zcta"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 8007,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion; ZIPs absent from the source have no published establishments (not zero); withheld cells null with reason.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 8007,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_cbp_average_annual_pay": {
+  "label": "Average annual pay per employee, employer establishments",
+  "indicator": "Average annual pay per employee, employer establishments",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "higher_better",
+  "definition": "Annual payroll divided by March employment for employer establishments, NOMINAL dollars of the data year (derived from CBP; Census does not publish it). Numerator = annual payroll in dollars, denominator = paid employees. Not a wage rate: employment is a March count while payroll covers the year.",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_counts",
+  "kind": "amount",
+  "sub_topic": "Business counts and payroll",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "zcta"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 8007,
+  "suppressed_rows": 1131,
+  "reliability_note": "Census noise infusion; ZIPs absent from the source have no published establishments (not zero); withheld cells null with reason.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 6876,
+   "with_moe": 0,
+   "with_counts": 6876,
+   "moe_level": null
+  },
+  "precision_basis": "source_publishes_none",
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'."
+ },
+ "econdev_cbp_first_quarter_payroll": {
+  "label": "First-quarter payroll, employer establishments",
+  "indicator": "First-quarter payroll, employer establishments",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "County Business Patterns first-quarter (January-March) payroll in NOMINAL dollars of the data year (published in $1,000, converted to dollars).",
+  "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_counts",
+  "kind": "amount",
+  "sub_topic": "Business counts and payroll",
+  "pooled": false,
+  "vintage": "2010-2023",
+  "first_year": 2010,
+  "last_year": 2023,
+  "years_missing_within_range": [],
+  "geographies": [
+   "zcta"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 8007,
+  "suppressed_rows": 899,
+  "reliability_note": "Census noise infusion; ZIPs absent from the source have no published establishments (not zero); withheld cells null with reason.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 7108,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ }
+}

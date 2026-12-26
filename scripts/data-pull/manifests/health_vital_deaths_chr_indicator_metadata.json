@@ -1,0 +1,32 @@
+{
+ "nea_vital_chr_alcohol_impaired_driving_deaths_pct": {
+  "label": "Driving deaths with alcohol involvement (% of driving deaths)",
+  "domain": "health",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Percent of motor vehicle driving deaths in the county (single year) that involved alcohol (blood alcohol 0.08 or higher), from the National Highway Traffic Safety Administration Fatality Analysis Reporting System via County Health Rankings. Small counties have few deaths: read with the numerator and denominator.",
+  "source": "County Health Rankings & Roadmaps (University of Wisconsin Population Health Institute); NHTSA Fatality Analysis Reporting System",
+  "vintage": "2008-2022",
+  "subtopic": "motor_vehicle_deaths",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All races combined; FARS carries no race."
+ },
+ "nea_vital_chr_premature_death_trend": {
+  "label": "Premature death: years of potential life lost per 100,000 before age 75, age-adjusted (3-year span)",
+  "domain": "health",
+  "unit": "rate_per_100k",
+  "kind": "rate",
+  "decimals": 0,
+  "direction": "lower_better",
+  "comparableAcrossRaces": true,
+  "definition": "Years of potential life lost before age 75 per 100,000 residents, age-adjusted, for each overlapping 3-year span (the row year is the last year of the span), county and state, all races (County Health Rankings trends file, NCHS mortality and Census population estimates). 95% interval published.",
+  "source": "County Health Rankings & Roadmaps (University of Wisconsin Population Health Institute)",
+  "vintage": "1997-2022",
+  "subtopic": "premature_death",
+  "race_basis": "nonhispanic_all",
+  "race_basis_note": "All-race rows come from the trends file; race rows (Black, White, Hispanic, AIAN, Asian, NHOPI where published, 2017-2023 windows) come from the CHR release files: single race non-Hispanic, Hispanic any race."
+ }
+}

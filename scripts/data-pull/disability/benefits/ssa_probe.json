@@ -1,0 +1,83 @@
+{
+ "probed_at": "2026-12-24T08:38:09Z",
+ "user_agent": "Mozilla/5.0 (compatible; equity-atlas-data-pull/1.0; public-data research)",
+ "results": [
+  {
+   "url": "https://www.ssa.gov/robots.txt",
+   "status": 200,
+   "content_type": "text/plain; charset=UTF-8",
+   "head": "# www.ssa.gov robots.txt # 08/07/18 # 08/06/19 added second sitemap # 09/25/20 added 2019 contingency plan PDF + html # Wayne Whitten # 11/08/22 added search-go"
+  },
+  {
+   "url": "https://www.ssa.gov/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\"> <head> <meta charset=\"utf-8\" /><script type=\"text/javascript\">(window.NREUM||(NREUM={"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta http-equiv=\"Refresh\" content=\"0; URL=/policy/statistics.html?type=Statistic"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/ssi_sc/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" /> <meta name=\"view"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/ssi_sc/2023/ne.html",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html lang=\"en\" class=\"no-js\"> <head> <meta charset=\"UTF-8\" /><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" /><meta name=\"viewpo"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/oasdi_sc/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" /> <meta name=\"view"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/oasdi_sc/2023/ne.html",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html lang=\"en\" class=\"no-js\"> <head> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" /> <meta name=\"view"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/ssi_zip/",
+   "status": 404,
+   "head": "<!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <!-- REQUIRED META INFORMATION --> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=e"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" /> <meta name=\"view"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/supplement/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" /> <meta name=\"view"
+  },
+  {
+   "url": "https://www.ssa.gov/policy/docs/statcomps/ssi_asr/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" /> <meta name=\"view"
+  },
+  {
+   "url": "https://www.ssa.gov/open/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "head": "<!DOCTYPE html> <html class=\"no-js\" lang=\"en\"> <head> <!-- REQUIRED META INFORMATION --> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=e"
+  },
+  {
+   "url": "https://data.ssa.gov/",
+   "status": null,
+   "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+  }
+ ],
+ "all_blocked": false
+}

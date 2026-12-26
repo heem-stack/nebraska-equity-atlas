@@ -1,0 +1,1418 @@
+{
+ "domain": "education",
+ "sub_topic": "education_ccd",
+ "owner": "topic-education (ccd)",
+ "pulled_at": "2026-12-24T11:26:21.859Z",
+ "note": "Staged only; integration (registry, shards, id metadata) is for stat-datawriter. Entity files (district/school lookups, directory facts) are not geography shards and are deliberately not registered.",
+ "extends_existing_ids": {
+  "ccd_enrollment_students": "adds year 2024 (2024-25) in geo_indicators_education_ccd_enrollment_{state,county,place,zcta}_2024.json; same definition; 2010-2023 reproduced 100% (diff_enrollment)",
+  "ccd_enrollment_share": "adds year 2024; unit written as percent_0_100 (registry unit); numerator carried; registry vintage should read 2010-2024",
+  "reproduction_of_2010_2023": {
+   "compared": 160256,
+   "agree": 160256,
+   "agreement_rate": 1,
+   "only_in_staged": 0,
+   "only_in_recompute": 0,
+   "disagreements_sample": []
+  }
+ },
+ "files": {
+  "geo_indicators_education_ccd_enrollment_county_2024.json": {
+   "rows": 1488,
+   "indicator_ids": 2,
+   "suppressed_rows": 40,
+   "size_mb": 0.84,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_enrollment_place_2024.json": {
+   "rows": 4288,
+   "indicator_ids": 2,
+   "suppressed_rows": 208,
+   "size_mb": 2.48,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_enrollment_state_2024.json": {
+   "rows": 16,
+   "indicator_ids": 2,
+   "suppressed_rows": 0,
+   "size_mb": 0.01,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_enrollment_zcta_2024.json": {
+   "rows": 5232,
+   "indicator_ids": 2,
+   "suppressed_rows": 240,
+   "size_mb": 2.72,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_f33_county_2009_2023.json": {
+   "rows": 18135,
+   "indicator_ids": 13,
+   "suppressed_rows": 512,
+   "size_mb": 12.43,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_f33_place_2009_2023_p1.json": {
+   "rows": 34483,
+   "indicator_ids": 13,
+   "suppressed_rows": 504,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_f33_place_2009_2023_p2.json": {
+   "rows": 11186,
+   "indicator_ids": 13,
+   "suppressed_rows": 144,
+   "size_mb": 7.78,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_f33_state_2009_2023.json": {
+   "rows": 195,
+   "indicator_ids": 13,
+   "suppressed_rows": 0,
+   "size_mb": 0.13,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_f33_zcta_2009_2023_p1.json": {
+   "rows": 37678,
+   "indicator_ids": 13,
+   "suppressed_rows": 536,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_f33_zcta_2009_2023_p2.json": {
+   "rows": 9364,
+   "indicator_ids": 13,
+   "suppressed_rows": 112,
+   "size_mb": 5.97,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_grade_county_2010_2024_p1.json": {
+   "rows": 41475,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_county_2010_2024_p2.json": {
+   "rows": 5278,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 3.05,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_place_2010_2024_p1.json": {
+   "rows": 40578,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_place_2010_2024_p2.json": {
+   "rows": 40570,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_place_2010_2024_p3.json": {
+   "rows": 28620,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 16.93,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_state_2010_2024.json": {
+   "rows": 600,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 0.34,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_zcta_2010_2024_p1.json": {
+   "rows": 45067,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_zcta_2010_2024_p2.json": {
+   "rows": 45054,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_zcta_2010_2024_p3.json": {
+   "rows": 45048,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_grade_zcta_2010_2024_p4.json": {
+   "rows": 744,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 0.4,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_lea_county_2010_2024.json": {
+   "rows": 12353,
+   "indicator_ids": 11,
+   "suppressed_rows": 336,
+   "size_mb": 7.9,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_lea_place_2010_2024.json": {
+   "rows": 30468,
+   "indicator_ids": 11,
+   "suppressed_rows": 1061,
+   "size_mb": 19.83,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_lea_state_2010_2024.json": {
+   "rows": 137,
+   "indicator_ids": 11,
+   "suppressed_rows": 0,
+   "size_mb": 0.09,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_lea_zcta_2010_2024.json": {
+   "rows": 32604,
+   "indicator_ids": 11,
+   "suppressed_rows": 1269,
+   "size_mb": 19.29,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_lunch_county_2010_2024.json": {
+   "rows": 5560,
+   "indicator_ids": 6,
+   "suppressed_rows": 136,
+   "size_mb": 3.73,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_lunch_place_2010_2024.json": {
+   "rows": 16443,
+   "indicator_ids": 6,
+   "suppressed_rows": 555,
+   "size_mb": 11.19,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_lunch_state_2010_2024.json": {
+   "rows": 65,
+   "indicator_ids": 6,
+   "suppressed_rows": 3,
+   "size_mb": 0.04,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_lunch_zcta_2010_2024.json": {
+   "rows": 19604,
+   "indicator_ids": 6,
+   "suppressed_rows": 630,
+   "size_mb": 12.19,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_meps_county_2013_2022.json": {
+   "rows": 930,
+   "indicator_ids": 1,
+   "suppressed_rows": 50,
+   "size_mb": 0.58,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_meps_place_2013_2022.json": {
+   "rows": 2785,
+   "indicator_ids": 1,
+   "suppressed_rows": 290,
+   "size_mb": 1.77,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_meps_state_2013_2022.json": {
+   "rows": 10,
+   "indicator_ids": 1,
+   "suppressed_rows": 0,
+   "size_mb": 0.01,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_meps_zcta_2013_2022.json": {
+   "rows": 3322,
+   "indicator_ids": 1,
+   "suppressed_rows": 298,
+   "size_mb": 1.91,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_saipe_state_2010_2025.json": {
+   "rows": 48,
+   "indicator_ids": 3,
+   "suppressed_rows": 0,
+   "size_mb": 0.03,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs"
+  },
+  "geo_indicators_education_ccd_schools_county_2010_2024.json": {
+   "rows": 9003,
+   "indicator_ids": 7,
+   "suppressed_rows": 0,
+   "size_mb": 4.75,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_schools_place_2010_2024.json": {
+   "rows": 27111,
+   "indicator_ids": 7,
+   "suppressed_rows": 0,
+   "size_mb": 14.67,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_schools_state_2010_2024.json": {
+   "rows": 97,
+   "indicator_ids": 7,
+   "suppressed_rows": 0,
+   "size_mb": 0.05,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_schools_zcta_2010_2024.json": {
+   "rows": 32604,
+   "indicator_ids": 7,
+   "suppressed_rows": 0,
+   "size_mb": 15.72,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_county_2010_2024.json": {
+   "rows": 36702,
+   "indicator_ids": 4,
+   "suppressed_rows": 9827,
+   "size_mb": 23.06,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_place_2010_2024_p1.json": {
+   "rows": 39724,
+   "indicator_ids": 3,
+   "suppressed_rows": 8604,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_place_2010_2024_p2.json": {
+   "rows": 38114,
+   "indicator_ids": 4,
+   "suppressed_rows": 9790,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_place_2010_2024_p3.json": {
+   "rows": 15298,
+   "indicator_ids": 1,
+   "suppressed_rows": 8719,
+   "size_mb": 11.69,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_state_2010_2024.json": {
+   "rows": 472,
+   "indicator_ids": 4,
+   "suppressed_rows": 0,
+   "size_mb": 0.29,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_zcta_2010_2024_p1.json": {
+   "rows": 44031,
+   "indicator_ids": 3,
+   "suppressed_rows": 9022,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_zcta_2010_2024_p2.json": {
+   "rows": 43987,
+   "indicator_ids": 3,
+   "suppressed_rows": 8814,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_sex_zcta_2010_2024_p3.json": {
+   "rows": 28995,
+   "indicator_ids": 4,
+   "suppressed_rows": 13797,
+   "size_mb": 20.08,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_teachers_county_2010_2024.json": {
+   "rows": 2790,
+   "indicator_ids": 2,
+   "suppressed_rows": 70,
+   "size_mb": 1.64,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_teachers_place_2010_2024.json": {
+   "rows": 8464,
+   "indicator_ids": 2,
+   "suppressed_rows": 541,
+   "size_mb": 5.07,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_teachers_state_2010_2024.json": {
+   "rows": 30,
+   "indicator_ids": 2,
+   "suppressed_rows": 0,
+   "size_mb": 0.02,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  },
+  "geo_indicators_education_ccd_teachers_zcta_2010_2024.json": {
+   "rows": 10178,
+   "indicator_ids": 2,
+   "suppressed_rows": 590,
+   "size_mb": 5.5,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs"
+  }
+ },
+ "entity_files": {
+  "ccd_enrollment_district_2010_2024_p1.json": {
+   "rows": 37422,
+   "indicator_ids": 2,
+   "suppressed_rows": 627,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_enrollment_district_2010_2024_p1.json"
+  },
+  "ccd_enrollment_district_2010_2024_p2.json": {
+   "rows": 8160,
+   "indicator_ids": 2,
+   "suppressed_rows": 166,
+   "size_mb": 5.24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_enrollment_district_2010_2024_p2.json"
+  },
+  "ccd_enrollment_school_2022_2024.json": {
+   "rows": 36248,
+   "indicator_ids": 2,
+   "suppressed_rows": 2824,
+   "size_mb": 23.82,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_enrollment_school_2022_2024.json"
+  },
+  "ccd_f33_district_2009_2023_p1.json": {
+   "rows": 31639,
+   "indicator_ids": 13,
+   "suppressed_rows": 424,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs",
+   "path": "public/data/education_entities/ccd_f33_district_2009_2023_p1.json"
+  },
+  "ccd_f33_district_2009_2023_p2.json": {
+   "rows": 17648,
+   "indicator_ids": 13,
+   "suppressed_rows": 224,
+   "size_mb": 13.39,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs",
+   "path": "public/data/education_entities/ccd_f33_district_2009_2023_p2.json"
+  },
+  "ccd_grade_district_2010_2024_p1.json": {
+   "rows": 36660,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_grade_district_2010_2024_p1.json"
+  },
+  "ccd_grade_district_2010_2024_p2.json": {
+   "rows": 36644,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_grade_district_2010_2024_p2.json"
+  },
+  "ccd_grade_district_2010_2024_p3.json": {
+   "rows": 8684,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 5.69,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_grade_district_2010_2024_p3.json"
+  },
+  "ccd_grade_school_2022_2024.json": {
+   "rows": 34548,
+   "indicator_ids": 5,
+   "suppressed_rows": 0,
+   "size_mb": 23.13,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_grade_school_2022_2024.json"
+  },
+  "ccd_lea_district_2010_2024_p1.json": {
+   "rows": 33579,
+   "indicator_ids": 11,
+   "suppressed_rows": 1509,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs",
+   "path": "public/data/education_entities/ccd_lea_district_2010_2024_p1.json"
+  },
+  "ccd_lea_district_2010_2024_p2.json": {
+   "rows": 1944,
+   "indicator_ids": 7,
+   "suppressed_rows": 77,
+   "size_mb": 1.36,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs",
+   "path": "public/data/education_entities/ccd_lea_district_2010_2024_p2.json"
+  },
+  "ccd_lunch_district_2010_2024.json": {
+   "rows": 11381,
+   "indicator_ids": 5,
+   "suppressed_rows": 225,
+   "size_mb": 8.2,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_lunch_district_2010_2024.json"
+  },
+  "ccd_lunch_school_2022_2024.json": {
+   "rows": 8389,
+   "indicator_ids": 5,
+   "suppressed_rows": 578,
+   "size_mb": 6.17,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_lunch_school_2022_2024.json"
+  },
+  "ccd_meps_district_2013_2022.json": {
+   "rows": 2490,
+   "indicator_ids": 1,
+   "suppressed_rows": 91,
+   "size_mb": 1.74,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_meps_district_2013_2022.json"
+  },
+  "ccd_meps_school_2022.json": {
+   "rows": 942,
+   "indicator_ids": 1,
+   "suppressed_rows": 157,
+   "size_mb": 0.75,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_meps_school_2022.json"
+  },
+  "ccd_saipe_district_2010_2025.json": {
+   "rows": 11853,
+   "indicator_ids": 3,
+   "suppressed_rows": 115,
+   "size_mb": 9.37,
+   "script": "scripts/data-pull/education/ccd/build_lea.mjs",
+   "path": "public/data/education_entities/ccd_saipe_district_2010_2025.json"
+  },
+  "ccd_schools_district_2010_2024.json": {
+   "rows": 26432,
+   "indicator_ids": 7,
+   "suppressed_rows": 0,
+   "size_mb": 16,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_schools_district_2010_2024.json"
+  },
+  "ccd_sex_district_2010_2024_p1.json": {
+   "rows": 35857,
+   "indicator_ids": 3,
+   "suppressed_rows": 7982,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_sex_district_2010_2024_p1.json"
+  },
+  "ccd_sex_district_2010_2024_p2.json": {
+   "rows": 27774,
+   "indicator_ids": 3,
+   "suppressed_rows": 6160,
+   "size_mb": 18.6,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_sex_district_2010_2024_p2.json"
+  },
+  "ccd_sex_school_2022_2024_p1.json": {
+   "rows": 35058,
+   "indicator_ids": 3,
+   "suppressed_rows": 8799,
+   "size_mb": 24,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_sex_school_2022_2024_p1.json"
+  },
+  "ccd_sex_school_2022_2024_p2.json": {
+   "rows": 15245,
+   "indicator_ids": 3,
+   "suppressed_rows": 3771,
+   "size_mb": 10.43,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_sex_school_2022_2024_p2.json"
+  },
+  "ccd_teachers_district_2010_2024.json": {
+   "rows": 8107,
+   "indicator_ids": 2,
+   "suppressed_rows": 357,
+   "size_mb": 5.37,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_teachers_district_2010_2024.json"
+  },
+  "ccd_teachers_school_2022_2024.json": {
+   "rows": 6568,
+   "indicator_ids": 2,
+   "suppressed_rows": 962,
+   "size_mb": 4.46,
+   "script": "scripts/data-pull/education/ccd/build_school.mjs",
+   "path": "public/data/education_entities/ccd_teachers_school_2022_2024.json"
+  },
+  "ccd_directory_district_2010_2024.json": {
+   "rows": 4262,
+   "indicator_ids": 0,
+   "record_type": "district_directory",
+   "size_mb": 2.53,
+   "script": "scripts/data-pull/education/ccd/build_directory.mjs",
+   "path": "public/data/education_entities/ccd_directory_district_2010_2024.json"
+  },
+  "ccd_directory_school_2010_2024.json": {
+   "rows": 16651,
+   "indicator_ids": 0,
+   "record_type": "school_directory",
+   "size_mb": 12.15,
+   "script": "scripts/data-pull/education/ccd/build_directory.mjs",
+   "path": "public/data/education_entities/ccd_directory_school_2010_2024.json"
+  }
+ },
+ "shard_cost_estimate": {
+  "basis": "rows x ~8 bytes gz",
+  "by_geography_level": {
+   "county": {
+    "rows": 133714,
+    "est_gz_kb_total_all_units": 1045,
+    "est_gz_kb_per_unit": 11.2
+   },
+   "place": {
+    "rows": 338132,
+    "est_gz_kb_total_all_units": 2642,
+    "est_gz_kb_per_unit": 4.5
+   },
+   "state": {
+    "rows": 1670,
+    "est_gz_kb_total_all_units": 13,
+    "est_gz_kb_per_unit": 13
+   },
+   "zcta": {
+    "rows": 403512,
+    "est_gz_kb_total_all_units": 3152,
+    "est_gz_kb_per_unit": 5.3
+   }
+  }
+ },
+ "verification": {
+  "seed": 20261224,
+  "school_membership_lunch_counts_vs_nces_raw": {
+   "comparable_cells": 1808,
+   "agree": 1808,
+   "rate": 1,
+   "families": {
+    "enrollment_race_share": {
+     "sampled": 456,
+     "comparable": 294,
+     "not_comparable": 162,
+     "agree": 294,
+     "agreement_rate": 1
+    },
+    "sex": {
+     "sampled": 500,
+     "comparable": 379,
+     "not_comparable": 121,
+     "agree": 379,
+     "agreement_rate": 1
+    },
+    "grade_band": {
+     "sampled": 500,
+     "comparable": 398,
+     "not_comparable": 102,
+     "agree": 398,
+     "agreement_rate": 1
+    },
+    "lunch_frpl": {
+     "sampled": 392,
+     "comparable": 392,
+     "not_comparable": 0,
+     "agree": 392,
+     "agreement_rate": 1
+    },
+    "school_counts_directory": {
+     "sampled": 345,
+     "comparable": 345,
+     "not_comparable": 0,
+     "agree": 345,
+     "agreement_rate": 1
+    }
+   },
+   "state_total_reconciliation": {
+    "2014": {
+     "nces_state_total": 312635,
+     "staged_state_total": "n/a (2024 only under the existing id; other years verified by the diff against the staged files)"
+    },
+    "2016": {
+     "nces_state_total": 319194,
+     "staged_state_total": "n/a (2024 only under the existing id; other years verified by the diff against the staged files)"
+    },
+    "2019": {
+     "nces_state_total": 330018,
+     "staged_state_total": "n/a (2024 only under the existing id; other years verified by the diff against the staged files)"
+    },
+    "2024": {
+     "nces_state_total": 330483,
+     "staged_state_total": 330483
+    }
+   }
+  },
+  "enrollment_recompute_2010_2023_vs_staged": {
+   "compared": 160256,
+   "agree": 160256,
+   "rate": 1
+  },
+  "grade_sum_vs_grade99_total": "zero difference all 15 years",
+  "f33_vs_urban": {
+   "staged_cells": 30016,
+   "rate": 1,
+   "raw_cells": 30951,
+   "raw_rate": 1
+  },
+  "saipe_census_vs_urban": {
+   "cells": 11013,
+   "agree": 11001,
+   "rate": 0.9989103786434214
+  },
+  "fte_nces_vs_urban_floor": {
+   "school_cells": 16331,
+   "school_rate": 1,
+   "lea_cells": 21092,
+   "lea_rate": 1
+  }
+ },
+ "per_id": {
+  "nea_edu_ccd_female_students": {
+   "rows": 99832,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_male_students": {
+   "rows": 100350,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_female_share": {
+   "rows": 103886,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_prek_students": {
+   "rows": 79503,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_kindergarten_students": {
+   "rows": 80205,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_grades1_5_students": {
+   "rows": 88984,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_grades6_8_students": {
+   "rows": 83521,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_grades9_12_students": {
+   "rows": 77357,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_frpl_students": {
+   "rows": 16678,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_frpl_share": {
+   "rows": 16678,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_free_lunch_students": {
+   "rows": 16463,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_direct_cert_students": {
+   "rows": 955,
+   "first_year": 2022,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_direct_cert_share": {
+   "rows": 955,
+   "first_year": 2022,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_schools_count": {
+   "rows": 14878,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_schools_primary_count": {
+   "rows": 14878,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_schools_middle_count": {
+   "rows": 14878,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_schools_high_count": {
+   "rows": 14878,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_schools_other_level_count": {
+   "rows": 14878,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_schools_title1_schoolwide_count": {
+   "rows": 11071,
+   "first_year": 2010,
+   "last_year": 2021,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_schools_virtual_count": {
+   "rows": 9786,
+   "first_year": 2015,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_teachers_fte": {
+   "rows": 18159,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_student_teacher_ratio": {
+   "rows": 17978,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_meps_poverty_share": {
+   "rows": 10479,
+   "first_year": 2013,
+   "last_year": 2022,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district",
+    "school"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_ell_students": {
+   "rows": 7390,
+   "first_year": 2010,
+   "last_year": 2021,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_ell_share": {
+   "rows": 7390,
+   "first_year": 2010,
+   "last_year": 2021,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_idea_students": {
+   "rows": 9950,
+   "first_year": 2010,
+   "last_year": 2021,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_idea_share": {
+   "rows": 9950,
+   "first_year": 2010,
+   "last_year": 2021,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_teachers_fte": {
+   "rows": 12057,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [
+    2014
+   ],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_aides_fte": {
+   "rows": 12947,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_counselors_fte": {
+   "rows": 12083,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [
+    2014
+   ],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_librarians_fte": {
+   "rows": 12947,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_psychologists_fte": {
+   "rows": 5136,
+   "first_year": 2019,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_staff_total_fte": {
+   "rows": 9440,
+   "first_year": 2014,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_lea_students_per_counselor": {
+   "rows": 11795,
+   "first_year": 2010,
+   "last_year": 2024,
+   "years_missing_in_range": [
+    2014
+   ],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_fed_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_state_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_local_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_expenditure_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_current_spending_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_instruction_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_capital_outlay_per_pupil": {
+   "rows": 12226,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_total_usd": {
+   "rows": 12504,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_current_spending_usd": {
+   "rows": 12504,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_fed_share": {
+   "rows": 12504,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_state_share": {
+   "rows": 12504,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_fin_revenue_local_share": {
+   "rows": 12504,
+   "first_year": 2009,
+   "last_year": 2023,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_saipe_children_5_17_count": {
+   "rows": 3967,
+   "first_year": 2010,
+   "last_year": 2025,
+   "years_missing_in_range": [],
+   "geographies": [
+    "state",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_saipe_poverty_5_17_count": {
+   "rows": 3967,
+   "first_year": 2010,
+   "last_year": 2025,
+   "years_missing_in_range": [],
+   "geographies": [
+    "state",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_saipe_poverty_5_17_share": {
+   "rows": 3967,
+   "first_year": 2010,
+   "last_year": 2025,
+   "years_missing_in_range": [],
+   "geographies": [
+    "state",
+    "school_district"
+   ],
+   "race_groups": 1
+  },
+  "nea_edu_ccd_female_share_pooled3yr": {
+   "rows": 57189,
+   "first_year": 2011,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ],
+   "race_groups": 8
+  },
+  "nea_edu_ccd_frpl_share_pooled3yr": {
+   "rows": 9713,
+   "first_year": 2011,
+   "last_year": 2024,
+   "years_missing_in_range": [],
+   "geographies": [
+    "county",
+    "place",
+    "state",
+    "zcta"
+   ],
+   "race_groups": 1
+  }
+ }
+}

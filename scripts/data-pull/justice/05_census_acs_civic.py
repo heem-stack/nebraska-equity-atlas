@@ -134,7 +134,7 @@ def job(args):
                 n, nm = comp[nk]; d, dm = comp[dk]
                 if n is None or not d: return
                 v, mo = share(n, nm, d, dm)
-                rows.append({'indicator': ind, 'vintage': vint, 'geo': gid, 'name': row['NAME'], 'race': race, 'value': round(v, 3), 'moe': round(mo, 3),
+                rows.append({'indicator': ind, 'vintage': vint, 'geo': gid, 'name': row['NAME'], 'race': race, 'value': round(v, 6), 'moe': round(mo, 6),
                              'num': n, 'den': d, 'table': grp})
             if table == 'B05003':
                 add('noncitizen_share', 'noncit'); add('foreign_born_share', 'foreign')
@@ -143,7 +143,7 @@ def job(args):
                 if an is not None and nz is not None and at:
                     n = an + nz; nm = math.sqrt(anm ** 2 + nzm ** 2); v, mo = share(n, nm, at, atm)
                     rows.append({'indicator': 'citizen_voting_age_share', 'vintage': vint, 'geo': gid, 'name': row['NAME'], 'race': race,
-                                 'value': round(v, 3), 'moe': round(mo, 3), 'num': n, 'den': at, 'table': grp})
+                                 'value': round(v, 6), 'moe': round(mo, 6), 'num': n, 'den': at, 'table': grp})
             elif table == 'C21001': add('veteran_share', 'veteran')
             elif table == 'B16005': add('lep_share', 'lep')
     return rows
@@ -166,7 +166,7 @@ def c16002(vint, geo):
         if d and n is not None:
             v, mo = share(n, nm, d, dm)
             rows.append({'indicator': 'limited_english_household_share', 'vintage': vint, 'geo': gid, 'name': row['NAME'], 'race': 'all',
-                         'value': round(v, 3), 'moe': round(mo, 3), 'num': n, 'den': d, 'table': tb})
+                         'value': round(v, 6), 'moe': round(mo, 6), 'num': n, 'den': d, 'table': tb})
     return rows
 
 if __name__ == '__main__':

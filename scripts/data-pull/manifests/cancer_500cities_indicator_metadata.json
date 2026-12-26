@@ -1,0 +1,62 @@
+{
+ "places_cancer_nonskin_crude_pct": {
+  "label": "Cancer (excluding skin cancer) among adults (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Cancer (excluding skin cancer) among adults. Crude prevalence, CDC 500 Cities model-based city estimate (BRFSS + Census; Omaha and Lincoln only). All races combined. Different releases use different models and are not a strict time series.",
+  "source": "CDC 500 Cities 2016-2019 releases (data.cdc.gov)",
+  "vintage": "2014-2017",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ },
+ "places_colon_screen_50_75_crude_pct": {
+  "label": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years. Crude prevalence, CDC 500 Cities model-based city estimate (BRFSS + Census; Omaha and Lincoln only). All races combined. Different releases use different models and are not a strict time series.",
+  "source": "CDC 500 Cities 2016-2019 releases (data.cdc.gov)",
+  "vintage": "2014-2017",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ },
+ "places_mammouse_crude_pct": {
+  "label": "Mammography use among women aged 50-74 years (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Mammography use among women aged 50-74 years. Crude prevalence, CDC 500 Cities model-based city estimate (BRFSS + Census; Omaha and Lincoln only). All races combined. Different releases use different models and are not a strict time series.",
+  "source": "CDC 500 Cities 2016-2019 releases (data.cdc.gov)",
+  "vintage": "2014-2017",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ },
+ "places_paptest_crude_pct": {
+  "label": "Papanicolaou smear use among adult women aged 21-65 years (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Papanicolaou smear use among adult women aged 21-65 years. Crude prevalence, CDC 500 Cities model-based city estimate (BRFSS + Census; Omaha and Lincoln only). All races combined. Different releases use different models and are not a strict time series.",
+  "source": "CDC 500 Cities 2016-2019 releases (data.cdc.gov)",
+  "vintage": "2014-2017",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ }
+}

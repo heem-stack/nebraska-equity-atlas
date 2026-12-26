@@ -1,0 +1,244 @@
+{
+ "domain": "education",
+ "sub_topic": "education_assess",
+ "owner": "topic-education (assess)",
+ "pulled_at": "2026-12-24T10:03:47Z",
+ "note": "Staged only; integration (registry, shards) is for stat-datawriter. Entity files (district/school lookups) are not geography shards.",
+ "file": {
+  "geo_indicators_education_assess_edfacts_acgr_county_2010_2019.json": {
+   "rows": 5580,
+   "indicator_ids": 7,
+   "suppressed_rows": 2002,
+   "size_mb": 3.87,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_acgr_place_2010_2019.json": {
+   "rows": 11658,
+   "indicator_ids": 7,
+   "suppressed_rows": 5463,
+   "size_mb": 8.15,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_acgr_state_2010_2019.json": {
+   "rows": 194,
+   "indicator_ids": 8,
+   "suppressed_rows": 64,
+   "size_mb": 0.13,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_acgr_zcta_2010_2019.json": {
+   "rows": 14015,
+   "indicator_ids": 6,
+   "suppressed_rows": 6318,
+   "size_mb": 8.98,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_assessments_county_2009_2020.json": {
+   "rows": 25183,
+   "indicator_ids": 24,
+   "suppressed_rows": 6762,
+   "size_mb": 17.89,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_assessments_place_2009_2020_p1.json": {
+   "rows": 32609,
+   "indicator_ids": 18,
+   "suppressed_rows": 7179,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_assessments_place_2009_2020_p2.json": {
+   "rows": 16206,
+   "indicator_ids": 24,
+   "suppressed_rows": 5391,
+   "size_mb": 13.17,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_assessments_state_2009_2020.json": {
+   "rows": 522,
+   "indicator_ids": 24,
+   "suppressed_rows": 158,
+   "size_mb": 0.36,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_assessments_zcta_2009_2020_p1.json": {
+   "rows": 35641,
+   "indicator_ids": 18,
+   "suppressed_rows": 7427,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_assessments_zcta_2009_2020_p2.json": {
+   "rows": 31360,
+   "indicator_ids": 22,
+   "suppressed_rows": 8881,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_assessments_zcta_2009_2020_p3.json": {
+   "rows": 1351,
+   "indicator_ids": 2,
+   "suppressed_rows": 736,
+   "size_mb": 1.21,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "geo_indicators_education_assess_edfacts_chronic_county_2020_2022.json": {
+   "rows": 3647,
+   "indicator_ids": 7,
+   "suppressed_rows": 518,
+   "size_mb": 2.36,
+   "script": "scripts/data-pull/education/assess/build_ede_chronic.py (raw: extract_ede.py)"
+  },
+  "geo_indicators_education_assess_edfacts_chronic_place_2020_2022.json": {
+   "rows": 8146,
+   "indicator_ids": 7,
+   "suppressed_rows": 1021,
+   "size_mb": 5.34,
+   "script": "scripts/data-pull/education/assess/build_ede_chronic.py (raw: extract_ede.py)"
+  },
+  "geo_indicators_education_assess_edfacts_chronic_state_2020_2022.json": {
+   "rows": 64,
+   "indicator_ids": 8,
+   "suppressed_rows": 0,
+   "size_mb": 0.04,
+   "script": "scripts/data-pull/education/assess/build_ede_chronic.py (raw: extract_ede.py)"
+  },
+  "geo_indicators_education_assess_edfacts_chronic_zcta_2020_2022.json": {
+   "rows": 10908,
+   "indicator_ids": 7,
+   "suppressed_rows": 1329,
+   "size_mb": 6.52,
+   "script": "scripts/data-pull/education/assess/build_ede_chronic.py (raw: extract_ede.py)"
+  },
+  "geo_indicators_education_assess_nde_absence_county_2014_2025.json": {
+   "rows": 4092,
+   "indicator_ids": 4,
+   "suppressed_rows": 3205,
+   "size_mb": 3.52,
+   "script": "scripts/data-pull/education/assess/build_nde_absence.py"
+  },
+  "geo_indicators_education_assess_nde_absence_place_2014_2025.json": {
+   "rows": 12026,
+   "indicator_ids": 4,
+   "suppressed_rows": 6900,
+   "size_mb": 10.17,
+   "script": "scripts/data-pull/education/assess/build_nde_absence.py"
+  },
+  "geo_indicators_education_assess_nde_absence_state_2014_2025.json": {
+   "rows": 442,
+   "indicator_ids": 14,
+   "suppressed_rows": 0,
+   "size_mb": 0.34,
+   "script": "scripts/data-pull/education/assess/build_nde_absence.py"
+  },
+  "geo_indicators_education_assess_nde_absence_zcta_2014_2025.json": {
+   "rows": 14410,
+   "indicator_ids": 4,
+   "suppressed_rows": 7407,
+   "size_mb": 11.26,
+   "script": "scripts/data-pull/education/assess/build_nde_absence.py"
+  }
+ },
+ "entity_files": {
+  "education_entities/assess_edfacts_acgr_district_2010_2019.json": {
+   "rows": 14036,
+   "indicator_ids": 6,
+   "suppressed_rows": 5350,
+   "size_mb": 10.05,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_acgr_school_2017_2019.json": {
+   "rows": 4409,
+   "indicator_ids": 6,
+   "suppressed_rows": 1402,
+   "size_mb": 3.58,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_assessments_district_2009_2020_p1.json": {
+   "rows": 29922,
+   "indicator_ids": 16,
+   "suppressed_rows": 4604,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_assessments_district_2009_2020_p2.json": {
+   "rows": 29941,
+   "indicator_ids": 16,
+   "suppressed_rows": 4407,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_assessments_district_2009_2020_p3.json": {
+   "rows": 29911,
+   "indicator_ids": 20,
+   "suppressed_rows": 4569,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_assessments_district_2009_2020_p4.json": {
+   "rows": 3213,
+   "indicator_ids": 12,
+   "suppressed_rows": 0,
+   "size_mb": 2.35,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_assessments_school_2017_2020_p1.json": {
+   "rows": 26404,
+   "indicator_ids": 20,
+   "suppressed_rows": 8105,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_assessments_school_2017_2020_p2.json": {
+   "rows": 26442,
+   "indicator_ids": 20,
+   "suppressed_rows": 3809,
+   "size_mb": 22.0,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_assessments_school_2017_2020_p3.json": {
+   "rows": 2018,
+   "indicator_ids": 14,
+   "suppressed_rows": 1,
+   "size_mb": 1.7,
+   "script": "scripts/data-pull/education/assess/build_edfacts.py (raw: pull_edfacts.mjs)"
+  },
+  "education_entities/assess_edfacts_chronic_district_2020_2022.json": {
+   "rows": 5995,
+   "indicator_ids": 7,
+   "suppressed_rows": 0,
+   "size_mb": 3.55,
+   "script": "scripts/data-pull/education/assess/build_ede_chronic.py (raw: extract_ede.py)"
+  },
+  "education_entities/assess_edfacts_chronic_school_2020_2022.json": {
+   "rows": 19696,
+   "indicator_ids": 6,
+   "suppressed_rows": 0,
+   "size_mb": 13.87,
+   "script": "scripts/data-pull/education/assess/build_ede_chronic.py (raw: extract_ede.py)"
+  },
+  "education_entities/assess_nde_absence_district_2014_2025.json": {
+   "rows": 10749,
+   "indicator_ids": 4,
+   "suppressed_rows": 1487,
+   "size_mb": 8.86,
+   "script": "scripts/data-pull/education/assess/build_nde_absence.py"
+  },
+  "education_entities/assess_nde_absence_school_2023_2025.json": {
+   "rows": 11304,
+   "indicator_ids": 4,
+   "suppressed_rows": 3692,
+   "size_mb": 11.03,
+   "script": "scripts/data-pull/education/assess/build_nde_absence.py"
+  },
+  "education_entities/assess_nde_absence_state_grade_race_2014_2025.json": {
+   "rows": 3276,
+   "indicator_ids": 3,
+   "suppressed_rows": 582,
+   "size_mb": 2.56,
+   "script": "scripts/data-pull/education/assess/build_nde_absence.py"
+  }
+ },
+ "entity_file_key": "indicator_id + geography_id + geography_level + race_group + year + period + measure",
+ "entity_file_key_note": "Entity files carry a `measure` column that holds the extra dimension, so the row key is indicator_id + geography_id + geography_level + race_group + year + period + measure. measure is \"grade=<code>\" (EDFacts grade_edfacts, 99 = all grades; NDE grade), \"student_group=<code>\" (NAEP, with \";sample=<code>\" where a second sample exists), and empty when the file has no extra dimension. Without measure the key repeats by design."
+}

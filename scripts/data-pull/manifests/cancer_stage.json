@@ -1,0 +1,21 @@
+{
+ "domain": "cancer_stage",
+ "files": {
+  "geo_indicators_cancer_uscs_stage.json": {
+   "rows": 454,
+   "indicator_ids": 278,
+   "status": "written"
+  },
+  "geo_indicators_cancer_uscs_stage_suppressed.json": {
+   "rows": 464,
+   "indicator_ids": 163,
+   "status": "unchanged"
+  }
+ },
+ "indicators": 278,
+ "notes": {
+  "no_stage_payload_site_12_Leukemia: API returns HTTP 500 (hematologic cancers are not staged)": 1,
+  "no_stage_payload_site_29_Testicular: API returns an empty payload": 1
+ },
+ "period": "2019-2023 (source chart title, see build_stage.py)"
+}

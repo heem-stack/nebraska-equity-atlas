@@ -28,6 +28,7 @@ const NE_COUNTY = new Set(Array.from({ length: 93 }, (_, i) => '31' + String(1 +
 const xw = readJson(path.join(DATA, 'geo_crosswalk.json'));
 const ZCTA = new Set(xw.filter((r) => r.geography_type === 'zcta').map((r) => r.geography_id));
 const TRACT = new Set(xw.filter((r) => r.geography_type === 'tract').map((r) => r.geography_id));
+const REGION = new Set(xw.filter((r) => r.geography_type === 'region').map((r) => r.geography_id)); // pooled rural/urban areas ('rural_pool:<key>')
 const bridgePath = path.join(DATA, 'geo_place_bridge.json');
 const CITY_IDS = new Set(fs.existsSync(bridgePath) ? readJson(bridgePath).map((b) => b.city_id) : []);
 for (const r of xw.filter((r) => r.geography_type === 'place')) CITY_IDS.add('City:' + r.name.replace(/, NE$/, ''));
@@ -62,6 +63,7 @@ for (const f of files) {
     } else if (m.level === 'county' && !NE_COUNTY.has(m.geoId)) { add('fails', 'GEO_ID_COUNTY'); sample('GEO_ID', gid); }
     else if (m.level === 'zcta' && !ZCTA.has(m.geoId)) { add('fails', 'GEO_ID_ZCTA'); sample('GEO_ID', gid); }
     else if (m.level === 'tract' && !TRACT.has(m.geoId)) { add('fails', 'GEO_ID_TRACT'); sample('GEO_ID', gid); }
+    else if (m.level === 'region' && !REGION.has(m.geoId)) { add('fails', 'GEO_ID_REGION'); sample('GEO_ID', gid); }
     else if (m.level === 'state' && m.geoId !== '31') { add('fails', 'GEO_ID_STATE'); sample('GEO_ID', gid); }
 
     // 'Unknown'/'unreported' is data-integrity's accepted pseudo-group for agency data (FBI/BJS) whose

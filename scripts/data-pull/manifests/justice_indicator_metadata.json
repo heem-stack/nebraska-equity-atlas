@@ -2268,10 +2268,12 @@
   "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
   "files": [
    "geo_indicators_criminal_justice_census_gq_2010_2020.json",
-   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010.json",
+   "geo_indicators_criminal_justice_census_gq_place_2020.json",
    "geo_indicators_criminal_justice_census_gq_tract_2010.json",
    "geo_indicators_criminal_justice_census_gq_tract_2020.json",
-   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+   "geo_indicators_criminal_justice_census_gq_zcta_2010.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2020.json"
   ]
  },
  "nea_cj_gq_adult_correctional_per100k": {
@@ -2287,10 +2289,12 @@
   "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
   "files": [
    "geo_indicators_criminal_justice_census_gq_2010_2020.json",
-   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010.json",
+   "geo_indicators_criminal_justice_census_gq_place_2020.json",
    "geo_indicators_criminal_justice_census_gq_tract_2010.json",
    "geo_indicators_criminal_justice_census_gq_tract_2020.json",
-   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+   "geo_indicators_criminal_justice_census_gq_zcta_2010.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2020.json"
   ]
  },
  "nea_cj_gq_institutionalized_count": {
@@ -2306,10 +2310,12 @@
   "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
   "files": [
    "geo_indicators_criminal_justice_census_gq_2010_2020.json",
-   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010.json",
+   "geo_indicators_criminal_justice_census_gq_place_2020.json",
    "geo_indicators_criminal_justice_census_gq_tract_2010.json",
    "geo_indicators_criminal_justice_census_gq_tract_2020.json",
-   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+   "geo_indicators_criminal_justice_census_gq_zcta_2010.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2020.json"
   ]
  },
  "nea_cj_gq_institutionalized_per100k": {
@@ -2325,10 +2331,12 @@
   "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
   "files": [
    "geo_indicators_criminal_justice_census_gq_2010_2020.json",
-   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010.json",
+   "geo_indicators_criminal_justice_census_gq_place_2020.json",
    "geo_indicators_criminal_justice_census_gq_tract_2010.json",
    "geo_indicators_criminal_justice_census_gq_tract_2020.json",
-   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+   "geo_indicators_criminal_justice_census_gq_zcta_2010.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2020.json"
   ]
  },
  "nea_cj_gq_juvenile_facility_count": {
@@ -2344,10 +2352,12 @@
   "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
   "files": [
    "geo_indicators_criminal_justice_census_gq_2010_2020.json",
-   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010.json",
+   "geo_indicators_criminal_justice_census_gq_place_2020.json",
    "geo_indicators_criminal_justice_census_gq_tract_2010.json",
    "geo_indicators_criminal_justice_census_gq_tract_2020.json",
-   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+   "geo_indicators_criminal_justice_census_gq_zcta_2010.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2020.json"
   ]
  },
  "nea_cj_gq_juvenile_facility_per100k": {
@@ -2363,10 +2373,12 @@
   "race_basis": "Census race alone NOT Hispanic for White; Black/Asian/AIAN/NHPI/Other/Multiracial alone or in combination groups as published (any ethnicity); Hispanic/Latino any race.",
   "files": [
    "geo_indicators_criminal_justice_census_gq_2010_2020.json",
-   "geo_indicators_criminal_justice_census_gq_place_2010_2020.json",
+   "geo_indicators_criminal_justice_census_gq_place_2010.json",
+   "geo_indicators_criminal_justice_census_gq_place_2020.json",
    "geo_indicators_criminal_justice_census_gq_tract_2010.json",
    "geo_indicators_criminal_justice_census_gq_tract_2020.json",
-   "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+   "geo_indicators_criminal_justice_census_gq_zcta_2010.json",
+   "geo_indicators_criminal_justice_census_gq_zcta_2020.json"
   ]
  },
  "nea_cj_oa_incarceration_rate_p25_pct": {

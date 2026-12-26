@@ -30,6 +30,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { DATA_DIR, __dirname, normRow, rowsOf } from './lib.mjs';
 import { YEAR_MIN, YEAR_MAX, STATS, zeroPctHighMoe } from './standard.mjs';
+import { rangeViolation, perOf } from './sanity.mjs';
 import { extractWiring } from '../audits/extract-wiring.mjs';
 
 // importable: fold-legacy.mjs reuses applyRules() so the fold sees exactly the rows that survive the other rules
@@ -66,6 +67,12 @@ const PERIOD = /^(FY)?\d{4}[-–]\d{2,4}$/;
 const yearOk = (n) => (/^\d{4}$/.test(String(n.yearRaw ?? '').trim()) && n.year >= YEAR_MIN && n.year <= YEAR_MAX) || PERIOD.test(String(n.yearRaw ?? ''));
 
 const CELL_KEYS = new Map(); // keysFile -> { indicator_id: Set('level:geo|year|race') }
+const CORRECTIONS = new Map();
+function correctionsFor(file, ind) {
+  const ck = `${file}|${ind ?? ''}`;
+  if (!CORRECTIONS.has(ck)) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')); const m = new Map(); for (const [i, lv, id, rc, yr, ms, set] of j.rows) if (ind == null || i === ind) m.set([i, lv, id, rc, yr, ms].join('|'), set); CORRECTIONS.set(ck, m); }
+  return CORRECTIONS.get(ck);
+}
 function cellKeySet(file, ind) {
   if (!CELL_KEYS.has(file)) { const j = JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')); CELL_KEYS.set(file, Object.fromEntries(Object.entries(j).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k, new Set(v)]))); }
   return CELL_KEYS.get(file)[ind] ?? new Set();
@@ -113,10 +120,34 @@ export function rowIndexSet(rel) {
   return ROW_INDEX_SETS.get(rel);
 }
 
+/** every key a rule's `match` may carry: the keys matches() reads, rowIndexFile (read by the remove pass) and manifestSha (a staleness stamp of fold manifests, never matched).
+ *  An unsupported key USED TO BE IGNORED, so a rule such as {indicator_id, raceth: '04'} silently matched EVERY row of the indicator (F-RC-1..6 first run, 2026-12-25: three whole series removed). It is a hard error now. */
+const MATCH_KEYS = new Set([...matches.toString().matchAll(/\bm\.(\w+)/g)].map((x) => x[1]).concat(['rowIndexFile', 'manifestSha']));
+export function assertMatchKeys(fileRules) {
+  for (const r of fileRules) {
+    if (!r.match || typeof r.match !== 'object') continue;
+    const bad = Object.keys(r.match).filter((k) => !MATCH_KEYS.has(k));
+    if (bad.length) throw new Error(`${r.id}: unsupported match key(s) ${bad.join(', ')} (supported: ${[...MATCH_KEYS].sort().join(', ')}); an ignored key would make the rule match every row`);
+  }
+}
+/** a rule that declares expected_rows (exact) or max_rows (ceiling) must match exactly / at most that many rows; anything else is an over- or under-match and stops the run */
+export function assertRowGuards(fileRules, counts) {
+  for (const r of fileRules) {
+    if (r.expected_rows != null && counts[r.id] !== r.expected_rows) throw new Error(`${r.id}: matched ${counts[r.id]} rows but declares expected_rows ${r.expected_rows}`);
+    if (r.max_rows != null && counts[r.id] > r.max_rows) throw new Error(`${r.id}: matched ${counts[r.id]} rows, more than its declared max_rows ${r.max_rows}`);
+  }
+}
+
 export function applyRules(rowsIn, fileRules) {
+  assertMatchKeys(fileRules);
   const counts = Object.fromEntries(fileRules.map((r) => [r.id, 0]));
   const rows = rowsIn.slice();
-  const MUTATING = new Set(['set_template', 'set', 'prefix_field', 'split_indicator_by_label', 'map_value', 'split_by_field', 'split_collapsing_dims', 'fix_geo_level', 'map_field']);
+  // append_rows: rows the source publishes but the file never carried (a keyed replacement cannot add them). Added before every other pass, so all later rules see them like any row.
+  for (const r of fileRules.filter((x) => x.action === 'append_rows')) {
+    const add = JSON.parse(fs.readFileSync(path.join(__dirname, r.rowsFile), 'utf8')).rows.filter((x) => x.file === r.file).map((x) => x.row);
+    for (const row of add) { rows.push(row); counts[r.id]++; }
+  }
+  const MUTATING = new Set(['apply_corrections', 'set_template', 'set', 'prefix_field', 'split_indicator_by_label', 'map_value', 'split_by_field', 'split_collapsing_dims', 'fix_geo_level', 'map_field']);
   // pass 1: row-mutating actions (ids/geo codes/fields), matched against the ORIGINAL rows
   const norm0 = rows.map(normRow);
   // rows the total-stratum rule will drop are ignored by the dimension analysis below
@@ -149,6 +180,13 @@ export function applyRules(rowsIn, fileRules) {
         rows[i] = { ...rows[i], measure: rows[i].measure ? `${rows[i].measure}__${suffix}` : suffix };
         counts[r.id]++;
       }
+      continue;
+    }
+    if (r.action === 'apply_corrections') {
+      // keyed replacement of fields from a generated corrections file (fix-keys/*.json: rows [indicator_id, level, geoId, race, year, measure, {fields}]); reversible like every rule
+      // (the saved original is restored first). Matched on the ORIGINAL row key, so a correction never depends on another rule's output.
+      const map = correctionsFor(r.correctionsFile, r.indicator_id);
+      for (let i = 0; i < rows.length; i++) { const n = norm0[i]; const c = map.get([n.ind, n.geo.level, n.geo.id, n.race.race, String(n.yearRaw), n.measure].join('|')); if (c) { rows[i] = { ...rows[i], ...c }; counts[r.id]++; } }
       continue;
     }
     const slug = (t) => String(t).toLowerCase().replace(/\(.*$/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').split('_').slice(0, 6).join('_');
@@ -261,6 +299,16 @@ export function applyRules(rowsIn, fileRules) {
     } else if (r.action === 'suppress_rows') {
       // value -> null + suppressed:true + reason (original value is in the saved original, never invented)
       for (let i = 0; i < rows.length; i++) if (!drop[i] && matches(rows[i], norm[i], r.match)) { flagged[i] = r.reasonText ?? 'suppressed'; nulled[i] = true; counts[r.id]++; }
+    } else if (r.action === 'suppress_out_of_range') {
+      // value -> null + suppressed + reason when it lies outside the REGISTRY unit's definitional range (percent 0-100, proportion 0-1, rate per N, ...).
+      // The raw value is kept as raw_value_suppressed for the owner; nothing is invented. Sanity class VALUE_RANGE (sanity.mjs rangeViolation) is the detector.
+      for (let i = 0; i < rows.length; i++) {
+        if (drop[i] || !matches(rows[i], norm[i], r.match) || norm[i].value === null) continue;
+        const ent = REGISTRY[norm[i].ind]; const mm = ent ? { ...ent, ...(ent.measures?.[norm[i].measure] ?? {}) } : null;
+        const per = mm?.per ? perOf(mm.per) : null;
+        const why = mm?.unit ? rangeViolation(norm[i].value, mm.unit, { signed: !!mm.signed, per }) : null;
+        if (why) { flagged[i] = r.reasonText ?? 'value_out_of_range_for_unit'; nulled[i] = true; counts[r.id]++; }
+      }
     } else if (r.action === 'normalize_types') {
       normalizeTypes = true; // applied in the final pass below
     } else if (r.action === 'drop_null_dupes') {
@@ -288,8 +336,10 @@ export function applyRules(rowsIn, fileRules) {
         const nh = idx.filter((i) => NH.test([norm[i].race.raw, rows[i].race_group, rows[i].raceth].join(' ')));
         if (nh.length && nh.length < idx.length) for (const i of idx) if (!nh.includes(i)) { drop[i] = true; counts[r.id]++; }
       }
+    } else if (r.action === 'append_rows') { /* applied before pass 1 */
     } else throw new Error(`unknown action ${r.action} (${r.id})`);
   }
+  assertRowGuards(fileRules, counts);
   const out = [];
   const keep = [];
   for (let i = 0; i < rows.length; i++) {

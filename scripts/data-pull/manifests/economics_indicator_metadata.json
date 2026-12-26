@@ -57,7 +57,7 @@
   },
   "abs_nonemployer_receipts": {
     "decimals": 0,
-    "definition": "NES-D receipts (converted from $1,000 to dollars).",
+    "definition": "NES-D receipts, converted from $1,000 units to dollars.",
     "direction": "higher_is_better",
     "indicator": "Receipts of nonemployer firms by owner race",
     "scale": "usd",

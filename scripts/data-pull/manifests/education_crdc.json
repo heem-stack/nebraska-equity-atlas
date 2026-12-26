@@ -1,0 +1,332 @@
+{
+ "domain": "education_crdc",
+ "pulled_at": "2026-12-24T12:03:20Z",
+ "owner": "topic-education/crdc",
+ "note": "Staged only; integration (registry, shards) is done by stat-datawriter. Geography files are public/data/geo_indicators_education_crdc_ext_*; entity (district/school/state/county lookups) files are public/data/education_entities/crdc_ext_*; school-aggregated, not residents.",
+ "file": {
+  "public/data/education_entities/crdc_ext_county_2012.json": {
+   "rows": 1871,
+   "bytes": 621039,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_county_2014.json": {
+   "rows": 5615,
+   "bytes": 1890950,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_county_2016.json": {
+   "rows": 8744,
+   "bytes": 3611365,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_county_2018.json": {
+   "rows": 17151,
+   "bytes": 5566811,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_county_2021.json": {
+   "rows": 9634,
+   "bytes": 3240189,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_county_2022.json": {
+   "rows": 9728,
+   "bytes": 3276449,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_county_2024.json": {
+   "rows": 10173,
+   "bytes": 3426821,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2012.json": {
+   "rows": 47841,
+   "bytes": 14183702,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2014.json": {
+   "rows": 58380,
+   "bytes": 17582359,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2016_p1.json": {
+   "rows": 60823,
+   "bytes": 23129348,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2016_p2.json": {
+   "rows": 6435,
+   "bytes": 2629967,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2018_p1.json": {
+   "rows": 76885,
+   "bytes": 23145299,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2018_p2.json": {
+   "rows": 3134,
+   "bytes": 1039827,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2021.json": {
+   "rows": 72511,
+   "bytes": 21933105,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2022.json": {
+   "rows": 70475,
+   "bytes": 21379452,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_district_2024.json": {
+   "rows": 67195,
+   "bytes": 20389443,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_school_2024_p1.json": {
+   "rows": 61088,
+   "bytes": 23129395,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_school_2024_p2.json": {
+   "rows": 60853,
+   "bytes": 23129336,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_school_2024_p3.json": {
+   "rows": 37690,
+   "bytes": 15109794,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_state_2012.json": {
+   "rows": 434,
+   "bytes": 125493,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_state_2014.json": {
+   "rows": 590,
+   "bytes": 173331,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_state_2016.json": {
+   "rows": 618,
+   "bytes": 231660,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_state_2018.json": {
+   "rows": 865,
+   "bytes": 253246,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_state_2021.json": {
+   "rows": 600,
+   "bytes": 176192,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_state_2022.json": {
+   "rows": 601,
+   "bytes": 176706,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/education_entities/crdc_ext_state_2024.json": {
+   "rows": 623,
+   "bytes": 183802,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_place_2012.json": {
+   "rows": 22712,
+   "bytes": 10759141,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_place_2014.json": {
+   "rows": 24854,
+   "bytes": 11808181,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_place_2016.json": {
+   "rows": 26963,
+   "bytes": 15118879,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_place_2018.json": {
+   "rows": 26981,
+   "bytes": 12954840,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_place_2021.json": {
+   "rows": 29819,
+   "bytes": 14259429,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_place_2022.json": {
+   "rows": 29858,
+   "bytes": 14364141,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_place_2024.json": {
+   "rows": 28012,
+   "bytes": 13416505,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_statecounty_2012.json": {
+   "rows": 15752,
+   "bytes": 8141719,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_statecounty_2014.json": {
+   "rows": 17316,
+   "bytes": 8977662,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_statecounty_2016.json": {
+   "rows": 18494,
+   "bytes": 11143976,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_statecounty_2018.json": {
+   "rows": 18361,
+   "bytes": 9640897,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_statecounty_2021.json": {
+   "rows": 20196,
+   "bytes": 10533374,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_statecounty_2022.json": {
+   "rows": 21100,
+   "bytes": 11057219,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_statecounty_2024.json": {
+   "rows": 20352,
+   "bytes": 10629458,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_zcta_2012.json": {
+   "rows": 27432,
+   "bytes": 11988991,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_zcta_2014.json": {
+   "rows": 31249,
+   "bytes": 13732111,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_zcta_2016.json": {
+   "rows": 34410,
+   "bytes": 18076334,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_zcta_2018.json": {
+   "rows": 34239,
+   "bytes": 15239242,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_zcta_2021.json": {
+   "rows": 37510,
+   "bytes": 16614993,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_zcta_2022.json": {
+   "rows": 38225,
+   "bytes": 17044184,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t1_zcta_2024.json": {
+   "rows": 36456,
+   "bytes": 16169491,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t2_county_2012.json": {
+   "rows": 23539,
+   "bytes": 12240999,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t2_county_2014.json": {
+   "rows": 29514,
+   "bytes": 15532282,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t2_county_2016.json": {
+   "rows": 30953,
+   "bytes": 18752213,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t2_county_2018.json": {
+   "rows": 42448,
+   "bytes": 22658071,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t2_county_2021.json": {
+   "rows": 33207,
+   "bytes": 17450874,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t2_county_2022.json": {
+   "rows": 32601,
+   "bytes": 17161017,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  },
+  "public/data/geo_indicators_education_crdc_ext_t2_county_2024.json": {
+   "rows": 31843,
+   "bytes": 16755261,
+   "source": "CRDC public-use school files 2011-12 to 2023-24 (ED OCR) via scripts/data-pull/education/crdc/build_crdc.py",
+   "script": "scripts/data-pull/education/crdc/build_crdc.py"
+  }
+ }
+}

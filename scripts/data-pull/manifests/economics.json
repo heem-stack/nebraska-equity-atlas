@@ -1,6 +1,6 @@
 {
   "domain": "economics",
-  "updated_at": "2026-12-21T01:29:58Z",
+  "updated_at": "2026-12-23T21:01:00Z",
   "entries": [
     {
       "output_file": "geo_indicators_economics_acs5_child_poverty_place_2009.json",
@@ -9619,45 +9619,6 @@
       "scale": "counts; usd thousands"
     },
     {
-      "output_file": "geo_indicators_economics_abs_state_county_2018_2024.json",
-      "source": "Census Annual Business Survey company summary (abscs) + Nonemployer Statistics by Demographics (absnesd)",
-      "tables": [
-        "ABSCS",
-        "ABSNESD"
-      ],
-      "vintages": [
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024
-      ],
-      "geo_levels": [
-        "county",
-        "state"
-      ],
-      "indicators": [
-        "abs_employer_firm_employment",
-        "abs_employer_firm_payroll",
-        "abs_employer_firm_receipts",
-        "abs_employer_firm_share",
-        "abs_employer_firms",
-        "abs_nonemployer_firm_share",
-        "abs_nonemployer_firms",
-        "abs_nonemployer_receipts"
-      ],
-      "row_count": 7645,
-      "published_rows": 5350,
-      "suppressed_rows": 2295,
-      "bytes": 3452480,
-      "script": "scripts/data-pull/economics/abs_business_ownership.py",
-      "pulled_at": "2026-12-20T02:50:52Z",
-      "note": "year = ABS YEAR field (reference year of the vintage); county only from the 2022 vintage",
-      "scale": "counts; usd thousands; percent 0-100"
-    },
-    {
       "output_file": "geo_indicators_workforce_qwi_industry_county_2015.json",
       "source": "Census LEHD QWI (timeseries/qwi/rh)",
       "tables": [
@@ -11260,6 +11221,39 @@
       "note": "explicit suppressed rows (universe < 100, value null, denominator shipped); companion to geo_indicators_economics_acs5_poverty_tract_2009.json",
       "row_count": 1492,
       "pulled_at": "2026-12-21T01:29:58Z"
+    },
+    {
+      "output_file": "geo_indicators_economics_abs_state_county_2018_2024.json",
+      "source": "Census Annual Business Survey company summary (abscs) + Nonemployer Statistics by Demographics (absnesd)",
+      "tables": "ABSCS, ABSNESD",
+      "vintages": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "state",
+        "county"
+      ],
+      "indicators": [
+        "abs_employer_firm_employment",
+        "abs_employer_firm_payroll",
+        "abs_employer_firm_receipts",
+        "abs_employer_firm_share",
+        "abs_employer_firms",
+        "abs_nonemployer_firm_share",
+        "abs_nonemployer_firms",
+        "abs_nonemployer_receipts"
+      ],
+      "scale": "counts; usd; percent 0-100",
+      "script": "scripts/data-pull/economics/abs_business_ownership.py",
+      "note": "year = ABS YEAR field (reference year of the vintage); county only from the 2022 vintage",
+      "row_count": 7645,
+      "pulled_at": "2026-12-23T21:01:00Z"
     }
   ]
 }

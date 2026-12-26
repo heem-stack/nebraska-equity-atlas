@@ -56,6 +56,13 @@ for (const f of shardsOnly ? [] : registered) {
   if (!want) note(`no content hash recorded for ${f}: rebuild shards`);
   else if (want !== got) note(`shards are STALE: ${f} changed since the shard build (${index.generatedAt}); rebuild`);
 }
+// state split: geo_shards/state-parts.json lists the parts that, with state/31.json, make up Nebraska's state geography
+let stateParts = null; try { stateParts = JSON.parse(fs.readFileSync(path.join(OUT, 'state-parts.json'), 'utf8')); } catch { /* no split */ }
+// county and place splits: geo_shards/<level>-parts.json lists, per part, the geographies that have it
+const levelParts = {}; for (const lv of ['county', 'place']) { try { levelParts[lv] = JSON.parse(fs.readFileSync(path.join(OUT, `${lv}-parts.json`), 'utf8')); } catch { /* no split at this level */ } }
+const levelPartFiles = (lv, id) => (levelParts[lv]?.parts ?? []).filter((p) => (p.ids ?? []).includes(id)).map((p) => `${lv}/${id}.${p.key}.json`);
+for (const lv of Object.keys(levelParts)) for (const p of levelParts[lv]?.parts ?? []) for (const id of p.ids ?? []) if (!fs.existsSync(path.join(OUT, `${lv}/${id}.${p.key}.json`))) note(`${lv} part file missing: ${lv}/${id}.${p.key}.json`);
+for (const pt of stateParts?.parts ?? []) if (!fs.existsSync(path.join(OUT, pt.file))) note(`state part file missing: ${pt.file}`);
 let shardFiles = 0, expectedRows = 0;
 for (const [level, ids] of Object.entries(index.levels)) for (const [id, st] of Object.entries(ids)) {
   shardFiles++; expectedRows += st.rows;
@@ -83,7 +90,9 @@ if (!quick && !shardsOnly && fail.length === 0) {
     const s = seen.get(key);
     if (!s) { note(`shard without source rows: ${key}`); continue; }
     if (s.rows !== st.rows || s.supp !== st.supp || Math.abs(s.sum - st.sum) > 1e-3 * Math.max(1, Math.abs(s.sum))) note(`count mismatch ${key}: source ${s.rows}/${s.sum.toFixed(2)}/${s.supp} vs index ${st.rows}/${st.sum}/${st.supp}`);
-    const dec = codec.decodeShard(JSON.parse(fs.readFileSync(path.join(OUT, level, `${id}.json`), 'utf8')));
+    let dec = codec.decodeShard(JSON.parse(fs.readFileSync(path.join(OUT, level, `${id}.json`), 'utf8')));
+    if (level === 'county' || level === 'place') for (const pf of levelPartFiles(level, id)) { try { dec = dec.concat(codec.decodeShard(JSON.parse(fs.readFileSync(path.join(OUT, pf), 'utf8')))); } catch (e) { note(`${level} part ${pf} unreadable: ${e.message}`); } }
+    if (level === 'state' && id === '31') for (const pt of stateParts?.parts ?? []) { try { dec = dec.concat(codec.decodeShard(JSON.parse(fs.readFileSync(path.join(OUT, pt.file), 'utf8')))); } catch (e) { note(`state part ${pt.key} unreadable: ${e.message}`); } }
     if (dec.length !== st.rows) note(`shard file ${key} decodes to ${dec.length} rows, index says ${st.rows}`);
   }
   for (const key of seen.keys()) if (!inIndex.has(key)) note(`geography in sources has no shard: ${key}`);

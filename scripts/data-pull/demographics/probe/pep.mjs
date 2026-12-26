@@ -1,0 +1,11 @@
+import { get, API, rows } from '../lib/client.mjs';
+const t = async (n, u) => { try { const r = await get(u, { allow404: true }); console.log(n, r ? (r.length - 1) + ' rows; ' + JSON.stringify(r.slice(0, 3)) : 'NA'); } catch (e) { console.log(n, 'ERR', String(e.message).slice(0, 100)); } };
+await t('pop state', `${API}/2019/pep/population?get=NAME,POP,DENSITY,DATE_CODE,DATE_DESC&for=state:31`);
+await t('pop place', `${API}/2019/pep/population?get=NAME,POP,DENSITY,DATE_CODE&for=place:*&in=state:31`);
+await t('comp state', `${API}/2019/pep/components?get=NAME,BIRTHS,DEATHS,NETMIG,PERIOD_CODE,PERIOD_DESC&for=state:31`);
+await t('char state', `${API}/2019/pep/charagegroups?get=NAME,POP,DATE_CODE,RACE,HISP,SEX,AGEGROUP&for=state:31&AGEGROUP=0&SEX=0&RACE=2&HISP=0`);
+await t('char county', `${API}/2019/pep/charagegroups?get=NAME,POP,DATE_CODE,DATE_DESC,RACE,HISP&for=county:*&in=state:31&AGEGROUP=0&SEX=0`);
+const v = await get(`${API}/2019/pep/charagegroups/variables/RACE.json`, { allow404: true, needKey: false }); console.log(JSON.stringify(v?.values ?? v).slice(0, 600));
+const v2 = await get(`${API}/2019/pep/charagegroups/variables/DATE_CODE.json`, { allow404: true, needKey: false }); console.log(JSON.stringify(v2?.values ?? v2).slice(0, 600));
+const v3 = await get(`${API}/2019/pep/charagegroups/variables/HISP.json`, { allow404: true, needKey: false }); console.log(JSON.stringify(v3?.values ?? v3).slice(0, 300));
+const v4 = await get(`${API}/2019/pep/charagegroups/variables/AGEGROUP.json`, { allow404: true, needKey: false }); console.log(JSON.stringify(v4?.values ?? v4).slice(0, 700));

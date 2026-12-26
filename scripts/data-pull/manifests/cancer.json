@@ -1,0 +1,153 @@
+{
+ "domain": "cancer",
+ "source": "CDC USCS data visualizations, December 2026 release (incidence through 2023, deaths through 2024)",
+ "endpoint": "https://gis.cdc.gov/cancerapi/DataVizApi/GetJSON",
+ "files": {
+  "geo_indicators_cancer_uscs_incidence.json": {
+   "rows": 6690,
+   "indicator_ids": 198,
+   "status": "unchanged",
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "white"
+   ],
+   "years": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2019-2023",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ]
+  },
+  "geo_indicators_cancer_uscs_mortality.json": {
+   "rows": 4044,
+   "indicator_ids": 174,
+   "status": "unchanged",
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "white"
+   ],
+   "years": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2020-2024",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ]
+  },
+  "geo_indicators_cancer_uscs_incidence_suppressed.json": {
+   "rows": 38392,
+   "indicator_ids": 133,
+   "status": "unchanged",
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "white"
+   ],
+   "years": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2019-2023",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ]
+  },
+  "geo_indicators_cancer_uscs_mortality_suppressed.json": {
+   "rows": 46973,
+   "indicator_ids": 132,
+   "status": "unchanged",
+   "levels": [
+    "county",
+    "state"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "nhpi",
+    "white"
+   ],
+   "years": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2020-2024",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ]
+  }
+ },
+ "indicators": 372,
+ "suppression_codes": {
+  "540": "published",
+  "541": "suppressed (<16 cases)",
+  "542": "rate shown by API but count withheld; treated as suppressed"
+ },
+ "script": "scripts/data-pull/cancer/build_uscs.py"
+}

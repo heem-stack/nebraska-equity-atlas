@@ -1,0 +1,205 @@
+{
+ "_doc": "Insert rows removed from aian-place-2022-inserts.json on 2026-12-24: the cell already exists in geo_indicators_city.json and F312 refills it (stat-census duplicate finding); revert by appending back.",
+ "rows": [
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Bellevue",
+    "geography_level": "City",
+    "geography_name": "Bellevue",
+    "race_group": "aian",
+    "value": 1.77,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 6,
+    "denominator": 339
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Grand Island",
+    "geography_level": "City",
+    "geography_name": "Grand Island",
+    "race_group": "aian",
+    "value": 2.78,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 7,
+    "denominator": 252
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Kearney",
+    "geography_level": "City",
+    "geography_name": "Kearney",
+    "race_group": "aian",
+    "value": 6.54,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 7,
+    "denominator": 107
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Lincoln",
+    "geography_level": "City",
+    "geography_name": "Lincoln",
+    "race_group": "aian",
+    "value": 6.24,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 59,
+    "denominator": 946
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:North Platte",
+    "geography_level": "City",
+    "geography_name": "North Platte",
+    "race_group": "aian",
+    "value": 9.38,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 12,
+    "denominator": 128
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Omaha",
+    "geography_level": "City",
+    "geography_name": "Omaha",
+    "race_group": "aian",
+    "value": 5.89,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 91,
+    "denominator": 1545
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Rushville",
+    "geography_level": "City",
+    "geography_name": "Rushville",
+    "race_group": "aian",
+    "value": 19.82,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 22,
+    "denominator": 111
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Schuyler",
+    "geography_level": "City",
+    "geography_name": "Schuyler",
+    "race_group": "aian",
+    "value": 16.22,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 54,
+    "denominator": 333
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:South Sioux City",
+    "geography_level": "City",
+    "geography_name": "South Sioux City",
+    "race_group": "aian",
+    "value": 14.5,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 39,
+    "denominator": 269
+   }
+  },
+  {
+   "file": "geo_indicators_city.json",
+   "row": {
+    "indicator_id": "unemployment_rate",
+    "domain": "economics",
+    "geography_id": "City:Walthill",
+    "geography_level": "City",
+    "geography_name": "Walthill",
+    "race_group": "aian",
+    "value": 18.29,
+    "year": 2022,
+    "unit": "percent",
+    "suppressed": false,
+    "source": "acs5_2022_C23002C",
+    "label": "Unemployment Rate (%)",
+    "raceth_label": "American Indian/Alaska Native",
+    "numerator": 47,
+    "denominator": 257
+   }
+  }
+ ]
+}

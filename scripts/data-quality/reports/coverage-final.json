@@ -1,0 +1,132 @@
+{
+ "generatedBy": "scripts/data-quality/coverage-report.mjs",
+ "registryIds": 6444,
+ "liveIds": 1173,
+ "idsWithAnyGap": 1065,
+ "gapClasses": {
+  "SOURCE_NOT_PUBLISHED": 958,
+  "SINGLE_VINTAGE_LEGACY": 31,
+  "CONCEPT_COVERED": 49,
+  "POLICY_SUPPRESSED": 27
+ },
+ "matrix": {
+  "cells": 48640,
+  "published": 6597384,
+  "served": 3723891,
+  "policySmallN": 2540356,
+  "explicitSuppressed": 333137,
+  "open": 0,
+  "coveragePct": 100,
+  "strictPct": 56.44
+ },
+ "idsServingLevel": {
+  "county": 511,
+  "state": 997,
+  "place": 367,
+  "tract": 185,
+  "zcta": 243,
+  "cbsa": 44,
+  "us": 33,
+  "district": 1,
+  "school": 2
+ },
+ "idsServingRace": {
+  "aian": 839,
+  "all": 795,
+  "asian": 813,
+  "black": 963,
+  "hispanic": 742,
+  "nhpi": 591,
+  "white": 865,
+  "multiracial": 651,
+  "other": 374,
+  "people_of_color": 35,
+  "unreported": 85
+ },
+ "byDomain": {
+  "economics": {
+   "ids": 108,
+   "completeLevels": 17,
+   "completeRaces": 27,
+   "complete": 15
+  },
+  "workforce": {
+   "ids": 49,
+   "completeLevels": 13,
+   "completeRaces": 21,
+   "complete": 13
+  },
+  "education": {
+   "ids": 117,
+   "completeLevels": 43,
+   "completeRaces": 14,
+   "complete": 13
+  },
+  "infrastructure": {
+   "ids": 26,
+   "completeLevels": 23,
+   "completeRaces": 14,
+   "complete": 14
+  },
+  "demographics": {
+   "ids": 46,
+   "completeLevels": 8,
+   "completeRaces": 13,
+   "complete": 8
+  },
+  "housing": {
+   "ids": 105,
+   "completeLevels": 30,
+   "completeRaces": 31,
+   "complete": 20
+  },
+  "social_services": {
+   "ids": 12,
+   "completeLevels": 8,
+   "completeRaces": 5,
+   "complete": 5
+  },
+  "health": {
+   "ids": 414,
+   "completeLevels": 4,
+   "completeRaces": 135,
+   "complete": 4
+  },
+  "health_insurance": {
+   "ids": 14,
+   "completeLevels": 6,
+   "completeRaces": 6,
+   "complete": 6
+  },
+  "criminal_justice": {
+   "ids": 144,
+   "completeLevels": 6,
+   "completeRaces": 9,
+   "complete": 6
+  },
+  "child_family_welfare": {
+   "ids": 25,
+   "completeLevels": 0,
+   "completeRaces": 0,
+   "complete": 0
+  },
+  "civic": {
+   "ids": 24,
+   "completeLevels": 5,
+   "completeRaces": 4,
+   "complete": 4
+  },
+  "environmental_health": {
+   "ids": 5,
+   "completeLevels": 0,
+   "completeRaces": 0,
+   "complete": 0
+  },
+  "social_justice": {
+   "ids": 84,
+   "completeLevels": 0,
+   "completeRaces": 0,
+   "complete": 0
+  }
+ }
+}

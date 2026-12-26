@@ -1,0 +1,591 @@
+{
+ "domain": "health",
+ "subTopic": "disability_benefits",
+ "pulled_at": "2026-12-24T10:55:04Z",
+ "script": "scripts/data-pull/disability/benefits/build_benefits.py",
+ "files": {
+  "geo_indicators_disability_benefits_ssa_ssi.json": {
+   "output_file": "geo_indicators_disability_benefits_ssa_ssi.json",
+   "source": "U.S. Social Security Administration, SSI Recipients by State and County (https://www.ssa.gov/policy/docs/statcomps/ssi_sc/)",
+   "tables": "SSI Recipients by State and County, Table 3 (1998-2025; 1998-2002 from the HTML editions)",
+   "vintages": "1998-2025",
+   "geo_levels": [
+    "county",
+    "state"
+   ],
+   "indicators": [
+    "dd.ssa.ssi_65plus_per_1000",
+    "dd.ssa.ssi_adults_18_64_per_1000",
+    "dd.ssa.ssi_avg_monthly_payment",
+    "dd.ssa.ssi_blind_disabled_per_1000",
+    "dd.ssa.ssi_children_per_1000_children",
+    "dd.ssa.ssi_recipients_18_64",
+    "dd.ssa.ssi_recipients_65plus",
+    "dd.ssa.ssi_recipients_aged",
+    "dd.ssa.ssi_recipients_also_oasdi",
+    "dd.ssa.ssi_recipients_blind_disabled",
+    "dd.ssa.ssi_recipients_per_1000",
+    "dd.ssa.ssi_recipients_total",
+    "dd.ssa.ssi_recipients_under18"
+   ],
+   "script": "scripts/data-pull/disability/benefits/build_benefits.py",
+   "pulled_at": "2026-12-24T10:55:04Z",
+   "note": "SSA suppresses small cells as (X): staged as suppressed rows with a reason, never 0. Rates use ACS 5-year population of the same year (2009-2024); December 2025 has no matching ACS 5-year yet and 1998-2008 predate ACS 5-year county estimates.",
+   "rows": 25951,
+   "bytes": 11768518,
+   "suppressed_rows": 8863,
+   "races": [
+    "all"
+   ],
+   "years": [
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "geo_indicators_disability_benefits_ssa_oasdi.json": {
+   "output_file": "geo_indicators_disability_benefits_ssa_oasdi.json",
+   "source": "U.S. Social Security Administration, OASDI Beneficiaries by State and County (https://www.ssa.gov/policy/docs/statcomps/oasdi_sc/)",
+   "tables": "OASDI Beneficiaries by State and County, Tables 4 and 5 (1999-2025; 1999-2003 from the HTML editions)",
+   "vintages": "1999-2025",
+   "geo_levels": [
+    "county",
+    "state"
+   ],
+   "indicators": [
+    "dd.ssa.oasdi_disabled_worker_avg_benefit",
+    "dd.ssa.oasdi_disabled_worker_children",
+    "dd.ssa.oasdi_disabled_worker_share",
+    "dd.ssa.oasdi_disabled_worker_spouses",
+    "dd.ssa.oasdi_disabled_workers",
+    "dd.ssa.oasdi_disabled_workers_per_1000"
+   ],
+   "script": "scripts/data-pull/disability/benefits/build_benefits.py",
+   "pulled_at": "2026-12-24T10:55:04Z",
+   "note": "County counts are controlled-rounded to multiples of 5 by SSA; state totals are true totals. Disabled adult children are not published separately.",
+   "rows": 11683,
+   "bytes": 5665619,
+   "suppressed_rows": 0,
+   "races": [
+    "all"
+   ],
+   "years": [
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "geo_indicators_disability_benefits_ssa_oasdi_zcta.json": {
+   "output_file": "geo_indicators_disability_benefits_ssa_oasdi_zcta.json",
+   "source": "U.S. Social Security Administration, OASDI Beneficiaries by State and ZIP Code (https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/)",
+   "tables": "OASDI Beneficiaries by State and ZIP Code (2003-2024)",
+   "vintages": "2003-2024",
+   "geo_levels": [
+    "zcta"
+   ],
+   "indicators": [
+    "dd.ssa.oasdi_zip_disabled_worker_share",
+    "dd.ssa.oasdi_zip_disabled_workers"
+   ],
+   "script": "scripts/data-pull/disability/benefits/build_benefits.py",
+   "pulled_at": "2026-12-24T10:55:04Z",
+   "note": "SSA ZIP Code is NOT a ZCTA: values are placed on the ZCTA with the same 5-digit number via public/data/geo_crosswalk.json; ZIPs without a ZCTA are ledgered, not staged. ZIPs below SSA threshold are not published.",
+   "rows": 25824,
+   "bytes": 13614391,
+   "suppressed_rows": 0,
+   "races": [
+    "all"
+   ],
+   "years": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  "geo_indicators_disability_benefits_medicare.json": {
+   "output_file": "geo_indicators_disability_benefits_medicare.json",
+   "source": "CMS data.cms.gov: Medicare Monthly Enrollment; Medicare Geographic Variation - by National, State and County",
+   "tables": "CMS Medicare Aged and Disabled by State and County PDFs (as of July 1, 2008-2011); Medicare Monthly Enrollment (Year rows, 2013-2025); Medicare Geographic Variation by National, State and County (state, age <65, 2014-2024); ACS 5-year B01001 for denominators",
+   "vintages": "2008-2025",
+   "geo_levels": [
+    "county",
+    "state"
+   ],
+   "indicators": [
+    "dd.medicare.disabled_beneficiaries",
+    "dd.medicare.disabled_beneficiaries_per_1000",
+    "dd.medicare.disabled_beneficiary_share",
+    "dd.medicare.under65_dual_share",
+    "dd.medicare.under65_race_share"
+   ],
+   "script": "scripts/data-pull/disability/benefits/build_benefits.py",
+   "pulled_at": "2026-12-24T10:55:04Z",
+   "note": "2008-2011 are July-1 counts from the older CMS PDFs (2012 PDF not used: different universe; no state total line except 2010); 2013-2025 are annual averages. Counts of 1-10 are suppressed by CMS. State race shares for beneficiaries under 65 come from Geographic Variation (no county race breakdown for the disabled exists). 2025 has no matching ACS 5-year for the per-1,000 rate.",
+   "rows": 4653,
+   "bytes": 2395047,
+   "suppressed_rows": 425,
+   "races": [
+    "all",
+    "black",
+    "hispanic",
+    "other",
+    "white"
+   ],
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "geo_indicators_disability_benefits_hud_state_county_place.json": {
+   "output_file": "geo_indicators_disability_benefits_hud_state_county_place.json",
+   "source": "HUD User, Picture of Subsidized Households (https://www.huduser.gov/portal/datasets/assthsg.html)",
+   "tables": "Picture of Subsidized Households STATE / COUNTY / PLACE extracts 2009-2025, program 1 (all HUD programs)",
+   "vintages": "2009-2025",
+   "geo_levels": [
+    "county",
+    "place",
+    "state"
+   ],
+   "indicators": [
+    "dd.hud.disabled_head_62plus_pct",
+    "dd.hud.disabled_head_pct",
+    "dd.hud.disabled_head_under62_pct",
+    "dd.hud.disabled_member_pct",
+    "dd.hud.disabled_persons_pct"
+   ],
+   "script": "scripts/data-pull/disability/benefits/build_benefits.py",
+   "pulled_at": "2026-12-24T10:55:04Z",
+   "note": "HUD publishes whole percents; codes -1/-4/-5 become suppressed rows. Only places/counties with assisted housing appear in the source.",
+   "rows": 20679,
+   "bytes": 11768596,
+   "suppressed_rows": 10852,
+   "races": [
+    "all"
+   ],
+   "years": [
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "geo_indicators_disability_benefits_hud_tract.json": {
+   "output_file": "geo_indicators_disability_benefits_hud_tract.json",
+   "source": "HUD User, Picture of Subsidized Households (https://www.huduser.gov/portal/datasets/assthsg.html)",
+   "tables": "Picture of Subsidized Households TRACT_MO_WY extracts 2012-2025, program 1 (all HUD programs)",
+   "vintages": "2014-2025",
+   "geo_levels": [
+    "tract"
+   ],
+   "indicators": [
+    "dd.hud.disabled_head_62plus_pct",
+    "dd.hud.disabled_head_pct",
+    "dd.hud.disabled_head_under62_pct",
+    "dd.hud.disabled_member_pct",
+    "dd.hud.disabled_persons_pct"
+   ],
+   "script": "scripts/data-pull/disability/benefits/build_benefits.py",
+   "pulled_at": "2026-12-24T10:55:04Z",
+   "note": "Tract ids kept only when present in the atlas tract crosswalk (2012-2021 files use 2010 tract boundaries, 2022+ 2020 boundaries; tract_boundaries field says which).",
+   "rows": 20261,
+   "bytes": 12456356,
+   "suppressed_rows": 8131,
+   "races": [
+    "all"
+   ],
+   "years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  }
+ },
+ "skipped": {
+  "SSA county row not an atlas county (e.g. Unknown)": {
+   "n": 6,
+   "examples": [
+    [
+     "ssi_sc",
+     "1998",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "1999",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2001",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2002",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2003",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2004",
+     "Unknown"
+    ]
+   ]
+  },
+  "SSA county row absent from the source table (not zero)": {
+   "n": 3,
+   "examples": [
+    [
+     "ssi_sc",
+     "2000",
+     "Banner County"
+    ],
+    [
+     "ssi_sc",
+     "2001",
+     "Banner County"
+    ],
+    [
+     "ssi_sc",
+     "2004",
+     "Banner County"
+    ]
+   ]
+  },
+  "SSA ZIP without a ZCTA in the atlas crosswalk": {
+   "n": 22,
+   "examples": [
+    [
+     "2003",
+     "7",
+     "['68101', '68119', '68120', '68155', '68509', '68737', '69031']"
+    ],
+    [
+     "2004",
+     "4",
+     "['68101', '68119', '68155', '68509']"
+    ],
+    [
+     "2005",
+     "4",
+     "['68101', '68119', '68155', '68509']"
+    ],
+    [
+     "2006",
+     "3",
+     "['68101', '68155', '68509']"
+    ],
+    [
+     "2007",
+     "3",
+     "['68101', '68155', '68509']"
+    ],
+    [
+     "2008",
+     "3",
+     "['68101', '68155', '68509']"
+    ]
+   ]
+  },
+  "CMS monthly row not matching an atlas geography": {
+   "n": 13,
+   "examples": [
+    [
+     "2013",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2014",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2015",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2016",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2017",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2018",
+     "County",
+     "Unknown",
+     "31999"
+    ]
+   ]
+  },
+  "CMS PDF row not matching an atlas geography (Unknown county)": {
+   "n": 2,
+   "examples": [
+    [
+     "2008",
+     "Unknown"
+    ],
+    [
+     "2009",
+     "Unknown"
+    ]
+   ]
+  },
+  "CMS PDF has no Nebraska state total line (state row not staged)": {
+   "n": 3,
+   "examples": [
+    [
+     "2008"
+    ],
+    [
+     "2009"
+    ],
+    [
+     "2011"
+    ]
+   ]
+  },
+  "HUD county id not an atlas county": {
+   "n": 17,
+   "examples": [
+    [
+     "2009",
+     "31999"
+    ],
+    [
+     "2010",
+     "31999"
+    ],
+    [
+     "2011",
+     "31999"
+    ],
+    [
+     "2012",
+     "31999"
+    ],
+    [
+     "2013",
+     "31999"
+    ],
+    [
+     "2014",
+     "31XXX"
+    ]
+   ]
+  },
+  "HUD place not in the City:<Name> bridge": {
+   "n": 487,
+   "examples": [
+    [
+     "2009",
+     "3109112",
+     "NE Cisco CDP"
+    ],
+    [
+     "2009",
+     "3115080",
+     "NE Elkhorn city"
+    ],
+    [
+     "2009",
+     "3139151",
+     "NE Pine Ridge CDP"
+    ],
+    [
+     "2009",
+     "3199998",
+     "NE Place unknown"
+    ],
+    [
+     "2009",
+     "3199999",
+     "NE Non-designated place"
+    ],
+    [
+     "2010",
+     "3109112",
+     "NE Cisco CDP"
+    ]
+   ]
+  },
+  "HUD tract id not in the atlas tract crosswalk (2010 boundaries)": {
+   "n": 193,
+   "examples": [
+    [
+     "2014",
+     "31XXXMISSIN"
+    ],
+    [
+     "2015",
+     "31XXXXXXXXX"
+    ],
+    [
+     "2016",
+     "31001999999"
+    ],
+    [
+     "2016",
+     "31013999999"
+    ],
+    [
+     "2016",
+     "31023999999"
+    ],
+    [
+     "2016",
+     "31025999999"
+    ]
+   ]
+  },
+  "HUD tract id not in the atlas tract crosswalk (2020 boundaries)": {
+   "n": 149,
+   "examples": [
+    [
+     "2022",
+     "31021999999"
+    ],
+    [
+     "2022",
+     "31027999999"
+    ],
+    [
+     "2022",
+     "31029999999"
+    ],
+    [
+     "2022",
+     "31031999999"
+    ],
+    [
+     "2022",
+     "31041999999"
+    ],
+    [
+     "2022",
+     "31047999999"
+    ]
+   ]
+  }
+ },
+ "missing_source_files": {}
+}

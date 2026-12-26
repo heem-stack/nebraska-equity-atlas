@@ -1,0 +1,97 @@
+{
+  "domain": "econ_dev_bea_api",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_bea_api_state_portion_rpp_2010_2025.json",
+      "source": "U.S. Bureau of Economic Analysis (BEA); BEA API https://apps.bea.gov/api/data",
+      "tables": "PARPP, PAIRPD",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "econdev_bea_pairpd_metro_portion_implicit_regional_price_deflator",
+        "econdev_bea_pairpd_nonmetro_portion_implicit_regional_price_deflator",
+        "econdev_bea_parpp_metro_portion_all_items",
+        "econdev_bea_parpp_metro_portion_goods",
+        "econdev_bea_parpp_metro_portion_services_housing",
+        "econdev_bea_parpp_metro_portion_services_other",
+        "econdev_bea_parpp_metro_portion_services_utilities",
+        "econdev_bea_parpp_nonmetro_portion_all_items",
+        "econdev_bea_parpp_nonmetro_portion_goods",
+        "econdev_bea_parpp_nonmetro_portion_services_housing",
+        "econdev_bea_parpp_nonmetro_portion_services_other",
+        "econdev_bea_parpp_nonmetro_portion_services_utilities"
+      ],
+      "rows": 192,
+      "suppressed_rows": 0,
+      "script": "scripts/data-pull/econ_dev/bea/api_build.py",
+      "pulled_at": "2026-12-25T02:20:18Z",
+      "note": "Nebraska metropolitan and nonmetropolitan portion regional price parities and deflators; stored on the state geography under separate indicator ids"
+    },
+    {
+      "output_file": "geo_indicators_econdev_bea_api_us_pce_price_2010_2025.json",
+      "source": "U.S. Bureau of Economic Analysis (BEA); BEA API https://apps.bea.gov/api/data",
+      "tables": "NIPA T20304 (checked against T20305, T20306)",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "geo_levels": [
+        "us"
+      ],
+      "indicators": [
+        "econdev_bea_nipa_pce_price_index_durable_goods",
+        "econdev_bea_nipa_pce_price_index_excl_food_energy",
+        "econdev_bea_nipa_pce_price_index_food_beverages_offpremises",
+        "econdev_bea_nipa_pce_price_index_gasoline_energy_goods",
+        "econdev_bea_nipa_pce_price_index_goods",
+        "econdev_bea_nipa_pce_price_index_health_care",
+        "econdev_bea_nipa_pce_price_index_housing",
+        "econdev_bea_nipa_pce_price_index_housing_utilities",
+        "econdev_bea_nipa_pce_price_index_nondurable_goods",
+        "econdev_bea_nipa_pce_price_index_services",
+        "econdev_bea_nipa_pce_price_index_total",
+        "econdev_bea_nipa_pce_price_index_transportation_services"
+      ],
+      "rows": 192,
+      "suppressed_rows": 0,
+      "script": "scripts/data-pull/econ_dev/bea/api_build.py",
+      "pulled_at": "2026-12-25T02:20:18Z",
+      "note": "national PCE price indexes (2017 = 100); not a Nebraska series"
+    }
+  ],
+  "updated_at": "2026-12-25T02:20:18Z"
+}

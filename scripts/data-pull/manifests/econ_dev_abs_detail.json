@@ -1,0 +1,37 @@
+{
+  "domain": "econ_dev_abs_detail",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_abs_state_detail_2017_2024.json",
+      "source": "U.S. Census Bureau, Annual Business Survey (ABS), Company Summary; U.S. Census Bureau, Nonemployer Statistics by Demographics (NES-D), Company Summary",
+      "tables": "ABSCS, ABSNESD (NAICS 2-digit sector x owner race)",
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "econdev_abs_employer_employment_by_sector",
+        "econdev_abs_employer_firms_by_sector",
+        "econdev_abs_employer_receipts_by_sector",
+        "econdev_abs_nonemployer_firms_by_sector",
+        "econdev_abs_nonemployer_receipts_by_sector"
+      ],
+      "rows": 3948,
+      "suppressed_rows": 1254,
+      "script": "scripts/data-pull/econ_dev/abs.py",
+      "pulled_at": "2026-12-24T20:10:58Z",
+      "note": "State-only sector detail by owner race; separate file because of state shard budget"
+    }
+  ],
+  "updated_at": "2026-12-24T20:10:58Z"
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "health_vital_deaths_cdi",
+ "file": {
+  "geo_indicators_health_vital_deaths_cdi_state_2015_2022.json": {
+   "rows": 648,
+   "suppressed_rows": 341,
+   "ids": [
+    "nea_vital_cdi_asthma_death_rate",
+    "nea_vital_cdi_asthma_death_rate_female",
+    "nea_vital_cdi_asthma_death_rate_male",
+    "nea_vital_cdi_asthma_deaths",
+    "nea_vital_cdi_chronic_liver_disease_death_rate",
+    "nea_vital_cdi_chronic_liver_disease_death_rate_female",
+    "nea_vital_cdi_chronic_liver_disease_death_rate_male",
+    "nea_vital_cdi_chronic_liver_disease_deaths",
+    "nea_vital_cdi_copd_any_45plus_death_rate",
+    "nea_vital_cdi_copd_any_45plus_death_rate_female",
+    "nea_vital_cdi_copd_any_45plus_death_rate_male",
+    "nea_vital_cdi_copd_any_45plus_deaths",
+    "nea_vital_cdi_copd_underlying_45plus_death_rate",
+    "nea_vital_cdi_copd_underlying_45plus_death_rate_female",
+    "nea_vital_cdi_copd_underlying_45plus_death_rate_male",
+    "nea_vital_cdi_copd_underlying_45plus_deaths",
+    "nea_vital_cdi_coronary_heart_disease_death_rate",
+    "nea_vital_cdi_coronary_heart_disease_death_rate_female",
+    "nea_vital_cdi_coronary_heart_disease_death_rate_male",
+    "nea_vital_cdi_coronary_heart_disease_deaths",
+    "nea_vital_cdi_diabetes_death_rate",
+    "nea_vital_cdi_diabetes_death_rate_female",
+    "nea_vital_cdi_diabetes_death_rate_male",
+    "nea_vital_cdi_diabetes_deaths",
+    "nea_vital_cdi_diabetic_ketoacidosis_death_rate",
+    "nea_vital_cdi_diabetic_ketoacidosis_death_rate_female",
+    "nea_vital_cdi_diabetic_ketoacidosis_death_rate_male",
+    "nea_vital_cdi_diabetic_ketoacidosis_deaths",
+    "nea_vital_cdi_heart_disease_death_rate",
+    "nea_vital_cdi_heart_disease_death_rate_female",
+    "nea_vital_cdi_heart_disease_death_rate_male",
+    "nea_vital_cdi_heart_disease_deaths",
+    "nea_vital_cdi_stroke_death_rate",
+    "nea_vital_cdi_stroke_death_rate_female",
+    "nea_vital_cdi_stroke_death_rate_male",
+    "nea_vital_cdi_stroke_deaths"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "cdi",
+   "id": "hksd-2xuw",
+   "period": "2015-2022"
+  }
+ ],
+ "pulled_at": "2026-12-24T03:34:03Z",
+ "notes": {
+  "skipped": {
+   "valuetype:Crude Rate": 360,
+   "sex_count_not_loaded": 72,
+   "question_not_in_scope:Colon and rectum (colorectal) cancer mortality among all people, under": 72,
+   "question_not_in_scope:Breast cancer mortality among all females, underlying cause": 54,
+   "question_not_in_scope:Cervical cancer mortality among all females, underlying cause": 54,
+   "question_not_in_scope:Lung and bronchial cancer mortality among all people, underlying cause": 72,
+   "question_not_in_scope:Prostate cancer mortality among all males, underlying cause": 54,
+   "question_not_in_scope:Invasive cancer (all sites combined) mortality among all people, under": 72
+  },
+  "not_loaded": "CDI crude rates (derivable) and age-stratified rows (shard budget); sex strata loaded for rates only",
+  "license": "CDC open data (public domain US government work)"
+ }
+}

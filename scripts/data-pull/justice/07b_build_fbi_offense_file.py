@@ -33,7 +33,7 @@ GROUPS = {
     'dui': ('Driving under the influence', [260]), 'liquor_law': ('Liquor law violations', [270]), 'disorderly_conduct': ('Disorderly conduct', [290]),
     'vagrancy': ('Vagrancy', [300]), 'family_offenses': ('Offenses against family and children', [250]), 'fraud': ('Fraud', [190]), 'all_other': ('All other offenses', [310]),
     'forgery_counterfeiting': ('Forgery and counterfeiting', [180]), 'embezzlement': ('Embezzlement', [200]), 'sex_offenses_nonforcible': ('Sex offenses (non-forcible)', [240]),
-    'human_trafficking': ('Human trafficking', [101, 141, 142, 143]),
+    'human_trafficking': ('Human trafficking', [101]),   # id 101 alone equals the CDE named 'Human Trafficking' total (1 in 2019, 2 in 2022, 10 in 2025); ids 141-143 are other offenses that matched by coincidence of totals (stat-apidata 2026-12-23: served 28/8/20 summed unrelated ids)
 }
 SRC = 'FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)'
 rows = []; REG = {}
@@ -56,7 +56,7 @@ for g, (lab, ids) in GROUPS.items():
                 elif k.startswith('Asian,') and v: tot['asian_nhpi_combined'] += v
         if not ok: continue
         cov = fbs[ys].get('coverage_pct_mean')
-        cf_ = None if cov is None or cov >= 90 else ('low_agency_coverage_lt80pct' if cov < 80 else 'agency_coverage_80_90pct')
+        cf_ = None if cov is None or cov >= 99 else ('low_agency_coverage_lt80pct' if cov < 80 else 'agency_coverage_80_90pct' if cov < 90 else 'agency_coverage_90_99pct_rate_understated')
         fl = f'{cf_} ({cov}% pop coverage)' if cf_ else None
         tot['all'] = sum(v for k_, v in tot.items() if k_ != 'all')            # every race category reported (incl. Unknown and the combined Asian-NHPI era)
         for race in ('all', 'white', 'black', 'aian', 'asian', 'nhpi', 'other'):

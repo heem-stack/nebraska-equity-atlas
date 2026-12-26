@@ -1,0 +1,12 @@
+"Notes"	"State"	"State Code"	"Single Race 6"	"Single Race 6 Code"	"Hispanic Origin"	"Hispanic Origin Code"	"Year"	"Year Code"	"ICD-10 113 Cause List"	"ICD-10 113 Cause List Code"	"Deaths"	"Population"	"Crude Rate"	"Age Adjusted Rate"	"Age Adjusted Rate Lower 95% Confidence Interval"	"Age Adjusted Rate Upper 95% Confidence Interval"	"Age Adjusted Rate Standard Error"
+	"Nebraska"	"31"	"White"	"1"	"Not Hispanic or Latino"	"2186-2"	"2022"	"2022"	"#Diseases of heart (I00-I09,I11,I13,I20-I51)"	"GR113-054"	"3,870"	"1,478,000"	"261.8"	"150.2"	"145.4"	"155.0"	"2.46"
+	"Nebraska"	"31"	"Black or African American"	"2"	"Not Hispanic or Latino"	"2186-2"	"2022"	"2022"	"#Diseases of heart (I00-I09,I11,I13,I20-I51)"	"GR113-054"	"152"	"89,000"	"170.8"	"205.1"	"172.0"	"238.2"	"16.9"
+	"Nebraska"	"31"	"Asian"	"3"	"Not Hispanic or Latino"	"2186-2"	"2022"	"2022"	"#Diseases of heart (I00-I09,I11,I13,I20-I51)"	"GR113-054"	"Suppressed"	"61,000"	"Suppressed"	"Suppressed"	"Suppressed"	"Suppressed"	"Suppressed"
+	"Nebraska"	"31"	"American Indian or Alaska Native"	"4"	"Not Hispanic or Latino"	"2186-2"	"2022"	"2022"	"#Diseases of heart (I00-I09,I11,I13,I20-I51)"	"GR113-054"	"14"	"13,000"	"107.7 (Unreliable)"	"126.3 (Unreliable)"	"60.1"	"212.9"	"34.2"
+	"Nebraska"	"31"	"All Races"	"All"	"Hispanic or Latino"	"2135-2"	"2022"	"2022"	"#Diseases of heart (I00-I09,I11,I13,I20-I51)"	"GR113-054"	"110"	"240,000"	"45.8"	"98.4"	"80.3"	"116.5"	"9.2"
+	"Nebraska"	"31"	"Asian or Pacific Islander"	"5"	"Not Hispanic or Latino"	"2186-2"	"2022"	"2022"	"#Diseases of heart (I00-I09,I11,I13,I20-I51)"	"GR113-054"	"20"	"62,000"	"32.3"	"60.0"	"30.0"	"90.0"	"15.0"
+
+"---"
+"Dataset: Underlying Cause of Death, 2018-2024, Single Race"
+"Query Parameters:"
+"Group By: State; Single Race 6; Hispanic Origin; Year; ICD-10 113 Cause List"

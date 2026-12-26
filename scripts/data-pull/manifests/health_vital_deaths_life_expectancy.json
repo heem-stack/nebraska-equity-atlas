@@ -1,0 +1,50 @@
+{
+ "domain": "health_vital_deaths_life_expectancy",
+ "file": {
+  "geo_indicators_health_vital_deaths_life_expectancy_2010_2021.json": {
+   "rows": 545,
+   "suppressed_rows": 34,
+   "ids": [
+    "nea_vital_nchs_life_expectancy_state",
+    "nea_vital_nchs_life_expectancy_state_female",
+    "nea_vital_nchs_life_expectancy_state_male",
+    "nea_vital_usaleep_life_expectancy_state",
+    "nea_vital_usaleep_life_expectancy_tract"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "usaleep",
+   "id": "5h56-n989",
+   "period": "2010-2015"
+  },
+  {
+   "kind": "state_life_table",
+   "id": "a5a8-jsrq",
+   "period": "2018"
+  },
+  {
+   "kind": "state_life_table",
+   "id": "ncvk-7amm",
+   "period": "2019"
+  },
+  {
+   "kind": "state_life_table",
+   "id": "ss2j-8ajj",
+   "period": "2020"
+  },
+  {
+   "kind": "state_life_table",
+   "id": "it4f-frdc",
+   "period": "2021"
+  }
+ ],
+ "pulled_at": "2026-12-24T04:45:11Z",
+ "notes": {
+  "tract_source_rows": 532,
+  "tract_rows_written": 532,
+  "tract_unmatched": 0,
+  "tract_unmatched_examples": []
+ }
+}

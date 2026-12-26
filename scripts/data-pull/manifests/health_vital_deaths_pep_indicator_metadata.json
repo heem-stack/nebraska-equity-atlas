@@ -1,0 +1,33 @@
+{
+ "nea_vital_pep_death_rate": {
+  "label": "Crude death rate per 1,000 residents (Census population estimates)",
+  "domain": "health",
+  "unit": "rate",
+  "per": "per 1,000 residents",
+  "kind": "rate",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Estimated deaths per 1,000 average residents in the July-to-June year shown (Census RDEATH). Crude rate: not age-adjusted, so it mostly reflects the age structure of the area. All races combined.",
+  "source": "U.S. Census Bureau Population Estimates Program, components of change (estimates built from NCHS death records)",
+  "vintage": "2011-2024",
+  "subtopic": "deaths_total",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All races combined."
+ },
+ "nea_vital_pep_deaths": {
+  "label": "Deaths (Census population estimates)",
+  "domain": "health",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Estimated number of deaths of residents in the 12 months from July 1 of the previous year to June 30 of the year shown, from the Census Bureau Population Estimates Program components of change (built from NCHS death records). All races combined.",
+  "source": "U.S. Census Bureau Population Estimates Program, components of change (estimates built from NCHS death records)",
+  "vintage": "2011-2024",
+  "subtopic": "deaths_total",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All races combined; PEP deaths are not published by race."
+ }
+}

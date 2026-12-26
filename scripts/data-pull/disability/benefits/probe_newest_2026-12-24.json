@@ -1,0 +1,38 @@
+{
+ "https://www.ssa.gov/policy/docs/statcomps/ssi_sc/1998/ne.html": [
+  "OK",
+  35805
+ ],
+ "https://www.ssa.gov/policy/docs/statcomps/ssi_sc/1997/ne.html": [
+  "ERR",
+  "HTTP 404 for https://www.ssa.g"
+ ],
+ "https://www.ssa.gov/policy/docs/statcomps/oasdi_sc/1998/ne.html": [
+  "ERR",
+  "HTTP 404 for https://www.ssa.g"
+ ],
+ "https://www.ssa.gov/policy/docs/statcomps/ssi_sc/2026/ne.xlsx": [
+  "ERR",
+  "HTTP 404 for https://www.ssa.g"
+ ],
+ "https://www.ssa.gov/policy/docs/statcomps/oasdi_sc/2026/ne.xlsx": [
+  "ERR",
+  "HTTP 404 for https://www.ssa.g"
+ ],
+ "https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2025/ne.xlsx": [
+  "ERR",
+  "HTTP 404 for https://www.ssa.g"
+ ],
+ "https://www.ssa.gov/policy/docs/statcomps/oasdi_zip/2026/ne.xlsx": [
+  "ERR",
+  "HTTP 404 for https://www.ssa.g"
+ ],
+ "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicareenrpts/downloads/county2008.pdf": [
+  "OK",
+  1281517
+ ],
+ "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/medicareenrpts/downloads/county2013.pdf": [
+  "ERR",
+  "HTTP 404 for https://www.cms.g"
+ ]
+}

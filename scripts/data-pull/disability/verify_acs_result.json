@@ -1,0 +1,28 @@
+{
+ "verified_at": "2026-12-24T05:47:00Z",
+ "seed": 20261223,
+ "staged_cells": {
+  "n": 360,
+  "agree": 360,
+  "disagree": [],
+  "n_disagree": 0,
+  "no_api_record": 0,
+  "agreement_rate": 1.0
+ },
+ "b18101_existing_race_rows": {
+  "n": 288,
+  "agree": 288,
+  "disagree": [],
+  "n_disagree": 0,
+  "no_api_record": 0,
+  "agreement_rate": 1.0
+ },
+ "by_level": {
+  "zcta": 75,
+  "county": 75,
+  "tract": 75,
+  "state": 60,
+  "place": 75
+ },
+ "method": "hard-coded variable numbers + get=group(TABLE) one geography at a time; independent MOE formula; tolerance value 0.006, MOE 0.02, counts exact"
+}

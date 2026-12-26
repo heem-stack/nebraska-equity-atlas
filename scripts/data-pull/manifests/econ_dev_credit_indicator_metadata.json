@@ -1,0 +1,1745 @@
+{
+ "econdev_fed_cdfi_fund_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "CDFI Fund awards to Nebraska recipients obligated by recipient county (federal fiscal year, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 43,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by recipient county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2017,
+   2026
+  ]
+ },
+ "econdev_fed_eda_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "Economic Development Administration awards obligated (federal fiscal year, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 130,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "econdev_fed_rd_rhs_direct_payments_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017). Rental assistance and similar payments to landlords and tenants, not business credit.",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_rd_gapfill_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county"
+  ],
+  "kind": "amount",
+  "label": "USDA Rural Housing Service direct payments (rental assistance and similar) awarded in the county (federal fiscal year, dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 839,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (USDA Rural Development sub-agency awards by county of performance)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "econdev_fed_sba_assist_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "SBA small business assistance grants obligated: development centers, women's business centers, technical assistance (federal fiscal year, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 49,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2017,
+   2026
+  ]
+ },
+ "econdev_fed_sba_disaster_loans_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017). USAspending places only a small part of the COVID-19 EIDL loans by county (see eidl_covid_amount_usd for the SBA file); this series is NOT the full EIDL volume.",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "SBA disaster assistance loan dollars as recorded on USAspending (federal fiscal year, loan face value, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 450,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "econdev_fed_sba_eidl_advance_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "SBA COVID-19 EIDL Advance grants obligated (federal fiscal year, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 247,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2020,
+   2026
+  ]
+ },
+ "econdev_fed_sba_ppp_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017). PPP loans are recorded here by federal fiscal year of the transaction; use ppp_* ids for loans by borrower race and calendar year.",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "SBA Paycheck Protection Program loan dollars as recorded on USAspending (federal fiscal year, loan face value, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 220,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2020,
+   2023
+  ]
+ },
+ "econdev_fed_sba_rrf_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "SBA Restaurant Revitalization Fund grants obligated (federal fiscal year, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 75,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "econdev_fed_sba_svog_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "SBA Shuttered Venue Operators Grant dollars obligated (federal fiscal year, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 45,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2021,
+   2023
+  ]
+ },
+ "econdev_fed_ssbci_ta_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Federal obligations (loans: face value of the action) in nominal dollars, federal fiscal year (October-September), as recorded on USAspending.gov, net of de-obligations (a value can be zero or negative). Counties are the place of performance (CDFI Fund: recipient county, because those awards carry no place of performance); the state row also includes awards with no county recorded. A county with no recorded award in a year has no row (not zero). USAspending records for fiscal years before FY2017 are less complete (DATA Act reporting began in 2017).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_awards_state_county_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "Treasury State Small Business Credit Initiative technical assistance grants obligated (federal fiscal year, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 3,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year)",
+  "subtopic": "federal_economic_development_awards",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2023,
+   2025
+  ]
+ },
+ "eidl_covid_amount_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Face value of COVID-19 EIDL loans approved April 2 to November 14 2020, net of later reductions, nominal dollars (cap $150,000 per loan in 2020). Covers only the file SBA published (data as of 2020-12-01); later EIDL approvals are not in it. County = place of performance; ZIP and place = recipient address.",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_eidl_covid_place_2020.json",
+   "geo_indicators_econdev_credit_eidl_covid_state_county_2020.json",
+   "geo_indicators_econdev_credit_eidl_covid_zcta_2020.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "COVID-19 EIDL loan dollars approved April to November 2020 (SBA, face value net of reductions, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 1132,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, COVID-19 EIDL loan actions approved 2020-04-02 to 2020-11-14 (data.sba.gov, delivered April 2021)",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "2020",
+  "years": [
+   2020,
+   2020
+  ]
+ },
+ "eidl_covid_avg_loan_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Average COVID-19 EIDL loan (net face value per loan), nominal dollars. Suppressed when fewer than 5 loans. Covers only the file SBA published (data as of 2020-12-01); later EIDL approvals are not in it. County = place of performance; ZIP and place = recipient address.",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_eidl_covid_place_2020.json",
+   "geo_indicators_econdev_credit_eidl_covid_state_county_2020.json",
+   "geo_indicators_econdev_credit_eidl_covid_zcta_2020.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "Average COVID-19 EIDL loan size, April to November 2020 approvals (SBA, nominal dollars)",
+  "measureType": "mean",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 800,
+   "with_counts": 800,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, COVID-19 EIDL loan actions approved 2020-04-02 to 2020-11-14 (data.sba.gov, delivered April 2021)",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "2020",
+  "years": [
+   2020,
+   2020
+  ]
+ },
+ "eidl_covid_loans": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Number of COVID-19 Economic Injury Disaster Loans approved April 2 to November 14 2020 (net of loans fully cancelled). Covers only the file SBA published (data as of 2020-12-01); later EIDL approvals are not in it. County = place of performance; ZIP and place = recipient address.",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_eidl_covid_place_2020.json",
+   "geo_indicators_econdev_credit_eidl_covid_state_county_2020.json",
+   "geo_indicators_econdev_credit_eidl_covid_zcta_2020.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "count",
+  "label": "COVID-19 EIDL loans approved April to November 2020 (SBA, net of cancelled loans)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 1132,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, COVID-19 EIDL loan actions approved 2020-04-02 to 2020-11-14 (data.sba.gov, delivered April 2021)",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "2020",
+  "years": [
+   2020,
+   2020
+  ]
+ },
+ "ppp_amount_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Initial approval amount in nominal dollars (as approved at origination, current-year dollars, not inflation-adjusted) of PPP loans to Nebraska borrowers, by borrower race. Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "PPP loan dollars approved by borrower race (SBA, nominal dollars, approval year)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 1504,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_amount_usd_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Initial approval amount in nominal dollars (as approved at origination, current-year dollars, not inflation-adjusted) of PPP loans to Nebraska borrowers, by borrower race. Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "PPP loan dollars approved by borrower race (SBA, nominal dollars, 2020-2021 combined)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 4813,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "ppp_avg_loan_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Average initial approval amount per PPP loan (nominal dollars) = dollars divided by loans, by borrower race. Suppressed when fewer than 5 loans. Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "amount",
+  "label": "Average PPP loan size by borrower race (SBA, nominal dollars, approval year)",
+  "measureType": "mean",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 639,
+   "with_counts": 639,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_avg_loan_usd_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Average initial approval amount per PPP loan (nominal dollars) = dollars divided by loans, by borrower race. Suppressed when fewer than 5 loans. Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "Average PPP loan size by borrower race (SBA, nominal dollars, 2020-2021 combined)",
+  "measureType": "mean",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 3715,
+   "with_counts": 3715,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "ppp_dollar_share_of_all": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Dollars to borrowers of the group as a percent of ALL PPP dollars in the area (denominator includes loans whose borrower race was not reported). Suppressed when the area has fewer than 100 loans. Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "share",
+  "label": "Share of all PPP dollars by borrower race, race not reported kept in the base (SBA, approval year)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 1113,
+   "with_counts": 1113,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_dollar_share_of_all_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Dollars to borrowers of the group as a percent of ALL PPP dollars in the area (denominator includes loans whose borrower race was not reported). Suppressed when the area has fewer than 100 loans. Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "share",
+  "label": "Share of all PPP dollars by borrower race, race not reported kept in the base (SBA, 2020-2021 combined)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 2349,
+   "with_counts": 2349,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "ppp_dollar_share_of_reported": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Dollars to borrowers of the group as a percent of PPP dollars to borrowers with the characteristic reported (same base as the loan share of reported). Suppressed when the base is under 100 loans. Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "share",
+  "label": "Share of PPP dollars by borrower race among loans with race or ethnicity reported (SBA, approval year)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 578,
+   "with_counts": 578,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_dollar_share_of_reported_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Dollars to borrowers of the group as a percent of PPP dollars to borrowers with the characteristic reported (same base as the loan share of reported). Suppressed when the base is under 100 loans. Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "share",
+  "label": "Share of PPP dollars by borrower race among loans with race or ethnicity reported (SBA, 2020-2021 combined)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 918,
+   "with_counts": 918,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "ppp_jobs_reported": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Number of employees reported by the borrower (JobsReported) on PPP loans to Nebraska borrowers, by borrower race. Self-reported by the borrower or lender, not audited. Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "count",
+  "label": "Jobs reported on PPP loans by borrower race (SBA, approval year)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 1504,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_jobs_reported_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Number of employees reported by the borrower (JobsReported) on PPP loans to Nebraska borrowers, by borrower race. Self-reported by the borrower or lender, not audited. Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "count",
+  "label": "Jobs reported on PPP loans by borrower race (SBA, 2020-2021 combined)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 4813,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "ppp_loan_share_of_all": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Loans to borrowers of the group as a percent of ALL PPP loans in the area (denominator includes loans whose borrower race was not reported, so the six groups plus not_reported sum to 100 percent except hispanic, which overlaps). Suppressed when the area has fewer than 100 loans. Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "share",
+  "label": "Share of all PPP loans by borrower race, race not reported kept in the base (SBA, approval year)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 1113,
+   "with_counts": 1113,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_loan_share_of_all_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Loans to borrowers of the group as a percent of ALL PPP loans in the area (denominator includes loans whose borrower race was not reported, so the six groups plus not_reported sum to 100 percent except hispanic, which overlaps). Suppressed when the area has fewer than 100 loans. Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "share",
+  "label": "Share of all PPP loans by borrower race, race not reported kept in the base (SBA, 2020-2021 combined)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 2349,
+   "with_counts": 2349,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "ppp_loan_share_of_reported": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Loans to borrowers of the group as a percent of PPP loans with the characteristic reported: race groups use loans whose Race was answered, hispanic uses loans whose Ethnicity was stated. Reported-only basis, a separate measure from the share of all loans; it overstates every reported group's share because most borrowers did not answer. Suppressed when the base is under 100 loans. Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "share",
+  "label": "Share of PPP loans by borrower race among loans with race or ethnicity reported (SBA, approval year)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 578,
+   "with_counts": 578,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_loan_share_of_reported_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 1,
+  "definition": "Loans to borrowers of the group as a percent of PPP loans with the characteristic reported: race groups use loans whose Race was answered, hispanic uses loans whose Ethnicity was stated. Reported-only basis, a separate measure from the share of all loans; it overstates every reported group's share because most borrowers did not answer. Suppressed when the base is under 100 loans. Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "neutral",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "share",
+  "label": "Share of PPP loans by borrower race among loans with race or ethnicity reported (SBA, 2020-2021 combined)",
+  "measureType": "composition",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 918,
+   "with_counts": 918,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "percent_0_100",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "ppp_loans": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Number of Paycheck Protection Program loans approved to borrowers with a Nebraska address, by borrower race (Race field) and, as a separate overlapping group, borrower ethnicity (Hispanic or Latino). Period: loans approved in the calendar year (approval date). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "state"
+  ],
+  "kind": "count",
+  "label": "PPP loans approved by borrower race (SBA, approval year)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 1504,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "2020-2021",
+  "years": [
+   2020,
+   2021
+  ]
+ },
+ "ppp_loans_2020_2021": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Number of Paycheck Protection Program loans approved to borrowers with a Nebraska address, by borrower race (Race field) and, as a separate overlapping group, borrower ethnicity (Hispanic or Latino). Period: the 2020 and 2021 approval years combined (all first-draw and second-draw loans approved April 2020 to 2021; pooled because cells below county are thin). Source: SBA PPP FOIA public loan file (as of 2024-09-30), borrower address in Nebraska; county = project county; place = borrower city; ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary).",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "count",
+  "label": "PPP loans approved by borrower race (SBA, 2020-2021 combined)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 4813,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "alone_any_origin",
+  "race_basis_note": "PPP borrower Race is a single self-reported field (White, Black or African American, Asian, American Indian or Alaska Native, Native Hawaiian or Other Pacific Islander, or Unanswered) and Ethnicity is a separate field: race groups are race alone in any ethnicity, hispanic = Ethnicity 'Hispanic or Latino' of any race (overlaps the race groups, never add them). Both fields are optional for the borrower (race Unanswered on 73 percent of Nebraska loans, ethnicity not stated on 66 percent), so values by race are lower bounds and the not_reported group is kept as its own group, never dropped or assigned. This is the race of the BORROWER (business owner as reported), not of the people the business employs or serves.",
+  "race_groups": [
+   "aian",
+   "all",
+   "asian",
+   "black",
+   "hispanic",
+   "nhpi",
+   "not_reported",
+   "white"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "2020-2021",
+  "years": [
+   2021,
+   2021
+  ]
+ },
+ "sba504_avg_loan_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Average gross approval per SBA 504 loan (nominal dollars) = dollars divided by loans. Suppressed when fewer than 5 loans. Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "Average SBA 504 loan size (SBA/CDC debenture per loan, nominal dollars)",
+  "measureType": "mean",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 99,
+   "with_counts": 99,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba504_gross_approval_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Gross approval amount of SBA 504 loans approved in the fiscal year, nominal dollars (the SBA/CDC debenture share; the private third-party lender share is a separate measure). Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "SBA 504 loan dollars approved (SBA/CDC debenture share, nominal dollars, federal fiscal year)",
+  "measureType": "total",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 2450,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba504_jobs_supported": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Jobs created plus jobs retained as reported by the lender on SBA 504 loan applications, loans approved in the fiscal year. SBA does not review, audit or validate these numbers. Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "count",
+  "label": "Jobs supported by SBA 504 loans (created plus retained, lender-reported)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 2450,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba504_loans": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Number of SBA 504 loans approved in the federal fiscal year (October-September) to borrowers with a Nebraska address, including loans later cancelled or not funded (approvals as recorded in the FOIA file as of 2026-09-30). Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "count",
+  "label": "SBA 504 loans approved (federal fiscal year)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 2450,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba504_third_party_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Third-party (bank) lender dollars in 504 projects approved in the fiscal year, nominal dollars; the SBA/CDC debenture share is the gross approval measure. Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "SBA 504 third-party lender dollars (private lender share of 504 projects, nominal dollars)",
+  "measureType": "total",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 2450,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba7a_avg_loan_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Average gross approval per SBA 7(a) loan (nominal dollars) = dollars divided by loans. Suppressed when fewer than 5 loans. Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "neutral",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "Average SBA 7(a) loan size (gross approval per loan, nominal dollars)",
+  "measureType": "mean",
+  "precision_basis": "source_publishes_none",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 806,
+   "with_counts": 806,
+   "with_moe": 0
+  },
+  "precision_note": "The source publishes no margin of error, standard error or counts for this series, so its precision cannot be assessed; show 'Reliability not reported'.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba7a_gross_approval_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Gross approval amount of SBA 7(a) loans approved in the fiscal year, nominal dollars (total loan including the unguaranteed share). Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "SBA 7(a) loan dollars approved (gross approval, nominal dollars, federal fiscal year)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 4713,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba7a_guaranteed_usd": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "SBA guaranteed amount of 7(a) loans approved in the fiscal year, nominal dollars. Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "nominal",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "amount",
+  "label": "SBA 7(a) guaranteed dollars approved (SBA guaranty, nominal dollars, federal fiscal year)",
+  "measureType": "total",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 4713,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "usd",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba7a_jobs_supported": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Jobs created plus jobs retained as reported by the lender on SBA 7(a) loan applications, loans approved in the fiscal year. SBA does not review, audit or validate these numbers. Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "count",
+  "label": "Jobs supported by SBA 7(a) loans (created plus retained, lender-reported)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 4713,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ },
+ "sba7a_loans": {
+  "comparableAcrossRaces": false,
+  "decimals": 0,
+  "definition": "Number of SBA 7(a) loans approved in the federal fiscal year (October-September) to borrowers with a Nebraska address, including loans later cancelled or not funded (approvals as recorded in the FOIA file as of 2026-09-30). Geography: borrower address state NE; county = project county; place = borrower city (exact match to a site place); ZIP = borrower ZIP code (ZIP-code based, not a Census ZCTA boundary). Below county only cells with at least one loan have a row.",
+  "direction": "higher_better",
+  "dollars": "n/a",
+  "domain": "economics",
+  "files": [
+   "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json"
+  ],
+  "geo_levels": [
+   "county",
+   "place",
+   "state",
+   "zcta"
+  ],
+  "kind": "count",
+  "label": "SBA 7(a) loans approved (federal fiscal year)",
+  "measureType": "count",
+  "precision_basis": "exact_count",
+  "precision_coverage": {
+   "moe_level": null,
+   "value_rows": 4713,
+   "with_counts": 0,
+   "with_moe": 0
+  },
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate.",
+  "race_basis": "not_applicable",
+  "race_basis_note": "No race or ethnicity of the borrower or recipient is published in this source: all borrowers combined (race_group all).",
+  "race_groups": [
+   "all"
+  ],
+  "reliability_note": "Administrative records (exact counts and dollars, not a sample), so no margin of error (moe null); reliability flags: small_n_1_to_4_loans, race_self_reported_optional_lower_bound, lender_reported_jobs; means need 5 or more loans, shares need a base of 100 or more loans (rows below are value null with a reason).",
+  "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+  "subtopic": "small_business_credit",
+  "unit": "count",
+  "vintage": "FY2010-FY2026",
+  "years": [
+   2010,
+   2026
+  ]
+ }
+}

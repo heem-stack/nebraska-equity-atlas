@@ -1,0 +1,78 @@
+{
+ "dol_ui_continued_weeks_claimed_annual": {
+  "label": "Continued weeks claimed, state unemployment insurance program (calendar-year total)",
+  "domain": "workforce",
+  "subtopic": "unemployment_insurance",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Continued weeks claimed under the regular state unemployment insurance program (ETA 539 column c8), summed over the weeks of unemployment in the calendar year. A measure of weeks, not of people.",
+  "source": "U.S. Department of Labor Open Data Portal API v4 (state UI program)",
+  "vintage": "2010-2025",
+  "unitLabel": "weeks claimed",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All claimants; the UI weekly claims data carry no race or ethnicity.",
+  "estimate_type": "administrative count",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "count",
+  "per": "weeks claimed",
+  "files": [
+   "geo_indicators_workforce_dol_ui_claims_state_2010_2025.json"
+  ],
+  "coverage": {
+   "rows": 16,
+   "valued_rows": 16,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "dol_ui_initial_claims_annual": {
+  "label": "Initial unemployment insurance claims, state program (calendar-year total)",
+  "domain": "workforce",
+  "subtopic": "unemployment_insurance",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Initial claims for regular state unemployment insurance (ETA 539 column c3), summed over the report weeks of the calendar year. Claims are filed in Nebraska; they are not a count of people (a person can file more than once).",
+  "source": "U.S. Department of Labor Open Data Portal API v4 (state UI program)",
+  "vintage": "2010-2025",
+  "unitLabel": "claims",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All claimants; the UI weekly claims data carry no race or ethnicity.",
+  "estimate_type": "administrative count",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "count",
+  "per": "claims",
+  "files": [
+   "geo_indicators_workforce_dol_ui_claims_state_2010_2025.json"
+  ],
+  "coverage": {
+   "rows": 16,
+   "valued_rows": 16,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ }
+}

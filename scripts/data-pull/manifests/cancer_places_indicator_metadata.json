@@ -1,0 +1,62 @@
+{
+ "places_cancer_nonskin_crude_pct": {
+  "label": "Cancer (excluding skin cancer) among adults (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Adults ever told they had cancer other than skin cancer (this earlier definition excludes melanoma, unlike the 2025-release series). Crude prevalence, CDC PLACES model-based small-area estimate (BRFSS + Census, multilevel regression and poststratification). All races combined: PLACES publishes no race-specific estimates. Estimates from different PLACES releases use different models and are not a strict time series.",
+  "source": "CDC PLACES: Local Data for Better Health, 2020-2023 releases (data.cdc.gov)",
+  "vintage": "2014-2021",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ },
+ "places_cervical_crude_pct": {
+  "label": "Cervical cancer screening among adult women aged 21-65 years (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Women 21-65 up to date with cervical cancer screening (Pap test within 3 years, or HPV test / co-test within 5 years per the BRFSS definition). Crude prevalence, CDC PLACES model-based small-area estimate (BRFSS + Census, multilevel regression and poststratification). All races combined: PLACES publishes no race-specific estimates. Estimates from different PLACES releases use different models and are not a strict time series.",
+  "source": "CDC PLACES: Local Data for Better Health, 2020-2023 releases (data.cdc.gov)",
+  "vintage": "2018-2021",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ },
+ "places_colon_screen_50_75_crude_pct": {
+  "label": "Fecal occult blood test, sigmoidoscopy, or colonoscopy among adults aged 50-75 years (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Adults 50-75 up to date on colorectal cancer screening (FOBT in past year, sigmoidoscopy in 5 years, or colonoscopy in 10 years); the 2025-release series uses ages 45-75. Crude prevalence, CDC PLACES model-based small-area estimate (BRFSS + Census, multilevel regression and poststratification). All races combined: PLACES publishes no race-specific estimates. Estimates from different PLACES releases use different models and are not a strict time series.",
+  "source": "CDC PLACES: Local Data for Better Health, 2020-2023 releases (data.cdc.gov)",
+  "vintage": "2014-2020",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ },
+ "places_mammouse_crude_pct": {
+  "label": "Mammography use among women aged 50-74 years (%)",
+  "domain": "health",
+  "subTopic": "cancer",
+  "unit": "percent (0-100)",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Women 50-74 who had a mammogram in the past 2 years. Crude prevalence, CDC PLACES model-based small-area estimate (BRFSS + Census, multilevel regression and poststratification). All races combined: PLACES publishes no race-specific estimates. Estimates from different PLACES releases use different models and are not a strict time series.",
+  "source": "CDC PLACES: Local Data for Better Health, 2020-2023 releases (data.cdc.gov)",
+  "vintage": "2014-2023",
+  "race_basis": "not_applicable",
+  "measureType": "share"
+ }
+}

@@ -1,0 +1,1021 @@
+{
+ "bls_ces_employment_by_industry": {
+  "label": "Nonfarm employment by industry (CES, annual average)",
+  "domain": "workforce",
+  "subtopic": "employment",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Nonfarm payroll jobs by supersector, annual average of 12 monthly values, jobs located in Nebraska. Annual values use the not seasonally adjusted state series once pulled, otherwise the seasonally adjusted series (see the seasonal_basis field on each row).",
+  "source": "U.S. Bureau of Labor Statistics, Current Employment Statistics (CES), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2026",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (CES)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json",
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 221,
+   "valued_rows": 208,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_ces_total_nonfarm_employment_monthly": {
+  "label": "Total nonfarm employment (CES, monthly, seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "employment",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Monthly total nonfarm payroll jobs, seasonally adjusted. The measure field is the month.",
+  "source": "U.S. Bureau of Labor Statistics, Current Employment Statistics (CES), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2026",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (CES)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 203,
+   "valued_rows": 203,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_jolts_hires_rate": {
+  "label": "Hires rate (JOLTS, average of monthly rates)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Hires rate: mean of the 12 monthly state rates (a descriptive average, not a BLS-published annual rate). Uses the not seasonally adjusted series once pulled, otherwise the seasonally adjusted series; see the seasonal_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 16,
+   "valued_rows": 16,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_hires_rate_monthly": {
+  "label": "Hires rate (JOLTS, monthly, seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Hires rate, monthly, seasonally adjusted. The measure field is the month.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 192,
+   "valued_rows": 192,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_job_openings_rate": {
+  "label": "Job openings rate (JOLTS, average of monthly rates)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Job openings rate: mean of the 12 monthly state rates (a descriptive average, not a BLS-published annual rate). Uses the not seasonally adjusted series once pulled, otherwise the seasonally adjusted series; see the seasonal_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 16,
+   "valued_rows": 16,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_job_openings_rate_monthly": {
+  "label": "Job openings rate (JOLTS, monthly, seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Job openings rate, monthly, seasonally adjusted. The measure field is the month.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 192,
+   "valued_rows": 192,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_layoffs_discharges_rate": {
+  "label": "Layoffs and discharges rate (JOLTS, average of monthly rates)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Layoffs and discharges rate: mean of the 12 monthly state rates (a descriptive average, not a BLS-published annual rate). Uses the not seasonally adjusted series once pulled, otherwise the seasonally adjusted series; see the seasonal_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 16,
+   "valued_rows": 16,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_layoffs_discharges_rate_monthly": {
+  "label": "Layoffs and discharges rate (JOLTS, monthly, seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Layoffs and discharges rate, monthly, seasonally adjusted. The measure field is the month.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 192,
+   "valued_rows": 192,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_quits_rate": {
+  "label": "Quits rate (JOLTS, average of monthly rates)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Quits rate: mean of the 12 monthly state rates (a descriptive average, not a BLS-published annual rate). Uses the not seasonally adjusted series once pulled, otherwise the seasonally adjusted series; see the seasonal_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 16,
+   "valued_rows": 16,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_quits_rate_monthly": {
+  "label": "Quits rate (JOLTS, monthly, seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Quits rate, monthly, seasonally adjusted. The measure field is the month.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 192,
+   "valued_rows": 192,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_total_separations_rate": {
+  "label": "Total separations rate (JOLTS, average of monthly rates)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Total separations rate: mean of the 12 monthly state rates (a descriptive average, not a BLS-published annual rate). Uses the not seasonally adjusted series once pulled, otherwise the seasonally adjusted series; see the seasonal_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 16,
+   "valued_rows": 16,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_jolts_total_separations_rate_monthly": {
+  "label": "Total separations rate (JOLTS, monthly, seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "job_flows",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Total separations rate, monthly, seasonally adjusted. The measure field is the month.",
+  "source": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS), state series via the public data API (v1 and keyed v2)",
+  "vintage": "2010-2025",
+  "unitLabel": "percent of employment",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (JOLTS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_ces_jolts_state_2010_2026.json"
+  ],
+  "coverage": {
+   "rows": 192,
+   "valued_rows": 192,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "percent of employment"
+ },
+ "bls_laus_employed": {
+  "label": "Employed persons (BLS LAUS, annual average)",
+  "domain": "workforce",
+  "subtopic": "employment",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Employed people age 16 and over (residence basis), annual average of the 12 monthly estimates (state, and county). 2025 uses BLS's published annual average, an 11-month average that excludes October 2025 (not collected during the federal shutdown); see the annual_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), public data API (v1 and keyed v2; not seasonally adjusted)",
+  "vintage": "2010-2026",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "model-based estimate (LAUS)",
+  "reliability_basis": "model_based_no_margin_published",
+  "precision_basis": "modeled",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_laus_annual_2010_2026.json",
+   "geo_indicators_workforce_bls_laus_annual_2010_2026_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 1598,
+   "valued_rows": 1504,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_laus_labor_force": {
+  "label": "Labor force (BLS LAUS, annual average)",
+  "domain": "workforce",
+  "subtopic": "labor_force",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Civilian labor force (employed plus unemployed people age 16 and over), annual average of the 12 monthly estimates. 2025 uses BLS's published annual average, an 11-month average that excludes October 2025 (not collected during the federal shutdown); see the annual_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), public data API (v1 and keyed v2; not seasonally adjusted)",
+  "vintage": "2010-2026",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "model-based estimate (LAUS)",
+  "reliability_basis": "model_based_no_margin_published",
+  "precision_basis": "modeled",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_laus_annual_2010_2026.json",
+   "geo_indicators_workforce_bls_laus_annual_2010_2026_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 1598,
+   "valued_rows": 1504,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_laus_labor_force_monthly": {
+  "label": "Labor force (BLS LAUS, monthly, not seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "labor_force",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Monthly civilian labor force, not seasonally adjusted. The measure field is the month.",
+  "source": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), public data API (v1 and keyed v2; not seasonally adjusted)",
+  "vintage": "2010-2026",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "model-based estimate (LAUS)",
+  "reliability_basis": "model_based_no_margin_published",
+  "precision_basis": "modeled",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_laus_monthly_2010_2026.json",
+   "geo_indicators_workforce_bls_laus_monthly_2010_2026_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 18989,
+   "valued_rows": 18895,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_laus_unemployed": {
+  "label": "Unemployed persons (BLS LAUS, annual average)",
+  "domain": "workforce",
+  "subtopic": "unemployment",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Unemployed people age 16 and over, annual average of the 12 monthly estimates (state, and county). 2025 uses BLS's published annual average, an 11-month average that excludes October 2025 (not collected during the federal shutdown); see the annual_basis field on each row.",
+  "source": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), public data API (v1 and keyed v2; not seasonally adjusted)",
+  "vintage": "2010-2026",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "model-based estimate (LAUS)",
+  "reliability_basis": "model_based_no_margin_published",
+  "precision_basis": "modeled",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_laus_annual_2010_2026.json",
+   "geo_indicators_workforce_bls_laus_annual_2010_2026_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 1598,
+   "valued_rows": 1504,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_laus_unemployment_rate": {
+  "label": "Unemployment rate (BLS LAUS, annual average)",
+  "domain": "workforce",
+  "subtopic": "unemployment",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Unemployed people as a share of the civilian labor force, annual average of the 12 monthly estimates (county: labor-force-weighted mean of the monthly rates; state: unemployed divided by labor force). All races. 2025: BLS published no October 2025 estimate (no household survey during the federal shutdown), so the 2025 value is computed from BLS's own published 2025 annual averages, which BLS states are 11-month averages that exclude October (row field annual_basis). In counties with a labor force under about 650 the rate can differ from 100 x unemployed / labor force by up to 0.3 point because the unemployed count is a whole number of people.",
+  "source": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), public data API (v1 and keyed v2; not seasonally adjusted)",
+  "vintage": "2010-2026",
+  "unitLabel": "percent",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "model-based estimate (LAUS)",
+  "reliability_basis": "model_based_no_margin_published",
+  "precision_basis": "modeled",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_laus_annual_2010_2026.json",
+   "geo_indicators_workforce_bls_laus_annual_2010_2026_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 1598,
+   "valued_rows": 1504,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_laus_unemployment_rate_monthly": {
+  "label": "Unemployment rate (BLS LAUS, monthly, not seasonally adjusted)",
+  "domain": "workforce",
+  "subtopic": "unemployment",
+  "unit": "percent_0_100",
+  "kind": "share",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Monthly unemployment rate, not seasonally adjusted. The measure field is the month. The newest months are preliminary and are revised each March.",
+  "source": "U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), public data API (v1 and keyed v2; not seasonally adjusted)",
+  "vintage": "2010-2026",
+  "unitLabel": "percent",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "model-based estimate (LAUS)",
+  "reliability_basis": "model_based_no_margin_published",
+  "precision_basis": "modeled",
+  "measureType": "share",
+  "files": [
+   "geo_indicators_workforce_bls_laus_monthly_2010_2026.json",
+   "geo_indicators_workforce_bls_laus_monthly_2010_2026_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 18989,
+   "valued_rows": 18895,
+   "years": [
+    2010,
+    2026
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_oews_employment": {
+  "label": "Employment by occupation group (OEWS)",
+  "domain": "workforce",
+  "subtopic": "occupations",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Estimated employment by major occupation group (SOC two-digit), state, May reference period.",
+  "source": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), state estimates via the public data API (v1 and keyed v2)",
+  "vintage": "2025-2025",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (OEWS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_oews_state_2010_2025.json"
+  ],
+  "coverage": {
+   "rows": 23,
+   "valued_rows": 23,
+   "years": [
+    2025,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "bls_oews_median_annual_wage": {
+  "label": "Median annual wage by occupation group (OEWS)",
+  "domain": "workforce",
+  "subtopic": "earnings",
+  "unit": "usd",
+  "kind": "amount",
+  "decimals": 0,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Median annual wage by major occupation group, state, May reference period. Wages above the top-code are published as the cap.",
+  "source": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), state estimates via the public data API (v1 and keyed v2)",
+  "vintage": "2025-2025",
+  "unitLabel": "dollars per year",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "survey estimate (OEWS)",
+  "reliability_basis": "sample_based_no_se_published",
+  "precision_basis": "source_publishes_none",
+  "measureType": "amount",
+  "files": [
+   "geo_indicators_workforce_bls_oews_state_2010_2025.json"
+  ],
+  "coverage": {
+   "rows": 23,
+   "valued_rows": 23,
+   "years": [
+    2025,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "dollars per year"
+ },
+ "qcew_avg_weekly_wage": {
+  "label": "Average weekly wage in covered employment (QCEW)",
+  "domain": "workforce",
+  "subtopic": "earnings",
+  "unit": "usd",
+  "kind": "amount",
+  "decimals": 0,
+  "direction": "higher_better",
+  "comparableAcrossRaces": false,
+  "definition": "Average weekly wage in covered employment: total wages divided by average employment divided by 52. Jobs located in the area. Not defined where covered employment is zero.",
+  "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), annual averages (open data area slices and annual by-area files)",
+  "vintage": "2010-2025",
+  "unitLabel": "dollars per week",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "administrative census of UI records",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "amount",
+  "files": [
+   "geo_indicators_workforce_bls_qcew_2010_2013.json",
+   "geo_indicators_workforce_bls_qcew_2010_2013_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2022_2025.json",
+   "geo_indicators_workforce_bls_qcew_2022_2025_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 31672,
+   "valued_rows": 21459,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "dollars per week"
+ },
+ "qcew_employment": {
+  "label": "Employment in jobs covered by unemployment insurance (QCEW, annual average)",
+  "domain": "workforce",
+  "subtopic": "employment",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Annual average monthly employment in jobs covered by state unemployment insurance (jobs located in the area, not residents). The measure field is the industry or ownership group.",
+  "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), annual averages (open data area slices and annual by-area files)",
+  "vintage": "2010-2025",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "administrative census of UI records",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_qcew_2010_2013.json",
+   "geo_indicators_workforce_bls_qcew_2010_2013_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2022_2025.json",
+   "geo_indicators_workforce_bls_qcew_2022_2025_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 31672,
+   "valued_rows": 21469,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "qcew_employment_by_size": {
+  "label": "Employment by establishment size class (QCEW, first quarter)",
+  "domain": "workforce",
+  "subtopic": "employment",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Private-sector employment in the first quarter (mean of the three monthly levels) by establishment size class. Statewide only. The measure field is the size class.",
+  "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), annual averages (open data area slices and annual by-area files)",
+  "vintage": "2014-2025",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "administrative census of UI records",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_qcew_size_state_2014_2025.json"
+  ],
+  "coverage": {
+   "rows": 108,
+   "valued_rows": 108,
+   "years": [
+    2014,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "qcew_establishments": {
+  "label": "Establishments covered by unemployment insurance (QCEW, annual average)",
+  "domain": "workforce",
+  "subtopic": "business_activity",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Annual average number of establishments covered by state unemployment insurance. The measure field is the industry (NAICS sector, private ownership) or ownership group.",
+  "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), annual averages (open data area slices and annual by-area files)",
+  "vintage": "2010-2025",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "administrative census of UI records",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_qcew_2010_2013.json",
+   "geo_indicators_workforce_bls_qcew_2010_2013_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2022_2025.json",
+   "geo_indicators_workforce_bls_qcew_2022_2025_suppressed.json"
+  ],
+  "coverage": {
+   "rows": 31672,
+   "valued_rows": 21469,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "qcew_establishments_by_size": {
+  "label": "Establishments by size class (QCEW, first quarter)",
+  "domain": "workforce",
+  "subtopic": "business_activity",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Number of private-sector establishments in the first quarter by establishment size class (employees). Statewide only: BLS publishes no county rows in the size-class slices. The measure field is the size class.",
+  "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), annual averages (open data area slices and annual by-area files)",
+  "vintage": "2014-2025",
+  "unitLabel": "count",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "administrative census of UI records",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "count",
+  "files": [
+   "geo_indicators_workforce_bls_qcew_size_state_2014_2025.json"
+  ],
+  "coverage": {
+   "rows": 108,
+   "valued_rows": 108,
+   "years": [
+    2014,
+    2025
+   ],
+   "geography_levels": [
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  }
+ },
+ "qcew_total_wages": {
+  "label": "Total annual wages in covered employment (QCEW)",
+  "domain": "workforce",
+  "subtopic": "earnings",
+  "unit": "usd",
+  "kind": "amount",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Total wages paid in covered employment during the year, in dollars. Only for all-industry rows (all ownerships and by ownership).",
+  "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), annual averages (open data area slices and annual by-area files)",
+  "vintage": "2010-2025",
+  "unitLabel": "dollars per year",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All residents or all covered jobs; BLS publishes no race or ethnicity detail for this series, so it cannot be used for race gaps.",
+  "estimate_type": "administrative census of UI records",
+  "reliability_basis": "administrative_count",
+  "precision_basis": "exact_count",
+  "measureType": "amount",
+  "files": [
+   "geo_indicators_workforce_bls_qcew_2010_2013.json",
+   "geo_indicators_workforce_bls_qcew_2010_2013_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017.json",
+   "geo_indicators_workforce_bls_qcew_2014_2017_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021.json",
+   "geo_indicators_workforce_bls_qcew_2018_2021_suppressed.json",
+   "geo_indicators_workforce_bls_qcew_2022_2025.json"
+  ],
+  "coverage": {
+   "rows": 7511,
+   "valued_rows": 7039,
+   "years": [
+    2010,
+    2025
+   ],
+   "geography_levels": [
+    "county",
+    "state"
+   ],
+   "race_groups": [
+    "all"
+   ]
+  },
+  "per": "dollars per year"
+ }
+}

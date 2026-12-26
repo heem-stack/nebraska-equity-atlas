@@ -1,0 +1,162 @@
+{
+ "econdev_abs_firm_share_by_characteristic": {
+  "label": "Share of employer firms by business characteristic (all owners)",
+  "indicator": "Share of employer firms by business characteristic (all owners)",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "ABS Characteristics of Businesses: percent of employer firms reporting the characteristic (denominator = firms that answered the item). All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "source": "U.S. Census Bureau, Annual Business Survey (ABS), Characteristics of Businesses",
+  "domain": "economics",
+  "race_basis": "all_owners",
+  "race_basis_note": "All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_characteristics",
+  "kind": "share",
+  "sub_topic": "Business characteristics",
+  "pooled": false,
+  "vintage": "2017-2024",
+  "first_year": 2017,
+  "last_year": 2024,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 410,
+  "suppressed_rows": 102,
+  "reliability_note": "RSE (counts) and 90% moe (percents, from the Census standard error) carried; All-race total only.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 308,
+   "with_moe": 308,
+   "with_counts": 0,
+   "moe_level": 0.9
+  },
+  "precision_basis": "moe",
+  "precision_note": "The source publishes a relative standard error; staged as rse_percent and a 90% margin of error (1.645 x RSE x value). Rows whose cell is withheld carry none."
+ },
+ "econdev_abs_firms_by_characteristic": {
+  "label": "Employer firms by business characteristic (all owners)",
+  "indicator": "Employer firms by business characteristic (all owners)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "ABS Characteristics of Businesses: employer firms by a business characteristic (the measure field reads 'Topic: category'). All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "source": "U.S. Census Bureau, Annual Business Survey (ABS), Characteristics of Businesses",
+  "domain": "economics",
+  "race_basis": "all_owners",
+  "race_basis_note": "All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_characteristics",
+  "kind": "count",
+  "sub_topic": "Business characteristics",
+  "pooled": false,
+  "vintage": "2017-2024",
+  "first_year": 2017,
+  "last_year": 2024,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 434,
+  "suppressed_rows": 3,
+  "reliability_note": "RSE (counts) and 90% moe (percents, from the Census standard error) carried; All-race total only.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 431,
+   "with_moe": 431,
+   "with_counts": 0,
+   "moe_level": 0.9
+  },
+  "precision_basis": "moe",
+  "precision_note": "The source publishes a relative standard error; staged as rse_percent and a 90% margin of error (1.645 x RSE x value). Rows whose cell is withheld carry none."
+ },
+ "econdev_abs_owner_share_by_characteristic": {
+  "label": "Share of owners of employer firms by owner characteristic (all owners)",
+  "indicator": "Share of owners of employer firms by owner characteristic (all owners)",
+  "unit": "percent",
+  "decimals": 1,
+  "direction": "neutral",
+  "definition": "ABS Characteristics of Business Owners: percent of owners of employer firms with the characteristic (denominator = owners who answered the item). All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "source": "U.S. Census Bureau, Annual Business Survey (ABS), Characteristics of Business Owners",
+  "domain": "economics",
+  "race_basis": "all_owners",
+  "race_basis_note": "All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "owner_characteristics",
+  "kind": "share",
+  "sub_topic": "Owner characteristics",
+  "pooled": false,
+  "vintage": "2017-2024",
+  "first_year": 2017,
+  "last_year": 2024,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 869,
+  "suppressed_rows": 69,
+  "reliability_note": "RSE (counts) and 90% moe (percents, from the Census standard error) carried; All-race total only.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 800,
+   "with_moe": 800,
+   "with_counts": 0,
+   "moe_level": 0.9
+  },
+  "precision_basis": "moe",
+  "precision_note": "The source publishes a relative standard error; staged as rse_percent and a 90% margin of error (1.645 x RSE x value). Rows whose cell is withheld carry none."
+ },
+ "econdev_abs_owners_by_characteristic": {
+  "label": "Owners of employer firms by owner characteristic (all owners)",
+  "indicator": "Owners of employer firms by owner characteristic (all owners)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "ABS Characteristics of Business Owners: number of owners of employer firms by an owner characteristic (measure field 'Topic: category'). All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "source": "U.S. Census Bureau, Annual Business Survey (ABS), Characteristics of Business Owners",
+  "domain": "economics",
+  "race_basis": "all_owners",
+  "race_basis_note": "All-race total only: the Census publishes no owner-race breakdown of this table for Nebraska.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "owner_characteristics",
+  "kind": "count",
+  "sub_topic": "Owner characteristics",
+  "pooled": false,
+  "vintage": "2017-2024",
+  "first_year": 2017,
+  "last_year": 2024,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 879,
+  "suppressed_rows": 4,
+  "reliability_note": "RSE (counts) and 90% moe (percents, from the Census standard error) carried; All-race total only.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 875,
+   "with_moe": 875,
+   "with_counts": 0,
+   "moe_level": 0.9
+  },
+  "precision_basis": "moe",
+  "precision_note": "The source publishes a relative standard error; staged as rse_percent and a 90% margin of error (1.645 x RSE x value). Rows whose cell is withheld carry none."
+ }
+}

@@ -1,0 +1,666 @@
+{
+ "rows_per_file": {
+  "geo_indicators_disability_benefits_ssa_ssi.json": 25951,
+  "geo_indicators_disability_benefits_ssa_oasdi.json": 11683,
+  "geo_indicators_disability_benefits_ssa_oasdi_zcta.json": 25824,
+  "geo_indicators_disability_benefits_medicare.json": 4653,
+  "geo_indicators_disability_benefits_hud_state_county_place.json": 20679,
+  "geo_indicators_disability_benefits_hud_tract.json": 20261
+ },
+ "ids": 31,
+ "rows_total": 109051,
+ "per_id_level_race_year": {
+  "dd.hud.disabled_head_62plus_pct|county|all": {
+   "years": "2009-2025",
+   "n": 1419,
+   "suppressed": 115
+  },
+  "dd.hud.disabled_head_62plus_pct|place|all": {
+   "years": "2009-2025",
+   "n": 5261,
+   "suppressed": 3539
+  },
+  "dd.hud.disabled_head_62plus_pct|state|all": {
+   "years": "2009-2025",
+   "n": 17,
+   "suppressed": 0
+  },
+  "dd.hud.disabled_head_62plus_pct|tract|all": {
+   "years": "2014-2025",
+   "n": 6385,
+   "suppressed": 2681
+  },
+  "dd.hud.disabled_head_pct|county|all": {
+   "years": "2025",
+   "n": 79,
+   "suppressed": 1
+  },
+  "dd.hud.disabled_head_pct|place|all": {
+   "years": "2025",
+   "n": 214,
+   "suppressed": 78
+  },
+  "dd.hud.disabled_head_pct|state|all": {
+   "years": "2025",
+   "n": 1,
+   "suppressed": 0
+  },
+  "dd.hud.disabled_head_pct|tract|all": {
+   "years": "2025",
+   "n": 553,
+   "suppressed": 225
+  },
+  "dd.hud.disabled_head_under62_pct|county|all": {
+   "years": "2009-2025",
+   "n": 1419,
+   "suppressed": 95
+  },
+  "dd.hud.disabled_head_under62_pct|place|all": {
+   "years": "2009-2025",
+   "n": 5261,
+   "suppressed": 3450
+  },
+  "dd.hud.disabled_head_under62_pct|state|all": {
+   "years": "2009-2025",
+   "n": 17,
+   "suppressed": 0
+  },
+  "dd.hud.disabled_head_under62_pct|tract|all": {
+   "years": "2014-2025",
+   "n": 6385,
+   "suppressed": 2533
+  },
+  "dd.hud.disabled_member_pct|county|all": {
+   "years": "2025",
+   "n": 79,
+   "suppressed": 1
+  },
+  "dd.hud.disabled_member_pct|place|all": {
+   "years": "2025",
+   "n": 214,
+   "suppressed": 78
+  },
+  "dd.hud.disabled_member_pct|state|all": {
+   "years": "2025",
+   "n": 1,
+   "suppressed": 0
+  },
+  "dd.hud.disabled_member_pct|tract|all": {
+   "years": "2025",
+   "n": 553,
+   "suppressed": 225
+  },
+  "dd.hud.disabled_persons_pct|county|all": {
+   "years": "2009-2025",
+   "n": 1419,
+   "suppressed": 93
+  },
+  "dd.hud.disabled_persons_pct|place|all": {
+   "years": "2009-2025",
+   "n": 5261,
+   "suppressed": 3402
+  },
+  "dd.hud.disabled_persons_pct|state|all": {
+   "years": "2009-2025",
+   "n": 17,
+   "suppressed": 0
+  },
+  "dd.hud.disabled_persons_pct|tract|all": {
+   "years": "2014-2025",
+   "n": 6385,
+   "suppressed": 2467
+  },
+  "dd.medicare.disabled_beneficiaries|county|all": {
+   "years": "2008-2025",
+   "n": 1581,
+   "suppressed": 147
+  },
+  "dd.medicare.disabled_beneficiaries|state|all": {
+   "years": "2010-2025",
+   "n": 14,
+   "suppressed": 0
+  },
+  "dd.medicare.disabled_beneficiaries_per_1000|county|all": {
+   "years": "2009-2024",
+   "n": 1395,
+   "suppressed": 131
+  },
+  "dd.medicare.disabled_beneficiaries_per_1000|state|all": {
+   "years": "2010-2024",
+   "n": 13,
+   "suppressed": 0
+  },
+  "dd.medicare.disabled_beneficiary_share|county|all": {
+   "years": "2008-2025",
+   "n": 1581,
+   "suppressed": 147
+  },
+  "dd.medicare.disabled_beneficiary_share|state|all": {
+   "years": "2010-2025",
+   "n": 14,
+   "suppressed": 0
+  },
+  "dd.medicare.under65_dual_share|state|all": {
+   "years": "2014-2024",
+   "n": 11,
+   "suppressed": 0
+  },
+  "dd.medicare.under65_race_share|state|black": {
+   "years": "2014-2024",
+   "n": 11,
+   "suppressed": 0
+  },
+  "dd.medicare.under65_race_share|state|hispanic": {
+   "years": "2014-2024",
+   "n": 11,
+   "suppressed": 0
+  },
+  "dd.medicare.under65_race_share|state|other": {
+   "years": "2014-2024",
+   "n": 11,
+   "suppressed": 0
+  },
+  "dd.medicare.under65_race_share|state|white": {
+   "years": "2014-2024",
+   "n": 11,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_worker_avg_benefit|state|all": {
+   "years": "1999-2025",
+   "n": 27,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_worker_children|county|all": {
+   "years": "1999-2025",
+   "n": 2511,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_worker_children|state|all": {
+   "years": "1999-2025",
+   "n": 27,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_worker_share|county|all": {
+   "years": "1999-2025",
+   "n": 2511,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_worker_share|state|all": {
+   "years": "1999-2025",
+   "n": 27,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_worker_spouses|county|all": {
+   "years": "1999-2025",
+   "n": 2511,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_worker_spouses|state|all": {
+   "years": "1999-2025",
+   "n": 27,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_workers|county|all": {
+   "years": "1999-2025",
+   "n": 2511,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_workers|state|all": {
+   "years": "1999-2025",
+   "n": 27,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_workers_per_1000|county|all": {
+   "years": "2009-2024",
+   "n": 1488,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_disabled_workers_per_1000|state|all": {
+   "years": "2009-2024",
+   "n": 16,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_zip_disabled_worker_share|zcta|all": {
+   "years": "2003-2024",
+   "n": 12912,
+   "suppressed": 0
+  },
+  "dd.ssa.oasdi_zip_disabled_workers|zcta|all": {
+   "years": "2003-2024",
+   "n": 12912,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_65plus_per_1000|county|all": {
+   "years": "2009-2024",
+   "n": 1488,
+   "suppressed": 823
+  },
+  "dd.ssa.ssi_65plus_per_1000|state|all": {
+   "years": "2009-2024",
+   "n": 16,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_adults_18_64_per_1000|county|all": {
+   "years": "2009-2024",
+   "n": 1488,
+   "suppressed": 265
+  },
+  "dd.ssa.ssi_adults_18_64_per_1000|state|all": {
+   "years": "2009-2024",
+   "n": 16,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_avg_monthly_payment|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_blind_disabled_per_1000|county|all": {
+   "years": "2009-2024",
+   "n": 1488,
+   "suppressed": 1013
+  },
+  "dd.ssa.ssi_blind_disabled_per_1000|state|all": {
+   "years": "2009-2024",
+   "n": 16,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_children_per_1000_children|county|all": {
+   "years": "2009-2024",
+   "n": 1488,
+   "suppressed": 797
+  },
+  "dd.ssa.ssi_children_per_1000_children|state|all": {
+   "years": "2009-2024",
+   "n": 16,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_18_64|county|all": {
+   "years": "1998-2025",
+   "n": 2601,
+   "suppressed": 435
+  },
+  "dd.ssa.ssi_recipients_18_64|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_65plus|county|all": {
+   "years": "1998-2025",
+   "n": 2601,
+   "suppressed": 1072
+  },
+  "dd.ssa.ssi_recipients_65plus|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_aged|county|all": {
+   "years": "1998-2025",
+   "n": 2601,
+   "suppressed": 1281
+  },
+  "dd.ssa.ssi_recipients_aged|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_also_oasdi|county|all": {
+   "years": "1998-2025",
+   "n": 2601,
+   "suppressed": 449
+  },
+  "dd.ssa.ssi_recipients_also_oasdi|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_blind_disabled|county|all": {
+   "years": "1998-2025",
+   "n": 2601,
+   "suppressed": 1282
+  },
+  "dd.ssa.ssi_recipients_blind_disabled|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_per_1000|county|all": {
+   "years": "2009-2024",
+   "n": 1488,
+   "suppressed": 187
+  },
+  "dd.ssa.ssi_recipients_per_1000|state|all": {
+   "years": "2009-2024",
+   "n": 16,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_total|county|all": {
+   "years": "1998-2025",
+   "n": 2601,
+   "suppressed": 213
+  },
+  "dd.ssa.ssi_recipients_total|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  },
+  "dd.ssa.ssi_recipients_under18|county|all": {
+   "years": "1998-2025",
+   "n": 2601,
+   "suppressed": 1046
+  },
+  "dd.ssa.ssi_recipients_under18|state|all": {
+   "years": "1998-2025",
+   "n": 28,
+   "suppressed": 0
+  }
+ },
+ "skipped": {
+  "SSA county row not an atlas county (e.g. Unknown)": {
+   "n": 6,
+   "examples": [
+    [
+     "ssi_sc",
+     "1998",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "1999",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2001",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2002",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2003",
+     "Unknown"
+    ],
+    [
+     "ssi_sc",
+     "2004",
+     "Unknown"
+    ]
+   ]
+  },
+  "SSA county row absent from the source table (not zero)": {
+   "n": 3,
+   "examples": [
+    [
+     "ssi_sc",
+     "2000",
+     "Banner County"
+    ],
+    [
+     "ssi_sc",
+     "2001",
+     "Banner County"
+    ],
+    [
+     "ssi_sc",
+     "2004",
+     "Banner County"
+    ]
+   ]
+  },
+  "SSA ZIP without a ZCTA in the atlas crosswalk": {
+   "n": 22,
+   "examples": [
+    [
+     "2003",
+     "7",
+     "['68101', '68119', '68120', '68155', '68509', '68737', '69031']"
+    ],
+    [
+     "2004",
+     "4",
+     "['68101', '68119', '68155', '68509']"
+    ],
+    [
+     "2005",
+     "4",
+     "['68101', '68119', '68155', '68509']"
+    ],
+    [
+     "2006",
+     "3",
+     "['68101', '68155', '68509']"
+    ],
+    [
+     "2007",
+     "3",
+     "['68101', '68155', '68509']"
+    ],
+    [
+     "2008",
+     "3",
+     "['68101', '68155', '68509']"
+    ]
+   ]
+  },
+  "CMS monthly row not matching an atlas geography": {
+   "n": 13,
+   "examples": [
+    [
+     "2013",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2014",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2015",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2016",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2017",
+     "County",
+     "Unknown",
+     "31999"
+    ],
+    [
+     "2018",
+     "County",
+     "Unknown",
+     "31999"
+    ]
+   ]
+  },
+  "CMS PDF row not matching an atlas geography (Unknown county)": {
+   "n": 2,
+   "examples": [
+    [
+     "2008",
+     "Unknown"
+    ],
+    [
+     "2009",
+     "Unknown"
+    ]
+   ]
+  },
+  "CMS PDF has no Nebraska state total line (state row not staged)": {
+   "n": 3,
+   "examples": [
+    [
+     "2008"
+    ],
+    [
+     "2009"
+    ],
+    [
+     "2011"
+    ]
+   ]
+  },
+  "HUD county id not an atlas county": {
+   "n": 17,
+   "examples": [
+    [
+     "2009",
+     "31999"
+    ],
+    [
+     "2010",
+     "31999"
+    ],
+    [
+     "2011",
+     "31999"
+    ],
+    [
+     "2012",
+     "31999"
+    ],
+    [
+     "2013",
+     "31999"
+    ],
+    [
+     "2014",
+     "31XXX"
+    ]
+   ]
+  },
+  "HUD place not in the City:<Name> bridge": {
+   "n": 487,
+   "examples": [
+    [
+     "2009",
+     "3109112",
+     "NE Cisco CDP"
+    ],
+    [
+     "2009",
+     "3115080",
+     "NE Elkhorn city"
+    ],
+    [
+     "2009",
+     "3139151",
+     "NE Pine Ridge CDP"
+    ],
+    [
+     "2009",
+     "3199998",
+     "NE Place unknown"
+    ],
+    [
+     "2009",
+     "3199999",
+     "NE Non-designated place"
+    ],
+    [
+     "2010",
+     "3109112",
+     "NE Cisco CDP"
+    ]
+   ]
+  },
+  "HUD tract id not in the atlas tract crosswalk (2010 boundaries)": {
+   "n": 193,
+   "examples": [
+    [
+     "2014",
+     "31XXXMISSIN"
+    ],
+    [
+     "2015",
+     "31XXXXXXXXX"
+    ],
+    [
+     "2016",
+     "31001999999"
+    ],
+    [
+     "2016",
+     "31013999999"
+    ],
+    [
+     "2016",
+     "31023999999"
+    ],
+    [
+     "2016",
+     "31025999999"
+    ]
+   ]
+  },
+  "HUD tract id not in the atlas tract crosswalk (2020 boundaries)": {
+   "n": 149,
+   "examples": [
+    [
+     "2022",
+     "31021999999"
+    ],
+    [
+     "2022",
+     "31027999999"
+    ],
+    [
+     "2022",
+     "31029999999"
+    ],
+    [
+     "2022",
+     "31031999999"
+    ],
+    [
+     "2022",
+     "31041999999"
+    ],
+    [
+     "2022",
+     "31047999999"
+    ]
+   ]
+  }
+ },
+ "zip_no_zcta_by_year": {
+  "2003": 7,
+  "2004": 4,
+  "2005": 4,
+  "2006": 3,
+  "2007": 3,
+  "2008": 3,
+  "2009": 3,
+  "2010": 2,
+  "2011": 2,
+  "2012": 2,
+  "2013": 4,
+  "2014": 2,
+  "2015": 2,
+  "2016": 2,
+  "2017": 3,
+  "2018": 3,
+  "2019": 3,
+  "2020": 3,
+  "2021": 3,
+  "2022": 3,
+  "2023": 3,
+  "2024": 3
+ },
+ "missing_source_files": {}
+}

@@ -1,0 +1,30 @@
+{
+ "verified_at": "2026-12-24T06:32:47Z",
+ "all_agree": true,
+ "results": [
+  {
+   "name": "NASS 2007/2012: every raw operator-by-race and farm row is staged with the same value/withheld flag",
+   "compared": 2034,
+   "disagreements": 0,
+   "agreement": 100.0,
+   "examples": [],
+   "detail": ""
+  },
+  {
+   "name": "NASS 2007/2012: every staged row exists in the raw bulk file",
+   "compared": 2034,
+   "disagreements": 0,
+   "agreement": 100.0,
+   "examples": [],
+   "detail": ""
+  },
+  {
+   "name": "ERS race-specific population change 2010-2020 vs the rate recomputed from Census SF1 2010 and DHC 2020 counts (tolerance 0.06 points)",
+   "compared": 540,
+   "disagreements": 0,
+   "agreement": 100.0,
+   "examples": [],
+   "detail": "max abs difference 0.0000 percentage points; non-Hispanic single race groups and Hispanic: P005/P5; multiple races any origin: P003008/P3_008N"
+  }
+ ]
+}

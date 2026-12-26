@@ -19,6 +19,21 @@
       "decision": "retired",
       "reason": "175 state rows, 25 CRDC ids, 100% redundant with geo_indicators_education_allrace_v2.json (exact value match for every race; school_arrest NHPI is a raw '[object Object]' serialization bug in this file). v2's race labels (04 Asian, 07 Multiracial) were corrected by data-integrity, so v2 is now the correct copy.",
       "evidence": "school_arrest: v2 04=Asian 0.0312, 07=Multiracial 0.095; crdc 04=Asian non-Hispanic 0.0312, 07=Multiracial 0.095"
+    },
+    "geo_indicators_health_nchs_mortality.json": {
+      "decision": "retired",
+      "reason": "emptied by fixes F28 (1,116 sex-split rows that collide with the race total) and F301 (558 county heart disease and stroke rows, 2022-2024); all 558 rows are served from the shards through geo_indicators_health_nchs_cvd_county_missing_2022_2024.json and geo_indicators_health_nchs_cvd_county_state_2014_2024.json (558 of 558 keys found, 0 value differences, 176 source-suppressed nulls included)",
+      "evidence": "stat-datawriter 2026-12-25 with topic-vital-deaths read-only check (topic-vital-deaths-nchs-legacy-emptied.md); fixes.lock rowsAfter 0; original kept in dq-originals"
+    },
+    "geo_indicators_health_wonder_mortality.json": {
+      "decision": "retired",
+      "reason": "emptied by fix F220 (74 rows); the file holds no rows and is not wired",
+      "evidence": "stat-datawriter 2026-12-25 with topic-vital-deaths read-only check (topic-vital-deaths-nchs-legacy-emptied.md); fixes.lock rowsAfter 0; original kept in dq-originals"
+    },
+    "geo_indicators_health_brfss.json": {
+      "decision": "retired",
+      "reason": "emptied by fix F221 (493 rows, after the label splits F30-F32); the file holds no rows and is not wired",
+      "evidence": "stat-datawriter 2026-12-25 with topic-vital-deaths read-only check (topic-vital-deaths-nchs-legacy-emptied.md); fixes.lock rowsAfter 0; original kept in dq-originals"
     }
   }
 }

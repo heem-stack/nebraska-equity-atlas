@@ -1,0 +1,1013 @@
+{
+ "domain": "health_vital_deaths_chr_history",
+ "file": {
+  "geo_indicators_health_vital_deaths_chr_history_county_2010_2025.json": {
+   "rows": 8991,
+   "suppressed_rows": 2007,
+   "ids": [
+    "nea_vital_chr_child_mortality_under18_rate",
+    "nea_vital_chr_child_mortality_under20_rate",
+    "nea_vital_chr_drug_overdose_death_rate",
+    "nea_vital_chr_firearm_fatality_rate",
+    "nea_vital_chr_homicide_rate_pooled",
+    "nea_vital_chr_injury_deaths_rate",
+    "nea_vital_chr_life_expectancy",
+    "nea_vital_chr_motor_vehicle_crash_death_rate",
+    "nea_vital_chr_premature_age_adjusted_mortality",
+    "nea_vital_chr_premature_death_trend",
+    "nea_vital_chr_suicide_rate_pooled"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "chr_analytic",
+   "id": "2010",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2011",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2012",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2013",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2014",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2015",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2016",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2017",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2018",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2019",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2020",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2021",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2022",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2023",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2024",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "2025",
+   "period": "release"
+  },
+  {
+   "kind": "chr_analytic",
+   "id": "supp2026",
+   "period": "release"
+  }
+ ],
+ "pulled_at": "2026-12-24T04:50:34Z",
+ "notes": {
+  "windows": "chr_windows.json",
+  "skipped": {
+   "2010:v001:window_ends_before_2010": 1,
+   "2010:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2010:v127:no_window_documented_or_measure_not_in_release": 1,
+   "2010:v128:no_window_documented_or_measure_not_in_release": 1,
+   "2010:v135:no_window_documented_or_measure_not_in_release": 1,
+   "2010:v138:no_window_documented_or_measure_not_in_release": 1,
+   "2010:v148:no_window_documented_or_measure_not_in_release": 1,
+   "2010:v015:window_ends_before_2010": 1,
+   "2010:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2010:v039:window_ends_before_2010": 1,
+   "2011:v001:window_ends_before_2010": 1,
+   "2011:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2011:v127:no_window_documented_or_measure_not_in_release": 1,
+   "2011:v128:no_window_documented_or_measure_not_in_release": 1,
+   "2011:v135:no_window_documented_or_measure_not_in_release": 1,
+   "2011:v138:no_window_documented_or_measure_not_in_release": 1,
+   "2011:v148:no_window_documented_or_measure_not_in_release": 1,
+   "2011:v015:window_ends_before_2010": 1,
+   "2011:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2011:v039:window_ends_before_2010": 1,
+   "2012:v001:window_ends_before_2010": 1,
+   "2012:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2012:v127:no_window_documented_or_measure_not_in_release": 1,
+   "2012:v128:no_window_documented_or_measure_not_in_release": 1,
+   "2012:v135:no_window_documented_or_measure_not_in_release": 1,
+   "2012:v138:no_window_documented_or_measure_not_in_release": 1,
+   "2012:v148:no_window_documented_or_measure_not_in_release": 1,
+   "2012:v015:window_ends_before_2010": 1,
+   "2012:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2012:v039:window_ends_before_2010": 1,
+   "2013:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2013:v135:no_window_documented_or_measure_not_in_release": 1,
+   "2013:v138:no_window_documented_or_measure_not_in_release": 1,
+   "2013:v148:no_window_documented_or_measure_not_in_release": 1,
+   "2013:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2014:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2014:v148:no_window_documented_or_measure_not_in_release": 1,
+   "2014:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2015:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2015:v148:no_window_documented_or_measure_not_in_release": 1,
+   "2015:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2016:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2016:v148:no_window_documented_or_measure_not_in_release": 1,
+   "2016:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2017:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2017:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2018:v147:no_window_documented_or_measure_not_in_release": 1,
+   "2018:v161:no_window_documented_or_measure_not_in_release": 1,
+   "2019:v161:no_window_documented_or_measure_not_in_release": 1
+  },
+  "cells": [
+   {
+    "release": "2013",
+    "measure": "v001",
+    "window": "2008-2010",
+    "all_race_cells": 0,
+    "race_cells": 0
+   },
+   {
+    "release": "2013",
+    "measure": "v127",
+    "window": "2008-2010",
+    "all_race_cells": 80,
+    "race_cells": 0
+   },
+   {
+    "release": "2013",
+    "measure": "v128",
+    "window": "2006-2010",
+    "all_race_cells": 19,
+    "race_cells": 0
+   },
+   {
+    "release": "2013",
+    "measure": "v015",
+    "window": "2004-2010",
+    "all_race_cells": 5,
+    "race_cells": 0
+   },
+   {
+    "release": "2013",
+    "measure": "v039",
+    "window": "2004-2010",
+    "all_race_cells": 49,
+    "race_cells": 0
+   },
+   {
+    "release": "2014",
+    "measure": "v001",
+    "window": "2008-2010",
+    "all_race_cells": 0,
+    "race_cells": 0
+   },
+   {
+    "release": "2014",
+    "measure": "v127",
+    "window": "2008-2010",
+    "all_race_cells": 80,
+    "race_cells": 0
+   },
+   {
+    "release": "2014",
+    "measure": "v128",
+    "window": "2007-2010",
+    "all_race_cells": 19,
+    "race_cells": 0
+   },
+   {
+    "release": "2014",
+    "measure": "v135",
+    "window": "2006-2010",
+    "all_race_cells": 57,
+    "race_cells": 0
+   },
+   {
+    "release": "2014",
+    "measure": "v138",
+    "window": "2004-2010",
+    "all_race_cells": 8,
+    "race_cells": 0
+   },
+   {
+    "release": "2014",
+    "measure": "v015",
+    "window": "2004-2010",
+    "all_race_cells": 5,
+    "race_cells": 0
+   },
+   {
+    "release": "2014",
+    "measure": "v039",
+    "window": "2004-2010",
+    "all_race_cells": 49,
+    "race_cells": 0
+   },
+   {
+    "release": "2015",
+    "measure": "v001",
+    "window": "2010-2012",
+    "all_race_cells": 0,
+    "race_cells": 0
+   },
+   {
+    "release": "2015",
+    "measure": "v127",
+    "window": "2010-2012",
+    "all_race_cells": 79,
+    "race_cells": 0
+   },
+   {
+    "release": "2015",
+    "measure": "v128",
+    "window": "2009-2012",
+    "all_race_cells": 20,
+    "race_cells": 0
+   },
+   {
+    "release": "2015",
+    "measure": "v135",
+    "window": "2008-2012",
+    "all_race_cells": 73,
+    "race_cells": 0
+   },
+   {
+    "release": "2015",
+    "measure": "v138",
+    "window": "2006-2012",
+    "all_race_cells": 12,
+    "race_cells": 0
+   },
+   {
+    "release": "2015",
+    "measure": "v015",
+    "window": "2006-2012",
+    "all_race_cells": 7,
+    "race_cells": 0
+   },
+   {
+    "release": "2015",
+    "measure": "v039",
+    "window": "2006-2012",
+    "all_race_cells": 50,
+    "race_cells": 0
+   },
+   {
+    "release": "2016",
+    "measure": "v001",
+    "window": "2011-2013",
+    "all_race_cells": 0,
+    "race_cells": 0
+   },
+   {
+    "release": "2016",
+    "measure": "v127",
+    "window": "2011-2013",
+    "all_race_cells": 79,
+    "race_cells": 0
+   },
+   {
+    "release": "2016",
+    "measure": "v128",
+    "window": "2010-2013",
+    "all_race_cells": 18,
+    "race_cells": 0
+   },
+   {
+    "release": "2016",
+    "measure": "v135",
+    "window": "2009-2013",
+    "all_race_cells": 74,
+    "race_cells": 0
+   },
+   {
+    "release": "2016",
+    "measure": "v138",
+    "window": "2012-2014",
+    "all_race_cells": 6,
+    "race_cells": 0
+   },
+   {
+    "release": "2016",
+    "measure": "v015",
+    "window": "2007-2013",
+    "all_race_cells": 7,
+    "race_cells": 0
+   },
+   {
+    "release": "2016",
+    "measure": "v039",
+    "window": "2007-2013",
+    "all_race_cells": 44,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v001",
+    "window": "2012-2014",
+    "all_race_cells": 0,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v127",
+    "window": "2013-2015",
+    "all_race_cells": 81,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v128",
+    "window": "2012-2015",
+    "all_race_cells": 17,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v135",
+    "window": "2011-2015",
+    "all_race_cells": 73,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v138",
+    "window": "2013-2015",
+    "all_race_cells": 6,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v148",
+    "window": "2011-2015",
+    "all_race_cells": 16,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v015",
+    "window": "2009-2015",
+    "all_race_cells": 4,
+    "race_cells": 0
+   },
+   {
+    "release": "2017",
+    "measure": "v039",
+    "window": "2009-2015",
+    "all_race_cells": 39,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v001",
+    "window": "2014-2016",
+    "all_race_cells": 0,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v127",
+    "window": "2014-2016",
+    "all_race_cells": 81,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v128",
+    "window": "2013-2016",
+    "all_race_cells": 16,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v135",
+    "window": "2012-2016",
+    "all_race_cells": 71,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v138",
+    "window": "2014-2016",
+    "all_race_cells": 4,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v148",
+    "window": "2012-2016",
+    "all_race_cells": 15,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v015",
+    "window": "2010-2016",
+    "all_race_cells": 4,
+    "race_cells": 0
+   },
+   {
+    "release": "2018",
+    "measure": "v039",
+    "window": "2010-2016",
+    "all_race_cells": 39,
+    "race_cells": 0
+   },
+   {
+    "release": "2019",
+    "measure": "v001",
+    "window": "2015-2017",
+    "all_race_cells": 0,
+    "race_cells": 23
+   },
+   {
+    "release": "2019",
+    "measure": "v147",
+    "window": "2015-2017",
+    "all_race_cells": 80,
+    "race_cells": 34
+   },
+   {
+    "release": "2019",
+    "measure": "v127",
+    "window": "2015-2017",
+    "all_race_cells": 80,
+    "race_cells": 23
+   },
+   {
+    "release": "2019",
+    "measure": "v128",
+    "window": "2014-2017",
+    "all_race_cells": 17,
+    "race_cells": 9
+   },
+   {
+    "release": "2019",
+    "measure": "v135",
+    "window": "2013-2017",
+    "all_race_cells": 73,
+    "race_cells": 0
+   },
+   {
+    "release": "2019",
+    "measure": "v138",
+    "window": "2015-2017",
+    "all_race_cells": 4,
+    "race_cells": 0
+   },
+   {
+    "release": "2019",
+    "measure": "v148",
+    "window": "2013-2017",
+    "all_race_cells": 15,
+    "race_cells": 0
+   },
+   {
+    "release": "2019",
+    "measure": "v015",
+    "window": "2011-2017",
+    "all_race_cells": 4,
+    "race_cells": 0
+   },
+   {
+    "release": "2019",
+    "measure": "v039",
+    "window": "2011-2017",
+    "all_race_cells": 43,
+    "race_cells": 0
+   },
+   {
+    "release": "2020",
+    "measure": "v001",
+    "window": "2016-2018",
+    "all_race_cells": 0,
+    "race_cells": 465
+   },
+   {
+    "release": "2020",
+    "measure": "v147",
+    "window": "2016-2018",
+    "all_race_cells": 80,
+    "race_cells": 107
+   },
+   {
+    "release": "2020",
+    "measure": "v127",
+    "window": "2016-2018",
+    "all_race_cells": 81,
+    "race_cells": 104
+   },
+   {
+    "release": "2020",
+    "measure": "v128",
+    "window": "2015-2018",
+    "all_race_cells": 16,
+    "race_cells": 17
+   },
+   {
+    "release": "2020",
+    "measure": "v135",
+    "window": "2014-2018",
+    "all_race_cells": 71,
+    "race_cells": 86
+   },
+   {
+    "release": "2020",
+    "measure": "v138",
+    "window": "2016-2018",
+    "all_race_cells": 6,
+    "race_cells": 6
+   },
+   {
+    "release": "2020",
+    "measure": "v148",
+    "window": "2014-2018",
+    "all_race_cells": 16,
+    "race_cells": 16
+   },
+   {
+    "release": "2020",
+    "measure": "v015",
+    "window": "2012-2018",
+    "all_race_cells": 4,
+    "race_cells": 5
+   },
+   {
+    "release": "2020",
+    "measure": "v161",
+    "window": "2014-2018",
+    "all_race_cells": 23,
+    "race_cells": 23
+   },
+   {
+    "release": "2020",
+    "measure": "v039",
+    "window": "2012-2018",
+    "all_race_cells": 46,
+    "race_cells": 47
+   },
+   {
+    "release": "2021",
+    "measure": "v001",
+    "window": "2017-2019",
+    "all_race_cells": 0,
+    "race_cells": 470
+   },
+   {
+    "release": "2021",
+    "measure": "v147",
+    "window": "2017-2019",
+    "all_race_cells": 80,
+    "race_cells": 107
+   },
+   {
+    "release": "2021",
+    "measure": "v127",
+    "window": "2017-2019",
+    "all_race_cells": 80,
+    "race_cells": 104
+   },
+   {
+    "release": "2021",
+    "measure": "v128",
+    "window": "2016-2019",
+    "all_race_cells": 17,
+    "race_cells": 24
+   },
+   {
+    "release": "2021",
+    "measure": "v135",
+    "window": "2015-2019",
+    "all_race_cells": 74,
+    "race_cells": 93
+   },
+   {
+    "release": "2021",
+    "measure": "v138",
+    "window": "2017-2019",
+    "all_race_cells": 7,
+    "race_cells": 9
+   },
+   {
+    "release": "2021",
+    "measure": "v148",
+    "window": "2015-2019",
+    "all_race_cells": 19,
+    "race_cells": 23
+   },
+   {
+    "release": "2021",
+    "measure": "v015",
+    "window": "2013-2019",
+    "all_race_cells": 4,
+    "race_cells": 10
+   },
+   {
+    "release": "2021",
+    "measure": "v161",
+    "window": "2015-2019",
+    "all_race_cells": 26,
+    "race_cells": 29
+   },
+   {
+    "release": "2021",
+    "measure": "v039",
+    "window": "2013-2019",
+    "all_race_cells": 44,
+    "race_cells": 51
+   },
+   {
+    "release": "2022",
+    "measure": "v001",
+    "window": "2018-2020",
+    "all_race_cells": 0,
+    "race_cells": 470
+   },
+   {
+    "release": "2022",
+    "measure": "v147",
+    "window": "2018-2020",
+    "all_race_cells": 80,
+    "race_cells": 104
+   },
+   {
+    "release": "2022",
+    "measure": "v127",
+    "window": "2018-2020",
+    "all_race_cells": 80,
+    "race_cells": 107
+   },
+   {
+    "release": "2022",
+    "measure": "v128",
+    "window": "2017-2020",
+    "all_race_cells": 17,
+    "race_cells": 23
+   },
+   {
+    "release": "2022",
+    "measure": "v135",
+    "window": "2016-2020",
+    "all_race_cells": 76,
+    "race_cells": 96
+   },
+   {
+    "release": "2022",
+    "measure": "v138",
+    "window": "2018-2020",
+    "all_race_cells": 6,
+    "race_cells": 11
+   },
+   {
+    "release": "2022",
+    "measure": "v148",
+    "window": "2016-2020",
+    "all_race_cells": 18,
+    "race_cells": 23
+   },
+   {
+    "release": "2022",
+    "measure": "v015",
+    "window": "2014-2020",
+    "all_race_cells": 4,
+    "race_cells": 10
+   },
+   {
+    "release": "2022",
+    "measure": "v161",
+    "window": "2016-2020",
+    "all_race_cells": 22,
+    "race_cells": 30
+   },
+   {
+    "release": "2022",
+    "measure": "v039",
+    "window": "2014-2020",
+    "all_race_cells": 43,
+    "race_cells": 49
+   },
+   {
+    "release": "2023",
+    "measure": "v001",
+    "window": "2018-2020",
+    "all_race_cells": 0,
+    "race_cells": 470
+   },
+   {
+    "release": "2023",
+    "measure": "v147",
+    "window": "2018-2020",
+    "all_race_cells": 80,
+    "race_cells": 104
+   },
+   {
+    "release": "2023",
+    "measure": "v127",
+    "window": "2018-2020",
+    "all_race_cells": 80,
+    "race_cells": 107
+   },
+   {
+    "release": "2023",
+    "measure": "v128",
+    "window": "2017-2020",
+    "all_race_cells": 17,
+    "race_cells": 23
+   },
+   {
+    "release": "2023",
+    "measure": "v135",
+    "window": "2016-2020",
+    "all_race_cells": 76,
+    "race_cells": 96
+   },
+   {
+    "release": "2023",
+    "measure": "v138",
+    "window": "2018-2020",
+    "all_race_cells": 6,
+    "race_cells": 11
+   },
+   {
+    "release": "2023",
+    "measure": "v148",
+    "window": "2016-2020",
+    "all_race_cells": 18,
+    "race_cells": 23
+   },
+   {
+    "release": "2023",
+    "measure": "v015",
+    "window": "2014-2020",
+    "all_race_cells": 4,
+    "race_cells": 10
+   },
+   {
+    "release": "2023",
+    "measure": "v161",
+    "window": "2016-2020",
+    "all_race_cells": 22,
+    "race_cells": 30
+   },
+   {
+    "release": "2023",
+    "measure": "v039",
+    "window": "2014-2020",
+    "all_race_cells": 43,
+    "race_cells": 49
+   },
+   {
+    "release": "2024",
+    "measure": "v001",
+    "window": "2019-2021",
+    "all_race_cells": 0,
+    "race_cells": 564
+   },
+   {
+    "release": "2024",
+    "measure": "v147",
+    "window": "2019-2021",
+    "all_race_cells": 79,
+    "race_cells": 105
+   },
+   {
+    "release": "2024",
+    "measure": "v127",
+    "window": "2019-2021",
+    "all_race_cells": 80,
+    "race_cells": 107
+   },
+   {
+    "release": "2024",
+    "measure": "v128",
+    "window": "2018-2021",
+    "all_race_cells": 20,
+    "race_cells": 26
+   },
+   {
+    "release": "2024",
+    "measure": "v135",
+    "window": "2017-2021",
+    "all_race_cells": 74,
+    "race_cells": 95
+   },
+   {
+    "release": "2024",
+    "measure": "v138",
+    "window": "2019-2021",
+    "all_race_cells": 9,
+    "race_cells": 13
+   },
+   {
+    "release": "2024",
+    "measure": "v148",
+    "window": "2017-2021",
+    "all_race_cells": 20,
+    "race_cells": 25
+   },
+   {
+    "release": "2024",
+    "measure": "v015",
+    "window": "2015-2021",
+    "all_race_cells": 4,
+    "race_cells": 10
+   },
+   {
+    "release": "2024",
+    "measure": "v161",
+    "window": "2017-2021",
+    "all_race_cells": 26,
+    "race_cells": 33
+   },
+   {
+    "release": "2024",
+    "measure": "v039",
+    "window": "2015-2021",
+    "all_race_cells": 37,
+    "race_cells": 43
+   },
+   {
+    "release": "2025",
+    "measure": "v001",
+    "window": "2020-2022",
+    "all_race_cells": 0,
+    "race_cells": 564
+   },
+   {
+    "release": "2025",
+    "measure": "v147",
+    "window": "2020-2022",
+    "all_race_cells": 79,
+    "race_cells": 104
+   },
+   {
+    "release": "2025",
+    "measure": "v127",
+    "window": "2020-2022",
+    "all_race_cells": 80,
+    "race_cells": 109
+   },
+   {
+    "release": "2025",
+    "measure": "v128",
+    "window": "2019-2022",
+    "all_race_cells": 24,
+    "race_cells": 24
+   },
+   {
+    "release": "2025",
+    "measure": "v135",
+    "window": "2018-2022",
+    "all_race_cells": 74,
+    "race_cells": 94
+   },
+   {
+    "release": "2025",
+    "measure": "v138",
+    "window": "2020-2022",
+    "all_race_cells": 8,
+    "race_cells": 11
+   },
+   {
+    "release": "2025",
+    "measure": "v148",
+    "window": "2018-2022",
+    "all_race_cells": 22,
+    "race_cells": 27
+   },
+   {
+    "release": "2025",
+    "measure": "v015",
+    "window": "2016-2022",
+    "all_race_cells": 4,
+    "race_cells": 10
+   },
+   {
+    "release": "2025",
+    "measure": "v161",
+    "window": "2018-2022",
+    "all_race_cells": 26,
+    "race_cells": 31
+   },
+   {
+    "release": "2025",
+    "measure": "v039",
+    "window": "2016-2022",
+    "all_race_cells": 41,
+    "race_cells": 46
+   },
+   {
+    "release": "supp2026",
+    "measure": "v001",
+    "window": "2021-2023",
+    "all_race_cells": 0,
+    "race_cells": 104
+   },
+   {
+    "release": "supp2026",
+    "measure": "v147",
+    "window": "2021-2023",
+    "all_race_cells": 79,
+    "race_cells": 103
+   },
+   {
+    "release": "supp2026",
+    "measure": "v127",
+    "window": "2021-2023",
+    "all_race_cells": 79,
+    "race_cells": 104
+   },
+   {
+    "release": "supp2026",
+    "measure": "v128",
+    "window": "2020-2023",
+    "all_race_cells": 22,
+    "race_cells": 26
+   },
+   {
+    "release": "supp2026",
+    "measure": "v135",
+    "window": "2019-2023",
+    "all_race_cells": 74,
+    "race_cells": 97
+   },
+   {
+    "release": "supp2026",
+    "measure": "v138",
+    "window": "2021-2023",
+    "all_race_cells": 10,
+    "race_cells": 13
+   },
+   {
+    "release": "supp2026",
+    "measure": "v148",
+    "window": "2019-2023",
+    "all_race_cells": 21,
+    "race_cells": 27
+   },
+   {
+    "release": "supp2026",
+    "measure": "v015",
+    "window": "2017-2023",
+    "all_race_cells": 4,
+    "race_cells": 11
+   },
+   {
+    "release": "supp2026",
+    "measure": "v161",
+    "window": "2019-2023",
+    "all_race_cells": 27,
+    "race_cells": 31
+   },
+   {
+    "release": "supp2026",
+    "measure": "v039",
+    "window": "2017-2023",
+    "all_race_cells": 44,
+    "race_cells": 50
+   }
+  ]
+ }
+}

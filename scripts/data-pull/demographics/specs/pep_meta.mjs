@@ -1,0 +1,13 @@
+// PEP series definitions: [label, unit, kind, decimals, race_basis, note]
+export const PEP_META = {
+  pep_v2019_population: ['Population estimate by race and Hispanic origin, July 1 (PEP vintage 2019)', 'count', 'count', 0, 'mixed', 'PEP modified race: White = White alone not Hispanic; Black, AIAN, Asian, NHPI, Two or more = race alone or two-or-more, any Hispanic origin; Hispanic = any race. Hispanic persons are inside the race groups other than White: never sum the groups.'],
+  pep_v2019_population_share: ['Share of population by race and Hispanic origin, July 1 (PEP vintage 2019)', 'percent_0_100', 'share', 1, 'mixed', 'Same basis as pep_v2019_population; denominator = total population estimate.'],
+  pep_v2019_population_alone_or_in_combination: ['Population estimate, race alone or in combination, any origin, July 1 (PEP vintage 2019; groups overlap)', 'count', 'count', 0, 'mixed', 'PEP race alone OR IN COMBINATION with other races, any Hispanic origin (White includes Hispanic). Groups overlap; never sum.'],
+  pep_v2019_population_density: ['Population density, people per square mile, July 1 (PEP vintage 2019)', 'rate', 'ratio', 1, 'not_applicable', 'All-race measure: total resident population per square mile of land area (Census PEP DENSITY).'],
+  pep_components_births: ['Births, July 1 to June 30 (PEP components of change)', 'count', 'count', 0, 'not_applicable', 'All-race count of births in the estimate year (July 1 to June 30; 2020 = April 1 to June 30). Vintage 2019 via API for 2011-2019; vintage 2025 county totals file for 2020-2025.'],
+  pep_components_deaths: ['Deaths, July 1 to June 30 (PEP components of change)', 'count', 'count', 0, 'not_applicable', 'All-race count of deaths in the estimate year (same periods as births).'],
+  pep_components_natural_increase: ['Natural increase (births minus deaths), July 1 to June 30 (PEP components of change)', 'count', 'count', 0, 'not_applicable', 'Births minus deaths; can be negative (stored as a signed count).'],
+  pep_components_international_migration: ['Net international migration, July 1 to June 30 (PEP components of change)', 'count', 'count', 0, 'not_applicable', 'Net international migration estimate (signed count).'],
+  pep_components_domestic_migration: ['Net domestic migration, July 1 to June 30 (PEP components of change)', 'count', 'count', 0, 'not_applicable', 'Net domestic migration estimate: people moving in from other U.S. areas minus people moving out (signed count).'],
+  pep_components_net_migration: ['Net migration (domestic plus international), July 1 to June 30 (PEP components of change)', 'count', 'count', 0, 'not_applicable', 'Net migration estimate (signed count).'],
+};

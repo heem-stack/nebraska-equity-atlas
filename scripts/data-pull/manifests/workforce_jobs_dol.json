@@ -1,0 +1,14 @@
+{
+ "domain": "workforce_jobs_dol",
+ "pulled_at": "2026-12-25T00:26:04Z",
+ "topic": "DOL ETA UI state weekly claims for Nebraska (API); registered apprenticeship is served but not usable for counts (see ledger)",
+ "files": {
+  "geo_indicators_workforce_dol_ui_claims_state_2010_2025.json": {
+   "rows": 32,
+   "gzip_kb": 1
+  }
+ },
+ "total_rows": 32,
+ "indicator_ids": 2,
+ "rerun": "cd scripts/data-pull/workforce_jobs/dol && python catalog.py && python pull_dol.py probe && python pull_dol.py ui && python pull_dol.py appr && python pull_dol.py meta"
+}

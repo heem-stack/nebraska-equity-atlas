@@ -1,0 +1,64 @@
+{
+  "domain": "econ_dev_bds",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_bds_state_county_2010_2023.json",
+      "source": "U.S. Census Bureau, Business Dynamics Statistics (BDS)",
+      "tables": "BDS timeseries (totals state/county; firm age, firm size, sector at state)",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "econdev_bds_employment",
+        "econdev_bds_employment_by_firm_age",
+        "econdev_bds_employment_by_firm_size",
+        "econdev_bds_employment_by_sector",
+        "econdev_bds_establishment_entry",
+        "econdev_bds_establishment_entry_rate",
+        "econdev_bds_establishment_exit",
+        "econdev_bds_establishment_exit_rate",
+        "econdev_bds_establishments",
+        "econdev_bds_establishments_by_sector",
+        "econdev_bds_firm_exits",
+        "econdev_bds_firms",
+        "econdev_bds_firms_by_firm_age",
+        "econdev_bds_firms_by_firm_size",
+        "econdev_bds_firms_by_sector",
+        "econdev_bds_job_creation",
+        "econdev_bds_job_creation_rate",
+        "econdev_bds_job_destruction",
+        "econdev_bds_job_destruction_rate",
+        "econdev_bds_net_job_creation",
+        "econdev_bds_net_job_creation_by_firm_age",
+        "econdev_bds_net_job_creation_by_firm_size",
+        "econdev_bds_net_job_creation_by_sector",
+        "econdev_bds_net_job_creation_rate",
+        "econdev_bds_reallocation_rate"
+      ],
+      "rows": 21938,
+      "suppressed_rows": 699,
+      "script": "scripts/data-pull/econ_dev/bds.py",
+      "pulled_at": "2026-12-24T20:04:53Z",
+      "note": "BDS has no race detail; years 2010-2023 of a 1978-2023 series"
+    }
+  ],
+  "updated_at": "2026-12-24T20:04:53Z"
+}

@@ -1,0 +1,39 @@
+{
+  "domain": "econ_dev_abs_owner",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_abs_owner_group_state_county_place_2017_2024.json",
+      "source": "U.S. Census Bureau, Annual Business Survey (ABS), Company Summary; U.S. Census Bureau, Nonemployer Statistics by Demographics (NES-D), Company Summary",
+      "tables": "ABSCS, ABSNESD owner sex, veteran status and non-Hispanic ethnicity crossed with owner race",
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "place",
+        "state"
+      ],
+      "indicators": [
+        "econdev_abs_employer_employment_by_owner_group",
+        "econdev_abs_employer_firms_by_owner_group",
+        "econdev_abs_employer_receipts_by_owner_group",
+        "econdev_abs_nonemployer_firms_by_owner_group",
+        "econdev_abs_nonemployer_receipts_by_owner_group"
+      ],
+      "rows": 18398,
+      "suppressed_rows": 5488,
+      "script": "scripts/data-pull/econ_dev/abs_owner.py",
+      "pulled_at": "2026-12-24T20:06:11Z",
+      "note": "Owner groups overlap; never summed; adds a White/Black/... non-Hispanic owner basis"
+    }
+  ],
+  "updated_at": "2026-12-24T20:06:11Z"
+}

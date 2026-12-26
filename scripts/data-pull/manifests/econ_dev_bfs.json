@@ -1,0 +1,54 @@
+{
+  "domain": "econ_dev_bfs",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_bfs_state_county_2010_2026.json",
+      "source": "U.S. Census Bureau, Business Formation Statistics (BFS)",
+      "tables": "BFS monthly CSV (state), county annual XLSX",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "econdev_bfs_applications_with_planned_wages",
+        "econdev_bfs_applications_with_planned_wages_through_latest_month",
+        "econdev_bfs_business_applications",
+        "econdev_bfs_business_applications_through_latest_month",
+        "econdev_bfs_corporate_applications",
+        "econdev_bfs_corporate_applications_through_latest_month",
+        "econdev_bfs_formations_4q",
+        "econdev_bfs_formations_4q_through_latest_month",
+        "econdev_bfs_formations_8q",
+        "econdev_bfs_formations_8q_through_latest_month",
+        "econdev_bfs_high_propensity_applications",
+        "econdev_bfs_high_propensity_applications_through_latest_month"
+      ],
+      "rows": 1672,
+      "suppressed_rows": 2,
+      "script": "scripts/data-pull/econ_dev/bfs.py",
+      "pulled_at": "2026-12-24T07:28:11Z",
+      "note": "State annual sums of unadjusted months plus same-months comparison for the latest year; county applications only"
+    }
+  ],
+  "updated_at": "2026-12-24T07:28:11Z"
+}

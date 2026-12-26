@@ -43,6 +43,13 @@ if __name__ == '__main__':
         meta[a['ori']] = {'name': a['agency_name'], 'type': a['agency_type_name'], 'counties': cs,
                           'fips': name2fips.get(norm(cs[0])) if len(cs) == 1 else None,
                           'is_nibrs': a['is_nibrs'], 'nibrs_start_date': a['nibrs_start_date']}
+    # Tribal police agencies carry counties ['NOT SPECIFIED'] in CDE, so they were dropped from every county row (Thurston 31173 lost ~98% of its
+    # arrests: served 79 vs 3,862 re-pulled; Knox 31107 likewise). They are assigned to the county of the reservation seat and flagged
+    # (stat-apidata 2026-12-23, geography_mapping_error_agency_excluded).
+    TRIBAL_SEAT = {'Omaha Tribal': '31173', 'Winnebago Tribal': '31173', 'Santee Tribal': '31107'}
+    for m in meta.values():
+        if m['type'] == 'Tribal' and not m['fips'] and m['name'] in TRIBAL_SEAT:
+            m['fips'] = TRIBAL_SEAT[m['name']]; m['fips_source'] = 'tribal_police_assigned_to_reservation_seat_county'
     unmapped = [m for m in meta.values() if len(m['counties']) == 1 and not m['fips']]
     OUTP.write_text(json.dumps({'pulled_at': now_iso(), 'windows': WINDOWS, 'agencies': meta, 'results': res,
                                 'unmapped_county_names': sorted({m['counties'][0] for m in unmapped})}), encoding='utf8')

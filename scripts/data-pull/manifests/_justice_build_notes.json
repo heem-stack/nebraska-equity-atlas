@@ -147,12 +147,12 @@
  },
  "county_multi_county_or_unmapped_agencies_excluded": {
   "2016-2020": {
-   "agencies": 7,
-   "arrests": 4046
+   "agencies": 4,
+   "arrests": 59
   },
   "2021-2025": {
-   "agencies": 7,
-   "arrests": 1557
+   "agencies": 4,
+   "arrests": 23
   }
  }
 }

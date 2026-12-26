@@ -1,0 +1,44 @@
+{
+  "domain": "econ_dev_nonemp",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_nonemp_state_county_2010_2024.json",
+      "source": "U.S. Census Bureau, Nonemployer Statistics (NES)",
+      "tables": "NES /data/<year>/nonemp (all NAICS 2010-2014; 2-digit sectors 2010-2024)",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "econdev_nonemp_establishments_by_sector",
+        "econdev_nonemp_receipts_by_sector",
+        "nonemployer_establishments",
+        "nonemployer_receipts"
+      ],
+      "rows": 44464,
+      "suppressed_rows": 4004,
+      "script": "scripts/data-pull/econ_dev/nonemp.py",
+      "pulled_at": "2026-12-24T08:52:39Z",
+      "note": "2010-2014 back-fill of nonemployer_establishments / nonemployer_receipts; sector detail for all years; 2015-2024 totals live in the existing economics file"
+    }
+  ],
+  "updated_at": "2026-12-24T08:52:39Z"
+}

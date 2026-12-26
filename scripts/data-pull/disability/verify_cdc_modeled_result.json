@@ -1,0 +1,22 @@
+{
+ "verified_at": "2026-12-24T06:51:41Z",
+ "places_staged": {
+  "n": 36526,
+  "agree": 36526,
+  "agreement_rate": 1.0,
+  "disagreements": []
+ },
+ "places_existing_provider_rows": {
+  "n": 12061,
+  "agree": 12061,
+  "agreement_rate": 1.0,
+  "disagreements": []
+ },
+ "vehss": {
+  "n": 2027,
+  "agree": 2027,
+  "agreement_rate": 1.0,
+  "disagreements": []
+ },
+ "method": "SODA CSV re-download parsed with csv module; every staged row compared; moe recomputed independently"
+}

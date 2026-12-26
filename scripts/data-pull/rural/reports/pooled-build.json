@@ -1,0 +1,361 @@
+{
+ "built_at": "2026-12-24T09:54:47.143Z",
+ "outputs": [
+  "unchanged",
+  "unchanged",
+  "unchanged"
+ ],
+ "vintages_reused_from_cache": 0,
+ "stage_timings": [
+  {
+   "stage": "acs 2024",
+   "sec": 25.6,
+   "rss_mb": 291,
+   "heap_mb": 131
+  },
+  {
+   "stage": "acs 2023",
+   "sec": 19.5,
+   "rss_mb": 378,
+   "heap_mb": 235
+  },
+  {
+   "stage": "acs 2022",
+   "sec": 19,
+   "rss_mb": 467,
+   "heap_mb": 274
+  },
+  {
+   "stage": "acs 2021",
+   "sec": 16.6,
+   "rss_mb": 555,
+   "heap_mb": 371
+  },
+  {
+   "stage": "acs 2020",
+   "sec": 12.8,
+   "rss_mb": 608,
+   "heap_mb": 141
+  },
+  {
+   "stage": "acs 2019",
+   "sec": 14.8,
+   "rss_mb": 609,
+   "heap_mb": 222
+  },
+  {
+   "stage": "acs 2018",
+   "sec": 19.9,
+   "rss_mb": 609,
+   "heap_mb": 300
+  },
+  {
+   "stage": "acs 2017",
+   "sec": 20,
+   "rss_mb": 611,
+   "heap_mb": 377
+  },
+  {
+   "stage": "acs 2016",
+   "sec": 19.6,
+   "rss_mb": 609,
+   "heap_mb": 238
+  },
+  {
+   "stage": "acs 2015",
+   "sec": 25.9,
+   "rss_mb": 608,
+   "heap_mb": 281
+  },
+  {
+   "stage": "acs 2014",
+   "sec": 18.4,
+   "rss_mb": 611,
+   "heap_mb": 385
+  },
+  {
+   "stage": "acs 2013",
+   "sec": 14.7,
+   "rss_mb": 630,
+   "heap_mb": 429
+  },
+  {
+   "stage": "acs 2012",
+   "sec": 24.8,
+   "rss_mb": 708,
+   "heap_mb": 531
+  },
+  {
+   "stage": "acs 2011",
+   "sec": 56.2,
+   "rss_mb": 305,
+   "heap_mb": 123
+  },
+  {
+   "stage": "acs 2010",
+   "sec": 37.9,
+   "rss_mb": 305,
+   "heap_mb": 144
+  },
+  {
+   "stage": "decennial and write",
+   "sec": 8.5,
+   "rss_mb": 438,
+   "heap_mb": 214
+  }
+ ],
+ "peak_rss_mb": 782,
+ "years": [
+  2024,
+  2023,
+  2022,
+  2021,
+  2020,
+  2019,
+  2018,
+  2017,
+  2016,
+  2015,
+  2014,
+  2013,
+  2012,
+  2011,
+  2010
+ ],
+ "acs_rows": 41015,
+ "acs_rows_by_vintage": {
+  "2010": 1599,
+  "2011": 2269,
+  "2012": 2575,
+  "2013": 2575,
+  "2014": 2575,
+  "2015": 2575,
+  "2016": 2575,
+  "2017": 3034,
+  "2018": 3034,
+  "2019": 3034,
+  "2020": 3034,
+  "2021": 3034,
+  "2022": 3034,
+  "2023": 3034,
+  "2024": 3034
+ },
+ "dec_rows": 866,
+ "acs_status": {
+  "suppressed": 3342,
+  "unreliable": 3383,
+  "reliable": 28323,
+  "use_with_caution": 5967
+ },
+ "dec_status": {
+  "reliable": 864,
+  "use_with_caution": 2
+ },
+ "incomplete_cells": 0,
+ "incomplete_examples": [],
+ "vintages": {
+  "2010": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok"
+   },
+   "skipped": [
+    "C27001: HTTP 404 https://api.census.gov/data/2010/acs/acs5/groups/C27001A.json?key=REDACTED",
+    "B28009: first published ACS 5-year 2017",
+    "tract pools: ACS 2006-2010 is published on 2000 census tracts; the pools are defined on 2010 and 2020 tracts (no 2000-tract classification built)"
+   ],
+   "tract_version": null
+  },
+  "2011": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok"
+   },
+   "skipped": [
+    "C27001: HTTP 404 https://api.census.gov/data/2011/acs/acs5/groups/C27001A.json?key=REDACTED",
+    "B28009: first published ACS 5-year 2017"
+   ],
+   "tract_version": "2010"
+  },
+  "2012": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok"
+   },
+   "skipped": [
+    "B28009: first published ACS 5-year 2017"
+   ],
+   "tract_version": "2010"
+  },
+  "2013": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok"
+   },
+   "skipped": [
+    "B28009: first published ACS 5-year 2017"
+   ],
+   "tract_version": "2010"
+  },
+  "2014": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok"
+   },
+   "skipped": [
+    "B28009: first published ACS 5-year 2017"
+   ],
+   "tract_version": "2010"
+  },
+  "2015": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok"
+   },
+   "skipped": [
+    "B28009: first published ACS 5-year 2017"
+   ],
+   "tract_version": "2010"
+  },
+  "2016": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok"
+   },
+   "skipped": [
+    "B28009: first published ACS 5-year 2017"
+   ],
+   "tract_version": "2010"
+  },
+  "2017": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2010"
+  },
+  "2018": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2010"
+  },
+  "2019": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2010"
+  },
+  "2020": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2020"
+  },
+  "2021": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2020"
+  },
+  "2022": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2020"
+  },
+  "2023": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2020"
+  },
+  "2024": {
+   "tables": {
+    "B01001": "ok",
+    "B17001": "ok",
+    "C27001": "ok",
+    "C23002": "ok",
+    "B25003": "ok",
+    "C15002": "ok",
+    "B28009": "ok"
+   },
+   "skipped": [],
+   "tract_version": "2020"
+  }
+ }
+}

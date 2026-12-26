@@ -1,0 +1,119 @@
+{
+ "built_at": "2026-12-24T05:17:52.827Z",
+ "periods": [
+  {
+   "label": "December 2016",
+   "dataset": "xv2f-wqqz",
+   "name": "Area Table Dec2016",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 36284
+  },
+  {
+   "label": "June 2017",
+   "dataset": "yikn-7er3",
+   "name": "Area Table June2017",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 36284
+  },
+  {
+   "label": "December 2017",
+   "dataset": "fnid-qg8r",
+   "name": "Area Table Dec, 2017 V2",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 44433
+  },
+  {
+   "label": "June 2018",
+   "dataset": "cekp-f8tj",
+   "name": "Area Table June 2018",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 44433
+  },
+  {
+   "label": "December 2018",
+   "dataset": "wucg-w9k9",
+   "name": "Area Table December 2018",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 49765
+  },
+  {
+   "label": "June 2019",
+   "dataset": "udcw-naqn",
+   "name": "Area Table June 2019 Status V2",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 49765
+  },
+  {
+   "label": "December 2019",
+   "dataset": "ws2a-amik",
+   "name": "Area Table December 2019 V1",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 54206
+  },
+  {
+   "label": "June 2020",
+   "dataset": "wxit-5xtm",
+   "name": "Area Table June 2020 Status V2",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 54206
+  },
+  {
+   "label": "December 2020",
+   "dataset": "ymd4-xaiz",
+   "name": "Area Table December 2020",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 57205
+  },
+  {
+   "label": "June 2021",
+   "dataset": "xvwq-qtaj",
+   "name": "Area Table June 2021 Status V1",
+   "county_rows": 1988,
+   "counties": 93,
+   "part_pop_differs_by_speed": 0,
+   "counties_differing_from_sf1_2010_count": 93,
+   "max_abs_diff_vs_sf1_2010": 57205
+  }
+ ],
+ "choice_notes": [
+  "June 2020: chose wxit-5xtm (Area Table June 2020 Status V2, the later 'Status V2' correction) over ktav-pdj7 (Area Table June 2020 V1); 133 of 1988 Nebraska county rows differ between the two versions.",
+  "No Area Table exists on the portal before December 2016 (catalog search returned 11 Area Table datasets, the earliest Dec2016); earlier Form 477 data are block-level deployment files (millions of rows, no county table), not staged.",
+  "Dec 2017 uses the V2 correction (fnid-qg8r); June 2019 and June 2020 exist only/also as Status V2; no unlisted V1 duplicates were found for the other periods."
+ ],
+ "checks": {},
+ "county_rows": 15890,
+ "pooled_rows": 2520,
+ "indicator_ids": 21,
+ "kb": {
+  "county": 7394,
+  "pooled": 1549
+ },
+ "caveat": "Provider-reported availability by census block, not subscription or adoption; overstates coverage; population is a Census Bureau estimate, no race detail. National Broadband Map (successor) is restricted, so the series ends June 2021."
+}

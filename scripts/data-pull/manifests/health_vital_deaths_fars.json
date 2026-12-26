@@ -1,0 +1,103 @@
+{
+ "domain": "health_vital_deaths_fars",
+ "file": {
+  "geo_indicators_health_vital_deaths_fars_state_county_2010_2023.json": {
+   "rows": 2632,
+   "suppressed_rows": 0,
+   "ids": [
+    "nea_vital_fars_traffic_fatalities",
+    "nea_vital_fars_traffic_fatality_rate"
+   ]
+  },
+  "geo_indicators_health_vital_deaths_fars_state_county_2010_2024.json": {
+   "rows": 2820,
+   "suppressed_rows": 0,
+   "ids": [
+    "nea_vital_fars_traffic_fatalities",
+    "nea_vital_fars_traffic_fatality_rate"
+   ]
+  }
+ },
+ "datasets": [
+  {
+   "kind": "fars",
+   "id": "FARS2010NationalCSV.zip",
+   "period": "2010"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2011NationalCSV.zip",
+   "period": "2011"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2012NationalCSV.zip",
+   "period": "2012"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2013NationalCSV.zip",
+   "period": "2013"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2014NationalCSV.zip",
+   "period": "2014"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2015NationalCSV.zip",
+   "period": "2015"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2016NationalCSV.zip",
+   "period": "2016"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2017NationalCSV.zip",
+   "period": "2017"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2018NationalCSV.zip",
+   "period": "2018"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2019NationalCSV.zip",
+   "period": "2019"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2020NationalCSV.zip",
+   "period": "2020"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2021NationalCSV.zip",
+   "period": "2021"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2022NationalCSV.zip",
+   "period": "2022"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2023NationalCSV.zip",
+   "period": "2023"
+  },
+  {
+   "kind": "fars",
+   "id": "FARS2024NationalCSV.zip",
+   "period": "2024"
+  }
+ ],
+ "pulled_at": "2026-12-24T04:46:12Z",
+ "notes": {
+  "race": "race of deceased only from 2022 and mostly Unknown: not loaded",
+  "crashapi": "NHTSA CrashAPI returns HTTP 403 to automated clients: not used"
+ }
+}

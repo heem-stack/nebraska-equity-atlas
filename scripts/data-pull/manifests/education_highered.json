@@ -1,0 +1,295 @@
+{
+ "domain": "education_highered",
+ "pulled_at": "2026-12-24T11:55:23Z",
+ "owner": "topic-education / highered family agent",
+ "note": "Staged only; integration (registry, shards, lint) is done by stat-datawriter. Entity files under public/data/education_entities are lookups (not shards, not registered). Year conventions per series in education_highered_indicator_metadata.json.",
+ "file": {
+  "geo_indicators_education_highered_ipeds_county_2010_2023_p1.json": {
+   "rows": 33967,
+   "indicator_ids": 21,
+   "suppressed_rows": 936,
+   "bytes": 21999885,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_county_2010_2023_p2.json": {
+   "rows": 33155,
+   "indicator_ids": 43,
+   "suppressed_rows": 7414,
+   "bytes": 21999258,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_county_2010_2023_p3.json": {
+   "rows": 3452,
+   "indicator_ids": 9,
+   "suppressed_rows": 1854,
+   "bytes": 2679053,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_place_2010_2023_p1.json": {
+   "rows": 33469,
+   "indicator_ids": 18,
+   "suppressed_rows": 2116,
+   "bytes": 21999694,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_place_2010_2023_p2.json": {
+   "rows": 32550,
+   "indicator_ids": 41,
+   "suppressed_rows": 6970,
+   "bytes": 21999735,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_place_2010_2023_p3.json": {
+   "rows": 12138,
+   "indicator_ids": 14,
+   "suppressed_rows": 4450,
+   "bytes": 8640148,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_rural_pool_2010_2023.json": {
+   "rows": 5559,
+   "indicator_ids": 18,
+   "suppressed_rows": 552,
+   "bytes": 4297799,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/rural_pools.py"
+  },
+  "geo_indicators_education_highered_ipeds_state_2010_2023.json": {
+   "rows": 5167,
+   "indicator_ids": 71,
+   "suppressed_rows": 173,
+   "bytes": 3344470,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_zcta_2010_2023_p1.json": {
+   "rows": 36722,
+   "indicator_ids": 12,
+   "suppressed_rows": 4222,
+   "bytes": 21999400,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_zcta_2010_2023_p2.json": {
+   "rows": 36071,
+   "indicator_ids": 12,
+   "suppressed_rows": 4042,
+   "bytes": 21999653,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_zcta_2010_2023_p3.json": {
+   "rows": 35482,
+   "indicator_ids": 35,
+   "suppressed_rows": 11823,
+   "bytes": 21999527,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_ipeds_zcta_2010_2023_p4.json": {
+   "rows": 25287,
+   "indicator_ids": 15,
+   "suppressed_rows": 9423,
+   "bytes": 16210154,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "geo_indicators_education_highered_scorecard_county_2010_2021.json": {
+   "rows": 1599,
+   "indicator_ids": 13,
+   "suppressed_rows": 70,
+   "bytes": 1242638,
+   "source": "College Scorecard bulk MERGED files",
+   "script": "scripts/data-pull/education/highered/scorecard_ne.py"
+  },
+  "geo_indicators_education_highered_scorecard_place_2010_2021.json": {
+   "rows": 1642,
+   "indicator_ids": 13,
+   "suppressed_rows": 96,
+   "bytes": 1297673,
+   "source": "College Scorecard bulk MERGED files",
+   "script": "scripts/data-pull/education/highered/scorecard_ne.py"
+  },
+  "geo_indicators_education_highered_scorecard_state_2010_2021.json": {
+   "rows": 95,
+   "indicator_ids": 13,
+   "suppressed_rows": 0,
+   "bytes": 72370,
+   "source": "College Scorecard bulk MERGED files",
+   "script": "scripts/data-pull/education/highered/scorecard_ne.py"
+  },
+  "geo_indicators_education_highered_scorecard_zcta_2010_2021.json": {
+   "rows": 2958,
+   "indicator_ids": 13,
+   "suppressed_rows": 289,
+   "bytes": 2166544,
+   "source": "College Scorecard bulk MERGED files",
+   "script": "scripts/data-pull/education/highered/scorecard_ne.py"
+  },
+  "education_entities/highered_ipeds_institution_2010_2023_p1.json": {
+   "rows": 41991,
+   "indicator_ids": 10,
+   "suppressed_rows": 5570,
+   "bytes": 21999531,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "education_entities/highered_ipeds_institution_2010_2023_p2.json": {
+   "rows": 41921,
+   "indicator_ids": 13,
+   "suppressed_rows": 3693,
+   "bytes": 21999934,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "education_entities/highered_ipeds_institution_2010_2023_p3.json": {
+   "rows": 41910,
+   "indicator_ids": 24,
+   "suppressed_rows": 13933,
+   "bytes": 21999776,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "education_entities/highered_ipeds_institution_2010_2023_p4.json": {
+   "rows": 28196,
+   "indicator_ids": 20,
+   "suppressed_rows": 7598,
+   "bytes": 15034604,
+   "source": "NCES IPEDS complete data files",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "education_entities/highered_ipeds_institution_directory_2009_2024.json": {
+   "rows": 60,
+   "indicator_ids": 0,
+   "suppressed_rows": 0,
+   "bytes": 23853,
+   "source": "IPEDS institution directory (HD) NE rows",
+   "script": "scripts/data-pull/education/highered/ipeds_ne.py"
+  },
+  "education_entities/highered_scorecard_institution_2010_2025.json": {
+   "rows": 18014,
+   "indicator_ids": 57,
+   "suppressed_rows": 574,
+   "bytes": 9934524,
+   "source": "College Scorecard bulk MERGED institution files",
+   "script": "scripts/data-pull/education/highered/scorecard_ne.py"
+  }
+ },
+ "timings": [
+  {
+   "stage": "read+normalize EF",
+   "wall_s": 27.59,
+   "cpu_s": 21.22,
+   "rss_mb": 33.0
+  },
+  {
+   "stage": "read+normalize EFFY",
+   "wall_s": 11.19,
+   "cpu_s": 6.25,
+   "rss_mb": 36.4
+  },
+  {
+   "stage": "read+normalize C",
+   "wall_s": 41.78,
+   "cpu_s": 33.5,
+   "rss_mb": 40.1
+  },
+  {
+   "stage": "read+normalize GR",
+   "wall_s": 16.23,
+   "cpu_s": 6.44,
+   "rss_mb": 41.5
+  },
+  {
+   "stage": "read+normalize GR200",
+   "wall_s": 2.02,
+   "cpu_s": 0.86,
+   "rss_mb": 41.5
+  },
+  {
+   "stage": "read+normalize OM",
+   "wall_s": 9.37,
+   "cpu_s": 5.08,
+   "rss_mb": 42.1
+  },
+  {
+   "stage": "read+normalize EFD",
+   "wall_s": 1.89,
+   "cpu_s": 0.58,
+   "rss_mb": 42.1
+  },
+  {
+   "stage": "read+normalize ADM",
+   "wall_s": 0.87,
+   "cpu_s": 0.34,
+   "rss_mb": 42.1
+  },
+  {
+   "stage": "read+normalize IC",
+   "wall_s": 4.53,
+   "cpu_s": 3.38,
+   "rss_mb": 42.0
+  },
+  {
+   "stage": "read+normalize SFA",
+   "wall_s": 15.63,
+   "cpu_s": 10.05,
+   "rss_mb": 42.2
+  },
+  {
+   "stage": "read+normalize STAFF",
+   "wall_s": 22.55,
+   "cpu_s": 20.02,
+   "rss_mb": 45.0
+  },
+  {
+   "stage": "pooled3",
+   "wall_s": 0.03,
+   "cpu_s": 0.03,
+   "rss_mb": 45.8
+  },
+  {
+   "stage": "aggregate",
+   "wall_s": 5.67,
+   "cpu_s": 5.56,
+   "rss_mb": 408.8
+  },
+  {
+   "stage": "write",
+   "wall_s": 19.8,
+   "cpu_s": 11.0,
+   "rss_mb": 417.5
+  },
+  {
+   "stage": "directory",
+   "wall_s": 0.03,
+   "cpu_s": 0.03,
+   "rss_mb": 417.6
+  },
+  {
+   "stage": "scorecard: read scorecard NE vintages",
+   "wall_s": 1.42,
+   "cpu_s": 1.05,
+   "rss_mb": 29.0
+  },
+  {
+   "stage": "scorecard: aggregate",
+   "wall_s": 0.78,
+   "cpu_s": 0.77,
+   "rss_mb": 66.1
+  },
+  {
+   "stage": "scorecard: write",
+   "wall_s": 0.51,
+   "cpu_s": 0.5,
+   "rss_mb": 67.0
+  }
+ ],
+ "total_mb": 284.9
+}

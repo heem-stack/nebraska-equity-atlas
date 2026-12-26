@@ -1,0 +1,63 @@
+{
+  "domain": "econ_dev_cbp_sector",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_cbp_sector_state_county_2010_2016.json",
+      "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+      "tables": "CBP bulk st/co files, NAICS 2-digit sectors",
+      "vintages": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "econdev_cbp_annual_payroll_by_sector",
+        "econdev_cbp_employment_by_sector",
+        "econdev_cbp_establishments_by_sector"
+      ],
+      "rows": 31890,
+      "suppressed_rows": 8833,
+      "script": "scripts/data-pull/econ_dev/cbp.py",
+      "pulled_at": "2026-12-24T09:14:54Z",
+      "note": "Sector detail for state and county; 2010-2016 (split from 2017-2023 for the 25 MB file limit)"
+    },
+    {
+      "output_file": "geo_indicators_econdev_cbp_sector_state_county_2017_2023.json",
+      "source": "U.S. Census Bureau, County Business Patterns (CBP) and ZIP Code Business Patterns (ZBP), open bulk files",
+      "tables": "CBP bulk st/co files, NAICS 2-digit sectors",
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "econdev_cbp_annual_payroll_by_sector",
+        "econdev_cbp_employment_by_sector",
+        "econdev_cbp_establishments_by_sector"
+      ],
+      "rows": 24066,
+      "suppressed_rows": 154,
+      "script": "scripts/data-pull/econ_dev/cbp.py",
+      "pulled_at": "2026-12-24T09:14:55Z",
+      "note": "Sector detail for state and county; 2017-2023"
+    }
+  ],
+  "updated_at": "2026-12-24T09:14:55Z"
+}

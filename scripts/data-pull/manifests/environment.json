@@ -1,0 +1,1824 @@
+{
+ "domain": "environmental_health",
+ "pulled_at": "2026-12-24T20:48:51Z",
+ "topic": "Environment and environmental safety (air, hazards, disasters, EJ indices, facilities, water)",
+ "files": {
+  "geo_indicators_environment_cdc_air_county.json": {
+   "rows": 8184,
+   "valued_rows": 8184,
+   "indicators": [
+    "nea_env_ozone_annual_mean",
+    "nea_env_ozone_days_over_70",
+    "nea_env_pm25_annual_mean",
+    "nea_env_pm25_days_over_35"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2001,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 5798467
+  },
+  "geo_indicators_environment_cdc_air_tract_2001_2008.json": {
+   "rows": 17024,
+   "valued_rows": 17024,
+   "indicators": [
+    "nea_env_ozone_annual_mean",
+    "nea_env_ozone_days_over_70",
+    "nea_env_pm25_annual_mean",
+    "nea_env_pm25_days_over_35"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2001,
+    2008
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 12719482
+  },
+  "geo_indicators_environment_cdc_air_tract_2009_2015.json": {
+   "rows": 14896,
+   "valued_rows": 14896,
+   "indicators": [
+    "nea_env_ozone_annual_mean",
+    "nea_env_ozone_days_over_70",
+    "nea_env_pm25_annual_mean",
+    "nea_env_pm25_days_over_35"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2009,
+    2015
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 11128713
+  },
+  "geo_indicators_environment_cdc_air_tract_2016_2022.json": {
+   "rows": 15148,
+   "valued_rows": 15148,
+   "indicators": [
+    "nea_env_ozone_annual_mean",
+    "nea_env_ozone_days_over_70",
+    "nea_env_pm25_annual_mean",
+    "nea_env_pm25_days_over_35"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2016,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 11317017
+  },
+  "geo_indicators_environment_cdc_eji_tract_2022.json": {
+   "rows": 4776,
+   "valued_rows": 4776,
+   "indicators": [
+    "nea_env_eji_dom_air_pollution",
+    "nea_env_eji_dom_built_environment",
+    "nea_env_eji_dom_toxic_sites",
+    "nea_env_eji_dom_transportation",
+    "nea_env_eji_dom_water_pollution",
+    "nea_env_eji_env_burden",
+    "nea_env_eji_health_vulnerability",
+    "nea_env_eji_overall",
+    "nea_env_eji_social_vulnerability"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2022,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 2823813
+  },
+  "geo_indicators_environment_cdc_eji_tract_2022_suppressed.json": {
+   "rows": 12,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_eji_dom_built_environment",
+    "nea_env_eji_env_burden",
+    "nea_env_eji_overall",
+    "nea_env_eji_social_vulnerability"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2022,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 7464
+  },
+  "geo_indicators_environment_cdc_eji_tract_2024_ranks.json": {
+   "rows": 14366,
+   "valued_rows": 14366,
+   "indicators": [
+    "nea_env_eji_climate_burden",
+    "nea_env_eji_dom_air_pollution",
+    "nea_env_eji_dom_built_environment",
+    "nea_env_eji_dom_toxic_sites",
+    "nea_env_eji_dom_transportation",
+    "nea_env_eji_dom_water_pollution",
+    "nea_env_eji_env_burden",
+    "nea_env_eji_health_vulnerability",
+    "nea_env_eji_overall",
+    "nea_env_eji_overall_with_climate",
+    "nea_env_eji_rank_air_toxics_cancer",
+    "nea_env_eji_rank_diesel_pm",
+    "nea_env_eji_rank_housing_pre1980",
+    "nea_env_eji_rank_impaired_watershed",
+    "nea_env_eji_rank_near_airport",
+    "nea_env_eji_rank_near_hazwaste",
+    "nea_env_eji_rank_near_highway",
+    "nea_env_eji_rank_near_park",
+    "nea_env_eji_rank_near_rail",
+    "nea_env_eji_rank_near_rmp",
+    "nea_env_eji_rank_near_superfund",
+    "nea_env_eji_rank_near_tri",
+    "nea_env_eji_rank_ozone_days",
+    "nea_env_eji_rank_pm25_days",
+    "nea_env_eji_rank_walkability",
+    "nea_env_eji_social_vulnerability"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 8603253
+  },
+  "geo_indicators_environment_cdc_eji_tract_2024_ranks_suppressed.json": {
+   "rows": 12,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_eji_dom_built_environment",
+    "nea_env_eji_env_burden",
+    "nea_env_eji_overall",
+    "nea_env_eji_overall_with_climate",
+    "nea_env_eji_rank_housing_pre1980",
+    "nea_env_eji_social_vulnerability"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 7543
+  },
+  "geo_indicators_environment_cdc_eji_tract_2024_values.json": {
+   "rows": 12164,
+   "valued_rows": 12164,
+   "indicators": [
+    "nea_env_eji_value_air_toxics_cancer",
+    "nea_env_eji_value_burned_area",
+    "nea_env_eji_value_diesel_pm",
+    "nea_env_eji_value_drought_freq",
+    "nea_env_eji_value_extreme_heat_days",
+    "nea_env_eji_value_housing_pre1980",
+    "nea_env_eji_value_impaired_watershed",
+    "nea_env_eji_value_near_airport",
+    "nea_env_eji_value_near_hazwaste",
+    "nea_env_eji_value_near_highway",
+    "nea_env_eji_value_near_park",
+    "nea_env_eji_value_near_rail",
+    "nea_env_eji_value_near_rmp",
+    "nea_env_eji_value_near_superfund",
+    "nea_env_eji_value_near_tri",
+    "nea_env_eji_value_ozone_days",
+    "nea_env_eji_value_pm25_days",
+    "nea_env_eji_value_riverine_flood_freq",
+    "nea_env_eji_value_smoke_days",
+    "nea_env_eji_value_strong_wind_freq",
+    "nea_env_eji_value_tornado_freq",
+    "nea_env_eji_value_walkability"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 6743943
+  },
+  "geo_indicators_environment_cdc_eji_tract_2024_values_suppressed.json": {
+   "rows": 2,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_eji_value_housing_pre1980"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 1202
+  },
+  "geo_indicators_environment_cdc_svi_county.json": {
+   "rows": 2790,
+   "valued_rows": 2790,
+   "indicators": [
+    "nea_env_svi_overall",
+    "nea_env_svi_theme1_socioeconomic",
+    "nea_env_svi_theme2_household",
+    "nea_env_svi_theme3_minority",
+    "nea_env_svi_theme4_housing_transport"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2010,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 1561289
+  },
+  "geo_indicators_environment_cdc_svi_tract.json": {
+   "rows": 16120,
+   "valued_rows": 16120,
+   "indicators": [
+    "nea_env_svi_overall",
+    "nea_env_svi_theme1_socioeconomic",
+    "nea_env_svi_theme2_household",
+    "nea_env_svi_theme3_minority",
+    "nea_env_svi_theme4_housing_transport"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2010,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 9800706
+  },
+  "geo_indicators_environment_cdc_svi_tract_suppressed.json": {
+   "rows": 50,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_svi_overall",
+    "nea_env_svi_theme1_socioeconomic",
+    "nea_env_svi_theme2_household",
+    "nea_env_svi_theme4_housing_transport"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2016,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 32037
+  },
+  "geo_indicators_environment_derived_race_exposure_county.json": {
+   "rows": 11590,
+   "valued_rows": 11590,
+   "indicators": [
+    "nea_env_nri_high_flood_risk_share_by_race",
+    "nea_env_nri_high_heat_risk_share_by_race",
+    "nea_env_nri_high_risk_share_by_race",
+    "nea_env_nri_high_tornado_risk_share_by_race",
+    "nea_env_pm25_exposure_by_race",
+    "nea_env_pm25_top_quintile_tract_share_by_race"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "race_groups": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "bytes": 9725844
+  },
+  "geo_indicators_environment_derived_race_exposure_county_suppressed.json": {
+   "rows": 13520,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_nri_high_flood_risk_share_by_race",
+    "nea_env_nri_high_heat_risk_share_by_race",
+    "nea_env_nri_high_risk_share_by_race",
+    "nea_env_nri_high_tornado_risk_share_by_race",
+    "nea_env_pm25_exposure_by_race",
+    "nea_env_pm25_top_quintile_tract_share_by_race"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "race_groups": [
+    "aian",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other"
+   ],
+   "bytes": 11778572
+  },
+  "geo_indicators_environment_derived_race_exposure_state.json": {
+   "rows": 270,
+   "valued_rows": 270,
+   "indicators": [
+    "nea_env_nri_high_flood_risk_share_by_race",
+    "nea_env_nri_high_heat_risk_share_by_race",
+    "nea_env_nri_high_risk_share_by_race",
+    "nea_env_nri_high_tornado_risk_share_by_race",
+    "nea_env_pm25_exposure_by_race",
+    "nea_env_pm25_top_quintile_tract_share_by_race"
+   ],
+   "geo_levels": [
+    "state"
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "race_groups": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "multiracial",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "bytes": 224636
+  },
+  "geo_indicators_environment_doe_lead_energy_county.json": {
+   "rows": 558,
+   "valued_rows": 558,
+   "indicators": [
+    "nea_env_energy_burden",
+    "nea_env_energy_burden_poverty150",
+    "nea_env_energy_cost_per_household"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2018,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 339770
+  },
+  "geo_indicators_environment_doe_lead_energy_place.json": {
+   "rows": 1283,
+   "valued_rows": 1283,
+   "indicators": [
+    "nea_env_energy_burden",
+    "nea_env_energy_burden_poverty150",
+    "nea_env_energy_cost_per_household"
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "years": [
+    2018,
+    2018
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 758408
+  },
+  "geo_indicators_environment_doe_lead_energy_place_suppressed.json": {
+   "rows": 307,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_energy_burden",
+    "nea_env_energy_burden_poverty150",
+    "nea_env_energy_cost_per_household"
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "years": [
+    2018,
+    2018
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 193452
+  },
+  "geo_indicators_environment_doe_lead_energy_tract.json": {
+   "rows": 3217,
+   "valued_rows": 3217,
+   "indicators": [
+    "nea_env_energy_burden",
+    "nea_env_energy_burden_poverty150",
+    "nea_env_energy_cost_per_household"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2018,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 2110610
+  },
+  "geo_indicators_environment_doe_lead_energy_tract_suppressed.json": {
+   "rows": 20,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_energy_burden",
+    "nea_env_energy_burden_poverty150",
+    "nea_env_energy_cost_per_household"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2018,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 13882
+  },
+  "geo_indicators_environment_epa_airdata_county.json": {
+   "rows": 2129,
+   "valued_rows": 2129,
+   "indicators": [
+    "nea_env_aqi_good_days_pct",
+    "nea_env_aqi_max",
+    "nea_env_aqi_median",
+    "nea_env_aqi_p90",
+    "nea_env_aqi_unhealthy_days",
+    "nea_env_ozone_monitor_4th_max",
+    "nea_env_pm25_monitor_annual_mean"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 1246463
+  },
+  "geo_indicators_environment_epa_airtoxscreen_county.json": {
+   "rows": 1116,
+   "valued_rows": 1116,
+   "indicators": [
+    "nea_env_airtox_cancer_risk_13_butadiene",
+    "nea_env_airtox_cancer_risk_acetaldehyde",
+    "nea_env_airtox_cancer_risk_background_biogenic",
+    "nea_env_airtox_cancer_risk_benzene",
+    "nea_env_airtox_cancer_risk_carbon_tetrachloride",
+    "nea_env_airtox_cancer_risk_ethylene_oxide",
+    "nea_env_airtox_cancer_risk_formaldehyde",
+    "nea_env_airtox_cancer_risk_nonpoint",
+    "nea_env_airtox_cancer_risk_nonroad",
+    "nea_env_airtox_cancer_risk_onroad",
+    "nea_env_airtox_cancer_risk_point",
+    "nea_env_airtox_cancer_risk_total"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2020,
+    2020
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 726104
+  },
+  "geo_indicators_environment_epa_airtoxscreen_county_hist.json": {
+   "rows": 930,
+   "valued_rows": 930,
+   "indicators": [
+    "nea_env_airtox_cancer_risk_total",
+    "nea_env_airtox_resp_hazard_index"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2011,
+    2019
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 543887
+  },
+  "geo_indicators_environment_epa_airtoxscreen_tract.json": {
+   "rows": 5320,
+   "valued_rows": 5320,
+   "indicators": [
+    "nea_env_airtox_cancer_risk_total",
+    "nea_env_airtox_resp_hazard_index"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2011,
+    2019
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 3378815
+  },
+  "geo_indicators_environment_epa_sites_county.json": {
+   "rows": 5580,
+   "valued_rows": 5580,
+   "indicators": [
+    "nea_env_brownfield_assessment_grants",
+    "nea_env_brownfield_cleanup_grants",
+    "nea_env_brownfield_properties",
+    "nea_env_brownfield_properties_rate",
+    "nea_env_brownfield_ready_for_reuse",
+    "nea_env_brownfield_ready_for_reuse_rate",
+    "nea_env_brownfield_state_tribal_128a",
+    "nea_env_brownfield_state_tribal_128a_rate",
+    "nea_env_caa_facilities",
+    "nea_env_caa_facilities_rate",
+    "nea_env_caa_major_sources",
+    "nea_env_caa_major_sources_rate",
+    "nea_env_cafo_active",
+    "nea_env_cafo_active_rate",
+    "nea_env_cafo_any_permit",
+    "nea_env_cafo_any_permit_rate",
+    "nea_env_echo_current_violation",
+    "nea_env_echo_current_violation_rate",
+    "nea_env_echo_federal_cases",
+    "nea_env_echo_federal_cases_rate",
+    "nea_env_echo_formal_action_facilities",
+    "nea_env_echo_formal_action_facilities_rate",
+    "nea_env_echo_formal_actions",
+    "nea_env_echo_formal_actions_rate",
+    "nea_env_echo_informal_action_facilities",
+    "nea_env_echo_informal_action_facilities_rate",
+    "nea_env_echo_informal_actions",
+    "nea_env_echo_informal_actions_rate",
+    "nea_env_echo_inspected_5yr",
+    "nea_env_echo_inspected_5yr_rate",
+    "nea_env_echo_inspections",
+    "nea_env_echo_inspections_rate",
+    "nea_env_echo_penalties",
+    "nea_env_echo_significant_violation",
+    "nea_env_echo_violation_3yr",
+    "nea_env_echo_violation_3yr_rate",
+    "nea_env_npdes_facilities",
+    "nea_env_npdes_facilities_rate",
+    "nea_env_npdes_major_dischargers",
+    "nea_env_rcra_corrective_action",
+    "nea_env_rcra_handlers",
+    "nea_env_rcra_handlers_rate",
+    "nea_env_rcra_large_generators",
+    "nea_env_rcra_large_generators_rate",
+    "nea_env_rcra_small_generators",
+    "nea_env_rcra_small_generators_rate",
+    "nea_env_rcra_transporters",
+    "nea_env_rcra_tsdf",
+    "nea_env_rcra_very_small_generators",
+    "nea_env_rcra_very_small_generators_rate",
+    "nea_env_rmp_facilities",
+    "nea_env_rmp_facilities_rate",
+    "nea_env_superfund_non_npl",
+    "nea_env_superfund_non_npl_rate",
+    "nea_env_superfund_npl_deleted",
+    "nea_env_superfund_npl_final",
+    "nea_env_superfund_records",
+    "nea_env_superfund_records_rate",
+    "nea_env_superfund_sites",
+    "nea_env_superfund_sites_rate"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 2386793
+  },
+  "geo_indicators_environment_epa_sites_place.json": {
+   "rows": 35400,
+   "valued_rows": 31864,
+   "indicators": [
+    "nea_env_brownfield_assessment_grants",
+    "nea_env_brownfield_cleanup_grants",
+    "nea_env_brownfield_properties",
+    "nea_env_brownfield_properties_rate",
+    "nea_env_brownfield_ready_for_reuse",
+    "nea_env_brownfield_ready_for_reuse_rate",
+    "nea_env_brownfield_state_tribal_128a",
+    "nea_env_brownfield_state_tribal_128a_rate",
+    "nea_env_caa_facilities",
+    "nea_env_caa_facilities_rate",
+    "nea_env_caa_major_sources",
+    "nea_env_caa_major_sources_rate",
+    "nea_env_cafo_active",
+    "nea_env_cafo_active_rate",
+    "nea_env_cafo_any_permit",
+    "nea_env_cafo_any_permit_rate",
+    "nea_env_echo_current_violation",
+    "nea_env_echo_current_violation_rate",
+    "nea_env_echo_federal_cases",
+    "nea_env_echo_federal_cases_rate",
+    "nea_env_echo_formal_action_facilities",
+    "nea_env_echo_formal_action_facilities_rate",
+    "nea_env_echo_formal_actions",
+    "nea_env_echo_formal_actions_rate",
+    "nea_env_echo_informal_action_facilities",
+    "nea_env_echo_informal_action_facilities_rate",
+    "nea_env_echo_informal_actions",
+    "nea_env_echo_informal_actions_rate",
+    "nea_env_echo_inspected_5yr",
+    "nea_env_echo_inspected_5yr_rate",
+    "nea_env_echo_inspections",
+    "nea_env_echo_inspections_rate",
+    "nea_env_echo_penalties",
+    "nea_env_echo_significant_violation",
+    "nea_env_echo_violation_3yr",
+    "nea_env_echo_violation_3yr_rate",
+    "nea_env_npdes_facilities",
+    "nea_env_npdes_facilities_rate",
+    "nea_env_npdes_major_dischargers",
+    "nea_env_rcra_corrective_action",
+    "nea_env_rcra_handlers",
+    "nea_env_rcra_handlers_rate",
+    "nea_env_rcra_large_generators",
+    "nea_env_rcra_large_generators_rate",
+    "nea_env_rcra_small_generators",
+    "nea_env_rcra_small_generators_rate",
+    "nea_env_rcra_transporters",
+    "nea_env_rcra_tsdf",
+    "nea_env_rcra_very_small_generators",
+    "nea_env_rcra_very_small_generators_rate",
+    "nea_env_rmp_facilities",
+    "nea_env_rmp_facilities_rate",
+    "nea_env_superfund_non_npl",
+    "nea_env_superfund_non_npl_rate",
+    "nea_env_superfund_npl_deleted",
+    "nea_env_superfund_npl_final",
+    "nea_env_superfund_records",
+    "nea_env_superfund_records_rate",
+    "nea_env_superfund_sites",
+    "nea_env_superfund_sites_rate"
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 16532210
+  },
+  "geo_indicators_environment_epa_sites_place_suppressed.json": {
+   "rows": 3450,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_brownfield_properties_rate",
+    "nea_env_brownfield_ready_for_reuse_rate",
+    "nea_env_brownfield_state_tribal_128a_rate",
+    "nea_env_caa_facilities_rate",
+    "nea_env_caa_major_sources_rate",
+    "nea_env_cafo_active_rate",
+    "nea_env_cafo_any_permit_rate",
+    "nea_env_echo_current_violation_rate",
+    "nea_env_echo_federal_cases_rate",
+    "nea_env_echo_formal_action_facilities_rate",
+    "nea_env_echo_formal_actions_rate",
+    "nea_env_echo_informal_action_facilities_rate",
+    "nea_env_echo_informal_actions_rate",
+    "nea_env_echo_inspected_5yr_rate",
+    "nea_env_echo_inspections_rate",
+    "nea_env_echo_violation_3yr_rate",
+    "nea_env_npdes_facilities_rate",
+    "nea_env_rcra_handlers_rate",
+    "nea_env_rcra_large_generators_rate",
+    "nea_env_rcra_small_generators_rate",
+    "nea_env_rcra_very_small_generators_rate",
+    "nea_env_rmp_facilities_rate",
+    "nea_env_superfund_non_npl_rate",
+    "nea_env_superfund_records_rate",
+    "nea_env_superfund_sites_rate"
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 2009862
+  },
+  "geo_indicators_environment_epa_sites_tract.json": {
+   "rows": 17696,
+   "valued_rows": 17696,
+   "indicators": [
+    "nea_env_brownfield_assessment_grants",
+    "nea_env_brownfield_cleanup_grants",
+    "nea_env_brownfield_properties",
+    "nea_env_brownfield_ready_for_reuse",
+    "nea_env_brownfield_state_tribal_128a",
+    "nea_env_caa_facilities",
+    "nea_env_caa_major_sources",
+    "nea_env_cafo_active",
+    "nea_env_cafo_any_permit",
+    "nea_env_echo_current_violation",
+    "nea_env_echo_federal_cases",
+    "nea_env_echo_formal_action_facilities",
+    "nea_env_echo_formal_actions",
+    "nea_env_echo_informal_action_facilities",
+    "nea_env_echo_informal_actions",
+    "nea_env_echo_inspected_5yr",
+    "nea_env_echo_inspections",
+    "nea_env_echo_penalties",
+    "nea_env_echo_significant_violation",
+    "nea_env_echo_violation_3yr",
+    "nea_env_npdes_facilities",
+    "nea_env_npdes_major_dischargers",
+    "nea_env_rcra_corrective_action",
+    "nea_env_rcra_handlers",
+    "nea_env_rcra_large_generators",
+    "nea_env_rcra_small_generators",
+    "nea_env_rcra_transporters",
+    "nea_env_rcra_tsdf",
+    "nea_env_rcra_very_small_generators",
+    "nea_env_rmp_facilities",
+    "nea_env_superfund_non_npl",
+    "nea_env_superfund_records"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 7846588
+  },
+  "geo_indicators_environment_epa_sites_zcta.json": {
+   "rows": 36660,
+   "valued_rows": 34885,
+   "indicators": [
+    "nea_env_brownfield_assessment_grants",
+    "nea_env_brownfield_cleanup_grants",
+    "nea_env_brownfield_properties",
+    "nea_env_brownfield_properties_rate",
+    "nea_env_brownfield_ready_for_reuse",
+    "nea_env_brownfield_ready_for_reuse_rate",
+    "nea_env_brownfield_state_tribal_128a",
+    "nea_env_brownfield_state_tribal_128a_rate",
+    "nea_env_caa_facilities",
+    "nea_env_caa_facilities_rate",
+    "nea_env_caa_major_sources",
+    "nea_env_caa_major_sources_rate",
+    "nea_env_cafo_active",
+    "nea_env_cafo_active_rate",
+    "nea_env_cafo_any_permit",
+    "nea_env_cafo_any_permit_rate",
+    "nea_env_echo_current_violation",
+    "nea_env_echo_current_violation_rate",
+    "nea_env_echo_federal_cases",
+    "nea_env_echo_federal_cases_rate",
+    "nea_env_echo_formal_action_facilities",
+    "nea_env_echo_formal_action_facilities_rate",
+    "nea_env_echo_formal_actions",
+    "nea_env_echo_formal_actions_rate",
+    "nea_env_echo_informal_action_facilities",
+    "nea_env_echo_informal_action_facilities_rate",
+    "nea_env_echo_informal_actions",
+    "nea_env_echo_informal_actions_rate",
+    "nea_env_echo_inspected_5yr",
+    "nea_env_echo_inspected_5yr_rate",
+    "nea_env_echo_inspections",
+    "nea_env_echo_inspections_rate",
+    "nea_env_echo_penalties",
+    "nea_env_echo_significant_violation",
+    "nea_env_echo_violation_3yr",
+    "nea_env_echo_violation_3yr_rate",
+    "nea_env_npdes_facilities",
+    "nea_env_npdes_facilities_rate",
+    "nea_env_npdes_major_dischargers",
+    "nea_env_rcra_corrective_action",
+    "nea_env_rcra_handlers",
+    "nea_env_rcra_handlers_rate",
+    "nea_env_rcra_large_generators",
+    "nea_env_rcra_large_generators_rate",
+    "nea_env_rcra_small_generators",
+    "nea_env_rcra_small_generators_rate",
+    "nea_env_rcra_transporters",
+    "nea_env_rcra_tsdf",
+    "nea_env_rcra_very_small_generators",
+    "nea_env_rcra_very_small_generators_rate",
+    "nea_env_rmp_facilities",
+    "nea_env_rmp_facilities_rate",
+    "nea_env_superfund_non_npl",
+    "nea_env_superfund_non_npl_rate",
+    "nea_env_superfund_npl_deleted",
+    "nea_env_superfund_npl_final",
+    "nea_env_superfund_records",
+    "nea_env_superfund_records_rate",
+    "nea_env_superfund_sites",
+    "nea_env_superfund_sites_rate"
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 16659263
+  },
+  "geo_indicators_environment_epa_sites_zcta_suppressed.json": {
+   "rows": 1775,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_brownfield_properties_rate",
+    "nea_env_brownfield_ready_for_reuse_rate",
+    "nea_env_brownfield_state_tribal_128a_rate",
+    "nea_env_caa_facilities_rate",
+    "nea_env_caa_major_sources_rate",
+    "nea_env_cafo_active_rate",
+    "nea_env_cafo_any_permit_rate",
+    "nea_env_echo_current_violation_rate",
+    "nea_env_echo_federal_cases_rate",
+    "nea_env_echo_formal_action_facilities_rate",
+    "nea_env_echo_formal_actions_rate",
+    "nea_env_echo_informal_action_facilities_rate",
+    "nea_env_echo_informal_actions_rate",
+    "nea_env_echo_inspected_5yr_rate",
+    "nea_env_echo_inspections_rate",
+    "nea_env_echo_violation_3yr_rate",
+    "nea_env_npdes_facilities_rate",
+    "nea_env_rcra_handlers_rate",
+    "nea_env_rcra_large_generators_rate",
+    "nea_env_rcra_small_generators_rate",
+    "nea_env_rcra_very_small_generators_rate",
+    "nea_env_rmp_facilities_rate",
+    "nea_env_superfund_non_npl_rate",
+    "nea_env_superfund_records_rate",
+    "nea_env_superfund_sites_rate"
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 994791
+  },
+  "geo_indicators_environment_epa_tri_county.json": {
+   "rows": 28365,
+   "valued_rows": 28365,
+   "indicators": [
+    "nea_env_tri_facilities",
+    "nea_env_tri_facilities_rate",
+    "nea_env_tri_releases_air",
+    "nea_env_tri_releases_carcinogens",
+    "nea_env_tri_releases_land",
+    "nea_env_tri_releases_offsite",
+    "nea_env_tri_releases_onsite",
+    "nea_env_tri_releases_total",
+    "nea_env_tri_releases_water"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    1990,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 11420957
+  },
+  "geo_indicators_environment_epa_tri_place.json": {
+   "rows": 24073,
+   "valued_rows": 24073,
+   "indicators": [
+    "nea_env_tri_facilities",
+    "nea_env_tri_facilities_rate",
+    "nea_env_tri_releases_air",
+    "nea_env_tri_releases_carcinogens",
+    "nea_env_tri_releases_land",
+    "nea_env_tri_releases_offsite",
+    "nea_env_tri_releases_onsite",
+    "nea_env_tri_releases_total",
+    "nea_env_tri_releases_water"
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "years": [
+    1990,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 9451692
+  },
+  "geo_indicators_environment_epa_tri_place_suppressed.json": {
+   "rows": 22,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_tri_facilities_rate"
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "years": [
+    2009,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 11702
+  },
+  "geo_indicators_environment_epa_tri_tract_1990_2021.json": {
+   "rows": 49408,
+   "valued_rows": 49408,
+   "indicators": [
+    "nea_env_tri_facilities",
+    "nea_env_tri_releases_air",
+    "nea_env_tri_releases_carcinogens",
+    "nea_env_tri_releases_land",
+    "nea_env_tri_releases_offsite",
+    "nea_env_tri_releases_onsite",
+    "nea_env_tri_releases_total",
+    "nea_env_tri_releases_water"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    1990,
+    2021
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 20824093
+  },
+  "geo_indicators_environment_epa_tri_tract_2022_2025.json": {
+   "rows": 6176,
+   "valued_rows": 6176,
+   "indicators": [
+    "nea_env_tri_facilities",
+    "nea_env_tri_releases_air",
+    "nea_env_tri_releases_carcinogens",
+    "nea_env_tri_releases_land",
+    "nea_env_tri_releases_offsite",
+    "nea_env_tri_releases_onsite",
+    "nea_env_tri_releases_total",
+    "nea_env_tri_releases_water"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2022,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 2603279
+  },
+  "geo_indicators_environment_epa_tri_zcta.json": {
+   "rows": 44724,
+   "valued_rows": 44724,
+   "indicators": [
+    "nea_env_tri_facilities",
+    "nea_env_tri_facilities_rate",
+    "nea_env_tri_releases_air",
+    "nea_env_tri_releases_carcinogens",
+    "nea_env_tri_releases_land",
+    "nea_env_tri_releases_offsite",
+    "nea_env_tri_releases_onsite",
+    "nea_env_tri_releases_total",
+    "nea_env_tri_releases_water"
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "years": [
+    1990,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 17291922
+  },
+  "geo_indicators_environment_epa_tri_zcta_suppressed.json": {
+   "rows": 416,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_tri_facilities_rate"
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "years": [
+    2009,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 205853
+  },
+  "geo_indicators_environment_fema_nri_county.json": {
+   "rows": 2790,
+   "valued_rows": 2790,
+   "indicators": [
+    "nea_env_nri_cold_wave_eal",
+    "nea_env_nri_cold_wave_risk",
+    "nea_env_nri_community_resilience_score",
+    "nea_env_nri_drought_eal",
+    "nea_env_nri_drought_risk",
+    "nea_env_nri_eal_total",
+    "nea_env_nri_earthquake_eal",
+    "nea_env_nri_earthquake_risk",
+    "nea_env_nri_hail_eal",
+    "nea_env_nri_hail_risk",
+    "nea_env_nri_heat_wave_eal",
+    "nea_env_nri_heat_wave_risk",
+    "nea_env_nri_ice_storm_eal",
+    "nea_env_nri_ice_storm_risk",
+    "nea_env_nri_landslide_eal",
+    "nea_env_nri_landslide_risk",
+    "nea_env_nri_lightning_eal",
+    "nea_env_nri_lightning_risk",
+    "nea_env_nri_risk_score",
+    "nea_env_nri_riverine_flooding_eal",
+    "nea_env_nri_riverine_flooding_risk",
+    "nea_env_nri_social_vulnerability_score",
+    "nea_env_nri_strong_wind_eal",
+    "nea_env_nri_strong_wind_risk",
+    "nea_env_nri_tornado_eal",
+    "nea_env_nri_tornado_risk",
+    "nea_env_nri_wildfire_eal",
+    "nea_env_nri_wildfire_risk",
+    "nea_env_nri_winter_weather_eal",
+    "nea_env_nri_winter_weather_risk"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2025,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 1561663
+  },
+  "geo_indicators_environment_fema_nri_tract.json": {
+   "rows": 16347,
+   "valued_rows": 16347,
+   "indicators": [
+    "nea_env_nri_cold_wave_eal",
+    "nea_env_nri_cold_wave_risk",
+    "nea_env_nri_community_resilience_score",
+    "nea_env_nri_drought_eal",
+    "nea_env_nri_drought_risk",
+    "nea_env_nri_eal_total",
+    "nea_env_nri_earthquake_eal",
+    "nea_env_nri_earthquake_risk",
+    "nea_env_nri_hail_eal",
+    "nea_env_nri_hail_risk",
+    "nea_env_nri_heat_wave_eal",
+    "nea_env_nri_heat_wave_risk",
+    "nea_env_nri_ice_storm_eal",
+    "nea_env_nri_ice_storm_risk",
+    "nea_env_nri_landslide_eal",
+    "nea_env_nri_landslide_risk",
+    "nea_env_nri_lightning_eal",
+    "nea_env_nri_lightning_risk",
+    "nea_env_nri_risk_score",
+    "nea_env_nri_riverine_flooding_eal",
+    "nea_env_nri_riverine_flooding_risk",
+    "nea_env_nri_social_vulnerability_score",
+    "nea_env_nri_strong_wind_eal",
+    "nea_env_nri_strong_wind_risk",
+    "nea_env_nri_tornado_eal",
+    "nea_env_nri_tornado_risk",
+    "nea_env_nri_wildfire_eal",
+    "nea_env_nri_wildfire_risk",
+    "nea_env_nri_winter_weather_eal",
+    "nea_env_nri_winter_weather_risk"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2025,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 10000267
+  },
+  "geo_indicators_environment_fema_nri_tract_suppressed.json": {
+   "rows": 243,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_nri_drought_risk",
+    "nea_env_nri_landslide_risk",
+    "nea_env_nri_wildfire_risk"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2025,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 146912
+  },
+  "geo_indicators_environment_fema_openfema_county.json": {
+   "rows": 14880,
+   "valued_rows": 14880,
+   "indicators": [
+    "nea_env_fema_declarations_all",
+    "nea_env_fema_declarations_flood",
+    "nea_env_fema_declarations_storm",
+    "nea_env_fema_declarations_winter",
+    "nea_env_fema_ia_approved",
+    "nea_env_fema_ia_registrations",
+    "nea_env_nfip_claims",
+    "nea_env_nfip_paid",
+    "nea_env_nfip_penetration",
+    "nea_env_nfip_penetration_sfha"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 7891808
+  },
+  "geo_indicators_environment_fema_openfema_county_suppressed.json": {
+   "rows": 27,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_nfip_penetration",
+    "nea_env_nfip_penetration_sfha"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 15586
+  },
+  "geo_indicators_environment_fema_openfema_tract.json": {
+   "rows": 2380,
+   "valued_rows": 2380,
+   "indicators": [
+    "nea_env_fema_ia_approved",
+    "nea_env_fema_ia_registrations",
+    "nea_env_nfip_claims",
+    "nea_env_nfip_paid"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 1341702
+  },
+  "geo_indicators_environment_fema_openfema_zcta.json": {
+   "rows": 2540,
+   "valued_rows": 2540,
+   "indicators": [
+    "nea_env_fema_ia_approved",
+    "nea_env_fema_ia_registrations",
+    "nea_env_nfip_claims",
+    "nea_env_nfip_paid"
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 1220454
+  },
+  "geo_indicators_environment_lead_epht_county.json": {
+   "rows": 346,
+   "valued_rows": 346,
+   "indicators": [
+    "nea_env_lead_bll_3_5",
+    "nea_env_lead_bll_5",
+    "nea_env_lead_children_tested"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2019,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 186358
+  },
+  "geo_indicators_environment_lead_epht_county_suppressed.json": {
+   "rows": 770,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_lead_bll_3_5",
+    "nea_env_lead_bll_5",
+    "nea_env_lead_children_tested"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2017,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 415853
+  },
+  "geo_indicators_environment_lead_lcr_county.json": {
+   "rows": 5598,
+   "valued_rows": 5598,
+   "indicators": [
+    "nea_env_lead_ale_share",
+    "nea_env_lead_ale_systems",
+    "nea_env_lead_p90_max",
+    "nea_env_water_copper_ale_share",
+    "nea_env_water_copper_ale_systems",
+    "nea_env_water_copper_p90_max"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2000,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 3027842
+  },
+  "geo_indicators_environment_noaa_climate_county.json": {
+   "rows": 16833,
+   "valued_rows": 16833,
+   "indicators": [
+    "nea_env_climate_cooling_degree_days",
+    "nea_env_climate_heating_degree_days",
+    "nea_env_climate_precip_annual",
+    "nea_env_climate_summer_tmax",
+    "nea_env_climate_temp_annual"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 8699149
+  },
+  "geo_indicators_environment_noaa_storm_county.json": {
+   "rows": 18972,
+   "valued_rows": 18972,
+   "indicators": [
+    "nea_env_storm_casualties",
+    "nea_env_storm_damage",
+    "nea_env_storm_floods",
+    "nea_env_storm_hail",
+    "nea_env_storm_tornadoes",
+    "nea_env_storm_wind"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 9388913
+  },
+  "geo_indicators_environment_radon_epht_county.json": {
+   "rows": 6359,
+   "valued_rows": 6359,
+   "indicators": [
+    "nea_env_radon_max_10yr_lab",
+    "nea_env_radon_max_state",
+    "nea_env_radon_mean_10yr_lab",
+    "nea_env_radon_mean_state",
+    "nea_env_radon_median_10yr_lab",
+    "nea_env_radon_median_state",
+    "nea_env_radon_test_rate_lab",
+    "nea_env_radon_tests_10yr_lab",
+    "nea_env_radon_tests_lab",
+    "nea_env_radon_tests_state"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2005,
+    2023
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 3495111
+  },
+  "geo_indicators_environment_radon_epht_county_suppressed.json": {
+   "rows": 402,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_radon_max_state",
+    "nea_env_radon_mean_state",
+    "nea_env_radon_median_state",
+    "nea_env_radon_tests_lab",
+    "nea_env_radon_tests_state"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2005,
+    2022
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 212572
+  },
+  "geo_indicators_environment_radon_zones_county.json": {
+   "rows": 93,
+   "valued_rows": 93,
+   "indicators": [
+    "nea_env_radon_zone"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    1993,
+    1993
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 45693
+  },
+  "geo_indicators_environment_usdm_county.json": {
+   "rows": 7533,
+   "valued_rows": 7533,
+   "indicators": [
+    "nea_env_drought_d1_area_mean",
+    "nea_env_drought_d3_area_mean",
+    "nea_env_drought_weeks_over_half"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 4612457
+  },
+  "geo_indicators_environment_water_epht_cws_county.json": {
+   "rows": 29022,
+   "valued_rows": 29022,
+   "indicators": [
+    "nea_env_water_arsenic_max",
+    "nea_env_water_arsenic_over_mcl_share",
+    "nea_env_water_arsenic_people_over_mcl_share",
+    "nea_env_water_arsenic_systems_over_mcl",
+    "nea_env_water_arsenic_systems_tested",
+    "nea_env_water_arsenic_wmean",
+    "nea_env_water_atrazine_max",
+    "nea_env_water_atrazine_systems_over_mcl",
+    "nea_env_water_atrazine_systems_tested",
+    "nea_env_water_dehp_max",
+    "nea_env_water_dehp_systems_over_mcl",
+    "nea_env_water_dehp_systems_tested",
+    "nea_env_water_haa5_max",
+    "nea_env_water_haa5_over_mcl_share",
+    "nea_env_water_haa5_people_over_mcl_share",
+    "nea_env_water_haa5_systems_over_mcl",
+    "nea_env_water_haa5_systems_tested",
+    "nea_env_water_haa5_wmean",
+    "nea_env_water_nitrate_max",
+    "nea_env_water_nitrate_over_mcl_share",
+    "nea_env_water_nitrate_people_over_mcl_share",
+    "nea_env_water_nitrate_systems_over_mcl",
+    "nea_env_water_nitrate_systems_tested",
+    "nea_env_water_nitrate_wmean",
+    "nea_env_water_pce_max",
+    "nea_env_water_pce_systems_over_mcl",
+    "nea_env_water_pce_systems_tested",
+    "nea_env_water_radium_max",
+    "nea_env_water_radium_over_mcl_share",
+    "nea_env_water_radium_people_over_mcl_share",
+    "nea_env_water_radium_systems_over_mcl",
+    "nea_env_water_radium_systems_tested",
+    "nea_env_water_radium_wmean",
+    "nea_env_water_tce_max",
+    "nea_env_water_tce_systems_over_mcl",
+    "nea_env_water_tce_systems_tested",
+    "nea_env_water_tthm_max",
+    "nea_env_water_tthm_over_mcl_share",
+    "nea_env_water_tthm_people_over_mcl_share",
+    "nea_env_water_tthm_systems_over_mcl",
+    "nea_env_water_tthm_systems_tested",
+    "nea_env_water_tthm_wmean",
+    "nea_env_water_uranium_max",
+    "nea_env_water_uranium_over_mcl_share",
+    "nea_env_water_uranium_people_over_mcl_share",
+    "nea_env_water_uranium_systems_over_mcl",
+    "nea_env_water_uranium_systems_tested",
+    "nea_env_water_uranium_wmean"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2012,
+    2021
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 16248674
+  },
+  "geo_indicators_environment_water_epht_state.json": {
+   "rows": 20,
+   "valued_rows": 20,
+   "indicators": [
+    "nea_env_water_cws_people_epht",
+    "nea_env_water_cws_systems_epht"
+   ],
+   "geo_levels": [
+    "state"
+   ],
+   "years": [
+    2012,
+    2021
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 9551
+  },
+  "geo_indicators_environment_water_epht_wells_tract.json": {
+   "rows": 2128,
+   "valued_rows": 2128,
+   "indicators": [
+    "nea_env_water_well_arsenic_prob",
+    "nea_env_water_well_nitrate",
+    "nea_env_water_well_people",
+    "nea_env_water_well_share"
+   ],
+   "geo_levels": [
+    "tract"
+   ],
+   "years": [
+    2010,
+    2024
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 1205935
+  },
+  "geo_indicators_environment_water_sdwis_county.json": {
+   "rows": 40915,
+   "valued_rows": 40915,
+   "indicators": [
+    "nea_env_water_cws_active",
+    "nea_env_water_cws_groundwater",
+    "nea_env_water_cws_pop_served",
+    "nea_env_water_cws_pop_share",
+    "nea_env_water_cws_surface",
+    "nea_env_water_enforcement_formal",
+    "nea_env_water_enforcement_informal",
+    "nea_env_water_hb_arsenic",
+    "nea_env_water_hb_dbp",
+    "nea_env_water_hb_inorganic",
+    "nea_env_water_hb_leadcopper",
+    "nea_env_water_hb_microbial",
+    "nea_env_water_hb_nitrate",
+    "nea_env_water_hb_organic",
+    "nea_env_water_hb_pop_served",
+    "nea_env_water_hb_pop_share",
+    "nea_env_water_hb_radionuclide",
+    "nea_env_water_hb_systems",
+    "nea_env_water_hb_unresolved",
+    "nea_env_water_hb_uranium",
+    "nea_env_water_hb_violations",
+    "nea_env_water_monitoring_violations",
+    "nea_env_water_ntncws_active",
+    "nea_env_water_systems_active",
+    "nea_env_water_tncws_active"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 20871665
+  },
+  "geo_indicators_environment_water_sdwis_county_suppressed.json": {
+   "rows": 5,
+   "valued_rows": 0,
+   "indicators": [
+    "nea_env_water_cws_pop_share",
+    "nea_env_water_hb_pop_share"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2009,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 2970
+  },
+  "geo_indicators_environment_water_sdwis_place.json": {
+   "rows": 40211,
+   "valued_rows": 40211,
+   "indicators": [
+    "nea_env_water_hb_systems",
+    "nea_env_water_hb_violations",
+    "nea_env_water_monitoring_violations",
+    "nea_env_water_systems_active"
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 19773706
+  },
+  "geo_indicators_environment_water_ucmr34_county.json": {
+   "rows": 190,
+   "valued_rows": 190,
+   "indicators": [
+    "nea_env_water_ucmr3_any_detect_systems",
+    "nea_env_water_ucmr3_cr6_detect_systems",
+    "nea_env_water_ucmr3_mn_detect_systems",
+    "nea_env_water_ucmr3_pfas_detect_systems",
+    "nea_env_water_ucmr3_systems_tested",
+    "nea_env_water_ucmr4_any_detect_systems",
+    "nea_env_water_ucmr4_cyano_detect_systems",
+    "nea_env_water_ucmr4_mn_detect_systems",
+    "nea_env_water_ucmr4_systems_tested"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2015,
+    2020
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 99893
+  },
+  "geo_indicators_environment_water_ucmr34_zcta.json": {
+   "rows": 763,
+   "valued_rows": 763,
+   "indicators": [
+    "nea_env_water_ucmr3_any_detect_systems",
+    "nea_env_water_ucmr3_cr6_detect_systems",
+    "nea_env_water_ucmr3_mn_detect_systems",
+    "nea_env_water_ucmr3_pfas_detect_systems",
+    "nea_env_water_ucmr3_systems_tested",
+    "nea_env_water_ucmr4_any_detect_systems",
+    "nea_env_water_ucmr4_cyano_detect_systems",
+    "nea_env_water_ucmr4_mn_detect_systems",
+    "nea_env_water_ucmr4_systems_tested"
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "years": [
+    2015,
+    2020
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 390851
+  },
+  "geo_indicators_environment_water_ucmr5_county.json": {
+   "rows": 298,
+   "valued_rows": 298,
+   "indicators": [
+    "nea_env_water_ucmr5_lithium_max",
+    "nea_env_water_ucmr5_other_pfas_over",
+    "nea_env_water_ucmr5_pfas_detect_share",
+    "nea_env_water_ucmr5_pfas_detect_systems",
+    "nea_env_water_ucmr5_pfoa_pfos_mean_over",
+    "nea_env_water_ucmr5_pfoa_pfos_single_over",
+    "nea_env_water_ucmr5_pfos_max",
+    "nea_env_water_ucmr5_systems_tested"
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "years": [
+    2025,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 174830
+  },
+  "geo_indicators_environment_water_ucmr5_zcta.json": {
+   "rows": 918,
+   "valued_rows": 918,
+   "indicators": [
+    "nea_env_water_ucmr5_lithium_max",
+    "nea_env_water_ucmr5_other_pfas_over",
+    "nea_env_water_ucmr5_pfas_detect_share",
+    "nea_env_water_ucmr5_pfas_detect_systems",
+    "nea_env_water_ucmr5_pfoa_pfos_mean_over",
+    "nea_env_water_ucmr5_pfoa_pfos_single_over",
+    "nea_env_water_ucmr5_pfos_max",
+    "nea_env_water_ucmr5_systems_tested"
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "years": [
+    2025,
+    2025
+   ],
+   "race_groups": [
+    "all"
+   ],
+   "bytes": 525420
+  }
+ },
+ "indicators": 325,
+ "script": "scripts/data-pull/environment/build_metadata.py"
+}

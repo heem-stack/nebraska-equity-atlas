@@ -1,0 +1,61 @@
+{
+ "domain": "rural",
+ "pulled_at": "2026-12-24T07:28:19.703Z",
+ "owner": "topic-rural-data",
+ "staged_only": true,
+ "note": "Phase 1 tranche B staging: not integrated. stat-datawriter merges at the phase boundary.",
+ "source": "Census API (acs/acs5 race-iteration tables B01001A-I, B17001A-I, C27001A-I, C23002A-I, B25003A-I, C15002A-I, B28009A-I; 2020 DHC P3/P5) aggregated over pools in geo_rural_classification.json",
+ "classification_file": "geo_rural_classification.json",
+ "file": {
+  "geo_indicators_rural_pooled_acs5_2010_2016.json": {
+   "rows": 16743,
+   "indicator_ids": 17,
+   "suppressed_rows": 19,
+   "geography_level": "region",
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016
+   ],
+   "bytes": 12527782
+  },
+  "geo_indicators_rural_pooled_acs5_2017_2024.json": {
+   "rows": 24272,
+   "indicator_ids": 20,
+   "suppressed_rows": 4,
+   "geography_level": "region",
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "bytes": 18367428
+  },
+  "geo_indicators_rural_pooled_dec.json": {
+   "rows": 866,
+   "indicator_ids": 3,
+   "suppressed_rows": 0,
+   "geography_level": "region",
+   "years": [
+    2010,
+    2020
+   ]
+  }
+ },
+ "pools": "see geo_rural_classification.json pools (17 pools: 12 county-based, 5 tract-based with 2010- and 2020-tract member lists)",
+ "identity_key": "indicator_id, geography_id (rural_pool:<pool_key>), race_group, year",
+ "proposed_geography": {
+  "level": "region",
+  "id_pattern": "rural_pool:<pool_key>",
+  "note": "lib/results-path.mjs classifyGeoLevel does not know level region yet: stat-datawriter/stat-ui decide (see topic-rural-data.md section Display proposal)."
+ }
+}

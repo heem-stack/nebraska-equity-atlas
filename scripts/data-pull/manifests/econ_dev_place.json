@@ -1,0 +1,344 @@
+{
+  "domain": "econ_dev_place",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_place_acs_broadband_acs1_2013_2024.json",
+      "source": "Census ACS 5-year and 1-year (api.census.gov), tables B28002, B28003, B28005, B28009",
+      "tables": [
+        "B28002",
+        "B28003",
+        "B28005",
+        "B28009(A-G)",
+        "B28009B",
+        "B28009C",
+        "B28009D",
+        "B28009E",
+        "B28009F",
+        "B28009G",
+        "B28009H",
+        "B28009I"
+      ],
+      "vintages": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "econdev_acs1_b28002_broadband_any_pct",
+        "econdev_acs1_b28002_cellular_only_pct",
+        "econdev_acs1_b28002_fixed_broadband_pct",
+        "econdev_acs1_b28002_no_internet_subscription_pct",
+        "econdev_acs1_b28002_satellite_pct",
+        "econdev_acs1_b28003_households_computer_broadband_pct",
+        "econdev_acs1_b28003_households_computer_no_internet_pct",
+        "econdev_acs1_b28003_households_no_computer_pct",
+        "econdev_acs1_b28005_adults18_64_no_broadband_pct",
+        "econdev_acs1_b28005_children_no_broadband_pct",
+        "econdev_acs1_b28005_seniors65_no_broadband_pct",
+        "econdev_acs1_b28009_persons_computer_broadband_pct",
+        "econdev_acs1_b28009_persons_computer_no_internet_pct",
+        "econdev_acs1_b28009_persons_no_computer_pct"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/06_build_acs_broadband_gaps.py",
+      "pulled_at": "2026-12-24T09:30:05Z",
+      "row_count": 1672,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json"
+    },
+    {
+      "output_file": "geo_indicators_econdev_place_acs_broadband_place_2017_2024.json",
+      "source": "Census ACS 5-year and 1-year (api.census.gov), tables B28002, B28003, B28005, B28009",
+      "tables": [
+        "B28002",
+        "B28005"
+      ],
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "place"
+      ],
+      "indicators": [
+        "econdev_acs5_b28002_dialup_only_pct",
+        "econdev_acs5_b28002_fixed_broadband_pct",
+        "econdev_acs5_b28002_satellite_pct",
+        "econdev_acs5_b28005_adults18_64_no_broadband_pct",
+        "econdev_acs5_b28005_adults18_64_no_computer_pct",
+        "econdev_acs5_b28005_seniors65_no_broadband_pct",
+        "econdev_acs5_b28005_seniors65_no_computer_pct"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/06_build_acs_broadband_gaps.py",
+      "pulled_at": "2026-12-24T09:30:06Z",
+      "row_count": 32872,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json"
+    },
+    {
+      "output_file": "geo_indicators_econdev_place_acs_broadband_statecounty_2017_2024.json",
+      "source": "Census ACS 5-year and 1-year (api.census.gov), tables B28002, B28003, B28005, B28009",
+      "tables": [
+        "B28002",
+        "B28005"
+      ],
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "county",
+        "state"
+      ],
+      "indicators": [
+        "econdev_acs5_b28002_dialup_only_pct",
+        "econdev_acs5_b28002_fixed_broadband_pct",
+        "econdev_acs5_b28002_satellite_pct",
+        "econdev_acs5_b28005_adults18_64_no_broadband_pct",
+        "econdev_acs5_b28005_adults18_64_no_computer_pct",
+        "econdev_acs5_b28005_seniors65_no_broadband_pct",
+        "econdev_acs5_b28005_seniors65_no_computer_pct"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/06_build_acs_broadband_gaps.py",
+      "pulled_at": "2026-12-24T09:30:06Z",
+      "row_count": 5264,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json"
+    },
+    {
+      "output_file": "geo_indicators_econdev_place_acs_broadband_tract_2017_2024.json",
+      "source": "Census ACS 5-year and 1-year (api.census.gov), tables B28002, B28003, B28005, B28009",
+      "tables": [
+        "B28002",
+        "B28005"
+      ],
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "tract"
+      ],
+      "indicators": [
+        "econdev_acs5_b28002_dialup_only_pct",
+        "econdev_acs5_b28002_fixed_broadband_pct",
+        "econdev_acs5_b28002_satellite_pct",
+        "econdev_acs5_b28005_adults18_64_no_broadband_pct",
+        "econdev_acs5_b28005_adults18_64_no_computer_pct",
+        "econdev_acs5_b28005_seniors65_no_broadband_pct",
+        "econdev_acs5_b28005_seniors65_no_computer_pct"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/06_build_acs_broadband_gaps.py",
+      "pulled_at": "2026-12-24T09:30:06Z",
+      "row_count": 30527,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json"
+    },
+    {
+      "output_file": "geo_indicators_econdev_place_acs_broadband_zcta_2017_2024.json",
+      "source": "Census ACS 5-year and 1-year (api.census.gov), tables B28002, B28003, B28005, B28009",
+      "tables": [
+        "B28002",
+        "B28005"
+      ],
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "zcta"
+      ],
+      "indicators": [
+        "econdev_acs5_b28002_dialup_only_pct",
+        "econdev_acs5_b28002_fixed_broadband_pct",
+        "econdev_acs5_b28002_satellite_pct",
+        "econdev_acs5_b28005_adults18_64_no_broadband_pct",
+        "econdev_acs5_b28005_adults18_64_no_computer_pct",
+        "econdev_acs5_b28005_seniors65_no_broadband_pct",
+        "econdev_acs5_b28005_seniors65_no_computer_pct"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/06_build_acs_broadband_gaps.py",
+      "pulled_at": "2026-12-24T09:30:06Z",
+      "row_count": 32648,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json"
+    },
+    {
+      "output_file": "geo_indicators_econdev_place_cdfi_nmtc_2003_2026.json",
+      "source": "CDFI Fund certified list (2026-11-16); NMTC Public Data Release FY2025",
+      "tables": [
+        "CDFI certified list",
+        "NMTC projects"
+      ],
+      "vintages": [
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2026
+      ],
+      "geo_levels": [
+        "county",
+        "state",
+        "tract",
+        "zcta"
+      ],
+      "indicators": [
+        "econdev_cdfi_certified_count",
+        "econdev_cdfi_native_certified_count",
+        "econdev_nmtc_project_count",
+        "econdev_nmtc_qlici_dollars"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/01_pull_designations.py, 04_build_cdfi_nmtc_rows.py",
+      "pulled_at": "2026-12-24T09:30:06Z",
+      "row_count": 4294,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json"
+    },
+    {
+      "output_file": "geo_indicators_econdev_place_designations_2018_2027.json",
+      "source": "Treasury/CDFI Fund, HUD ArcGIS, CDFI Fund NMTC LIC, Census 2010 SF1 and 2020 PL 94-171",
+      "tables": [
+        "2010 Census SF1",
+        "2020 Census PL 94-171",
+        "HUD QCT",
+        "HUD persistent poverty",
+        "NMTC LIC",
+        "OZ2 eligible LIC",
+        "QOZ designation"
+      ],
+      "vintages": [
+        2018,
+        2020,
+        2024,
+        2025,
+        2027
+      ],
+      "geo_levels": [
+        "county",
+        "state",
+        "tract"
+      ],
+      "indicators": [
+        "econdev_nmtc_hm_designated",
+        "econdev_nmtc_hm_pop",
+        "econdev_nmtc_hm_pop_composition",
+        "econdev_nmtc_hm_pop_share",
+        "econdev_nmtc_hm_tract_count",
+        "econdev_nmtc_lic_designated",
+        "econdev_nmtc_lic_pop",
+        "econdev_nmtc_lic_pop_composition",
+        "econdev_nmtc_lic_pop_share",
+        "econdev_nmtc_lic_tract_count",
+        "econdev_oz_designated",
+        "econdev_oz_eligible_designated",
+        "econdev_oz_eligible_pop",
+        "econdev_oz_eligible_pop_composition",
+        "econdev_oz_eligible_pop_share",
+        "econdev_oz_eligible_tract_count",
+        "econdev_oz_pop",
+        "econdev_oz_pop_composition",
+        "econdev_oz_pop_share",
+        "econdev_oz_tract_count",
+        "econdev_persistent_poverty_designated",
+        "econdev_persistent_poverty_pop",
+        "econdev_persistent_poverty_pop_composition",
+        "econdev_persistent_poverty_pop_share",
+        "econdev_persistent_poverty_tract_count",
+        "econdev_qct_designated",
+        "econdev_qct_pop",
+        "econdev_qct_pop_composition",
+        "econdev_qct_pop_share",
+        "econdev_qct_tract_count"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/01_pull_designations.py, 02_pull_populations.py, 03_build_designation_rows.py",
+      "pulled_at": "2026-12-24T09:30:06Z",
+      "row_count": 19314,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json"
+    },
+    {
+      "output_file": "geo_indicators_econdev_place_fcc477_county_place_2016_2021.json",
+      "source": "FCC Form 477 Area Tables (opendata.fcc.gov, public domain)",
+      "tables": [
+        "Form 477 Area Table fnid-qg8r",
+        "Form 477 Area Table ws2a-amik",
+        "Form 477 Area Table wucg-w9k9",
+        "Form 477 Area Table xv2f-wqqz",
+        "Form 477 Area Table xvwq-qtaj",
+        "Form 477 Area Table ymd4-xaiz"
+      ],
+      "vintages": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "geo_levels": [
+        "county",
+        "place",
+        "state"
+      ],
+      "indicators": [
+        "fcc477_fiber_any_25_3",
+        "fcc477_fixed_any_25_3",
+        "fcc477_terrestrial_2plus_25_3",
+        "fcc477_terrestrial_any_1000_100",
+        "fcc477_terrestrial_any_100_10",
+        "fcc477_terrestrial_any_25_3"
+      ],
+      "script": "scripts/data-pull/econ_dev/place/05_build_fcc477_rows.py",
+      "pulled_at": "2026-12-24T09:30:06Z",
+      "row_count": 22710,
+      "note": "staged only (topic-econ-dev place); verification in fix-reports/econ-dev-place-verification.json; county rows of fcc477_terrestrial_any_25_3, fcc477_terrestrial_any_100_10 and fcc477_terrestrial_2plus_25_3 removed by scripts/data-pull/econ_dev/fcc_dedupe.py (identical to topic-rural-data rural_fcc_no_provider_share_*_total as 100 minus, and rural_fcc_two_plus_share_25_3_total): 24384 -> 22710 rows"
+    }
+  ],
+  "updated_at": "2026-12-24T09:30:06Z"
+}

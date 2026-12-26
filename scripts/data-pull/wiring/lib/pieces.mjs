@@ -169,7 +169,7 @@ function mergeMini(acc, mini) {
     if (r.length > 6) row.push(r[6]);
     acc.rows.push(row);
   }
-  acc.gn = mini.gn; acc.level = mini.level; acc.id = mini.id; acc.gid = mini.gid; // last piece wins, like the last row in the legacy builder
+  acc.gn = mini.gn ?? acc.gn; acc.level = mini.level; acc.id = mini.id; acc.gid = mini.gid; // last piece wins, like the last row in the legacy builder; a twin place's piece has no gn: keep the sibling's name (stat-ui, place alias)
 }
 const finishShard = (a) => { const shard = { v: 1, level: a.level, id: a.id, gid: a.gid, ind: a.ind, src: a.src, race: a.race, meas: a.meas, why: a.why, rows: a.rows }; if (a.gn) shard.gn = a.gn; return shard; };
 

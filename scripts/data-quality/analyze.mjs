@@ -41,6 +41,7 @@ import { ROW_LEVEL_EXCLUDES } from '../audits/row-level-excludes.mjs';
 
 import { YEAR_MIN, YEAR_MAX , zeroPctHighMoe, nhLabelOnAlone } from './standard.mjs';
 import { levelMismatch } from './geo-level-scan.mjs';
+import { createSanity, perOf } from './sanity.mjs';
 const PERIOD = /^(FY)?\d{4}[-–]\d{2,4}$/; // pooled/fiscal period tags: legal, parsed as their start year
 const MIN_SUBSET_N = 5;
 const SUPPRESSION_MARKERS = new Set(['*', 'n/a', 'na', 's', 'd', '-', '--', 'x', 'null', '(x)', '**', 'nan']);
@@ -76,11 +77,17 @@ const covPath = path.join(__dirname, 'reports', 'coverage-matrix.json');
 const covIds = new Set();
 if (fs.existsSync(covPath)) { try { for (const f of JSON.parse(fs.readFileSync(covPath, 'utf8')).families) for (const i of f.ids ?? []) covIds.add(i); } catch { /* matrix not built yet */ } }
 const coverageCells = {}; // `${ind}|${level}|${race}|${year}` -> served non-null, non-suppressed cell count (COVERAGE_COMPLETE gate input)
+const SANITY_ALLOW = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'sanity-allow.json'), 'utf8')); } catch { return {}; } })();
+const sanity = createSanity({ registry: REG_UNITS, allow: SANITY_ALLOW });
+const sanityMeta = new Map(); // `${ind}\u0001${measure}` -> registry entry merged with its per-measure override
+const metaOf = (r) => { const k = `${r.ind}\u0001${r.measure}`; let m = sanityMeta.get(k); if (m === undefined) { const e = REG_UNITS[r.ind]; m = e ? { ...e, ...(e.measures?.[r.measure] ?? {}) } : null; sanityMeta.set(k, m); } return m; };
 const groups = new Map(); // key -> accumulator
 const fileReports = [];
-const crossFile = new Map(); // hash53(natural key) -> index into cfFileOf/cfVal (first file that served the key)
+// A JS Map holds at most 2^24 (16.7M) entries; the served set passed that (17.9M rows). Sharded by the integer hash: same get/set interface.
+class ShardedMap { constructor(n = 32) { this.n = n; this.m = Array.from({ length: n }, () => new Map()); } get(k) { return this.m[k % this.n].get(k); } set(k, v) { this.m[k % this.n].set(k, v); return this; } *values() { for (const m of this.m) yield* m.values(); } }
+const crossFile = new ShardedMap(); // hash53(natural key) -> index into cfFileOf/cfVal (first file that served the key)
 const crossFilePairs = new Map(); // "fileA|fileB" -> {same, diff, sampleDiff}
-const cellIndex = new Map(); // hash53(cell) -> group id (number) or small array of group ids once a 2nd group shares the cell
+const cellIndex = new ShardedMap(); // hash53(cell) -> group id (number) or small array of group ids once a 2nd group shares the cell
 const groupIds = [];
 
 function getGroup(file, r) {
@@ -226,6 +233,9 @@ for (const file of files) {
       if (r.den !== undefined) { g.hasDen++; if (r.den < 100 && (pk || v !== 0)) g.smallN++; }
     }
 
+    // statistical sanity (sanity.mjs): sentinels, ranges, num/den, vintage, subgroup/partition/additivity per file
+    { const sm = metaOf(r); const su = sm?.unit; sanity.row({ file: rel, r, raw, unit: su, per: sm?.per && !sm.unbounded ? perOf(sm.per) : null, signed: !!sm?.signed || SIGNED_RE.test(r.ind + ' ' + r.measure), meta: sm }); }
+
     // duplicate keys (within file)
     const nk = `${r.ind}|${r.measure}|${r.geo.level}:${r.geo.id}|${r.year}|${raceKey}|${r.dims}`;
     const prev = keyMap.get(nk);
@@ -270,6 +280,7 @@ for (const file of files) {
     }
   }
   rep.stat = stat;
+  sanity.endFile(rel);
   fileReports.push(rep);
 }
 
@@ -409,7 +420,7 @@ const report = {
   },
   groupClassCounts: classCounts,
   rowClassCounts: fileClassCounts,
-  contamination, crossFile: crossFileOut, files: fileReports, groups: groupReports, indicators, coverageCells,
+  contamination, crossFile: crossFileOut, files: fileReports, groups: groupReports, indicators, coverageCells, sanity: sanity.finish(),
 };
   report.tookMs = Date.now() - t0;
   return report;

@@ -1,0 +1,435 @@
+{
+  "_doc": "Acknowledged exceptions to the statistical-sanity gate (sanity.mjs). Every entry carries the SOURCE-LEVEL reason and its evidence; an exception without a reason is not allowed, and a reason that starts with UNVERIFIED is listed in reports/sanity-review.json for a human check (it does not claim the source explains it). Never add an entry to silence a defect that the pipeline or the registry can fix.",
+  "yearGapPatterns": [
+    {
+      "idRegex": "^(acs1_|acs1spp_)|_1yr$|^nea_[a-z]+_acs1_|^econdev_acs1_",
+      "missing": [
+        2020
+      ],
+      "reason": "The Census Bureau published no standard 2020 ACS 1-year dataset (api.census.gov/data/2020/acs/acs1 and /subject return HTTP 404, checked 2026-12-23 by stat-datawriter; 2019 and 2021 return 200)."
+    },
+    {
+      "idRegex": "^cancer\\.(incidence|mortality)_rate",
+      "missing": [
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "reason": "USCS suppression codes 541 (fewer than 16 cases, value -1) and 542 (rate returned, count withheld) carried per cell in suppression_flag: 7,649 of the 8,705 state year gaps 2010-latest are exactly such suppressed cells (topic-cancer coverage-ledger-cancer-years.csv, confirmed by topic-cancer 2026-12-24); the remaining gaps are the Asian rows 2010-2017 of mortality (USCS publishes Asian+Pacific Islander combined before 2018), to be added by topic-cancer."
+    },
+    {
+      "idRegex": "^nea_vital_chr_",
+      "missing": [
+        2009,
+        2011,
+        2013,
+        2014,
+        2015,
+        2021
+      ],
+      "reason": "UNVERIFIED: County Health Rankings did not publish every measure in every release year (2011/2013/2014 and the 2009/2015/2021 gaps in the series as pulled); confirm in the CHR national data CSV history."
+    },
+    {
+      "idRegex": "^nea_vital_pep_",
+      "missing": [
+        2020
+      ],
+      "reason": "UNVERIFIED: PEP 2020 components of change straddle the 2010-2019 and 2020+ vintages; the 2020 value is not published in the vintage series as pulled."
+    },
+    {
+      "idRegex": "^nea_births_chr_(lbw_pct|teen_birth_rate)$",
+      "missing": [
+        2009,
+        2015,
+        2021
+      ],
+      "reason": "VERIFIED (topic-vital-births, 2026-12-24): year = last year of CHR's 7-year pooled window, one window per release (windows from each release's analytic documentation: 2010 release 2000-2006 ... 2013 release 2004-2010, 2014: 2005-2011, 2015: 2006-2012, 2016: 2007-2013, 2017: 2008-2014, 2018: 2010-2016, 2019: 2011-2017, 2020: 2012-2018, 2021: 2013-2019, 2022 and 2023: 2014-2020 (identical values, one kept), 2024: 2016-2022, 2025: 2017-2023, supplement 2026-03-25: 2018-2024). No release has a window ending 2009, 2015 or 2021, so those end years do not exist; they are not missing data. Evidence: fix-reports/topic-vital-births.md section 3.2, scripts/data-pull/vital_births/pull_chr_natality.py (LBW_TEEN windows), verify_chr 3,790/3,790."
+    },
+    {
+      "idRegex": "^nea_births_chr_infant_death_rate$",
+      "missing": [
+        2009,
+        2011,
+        2014,
+        2015
+      ],
+      "reason": "VERIFIED (topic-vital-births, 2026-12-24): same pooled-window construction as the CHR LBW series; infant-mortality windows end 2008 (2014 release), 2010, 2012, 2013, 2016 ... 2023; no release has a window ending 2009, 2011, 2014 or 2015. The 2013 release window (2007-2010) is not staged because its raw values are not on a per-1,000 scale (unit unverifiable). Evidence: pull_chr_natality.py INFANT windows."
+    },
+    {
+      "idRegex": "^nea_births_wonder_preterm_pct$",
+      "missing": [
+        2018,
+        2019
+      ],
+      "reason": "VERIFIED (topic-vital-births, 2026-12-24): CDC WONDER hides every cell of 1-9 births, so each share has exact bounds; a value is published only when both bounds round to the same one-decimal percentage (White only). For 2018 and 2019 the White bounds straddle a rounding boundary (the stored row is suppressed with bounds_low/bounds_high and reason 'distribution has hidden cells'). Not an event-count threshold and not a variable change. Evidence: verify_wonder.json (280/280 groups, 186/186 brute-force bounds)."
+    },
+    {
+      "idRegex": "^nea_births_wonder_very_preterm_pct$",
+      "missing": [
+        2016,
+        2022,
+        2023
+      ],
+      "reason": "VERIFIED (topic-vital-births, 2026-12-24): same hidden-cell rule as the preterm series; for 2016, 2022 and 2023 even the White bounds straddle a one-decimal rounding boundary (rows kept as suppressed with bounds). Evidence: verify_wonder.json."
+    },
+    {
+      "idRegex": "^nea_hi_acs1_.*_pov_lt100_",
+      "missing": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2020
+      ],
+      "reason": "VERIFIED (topic-medicaid-16): the ACS 1-year table has no Under-1.00 poverty band in 2011-2016 (only Under 1.38 / 1.38-1.99 / 2+); 2020 has no 1-year release."
+    },
+    {
+      "idRegex": "^nea_mcd_cs_hc_64_counseling_for_(nutrition|physical_activity)_",
+      "missing": [
+        2022
+      ],
+      "reason": "VERIFIED (topic-medicaid-16): CMS Core Set value is null in 2022."
+    },
+    {
+      "idRegex": "^nea_mcd_sc_cd_4_non_comprehensive_managed_care_",
+      "missing": [
+        2017,
+        2019
+      ],
+      "reason": "VERIFIED (topic-medicaid-16): CMS Scorecard value is null in 2017 and 2019."
+    },
+    {
+      "idRegex": "taf_benefit_unknown_ever",
+      "missing": [
+        2021
+      ],
+      "reason": "VERIFIED (topic-medicaid-16): CMS TAF data-suppression in 2021."
+    },
+    {
+      "idRegex": "^nea_edu_edfacts_(read|math)_(prof_pct|tested_count)",
+      "missing": [
+        2019
+      ],
+      "reason": "EDFacts state assessments were not collected for school year 2019-20 (federal COVID waiver; stat topic-education assess ledger: 2019 'no collection, federal waiver'); there is no source value to carry, so the year is absent, not zero."
+    },
+    {
+      "idRegex": "^nea_edu_edfacts_(read|math)_prof_pct_sg_migrant$",
+      "missing": [
+        2012,
+        2013,
+        2014,
+        2019
+      ],
+      "reason": "Migrant-student proficiency cells for 2012-2014 are all below the reporting threshold at place and ZIP level (every row of those years sits in the *_suppressed.json companion, verified by stat-datawriter 2026-12-24); 2019 is the unrecorded 2019-20 assessment year (federal waiver)."
+    },
+    {
+      "idRegex": "^nea_edu_ccd_lea_(teachers_fte|counselors_fte|students_per_counselor)$",
+      "missing": [
+        2014
+      ],
+      "reason": "The Urban Institute Education Data API CCD directory carries no teachers_fte / counselors_fte for 2013 or 2014 (checked 2026-12-24: 2014 returns staff_total_fte for 284 of 290 Nebraska LEAs but zero teacher or counselor FTE); the NCES 2014-15 LEA staff file is not yet wired (topic-education follow-up), so 2014 is absent, not zero."
+    },
+    {
+      "idRegex": "^nea_edu_ec_nieer_(headstart|specialed)_",
+      "missing": [
+        2003,
+        2005
+      ],
+      "reason": "NIEER State of Preschool workbook has no Head Start estimate for 2003 and 2005 and a blank early-childhood special education cell for 2003 (topic-education-census section 3.1); the years are absent, not zero."
+    },
+    {
+      "idRegex": "^bls_laus_(unemployment_rate|labor_force)_monthly$",
+      "missing": [
+        2025
+      ],
+      "reason": "BLS did not publish the October 2025 LAUS estimates (federal government shutdown; topic-workforce-jobs finding bls-3), so the October series has no 2025 cell; the annual 2025 value uses the BLS published annual average (annual_basis field)."
+    }
+  ],
+  "yearGaps": {
+    "nea_cj_bjs_prisoners_count": "UNVERIFIED: no 2021 value in the BJS series as pulled (state level); check the BJS National Prisoner Statistics release for 2021.",
+    "nea_cj_bjs_prisoners_rate_per100k": "UNVERIFIED: same BJS 2021 gap as the count series.",
+    "nea_cj_jail_population_count": "UNVERIFIED: no 2020 value (ICPSR/BJS Annual Survey of Jails); check the 2020 survey release.",
+    "nea_cj_jail_rate_per100k": "UNVERIFIED: same 2020 gap as the jail count.",
+    "kidscount_10195": "UNVERIFIED: AECF KIDS COUNT vintages 2013-2015 absent in the pulled series.",
+    "kidscount_10196": "UNVERIFIED: AECF KIDS COUNT 2020 absent (ACS 1-year 2020 was never published; the KIDS COUNT table may be built on it).",
+    "kidscount_10382": "UNVERIFIED: AECF KIDS COUNT 2020 absent (ACS 1-year 2020 was never published; the KIDS COUNT table may be built on it).",
+    "kidscount_107": "UNVERIFIED: AECF KIDS COUNT 2020 absent (ACS 1-year 2020 was never published; the KIDS COUNT table may be built on it).",
+    "cdc_brfss_cancer": "UNVERIFIED: BRFSS state estimates for some years are not in the pulled series (CDC suppresses or changes the question by year).",
+    "cdc_brfss_cardiovascular": "UNVERIFIED: BRFSS state estimates for some years are not in the pulled series.",
+    "cdc_brfss_physical_inactivity": "UNVERIFIED: BRFSS state estimates for some years are not in the pulled series.",
+    "brfss_q.drdxar2": "UNVERIFIED: BRFSS module question asked in alternate years only.",
+    "brfss_q.michd.reported_having_mi_or_chd": "UNVERIFIED: BRFSS 2016 absent in the pulled series.",
+    "nea_business_revenue_per_firm_all": "UNVERIFIED: National Equity Atlas business revenue series skips 2008-2011 and 2013-2016 (source publishes selected years only).",
+    "nea_business_ownership_20230111": "UNVERIFIED: National Equity Atlas business ownership series skips 2008-2011 and 2013-2016 (source publishes selected years only).",
+    "acs1_b14005_not_enrolled_no_diploma_rate": "UNVERIFIED: only 33 cells are served for this ACS 1-year series (youth 16-19 not in school without a diploma): in most 1-year areas the universe is under the 100-person minimum denominator, so some years (2019, 2020) have no publishable cell; 2020 has no ACS 1-year dataset (HTTP 404 checked 2026-12-23).",
+    "nea_prov_fac_nursing_homes_count": "VERIFIED (topic-providers-ems): the CMS Provider of Services Q4 2025 file has no nursing home rows; 0 would be false.",
+    "nea_prov_fac_nursing_homes_per100k": "VERIFIED: same (CMS POS Q4 2025 has no nursing home rows).",
+    "dd.dhds.health.body_mass_index_category.underweight.with_disability|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): only suppressed cells exist; DHDS publishes Nebraska rows for data years 2016-2022 only",
+    "dd.dhds.health.current_e_cigarette_use.with_disability|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): DHDS has no Nebraska e-cigarette rows for data years 2018-2020 (none of the 11,712 Nebraska rows in dataset k62p-6esq); DHDS publishes Nebraska rows for data years 2016-2022 only",
+    "dd.dhds.health.current_e_cigarette_use.without_disability|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): DHDS has no Nebraska e-cigarette rows for data years 2018-2020 (none of the 11,712 Nebraska rows in dataset k62p-6esq); DHDS publishes Nebraska rows for data years 2016-2022 only",
+    "dd.hcbs.cms372_waiver_participants_dd|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: CMS table footnote: Nebraska did not submit an accepted 2014 CMS-372, so the 2013 data are repeated in the 2014 table (0.0 percent change in every col",
+    "dd.hcbs.cms372_waiver_spending_per_participant_dd|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: CMS table footnote: Nebraska did not submit an accepted 2014 CMS-372, so the 2013 data are repeated in the 2014 table (0.0 percent change in every col",
+    "dd.idea_b.category_share.autism|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.deaf_blindness|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed); suppressed in the source/pipeline: Suppressed by the source: small cell size (flag x) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.developmental_delay|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.emotional_disturbance|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.hearing_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.intellectual_disability|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.multiple_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed); suppressed in the source/pipeline: Suppressed by the source: small cell size (flag x) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.orthopedic_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.other_health_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.specific_learning_disability|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.speech_language_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.traumatic_brain_injury|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed); suppressed in the source/pipeline: Suppressed by the source: small cell size (flag x) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.category_share.visual_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (category or all-disabilities count not published; share cannot be computed)",
+    "dd.idea_b.child_count.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.autism|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.deaf_blindness|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total); suppressed in the source/pipeline: Suppressed by the source: small cell size (flag x) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.developmental_delay|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.emotional_disturbance|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.hearing_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.intellectual_disability|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.multiple_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total); suppressed in the source/pipeline: Suppressed by the source: small cell size (flag x) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.orthopedic_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.other_health_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.specific_learning_disability|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.speech_language_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.traumatic_brain_injury|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total); suppressed in the source/pipeline: Suppressed by the source: small cell size (flag x) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.child_count.visual_impairment|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (age-3-5 or age-6-21 band; cannot compute the ages 3-21 total)",
+    "dd.idea_b.discipline_count.oss_gt10|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Not available in the source file (flag -)",
+    "dd.idea_b.discipline_count.oss_le10|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Not available in the source file (flag -)",
+    "dd.idea_b.discipline_rate.iss_gt10|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (the ages 3-21 child count of this group is not published, so the rate cannot be computed)",
+    "dd.idea_b.discipline_rate.iss_le10|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (the ages 3-21 child count of this group is not published, so the rate cannot be computed)",
+    "dd.idea_b.discipline_rate.oss_gt10|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Not available in the source file (flag -) (discipline count not published); suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (the ages 3-21 child count of this group is not published, so the rate cannot be computed)",
+    "dd.idea_b.discipline_rate.oss_le10|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Not available in the source file (flag -) (discipline count not published); suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (the ages 3-21 child count of this group is not published, so the rate cannot be computed)",
+    "dd.idea_b.env_early_childhood.home.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.regular_10plus_services_elsewhere.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.regular_10plus_services_in_program.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.regular_lt10_services_elsewhere.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.regular_lt10_services_in_program.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.residential_facility.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.separate_class.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.separate_school.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.env_early_childhood.service_provider_location.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (environment or early childhood total not published)",
+    "dd.idea_b.served_rate.all_disabilities|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: Suppressed by the source: data quality concerns (flag *) (child count not published; rate cannot be computed)",
+    "dd.medicare.disabled_beneficiaries|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): CMS 2012 county PDF counts a different universe (national 54,756,984 vs 52,425,659 annual average for 2013; NE county sum 316,221 vs 298,456): not mixed into the series; the CMS 2011 county PDF prints no Nebraska state total; summing counties would drop the cells the source suppresses (<= 10), so no state row is published",
+    "dd.medicare.disabled_beneficiaries|county": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): CMS 2012 county PDF counts a different universe (national 54,756,984 vs 52,425,659 annual average for 2013; NE county sum 316,221 vs 298,456): not mixed into the series",
+    "dd.medicare.disabled_beneficiaries_per_1000|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): CMS 2012 county PDF counts a different universe (national 54,756,984 vs 52,425,659 annual average for 2013; NE county sum 316,221 vs 298,456): not mixed into the series; the CMS 2011 county PDF prints no Nebraska state total; summing counties would drop the cells the source suppresses (<= 10), so no state row is published",
+    "dd.medicare.disabled_beneficiaries_per_1000|county": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): CMS 2012 county PDF counts a different universe (national 54,756,984 vs 52,425,659 annual average for 2013; NE county sum 316,221 vs 298,456): not mixed into the series",
+    "dd.medicare.disabled_beneficiary_share|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): CMS 2012 county PDF counts a different universe (national 54,756,984 vs 52,425,659 annual average for 2013; NE county sum 316,221 vs 298,456): not mixed into the series; the CMS 2011 county PDF prints no Nebraska state total; summing counties would drop the cells the source suppresses (<= 10), so no state row is published",
+    "dd.medicare.disabled_beneficiary_share|county": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): CMS 2012 county PDF counts a different universe (national 54,756,984 vs 52,425,659 annual average for 2013; NE county sum 316,221 vs 298,456): not mixed into the series",
+    "dd.nsch.cerebral_palsy_ever|state": "VERIFIED (topic-disability-dd, batch2-gap-reasons-disability-dd.csv): suppressed in the source/pipeline: zero_cases_in_sample",
+    "nea_env_airtox_cancer_risk_total|county": "VERIFIED (topic-environment.md section 13): EPA's Previous Air Toxics Assessments lists assessment years 1996, 1999, 2002, 2005, 2011, 2014, 2017, 2018, 2019 (2020 released May 2024); nothing exists for 2012/2013/2015/2016.",
+    "rural_usaspending_rbcs_loans|county": "Source has no FY2022 awards: topic-rural-data queried USAspending spending_by_award for RBCS loans (award types 07 and 08) directly: Nebraska 0 awards in FY2022, 9 in FY2021, 3 in FY2023 (US 10 in FY2022). Finding topic-rural-data-src-14.",
+    "nea_edu_nde_absent_gt20_days_pct|county": "All 93 county cells of 2022 and 2023 are masked by NDE (counts under 10 are reported as *); every one is carried in geo_indicators_education_assess_nde_absence_county_2014_2025_suppressed.json with its reason, so no published value exists for those years (verified 2026-12-24: 93 suppressed, 0 published).",
+    "nea_edu_ipeds_completions_postbaccalaureate_certificates_share|zcta": "Every Nebraska ZIP cell of 2011 and 2015 is below the reporting floor (72 and 80 suppressed cells in the p3 companion file, 0 published); the award counts exist in the awards series.",
+    "nea_edu_edfacts_acgr_pct_sg_english_learner|zcta": "UNVERIFIED: the EDFacts school file as pulled carries no English-learner graduation-rate row for any Nebraska ZIP in 2014-2016 (neither published nor suppressed; counties and places have rows); confirm against the EDFacts ACGR school file.",
+    "econdev_abs_firms_by_characteristic|state": "Census ABSCB vintage 2020 (api.census.gov/data/2020/abscb, state 31, all owners) returns 93 rows and no 'Operating status not reported' row (code LT); LT is returned in 2019 (0) and 2021 (2). The cell is not tabulated for 2020, so it is neither published nor withheld. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_abs_owners_by_characteristic|state": "Census ABSCBO returns no row for 'Owner field of study: Item not reported' (FEXX) in vintage 2019 and none for 'Physics and astronomy' (FE2H) in vintage 2020 (api.census.gov/data/<year>/abscbo, state 31, all owners); both are returned in neighbouring vintages. Not tabulated, neither published nor withheld. Note: ABSCB and ABSCBO carry no flag variable, so a published count of 0 with relative standard error 0.0 (e.g. Physics 2018, 2019, 2021) cannot be told apart from a withheld cell; the file keeps the published 0. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_abs_owner_share_by_characteristic|state": "Same as econdev_abs_owners_by_characteristic: the ABSCBO 2020 vintage returns no 'Physics and astronomy' (FE2H) row, so no share exists. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_abs_employer_firms_by_owner_group|state": "Census ABS company summary flags the cell S (does not meet publication standards): veteran-owned employer firms 2019 (FIRMPDEMP 0, flag S) and equally-Hispanic-and-non-Hispanic-owned 2018 (flag S) for Nebraska, all races. Both are carried as suppressed rows in geo_indicators_econdev_abs_owner_group_state_county_place_2017_2024_suppressed.json, so the gap is a scan artifact, not a missing pull. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_abs_employer_firms_by_owner_group|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "econdev_abs_employer_employment_by_owner_group|state": "Same cells as econdev_abs_employer_firms_by_owner_group: ABS flags EMP as an employment-size range code (k for veteran-owned 2019, g/h for equal-ethnicity 2018), value withheld; carried as suppressed rows in the companion file with the band. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_abs_employer_employment_by_owner_group|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "econdev_abs_employer_receipts_by_owner_group|state": "Every cell of 2018, 2019, 2020, 2021 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_abs_employer_receipts_by_owner_group|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "abs_employer_firms|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "abs_employer_firm_employment|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "abs_employer_firm_payroll|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "abs_employer_firm_receipts|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "abs_employer_firm_share|county": "The Census Annual Business Survey does not publish county employer-firm estimates for reference years 2018-2021 (topic-econ-dev ledger coverage-ledger-econ-dev-abs.csv, status not publicly published); the years are absent, not zero.",
+    "econdev_abs_employer_receipts_by_sector|state": "Every cell of 2018, 2019, 2020, 2021 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_abs_employer_firms_by_sector|state": "ABS company summary flags Nebraska NAICS 11 (agriculture, forestry, fishing and hunting) S in vintages 2018, 2019, 2020, 2021 and NAICS 55 (management of companies) S in 2019, 2020 and 2022; all carried as suppressed rows (reason does_not_meet_publication_standards) in geo_indicators_econdev_abs_state_detail_2017_2024_suppressed.json. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_abs_employer_employment_by_sector|state": "Same cells as econdev_abs_employer_firms_by_sector (EMP flagged with a size-range code g/h/j/k, value withheld); carried as suppressed rows with the band. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_bea_cainc5n_other_transportation_equipment_manufacturing_net|state": "Every cell of 2023 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc5n_furniture_and_related_product_manufacturing_net|state": "Every cell of 2014, 2015, 2016, 2017, 2018, 2021, 2022 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc5n_apparel_manufacturing_net|state": "Every cell of 2020 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc5n_petroleum_and_coal_products_manufacturing_net|state": "Every cell of 2020 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc5n_rail_transportation_net|state": "Every cell of 2022, 2023, 2024 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc5n_scenic_and_sightseeing_transportation|state": "Every cell of 2014 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc5n_couriers_and_messengers_net|state": "Every cell of 2014 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc6n_other_transportation_equipment_manufacturing|state": "Every cell of 2023 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc6n_furniture_and_related_product_manufacturing|state": "Every cell of 2014, 2015, 2016, 2017, 2018, 2021, 2022 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc6n_apparel_manufacturing|state": "Every cell of 2020 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc6n_petroleum_and_coal_products_manufacturing|state": "Every cell of 2020 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc6n_rail_transportation|state": "Every cell of 2022, 2023, 2024 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc6n_scenic_and_sightseeing_transportation|state": "Every cell of 2014 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_cainc6n_couriers_and_messengers|state": "Every cell of 2014 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_sagdp2_water_transportation|state": "Every cell of 2011, 2012, 2014, 2015, 2016 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bea_sagdp9_water_transportation|state": "Every cell of 2011, 2012, 2014, 2015, 2016 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bfs_formations_8q|state": "Every cell of 2012 is withheld by the source for disclosure or low counts; each is carried as a suppressed row (companion *_suppressed.json), so no published value exists for those years (stat-datawriter scan 2026-12-24).",
+    "econdev_bfs_formations_8q_through_latest_month|state": "The Census BFS monthly file (www.census.gov/econ/bfs/csv/bfs_monthly.csv; the BFS API serves national series only) publishes BF_BF8Q for Nebraska January and February 2012 as D (withheld), so no January-through-month 2012 value can be summed. The full-year series econdev_bfs_formations_8q carries 2012 as a suppressed row (months_not_published); this to-date series has no 2012 row at all (bfs.py skipped it). Follow-up for intake: emit a suppressed row with reason months_not_published. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_cbp_employment_by_sector|county": "Census CBP 2012 returns 27 Nebraska counties with NAICS 99 (industries not classified) establishments (api.census.gov/data/2012/cbp, NAICS2012=99); every one has employment withheld (the API shows EMP 0, EMP_N 0; the bulk file carries the D/size-class flag). All 27 are carried as suppressed rows in the companion file (27 of 27). topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_cbp_annual_payroll_by_sector|state": "Census CBP 2014 Nebraska utilities (NAICS 22): the API returns EMP 0 and PAYANN 0 (withheld; 2013 = 91,460 and 2015 = 107,476 thousand dollars match the file); the bulk file flag is D. Carried as a suppressed row (withheld_to_avoid_disclosure) in geo_indicators_econdev_cbp_sector_state_county_2010_2016_suppressed.json. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_nmtc_qlici_dollars|tract": "CDFI Fund FY2025 NMTC Public Data Release, Projects sheet: 76 Nebraska projects, none with Origination Year 2003, 2004, 2006, 2007 or 2011. Tract rows exist only for tract-years with a project; state and county rows carry exact zeros for every year 2003-2023. True zero, not a pull gap. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "econdev_nmtc_project_count|tract": "Same as econdev_nmtc_qlici_dollars: no Nebraska NMTC project originated in 2006, 2007 or 2011 (release lists none); state and county rows carry exact zeros. topic-econ-dev, 2026-12-24 re-query of the Census API (fresh cache; evidence in topic-econ-dev-sanity-review.md and the copied json files)",
+    "wf_acs_youth_16_19_not_in_school_not_working_1yr|place": "UNVERIFIED: only some measure or race groups have a published cell for 2019, 2020 at place in the producer file (neither published nor suppressed); producer ledger lists the series as partially loaded. Confirm against the source.",
+    "wf_acs_youth_16_19_not_in_school_not_working_1yr|county": "UNVERIFIED: only some measure or race groups have a published cell for 2019, 2020 at county in the producer file (neither published nor suppressed); producer ledger lists the series as partially loaded. Confirm against the source."
+  },
+  "additivity": {
+    "abs_employer_firms": "Served values equal the Census API (stat-apidata ABS comparison: 5,305 of 5,350 cells matched, the 45 sentinel cells were corrected 2026-12-23); the ABS county estimates themselves sum above the statewide estimate, so the gate cannot ask the data to add up.",
+    "abs_employer_firm_employment": "Same as abs_employer_firms: source county estimates do not add to the state estimate; served values equal the API.",
+    "abs_employer_firm_payroll": "Same as abs_employer_firms.",
+    "abs_employer_firm_receipts": "Same as abs_employer_firms.",
+    "abs_employer_firm_share": "Same as abs_employer_firms.",
+    "cbp_employment": "County Business Patterns: api.census.gov/data/{2015,2017}/cbp returns state EMP 870,279 / 833,472 and a 93-county sum of 792,806 / 808,260 (checked directly 2026-12-23): the source's own state total exceeds its county sum.",
+    "nea_edu_crdc_iss_count": "UNVERIFIED: ED CRDC publishes state and county tables separately; the difference is at most 3% and no API exists to re-pull.",
+    "nea_edu_crdc_oos_single_count": "UNVERIFIED: same CRDC state-vs-county difference (at most 3%).",
+    "nea_edu_crdc_oos_multiple_count": "UNVERIFIED: same CRDC state-vs-county difference (at most 3%).",
+    "nea_edu_crdc_expulsion_with_services_count": "UNVERIFIED: same CRDC state-vs-county difference (at most 3%).",
+    "nea_edu_crdc_retention_count": "UNVERIFIED: same CRDC state-vs-county difference (at most 3%).",
+    "nea_edu_crdc_harassment_race_reported_count": "UNVERIFIED: same CRDC state-vs-county difference (small counts).",
+    "nea_edu_crdc_law_enforcement_referral_count": "UNVERIFIED: same CRDC state-vs-county difference (at most 3%).",
+    "hmda_loan_decisions": "UNVERIFIED: HMDA statewide total includes applications with no county code; difference 2% for White 2019.",
+    "nea_prov_hpsa_pc_designations_count": "A HRSA designation covering several counties is counted in each county and once in the state. Recount from the raw HRSA rows 2026-12-23 (topic-providers-ems): primary care 140 designations, 10 multi-county, county memberships 162 = the county sum 162.",
+    "nea_prov_hpsa_mh_designations_count": "Same: mental health 92 designations, 5 multi-county, county memberships 175 = the county sum 175.",
+    "nea_prov_hpsa_dh_designations_count": "Same: dental 116 designations, none multi-county, 116 = 116 (inside tolerance; listed for completeness).",
+    "nea_mcd_total_rx_claims": "CMS tabulates state (beneficiary state) and county (beneficiary county) opioid-prescription claims separately and they do not reconcile: counties = 93.8% (2018), 93.2% (2019), 102.7% (2020) of the state total; county rows exist only 2018-2020, none masked; 120/120 values re-pulled (topic-medicaid-15).",
+    "nea_edu_crdc_restraint_physical_count": "CRDC state rows aggregate every school while county rows aggregate only schools the CRDC-to-county crosswalk could place; topic-education-crdc (verification section) attributes the aggregate differences to placeholder-id and re-keyed schools: white 2016 statewide 455 vs 441 across the 93 counties (3 percent). Served values equal the school-level sums.",
+    "econdev_bds_firms": "A firm that operates in several counties is counted in each of them, so county firm counts add to more than the statewide count by definition (e.g. 2019: 43,292 across counties vs 38,739 statewide). Served values equal the Census BDS API (topic-econ-dev re-queried 12 BDS cells, 12 matched).",
+    "econdev_bds_employment": "County cells of the Census BDS do not add to the statewide cell. Re-queried 2026-12-24: every one of the 93 Nebraska county cells and the state cell were pulled from api.census.gov/data/timeseries/bds for 2010-2023; all 93 counties return numeric values, the sums of the API county cells equal the gate's sums exactly (e.g. 2019 employment 820,739 vs state 854,272; job creation 86,829 vs 92,652; job destruction 78,736 vs 81,079) and the served files equal the API. The state exceeds the county sum by 2 to 7 percent for employment; the cause is in the Census tables, not the pull. UNVERIFIED only which BDS release note states the cause (the BDS methodology page returned no text and the codebook is a PDF that was not downloaded).",
+    "econdev_bds_job_creation": "County cells of the Census BDS do not add to the statewide cell. Re-queried 2026-12-24: every one of the 93 Nebraska county cells and the state cell were pulled from api.census.gov/data/timeseries/bds for 2010-2023; all 93 counties return numeric values, the sums of the API county cells equal the gate's sums exactly (e.g. 2019 employment 820,739 vs state 854,272; job creation 86,829 vs 92,652; job destruction 78,736 vs 81,079) and the served files equal the API. The state exceeds the county sum by 2 to 7 percent for employment; the cause is in the Census tables, not the pull. UNVERIFIED only which BDS release note states the cause (the BDS methodology page returned no text and the codebook is a PDF that was not downloaded).",
+    "econdev_bds_job_destruction": "County cells of the Census BDS do not add to the statewide cell. Re-queried 2026-12-24: every one of the 93 Nebraska county cells and the state cell were pulled from api.census.gov/data/timeseries/bds for 2010-2023; all 93 counties return numeric values, the sums of the API county cells equal the gate's sums exactly (e.g. 2019 employment 820,739 vs state 854,272; job creation 86,829 vs 92,652; job destruction 78,736 vs 81,079) and the served files equal the API. The state exceeds the county sum by 2 to 7 percent for employment; the cause is in the Census tables, not the pull. UNVERIFIED only which BDS release note states the cause (the BDS methodology page returned no text and the codebook is a PDF that was not downloaded).",
+    "econdev_bds_net_job_creation": "County cells of the Census BDS do not add to the statewide cell (disclosure avoidance on the county and state tables is applied separately); served values equal the Census BDS API (topic-econ-dev re-queried 12 BDS cells, 12 matched). UNVERIFIED which BDS release note states the cause; the gate cannot ask the source to add up.",
+    "econdev_cbp_establishments_by_size": "County Business Patterns withholds small county cells (flag D), so the published counties do not reach the statewide size-class count (2016 largest size class: 48 statewide vs 40); served values equal the Census CBP API.",
+    "qcew_establishments": "BLS QCEW area 31999 'Multicounty' (establishments that report in several counties) is part of the statewide total but is not a county, and is not staged (topic-workforce-jobs-bls finding 11); the 93 counties therefore sum below the statewide value. 38,303 of 38,303 sampled cells match the raw BLS files.",
+    "qcew_employment": "BLS QCEW area 31999 'Multicounty' (establishments that report in several counties) is part of the statewide total but is not a county, and is not staged (topic-workforce-jobs-bls finding 11); the 93 counties therefore sum below the statewide value. 38,303 of 38,303 sampled cells match the raw BLS files."
+  },
+  "populationCompositionIds": [
+    "dec_pl94171_population_share",
+    "pep_v2025_population_share"
+  ],
+  "_populationCompositionIds": "Ids whose registry entry comes from a provider manifest (so registry-overrides cannot add compositionOf): shares of the population by race, checked by PARTITION_SUM.",
+  "fractionalCountIds": {
+    "nea_economics_quarterly_employment_qwi": "mean_employment is an average number of jobs per quarter (fractional by construction); provider-manifest registry entry, so registry-overrides cannot carry the flag",
+    "qwi_employment_count_2024": "QWI employment is averaged over the quarter",
+    "nea_commmute_time_20221117": "average commute time in minutes",
+    "specialed_removal_events": "UNVERIFIED unit: rate-like values (state AIAN 0.2979, max 6.25) from a legacy file whose unit the source does not document",
+    "nea_edu_ccd_teachers_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",
+    "nea_edu_ccd_lea_teachers_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",
+    "nea_edu_ccd_lea_aides_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",
+    "nea_edu_ccd_lea_counselors_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",
+    "nea_edu_ccd_lea_librarians_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",
+    "nea_edu_ccd_lea_psychologists_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",
+    "nea_edu_ccd_lea_staff_total_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",
+    "nea_env_tri_releases_air": "EPA TRI release quantities are reported in pounds with fractional values (and dioxin in grams); the unit is a mass count, not a headcount (topic-environment, source value re-derived).",
+    "nea_env_tri_releases_carcinogens": "EPA TRI release quantities are reported in pounds with fractional values (and dioxin in grams); the unit is a mass count, not a headcount (topic-environment, source value re-derived).",
+    "nea_env_tri_releases_offsite": "EPA TRI release quantities are reported in pounds with fractional values (and dioxin in grams); the unit is a mass count, not a headcount (topic-environment, source value re-derived).",
+    "nea_env_tri_releases_onsite": "EPA TRI release quantities are reported in pounds with fractional values (and dioxin in grams); the unit is a mass count, not a headcount (topic-environment, source value re-derived).",
+    "nea_env_tri_releases_total": "EPA TRI release quantities are reported in pounds with fractional values (and dioxin in grams); the unit is a mass count, not a headcount (topic-environment, source value re-derived).",
+    "nea_env_water_well_people": "EPA TRI release quantities are reported in pounds with fractional values (and dioxin in grams); the unit is a mass count, not a headcount (topic-environment, source value re-derived)."
+  },
+  "derivedNotCrude": [
+    {
+      "idRegex": "^cancer\\.(incidence|mortality)_rate",
+      "reason": "CDC U.S. Cancer Statistics rates are AGE-ADJUSTED (2000 US standard population): numerator = case/death count and denominator = population are carried for reliability, but the value is not count/population (crude)."
+    },
+    {
+      "idRegex": "^brfss_q\\.(mam502y|rfblds2|rfmam2y|rfpap32|rfpsa2y|rfsigm2)$",
+      "reason": "BRFSS prevalence is DESIGN-WEIGHTED (CDC calculated variables): numerator/denominator are unweighted respondent counts, so value != numerator/denominator by construction."
+    },
+    {
+      "idRegex": "^nea_births_prams_.*_pct$",
+      "reason": "PRAMS percents are weighted survey estimates (sampling weights, nonresponse adjustment); numerator/denominator are unweighted respondent counts."
+    },
+    {
+      "idRegex": "^nea_vital_nchs_drug_poisoning_death_rate",
+      "reason": "NCHS drug poisoning mortality rate is AGE-ADJUSTED; numerator = deaths and denominator = population are crude components."
+    },
+    {
+      "idRegex": "^nea_births_chr_",
+      "reason": "CHR pooled estimates: value is the publisher's rawvalue for the 7-year (or 4-year) pooled window; numerator and denominator are the pooled counts it publishes next to it. The crude ratio differs from rawvalue by at most 1.3% (median 0.0%) because CHR computes the estimate from unrounded components. Race-specific CHR cells carry an interval and no counts."
+    },
+    {
+      "idRegex": "^nea_births_wonder_",
+      "reason": "WONDER hides cells of 1-9 births: value is the midpoint of the exact bounds (bounds_low/bounds_high, equal at one decimal) while numerator/denominator are the VISIBLE counts (counts_are_lower_bounds true); the ratio of the visible counts differs from value by at most 2.2%."
+    }
+  ],
+  "scaleMixIds": {
+    "acs5_b18102_hearing_under18_pct": "Genuine sub-1 percents: children with this disability type are rare; every flagged cell re-derives as 100*numerator/denominator (0 mismatches; NE self-care under 18 = 0.80 = 2,685/333,627). topic-disability-dd-own-21.",
+    "acs5_b18103_vision_under18_pct": "Genuine sub-1 percents: children with this disability type are rare; every flagged cell re-derives as 100*numerator/denominator (0 mismatches; NE self-care under 18 = 0.80 = 2,685/333,627). topic-disability-dd-own-21.",
+    "acs5_b18105_ambulatory_under18_pct": "Genuine sub-1 percents: children with this disability type are rare; every flagged cell re-derives as 100*numerator/denominator (0 mismatches; NE self-care under 18 = 0.80 = 2,685/333,627). topic-disability-dd-own-21.",
+    "acs5_b18106_selfcare_under18_pct": "Genuine sub-1 percents: children with this disability type are rare; every flagged cell re-derives as 100*numerator/denominator (0 mismatches; NE self-care under 18 = 0.80 = 2,685/333,627). topic-disability-dd-own-21.",
+    "dd.idea_b.discipline_rate.oss_gt10": "36 sub-1 cells, all re-derive from counts like 318/35,073 (topic-disability-dd-own-21).",
+    "nea_prov_access_hospital_beyond_30mi_share": "Percent_0_100 shares on one scale; the county cells are all-or-nothing in small counties (e.g. hospital beyond 30 miles: 79 counties 0, 11 at 100, 3 between; state 2.35); the HPSA whole-county shares are state-only series that fall below 1 percent in years when one small county is wholly designated (topic-providers-ems).",
+    "nea_prov_access_primary_care_site_beyond_30mi_share": "Percent_0_100 shares on one scale; the county cells are all-or-nothing in small counties (e.g. hospital beyond 30 miles: 79 counties 0, 11 at 100, 3 between; state 2.35); the HPSA whole-county shares are state-only series that fall below 1 percent in years when one small county is wholly designated (topic-providers-ems).",
+    "nea_prov_access_ambulance_beyond_10mi_share": "Percent_0_100 shares on one scale; the county cells are all-or-nothing in small counties (e.g. hospital beyond 30 miles: 79 counties 0, 11 at 100, 3 between; state 2.35); the HPSA whole-county shares are state-only series that fall below 1 percent in years when one small county is wholly designated (topic-providers-ems).",
+    "nea_prov_access_ambulance_beyond_30mi_share": "Percent_0_100 shares on one scale; the county cells are all-or-nothing in small counties (e.g. hospital beyond 30 miles: 79 counties 0, 11 at 100, 3 between; state 2.35); the HPSA whole-county shares are state-only series that fall below 1 percent in years when one small county is wholly designated (topic-providers-ems).",
+    "nea_prov_hpsa_pc_whole_county_residents_share": "Percent_0_100 shares on one scale; the county cells are all-or-nothing in small counties (e.g. hospital beyond 30 miles: 79 counties 0, 11 at 100, 3 between; state 2.35); the HPSA whole-county shares are state-only series that fall below 1 percent in years when one small county is wholly designated (topic-providers-ems).",
+    "nea_prov_hpsa_dh_whole_county_residents_share": "Percent_0_100 shares on one scale; the county cells are all-or-nothing in small counties (e.g. hospital beyond 30 miles: 79 counties 0, 11 at 100, 3 between; state 2.35); the HPSA whole-county shares are state-only series that fall below 1 percent in years when one small county is wholly designated (topic-providers-ems).",
+    "nea_env_drought_d1_area_mean": "USDM D1 area share swings between a wet year (2009) and an historic drought (2022): 900/900 cells equal the USDM API (topic-environment).",
+    "rural_fcc_no_provider_share_100_10_rural_part": "Real trend, not a definition break: FCC Form 477 provider-reported 100/10 Mbps availability grew sharply (2017 to 2020). topic-rural-data checked all 10 raw FCC releases (Dec 2016 to Jun 2021): technology (acfow), the 100 download tier and the has_0 population field are identical in every release; county urban-part median no-provider share falls 4.5 (Jun 2017) to 0.13 (Jun 2020), pooled median 23.4 to 1.6, rural part 89.7 to 37.8. Evidence: topic-rural-data.md and finding topic-rural-data-src-14 area; message 2026-12-24.",
+    "rural_fcc_two_plus_share_100_10_rural_part": "Real trend, not a definition break: FCC Form 477 provider-reported 100/10 Mbps availability grew sharply (2017 to 2020). topic-rural-data checked all 10 raw FCC releases (Dec 2016 to Jun 2021): technology (acfow), the 100 download tier and the has_0 population field are identical in every release; county urban-part median no-provider share falls 4.5 (Jun 2017) to 0.13 (Jun 2020), pooled median 23.4 to 1.6, rural part 89.7 to 37.8. Evidence: topic-rural-data.md and finding topic-rural-data-src-14 area; message 2026-12-24.",
+    "rural_fcc_no_provider_share_100_10_total": "Real trend, not a definition break: FCC Form 477 provider-reported 100/10 Mbps availability grew sharply (2017 to 2020). topic-rural-data checked all 10 raw FCC releases (Dec 2016 to Jun 2021): technology (acfow), the 100 download tier and the has_0 population field are identical in every release; county urban-part median no-provider share falls 4.5 (Jun 2017) to 0.13 (Jun 2020), pooled median 23.4 to 1.6, rural part 89.7 to 37.8. Evidence: topic-rural-data.md and finding topic-rural-data-src-14 area; message 2026-12-24.",
+    "rural_fcc_two_plus_share_100_10_total": "Real trend, not a definition break: FCC Form 477 provider-reported 100/10 Mbps availability grew sharply (2017 to 2020). topic-rural-data checked all 10 raw FCC releases (Dec 2016 to Jun 2021): technology (acfow), the 100 download tier and the has_0 population field are identical in every release; county urban-part median no-provider share falls 4.5 (Jun 2017) to 0.13 (Jun 2020), pooled median 23.4 to 1.6, rural part 89.7 to 37.8. Evidence: topic-rural-data.md and finding topic-rural-data-src-14 area; message 2026-12-24.",
+    "rural_fcc_no_provider_share_100_10_urban_part": "Real trend, not a definition break: FCC Form 477 provider-reported 100/10 Mbps availability grew sharply (2017 to 2020). topic-rural-data checked all 10 raw FCC releases (Dec 2016 to Jun 2021): technology (acfow), the 100 download tier and the has_0 population field are identical in every release; county urban-part median no-provider share falls 4.5 (Jun 2017) to 0.13 (Jun 2020), pooled median 23.4 to 1.6, rural part 89.7 to 37.8. Evidence: topic-rural-data.md and finding topic-rural-data-src-14 area; message 2026-12-24.",
+    "rural_fcc_two_plus_share_100_10_urban_part": "Real trend, not a definition break: FCC Form 477 provider-reported 100/10 Mbps availability grew sharply (2017 to 2020). topic-rural-data checked all 10 raw FCC releases (Dec 2016 to Jun 2021): technology (acfow), the 100 download tier and the has_0 population field are identical in every release; county urban-part median no-provider share falls 4.5 (Jun 2017) to 0.13 (Jun 2020), pooled median 23.4 to 1.6, rural part 89.7 to 37.8. Evidence: topic-rural-data.md and finding topic-rural-data-src-14 area; message 2026-12-24.",
+    "ppp_loan_share_of_all": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (1113 of 1113 cells, max 94.42); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "ppp_dollar_share_of_all": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (1113 of 1113 cells, max 94.65); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "ppp_dollar_share_of_all_2020_2021": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (2349 of 2349 cells, max 97.21); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_nmtc_hm_pop_share": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (790 of 790 cells, max 100); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "acs1_c16001_speak_french_rate": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (48 of 48 cells, max 1.01); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "acs5_b04006_ancestry_arab_share": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (2995 of 2995 cells, max 10.01); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "acs5_c16001_speak_french_rate": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (2356 of 2356 cells, max 11.54); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "acs5_b26103_nursing_facility_rate": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (72 of 72 cells, max 1.13); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "cen_same_sex_married_couple_household_rate": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (1445 of 1445 cells, max 1.99); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_earnings_forestry_fishing_and_related_activities": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (255 of 255 cells, max 8.6); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_earnings_mining_quarrying_and_oil_and_gas_extraction_net": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (890 of 890 cells, max 34.16); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_earnings_arts_entertainment_and_recreation": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (959 of 959 cells, max 2.79); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_gdp_mining_quarrying_and_oil_and_gas_extraction": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (1456 of 1456 cells, max 20.88); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_gdp_educational_services": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (1112 of 1112 cells, max 1.59); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_gdp_arts_entertainment_and_recreation": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (959 of 959 cells, max 1.86); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_jobs_forestry_fishing_and_related_activities": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (202 of 202 cells, max 9.31); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_jobs_mining_quarrying_and_oil_and_gas_extraction": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (723 of 723 cells, max 8.83); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_jobs_utilities": "Genuine percent scale (0-100): every served cell re-derives as 100 x numerator / denominator (618 of 618 cells, max 0.88); the apparent mix is a small share (rare language, small industry or small race group) next to larger shares of the same id, not two units. stat-datawriter scan 2026-12-24."
+  },
+  "unitMismatchIds": {
+    "dd.vehss.blindness.crude": "The CDC source field data_value_unit is '%': NE crude 0.19 = 3,844 / 2,005,465 modeled persons, max 0.38; values are percents below 1, not proportions (topic-disability-dd-own-21).",
+    "dd.vehss.blindness.ageadj": "Same source field: percent below 1 (topic-disability-dd-own-21).",
+    "acs1_c16001_speak_chinese_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (30 of 30 cells checked in geo_indicators_demographics_acs1detail_statecounty.json, max 1.04); stat-datawriter scan 2026-12-24.",
+    "acs1_c16001_speak_french_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (30 of 30 cells checked in geo_indicators_demographics_acs1detail_statecounty.json, max 1.01); stat-datawriter scan 2026-12-24.",
+    "acs1_c16001_speak_german_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (30 of 30 cells checked in geo_indicators_demographics_acs1detail_statecounty.json, max 0.55); stat-datawriter scan 2026-12-24.",
+    "acs1_c16001_speak_korean_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (30 of 30 cells checked in geo_indicators_demographics_acs1detail_statecounty.json, max 0.33); stat-datawriter scan 2026-12-24.",
+    "acs1_c16001_speak_slavic_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (30 of 30 cells checked in geo_indicators_demographics_acs1detail_statecounty.json, max 1.02); stat-datawriter scan 2026-12-24.",
+    "acs1_c16001_speak_tagalog_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (30 of 30 cells checked in geo_indicators_demographics_acs1detail_statecounty.json, max 0.57); stat-datawriter scan 2026-12-24.",
+    "acs5_b04006_ancestry_arab_share": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (94 of 94 cells checked in geo_indicators_demographics_acs5detail_statecounty_2020_2020.json, max 1.29); stat-datawriter scan 2026-12-24.",
+    "acs5_b16001_speak_french_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (94 of 94 cells checked in geo_indicators_demographics_acs5detail_statecounty_2015_2015.json, max 0.58); stat-datawriter scan 2026-12-24.",
+    "acs5_c16001_speak_french_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (94 of 94 cells checked in geo_indicators_demographics_acs5detail_statecounty_2023_2023.json, max 0.59); stat-datawriter scan 2026-12-24.",
+    "acs5_c16001_speak_slavic_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (94 of 94 cells checked in geo_indicators_demographics_acs5detail_statecounty_2022_2022.json, max 1.2); stat-datawriter scan 2026-12-24.",
+    "cen_same_sex_married_couple_household_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (94 of 94 cells checked in geo_indicators_demographics_census_2010_2020_statecounty_2010_2020.json, max 0.78); stat-datawriter scan 2026-12-24.",
+    "cen_same_sex_unmarried_partner_household_rate": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (549 of 549 cells checked in geo_indicators_demographics_census_2010_2020_tract_2020.json, max 1.25); stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_gdp_educational_services": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (126 of 126 cells checked in geo_indicators_econdev_bea_county_gdp_2024_2025.json, max 1.039839); stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_gdp_arts_entertainment_and_recreation": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (116 of 116 cells checked in geo_indicators_econdev_bea_county_gdp_2022_2023.json, max 1.058465); stat-datawriter scan 2026-12-24.",
+    "econdev_bea_share_jobs_utilities": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (149 of 149 cells checked in geo_indicators_econdev_bea_county_jobs_2020_2022.json, max 0.867147); stat-datawriter scan 2026-12-24.",
+    "wf_acs_class_worker_share_unpaid_family_1yr": "Genuine sub-1 percent: the share of the population is below one percent (rare language, household type or ancestry); every flagged cell re-derives as 100*numerator/denominator (60 of 60 cells checked in geo_indicators_workforce_acs_class_acs1_state_county_2010_2025.json, max 0.35); stat-datawriter scan 2026-12-24."
+  },
+  "subgroupExceedsAll": {
+    "qwi_job_creation": "Census QWI infuses multiplicative noise into every cell independently (Census LEHD documentation; topic-workforce-jobs.md section 6 item 5 records the noise infusion), so a race cell can exceed the all-race cell by a few jobs (flagged cells: 18 vs 16, 29 vs 27, 316 vs 308). Served values equal the Census QWI API.",
+    "qwi_job_destruction": "Same as qwi_job_creation: noise-infused QWI cells, race cell above the all-race cell by at most about 5 percent."
+  }
+}

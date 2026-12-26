@@ -1,0 +1,1488 @@
+{
+ "families": {
+  "ssa": {
+   "compared": 3998,
+   "agree": 3998
+  },
+  "medicare": {
+   "compared": 3951,
+   "agree": 3951
+  },
+  "hud": {
+   "compared": 353,
+   "agree": 353
+  },
+  "ext": {
+   "compared": 6450,
+   "agree": 6450
+  }
+ },
+ "compared": 14752,
+ "agree": 14752,
+ "disagree": [],
+ "totals": {
+  "ssa:ssi_2003": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 21852,
+    "state_total": 21876,
+    "n_suppressed_counties": 0,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": false
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2164,
+    "state_total": 2184,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 19535,
+    "state_total": 19692,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3378,
+    "state_total": 3399,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 14449,
+    "state_total": 14519,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 3937,
+    "state_total": 3958,
+    "n_suppressed_counties": 13,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 8698,
+    "state_total": 8737,
+    "n_suppressed_counties": 13,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2006": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 22577,
+    "state_total": 22577,
+    "n_suppressed_counties": 0,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": true
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2015,
+    "state_total": 2045,
+    "n_suppressed_counties": 19,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 20299,
+    "state_total": 20532,
+    "n_suppressed_counties": 19,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3494,
+    "state_total": 3518,
+    "n_suppressed_counties": 17,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 15093,
+    "state_total": 15140,
+    "n_suppressed_counties": 13,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 3866,
+    "state_total": 3919,
+    "n_suppressed_counties": 17,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9020,
+    "state_total": 9060,
+    "n_suppressed_counties": 13,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2011": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 26433,
+    "state_total": 26501,
+    "n_suppressed_counties": 12,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 1773,
+    "state_total": 2017,
+    "n_suppressed_counties": 61,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 21206,
+    "state_total": 24484,
+    "n_suppressed_counties": 61,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3980,
+    "state_total": 4174,
+    "n_suppressed_counties": 42,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 18224,
+    "state_total": 18291,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 3744,
+    "state_total": 4036,
+    "n_suppressed_counties": 44,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9610,
+    "state_total": 9665,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2013": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 27410,
+    "state_total": 27457,
+    "n_suppressed_counties": 10,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 1870,
+    "state_total": 2095,
+    "n_suppressed_counties": 64,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 22077,
+    "state_total": 25362,
+    "n_suppressed_counties": 64,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3963,
+    "state_total": 4196,
+    "n_suppressed_counties": 48,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 18905,
+    "state_total": 18981,
+    "n_suppressed_counties": 15,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 3956,
+    "state_total": 4280,
+    "n_suppressed_counties": 48,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9866,
+    "state_total": 9915,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2014": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 27689,
+    "state_total": 27719,
+    "n_suppressed_counties": 9,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 1934,
+    "state_total": 2169,
+    "n_suppressed_counties": 61,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 22299,
+    "state_total": 25550,
+    "n_suppressed_counties": 61,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3881,
+    "state_total": 4105,
+    "n_suppressed_counties": 48,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 19127,
+    "state_total": 19190,
+    "n_suppressed_counties": 15,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 4067,
+    "state_total": 4424,
+    "n_suppressed_counties": 49,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9914,
+    "state_total": 9972,
+    "n_suppressed_counties": 18,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2015": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 27877,
+    "state_total": 27909,
+    "n_suppressed_counties": 8,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 1977,
+    "state_total": 2217,
+    "n_suppressed_counties": 64,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 22098,
+    "state_total": 25692,
+    "n_suppressed_counties": 64,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3762,
+    "state_total": 3986,
+    "n_suppressed_counties": 48,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 19329,
+    "state_total": 19388,
+    "n_suppressed_counties": 15,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 4157,
+    "state_total": 4535,
+    "n_suppressed_counties": 51,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9867,
+    "state_total": 9910,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2016": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 27862,
+    "state_total": 27893,
+    "n_suppressed_counties": 8,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2023,
+    "state_total": 2257,
+    "n_suppressed_counties": 64,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 22261,
+    "state_total": 25636,
+    "n_suppressed_counties": 64,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3682,
+    "state_total": 3882,
+    "n_suppressed_counties": 48,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 19241,
+    "state_total": 19313,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 4306,
+    "state_total": 4698,
+    "n_suppressed_counties": 52,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9869,
+    "state_total": 9937,
+    "n_suppressed_counties": 19,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2018": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 28210,
+    "state_total": 28281,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2112,
+    "state_total": 2340,
+    "n_suppressed_counties": 66,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 22503,
+    "state_total": 25941,
+    "n_suppressed_counties": 66,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3570,
+    "state_total": 3775,
+    "n_suppressed_counties": 52,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 19369,
+    "state_total": 19438,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 4651,
+    "state_total": 5068,
+    "n_suppressed_counties": 54,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9904,
+    "state_total": 9944,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2019": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 28622,
+    "state_total": 28692,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2224,
+    "state_total": 2430,
+    "n_suppressed_counties": 65,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 23014,
+    "state_total": 26262,
+    "n_suppressed_counties": 65,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3653,
+    "state_total": 3873,
+    "n_suppressed_counties": 51,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 19464,
+    "state_total": 19547,
+    "n_suppressed_counties": 17,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 4884,
+    "state_total": 5272,
+    "n_suppressed_counties": 53,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9926,
+    "state_total": 9979,
+    "n_suppressed_counties": 18,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2020": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 28850,
+    "state_total": 28920,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2178,
+    "state_total": 2382,
+    "n_suppressed_counties": 65,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 23218,
+    "state_total": 26538,
+    "n_suppressed_counties": 65,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3704,
+    "state_total": 3957,
+    "n_suppressed_counties": 56,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 19558,
+    "state_total": 19602,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 4935,
+    "state_total": 5361,
+    "n_suppressed_counties": 56,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 10072,
+    "state_total": 10112,
+    "n_suppressed_counties": 16,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2022": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 28283,
+    "state_total": 28348,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2225,
+    "state_total": 2440,
+    "n_suppressed_counties": 65,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 22507,
+    "state_total": 25908,
+    "n_suppressed_counties": 65,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3587,
+    "state_total": 3829,
+    "n_suppressed_counties": 55,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 18693,
+    "state_total": 18802,
+    "n_suppressed_counties": 18,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 5227,
+    "state_total": 5717,
+    "n_suppressed_counties": 56,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9827,
+    "state_total": 9886,
+    "n_suppressed_counties": 19,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2023": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 27797,
+    "state_total": 27861,
+    "n_suppressed_counties": 14,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2237,
+    "state_total": 2459,
+    "n_suppressed_counties": 67,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 21781,
+    "state_total": 25402,
+    "n_suppressed_counties": 67,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 3586,
+    "state_total": 3823,
+    "n_suppressed_counties": 57,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 18133,
+    "state_total": 18219,
+    "n_suppressed_counties": 18,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 5269,
+    "state_total": 5819,
+    "n_suppressed_counties": 60,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9577,
+    "state_total": 9648,
+    "n_suppressed_counties": 20,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:ssi_2025": {
+   "dd.ssa.ssi_recipients_total": {
+    "sum_counties": 28142,
+    "state_total": 28185,
+    "n_suppressed_counties": 12,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_aged": {
+    "sum_counties": 2470,
+    "state_total": 2680,
+    "n_suppressed_counties": 63,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_blind_disabled": {
+    "sum_counties": 22062,
+    "state_total": 25505,
+    "n_suppressed_counties": 63,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_under18": {
+    "sum_counties": 4018,
+    "state_total": 4247,
+    "n_suppressed_counties": 55,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_18_64": {
+    "sum_counties": 17478,
+    "state_total": 17591,
+    "n_suppressed_counties": 20,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_65plus": {
+    "sum_counties": 5900,
+    "state_total": 6347,
+    "n_suppressed_counties": 56,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   },
+   "dd.ssa.ssi_recipients_also_oasdi": {
+    "sum_counties": 9692,
+    "state_total": 9775,
+    "n_suppressed_counties": 22,
+    "sum_leq_state": true,
+    "equal_when_no_suppression": null
+   }
+  },
+  "ssa:oasdi_2004": {
+   "dw": {
+    "sum_counties": 31285,
+    "state_total": 31288,
+    "abs_diff": 3,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 540,
+    "state_total": 540,
+    "abs_diff": 0,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 8375,
+    "state_total": 8377,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 289730,
+    "state_total": 289735,
+    "abs_diff": 5,
+    "within_controlled_rounding_lt5": false
+   },
+   "county_sum_dw_for_zip_comparison": 31285
+  },
+  "ssa:oasdi_2008": {
+   "dw": {
+    "sum_counties": 36490,
+    "state_total": 36489,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 540,
+    "state_total": 539,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 8255,
+    "state_total": 8254,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 297810,
+    "state_total": 297811,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 36490
+  },
+  "ssa:oasdi_2010": {
+   "dw": {
+    "sum_counties": 39845,
+    "state_total": 39846,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 510,
+    "state_total": 511,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 8570,
+    "state_total": 8572,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 308790,
+    "state_total": 308790,
+    "abs_diff": 0,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 39845
+  },
+  "ssa:oasdi_2012": {
+   "dw": {
+    "sum_counties": 42015,
+    "state_total": 42016,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 510,
+    "state_total": 511,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 8790,
+    "state_total": 8791,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 317490,
+    "state_total": 317489,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 42015
+  },
+  "ssa:oasdi_2013": {
+   "dw": {
+    "sum_counties": 42190,
+    "state_total": 42192,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 470,
+    "state_total": 471,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 8700,
+    "state_total": 8698,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 321880,
+    "state_total": 321882,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 42190
+  },
+  "ssa:oasdi_2014": {
+   "dw": {
+    "sum_counties": 42350,
+    "state_total": 42347,
+    "abs_diff": 3,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 430,
+    "state_total": 431,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 8560,
+    "state_total": 8558,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 326080,
+    "state_total": 326078,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 42350
+  },
+  "ssa:oasdi_2016": {
+   "dw": {
+    "sum_counties": 41725,
+    "state_total": 41726,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 385,
+    "state_total": 383,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 7885,
+    "state_total": 7886,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 335360,
+    "state_total": 335361,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 41725
+  },
+  "ssa:oasdi_2018": {
+   "dw": {
+    "sum_counties": 40705,
+    "state_total": 40704,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 315,
+    "state_total": 316,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 7435,
+    "state_total": 7437,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 345725,
+    "state_total": 345725,
+    "abs_diff": 0,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 40705
+  },
+  "ssa:oasdi_2021": {
+   "dw": {
+    "sum_counties": 38910,
+    "state_total": 38910,
+    "abs_diff": 0,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 260,
+    "state_total": 262,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 6645,
+    "state_total": 6647,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 360240,
+    "state_total": 360240,
+    "abs_diff": 0,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 38910
+  },
+  "ssa:oasdi_2023": {
+   "dw": {
+    "sum_counties": 37495,
+    "state_total": 37494,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 250,
+    "state_total": 251,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 5935,
+    "state_total": 5934,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 370770,
+    "state_total": 370770,
+    "abs_diff": 0,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 37495
+  },
+  "ssa:oasdi_2025": {
+   "dw": {
+    "sum_counties": 36840,
+    "state_total": 36838,
+    "abs_diff": 2,
+    "within_controlled_rounding_lt5": true
+   },
+   "sp": {
+    "sum_counties": 245,
+    "state_total": 244,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "ch": {
+    "sum_counties": 5315,
+    "state_total": 5318,
+    "abs_diff": 3,
+    "within_controlled_rounding_lt5": true
+   },
+   "total": {
+    "sum_counties": 388625,
+    "state_total": 388626,
+    "abs_diff": 1,
+    "within_controlled_rounding_lt5": true
+   },
+   "county_sum_dw_for_zip_comparison": 36840
+  },
+  "ssa:zip_2003": {
+   "zip_sum_disabled_workers": 29635,
+   "state_total_disabled_workers": 29642,
+   "zip_sum_total_beneficiaries": 287820,
+   "state_total_beneficiaries": 287900,
+   "zip_sum_share_of_state_dw": 0.9998,
+   "county_sum_disabled_workers_same_year": null,
+   "n_zip_rows": 596,
+   "n_zcta_staged": 589
+  },
+  "ssa:zip_2009": {
+   "zip_sum_disabled_workers": 38105,
+   "state_total_disabled_workers": 38133,
+   "zip_sum_total_beneficiaries": 303725,
+   "state_total_beneficiaries": 303880,
+   "zip_sum_share_of_state_dw": 0.9993,
+   "county_sum_disabled_workers_same_year": null,
+   "n_zip_rows": 593,
+   "n_zcta_staged": 590
+  },
+  "ssa:zip_2010": {
+   "zip_sum_disabled_workers": 39820,
+   "state_total_disabled_workers": 39846,
+   "zip_sum_total_beneficiaries": 308625,
+   "state_total_beneficiaries": 308790,
+   "zip_sum_share_of_state_dw": 0.9993,
+   "county_sum_disabled_workers_same_year": 39845,
+   "n_zip_rows": 590,
+   "n_zcta_staged": 588
+  },
+  "ssa:zip_2014": {
+   "zip_sum_disabled_workers": 42340,
+   "state_total_disabled_workers": 42347,
+   "zip_sum_total_beneficiaries": 325960,
+   "state_total_beneficiaries": 326078,
+   "zip_sum_share_of_state_dw": 0.9998,
+   "county_sum_disabled_workers_same_year": 42350,
+   "n_zip_rows": 586,
+   "n_zcta_staged": 584
+  },
+  "ssa:zip_2015": {
+   "zip_sum_disabled_workers": 42120,
+   "state_total_disabled_workers": 42162,
+   "zip_sum_total_beneficiaries": 330125,
+   "state_total_beneficiaries": 330309,
+   "zip_sum_share_of_state_dw": 0.999,
+   "county_sum_disabled_workers_same_year": null,
+   "n_zip_rows": 587,
+   "n_zcta_staged": 585
+  },
+  "ssa:zip_2017": {
+   "zip_sum_disabled_workers": 41220,
+   "state_total_disabled_workers": 41249,
+   "zip_sum_total_beneficiaries": 340095,
+   "state_total_beneficiaries": 340251,
+   "zip_sum_share_of_state_dw": 0.9993,
+   "county_sum_disabled_workers_same_year": null,
+   "n_zip_rows": 591,
+   "n_zcta_staged": 588
+  },
+  "ssa:zip_2020": {
+   "zip_sum_disabled_workers": 39645,
+   "state_total_disabled_workers": 39689,
+   "zip_sum_total_beneficiaries": 357005,
+   "state_total_beneficiaries": 357164,
+   "zip_sum_share_of_state_dw": 0.9989,
+   "county_sum_disabled_workers_same_year": null,
+   "n_zip_rows": 591,
+   "n_zcta_staged": 588
+  },
+  "ssa:zip_2022": {
+   "zip_sum_disabled_workers": 38040,
+   "state_total_disabled_workers": 38098,
+   "zip_sum_total_beneficiaries": 364545,
+   "state_total_beneficiaries": 364735,
+   "zip_sum_share_of_state_dw": 0.9985,
+   "county_sum_disabled_workers_same_year": null,
+   "n_zip_rows": 591,
+   "n_zcta_staged": 588
+  },
+  "ssa:zip_2023": {
+   "zip_sum_disabled_workers": 37440,
+   "state_total_disabled_workers": 37494,
+   "zip_sum_total_beneficiaries": 370570,
+   "state_total_beneficiaries": 370770,
+   "zip_sum_share_of_state_dw": 0.9986,
+   "county_sum_disabled_workers_same_year": 37495,
+   "n_zip_rows": 591,
+   "n_zcta_staged": 588
+  },
+  "ssa:zip_2024": {
+   "zip_sum_disabled_workers": 37025,
+   "state_total_disabled_workers": 37084,
+   "zip_sum_total_beneficiaries": 378125,
+   "state_total_beneficiaries": 378332,
+   "zip_sum_share_of_state_dw": 0.9984,
+   "county_sum_disabled_workers_same_year": null,
+   "n_zip_rows": 591,
+   "n_zcta_staged": 588
+  },
+  "medicare:medicare_2008": {
+   "sum_counties": 37763,
+   "state": null,
+   "n_suppressed_counties": 7,
+   "note": "no state row staged for this year (the CMS PDF prints no Nebraska total)"
+  },
+  "medicare:medicare_2009": {
+   "sum_counties": 37323,
+   "state": null,
+   "n_suppressed_counties": 9,
+   "note": "no state row staged for this year (the CMS PDF prints no Nebraska total)"
+  },
+  "medicare:medicare_2010": {
+   "sum_counties": 41310,
+   "state": 41345,
+   "n_suppressed_counties": 4,
+   "gap_state_minus_sum": 35,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2011": {
+   "sum_counties": 43033,
+   "state": null,
+   "n_suppressed_counties": 5,
+   "note": "no state row staged for this year (the CMS PDF prints no Nebraska total)"
+  },
+  "medicare:medicare_2013": {
+   "sum_counties": 40907,
+   "state": 40959,
+   "n_suppressed_counties": 7,
+   "gap_state_minus_sum": 52,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2014": {
+   "sum_counties": 41300,
+   "state": 41361,
+   "n_suppressed_counties": 8,
+   "gap_state_minus_sum": 61,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2015": {
+   "sum_counties": 42230,
+   "state": 42286,
+   "n_suppressed_counties": 8,
+   "gap_state_minus_sum": 56,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2016": {
+   "sum_counties": 42219,
+   "state": 42270,
+   "n_suppressed_counties": 7,
+   "gap_state_minus_sum": 51,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2017": {
+   "sum_counties": 41687,
+   "state": 41762,
+   "n_suppressed_counties": 9,
+   "gap_state_minus_sum": 75,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2018": {
+   "sum_counties": 41574,
+   "state": 41640,
+   "n_suppressed_counties": 9,
+   "gap_state_minus_sum": 66,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2019": {
+   "sum_counties": 41112,
+   "state": 41179,
+   "n_suppressed_counties": 10,
+   "gap_state_minus_sum": 67,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2020": {
+   "sum_counties": 40407,
+   "state": 40487,
+   "n_suppressed_counties": 11,
+   "gap_state_minus_sum": 80,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2021": {
+   "sum_counties": 39676,
+   "state": 39757,
+   "n_suppressed_counties": 11,
+   "gap_state_minus_sum": 81,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2022": {
+   "sum_counties": 38872,
+   "state": 38964,
+   "n_suppressed_counties": 12,
+   "gap_state_minus_sum": 92,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2023": {
+   "sum_counties": 38063,
+   "state": 38136,
+   "n_suppressed_counties": 10,
+   "gap_state_minus_sum": 73,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2024": {
+   "sum_counties": 37099,
+   "state": 37180,
+   "n_suppressed_counties": 11,
+   "gap_state_minus_sum": 81,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:medicare_2025": {
+   "sum_counties": 36250,
+   "state": 36308,
+   "n_suppressed_counties": 9,
+   "gap_state_minus_sum": 58,
+   "gap_explained_by_suppressed_cells": true,
+   "rule": "each suppressed county and the suppressed Unknown county hold at most 10 beneficiaries"
+  },
+  "medicare:gv_race_sum_2014": {
+   "sum_of_four_groups": 100.01,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2015": {
+   "sum_of_four_groups": 100.0,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2016": {
+   "sum_of_four_groups": 100.0,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2017": {
+   "sum_of_four_groups": 100.01,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2018": {
+   "sum_of_four_groups": 100.0,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2019": {
+   "sum_of_four_groups": 100.0,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2020": {
+   "sum_of_four_groups": 100.01,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2021": {
+   "sum_of_four_groups": 100.0,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2022": {
+   "sum_of_four_groups": 100.01,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2023": {
+   "sum_of_four_groups": 100.0,
+   "within_0.05_of_100": true
+  },
+  "medicare:gv_race_sum_2024": {
+   "sum_of_four_groups": 100.0,
+   "within_0.05_of_100": true
+  },
+  "ext:oasdi_html_1999": {
+   "sum_counties_dw": 24235,
+   "state_dw": 24234
+  },
+  "ext:oasdi_html_2000": {
+   "sum_counties_dw": 25305,
+   "state_dw": 25305
+  },
+  "ext:oasdi_html_2001": {
+   "sum_counties_dw": 26610,
+   "state_dw": 26611
+  },
+  "ext:oasdi_html_2002": {
+   "sum_counties_dw": 28000,
+   "state_dw": 28001
+  },
+  "ext:oasdi_html_2003": {
+   "sum_counties_dw": 29635,
+   "state_dw": 29642
+  },
+  "ext:cms_pdf_2008": {
+   "sum_counties_disabled": 37763,
+   "state_total_line": null,
+   "n_suppressed_counties": 7
+  },
+  "ext:cms_pdf_2009": {
+   "sum_counties_disabled": 37323,
+   "state_total_line": null,
+   "n_suppressed_counties": 9
+  },
+  "ext:cms_pdf_2010": {
+   "sum_counties_disabled": 41310,
+   "state_total_line": 41345,
+   "n_suppressed_counties": 4
+  },
+  "ext:cms_pdf_2011": {
+   "sum_counties_disabled": 43033,
+   "state_total_line": null,
+   "n_suppressed_counties": 5
+  }
+ },
+ "notes": [
+  "dd.medicare.disabled_beneficiaries|31005|2013: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31085|2013: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31091|2013: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31115|2013: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31117|2013: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31171|2013: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31183|2013: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31005|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31009|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31085|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31091|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31115|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31117|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31171|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31183|2014: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31005|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31009|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31085|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31091|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31115|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31117|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31171|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31183|2015: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31005|2016: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31085|2016: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31091|2016: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31115|2016: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31117|2016: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31171|2016: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31183|2016: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31005|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31009|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31075|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31085|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31091|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31115|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31117|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31171|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31183|2017: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31005|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31009|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31075|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31085|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31091|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31113|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31117|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31171|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31183|2018: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31005|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31007|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31009|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31075|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31085|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31091|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31113|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31117|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31171|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31183|2019: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31005|2020: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True",
+  "dd.medicare.disabled_beneficiaries|31007|2020: a monthly value is suppressed (*); annual mean not recomputable; staged suppressed=True"
+ ],
+ "by_kind": {
+  "ext_cms_pdf_count": {
+   "compared": 373,
+   "agree": 373
+  },
+  "ext_cms_pdf_geography_set": {
+   "compared": 4,
+   "agree": 4
+  },
+  "ext_cms_pdf_rate": {
+   "compared": 262,
+   "agree": 262
+  },
+  "ext_cms_pdf_rate_denominator": {
+   "compared": 262,
+   "agree": 262
+  },
+  "ext_cms_pdf_share": {
+   "compared": 373,
+   "agree": 373
+  },
+  "ext_oasdi_html_avg_benefit": {
+   "compared": 5,
+   "agree": 5
+  },
+  "ext_oasdi_html_count": {
+   "compared": 1410,
+   "agree": 1410
+  },
+  "ext_oasdi_html_geography_set": {
+   "compared": 5,
+   "agree": 5
+  },
+  "ext_oasdi_html_share": {
+   "compared": 470,
+   "agree": 470
+  },
+  "ext_ssi_html_avg_payment": {
+   "compared": 5,
+   "agree": 5
+  },
+  "ext_ssi_html_count": {
+   "compared": 3276,
+   "agree": 3276
+  },
+  "ext_ssi_html_geography_set": {
+   "compared": 5,
+   "agree": 5
+  },
+  "gv_denominator": {
+   "compared": 11,
+   "agree": 11
+  },
+  "gv_dual_share": {
+   "compared": 11,
+   "agree": 11
+  },
+  "gv_race_share": {
+   "compared": 44,
+   "agree": 44
+  },
+  "hud": {
+   "compared": 353,
+   "agree": 353
+  },
+  "medicare_rate_acs_denominator": {
+   "compared": 60,
+   "agree": 60
+  },
+  "medicare_rate_recompute": {
+   "compared": 1277,
+   "agree": 1277
+  },
+  "medicare_share_recompute": {
+   "compared": 1448,
+   "agree": 1448
+  },
+  "medicare_year_vs_monthly_mean": {
+   "compared": 1100,
+   "agree": 1100
+  },
+  "oasdi_avg_benefit": {
+   "compared": 11,
+   "agree": 11
+  },
+  "oasdi_count": {
+   "compared": 495,
+   "agree": 495
+  },
+  "oasdi_rate": {
+   "compared": 120,
+   "agree": 120
+  },
+  "oasdi_share": {
+   "compared": 165,
+   "agree": 165
+  },
+  "ssi_avg_payment": {
+   "compared": 13,
+   "agree": 13
+  },
+  "ssi_count": {
+   "compared": 1365,
+   "agree": 1365
+  },
+  "ssi_rate": {
+   "compared": 750,
+   "agree": 750
+  },
+  "ssi_rate_denominator": {
+   "compared": 475,
+   "agree": 475
+  },
+  "ssi_rate_moe": {
+   "compared": 284,
+   "agree": 284
+  },
+  "zip_count": {
+   "compared": 160,
+   "agree": 160
+  },
+  "zip_share": {
+   "compared": 160,
+   "agree": 160
+  }
+ },
+ "agreement_rate": 1.0
+}

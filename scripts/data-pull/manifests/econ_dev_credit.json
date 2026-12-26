@@ -1,0 +1,378 @@
+{
+ "entries": [
+  {
+   "output_file": "geo_indicators_econdev_credit_awards_rd_gapfill_county_2010_2026.json",
+   "source": "USAspending.gov (USDA Rural Development sub-agency awards by county of performance)",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "geo_levels": [
+    "county"
+   ],
+   "indicators": [
+    "econdev_fed_rd_rhs_direct_payments_usd"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 958,
+   "bytes": 659214,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py The rural_usaspending_* ids in this file are extra years (FY2026 only) of the series defined by the rural_sources manifest, same id, unit, label, sign convention (net of de-obligations) and federal-fiscal-year basis; FY2026 comes from the topic-econ-dev pull of 2026-12-24 and is the series' latest year. They have no definition here.",
+   "extends_series_defined_elsewhere": [
+    "rural_usaspending_rbcs_grants",
+    "rural_usaspending_rhs_grants",
+    "rural_usaspending_rhs_loans",
+    "rural_usaspending_rus_grants",
+    "rural_usaspending_rus_loans"
+   ]
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_awards_state_county_2010_2026.json",
+   "source": "USAspending.gov (federal award obligations by place of performance county, federal fiscal year); USAspending.gov (federal award obligations by recipient county, federal fiscal year)",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "geo_levels": [
+    "county",
+    "state"
+   ],
+   "indicators": [
+    "econdev_fed_cdfi_fund_usd",
+    "econdev_fed_eda_usd",
+    "econdev_fed_sba_assist_usd",
+    "econdev_fed_sba_disaster_loans_usd",
+    "econdev_fed_sba_eidl_advance_usd",
+    "econdev_fed_sba_ppp_usd",
+    "econdev_fed_sba_rrf_usd",
+    "econdev_fed_sba_svog_usd",
+    "econdev_fed_ssbci_ta_usd"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 1262,
+   "bytes": 860362,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_eidl_covid_place_2020.json",
+   "source": "U.S. Small Business Administration, COVID-19 EIDL loan actions approved 2020-04-02 to 2020-11-14 (data.sba.gov, delivered April 2021)",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2020
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "indicators": [
+    "eidl_covid_amount_usd",
+    "eidl_covid_avg_loan_usd",
+    "eidl_covid_loans"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 1452,
+   "bytes": 1168052,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_eidl_covid_state_county_2020.json",
+   "source": "U.S. Small Business Administration, COVID-19 EIDL loan actions approved 2020-04-02 to 2020-11-14 (data.sba.gov, delivered April 2021)",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2020
+   ],
+   "geo_levels": [
+    "county",
+    "state"
+   ],
+   "indicators": [
+    "eidl_covid_amount_usd",
+    "eidl_covid_avg_loan_usd",
+    "eidl_covid_loans"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 282,
+   "bytes": 220453,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_eidl_covid_zcta_2020.json",
+   "source": "U.S. Small Business Administration, COVID-19 EIDL loan actions approved 2020-04-02 to 2020-11-14 (data.sba.gov, delivered April 2021)",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2020
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "indicators": [
+    "eidl_covid_amount_usd",
+    "eidl_covid_avg_loan_usd",
+    "eidl_covid_loans"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 1662,
+   "bytes": 1289127,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_ppp_place_2020_2021.json",
+   "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2021
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "indicators": [
+    "ppp_amount_usd_2020_2021",
+    "ppp_avg_loan_usd_2020_2021",
+    "ppp_dollar_share_of_all_2020_2021",
+    "ppp_dollar_share_of_reported_2020_2021",
+    "ppp_jobs_reported_2020_2021",
+    "ppp_loan_share_of_all_2020_2021",
+    "ppp_loan_share_of_reported_2020_2021",
+    "ppp_loans_2020_2021"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 11500,
+   "bytes": 8618095,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_ppp_state_county_2020_2021.json",
+   "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2020,
+    2021
+   ],
+   "geo_levels": [
+    "county",
+    "state"
+   ],
+   "indicators": [
+    "ppp_amount_usd",
+    "ppp_amount_usd_2020_2021",
+    "ppp_avg_loan_usd",
+    "ppp_avg_loan_usd_2020_2021",
+    "ppp_dollar_share_of_all",
+    "ppp_dollar_share_of_all_2020_2021",
+    "ppp_dollar_share_of_reported",
+    "ppp_dollar_share_of_reported_2020_2021",
+    "ppp_jobs_reported",
+    "ppp_jobs_reported_2020_2021",
+    "ppp_loan_share_of_all",
+    "ppp_loan_share_of_all_2020_2021",
+    "ppp_loan_share_of_reported",
+    "ppp_loan_share_of_reported_2020_2021",
+    "ppp_loans",
+    "ppp_loans_2020_2021"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 16356,
+   "bytes": 11525491,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_ppp_zcta_2020_2021.json",
+   "source": "U.S. Small Business Administration, Paycheck Protection Program (PPP) FOIA loan data (data.sba.gov), as of 2024-09-30",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2021
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "indicators": [
+    "ppp_amount_usd_2020_2021",
+    "ppp_avg_loan_usd_2020_2021",
+    "ppp_dollar_share_of_all_2020_2021",
+    "ppp_dollar_share_of_reported_2020_2021",
+    "ppp_jobs_reported_2020_2021",
+    "ppp_loan_share_of_all_2020_2021",
+    "ppp_loan_share_of_reported_2020_2021",
+    "ppp_loans_2020_2021"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 14178,
+   "bytes": 10224543,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_sba_loans_place_2010_2026.json",
+   "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "geo_levels": [
+    "place"
+   ],
+   "indicators": [
+    "sba504_avg_loan_usd",
+    "sba504_gross_approval_usd",
+    "sba504_jobs_supported",
+    "sba504_loans",
+    "sba504_third_party_usd",
+    "sba7a_avg_loan_usd",
+    "sba7a_gross_approval_usd",
+    "sba7a_guaranteed_usd",
+    "sba7a_jobs_supported",
+    "sba7a_loans"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 7325,
+   "bytes": 4850372,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_sba_loans_state_county_2010_2026.json",
+   "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "geo_levels": [
+    "county",
+    "state"
+   ],
+   "indicators": [
+    "sba504_avg_loan_usd",
+    "sba504_gross_approval_usd",
+    "sba504_jobs_supported",
+    "sba504_loans",
+    "sba504_third_party_usd",
+    "sba7a_avg_loan_usd",
+    "sba7a_gross_approval_usd",
+    "sba7a_guaranteed_usd",
+    "sba7a_jobs_supported",
+    "sba7a_loans"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 15980,
+   "bytes": 10209167,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  },
+  {
+   "output_file": "geo_indicators_econdev_credit_sba_loans_zcta_2010_2026.json",
+   "source": "U.S. Small Business Administration, 7(a) and 504 FOIA loan data (data.sba.gov), as of 2026-09-30",
+   "tables": "see indicator metadata",
+   "vintages": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "geo_levels": [
+    "zcta"
+   ],
+   "indicators": [
+    "sba504_avg_loan_usd",
+    "sba504_gross_approval_usd",
+    "sba504_jobs_supported",
+    "sba504_loans",
+    "sba504_third_party_usd",
+    "sba7a_avg_loan_usd",
+    "sba7a_gross_approval_usd",
+    "sba7a_guaranteed_usd",
+    "sba7a_jobs_supported",
+    "sba7a_loans"
+   ],
+   "script": "scripts/data-pull/econ_dev/credit/",
+   "pulled_at": "2026-12-24T08:58:58Z",
+   "row_count": 12510,
+   "bytes": 7918248,
+   "note": "staged only; nothing registered. Rebuild order: 01_stream_sba.py, 01b_stream_eidl.py, 02_pull_usaspending.py, 02b_pull_usas_extra.py, 03_build_sba.py, 03b_build_eidl.py, 04_build_awards.py, 06_build_meta.py"
+  }
+ ],
+ "updated_at": "2026-12-24T08:58:58Z",
+ "domain": "economics",
+ "topic": "topic-econ-dev-credit"
+}

@@ -1,0 +1,32 @@
+{
+ "nea_vital_fars_traffic_fatalities": {
+  "label": "Motor vehicle traffic fatalities (county of crash)",
+  "domain": "health",
+  "unit": "count",
+  "kind": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "comparableAcrossRaces": false,
+  "definition": "Number of people who died within 30 days of a motor vehicle traffic crash on a public road, by county where the crash happened (NHTSA FARS). All races combined; a county with no fatal crash has a count of 0.",
+  "source": "NHTSA Fatality Analysis Reporting System (FARS), annual national files; population: Census PEP",
+  "vintage": "2010-2024",
+  "subtopic": "motor_vehicle_deaths",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All races combined; race of the deceased is not used."
+ },
+ "nea_vital_fars_traffic_fatality_rate": {
+  "label": "Motor vehicle traffic fatality rate (county of crash)",
+  "domain": "health",
+  "unit": "rate_per_100k",
+  "kind": "rate",
+  "decimals": 1,
+  "direction": "lower_better",
+  "comparableAcrossRaces": false,
+  "definition": "Traffic fatalities per 100,000 residents: FARS fatalities in the county of crash divided by the Census July-1 population estimate of that county and year. Crude rate; includes visitors and through traffic, so rural counties with major highways can have high rates; small counties have few deaths and unstable rates.",
+  "source": "NHTSA Fatality Analysis Reporting System (FARS), annual national files; population: Census PEP",
+  "vintage": "2010-2024",
+  "subtopic": "motor_vehicle_deaths",
+  "race_basis": "not_applicable",
+  "race_basis_note": "All races combined."
+ }
+}

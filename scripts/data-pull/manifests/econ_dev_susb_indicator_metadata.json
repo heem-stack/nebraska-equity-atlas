@@ -1,0 +1,162 @@
+{
+ "econdev_susb_annual_payroll_by_enterprise_size": {
+  "label": "Annual payroll by enterprise employment size (SUSB)",
+  "indicator": "Annual payroll by enterprise employment size (SUSB)",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Statistics of U.S. Businesses: annual payroll of firms in each enterprise employment-size class, NOMINAL dollars of the data year (published in $1,000, converted).",
+  "source": "U.S. Census Bureau, Statistics of U.S. Businesses (SUSB), state by enterprise employment size",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_by_size",
+  "kind": "amount",
+  "sub_topic": "Business by firm size",
+  "pooled": false,
+  "vintage": "2011-2021",
+  "first_year": 2011,
+  "last_year": 2021,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 287,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion (flag G/H/J in the source file); firms operating in several states are counted in each state.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 287,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_susb_employment_by_enterprise_size": {
+  "label": "Employment by enterprise employment size (SUSB)",
+  "indicator": "Employment by enterprise employment size (SUSB)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Statistics of U.S. Businesses: paid employees (March 12) at firms in each enterprise employment-size class.",
+  "source": "U.S. Census Bureau, Statistics of U.S. Businesses (SUSB), state by enterprise employment size",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_size",
+  "kind": "count",
+  "sub_topic": "Business by firm size",
+  "pooled": false,
+  "vintage": "2011-2021",
+  "first_year": 2011,
+  "last_year": 2021,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 287,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion (flag G/H/J in the source file); firms operating in several states are counted in each state.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 287,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_susb_establishments_by_enterprise_size": {
+  "label": "Establishments by enterprise employment size (SUSB)",
+  "indicator": "Establishments by enterprise employment size (SUSB)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Statistics of U.S. Businesses: establishments of firms in each enterprise employment-size class.",
+  "source": "U.S. Census Bureau, Statistics of U.S. Businesses (SUSB), state by enterprise employment size",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_size",
+  "kind": "count",
+  "sub_topic": "Business by firm size",
+  "pooled": false,
+  "vintage": "2011-2021",
+  "first_year": 2011,
+  "last_year": 2021,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 287,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion (flag G/H/J in the source file); firms operating in several states are counted in each state.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 287,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_susb_firms_by_enterprise_size": {
+  "label": "Firms by enterprise employment size (SUSB)",
+  "indicator": "Firms by enterprise employment size (SUSB)",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Statistics of U.S. Businesses: firms with paid employees by total employment of the whole enterprise (the measure field names the class). SUSB enterprise (firm) counts: a firm operating in several states is counted in each state.",
+  "source": "U.S. Census Bureau, Statistics of U.S. Businesses (SUSB), state by enterprise employment size",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in the source.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_size",
+  "kind": "count",
+  "sub_topic": "Business by firm size",
+  "pooled": false,
+  "vintage": "2011-2021",
+  "first_year": 2011,
+  "last_year": 2021,
+  "years_missing_within_range": [],
+  "geographies": [
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 287,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion (flag G/H/J in the source file); firms operating in several states are counted in each state.",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 287,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ }
+}

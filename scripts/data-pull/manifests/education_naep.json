@@ -1,0 +1,61 @@
+{
+ "domain": "education_naep",
+ "pulled_at": "2026-12-24T10:17:30.959Z",
+ "owner": "topic-education/naep",
+ "note": "Staged only; integration (registry, shards) is done by stat-datawriter. Tier 1 = score and percent at or above Proficient by race (SDRACE); tier 2 = every other published statistic and the SRACE10 and subscale ids; education_entities files are lookups (non-race subgroups, national public comparator, R2 sample), not geography shards.",
+ "file": {
+  "geo_indicators_education_naep_t1_state_1990_2024.json": {
+   "rows": 924,
+   "size_mb": 0.6,
+   "source": "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx (NAEP Data Service API, open, no key)",
+   "script": "scripts/data-pull/education/naep/build_naep.mjs"
+  },
+  "geo_indicators_education_naep_t2_state_1990_2024.json": {
+   "rows": 7911,
+   "size_mb": 5.22,
+   "source": "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx (NAEP Data Service API, open, no key)",
+   "script": "scripts/data-pull/education/naep/build_naep.mjs"
+  },
+  "geo_indicators_education_naep_participation_state_2013_2024.json": {
+   "rows": 72,
+   "size_mb": 0.06,
+   "source": "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx (NAEP Data Service API, open, no key)",
+   "script": "scripts/data-pull/education/naep/build_naep.mjs"
+  },
+  "education_entities/naep_state_subgroups_1990_2024.json": {
+   "rows": 9534,
+   "size_mb": 7.5,
+   "source": "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx (NAEP Data Service API, open, no key)",
+   "script": "scripts/data-pull/education/naep/build_naep.mjs"
+  },
+  "education_entities/naep_nation_public_comparator_1990_2024.json": {
+   "rows": 26756,
+   "size_mb": 19.67,
+   "source": "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx (NAEP Data Service API, open, no key)",
+   "script": "scripts/data-pull/education/naep/build_naep.mjs"
+  },
+  "education_entities/naep_state_r2_sample_2000_2000.json": {
+   "rows": 988,
+   "size_mb": 0.75,
+   "source": "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx (NAEP Data Service API, open, no key)",
+   "script": "scripts/data-pull/education/naep/build_naep.mjs"
+  },
+  "geo_indicators_education_legacy_naep_precision_state_2024.json": {
+   "rows": 24,
+   "size_mb": 0.0,
+   "source": "https://www.nationsreportcard.gov/DataService/GetAdhocData.aspx (NAEP Data Service API, QCData=true, live re-pull 2026-12-24)",
+   "script": "scripts/data-pull/education/naep/repull_legacy_se.mjs",
+   "note": "Precision carry for the 4 legacy registered series education.naep_grade{4,8}_{math,reading}_race (Nebraska, 2024, 24 cells): same keys and values as the legacy rows plus se, moe (1.96*se, level 0.95) and denominator (cellN). Every cell reconciled against the legacy value and the staged nea_edu_naep_*_score value; stat-datawriter carries se/moe/denominator onto the registered rows, the estimates are unchanged."
+  }
+ },
+ "indicator_ids": 217,
+ "entity_file_key": "indicator_id + geography_id + geography_level + race_group + year + period + measure",
+ "entity_file_key_note": "Entity files carry a `measure` column that holds the extra dimension, so the row key is indicator_id + geography_id + geography_level + race_group + year + period + measure. measure is \"grade=<code>\" (EDFacts grade_edfacts, 99 = all grades; NDE grade), \"student_group=<code>\" (NAEP, with \";sample=<code>\" where a second sample exists), and empty when the file has no extra dimension. Without measure the key repeats by design.",
+ "legacy_precision_repull": {
+  "cells": 24,
+  "matched": 24,
+  "legacy_exact": 20,
+  "legacy_rounded_6dp": 4,
+  "evidence": "gate-scratch/stat-verify/topic-education/naep/legacy_precision_reconcile.json"
+ }
+}

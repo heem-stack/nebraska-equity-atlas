@@ -1,0 +1,27 @@
+{
+  "domain": "econ_dev_sbo_detail",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_sbo_state_detail_2012.json",
+      "source": "U.S. Census Bureau, Survey of Business Owners (SBO) 2012, Company Summary",
+      "tables": "SBO 2012 cs sector detail (state)",
+      "vintages": [
+        2012
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "econdev_sbo_all_firm_receipts_by_sector",
+        "econdev_sbo_all_firms_by_sector"
+      ],
+      "rows": 266,
+      "suppressed_rows": 23,
+      "script": "scripts/data-pull/econ_dev/sbo.py",
+      "pulled_at": "2026-12-24T08:53:42Z",
+      "note": "State-only sector x owner race, separate file for state shard budget"
+    }
+  ],
+  "updated_at": "2026-12-24T08:53:42Z"
+}

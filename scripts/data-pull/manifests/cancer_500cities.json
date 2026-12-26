@@ -1,0 +1,27 @@
+{
+ "domain": "cancer_500cities",
+ "pulled_at": "2026-12-24T04:36:12Z",
+ "releases": {
+  "2016": "9z78-nsfp",
+  "2017": "vurf-k5wr",
+  "2018": "rja3-32tc",
+  "2019": "6vp6-wxuq"
+ },
+ "file": {
+  "geo_indicators_cancer_500cities_place_2014_2017.json": {
+   "rows": 20,
+   "per_indicator_year": {
+    "places_cancer_nonskin_crude_pct|2014": 2,
+    "places_cancer_nonskin_crude_pct|2015": 2,
+    "places_cancer_nonskin_crude_pct|2016": 2,
+    "places_cancer_nonskin_crude_pct|2017": 2,
+    "places_colon_screen_50_75_crude_pct|2014": 2,
+    "places_colon_screen_50_75_crude_pct|2016": 2,
+    "places_mammouse_crude_pct|2014": 2,
+    "places_mammouse_crude_pct|2016": 2,
+    "places_paptest_crude_pct|2014": 2,
+    "places_paptest_crude_pct|2016": 2
+   }
+  }
+ }
+}

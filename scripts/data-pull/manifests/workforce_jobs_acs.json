@@ -1,0 +1,3804 @@
+{
+ "domain": "workforce_jobs_acs",
+ "topic": "Workforce and jobs: ACS employment, industry, class of worker, commuting, earnings structure",
+ "entries": [
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs1_place_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee_1yr",
+    "wf_acs_class_worker_share_nonprofit_employee_1yr",
+    "wf_acs_class_worker_share_private_employee_1yr",
+    "wf_acs_class_worker_share_self_employed_1yr",
+    "wf_acs_class_worker_share_unpaid_family_1yr"
+   ],
+   "row_count": 150,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs1_state_county_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee_1yr",
+    "wf_acs_class_worker_share_nonprofit_employee_1yr",
+    "wf_acs_class_worker_share_private_employee_1yr",
+    "wf_acs_class_worker_share_self_employed_1yr",
+    "wf_acs_class_worker_share_unpaid_family_1yr"
+   ],
+   "row_count": 300,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_place_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 26575,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_place_2010_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 17200,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_state_county_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 7050,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_tract_2010_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 31935,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_tract_2010_2021_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 195,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_tract_2022_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 8245,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_tract_2022_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 50,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_zcta_2011_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 34930,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_class_acs5_zcta_2011_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B24080"
+   ],
+   "indicators": [
+    "wf_acs_class_worker_share_government_employee",
+    "wf_acs_class_worker_share_nonprofit_employee",
+    "wf_acs_class_worker_share_private_employee",
+    "wf_acs_class_worker_share_self_employed",
+    "wf_acs_class_worker_share_unpaid_family"
+   ],
+   "row_count": 5840,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs1_place_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct_1yr",
+    "acs5_b08303_commute_60plus_min_pct_1yr",
+    "acs_commute_share_carpooled_1yr",
+    "acs_commute_share_drove_alone_1yr",
+    "acs_commute_share_public_transit_1yr",
+    "acs_commute_share_walked_1yr",
+    "acs_commute_share_worked_from_home_1yr",
+    "wf_acs_workers_no_vehicle_share_1yr"
+   ],
+   "row_count": 865,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs1_place_2010_2025_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08105A-I; B08301"
+   ],
+   "indicators": [
+    "acs_commute_share_carpooled_1yr",
+    "acs_commute_share_drove_alone_1yr",
+    "acs_commute_share_public_transit_1yr",
+    "acs_commute_share_walked_1yr",
+    "acs_commute_share_worked_from_home_1yr"
+   ],
+   "row_count": 575,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs1_state_county_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct_1yr",
+    "acs5_b08303_commute_60plus_min_pct_1yr",
+    "acs_commute_share_carpooled_1yr",
+    "acs_commute_share_drove_alone_1yr",
+    "acs_commute_share_public_transit_1yr",
+    "acs_commute_share_walked_1yr",
+    "acs_commute_share_worked_from_home_1yr",
+    "wf_acs_workers_no_vehicle_share_1yr"
+   ],
+   "row_count": 2880,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 28463,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22792,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2011.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22870,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2012.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22863,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22864,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22840,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22796,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22744,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22689,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2018.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22666,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22635,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22982,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22994,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2022.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22971,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2023.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 23053,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_place_2010_2024_suppressed_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 22963,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_state_county_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 23500,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2010_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 35005,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2010_2013_suppressed_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16846,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2010_2013_suppressed_2011.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16866,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2010_2013_suppressed_2012.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16746,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2010_2013_suppressed_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16681,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 14359,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16561,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16486,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16450,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16350,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2018.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16245,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16065,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 16447,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 15937,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2022.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 15407,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2023.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 15037,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_tract_2014_2024_suppressed_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 14542,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 36482,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2011.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 20074,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2012.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 20097,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 19994,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014",
+    "B08105A-I; B08301",
+    "B08303"
+   ],
+   "indicators": [
+    "acs5_b08303_commute_45plus_min_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs_commute_share_carpooled",
+    "acs_commute_share_drove_alone",
+    "acs_commute_share_public_transit",
+    "acs_commute_share_walked",
+    "acs_commute_share_worked_from_home",
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 19845,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 81,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 83,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 87,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2018.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 90,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 94,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 90,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 91,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2022.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 89,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2023.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 90,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_commute_acs5_zcta_2011_2024_suppressed_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B08014"
+   ],
+   "indicators": [
+    "wf_acs_workers_no_vehicle_share"
+   ],
+   "row_count": 95,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs1_place_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share_1yr",
+    "wf_acs_ftyr_worker_share_1yr"
+   ],
+   "row_count": 150,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs1_place_2010_2025_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share_1yr",
+    "wf_acs_ftyr_worker_share_1yr"
+   ],
+   "row_count": 390,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs1_state_county_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share_1yr",
+    "wf_acs_ftyr_worker_share_1yr"
+   ],
+   "row_count": 1080,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 25623,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8796,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2011.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8801,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2012.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8786,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8789,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8777,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8774,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8768,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8757,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2018.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8733,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8719,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8850,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8860,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2022.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8829,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2023.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8875,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_place_2010_2024_suppressed_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 8853,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_state_county_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 25380,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 33823,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6659,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2011.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6654,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2012.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6632,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6628,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6584,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6540,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6509,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6462,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2018.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6406,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6328,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2010_2020_suppressed_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 6489,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2021_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 15668,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_tract_2021_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 24148,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 37446,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2011.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7897,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2012.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7889,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7881,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7854,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7843,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7838,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7821,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2018.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7814,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7800,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7729,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7796,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2022.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7767,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2023.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7727,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_ftyr_acs5_zcta_2011_2024_suppressed_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B20005A-I; B20005"
+   ],
+   "indicators": [
+    "wf_acs_ftyr_low_earnings_share",
+    "wf_acs_ftyr_worker_share"
+   ],
+   "row_count": 7670,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs1_place_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining_1yr",
+    "wf_acs_industry_share_arts_food_accommodation_1yr",
+    "wf_acs_industry_share_construction_1yr",
+    "wf_acs_industry_share_education_1yr",
+    "wf_acs_industry_share_finance_real_estate_1yr",
+    "wf_acs_industry_share_health_social_1yr",
+    "wf_acs_industry_share_information_1yr",
+    "wf_acs_industry_share_manufacturing_1yr",
+    "wf_acs_industry_share_other_services_1yr",
+    "wf_acs_industry_share_professional_admin_services_1yr",
+    "wf_acs_industry_share_public_administration_1yr",
+    "wf_acs_industry_share_retail_trade_1yr",
+    "wf_acs_industry_share_transportation_utilities_1yr",
+    "wf_acs_industry_share_wholesale_trade_1yr"
+   ],
+   "row_count": 420,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs1_state_county_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining_1yr",
+    "wf_acs_industry_share_arts_food_accommodation_1yr",
+    "wf_acs_industry_share_construction_1yr",
+    "wf_acs_industry_share_education_1yr",
+    "wf_acs_industry_share_finance_real_estate_1yr",
+    "wf_acs_industry_share_health_social_1yr",
+    "wf_acs_industry_share_information_1yr",
+    "wf_acs_industry_share_manufacturing_1yr",
+    "wf_acs_industry_share_other_services_1yr",
+    "wf_acs_industry_share_professional_admin_services_1yr",
+    "wf_acs_industry_share_public_administration_1yr",
+    "wf_acs_industry_share_retail_trade_1yr",
+    "wf_acs_industry_share_transportation_utilities_1yr",
+    "wf_acs_industry_share_wholesale_trade_1yr"
+   ],
+   "row_count": 840,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_place_2010_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 34272,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_place_2010_2016_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 22554,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_place_2017_2023.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 35042,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_place_2017_2023_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 22400,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_place_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 5096,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_place_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 3206,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_state_county_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 19740,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2010_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 29624,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2010_2013_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 168,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2014_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 29624,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2014_2017_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 168,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2018_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 30170,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2018_2021_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 210,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2022_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 23086,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_tract_2022_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 140,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_zcta_2011_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 35126,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_zcta_2011_2015_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 5544,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_zcta_2016_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 34762,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_zcta_2016_2020_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 5908,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_zcta_2021_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 27916,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_industry_acs5_zcta_2021_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "C24030"
+   ],
+   "indicators": [
+    "wf_acs_industry_share_agriculture_mining",
+    "wf_acs_industry_share_arts_food_accommodation",
+    "wf_acs_industry_share_construction",
+    "wf_acs_industry_share_education",
+    "wf_acs_industry_share_finance_real_estate",
+    "wf_acs_industry_share_health_social",
+    "wf_acs_industry_share_information",
+    "wf_acs_industry_share_manufacturing",
+    "wf_acs_industry_share_other_services",
+    "wf_acs_industry_share_professional_admin_services",
+    "wf_acs_industry_share_public_administration",
+    "wf_acs_industry_share_retail_trade",
+    "wf_acs_industry_share_transportation_utilities",
+    "wf_acs_industry_share_wholesale_trade"
+   ],
+   "row_count": 4900,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs1_place_2012_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share_1yr"
+   ],
+   "row_count": 26,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs1_state_county_2012_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share_1yr"
+   ],
+   "row_count": 52,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs5_place_2012_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share"
+   ],
+   "row_count": 4366,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs5_place_2012_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share"
+   ],
+   "row_count": 3230,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs5_state_county_2012_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share"
+   ],
+   "row_count": 1222,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs5_tract_2012_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share"
+   ],
+   "row_count": 6978,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs5_tract_2012_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share"
+   ],
+   "row_count": 43,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs5_zcta_2012_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share"
+   ],
+   "row_count": 6300,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_insurance_acs5_zcta_2012_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B27011"
+   ],
+   "indicators": [
+    "wf_acs_employed_uninsured_share"
+   ],
+   "row_count": 1273,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_labor_acs5_place_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B23001"
+   ],
+   "indicators": [
+    "acs_employment_population_ratio",
+    "acs_labor_force_participation_rate",
+    "acs_unemployment_rate_v2"
+   ],
+   "row_count": 1206,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_labor_acs5_place_2010_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B23001"
+   ],
+   "indicators": [
+    "acs_employment_population_ratio",
+    "acs_labor_force_participation_rate",
+    "acs_unemployment_rate_v2"
+   ],
+   "row_count": 531,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_labor_acs5_state_county_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B23001"
+   ],
+   "indicators": [
+    "acs_employment_population_ratio",
+    "acs_labor_force_participation_rate",
+    "acs_unemployment_rate_v2"
+   ],
+   "row_count": 282,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_labor_acs5_tract_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B23001"
+   ],
+   "indicators": [
+    "acs_employment_population_ratio",
+    "acs_labor_force_participation_rate",
+    "acs_unemployment_rate_v2"
+   ],
+   "row_count": 1591,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_labor_acs5_tract_2010_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B23001"
+   ],
+   "indicators": [
+    "acs_employment_population_ratio",
+    "acs_labor_force_participation_rate",
+    "acs_unemployment_rate_v2"
+   ],
+   "row_count": 5,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs1_place_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf_1yr",
+    "wf_acs_children_under6_all_parents_in_lf_1yr",
+    "wf_acs_employed_poverty_rate_1yr",
+    "wf_acs_employment_rate_edu_bachelors_plus_1yr",
+    "wf_acs_employment_rate_edu_hs_grad_1yr",
+    "wf_acs_employment_rate_edu_less_than_hs_1yr",
+    "wf_acs_employment_rate_edu_some_college_1yr",
+    "wf_acs_employment_rate_no_disability_1yr",
+    "wf_acs_employment_rate_with_disability_1yr",
+    "wf_acs_mothers_under6_in_labor_force_1yr",
+    "wf_acs_unemployment_rate_nonveterans_1yr",
+    "wf_acs_unemployment_rate_veterans_1yr",
+    "wf_acs_youth_16_19_not_in_school_not_working_1yr"
+   ],
+   "row_count": 377,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs1_place_2010_2025_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005"
+   ],
+   "indicators": [
+    "wf_acs_youth_16_19_not_in_school_not_working_1yr"
+   ],
+   "row_count": 13,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs1_state_county_2010_2025.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf_1yr",
+    "wf_acs_children_under6_all_parents_in_lf_1yr",
+    "wf_acs_employed_poverty_rate_1yr",
+    "wf_acs_employment_rate_edu_bachelors_plus_1yr",
+    "wf_acs_employment_rate_edu_hs_grad_1yr",
+    "wf_acs_employment_rate_edu_less_than_hs_1yr",
+    "wf_acs_employment_rate_edu_some_college_1yr",
+    "wf_acs_employment_rate_no_disability_1yr",
+    "wf_acs_employment_rate_with_disability_1yr",
+    "wf_acs_mothers_under6_in_labor_force_1yr",
+    "wf_acs_unemployment_rate_nonveterans_1yr",
+    "wf_acs_unemployment_rate_veterans_1yr",
+    "wf_acs_youth_16_19_not_in_school_not_working_1yr"
+   ],
+   "row_count": 780,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 30756,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2010.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 4675,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2011.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 4687,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2012.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5435,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2013.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5438,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5438,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2015.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5433,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2016.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5441,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2017.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5436,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2018.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5420,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5449,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2020.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5554,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2021.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5561,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2022.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5569,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2023.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5614,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_place_2010_2024_suppressed_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5591,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_state_county_2010_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 17954,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_tract_2010_2014.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 27608,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_tract_2010_2014_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 4844,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_tract_2015_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 29063,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_tract_2015_2019_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 5517,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_tract_2020_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 29663,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_tract_2020_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 6282,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_zcta_2011_2019.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 31708,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_zcta_2011_2019_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 35107,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_zcta_2020_2024.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 17659,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  },
+  {
+   "output_file": "geo_indicators_workforce_acs_workstatus_acs5_zcta_2020_2024_suppressed.json",
+   "source": "U.S. Census Bureau ACS (api.census.gov group() calls)",
+   "tables": [
+    "B14005",
+    "B17005",
+    "B21005",
+    "B23003",
+    "B23006",
+    "B23008",
+    "C18120"
+   ],
+   "indicators": [
+    "wf_acs_children_6_17_all_parents_in_lf",
+    "wf_acs_children_under6_all_parents_in_lf",
+    "wf_acs_employed_poverty_rate",
+    "wf_acs_employment_rate_edu_bachelors_plus",
+    "wf_acs_employment_rate_edu_hs_grad",
+    "wf_acs_employment_rate_edu_less_than_hs",
+    "wf_acs_employment_rate_edu_some_college",
+    "wf_acs_employment_rate_no_disability",
+    "wf_acs_employment_rate_with_disability",
+    "wf_acs_mothers_under6_in_labor_force",
+    "wf_acs_unemployment_rate_nonveterans",
+    "wf_acs_unemployment_rate_veterans",
+    "wf_acs_youth_16_19_not_in_school_not_working"
+   ],
+   "row_count": 20366,
+   "script": "scripts/data-pull/workforce_jobs/acs/pull.py",
+   "pulled_at": "2026-12-24T08:08:44Z",
+   "note": "topic-workforce-jobs ACS pull; suppressed small-area rows live in the _suppressed companion files"
+  }
+ ],
+ "updated_at": "2026-12-24T08:08:44Z"
+}

@@ -1,0 +1,27 @@
+{
+ "results": [
+  {
+   "name": "CCD county x locale-group x race x year aggregates: full independent recomputation from raw pages",
+   "compared": 27320,
+   "disagreements": 0,
+   "agreement_pct": 100.0,
+   "examples": []
+  },
+  {
+   "name": "CCD fresh per-school API pulls (80 seeded schools: 20 each from 2010, 2013, 2017, 2024; locale + county + total enrollment) vs staged inputs",
+   "compared": 80,
+   "disagreements": 0,
+   "agreement_pct": 100.0,
+   "examples": []
+  },
+  {
+   "name": "ERS Atlas staged cells (400 seeded random) vs the Excel workbook in the same release",
+   "compared": 400,
+   "disagreements": 0,
+   "agreement_pct": 100.0,
+   "examples": [],
+   "variables_in_workbook": 25,
+   "variables_staged": 25
+  }
+ ]
+}

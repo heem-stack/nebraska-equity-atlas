@@ -1,0 +1,159 @@
+{
+ "verified_at": "2026-12-24T10:52:18Z",
+ "n_rows_recomputed": 2368,
+ "agree": 2368,
+ "agreement_rate": 1.0,
+ "disagreements": [],
+ "mask_validation": {
+  "n": 16,
+  "within_2_576_se": 16,
+  "failures": [],
+  "all": [
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "white",
+    "pums": 11.92,
+    "table": 11.9,
+    "z": 0.11,
+    "ok": true
+   },
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "black",
+    "pums": 11.72,
+    "table": 12.06,
+    "z": -0.42,
+    "ok": true
+   },
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "asian",
+    "pums": 5.58,
+    "table": 5.96,
+    "z": -0.44,
+    "ok": true
+   },
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "nhpi",
+    "pums": 9.99,
+    "table": 8.73,
+    "z": 0.16,
+    "ok": true
+   },
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "other",
+    "pums": 6.8,
+    "table": 7.68,
+    "z": -0.84,
+    "ok": true
+   },
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "multiracial",
+    "pums": 9.23,
+    "table": 8.92,
+    "z": 0.32,
+    "ok": true
+   },
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "aian",
+    "pums": 17.61,
+    "table": 17.94,
+    "z": -0.18,
+    "ok": true
+   },
+   {
+    "year": 2016,
+    "geo": "31",
+    "race": "hispanic",
+    "pums": 6.02,
+    "table": 6.6,
+    "z": -1.34,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "white",
+    "pums": 11.35,
+    "table": 11.22,
+    "z": 0.73,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "black",
+    "pums": 12.68,
+    "table": 13.28,
+    "z": -0.64,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "asian",
+    "pums": 5.68,
+    "table": 5.4,
+    "z": 0.28,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "nhpi",
+    "pums": 3.72,
+    "table": 5.25,
+    "z": -0.38,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "other",
+    "pums": 6.17,
+    "table": 5.18,
+    "z": 1.01,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "multiracial",
+    "pums": 10.16,
+    "table": 11.18,
+    "z": -0.71,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "aian",
+    "pums": 14.53,
+    "table": 14.9,
+    "z": -0.19,
+    "ok": true
+   },
+   {
+    "year": 2012,
+    "geo": "31",
+    "race": "hispanic",
+    "pums": 6.08,
+    "table": 5.84,
+    "z": 0.52,
+    "ok": true
+   }
+  ]
+ },
+ "method": "pure python, server-side RAC1P/HISP predicates, hand-written SDR variance; every staged row recomputed"
+}

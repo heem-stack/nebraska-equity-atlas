@@ -1,0 +1,12 @@
+{
+ "ssi_asr_2025": {
+  "n_tables": 80,
+  "race_tables": [],
+  "race_tables_with_state_or_county": []
+ },
+ "di_asr_2025": {
+  "n_tables": 71,
+  "race_tables": [],
+  "race_tables_with_state_or_county": []
+ }
+}

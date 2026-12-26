@@ -1,0 +1,291 @@
+{
+ "year": "2024",
+ "checkedAt": "2026-12-23",
+ "tables": {
+  "B01001": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B01002": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B05003": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B08141": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B08201": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B08303": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B09005": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B09010": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B10051": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B11001": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B14003": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B14005": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B14007": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B15003": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B16005": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B17010": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B18101": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B19057": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B19083": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B22003": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25002": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25003": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B25008": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B25010": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B25014": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B25024": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25032": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B25034": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25040": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25044": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25047": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25051": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25064": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25070": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25071": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B25077": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B25140": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "B27002": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B27003": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B28002": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B28003": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B28005": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "B28009": {
+   "baseTableExists": false,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "C15002": {
+   "baseTableExists": false,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "C15010": {
+   "baseTableExists": true,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "C16002": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "C21001": {
+   "baseTableExists": false,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "C27001": {
+   "baseTableExists": false,
+   "iterationLetters": "ABCDEFGHI",
+   "raceIterated": true
+  },
+  "C27007": {
+   "baseTableExists": true,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "CFPB/FFIEC HMDA DATA BROWSER API (AGGREGATIONS)": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "DEC/DHC H4, H4H-H4O": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "DEC/PL P002 (2010), P2 (2020)": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "DEC/PL P002 / P2": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "HUD ARCGIS QUALIFIED_CENSUS_TRACTS(_2026)": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "NCES CCD VIA URBAN INSTITUTE EDUCATION DATA API: SCHOOLS/CCD/ENROLLMENT (GRADE 99, RACE) + SCHOOLS/CCD/DIRECTORY": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "PEP/CHARV": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  },
+  "S0201": {
+   "baseTableExists": false,
+   "iterationLetters": "",
+   "raceIterated": false
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "domain": "disability_places",
+ "pulled_at": "2026-12-24T04:51:26Z",
+ "releases": {
+  "2023": {
+   "county": "h3ej-a9ec",
+   "place": "krqc-563j",
+   "tract": "em5e-5hvn",
+   "zcta": "9umn-c3jf"
+  },
+  "2024": {
+   "county": "fu4u-a9bh",
+   "place": "sd8v-uq83",
+   "tract": "ai6z-tcin",
+   "zcta": "4r2x-hcfq"
+  },
+  "2025": {
+   "county": "swc5-untb",
+   "place": "eav7-hnsx",
+   "tract": "cwsq-ngmh",
+   "zcta": "qnzd-25i4"
+  }
+ },
+ "files": {
+  "geo_indicators_disability_places_crude_2021_2022.json": {
+   "rows": 24003,
+   "bytes": 9366410,
+   "years": [
+    2021,
+    2022
+   ],
+   "levels": [
+    "county",
+    "place",
+    "tract",
+    "zcta"
+   ],
+   "indicator_ids": [
+    "places_cognition_crude_pct",
+    "places_disability_crude_pct",
+    "places_hearing_crude_pct",
+    "places_indeplive_crude_pct",
+    "places_mobility_crude_pct",
+    "places_selfcare_crude_pct",
+    "places_vision_crude_pct"
+   ],
+   "suppressed_rows": 0
+  },
+  "geo_indicators_disability_places_ageadj_2021_2023.json": {
+   "rows": 12523,
+   "bytes": 5449431,
+   "years": [
+    2021,
+    2022,
+    2023
+   ],
+   "levels": [
+    "county",
+    "place"
+   ],
+   "indicator_ids": [
+    "places_cognition_ageadj_pct",
+    "places_disability_ageadj_pct",
+    "places_hearing_ageadj_pct",
+    "places_indeplive_ageadj_pct",
+    "places_mobility_ageadj_pct",
+    "places_selfcare_ageadj_pct",
+    "places_vision_ageadj_pct"
+   ],
+   "suppressed_rows": 287
+  }
+ },
+ "script": "scripts/data-pull/disability/pull_places_disability.py",
+ "note": "The 2021 and 2022 crude rows EXTEND the existing ids places_*_crude_pct (same definition; stat-datawriter: add these files to those registry entries, do not create new ids). The age-adjusted series are new ids. Race = all.",
+ "rows_pulled": {
+  "county-2023": 1302,
+  "county-2024": 1302,
+  "county-2025": 1302,
+  "place-2023": 7364,
+  "place-2024": 6888,
+  "place-2025": 6888,
+  "tract-2023": 3724,
+  "tract-2024": 3864,
+  "tract-2025": 3864,
+  "zcta-2023": 4004,
+  "zcta-2024": 3983,
+  "zcta-2025": 3983
+ }
+}

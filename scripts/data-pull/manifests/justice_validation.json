@@ -60,10 +60,15 @@
    "bytes": 6479659,
    "suppressed": 2595
   },
-  "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json": {
-   "rows": 63396,
-   "bytes": 26919114,
-   "suppressed": 22248
+  "geo_indicators_criminal_justice_census_gq_zcta_2010.json": {
+   "rows": 32994,
+   "bytes": 14035120,
+   "suppressed": 12624
+  },
+  "geo_indicators_criminal_justice_census_gq_zcta_2020.json": {
+   "rows": 32994,
+   "bytes": 14017851,
+   "suppressed": 12216
   },
   "geo_indicators_criminal_justice_fbi_cde_county_2025.json": {
    "rows": 2046,

@@ -24,7 +24,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "white": "white_alone_incl_hispanic",
      "black": "black_alone_incl_hispanic",
@@ -41,7 +41,7 @@
     "unit": "count",
     "measure": "hate_crime_incident_count",
     "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE (incident_section.bias)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "white": "targeted_group_bias_category",
      "black": "targeted_group_bias_category",
@@ -58,7 +58,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/state/NE/all; denominator Census PEP race-alone pop (Hispanics included)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "white": "white_alone_incl_hispanic",
      "black": "black_alone_incl_hispanic",
@@ -74,7 +74,7 @@
     "unit": "per_100k",
     "measure": "hate_crime_incident_rate_per_100k_group_pop",
     "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /hate-crime/state/NE; denominator Census PEP race alone",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "white": "targeted_group_bias_category",
      "black": "targeted_group_bias_category",
@@ -89,7 +89,7 @@
     "unit": "count",
     "measure": "arrest_count_pooled_5yr",
     "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -106,7 +106,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop_pooled_5yr",
     "source": "FBI Crime Data Explorer (api.usa.gov/crime/fbi/cde) via api.data.gov /arrest/agency/{ORI}/all aggregated to county; denominator Census PEP total person-years",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -122,7 +122,7 @@
     "unit": "count",
     "measure": "gq_adult_correctional",
     "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "black": "black_alone_any_ethnicity",
      "aian": "aian_alone_any_ethnicity",
@@ -141,7 +141,7 @@
     "unit": "per_100k",
     "measure": "gq_adult_correctional_per_100k_race_pop",
     "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "black": "black_alone_any_ethnicity",
      "aian": "aian_alone_any_ethnicity",
@@ -160,7 +160,7 @@
     "unit": "count",
     "measure": "gq_juvenile",
     "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "black": "black_alone_any_ethnicity",
      "aian": "aian_alone_any_ethnicity",
@@ -179,7 +179,7 @@
     "unit": "per_100k",
     "measure": "gq_juvenile_per_100k_race_pop",
     "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "black": "black_alone_any_ethnicity",
      "aian": "aian_alone_any_ethnicity",
@@ -198,7 +198,7 @@
     "unit": "count",
     "measure": "gq_institutionalized",
     "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "black": "black_alone_any_ethnicity",
      "aian": "aian_alone_any_ethnicity",
@@ -217,7 +217,7 @@
     "unit": "per_100k",
     "measure": "gq_institutionalized_per_100k_race_pop",
     "source": "Census 2010 SF1 PCT20/PCT20A-I (+P1/P3/P5 denominators)",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "black": "black_alone_any_ethnicity",
      "aian": "aian_alone_any_ethnicity",
@@ -236,7 +236,7 @@
     "unit": "percent",
     "measure": "pct_turnout",
     "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_citizens_18plus",
      "white": "white_alone_not_hispanic",
@@ -254,7 +254,7 @@
     "unit": "percent",
     "measure": "pct_registered",
     "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_citizens_18plus",
      "white": "white_alone_not_hispanic",
@@ -272,7 +272,7 @@
     "unit": "percent",
     "measure": "pct_turnout",
     "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_citizens_18plus",
      "white": "white_alone_not_hispanic",
@@ -290,7 +290,7 @@
     "unit": "percent",
     "measure": "pct_registered",
     "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_citizens_18plus",
      "white": "white_alone_not_hispanic",
@@ -308,7 +308,7 @@
     "unit": "percent",
     "measure": "pct_turnout",
     "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_citizens_18plus",
      "white": "white_alone_not_hispanic",
@@ -326,7 +326,7 @@
     "unit": "percent",
     "measure": "pct_registered",
     "source": "Census CPS Voting & Registration Supplement (Nov), Nebraska microdata via Census API",
-    "pulled_at": "2026-12-20T15:21:19Z",
+    "pulled_at": "2026-12-23T23:41:31Z",
     "race_definitions": {
      "all": "all_citizens_18plus",
      "white": "white_alone_not_hispanic",
@@ -344,7 +344,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -361,7 +361,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -377,7 +377,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -394,7 +394,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -410,7 +410,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -427,7 +427,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -443,7 +443,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -460,7 +460,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -476,7 +476,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -493,7 +493,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -509,7 +509,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -526,7 +526,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -542,7 +542,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -559,7 +559,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -575,7 +575,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -592,7 +592,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -608,7 +608,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -625,7 +625,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -641,7 +641,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -658,7 +658,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -674,7 +674,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -691,7 +691,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -707,7 +707,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -724,7 +724,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -740,7 +740,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -757,7 +757,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -773,7 +773,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -790,7 +790,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -806,7 +806,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -823,7 +823,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -839,7 +839,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -856,7 +856,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -872,7 +872,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -889,7 +889,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -905,7 +905,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -922,7 +922,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -938,7 +938,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -955,7 +955,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -971,7 +971,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -988,7 +988,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1004,7 +1004,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1021,7 +1021,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1037,7 +1037,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1054,7 +1054,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1070,7 +1070,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1087,7 +1087,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1103,7 +1103,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1120,7 +1120,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1136,7 +1136,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1153,7 +1153,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1169,7 +1169,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1186,7 +1186,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1202,7 +1202,7 @@
     "unit": "count",
     "measure": "arrest_count",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1219,7 +1219,7 @@
     "unit": "per_100k",
     "measure": "arrest_rate_per_100k_race_pop",
     "source": "FBI Crime Data Explorer /arrest/state/NE/{offense_id} (api.data.gov)",
-    "pulled_at": "2026-12-20T15:21:31Z",
+    "pulled_at": "2026-12-23T23:41:34Z",
     "race_definitions": {
      "all": "all_races_reported_incl_unknown",
      "white": "white_alone_incl_hispanic",
@@ -1383,7 +1383,7 @@
     "unit": "percent",
     "measure": "pct_not_us_citizen",
     "source": "ACS 5-year B05003",
-    "pulled_at": "2026-12-20T20:38:02Z",
+    "pulled_at": "2026-12-23T21:56:09Z",
     "race_definitions": {
      "white": "white_alone_not_hispanic",
      "black": "black_alone_any_ethnicity",
@@ -1402,7 +1402,7 @@
     "unit": "percent",
     "measure": "pct_foreign_born",
     "source": "ACS 5-year B05003",
-    "pulled_at": "2026-12-20T20:38:02Z",
+    "pulled_at": "2026-12-23T21:56:09Z",
     "race_definitions": {
      "white": "white_alone_not_hispanic",
      "black": "black_alone_any_ethnicity",
@@ -1421,7 +1421,7 @@
     "unit": "percent",
     "measure": "pct_citizen_18plus",
     "source": "ACS 5-year B05003",
-    "pulled_at": "2026-12-20T20:38:02Z",
+    "pulled_at": "2026-12-23T21:56:09Z",
     "race_definitions": {
      "white": "white_alone_not_hispanic",
      "black": "black_alone_any_ethnicity",
@@ -1440,7 +1440,7 @@
     "unit": "percent",
     "measure": "pct_veteran",
     "source": "ACS 5-year C21001 (all persons: B21001)",
-    "pulled_at": "2026-12-20T20:38:02Z",
+    "pulled_at": "2026-12-23T21:56:09Z",
     "race_definitions": {
      "white": "white_alone_not_hispanic",
      "black": "black_alone_any_ethnicity",
@@ -1459,7 +1459,7 @@
     "unit": "percent",
     "measure": "pct_lep",
     "source": "ACS 5-year B16005",
-    "pulled_at": "2026-12-20T20:38:02Z",
+    "pulled_at": "2026-12-23T21:56:09Z",
     "race_definitions": {
      "white": "white_alone_not_hispanic",
      "black": "black_alone_any_ethnicity",
@@ -1478,7 +1478,7 @@
     "unit": "percent",
     "measure": "pct_limited_english_hh",
     "source": "ACS 5-year C16002 (2015: B16002)",
-    "pulled_at": "2026-12-20T20:38:02Z",
+    "pulled_at": "2026-12-23T21:56:09Z",
     "race_definitions": {
      "all": "all_persons"
     }
@@ -1664,7 +1664,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_homicide_rate_per100k_pooled5yr": {
@@ -1672,7 +1672,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_robbery_count_pooled5yr": {
@@ -1680,7 +1680,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_robbery_rate_per100k_pooled5yr": {
@@ -1688,7 +1688,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_aggravated_assault_count_pooled5yr": {
@@ -1696,7 +1696,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_aggravated_assault_rate_per100k_pooled5yr": {
@@ -1704,7 +1704,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_simple_assault_count_pooled5yr": {
@@ -1712,7 +1712,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_simple_assault_rate_per100k_pooled5yr": {
@@ -1720,7 +1720,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_burglary_count_pooled5yr": {
@@ -1728,7 +1728,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_burglary_rate_per100k_pooled5yr": {
@@ -1736,7 +1736,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_larceny_theft_count_pooled5yr": {
@@ -1744,7 +1744,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_larceny_theft_rate_per100k_pooled5yr": {
@@ -1752,7 +1752,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_motor_vehicle_theft_count_pooled5yr": {
@@ -1760,7 +1760,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_motor_vehicle_theft_rate_per100k_pooled5yr": {
@@ -1768,7 +1768,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_vandalism_count_pooled5yr": {
@@ -1776,7 +1776,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_vandalism_rate_per100k_pooled5yr": {
@@ -1784,7 +1784,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_weapons_count_pooled5yr": {
@@ -1792,7 +1792,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_weapons_rate_per100k_pooled5yr": {
@@ -1800,7 +1800,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_possession_marijuana_count_pooled5yr": {
@@ -1808,7 +1808,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_possession_marijuana_rate_per100k_pooled5yr": {
@@ -1816,7 +1816,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_possession_other_count_pooled5yr": {
@@ -1824,7 +1824,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_possession_other_rate_per100k_pooled5yr": {
@@ -1832,7 +1832,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_sale_manufacturing_count_pooled5yr": {
@@ -1840,7 +1840,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_sale_manufacturing_rate_per100k_pooled5yr": {
@@ -1848,7 +1848,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_all_count_pooled5yr": {
@@ -1856,7 +1856,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_drug_all_rate_per100k_pooled5yr": {
@@ -1864,7 +1864,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_dui_count_pooled5yr": {
@@ -1872,7 +1872,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_dui_rate_per100k_pooled5yr": {
@@ -1880,7 +1880,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_disorderly_conduct_count_pooled5yr": {
@@ -1888,7 +1888,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_arrests_disorderly_conduct_rate_per100k_pooled5yr": {
@@ -1896,7 +1896,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI Crime Data Explorer /arrest/agency/{ORI}/{offenseId} aggregated to county",
-    "pulled_at": "2026-12-20T19:57:11Z",
+    "pulled_at": "2026-12-24T01:37:20Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_shr_homicide_victims_count_pooled5yr": {
@@ -1904,7 +1904,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
-    "pulled_at": "2026-12-20T20:14:31Z",
+    "pulled_at": "2026-12-24T01:37:23Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_shr_homicide_victims_rate_per100k_pooled5yr": {
@@ -1912,7 +1912,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
-    "pulled_at": "2026-12-20T20:14:31Z",
+    "pulled_at": "2026-12-24T01:37:23Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_shr_homicide_offenders_count_pooled5yr": {
@@ -1920,7 +1920,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI CDE /shr/agency/{ORI} aggregated to county (keyless route)",
-    "pulled_at": "2026-12-20T20:14:31Z",
+    "pulled_at": "2026-12-24T01:37:23Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_hate_crime_incidents_count_pooled5yr": {
@@ -1928,7 +1928,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
-    "pulled_at": "2026-12-20T20:14:31Z",
+    "pulled_at": "2026-12-24T01:37:23Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_hate_crime_incidents_rate_per100k_pooled5yr": {
@@ -1936,7 +1936,7 @@
     "domain": "criminal_justice",
     "unit": "per_100k",
     "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
-    "pulled_at": "2026-12-20T20:14:31Z",
+    "pulled_at": "2026-12-24T01:37:23Z",
     "race_definitions": {}
    },
    "nea_cj_fbi_hate_crime_offenders_count_pooled5yr": {
@@ -1944,7 +1944,7 @@
     "domain": "criminal_justice",
     "unit": "count",
     "source": "FBI CDE /hate-crime/agency/{ORI} aggregated to county (keyless route)",
-    "pulled_at": "2026-12-20T20:14:31Z",
+    "pulled_at": "2026-12-24T01:37:23Z",
     "race_definitions": {}
    },
    "nea_cj_jail_population_count": {
@@ -2187,7 +2187,10 @@
    "script": "04_census_decennial_gq.py + 07_build_justice_files.py",
    "files": [
     "geo_indicators_criminal_justice_census_gq_2010_2020.json",
-    "geo_indicators_criminal_justice_census_gq_zcta_2010_2020.json"
+    "geo_indicators_criminal_justice_census_gq_zcta_2010.json",
+    "geo_indicators_criminal_justice_census_gq_zcta_2020.json",
+    "geo_indicators_criminal_justice_census_gq_place_2010.json",
+    "geo_indicators_criminal_justice_census_gq_place_2020.json"
    ],
    "race_mapping": "Letter->race resolved from each table's own group description; canonical White = White alone NOT Hispanic (iteration I in decennial, H in ACS); Black/AIAN/Asian/NHPI/Other/Multiracial = race alone any ethnicity; Hispanic = any race.",
    "known_limits": [
@@ -2273,7 +2276,7 @@
   "fbi_cde_offense_state": {
    "source": "FBI CDE arrests by numeric offense id",
    "script": "10_fbi_offense_ids.py, 12_fbi_offense_state.py, 07b_build_fbi_offense_file.py",
-   "pulled_at": "2026-12-20T15:21:31Z",
+   "pulled_at": "2026-12-23T23:41:34Z",
    "files": [
     "geo_indicators_criminal_justice_fbi_cde_offense_state_2025.json"
    ],
@@ -2371,10 +2374,7 @@
      240
     ],
     "human_trafficking": [
-     101,
-     141,
-     142,
-     143
+     101
     ]
    },
    "known_limits": [
@@ -2697,7 +2697,7 @@
   "acs_places_not_in_bridge": {},
   "fbi_cde_offense_county": {
    "source": "FBI CDE /arrest/agency/{ORI}/{offenseId} (keyless cde.ucr.cjis.gov/LATEST)",
-   "pulled_at": "2026-12-20T19:57:11Z",
+   "pulled_at": "2026-12-24T01:37:20Z",
    "files": [
     "geo_indicators_criminal_justice_fbi_cde_offense_county_2025.json"
    ],
@@ -2710,7 +2710,7 @@
   },
   "fbi_cde_shr_hate_county": {
    "source": "FBI CDE per-agency SHR and hate-crime reports (keyless cde.ucr.cjis.gov/LATEST)",
-   "pulled_at": "2026-12-20T20:14:31Z",
+   "pulled_at": "2026-12-24T01:37:23Z",
    "files": [
     "geo_indicators_criminal_justice_fbi_cde_shr_county_2025.json",
     "geo_indicators_criminal_justice_fbi_cde_hate_crime_county_2025.json"
@@ -2751,5 +2751,5 @@
    ]
   }
  },
- "updated_at": "2026-12-20T20:23:14Z"
+ "updated_at": "2026-12-23T23:41:33Z"
 }

@@ -1,0 +1,63 @@
+{
+ "domain": "disability_dhds",
+ "pulled_at": "2026-12-24T06:08:19Z",
+ "source": "CDC Disability and Health Data System (DHDS), BRFSS (data.cdc.gov k62p-6esq)",
+ "endpoint": "https://data.cdc.gov/resource/k62p-6esq.json?locationabbr=NE",
+ "script": "scripts/data-pull/disability/dhds_pull.py",
+ "ids": 204,
+ "dropped_crude_rows_where_age_adjusted_exists": 0,
+ "files": {
+  "geo_indicators_disability_dhds_prevalence.json": {
+   "rows": 735,
+   "indicator_ids": 56,
+   "levels": [
+    "state"
+   ],
+   "races": [
+    "aian",
+    "all",
+    "asian",
+    "black",
+    "hispanic",
+    "nhpi",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "suppressed_rows": 160
+  },
+  "geo_indicators_disability_dhds_health.json": {
+   "rows": 3026,
+   "indicator_ids": 148,
+   "levels": [
+    "state"
+   ],
+   "races": [
+    "all",
+    "black",
+    "hispanic",
+    "other",
+    "white"
+   ],
+   "years": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "suppressed_rows": 450
+  }
+ },
+ "note": "State-level only (the source publishes no county or sub-state geography). Years 2016-2022."
+}

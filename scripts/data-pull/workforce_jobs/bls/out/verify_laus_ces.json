@@ -1,0 +1,94 @@
+{
+ "laus_state_rate_monthly_vs_FRED_NEURN": {
+  "compared": 202,
+  "agree": 202,
+  "disagree": []
+ },
+ "ces_total_nonfarm_monthly_vs_FRED_NENA": {
+  "compared": 203,
+  "agree": 203,
+  "disagree": []
+ },
+ "annual_vs_previous_file_2015_2025": {
+  "compared": 1880,
+  "agree": 1870,
+  "county_diffs": [],
+  "state_diffs_n": 10,
+  "state_diffs_examples": [
+   [
+    [
+     "bls_laus_labor_force",
+     "31",
+     2015
+    ],
+    1015359,
+    1015233
+   ],
+   [
+    [
+     "bls_laus_labor_force",
+     "31",
+     2016
+    ],
+    1021450,
+    1021445
+   ],
+   [
+    [
+     "bls_laus_labor_force",
+     "31",
+     2017
+    ],
+    1021491,
+    1021547
+   ],
+   [
+    [
+     "bls_laus_labor_force",
+     "31",
+     2018
+    ],
+    1033643,
+    1033640
+   ],
+   [
+    [
+     "bls_laus_labor_force",
+     "31",
+     2019
+    ],
+    1049198,
+    1049093
+   ],
+   [
+    [
+     "bls_laus_labor_force",
+     "31",
+     2020
+    ],
+    1044288,
+    1044342
+   ]
+  ]
+ },
+ "state_annual_rate_recomputed": {
+  "years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "max_abs_diff": 0.0
+ }
+}

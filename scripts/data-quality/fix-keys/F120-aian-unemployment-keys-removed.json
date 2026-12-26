@@ -1,0 +1,15 @@
+{
+ "_doc": "The 10 AIAN place 2022 unemployment_rate cell keys removed from F120-twin-cells.json on 2026-12-24 (stat-census-9, main decision): the old legacy values were White-alone; the corrected rows (C23002C, verified exact) are served. To revert, append these keys back to unemployment_rate in F120-twin-cells.json.",
+ "keys": [
+  "place:City:Kearney|2022|aian",
+  "place:City:Bellevue|2022|aian",
+  "place:City:Lincoln|2022|aian",
+  "place:City:Grand Island|2022|aian",
+  "place:City:North Platte|2022|aian",
+  "place:City:Omaha|2022|aian",
+  "place:City:Schuyler|2022|aian",
+  "place:City:Rushville|2022|aian",
+  "place:City:South Sioux City|2022|aian",
+  "place:City:Walthill|2022|aian"
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "domain": "econ_dev_susb",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_susb_state_2011_2021.json",
+      "source": "U.S. Census Bureau, Statistics of U.S. Businesses (SUSB), state by enterprise employment size",
+      "tables": "us_state_naics_detailedsizes_<year>.txt, NAICS '--'",
+      "vintages": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "econdev_susb_annual_payroll_by_enterprise_size",
+        "econdev_susb_employment_by_enterprise_size",
+        "econdev_susb_establishments_by_enterprise_size",
+        "econdev_susb_firms_by_enterprise_size"
+      ],
+      "rows": 1148,
+      "suppressed_rows": 0,
+      "script": "scripts/data-pull/econ_dev/susb.py",
+      "pulled_at": "2026-12-24T07:38:57Z",
+      "note": "State only (SUSB has no county tables); firms are counted in every state they operate in"
+    }
+  ],
+  "updated_at": "2026-12-24T07:38:57Z"
+}

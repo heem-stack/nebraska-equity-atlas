@@ -1,0 +1,366 @@
+{
+ "verified_at": "2026-12-24T06:44:12Z",
+ "n_rows_recomputed": 2368,
+ "agree": 2368,
+ "agreement_rate": 1.0,
+ "disagreements": [],
+ "mask_validation": {
+  "n": 39,
+  "within_2_576_se": 39,
+  "failures": [],
+  "all": [
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "white",
+    "pums": 12.92,
+    "table": 13.12,
+    "z": -1.03,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "white",
+    "pums": 11.5,
+    "table": 11.62,
+    "z": -0.29,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "white",
+    "pums": 13.07,
+    "table": 13.1,
+    "z": -0.05,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31153",
+    "race": "white",
+    "pums": 10.04,
+    "table": 10.15,
+    "z": -0.18,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "black",
+    "pums": 12.52,
+    "table": 12.52,
+    "z": 0.0,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "black",
+    "pums": 13.87,
+    "table": 13.53,
+    "z": 0.26,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "black",
+    "pums": 10.78,
+    "table": 11.97,
+    "z": -0.45,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31153",
+    "race": "black",
+    "pums": 9.13,
+    "table": 9.61,
+    "z": -0.17,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "asian",
+    "pums": 7.22,
+    "table": 6.74,
+    "z": 0.56,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "asian",
+    "pums": 6.17,
+    "table": 5.84,
+    "z": 0.28,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "asian",
+    "pums": 8.96,
+    "table": 8.72,
+    "z": 0.12,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31153",
+    "race": "asian",
+    "pums": 5.52,
+    "table": 4.68,
+    "z": 0.43,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "nhpi",
+    "pums": 13.98,
+    "table": 6.85,
+    "z": 0.87,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "nhpi",
+    "pums": 2.64,
+    "table": 5.63,
+    "z": -0.34,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "nhpi",
+    "pums": 0.0,
+    "table": 0.0,
+    "z": 0.0,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "other",
+    "pums": 8.72,
+    "table": 8.25,
+    "z": 0.57,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "other",
+    "pums": 6.88,
+    "table": 7.37,
+    "z": -0.38,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "other",
+    "pums": 8.09,
+    "table": 7.99,
+    "z": 0.04,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31153",
+    "race": "other",
+    "pums": 10.85,
+    "table": 11.24,
+    "z": -0.15,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "multiracial",
+    "pums": 10.0,
+    "table": 10.03,
+    "z": -0.05,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "multiracial",
+    "pums": 9.62,
+    "table": 9.85,
+    "z": -0.19,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "multiracial",
+    "pums": 8.29,
+    "table": 10.22,
+    "z": -1.27,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31153",
+    "race": "multiracial",
+    "pums": 9.02,
+    "table": 9.32,
+    "z": -0.19,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "aian",
+    "pums": 10.21,
+    "table": 11.99,
+    "z": -1.4,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "aian",
+    "pums": 6.18,
+    "table": 10.09,
+    "z": -1.75,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "aian",
+    "pums": 15.74,
+    "table": 9.19,
+    "z": 1.29,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31153",
+    "race": "aian",
+    "pums": 1.52,
+    "table": 6.04,
+    "z": -2.07,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31",
+    "race": "hispanic",
+    "pums": 8.75,
+    "table": 8.55,
+    "z": 0.41,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31055",
+    "race": "hispanic",
+    "pums": 8.16,
+    "table": 7.95,
+    "z": 0.23,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31109",
+    "race": "hispanic",
+    "pums": 7.52,
+    "table": 8.84,
+    "z": -0.99,
+    "ok": true
+   },
+   {
+    "year": 2024,
+    "geo": "31153",
+    "race": "hispanic",
+    "pums": 9.11,
+    "table": 10.32,
+    "z": -0.76,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "white",
+    "pums": 12.47,
+    "table": 12.26,
+    "z": 1.13,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "black",
+    "pums": 12.5,
+    "table": 13.14,
+    "z": -0.7,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "asian",
+    "pums": 5.71,
+    "table": 5.45,
+    "z": 0.29,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "nhpi",
+    "pums": 21.55,
+    "table": 20.56,
+    "z": 0.11,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "other",
+    "pums": 8.05,
+    "table": 8.16,
+    "z": -0.09,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "multiracial",
+    "pums": 9.39,
+    "table": 9.56,
+    "z": -0.2,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "aian",
+    "pums": 18.2,
+    "table": 16.15,
+    "z": 1.08,
+    "ok": true
+   },
+   {
+    "year": 2019,
+    "geo": "31",
+    "race": "hispanic",
+    "pums": 7.48,
+    "table": 7.47,
+    "z": 0.02,
+    "ok": true
+   }
+  ]
+ },
+ "method": "pure python, server-side RAC1P/HISP predicates, hand-written SDR variance; every staged row recomputed"
+}

@@ -63,10 +63,10 @@ def build(rows, level, vint, geos):
                 if x:
                     den = round(x['den']); num = round(x['num'])
                     if x['den'] < 100:                           # data standard MIN_DENOMINATOR = 100 (docs/data-standard.md section 6); raw estimate + MOE kept for transparency
-                        reason, flag = 'low_n', 'denominator_lt100_suppressed'; raw_ = round(x['value'], 2); moe = round(x['moe'], 2)
+                        reason, flag = 'low_n', 'denominator_lt100_suppressed'; raw_ = round(x['value'], 6); moe = round(x['moe'], 6)
                     elif x['value'] > 100: reason, flag = 'high_moe', 'numerator_exceeds_universe_small_area_cells_estimated_independently'
                     else:
-                        v = round(x['value'], 2); moe = round(x['moe'], 2)
+                        v = round(x['value'], 6); moe = round(x['moe'], 6)
                         cv = (x['moe'] / 1.645) / x['value'] if x['value'] else None
                         if cv is not None and cv > 0.4: flag = 'low_reliability_cv_gt40pct'
                 elif (gid, ik, race) in mark and mark[(gid, ik, race)] == 0:

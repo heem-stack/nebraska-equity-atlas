@@ -1,0 +1,33 @@
+{
+  "domain": "econ_dev_ecn",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_ecn_state_county_place_2012_2022.json",
+      "source": "U.S. Census Bureau, Economic Census of the United States, Core Statistics (ecnbasic)",
+      "tables": "ecnbasic INDLEVEL 2 (sectors), TAXSTAT 00, TYPOP 00",
+      "vintages": [
+        2012,
+        2017,
+        2022
+      ],
+      "geo_levels": [
+        "county",
+        "place",
+        "state"
+      ],
+      "indicators": [
+        "econdev_ecn_annual_payroll_by_sector",
+        "econdev_ecn_employment_by_sector",
+        "econdev_ecn_establishments_by_sector",
+        "econdev_ecn_sales_by_sector"
+      ],
+      "rows": 18608,
+      "suppressed_rows": 5304,
+      "script": "scripts/data-pull/econ_dev/ecn.py",
+      "pulled_at": "2026-12-24T08:53:21Z",
+      "note": "Economic Census years 2012, 2017, 2022 only; no owner race; not comparable to CBP totals"
+    }
+  ],
+  "updated_at": "2026-12-24T08:53:21Z"
+}

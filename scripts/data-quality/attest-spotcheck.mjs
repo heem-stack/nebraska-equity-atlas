@@ -26,7 +26,7 @@ const LET = { white: 'H', black: 'B', aian: 'C', asian: 'D', nhpi: 'E', other: '
 const cache = new Map();
 async function jget(url, withKey = true) { if (cache.has(url)) return cache.get(url); for (let a = 0; a < 4; a++) { const r = await fetch(withKey ? `${url}${url.includes('?') ? '&' : '?'}key=${KEY}` : url); if ([204, 400, 404].includes(r.status)) { cache.set(url, null); return null; } if (r.ok) { const j = await r.json(); cache.set(url, j); return j; } await new Promise((s) => setTimeout(s, 400 * (a + 1))); } cache.set(url, null); return null; }
 const SH = path.join(DATA_DIR, 'geo_shards');
-const shardFiles = (lv) => fs.readdirSync(path.join(SH, lv)).filter((f) => f !== 'index.json');
+const shardFiles = (lv) => fs.readdirSync(path.join(SH, lv)).filter((f) => f !== 'index.json' && !/^(\d{5}|\d{11}|31)\.[a-z_]+\.json$/.test(f)); // geography parts (31055.economy.json) are not geographies
 const readShard = (lv, f) => JSON.parse(fs.readFileSync(path.join(SH, lv, f), 'utf8'));
 // place name -> FIPS from one pipeline place file (rows carry geography_id 'City:Name' and place_fips)
 let placeFips = null;

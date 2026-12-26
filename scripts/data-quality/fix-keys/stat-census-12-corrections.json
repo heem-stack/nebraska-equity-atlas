@@ -1,0 +1,20 @@
+{
+ "_doc": "stat-census-12: acs5_2024.moved_in_past_year all-race state cell. The served 86.800696 is the SAME-HOUSE share (B07003_004/_001 = 1,696,609/1,954,603); the movers share is (007+010+013+016)/001 = 257,994/1,954,603 = 13.199304 (moe 0.2879, 90 percent). Both files that carry the cell.",
+ "rows": [
+  [
+   "acs5_2024.moved_in_past_year",
+   "state",
+   "31",
+   "all",
+   "2024",
+   "",
+   {
+    "value": 13.199304411177103,
+    "moe": 0.2879,
+    "moe_basis": "handbook_derived",
+    "numerator": 257994,
+    "denominator": 1954603
+   }
+  ]
+ ]
+}

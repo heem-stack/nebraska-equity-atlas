@@ -32,7 +32,7 @@ for (const level of ['county', 'zcta', 'place', 'tract']) {
   const c = (cov[level] = {});
   for (const f of fs.readdirSync(path.join(SH, level))) {
     const s = JSON.parse(fs.readFileSync(path.join(SH, level, f), 'utf8'));
-    const geo = f.replace(/\.json$/, '');
+    const geo = f.replace(/\.json$/, '').replace(/^(\d{5}|\d{11})\.[a-z_]+$/, '$1'); // a part file (county/31055.economy.json) belongs to its geography
     for (const [i, ri, , v, sp] of s.rows) {
       if (v === null || sp) continue;
       const [id, label, domain, unit] = s.ind[i];

@@ -1,0 +1,691 @@
+{
+ "domain": "education_census_acs",
+ "pulled_at": "2026-12-24T12:34:04.877Z",
+ "owner": "topic-education / census (scope A: ACS education tables; scope C: school-district geographies)",
+ "note": "Staged only; integration (registry, shards) is done by stat-datawriter. Backfill files reuse the EXISTING acs5_b14007_* and acs5_b15003_* ids for 2010-2011 (same definitions, label-asserted); all other ids are new nea_edu_acs_* / nea_edu_acs1_* / nea_edu_acs_sd_*.",
+ "source": "Census Data API https://api.census.gov/data/<year>/acs/acs5 and acs1 (group(<table>) pulls; key read in-process, never stored)",
+ "vintages_requested": "acs5: state and county every vintage 2010-2024; place and tract 2010, 2014, 2019, 2024; ZCTA 2015, 2019, 2024; school districts 2010, 2014, 2019, 2024. acs1: 2010-2019 and 2021-2025 (no 2020 standard release). Not published as of 2026-12-24: acs5 2025, acs1 2020.",
+ "file": {
+  "geo_indicators_education_census_acs5_statecounty_2010_2024_p1.json": {
+   "rows": 32174,
+   "size_mb": 17.94,
+   "indicator_ids": 23,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_statecounty_2010_2024_p2.json": {
+   "rows": 34326,
+   "size_mb": 17.9,
+   "indicator_ids": 3,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_statecounty_2010_2024_p3.json": {
+   "rows": 36245,
+   "size_mb": 19.64,
+   "indicator_ids": 18,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_statecounty_2010_2024_p4.json": {
+   "rows": 32025,
+   "size_mb": 18.43,
+   "indicator_ids": 13,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_statecounty_2010_2024_p5.json": {
+   "rows": 29110,
+   "size_mb": 16.7,
+   "indicator_ids": 3,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_statecounty_2010_2024_p6.json": {
+   "rows": 22028,
+   "size_mb": 13.18,
+   "indicator_ids": 3,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_pooled_rural_2010_2024.json": {
+   "rows": 17153,
+   "size_mb": 11.51,
+   "indicator_ids": 12,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_place_2010_2024_p1.json": {
+   "rows": 33008,
+   "size_mb": 18.95,
+   "indicator_ids": 17,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_place_2010_2024_p2.json": {
+   "rows": 29284,
+   "size_mb": 15.75,
+   "indicator_ids": 7,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_place_2010_2024_p3.json": {
+   "rows": 35857,
+   "size_mb": 19.37,
+   "indicator_ids": 9,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_place_2010_2024_p4.json": {
+   "rows": 33385,
+   "size_mb": 19.85,
+   "indicator_ids": 17,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_place_2010_2024_p5.json": {
+   "rows": 11649,
+   "size_mb": 7.03,
+   "indicator_ids": 5,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_zcta_2015_2024_p1.json": {
+   "rows": 35144,
+   "size_mb": 19.43,
+   "indicator_ids": 22,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_zcta_2015_2024_p2.json": {
+   "rows": 39226,
+   "size_mb": 19.53,
+   "indicator_ids": 10,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_zcta_2015_2024_p3.json": {
+   "rows": 34294,
+   "size_mb": 19.4,
+   "indicator_ids": 22,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_zcta_2015_2024_p4.json": {
+   "rows": 3996,
+   "size_mb": 2.26,
+   "indicator_ids": 1,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_tract_2010_2024_p1.json": {
+   "rows": 31908,
+   "size_mb": 19.25,
+   "indicator_ids": 15,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_tract_2010_2024_p2.json": {
+   "rows": 30923,
+   "size_mb": 18.13,
+   "indicator_ids": 9,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_tract_2010_2024_p3.json": {
+   "rows": 33681,
+   "size_mb": 19.45,
+   "indicator_ids": 10,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_tract_2010_2024_p4.json": {
+   "rows": 31178,
+   "size_mb": 19.11,
+   "indicator_ids": 15,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs5_tract_2010_2024_p5.json": {
+   "rows": 15888,
+   "size_mb": 9.98,
+   "indicator_ids": 6,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_backfill_statecounty_2010_2011.json": {
+   "rows": 5108,
+   "size_mb": 2.57,
+   "indicator_ids": 5,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_backfill_place_2010_2011.json": {
+   "rows": 22560,
+   "size_mb": 11.27,
+   "indicator_ids": 5,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_backfill_tract_2010_2011.json": {
+   "rows": 18913,
+   "size_mb": 10.12,
+   "indicator_ids": 5,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs1_statecounty_2010_2025.json": {
+   "rows": 2082,
+   "size_mb": 1.17,
+   "indicator_ids": 6,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "geo_indicators_education_census_acs1_place_2010_2025.json": {
+   "rows": 891,
+   "size_mb": 0.51,
+   "indicator_ids": 6,
+   "dir": "public/data",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  },
+  "census_acs5_district_2010_2024.json": {
+   "rows": 29107,
+   "size_mb": 17.66,
+   "indicator_ids": 11,
+   "dir": "public/data/education_entities",
+   "script": "scripts/data-pull/education/census/acs/build.mjs",
+   "pull": "scripts/data-pull/education/census/acs/pull.mjs",
+   "verify": "scripts/data-pull/education/census/acs/verify_acs.py"
+  }
+ },
+ "dropped": {
+  "place": [],
+  "zcta_not_in_crosswalk": 0,
+  "tract_not_in_crosswalk": 0
+ },
+ "layout_failures": {},
+ "not_pulled": [],
+ "indicator_ids": 92,
+ "unwritten_suppressed_small_area_race_cells": 98052,
+ "stage_timings": {
+  "acs5|C15002|state": {
+   "n": 15,
+   "ms": 774
+  },
+  "acs5|C15002|county": {
+   "n": 15,
+   "ms": 3411
+  },
+  "acs5|C15002|place": {
+   "n": 4,
+   "ms": 1010
+  },
+  "acs5|C15002|zcta": {
+   "n": 3,
+   "ms": 765
+  },
+  "acs5|C15002|tract": {
+   "n": 4,
+   "ms": 889
+  },
+  "acs5|C15010|state": {
+   "n": 12,
+   "ms": 490
+  },
+  "acs5|C15010|county": {
+   "n": 12,
+   "ms": 995
+  },
+  "acs5|C15010|place": {
+   "n": 3,
+   "ms": 249
+  },
+  "acs5|C15010|zcta": {
+   "n": 3,
+   "ms": 253
+  },
+  "acs5|C15010|tract": {
+   "n": 3,
+   "ms": 264
+  },
+  "acs5|B14007|state": {
+   "n": 15,
+   "ms": 470
+  },
+  "acs5|B14007|county": {
+   "n": 15,
+   "ms": 3558
+  },
+  "acs5|B14007|place": {
+   "n": 4,
+   "ms": 2356
+  },
+  "acs5|B14007|tract": {
+   "n": 4,
+   "ms": 1839
+  },
+  "acs5|B14007|zcta": {
+   "n": 3,
+   "ms": 1669
+  },
+  "acs5|B15002|state": {
+   "n": 15,
+   "ms": 87
+  },
+  "acs5|B15002|county": {
+   "n": 15,
+   "ms": 420
+  },
+  "acs5|B15002|place": {
+   "n": 4,
+   "ms": 522
+  },
+  "acs5|B15002|zcta": {
+   "n": 3,
+   "ms": 355
+  },
+  "acs5|B15002|tract": {
+   "n": 4,
+   "ms": 490
+  },
+  "acs5|B15001|state": {
+   "n": 15,
+   "ms": 122
+  },
+  "acs5|B15001|county": {
+   "n": 15,
+   "ms": 838
+  },
+  "acs5|B15001|place": {
+   "n": 4,
+   "ms": 1581
+  },
+  "acs5|B15001|zcta": {
+   "n": 3,
+   "ms": 988
+  },
+  "acs5|B15001|tract": {
+   "n": 4,
+   "ms": 1028
+  },
+  "acs5|B14002|state": {
+   "n": 15,
+   "ms": 104
+  },
+  "acs5|B14002|county": {
+   "n": 15,
+   "ms": 426
+  },
+  "acs5|B14002|place": {
+   "n": 4,
+   "ms": 683
+  },
+  "acs5|B14002|zcta": {
+   "n": 3,
+   "ms": 528
+  },
+  "acs5|B14002|tract": {
+   "n": 4,
+   "ms": 771
+  },
+  "acs5|B14003|state": {
+   "n": 15,
+   "ms": 138
+  },
+  "acs5|B14003|county": {
+   "n": 15,
+   "ms": 602
+  },
+  "acs5|B14003|place": {
+   "n": 4,
+   "ms": 878
+  },
+  "acs5|B14003|zcta": {
+   "n": 3,
+   "ms": 687
+  },
+  "acs5|B14003|tract": {
+   "n": 4,
+   "ms": 1297
+  },
+  "acs5|B14004|state": {
+   "n": 15,
+   "ms": 115
+  },
+  "acs5|B14004|county": {
+   "n": 15,
+   "ms": 269
+  },
+  "acs5|B14004|place": {
+   "n": 4,
+   "ms": 368
+  },
+  "acs5|B14004|zcta": {
+   "n": 3,
+   "ms": 299
+  },
+  "acs5|B14004|tract": {
+   "n": 4,
+   "ms": 391
+  },
+  "acs5|B14005|state": {
+   "n": 15,
+   "ms": 142
+  },
+  "acs5|B14005|county": {
+   "n": 15,
+   "ms": 298
+  },
+  "acs5|B14005|place": {
+   "n": 4,
+   "ms": 383
+  },
+  "acs5|B14005|zcta": {
+   "n": 3,
+   "ms": 287
+  },
+  "acs5|B14005|tract": {
+   "n": 4,
+   "ms": 342
+  },
+  "acs5|B14006|state": {
+   "n": 15,
+   "ms": 221
+  },
+  "acs5|B14006|county": {
+   "n": 15,
+   "ms": 375
+  },
+  "acs5|B14006|place": {
+   "n": 4,
+   "ms": 662
+  },
+  "acs5|B14006|zcta": {
+   "n": 3,
+   "ms": 657
+  },
+  "acs5|B14006|tract": {
+   "n": 4,
+   "ms": 876
+  },
+  "acs5|B17003|state": {
+   "n": 15,
+   "ms": 363
+  },
+  "acs5|B17003|county": {
+   "n": 15,
+   "ms": 610
+  },
+  "acs5|B17003|place": {
+   "n": 4,
+   "ms": 511
+  },
+  "acs5|B17003|zcta": {
+   "n": 3,
+   "ms": 331
+  },
+  "acs5|B17003|tract": {
+   "n": 4,
+   "ms": 395
+  },
+  "acs5|B20004|state": {
+   "n": 15,
+   "ms": 234
+  },
+  "acs5|B20004|county": {
+   "n": 15,
+   "ms": 769
+  },
+  "acs5|B20004|place": {
+   "n": 4,
+   "ms": 501
+  },
+  "acs5|B20004|zcta": {
+   "n": 3,
+   "ms": 175
+  },
+  "acs5|B20004|tract": {
+   "n": 4,
+   "ms": 422
+  },
+  "acs5|B23006|state": {
+   "n": 15,
+   "ms": 247
+  },
+  "acs5|B23006|county": {
+   "n": 15,
+   "ms": 560
+  },
+  "acs5|B23006|place": {
+   "n": 4,
+   "ms": 818
+  },
+  "acs5|B23006|zcta": {
+   "n": 3,
+   "ms": 1049
+  },
+  "acs5|B23006|tract": {
+   "n": 4,
+   "ms": 964
+  },
+  "acs5|B28006|state": {
+   "n": 8,
+   "ms": 115
+  },
+  "acs5|B28006|county": {
+   "n": 8,
+   "ms": 204
+  },
+  "acs5|B28006|place": {
+   "n": 2,
+   "ms": 275
+  },
+  "acs5|B28006|zcta": {
+   "n": 2,
+   "ms": 166
+  },
+  "acs5|B28006|tract": {
+   "n": 2,
+   "ms": 221
+  },
+  "acs5|B06009|state": {
+   "n": 15,
+   "ms": 277
+  },
+  "acs5|B06009|county": {
+   "n": 15,
+   "ms": 308
+  },
+  "acs5|B06009|place": {
+   "n": 4,
+   "ms": 256
+  },
+  "acs5|B06009|zcta": {
+   "n": 3,
+   "ms": 202
+  },
+  "acs5|B06009|tract": {
+   "n": 4,
+   "ms": 441
+  },
+  "acs5|B09001|state": {
+   "n": 15,
+   "ms": 197
+  },
+  "acs5|B09001|county": {
+   "n": 15,
+   "ms": 236
+  },
+  "acs5|B09001|place": {
+   "n": 4,
+   "ms": 270
+  },
+  "acs5|B09001|zcta": {
+   "n": 3,
+   "ms": 145
+  },
+  "acs5|B09001|tract": {
+   "n": 4,
+   "ms": 211
+  },
+  "_stage_acs5": {
+   "wall_s": 48.7,
+   "cpu_s": 42.5,
+   "rss_mb": 296
+  },
+  "acs5|B14007_BACKFILL|state": {
+   "n": 2,
+   "ms": 28
+  },
+  "acs5|B14007_BACKFILL|county": {
+   "n": 2,
+   "ms": 227
+  },
+  "acs5|B14007_BACKFILL|place": {
+   "n": 2,
+   "ms": 1143
+  },
+  "acs5|B14007_BACKFILL|tract": {
+   "n": 2,
+   "ms": 1224
+  },
+  "acs5|B15002_BACKFILL|state": {
+   "n": 2,
+   "ms": 11
+  },
+  "acs5|B15002_BACKFILL|county": {
+   "n": 2,
+   "ms": 54
+  },
+  "acs5|B15002_BACKFILL|place": {
+   "n": 2,
+   "ms": 497
+  },
+  "acs5|B15002_BACKFILL|tract": {
+   "n": 2,
+   "ms": 280
+  },
+  "_stage_backfill": {
+   "wall_s": 52.2,
+   "cpu_s": 46,
+   "rss_mb": 297
+  },
+  "acs1|B15002_1YR|state": {
+   "n": 15,
+   "ms": 685
+  },
+  "acs1|B15002_1YR|county": {
+   "n": 15,
+   "ms": 556
+  },
+  "acs1|B15002_1YR|place": {
+   "n": 15,
+   "ms": 448
+  },
+  "_stage_acs1": {
+   "wall_s": 53.9,
+   "cpu_s": 46.6,
+   "rss_mb": 298
+  },
+  "acs5|C15002|sd_unified": {
+   "n": 4,
+   "ms": 1326
+  },
+  "acs5|B01001|sd_unified": {
+   "n": 4,
+   "ms": 1785
+  },
+  "acs5|B17001|sd_unified": {
+   "n": 4,
+   "ms": 2557
+  },
+  "acs5|B14007|sd_unified": {
+   "n": 3,
+   "ms": 910
+  },
+  "acs5|B14002|sd_unified": {
+   "n": 4,
+   "ms": 378
+  },
+  "acs5|B09001|sd_unified": {
+   "n": 4,
+   "ms": 109
+  },
+  "acs5|B14006|sd_unified": {
+   "n": 4,
+   "ms": 168
+  },
+  "acs5|B28005|sd_unified": {
+   "n": 2,
+   "ms": 104
+  },
+  "_stage_sd": {
+   "wall_s": 61.4,
+   "cpu_s": 53.6,
+   "rss_mb": 306
+  },
+  "_stage_finalize": {
+   "wall_s": 68.6,
+   "cpu_s": 57.9,
+   "rss_mb": 762
+  }
+ },
+ "cache": {
+  "hits": 2611,
+  "fallbackHits": 0,
+  "requests": 0,
+  "bytes": 0
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "econdev_nonemp_establishments_by_sector": {
+  "label": "Nonemployer businesses by industry sector",
+  "indicator": "Nonemployer businesses by industry sector",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Nonemployer Statistics establishments by NAICS 2-digit sector (the measure field names the sector; NAICS edition of the data year). A county x sector cell the Census does not publish has no row in the source and is recorded as not published.",
+  "source": "U.S. Census Bureau, Nonemployer Statistics (NES)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in this series.",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_by_industry",
+  "kind": "count",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2010-2024",
+  "first_year": 2010,
+  "last_year": 2024,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 21762,
+  "suppressed_rows": 2002,
+  "reliability_note": "Census noise infusion; a county x sector cell Census does not publish has no row in the source (recorded as not published, never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 19760,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "econdev_nonemp_receipts_by_sector": {
+  "label": "Nonemployer receipts by industry sector",
+  "indicator": "Nonemployer receipts by industry sector",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Nonemployer Statistics receipts by NAICS 2-digit sector, NOMINAL dollars of the data year (published in $1,000, converted to dollars).",
+  "source": "U.S. Census Bureau, Nonemployer Statistics (NES)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in this series.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_by_industry",
+  "kind": "amount",
+  "sub_topic": "Business by industry",
+  "pooled": false,
+  "vintage": "2010-2024",
+  "first_year": 2010,
+  "last_year": 2024,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 21762,
+  "suppressed_rows": 2002,
+  "reliability_note": "Census noise infusion; a county x sector cell Census does not publish has no row in the source (recorded as not published, never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 19760,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "nonemployer_establishments": {
+  "label": "Nonemployer businesses",
+  "indicator": "Nonemployer businesses",
+  "unit": "count",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Nonemployer Statistics: businesses with no paid employees and annual receipts of $1,000 or more (mostly sole proprietorships), all industries. Noise-infused by the Census Bureau.",
+  "source": "U.S. Census Bureau, Nonemployer Statistics (NES)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in this series (owner race is in abs_nonemployer_firms).",
+  "comparableAcrossRaces": false,
+  "dollars": "n/a",
+  "subtopic": "business_counts",
+  "extends_existing_id": "nonemployer_establishments",
+  "kind": "count",
+  "sub_topic": "Business counts and payroll",
+  "pooled": false,
+  "vintage": "2010-2014",
+  "first_year": 2010,
+  "last_year": 2014,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 470,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion; a county x sector cell Census does not publish has no row in the source (recorded as not published, never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 470,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ },
+ "nonemployer_receipts": {
+  "label": "Nonemployer receipts",
+  "indicator": "Nonemployer receipts",
+  "unit": "usd",
+  "decimals": 0,
+  "direction": "neutral",
+  "definition": "Nonemployer Statistics receipts in NOMINAL dollars of the data year (published in $1,000, converted to dollars; not adjusted for inflation).",
+  "source": "U.S. Census Bureau, Nonemployer Statistics (NES)",
+  "domain": "economics",
+  "race_basis": "none",
+  "race_basis_note": "No race detail in this series.",
+  "comparableAcrossRaces": false,
+  "dollars": "nominal",
+  "subtopic": "business_counts",
+  "extends_existing_id": "nonemployer_receipts",
+  "kind": "amount",
+  "sub_topic": "Business counts and payroll",
+  "pooled": false,
+  "vintage": "2010-2014",
+  "first_year": 2010,
+  "last_year": 2014,
+  "years_missing_within_range": [],
+  "geographies": [
+   "county",
+   "state"
+  ],
+  "race_groups": [
+   "all"
+  ],
+  "rows": 470,
+  "suppressed_rows": 0,
+  "reliability_note": "Census noise infusion; a county x sector cell Census does not publish has no row in the source (recorded as not published, never zero).",
+  "topic_session": "topic-econ-dev",
+  "precision_coverage": {
+   "value_rows": 470,
+   "with_moe": 0,
+   "with_counts": 0,
+   "moe_level": null
+  },
+  "precision_basis": "exact_count",
+  "precision_note": "Complete count or amount from administrative records or a full census: it has no sampling error, so the source publishes no margin of error. It is not a survey estimate."
+ }
+}

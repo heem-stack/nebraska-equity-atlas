@@ -1,0 +1,36 @@
+{
+  "domain": "econ_dev_abs_characteristics",
+  "owner": "topic-econ-dev",
+  "entries": [
+    {
+      "output_file": "geo_indicators_econdev_abs_characteristics_state_2017_2024.json",
+      "source": "U.S. Census Bureau, Annual Business Survey (ABS), Characteristics of Businesses; U.S. Census Bureau, Annual Business Survey (ABS), Characteristics of Business Owners",
+      "tables": "ABSCB, ABSCBO (state, all owners)",
+      "vintages": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "geo_levels": [
+        "state"
+      ],
+      "indicators": [
+        "econdev_abs_firm_share_by_characteristic",
+        "econdev_abs_firms_by_characteristic",
+        "econdev_abs_owner_share_by_characteristic",
+        "econdev_abs_owners_by_characteristic"
+      ],
+      "rows": 2592,
+      "suppressed_rows": 178,
+      "script": "scripts/data-pull/econ_dev/abs_char.py",
+      "pulled_at": "2026-12-24T08:54:06Z",
+      "note": "All-race total only (the Census publishes no owner-race split for Nebraska); separate file for state shard budget"
+    }
+  ],
+  "updated_at": "2026-12-24T08:54:06Z"
+}

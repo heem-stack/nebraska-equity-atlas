@@ -1,0 +1,56 @@
+{
+ "2010": {
+  "staged_cells_compared": 6362,
+  "agree": 6362,
+  "disagree": 0,
+  "raw_not_found": 0,
+  "raw_cells_expected": 1988,
+  "raw_cells_not_staged": 24,
+  "examples": []
+ },
+ "2011": {
+  "staged_cells_compared": 6368,
+  "agree": 6368,
+  "disagree": 0,
+  "raw_not_found": 0,
+  "raw_cells_expected": 1990,
+  "raw_cells_not_staged": 24,
+  "examples": []
+ },
+ "2012": {
+  "staged_cells_compared": 6377,
+  "agree": 6377,
+  "disagree": 0,
+  "raw_not_found": 0,
+  "raw_cells_expected": 1993,
+  "raw_cells_not_staged": 24,
+  "examples": []
+ },
+ "2013": {
+  "staged_cells_compared": 6407,
+  "agree": 6407,
+  "disagree": 0,
+  "raw_not_found": 0,
+  "raw_cells_expected": 2003,
+  "raw_cells_not_staged": 24,
+  "examples": []
+ },
+ "2016": {
+  "staged_cells_compared": 6428,
+  "agree": 6428,
+  "disagree": 0,
+  "raw_not_found": 0,
+  "raw_cells_expected": 2010,
+  "raw_cells_not_staged": 24,
+  "examples": []
+ },
+ "2024": {
+  "staged_cells_compared": 6361,
+  "agree": 6361,
+  "disagree": 0,
+  "raw_not_found": 0,
+  "raw_cells_expected": 1988,
+  "raw_cells_not_staged": 24,
+  "examples": []
+ }
+}

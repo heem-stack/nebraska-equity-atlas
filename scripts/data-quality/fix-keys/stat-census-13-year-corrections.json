@@ -1,0 +1,2565 @@
+{
+ "_doc": "stat-census-13: re-key the year of geo_indicators_economics_r1_allrace.json race codes 08 (Asian American) and 09 (Pacific Islander) from the string 2019-2023 (read as 2019) to 2023 and set period 2019-2023. Only cells whose value equals the Census table of the labelled group (iteration D / E) at vintage 2023 and where no row exists at the new key in the same file. Key = [indicator, level, geoId, race, original year string, measure].",
+ "report": {
+  "total": 223,
+  "pass": 211,
+  "failValue": 7,
+  "notTestable": 5,
+  "collisionSameFile": 0,
+  "displayedBefore2019": 16,
+  "displayedAfter2023": 0,
+  "shown": 0,
+  "byId": {
+   "poverty_rate": {
+    "pass": 80,
+    "total": 80
+   },
+   "homeownership_rate": {
+    "pass": 65,
+    "total": 65
+   },
+   "unemployment_rate": {
+    "pass": 62,
+    "total": 74
+   },
+   "median_household_income": {
+    "pass": 4,
+    "total": 4
+   }
+  }
+ },
+ "rows": [
+  [
+   "poverty_rate",
+   "county",
+   "31003",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31007",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31011",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31017",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31021",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31025",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31027",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31029",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31031",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31033",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31035",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31037",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31039",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31041",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31045",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31049",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31051",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31059",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31061",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31065",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31069",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31075",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31081",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31083",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31087",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31089",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31095",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31097",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31099",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31101",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31105",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31107",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31119",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31121",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31123",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31125",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31127",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31131",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31135",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31137",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31139",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31143",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31147",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31155",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31157",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31159",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31161",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31163",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31165",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31167",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31173",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31175",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31177",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31179",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31181",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31183",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31185",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31003",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31011",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31019",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31021",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31025",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31033",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31041",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31047",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31053",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31073",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31079",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31081",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31101",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31107",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31111",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31129",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31137",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31141",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31151",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31155",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31157",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31159",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "poverty_rate",
+   "county",
+   "31181",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31001",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31003",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31013",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31021",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31025",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31027",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31029",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31033",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31037",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31039",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31041",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31045",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31047",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31049",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31051",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31053",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31059",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31061",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31065",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31067",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31069",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31083",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31087",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31089",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31097",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31099",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31101",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31105",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31107",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31111",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31121",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31123",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31125",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31127",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31135",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31137",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31139",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31141",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31151",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31155",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31157",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31159",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31161",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31163",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31165",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31173",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31175",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31177",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31183",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31185",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31019",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31021",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31025",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31033",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31047",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31053",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31055",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31073",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31079",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31081",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31101",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31107",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31109",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31153",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "homeownership_rate",
+   "county",
+   "31181",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31001",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31011",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31013",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31017",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31021",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31025",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31027",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31029",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31031",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31033",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31037",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31039",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31047",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31049",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31051",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31053",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31059",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31061",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31067",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31081",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31087",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31089",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31097",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31101",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31107",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31111",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31121",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31123",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31125",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31127",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31131",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31135",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31139",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31141",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31147",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31151",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31155",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31159",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31161",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31165",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31173",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31175",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31177",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31179",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31181",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31183",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31185",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31003",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31011",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31021",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31025",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31033",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31047",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31079",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31107",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31111",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31129",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31141",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31153",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31157",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31159",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "unemployment_rate",
+   "county",
+   "31181",
+   "nhpi",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "median_household_income",
+   "county",
+   "31089",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "median_household_income",
+   "county",
+   "31111",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "median_household_income",
+   "county",
+   "31151",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ],
+  [
+   "median_household_income",
+   "county",
+   "31155",
+   "asian",
+   "2019-2023",
+   "",
+   {
+    "year": 2023,
+    "period": "2019-2023"
+   }
+  ]
+ ]
+}

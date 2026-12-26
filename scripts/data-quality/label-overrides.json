@@ -103,7 +103,7 @@
   "demographics.pep_population_total": "Population (2020–2025)",
   "demographics.sahie_uninsured_by_race": "Uninsured rate (SAHIE)",
   "economics.abs_employer_firms_share_race": "Share of employer firms by owner race",
-  "economics.acs_ne_housing_pre1940_share_2023": "Housing built before 1940",
+  "economics.acs_ne_housing_pre1940_share_2023": "Housing built in 1949 or earlier",
   "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023": "Owners with a mortgage spending 30% or more of income on housing",
   "economics.eeo1_share_all_employees": "Share of employees (EEO-1, all employees)",
   "economics.eeo1_share_executives": "Share of executives (EEO-1)",

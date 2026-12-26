@@ -1,0 +1,24 @@
+{
+ "_doc": "QWI county x race cells whose served value is 0 while api.census.gov (QWI) returns no estimate: a suppression marker read as a measured zero (stat-apidata 2026-12-23, suppression_sentinel_leakage, qwi_employment_count_2024). Format: level:geoId|year|race.",
+ "qwi_employment_count_2024": [
+  "county:31005|2024|asian",
+  "county:31009|2024|hispanic",
+  "county:31051|2024|nhpi",
+  "county:31069|2024|asian",
+  "county:31069|2024|nhpi",
+  "county:31085|2024|asian",
+  "county:31091|2024|asian",
+  "county:31103|2024|aian",
+  "county:31103|2024|black",
+  "county:31107|2024|nhpi",
+  "county:31113|2024|aian",
+  "county:31115|2024|multiracial",
+  "county:31133|2024|asian",
+  "county:31139|2024|nhpi",
+  "county:31149|2024|black",
+  "county:31149|2024|multiracial",
+  "county:31161|2024|nhpi",
+  "county:31171|2024|aian",
+  "county:31183|2024|nhpi"
+ ]
+}
