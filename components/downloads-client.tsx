@@ -1962,7 +1962,7 @@ export default function DownloadsClient() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={Database} size="1.25rem" /></span>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
               <strong>iter.duckdb</strong> — Full analytical database snapshot
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>
                 DuckDB format · All indicators · All geographies · All race groups · ~21&nbsp;GB — needs a DuckDB client (not a spreadsheet app); the same file this site&apos;s own in-browser queries use.
@@ -1984,7 +1984,7 @@ export default function DownloadsClient() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={BarChart3} size="1.25rem" /></span>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
               <strong>canonical_extended_allrace.json</strong> — All-race statewide canonical indicators
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Multi-race statewide values (Black, White, Hispanic, Asian, AIAN) · Best for disparity analysis</div>
             </div>
@@ -1992,7 +1992,7 @@ export default function DownloadsClient() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapIcon} size="1.25rem" /></span>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
               <strong>geo_indicators_zcta_comprehensive.json</strong> — ZCTA ZIP-level equity indicators
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Nebraska ZCTAs · Black population concentration percentile + key indicators</div>
             </div>
@@ -2000,7 +2000,7 @@ export default function DownloadsClient() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={Scale} size="1.25rem" /></span>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
               <strong>legislation_bills_v2.json</strong> — Nebraska equity-related legislation bills
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · State + federal bills · Bill status, sponsors, and equity tags</div>
             </div>
@@ -2008,7 +2008,7 @@ export default function DownloadsClient() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={Target} size="1.25rem" /></span>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
               <strong>hp2030_benchmarks.json</strong> — Healthy People 2030 targets, White-parity values and U.S. comparison values
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Each entry says whether it is an HP2030 objective, a parity value or a U.S. comparison (benchmark_type)</div>
             </div>
@@ -2016,7 +2016,7 @@ export default function DownloadsClient() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapPin} size="1.25rem" /></span>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
               <strong>zcta_black_population_concentration.json</strong> — Black population concentration percentile by ZIP code (0 = none estimated, null = no estimate; not a disparity measure)
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Black share of residents and its percentile among Nebraska ZCTAs · ACS 5-year</div>
             </div>
@@ -2024,7 +2024,7 @@ export default function DownloadsClient() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3)', background: 'var(--g-bg-light)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--g-border)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.25rem', color: 'var(--g-ink-light)' }}><Icon icon={MapPin} size="1.25rem" /></span>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
               <strong>zcta_black_white_gap.json</strong> — Black vs White gap by ZIP code
               <div style={{ fontSize: '0.78rem', color: 'var(--g-ink-light)' }}>JSON format · Direction-aware rate ratios from published estimates with margins of error; ZIP codes without enough reliable data are marked not_enough_data with a reason</div>
             </div>

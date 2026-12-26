@@ -60,7 +60,7 @@ describe('the race x year evidence reaches every output', () => {
 
   test('the page renders the all-races table under every Section C indicator', () => {
     expect(src).toMatch(/evidence=\{raceYear\}/);
-    expect(src).toMatch(/<RaceYearDetails ind=\{findIndicatorFor\(evidence, gap\)\} loadFailure=\{evidence\.loadFailure\} \/>/);
+    expect(src).toMatch(/<RaceYearDetails ind=\{findIndicatorFor\(evidence, gap\)\} loadFailure=\{evidence\.loadFailure\}( compositeTicked=\{compositeSelected\(builtRaces\)\})? \/>/);
   });
 });
 

@@ -123,6 +123,7 @@ export default function IndicatorPicker({ id, items, grouped, groupLabel, select
         onClick={() => setOpen(true)}
         onBlur={close}
         onKeyDown={onKeyDown}
+        className="cmp-control"
         style={{ width: '100%', boxSizing: 'border-box', fontSize: 16, padding: '8px 10px', minHeight: 40, border: '1px solid #c9d2dc', borderRadius: 4 }}
       />
       <div role="status" aria-live="polite" style={hidden}>{open ? (count === 0 ? 'No indicators match' : `${count} indicator${count === 1 ? '' : 's'}`) : ''}</div>
@@ -154,7 +155,7 @@ export default function IndicatorPicker({ id, items, grouped, groupLabel, select
       {selected && (
         <div id={selId} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 6, fontSize: 14, lineHeight: 1.4, color: '#1b1b1b' }}>
           <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}><span style={{ color: '#565c65' }}>Selected: </span><strong>{selectedItemLabel}</strong></span>
-          <button type="button" aria-label="Clear selected indicator" onClick={() => { onSelect(''); inputRef.current?.focus(); /* the button is about to unmount: keep the keyboard user in the box */ }} style={{ flexShrink: 0, fontSize: 12, padding: '4px 8px', minHeight: 28, border: '1px solid #c9d2dc', borderRadius: 4, background: '#fff', cursor: 'pointer' }}>Clear</button>
+          <button type="button" className="cmp-clear" aria-label="Clear selected indicator" onClick={() => { onSelect(''); inputRef.current?.focus(); /* the button is about to unmount: keep the keyboard user in the box */ }} style={{ flexShrink: 0, fontSize: 12, padding: '4px 8px', minHeight: 28, border: '1px solid #c9d2dc', borderRadius: 4, background: '#fff', cursor: 'pointer' }}>Clear</button>
         </div>
       )}
     </div>

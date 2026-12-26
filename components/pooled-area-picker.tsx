@@ -15,6 +15,7 @@ export default function PooledAreaPicker({ current }: { current: string | null }
         {items.map((a) => (
           <li key={a.key} style={{ margin: 0 }}>
             <a
+              className="pooled-area-link"
               href={pooledAreaHref(a.key)}
               aria-current={a.key === current ? 'page' : undefined}
               style={{ display: 'inline-block', padding: '0.375rem 0', minHeight: '1.75rem', color: '#005EA2', fontWeight: a.key === current ? 700 : 400, textDecoration: 'underline' }}

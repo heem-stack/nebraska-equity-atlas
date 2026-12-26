@@ -1559,3 +1559,35 @@ footer a { color: rgba(255,255,255,0.8); }
   /* the disclaimer links sit in a sentence: keep them inline with the padding trick instead */
   .legislation-disclaimer a { display: inline; min-height: 0; padding-block: 16px; margin-block: -16px; }
 }
+
+/* fix-layout D3 + D8 (live re-test of Phase 1, 375 px): phone breakpoint only, desktop untouched.
+   D3 /analyze/compare: the Domain, Indicator, Geography A / B and Year controls carry an inline minHeight of 40 px and the indicator Clear button an inline 28 px;
+   an inline declaration beats the plain `main select { min-height: 44px }` rule above, so these two classes (set in app/analyze/compare/) use !important.
+   D8 /results: the pooled-area links (components/pooled-area-picker.tsx) carry inline padding and minHeight 1.75rem (38 px tall); they become 44 px rows. */
+@media (max-width: 768px) {
+  .cmp-control { min-height: 44px !important; }
+  .cmp-clear { min-height: 44px !important; min-width: 44px !important; }
+  .pooled-area-link { display: inline-flex !important; align-items: center; min-height: 44px !important; }
+}
+
+/* fix-layout D7 (live re-test of Phase 1): a wide table inside a narrow box scrolls sideways (components/scrollable-table.tsx). The wrapper never widens the page
+   (max-width 100%); a shadow on the side that has more columns and a hint line above (rendered only while the table overflows) tell the reader to scroll. */
+.scroll-region-wrap { position: relative; max-width: 100%; min-width: 0; }
+.scroll-region { overflow-x: auto; max-width: 100%; }
+.scroll-region:focus-visible { outline: 2px solid #005EA2; outline-offset: 2px; }
+.scroll-region-wrap::before, .scroll-region-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 28px; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 1; }
+.scroll-region-wrap::before { left: 0; background: linear-gradient(to right, rgba(27, 27, 27, 0.3), rgba(27, 27, 27, 0)); }
+.scroll-region-wrap::after { right: 0; background: linear-gradient(to left, rgba(27, 27, 27, 0.3), rgba(27, 27, 27, 0)); }
+.scroll-region-wrap[data-more-left="true"]::before { opacity: 1; }
+.scroll-region-wrap[data-more-right="true"]::after { opacity: 1; }
+.scroll-region__hint { margin: 4px 0 2px; font-size: 12px; line-height: 1.4; color: #565C65; }
+@media print { .scroll-region__hint { display: none; } .scroll-region-wrap::before, .scroll-region-wrap::after { display: none; } }
+
+/* fix-layout D3 follow-up (/analyze/compare at 375 px): phone breakpoint only, desktop untouched. The Export CSV button was 93 x 23, the two "Which ... are these?"
+   summaries 343 x 19 and the three "Downloads page" links (inside 12 px sentences) 92 x 14. Same patterns as .az-more-summary and the running-text links above:
+   the summary becomes its own 44 px row; a link in a sentence grows its tap area with padding cancelled by an equal negative margin, so the text does not move. */
+@media (max-width: 768px) {
+  .cmp-export { min-height: 44px; min-width: 44px; }
+  .cmp-more-summary { display: flex; align-items: center; min-height: 44px; }
+  .cmp-tap-link { padding-block: 16px; margin-block: -16px; padding-inline: 6px; margin-inline: -6px; }
+}

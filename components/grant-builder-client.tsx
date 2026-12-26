@@ -46,12 +46,14 @@ import {
   CAUTION_SENTENCE,
   buildRaceYearMatrix,
   coverageCounts,
+  COMPOSITE_RACE_KEY,
   coverageRecords,
   formatCellValue,
   raceTable,
   trendOf,
   type IndicatorRaceYear,
 } from '@/lib/grant-builder-race-year';
+import ScrollableTable from '@/components/scrollable-table';
 import { COMPOSITE_NO_RATIO_SENTENCE, compositeFigureParagraph, findIndicatorFor, keyFigureRaceYearParagraph, raceYearDocLines, type RaceYearEvidence } from '@/lib/grant-builder-race-year-doc';
 
 // ============= Exported types (used by page.tsx server component) =============
@@ -2628,7 +2630,7 @@ export default function GrantBuilderClient({
         unusedRaceSelections(builtRaces).length > 0
           ? `A ratio compares two groups, so ${unusedRaceSelections(builtRaces).join(', ')} ${unusedRaceSelections(builtRaces).length === 1 ? 'is' : 'are'} not in the ratios above; every race group with data, including the ticked ones, is in Section C2.`
           : '',
-        compositeSelected(builtRaces) ? `Composite group: ${COMPOSITE_NO_RATIO_SENTENCE} Its own published values are in Section C2.` : '',
+        compositeSelected(builtRaces) ? `Composite group: ${COMPOSITE_NO_RATIO_SENTENCE} ${compositeDocSentence(compositeRowAvailability(topGaps, raceYear))}` : '',
         narrativeGaps.length > topGaps.length
           ? `Section C lists the ${topGaps.length} highest-ranked of ${narrativeGaps.length} ranked indicators; every ranked indicator, every race group and every year is in the Excel download.`
           : '',
@@ -3837,7 +3839,7 @@ export default function GrantBuilderClient({
         >
           Federal Grant Program Reference
         </h3>
-        <div style={{ overflowX: 'auto' }}>
+        <ScrollableTable label="Federal grant program reference: program, agency, key data sections and data source">
           <table
             className="gb-ref-table"
             style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}
@@ -3909,7 +3911,7 @@ export default function GrantBuilderClient({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollableTable>
         <div style={{ marginTop: '10px', display: 'flex', flexWrap: 'wrap', gap: '6px 14px', fontSize: '11px', color: '#71767A' }}>
           <span>Acronyms used above:</span>
           {(['cdbg', 'lmi', 'qct', 'sdoh', 'wioa', 'voca'] as const).map((key) => (
@@ -4306,7 +4308,7 @@ function SectionBContent({
  * Every race group and every year the geography has for one Section C indicator (lib/grant-builder-race-year.ts): a table of the newest
  * period with every group (value or the reason there is none, ratio to the Nebraska State Average) and a table of every period.
  */
-function RaceYearDetails({ ind, loadFailure }: { ind: IndicatorRaceYear | null; loadFailure?: string }) {
+function RaceYearDetails({ ind, loadFailure, compositeTicked = false }: { ind: IndicatorRaceYear | null; loadFailure?: string; compositeTicked?: boolean }) {
   const note: React.CSSProperties = { fontSize: '11px', color: '#565C65', margin: '4px 0', lineHeight: 1.5 };
   if (!ind && loadFailure) {
     return (
@@ -4327,7 +4329,15 @@ function RaceYearDetails({ ind, loadFailure }: { ind: IndicatorRaceYear | null; 
   const cellStyle: React.CSSProperties = { padding: '3px 8px', borderBottom: '1px solid #DFE1E2', textAlign: 'left', fontSize: '11px', color: '#3D4551', verticalAlign: 'top' };
   const verdictWord = (v: string, label: string) => (v === 'worse' ? `${label} fares worse` : v === 'better' ? `${label} fares better` : v === 'about_equal' ? 'about the same' : v === 'unclassified' ? 'no better/worse judgment' : '');
   const groups = [...(ind.reference ? [{ race: 'ne_state_avg', label: 'Nebraska State Average' }] : []), ...ind.races.filter((r) => !(r.race === 'all' && ind.scope === 'statewide'))];
+  // the composite group of color was ticked but this indicator's source publishes no composite series: its table has no composite row, and it says so
+  const compositeMissing = compositeTicked && !ind.races.some((r) => r.race === COMPOSITE_RACE_KEY);
   return (
+    <>
+    {compositeMissing && (
+      <p data-testid="gb-composite-not-published" style={{ ...note, margin: '4px 0 2px 3px' }}>
+        Composite group of color: not published for this indicator (its source has no composite series), so the table below has no composite row.
+      </p>
+    )}
     <details data-testid="gb-race-year" style={{ margin: '2px 0 4px 3px', fontSize: '11px' }}>
       <summary style={{ cursor: 'pointer', color: '#005EA2', fontWeight: 600, padding: '4px 0' }}>
         All race groups and all years ({ind.races.length} groups, {ind.periods.length} {ind.periods.length === 1 ? 'period' : 'periods'})
@@ -4335,7 +4345,7 @@ function RaceYearDetails({ ind, loadFailure }: { ind: IndicatorRaceYear | null; 
       <p style={note}>
         {table.vintage}, every race group with data. {ind.comparable ? `Ratios are against the ${table.referenceLabel}${table.referenceValue != null ? ` (${formatCellValue(ind.meta, ind.unit, table.referenceValue)})` : ' (not published for this period)'}.` : `No ratio is computed: this measure is ${ind.noRatioReason}.`}
       </p>
-      <div style={{ overflowX: 'auto' }}>
+      <ScrollableTable label={`${ind.label}: every race group, ${table.vintage}`}>
         <table style={{ borderCollapse: 'collapse', minWidth: 320 }}>
           <thead>
             <tr>{['Race group', 'Value', 'Ratio', 'Reading'].map((h) => <th key={h} scope="col" style={{ ...cellStyle, fontWeight: 700 }}>{h}</th>)}</tr>
@@ -4353,10 +4363,10 @@ function RaceYearDetails({ ind, loadFailure }: { ind: IndicatorRaceYear | null; 
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollableTable>
       {table.rows.some((r) => r.caution) && <p data-testid="gb-caution-note" style={note}>{CAUTION_MARK} {CAUTION_SENTENCE}</p>}
       <p style={note}>Every year, by race group (values from different vintages are listed, not combined; a dash means no published value, and its reason is in the cell tooltip and in the downloads):</p>
-      <div style={{ overflowX: 'auto' }}>
+      <ScrollableTable label={`${ind.label}: every year, by race group`}>
         <table style={{ borderCollapse: 'collapse' }}>
           <thead>
             <tr>
@@ -4377,10 +4387,40 @@ function RaceYearDetails({ ind, loadFailure }: { ind: IndicatorRaceYear | null; 
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollableTable>
       {groups.some((g) => trendOf(ind, g.race).some((p) => p.caution)) && <p data-testid="gb-caution-note-trend" style={note}>{CAUTION_MARK} {CAUTION_SENTENCE}</p>}
     </details>
+    </>
   );
+}
+
+/** the Word-file sentence that says where the composite's own value is: only what Section C2 really holds (same facts as the page note) */
+export function compositeDocSentence(a: { known: boolean; withRow: readonly unknown[]; withoutRow: readonly unknown[] }): string {
+  if (!a.known) return 'Its own published values, where the source publishes them, are in Section C2.';
+  if (a.withRow.length === 0) return 'The source publishes no composite value for the indicators listed in Section C, so Section C2 has no composite row.';
+  if (a.withoutRow.length === 0) return 'Its own published values are in Section C2.';
+  return `Its own published values are in Section C2 for ${a.withRow.length} of the ${a.withRow.length + a.withoutRow.length} indicators listed; the source publishes none for the others.`;
+}
+
+/**
+ * Which of the Section C indicators have a composite group of color (people of color) row in their "All race groups and all years" table. A table has
+ * the row only when the indicator's source publishes a composite series at this geography (Health and Civic Engagement indicators publish none), so the
+ * note about the composite may only promise the row where it exists. known is false while the evidence is loading or failed: nothing may be claimed then.
+ */
+export function compositeRowAvailability(
+  gaps: readonly EquityGapItem[],
+  evidence: RaceYearEvidence | null | undefined,
+): { known: boolean; withRow: EquityGapItem[]; withoutRow: EquityGapItem[] } {
+  if (!evidence || evidence.loadFailure) return { known: false, withRow: [], withoutRow: [] };
+  const withRow: EquityGapItem[] = [];
+  const withoutRow: EquityGapItem[] = [];
+  for (const g of gaps) {
+    const ind = findIndicatorFor(evidence, g);
+    if (!ind) continue; // a legacy figure has no race-by-race table at all: it says so itself
+    (ind.races.some((r) => r.race === COMPOSITE_RACE_KEY) ? withRow : withoutRow).push(g);
+  }
+  // every figure a legacy one (no race-by-race table): nothing is known about a composite row
+  return { known: withRow.length + withoutRow.length > 0, withRow, withoutRow };
 }
 
 export function SectionCContent({
@@ -4438,6 +4478,7 @@ export function SectionCContent({
   }
   const { target, reference } = roleLabels(builtRaces);
   const basisNotes = raceBasisFootnotes(gaps, registry);
+  const compositeAvailability = compositeRowAvailability(gaps, evidence);
   return (
     <div>
       <p style={{ fontSize: '11px', color: '#565C65', margin: '0 0 8px', lineHeight: 1.5 }}>
@@ -4446,12 +4487,25 @@ export function SectionCContent({
       </p>
       {unusedRaceSelections(builtRaces).length > 0 && (
         <p data-testid="gb-unused-selection" style={{ fontSize: '11px', color: '#7A5500', margin: '0 0 8px', lineHeight: 1.5 }}>
-          A ratio compares two groups, so {unusedRaceSelections(builtRaces).join(', ')} {unusedRaceSelections(builtRaces).length === 1 ? 'is' : 'are'} not in the ratios below. {unusedRaceSelections(builtRaces).length === 1 ? 'It appears' : 'They appear'} with every other race group in the &ldquo;All race groups and all years&rdquo; table under each indicator.
+          A ratio compares two groups, so {unusedRaceSelections(builtRaces).join(', ')} {unusedRaceSelections(builtRaces).length === 1 ? 'is' : 'are'} not in the ratios below.
+          {/* the composite is not promised here: it has a table row only where its source publishes it, and the composite note below says where */}
+          {unusedRaceSelections(builtRaces).some((l) => !compositeSelected([l])) && (
+            <>
+              {' '}
+              {unusedRaceSelections(builtRaces).length === 1 ? 'It appears' : 'They appear'} with every other race group in the &ldquo;All race groups and all years&rdquo; table under each indicator.
+            </>
+          )}
         </p>
       )}
       {compositeSelected(builtRaces) && (
         <p data-testid="gb-composite-note" style={{ fontSize: '11px', color: '#7A5500', margin: '0 0 8px', lineHeight: 1.5 }}>
-          Composite group of color: {COMPOSITE_NO_RATIO_SENTENCE} Its own published value, named as the source defines it, is in the &ldquo;All race groups and all years&rdquo; table under each indicator.
+          Composite group of color: {COMPOSITE_NO_RATIO_SENTENCE} {compositeAvailability.known
+            ? compositeAvailability.withRow.length === 0
+              ? 'The source does not publish it for any indicator below, so no table has a composite row and there is no composite value to show.'
+              : compositeAvailability.withoutRow.length === 0
+                ? 'Its own published value, named as the source defines it, is in the \u201cAll race groups and all years\u201d table under each indicator.'
+                : `Its own published value, named as the source defines it, is in the \u201cAll race groups and all years\u201d table under ${compositeAvailability.withRow.length} of ${compositeAvailability.withRow.length + compositeAvailability.withoutRow.length} indicators below; the source does not publish it for the others, and each of those says so.`
+            : 'Its own published value, named as the source defines it, is in the \u201cAll race groups and all years\u201d table under each indicator, where the source publishes it.'}
         </p>
       )}
       {/* the first MAX_TOP_GAPS ranked gaps; the Excel and GeoJSON exports carry the whole ranked list */}
@@ -4493,7 +4547,7 @@ export function SectionCContent({
               <div style={{ fontSize: '11px', color: '#565C65' }}>{reading.directionLabel}</div>
             </div>
           </div>
-          {evidence && <RaceYearDetails ind={findIndicatorFor(evidence, gap)} loadFailure={evidence.loadFailure} />}
+          {evidence && <RaceYearDetails ind={findIndicatorFor(evidence, gap)} loadFailure={evidence.loadFailure} compositeTicked={compositeSelected(builtRaces)} />}
           </div>
         );
       })}
