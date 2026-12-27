@@ -1,0 +1,896 @@
+{
+ "_doc": "Reader names for measures whose registry label was generated from a source code (fix-p12-labels). Single writer: data-integrity. build-registry.mjs applies entries after registry-overrides.json: it sets measures[measure].label, optional .direction, and .labelSource (the provenance string). A name is listed here only when the source's own documentation states it (label column of the source table in pipeline/output/iter.duckdb, or a project report that reads the source); a measure whose meaning cannot be established stays numbered and is listed under flagged. To undo: delete this file and run npm run data:registry.",
+ "entries": [
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "pEMP_ipums__emp_meas01_1",
+   "label": "Labor force participation rate",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "1",
+    "source_label": "Labor force participation rate",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)"
+   }
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "nEMP_ipums__emp_meas01_1",
+   "label": "Labor force participation rate (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "1",
+    "source_label": "Labor force participation rate",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)",
+    "note": "nEMP_ipums is the numerator count of pEMP_ipums (employment_schema_map.txt)"
+   }
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "pEMP_ipums__emp_meas01_2",
+   "label": "Employment-to-population ratio",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "2",
+    "source_label": "Employment-to-population ratio",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)"
+   }
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "nEMP_ipums__emp_meas01_2",
+   "label": "Employment-to-population ratio (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "2",
+    "source_label": "Employment-to-population ratio",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)",
+    "note": "nEMP_ipums is the numerator count of pEMP_ipums (employment_schema_map.txt)"
+   }
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "pEMP_ipums__emp_meas01_3",
+   "label": "Joblessness rate",
+   "direction": "lower_better",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "3",
+    "source_label": "Joblessness rate",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)"
+   }
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "nEMP_ipums__emp_meas01_3",
+   "label": "Joblessness rate (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "3",
+    "source_label": "Joblessness rate",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)",
+    "note": "nEMP_ipums is the numerator count of pEMP_ipums (employment_schema_map.txt)"
+   }
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "pEMP_ipums__emp_meas01_4",
+   "label": "Unemployment rate",
+   "direction": "lower_better",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "4",
+    "source_label": "Unemployment rate",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)"
+   }
+  },
+  {
+   "indicator_id": "nea_employment_20220725",
+   "measure": "nEMP_ipums__emp_meas01_4",
+   "label": "Unemployment rate (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_employment_nebraska_geos",
+    "variable": "emp_meas01_label",
+    "code": "4",
+    "source_label": "Unemployment rate",
+    "ref": "public/data/pipeline_staging/employment_schema_map.txt (EMPLOYMENT MEASURES); employment_validation.txt; scripts/data-pull/economics/build_owner_answers.mjs (measure 4 equals pUNEMP_ipums)",
+    "note": "nEMP_ipums is the numerator count of pEMP_ipums (employment_schema_map.txt)"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "pEduAttain_25to64_ipums__ed_acs05_1",
+   "label": "Adults 25 to 64 with less than a high school diploma",
+   "direction": "lower_better",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "1",
+    "source_label": "Less than a HS diploma",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "direction set from the named category: more people without a high school diploma is worse, more with a bachelor's degree is better, the middle categories carry no better/worse reading (data owner to confirm)"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "nEduAttain_25to64_ipums__ed_acs05_1",
+   "label": "Adults 25 to 64 with less than a high school diploma (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "1",
+    "source_label": "Less than a HS diploma",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "nEduAttain_25to64_ipums is the count behind pEduAttain_25to64_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "pEduAttain_25to64_ipums__ed_acs05_2",
+   "label": "Adults 25 to 64 with a high school diploma and no college",
+   "direction": "neutral",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "2",
+    "source_label": "HS diploma, no college",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "direction set from the named category: more people without a high school diploma is worse, more with a bachelor's degree is better, the middle categories carry no better/worse reading (data owner to confirm)"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "nEduAttain_25to64_ipums__ed_acs05_2",
+   "label": "Adults 25 to 64 with a high school diploma and no college (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "2",
+    "source_label": "HS diploma, no college",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "nEduAttain_25to64_ipums is the count behind pEduAttain_25to64_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "pEduAttain_25to64_ipums__ed_acs05_3",
+   "label": "Adults 25 to 64 with some college only",
+   "direction": "neutral",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "3",
+    "source_label": "Some college only",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "direction set from the named category: more people without a high school diploma is worse, more with a bachelor's degree is better, the middle categories carry no better/worse reading (data owner to confirm)"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "nEduAttain_25to64_ipums__ed_acs05_3",
+   "label": "Adults 25 to 64 with some college only (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "3",
+    "source_label": "Some college only",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "nEduAttain_25to64_ipums is the count behind pEduAttain_25to64_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "pEduAttain_25to64_ipums__ed_acs05_4",
+   "label": "Adults 25 to 64 with an associate's degree only",
+   "direction": "neutral",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "4",
+    "source_label": "AA degree only",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "direction set from the named category: more people without a high school diploma is worse, more with a bachelor's degree is better, the middle categories carry no better/worse reading (data owner to confirm)"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "nEduAttain_25to64_ipums__ed_acs05_4",
+   "label": "Adults 25 to 64 with an associate's degree only (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "4",
+    "source_label": "AA degree only",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "nEduAttain_25to64_ipums is the count behind pEduAttain_25to64_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "pEduAttain_25to64_ipums__ed_acs05_5",
+   "label": "Adults 25 to 64 with a bachelor's degree or higher",
+   "direction": "higher_better",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "5",
+    "source_label": "BA degree or higher",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "direction set from the named category: more people without a high school diploma is worse, more with a bachelor's degree is better, the middle categories carry no better/worse reading (data owner to confirm)"
+   }
+  },
+  {
+   "indicator_id": "nea_educational_attainment_20230217",
+   "measure": "nEduAttain_25to64_ipums__ed_acs05_5",
+   "label": "Adults 25 to 64 with a bachelor's degree or higher (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_educational_attainment_nebraska_geos",
+    "variable": "ed_acs05_label",
+    "code": "5",
+    "source_label": "BA degree or higher",
+    "ref": "universe 25 to 64 is named in the variable pEduAttain_25to64_ipums; Nebraska 2022 all-race shares 16.1/25.4/22.8/9.0/26.7 percent for 1-5",
+    "note": "nEduAttain_25to64_ipums is the count behind pEduAttain_25to64_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_100_ipums",
+   "label": "Poverty rate, below 100% of the federal poverty level, all ages",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_100_ipums",
+    "code": "100",
+    "source_label": "pPOV_100",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_100_LT5_ipums",
+   "label": "Poverty rate, below 100% of the federal poverty level, under age 5",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_100_LT5_ipums",
+    "code": "100_LT5",
+    "source_label": "pPOV_100_LT5",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_100_5TO17_ipums",
+   "label": "Poverty rate, below 100% of the federal poverty level, ages 5 to 17",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_100_5TO17_ipums",
+    "code": "100_5TO17",
+    "source_label": "pPOV_100_5TO17",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_100_18TO24_ipums",
+   "label": "Poverty rate, below 100% of the federal poverty level, ages 18 to 24",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_100_18TO24_ipums",
+    "code": "100_18TO24",
+    "source_label": "pPOV_100_18TO24",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_100_25TO64_ipums",
+   "label": "Poverty rate, below 100% of the federal poverty level, ages 25 to 64",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_100_25TO64_ipums",
+    "code": "100_25TO64",
+    "source_label": "pPOV_100_25TO64",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_100_65PLS_ipums",
+   "label": "Poverty rate, below 100% of the federal poverty level, ages 65 and over",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_100_65PLS_ipums",
+    "code": "100_65PLS",
+    "source_label": "pPOV_100_65PLS",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_150_ipums",
+   "label": "Poverty rate, below 150% of the federal poverty level, all ages",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_150_ipums",
+    "code": "150",
+    "source_label": "pPOV_150",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_150_LT5_ipums",
+   "label": "Poverty rate, below 150% of the federal poverty level, under age 5",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_150_LT5_ipums",
+    "code": "150_LT5",
+    "source_label": "pPOV_150_LT5",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_150_5TO17_ipums",
+   "label": "Poverty rate, below 150% of the federal poverty level, ages 5 to 17",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_150_5TO17_ipums",
+    "code": "150_5TO17",
+    "source_label": "pPOV_150_5TO17",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_150_18TO24_ipums",
+   "label": "Poverty rate, below 150% of the federal poverty level, ages 18 to 24",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_150_18TO24_ipums",
+    "code": "150_18TO24",
+    "source_label": "pPOV_150_18TO24",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_150_25TO64_ipums",
+   "label": "Poverty rate, below 150% of the federal poverty level, ages 25 to 64",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_150_25TO64_ipums",
+    "code": "150_25TO64",
+    "source_label": "pPOV_150_25TO64",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_150_65PLS_ipums",
+   "label": "Poverty rate, below 150% of the federal poverty level, ages 65 and over",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_150_65PLS_ipums",
+    "code": "150_65PLS",
+    "source_label": "pPOV_150_65PLS",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_200_ipums",
+   "label": "Poverty rate, below 200% of the federal poverty level, all ages",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_200_ipums",
+    "code": "200",
+    "source_label": "pPOV_200",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_200_LT5_ipums",
+   "label": "Poverty rate, below 200% of the federal poverty level, under age 5",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_200_LT5_ipums",
+    "code": "200_LT5",
+    "source_label": "pPOV_200_LT5",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_200_5TO17_ipums",
+   "label": "Poverty rate, below 200% of the federal poverty level, ages 5 to 17",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_200_5TO17_ipums",
+    "code": "200_5TO17",
+    "source_label": "pPOV_200_5TO17",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_200_18TO24_ipums",
+   "label": "Poverty rate, below 200% of the federal poverty level, ages 18 to 24",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_200_18TO24_ipums",
+    "code": "200_18TO24",
+    "source_label": "pPOV_200_18TO24",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_200_25TO64_ipums",
+   "label": "Poverty rate, below 200% of the federal poverty level, ages 25 to 64",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_200_25TO64_ipums",
+    "code": "200_25TO64",
+    "source_label": "pPOV_200_25TO64",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_poverty",
+   "measure": "pPOV_200_65PLS_ipums",
+   "label": "Poverty rate, below 200% of the federal poverty level, ages 65 and over",
+   "evidence": {
+    "kind": "project_report",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_poverty_nebraska_geos",
+    "variable": "pPOV_200_65PLS_ipums",
+    "code": "200_65PLS",
+    "source_label": "pPOV_200_65PLS",
+    "ref": "public/data/pipeline_staging/fork3_poverty_report.txt (\"pPOV_100_ipums (100% FPL poverty rate, all ages)\", \"pPOV_150_18TO24_ipums (150% FPL, ages 18-24)\", \"... 25-64\", \"... 65+\", poverty_children_lt5); the source poverty-category label reads \"Below 200% poverty\" (pov_escat01_label)",
+    "note": "the age token is literal in the source variable name (LT5, 5TO17, 18TO24, 25TO64, 65PLS)"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_15hr_20221122",
+   "measure": "PWAGE15DLRSPLS_ipums__agecat01_3",
+   "label": "Share of workers earning $15 or more per hour, ages 18 to 24",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "3",
+    "source_label": "18 to 24",
+    "ref": "scripts/data-quality/registry-overrides.json (nea_wages_15hr_20221122 why: PWAGE15DLRSPLS = share of workers earning $15 or more per hour)"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_15hr_20221122",
+   "measure": "nWAGE15DLRSPLS_ipums__agecat01_3",
+   "label": "Workers earning $15 or more per hour, ages 18 to 24 (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "3",
+    "source_label": "18 to 24",
+    "ref": "scripts/data-quality/registry-overrides.json (nea_wages_15hr_20221122 why: PWAGE15DLRSPLS = share of workers earning $15 or more per hour)",
+    "note": "nWAGE15DLRSPLS_ipums is the count behind PWAGE15DLRSPLS_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_median_20221021",
+   "measure": "MEDWAGE_CURRdlrs_ipums__agecat01_3",
+   "label": "Median hourly wage, ages 18 to 24",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "3",
+    "source_label": "18 to 24",
+    "ref": "the median-wage table has the agecat01 column but no label column; same variable and same code set 3/4/5 as the wages_15hr table of the same package. Code 4 = 25-64 is independently confirmed by public/data/pipeline_staging/fork5_qwi_wages_report.txt (agecat01=4, canonical nea.median_hourly_wages_25_64). Nebraska 2022 medians 14.40 / 20.67 / 22.33 for 3 / 4 / 5.",
+    "note": "dollar basis (current or constant) is not stated in the variable name MEDWAGE_CURRdlrs and is not claimed in the label"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_15hr_20221122",
+   "measure": "PWAGE15DLRSPLS_ipums__agecat01_4",
+   "label": "Share of workers earning $15 or more per hour, ages 25 to 64",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "4",
+    "source_label": "25 to 64",
+    "ref": "scripts/data-quality/registry-overrides.json (nea_wages_15hr_20221122 why: PWAGE15DLRSPLS = share of workers earning $15 or more per hour)"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_15hr_20221122",
+   "measure": "nWAGE15DLRSPLS_ipums__agecat01_4",
+   "label": "Workers earning $15 or more per hour, ages 25 to 64 (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "4",
+    "source_label": "25 to 64",
+    "ref": "scripts/data-quality/registry-overrides.json (nea_wages_15hr_20221122 why: PWAGE15DLRSPLS = share of workers earning $15 or more per hour)",
+    "note": "nWAGE15DLRSPLS_ipums is the count behind PWAGE15DLRSPLS_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_median_20221021",
+   "measure": "MEDWAGE_CURRdlrs_ipums__agecat01_4",
+   "label": "Median hourly wage, ages 25 to 64",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "4",
+    "source_label": "25 to 64",
+    "ref": "the median-wage table has the agecat01 column but no label column; same variable and same code set 3/4/5 as the wages_15hr table of the same package. Code 4 = 25-64 is independently confirmed by public/data/pipeline_staging/fork5_qwi_wages_report.txt (agecat01=4, canonical nea.median_hourly_wages_25_64). Nebraska 2022 medians 14.40 / 20.67 / 22.33 for 3 / 4 / 5.",
+    "note": "dollar basis (current or constant) is not stated in the variable name MEDWAGE_CURRdlrs and is not claimed in the label"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_15hr_20221122",
+   "measure": "PWAGE15DLRSPLS_ipums__agecat01_5",
+   "label": "Share of workers earning $15 or more per hour, ages 65 and over",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "5",
+    "source_label": "65 and over",
+    "ref": "scripts/data-quality/registry-overrides.json (nea_wages_15hr_20221122 why: PWAGE15DLRSPLS = share of workers earning $15 or more per hour)"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_15hr_20221122",
+   "measure": "nWAGE15DLRSPLS_ipums__agecat01_5",
+   "label": "Workers earning $15 or more per hour, ages 65 and over (count)",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "5",
+    "source_label": "65 and over",
+    "ref": "scripts/data-quality/registry-overrides.json (nea_wages_15hr_20221122 why: PWAGE15DLRSPLS = share of workers earning $15 or more per hour)",
+    "note": "nWAGE15DLRSPLS_ipums is the count behind PWAGE15DLRSPLS_ipums"
+   }
+  },
+  {
+   "indicator_id": "nea_wages_median_20221021",
+   "measure": "MEDWAGE_CURRdlrs_ipums__agecat01_5",
+   "label": "Median hourly wage, ages 65 and over",
+   "evidence": {
+    "kind": "source_label_column",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_wages_15hr_nebraska_geos",
+    "variable": "agecat01_label",
+    "code": "5",
+    "source_label": "65 and over",
+    "ref": "the median-wage table has the agecat01 column but no label column; same variable and same code set 3/4/5 as the wages_15hr table of the same package. Code 4 = 25-64 is independently confirmed by public/data/pipeline_staging/fork5_qwi_wages_report.txt (agecat01=4, canonical nea.median_hourly_wages_25_64). Nebraska 2022 medians 14.40 / 20.67 / 22.33 for 3 / 4 / 5.",
+    "note": "dollar basis (current or constant) is not stated in the variable name MEDWAGE_CURRdlrs and is not claimed in the label"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_income_growth",
+   "measure": "ernincgro10th_ipums",
+   "label": "Earnings growth at the 10th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro10th_ipums",
+    "code": "10th",
+    "source_label": "ernincgro10th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_income_growth",
+   "measure": "ernincgro20th_ipums",
+   "label": "Earnings growth at the 20th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro20th_ipums",
+    "code": "20th",
+    "source_label": "ernincgro20th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_income_growth",
+   "measure": "ernincgro50th_ipums",
+   "label": "Earnings growth at the 50th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro50th_ipums",
+    "code": "50th",
+    "source_label": "ernincgro50th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_income_growth",
+   "measure": "ernincgro80th_ipums",
+   "label": "Earnings growth at the 80th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro80th_ipums",
+    "code": "80th",
+    "source_label": "ernincgro80th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_economics_income_growth",
+   "measure": "ernincgro90th_ipums",
+   "label": "Earnings growth at the 90th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro90th_ipums",
+    "code": "90th",
+    "source_label": "ernincgro90th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_income_growth_20230405",
+   "measure": "ernincgro10th_ipums",
+   "label": "Earnings growth at the 10th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro10th_ipums",
+    "code": "10th",
+    "source_label": "ernincgro10th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_income_growth_20230405",
+   "measure": "ernincgro20th_ipums",
+   "label": "Earnings growth at the 20th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro20th_ipums",
+    "code": "20th",
+    "source_label": "ernincgro20th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_income_growth_20230405",
+   "measure": "ernincgro50th_ipums",
+   "label": "Earnings growth at the 50th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro50th_ipums",
+    "code": "50th",
+    "source_label": "ernincgro50th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_income_growth_20230405",
+   "measure": "ernincgro80th_ipums",
+   "label": "Earnings growth at the 80th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro80th_ipums",
+    "code": "80th",
+    "source_label": "ernincgro80th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_income_growth_20230405",
+   "measure": "ernincgro90th_ipums",
+   "label": "Earnings growth at the 90th percentile",
+   "evidence": {
+    "kind": "key_literal",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_income_growth_nebraska_geos",
+    "variable": "ernincgro90th_ipums",
+    "code": "90th",
+    "source_label": "ernincgro90th_ipums",
+    "ref": "scripts/data-quality/registry-overrides.json (\"IPUMS earnings-growth rates are signed fractions\"); public/data/pipeline_staging/economic_gap_analysis.txt (income growth table columns)",
+    "note": "the percentile is literal in the variable name"
+   }
+  },
+  {
+   "indicator_id": "nea_racial_generation_gap_20230302",
+   "measure": "ppoc_lt18_ogatlas",
+   "label": "People of color as a share of the population under 18",
+   "direction": "neutral",
+   "evidence": {
+    "kind": "key_literal_and_identity",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_racial_generation_gap_nebraska_geos",
+    "variable": "ppoc_lt18_ogatlas",
+    "code": "lt18",
+    "source_label": "ppoc_lt18_ogatlas",
+    "ref": "identity read from the source table on all 40 Nebraska rows: gengap_ogatlas = ppoc_lt18_ogatlas - ppoc_65pls_ogatlas (max difference 0.0001); ppoc = percent people of color, lt18 = under 18, 65pls = 65 and over"
+   }
+  },
+  {
+   "indicator_id": "nea_racial_generation_gap_20230302",
+   "measure": "ppoc_65pls_ogatlas",
+   "label": "People of color as a share of the population 65 and over",
+   "direction": "neutral",
+   "evidence": {
+    "kind": "key_literal_and_identity",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_racial_generation_gap_nebraska_geos",
+    "variable": "ppoc_65pls_ogatlas",
+    "code": "65pls",
+    "source_label": "ppoc_65pls_ogatlas",
+    "ref": "identity read from the source table on all 40 Nebraska rows: gengap_ogatlas = ppoc_lt18_ogatlas - ppoc_65pls_ogatlas (max difference 0.0001); ppoc = percent people of color, lt18 = under 18, 65pls = 65 and over"
+   }
+  },
+  {
+   "indicator_id": "nea_racial_generation_gap_20230302",
+   "measure": "gengap_ogatlas",
+   "label": "Racial generation gap (share of people of color under 18 minus share 65 and over)",
+   "evidence": {
+    "kind": "key_literal_and_identity",
+    "db": "pipeline/output/iter.duckdb",
+    "table": "cx__dl_trackc_nea_racial_generation_gap_nebraska_geos",
+    "variable": "gengap_ogatlas",
+    "code": "gengap",
+    "source_label": "gengap_ogatlas",
+    "ref": "identity read from the source table on all 40 Nebraska rows: gengap_ogatlas = ppoc_lt18_ogatlas - ppoc_65pls_ogatlas (max difference 0.0001); ppoc = percent people of color, lt18 = under 18, 65pls = 65 and over"
+   }
+  }
+ ],
+ "flagged": [
+  {
+   "indicator_id": "nea_working_poor_20221207",
+   "measures": "*",
+   "reason": "Two measure families with the same 100/150/200 thresholds (pWRKPOV_* and pOF_FT_WRKS_BLWPOV_*, plus the nWRKPOV_* counts) and no label column in the source table cx__dl_trackc_nea_working_poor_nebraska_geos; the National Equity Atlas methodology page answered HTTP 403 to the fetch tool, so the difference between the two families could not be read. Left numbered and unranked until the data owner supplies the definitions."
+  },
+  {
+   "indicator_id": "nea_housing_psh_occupancy",
+   "measures": "*",
+   "reason": "HUD permanent supportive housing summary file: the 49 measure keys are cut off at 30 characters (\"..._summary_of_all_hud_p\", \"..._project_based_sectio\") and there is no source table or codebook in the project; the black, Hispanic and minority percentages are shares of residents, not race-comparable rates. Left numbered."
+  },
+  {
+   "indicator_id": "nea_occupation_segregation_20220718",
+   "measures": "*",
+   "reason": "Pemp_civ_16pls_ipums and Nemp_civ_16pls_ipums are a share and a count of employed civilians 16+ by occupation group; the project report describes the value as a race share of employment (composition), not an outcome rate. No label column resolves it. Only one measure is rank-eligible, so it is not blocked from ranking by the collision rule."
+  },
+  {
+   "indicator_id": "*",
+   "measures": "*",
+   "reason": "Not rank-relevant (count, composition or index measures): nea_chronic_absenteeism_20250806 (80), nea_demographics_enrollment_2025 (182), nea_school_discipline_20250206 (72), nea_housing_burden_20230113 (8), nea_housing_chas_cost_burden (2), nea_housing_precarity_20250606 (2), nea_workforce_20220729 (6), nea_economics_income_inequality (2), nea_income_inequality_20221118 (2), nea_people_of_color_20230621 (2), nea_race_ethnicity_20230308 (2), econdev_bea_sq* (24). They stay numbered (\"series n of N\"); the source tables of several carry label columns (houseburd01, rentown01, grade_code ...) that a later pass can use."
+  }
+ ]
+}

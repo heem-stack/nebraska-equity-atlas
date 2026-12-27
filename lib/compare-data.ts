@@ -19,7 +19,7 @@ import { formatIndicatorDiff, type Registry } from './indicator-registry';
 import { resolveGeoName } from './geo-name';
 import { fetchData } from './fetch-data';
 import { isPooledAreaId } from './disparity-exclusions';
-import { readableMeasure } from './readable-label';
+import { isCodeToken, readableMeasure } from './readable-label';
 import { classifyDifference, classifyReliability, usagePolicy, type ReliabilityInput } from './reliability';
 
 // ─── geographies ────────────────────────────────────────────────────────────────
@@ -324,11 +324,28 @@ function splitTitle(title: string): { stem: string; survey: string; hadYear: boo
   return { stem: s.replace(/\s+/g, ' ').trim(), survey, hadYear };
 }
 
-const words = (id: string) => id.split(/[_.]/).filter((t) => t && !/\d/.test(t));
 function shortSource(src: string | undefined): string {
   if (!src) return '';
   const s = src.replace(/^U\.S\. Census Bureau,\s*/i, '').split(/\s\(|,\s*(?:table|vintages?)\b/i)[0].trim();
-  return s.length > 70 ? s.slice(0, 70).replace(/\s+\S*$/, '') : s;
+  const cut = s.length > 70 ? s.slice(0, 70).replace(/\s+\S*$/, '') : s;
+  // a table or variable id in a source name ("ACS 5-year B05003") is a code, never shown
+  return cut.split(/\s+/).filter((w) => !isCodeToken(w, false)).join(' ');
+}
+
+/** "2011–2021 data" / "2025 data" from a registry vintage ("2011-2021", "CRDC 2011-12, CRDC 2013-14"); '' when it has no year */
+function dataYears(vintage: string | undefined): string {
+  const ys = (vintage ?? '').match(/\b(?:19|20)\d\d\b/g)?.map(Number) ?? [];
+  if (!ys.length) return '';
+  const lo = Math.min(...ys), hi = Math.max(...ys);
+  return lo === hi ? `${lo} data` : `${lo}\u2013${hi} data`;
+}
+
+/** how far down the geography ladder an entry has published rows, in words */
+function reach(levels: readonly CompareLevel[]): string {
+  if (!levels.length) return '';
+  const finest = COMPARE_LEVELS.map((l) => l.level).filter((l) => levels.includes(l)).pop();
+  const label: Partial<Record<CompareLevel, string>> = { county: 'down to counties', place: 'down to cities and towns', zcta: 'down to ZIP codes', tract: 'down to census tracts' };
+  return finest === 'state' || !finest ? 'statewide only' : label[finest] ?? '';
 }
 
 /** Registry indicators (not superseded, not hidden) that have rows in the shards, ONE entry per indicator:
@@ -396,21 +413,25 @@ export function buildCatalog(
     return { id: variants[0].ids[0], label, domain: d.domain, levels, variants };
   });
 
-  // alike titles that remain: say how they differ, in words (id words first, then the source), never with an id
+  // alike titles that remain: say how they differ, in words a reader knows, taken from the registry (source, data years, how far down the
+  // geography ladder the rows go), never from the id (fix-p12-labels: "Child poverty rate (nea sj acs pct child poverty)"). Every member of a group gets a
+  // descriptor, so none is left bare next to a described one. Tried in order; the first that gives every member a different, non-empty descriptor wins.
   const groups = new Map<string, CatalogEntry[]>();
   for (const e of entries) { const k = `${e.domain}|${e.label}`; const g = groups.get(k); if (g) g.push(e); else groups.set(k, [e]); }
   for (const g of groups.values()) {
     if (g.length < 2) continue;
-    const sets = g.map((e) => new Set(words(e.id)));
-    const common = Array.from(sets[0]).filter((w) => sets.every((st) => st.has(w)));
-    const suffixes = g.map((e, i) => words(e.id).filter((w) => !common.includes(w)).join(' '));
-    const bySource = g.map((e) => shortSource(registry.get(e.id)?.source));
-    const idWordsUnique = new Set(suffixes).size === g.length;
-    const sourceUnique = new Set(bySource).size === g.length && bySource.every(Boolean);
-    g.forEach((e, i) => {
-      const add = idWordsUnique ? suffixes[i] : sourceUnique ? bySource[i] : `variant ${i + 1}`;
-      if (add) e.label = `${e.label} (${add})`;
+    const parts = g.map((e) => {
+      const m = registry.get(e.id);
+      return { source: shortSource(m?.source), years: dataYears(m?.vintage), reach: reach(e.levels) };
     });
+    const join = (p: { source: string; years: string; reach: string }, keys: Array<'source' | 'years' | 'reach'>) => keys.map((k) => p[k]).filter(Boolean).join(', ');
+    const tries: Array<Array<'source' | 'years' | 'reach'>> = [['source'], ['years'], ['source', 'years'], ['reach'], ['source', 'years', 'reach']];
+    let chosen: string[] | null = null;
+    for (const keys of tries) {
+      const d = parts.map((p) => join(p, keys));
+      if (d.every(Boolean) && new Set(d).size === g.length) { chosen = d; break; }
+    }
+    g.forEach((e, i) => { e.label = `${e.label} (${chosen ? chosen[i] : `variant ${i + 1}`})`; });
   }
   entries.sort((a, b) => a.label.localeCompare(b.label));
   const servableIds = new Set(entries.flatMap((e) => e.variants.flatMap((v) => v.ids)));

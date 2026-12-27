@@ -275,6 +275,28 @@ if (fs.existsSync(OV_PATH)) {
 }
 
 
+// ── reader names for measures that only had a label built from their source key (fix-p12-labels) ───────────
+// measure-label-sources.json lists, per (indicator, measure), the name the SOURCE's own documentation gives it (label column of the source table, or a project
+// report that reads the source) with the evidence; this pass writes the label, an optional per-measure direction (a measure can read the opposite way round from
+// its indicator: unemployment inside "Employment rate") and the provenance string, and drops the stale "label built from the key" review tag.
+// A measure that cannot be named is NOT listed: it keeps its key-derived label and the display numbers it. Remove the file and re-run to undo.
+{
+  const MLS_PATH = path.join(__dirname, 'measure-label-sources.json');
+  if (fs.existsSync(MLS_PATH)) {
+    const mls = JSON.parse(fs.readFileSync(MLS_PATH, 'utf8'));
+    for (const en of mls.entries ?? []) {
+      const e = out[en.indicator_id];
+      const mo = e?.measures?.[en.measure];
+      if (!mo) { console.warn(`measure-label-sources: ${en.indicator_id} / ${en.measure} is not a registry measure; skipped`); continue; }
+      mo.label = en.label;
+      if (en.direction) mo.direction = en.direction;
+      const ev = en.evidence ?? {};
+      mo.labelSource = ev.table ? `${ev.table}.${ev.variable} = ${ev.code} (${ev.source_label})` : `${ev.ref}`;
+      if (e.review) { e.review = e.review.filter((r) => r !== `${en.measure}:measure_label_from_key`); if (!e.review.length) delete e.review; }
+    }
+  }
+}
+
 // ── semantic rules applied after derivation (composition shares, ratios, direction) ─────────────────────────
 // Composition = a group's SHARE OF A TOTAL across groups (race share of arrests, of employees, of population): it tracks population
 // size, not outcome, so a ratio of two groups' shares is meaningless -> comparableAcrossRaces false. Ratios (representation/disparity

@@ -12,8 +12,8 @@ const reg = createRegistry(doc);
 
 describe('the real registry through createRegistry', () => {
   test('the two reported labels', () => {
-    expect(reg.label('nea_employment_20220725', 'pEMP_ipums__emp_meas01_4')).toBe('Employment Rate (percent)');
-    expect(reg.label('nea_educational_attainment_20230217', 'pEduAttain_25to64_ipums__ed_acs05_1')).toBe('Educational Attainment (percent)');
+    expect(reg.label('nea_employment_20220725', 'pEMP_ipums__emp_meas01_4')).toBe('Unemployment rate'); // fix-p12-labels: the source's own name (was the code-stripped "Employment Rate (percent)")
+    expect(reg.label('nea_educational_attainment_20230217', 'pEduAttain_25to64_ipums__ed_acs05_1')).toBe('Adults 25 to 64 with less than a high school diploma');
   });
   test('no measure label shows a code token', () => {
     const leaks: string[] = [];

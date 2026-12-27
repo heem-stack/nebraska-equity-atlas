@@ -98748,19 +98748,24 @@
    "baseline": "source_total",
    "measures": {
     "ernincgro10th_ipums": {
-     "label": "Income Growth: ernincgro10th ipums"
+     "label": "Earnings growth at the 10th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro10th_ipums = 10th (ernincgro10th_ipums)"
     },
     "ernincgro20th_ipums": {
-     "label": "Income Growth: ernincgro20th ipums"
+     "label": "Earnings growth at the 20th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro20th_ipums = 20th (ernincgro20th_ipums)"
     },
     "ernincgro50th_ipums": {
-     "label": "Income Growth: ernincgro50th ipums"
+     "label": "Earnings growth at the 50th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro50th_ipums = 50th (ernincgro50th_ipums)"
     },
     "ernincgro80th_ipums": {
-     "label": "Income Growth: ernincgro80th ipums"
+     "label": "Earnings growth at the 80th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro80th_ipums = 80th (ernincgro80th_ipums)"
     },
     "ernincgro90th_ipums": {
-     "label": "Income Growth: ernincgro90th ipums"
+     "label": "Earnings growth at the 90th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro90th_ipums = 90th (ernincgro90th_ipums)"
     }
    },
    "signed": true,
@@ -98849,80 +98854,78 @@
    "baseline": "source_total",
    "measures": {
     "pPOV_100_18TO24_ipums": {
-     "label": "Poverty: pPOV 100 18TO24 ipums (percent)"
+     "label": "Poverty rate, below 100% of the federal poverty level, ages 18 to 24",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_100_18TO24_ipums = 100_18TO24 (pPOV_100_18TO24)"
     },
     "pPOV_100_25TO64_ipums": {
-     "label": "Poverty: pPOV 100 25TO64 ipums (percent)"
+     "label": "Poverty rate, below 100% of the federal poverty level, ages 25 to 64",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_100_25TO64_ipums = 100_25TO64 (pPOV_100_25TO64)"
     },
     "pPOV_100_5TO17_ipums": {
-     "label": "Poverty: pPOV 100 5TO17 ipums (percent)"
+     "label": "Poverty rate, below 100% of the federal poverty level, ages 5 to 17",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_100_5TO17_ipums = 100_5TO17 (pPOV_100_5TO17)"
     },
     "pPOV_100_65PLS_ipums": {
-     "label": "Poverty: pPOV 100 65PLS ipums (percent)"
+     "label": "Poverty rate, below 100% of the federal poverty level, ages 65 and over",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_100_65PLS_ipums = 100_65PLS (pPOV_100_65PLS)"
     },
     "pPOV_100_ipums": {
-     "label": "Poverty: pPOV 100 ipums (percent)"
+     "label": "Poverty rate, below 100% of the federal poverty level, all ages",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_100_ipums = 100 (pPOV_100)"
     },
     "pPOV_100_LT5_ipums": {
-     "label": "Poverty: pPOV 100 LT5 ipums (percent)"
+     "label": "Poverty rate, below 100% of the federal poverty level, under age 5",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_100_LT5_ipums = 100_LT5 (pPOV_100_LT5)"
     },
     "pPOV_150_18TO24_ipums": {
-     "label": "Poverty: pPOV 150 18TO24 ipums (percent)"
+     "label": "Poverty rate, below 150% of the federal poverty level, ages 18 to 24",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_150_18TO24_ipums = 150_18TO24 (pPOV_150_18TO24)"
     },
     "pPOV_150_25TO64_ipums": {
-     "label": "Poverty: pPOV 150 25TO64 ipums (percent)"
+     "label": "Poverty rate, below 150% of the federal poverty level, ages 25 to 64",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_150_25TO64_ipums = 150_25TO64 (pPOV_150_25TO64)"
     },
     "pPOV_150_5TO17_ipums": {
-     "label": "Poverty: pPOV 150 5TO17 ipums (percent)"
+     "label": "Poverty rate, below 150% of the federal poverty level, ages 5 to 17",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_150_5TO17_ipums = 150_5TO17 (pPOV_150_5TO17)"
     },
     "pPOV_150_65PLS_ipums": {
-     "label": "Poverty: pPOV 150 65PLS ipums (percent)"
+     "label": "Poverty rate, below 150% of the federal poverty level, ages 65 and over",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_150_65PLS_ipums = 150_65PLS (pPOV_150_65PLS)"
     },
     "pPOV_150_ipums": {
-     "label": "Poverty: pPOV 150 ipums (percent)"
+     "label": "Poverty rate, below 150% of the federal poverty level, all ages",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_150_ipums = 150 (pPOV_150)"
     },
     "pPOV_150_LT5_ipums": {
-     "label": "Poverty: pPOV 150 LT5 ipums (percent)"
+     "label": "Poverty rate, below 150% of the federal poverty level, under age 5",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_150_LT5_ipums = 150_LT5 (pPOV_150_LT5)"
     },
     "pPOV_200_18TO24_ipums": {
-     "label": "Poverty: pPOV 200 18TO24 ipums (percent)"
+     "label": "Poverty rate, below 200% of the federal poverty level, ages 18 to 24",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_200_18TO24_ipums = 200_18TO24 (pPOV_200_18TO24)"
     },
     "pPOV_200_25TO64_ipums": {
-     "label": "Poverty: pPOV 200 25TO64 ipums (percent)"
+     "label": "Poverty rate, below 200% of the federal poverty level, ages 25 to 64",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_200_25TO64_ipums = 200_25TO64 (pPOV_200_25TO64)"
     },
     "pPOV_200_5TO17_ipums": {
-     "label": "Poverty: pPOV 200 5TO17 ipums (percent)"
+     "label": "Poverty rate, below 200% of the federal poverty level, ages 5 to 17",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_200_5TO17_ipums = 200_5TO17 (pPOV_200_5TO17)"
     },
     "pPOV_200_65PLS_ipums": {
-     "label": "Poverty: pPOV 200 65PLS ipums (percent)"
+     "label": "Poverty rate, below 200% of the federal poverty level, ages 65 and over",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_200_65PLS_ipums = 200_65PLS (pPOV_200_65PLS)"
     },
     "pPOV_200_ipums": {
-     "label": "Poverty: pPOV 200 ipums (percent)"
+     "label": "Poverty rate, below 200% of the federal poverty level, all ages",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_200_ipums = 200 (pPOV_200)"
     },
     "pPOV_200_LT5_ipums": {
-     "label": "Poverty: pPOV 200 LT5 ipums (percent)"
+     "label": "Poverty rate, below 200% of the federal poverty level, under age 5",
+     "labelSource": "cx__dl_trackc_nea_poverty_nebraska_geos.pPOV_200_LT5_ipums = 200_LT5 (pPOV_200_LT5)"
     }
    },
-   "review": [
-    "pPOV_100_18TO24_ipums:measure_label_from_key",
-    "pPOV_100_25TO64_ipums:measure_label_from_key",
-    "pPOV_100_5TO17_ipums:measure_label_from_key",
-    "pPOV_100_65PLS_ipums:measure_label_from_key",
-    "pPOV_100_ipums:measure_label_from_key",
-    "pPOV_100_LT5_ipums:measure_label_from_key",
-    "pPOV_150_18TO24_ipums:measure_label_from_key",
-    "pPOV_150_25TO64_ipums:measure_label_from_key",
-    "pPOV_150_5TO17_ipums:measure_label_from_key",
-    "pPOV_150_65PLS_ipums:measure_label_from_key",
-    "pPOV_150_ipums:measure_label_from_key",
-    "pPOV_150_LT5_ipums:measure_label_from_key",
-    "pPOV_200_18TO24_ipums:measure_label_from_key",
-    "pPOV_200_25TO64_ipums:measure_label_from_key",
-    "pPOV_200_5TO17_ipums:measure_label_from_key",
-    "pPOV_200_65PLS_ipums:measure_label_from_key",
-    "pPOV_200_ipums:measure_label_from_key",
-    "pPOV_200_LT5_ipums:measure_label_from_key"
-   ],
    "measureType": "share",
    "source": "Vera Institute of Justice, Incarceration Trends",
    "sourceDerived": true,
@@ -121727,7 +121730,8 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Educational Attainment: nEduAttain 25to64 ipums, ed acs05 1 (count)",
+     "label": "Adults 25 to 64 with less than a high school diploma (count)",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 1 (Less than a HS diploma)",
      "measureType": "count"
     },
     "nEduAttain_25to64_ipums__ed_acs05_2": {
@@ -121735,7 +121739,8 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Educational Attainment: nEduAttain 25to64 ipums, ed acs05 2 (count)",
+     "label": "Adults 25 to 64 with a high school diploma and no college (count)",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 2 (HS diploma, no college)",
      "measureType": "count"
     },
     "nEduAttain_25to64_ipums__ed_acs05_3": {
@@ -121743,7 +121748,8 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Educational Attainment: nEduAttain 25to64 ipums, ed acs05 3 (count)",
+     "label": "Adults 25 to 64 with some college only (count)",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 3 (Some college only)",
      "measureType": "count"
     },
     "nEduAttain_25to64_ipums__ed_acs05_4": {
@@ -121751,7 +121757,8 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Educational Attainment: nEduAttain 25to64 ipums, ed acs05 4 (count)",
+     "label": "Adults 25 to 64 with an associate's degree only (count)",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 4 (AA degree only)",
      "measureType": "count"
     },
     "nEduAttain_25to64_ipums__ed_acs05_5": {
@@ -121759,37 +121766,36 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Educational Attainment: nEduAttain 25to64 ipums, ed acs05 5 (count)",
+     "label": "Adults 25 to 64 with a bachelor's degree or higher (count)",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 5 (BA degree or higher)",
      "measureType": "count"
     },
     "pEduAttain_25to64_ipums__ed_acs05_1": {
-     "label": "Educational Attainment: pEduAttain 25to64 ipums, ed acs05 1 (percent)"
+     "label": "Adults 25 to 64 with less than a high school diploma",
+     "direction": "lower_better",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 1 (Less than a HS diploma)"
     },
     "pEduAttain_25to64_ipums__ed_acs05_2": {
-     "label": "Educational Attainment: pEduAttain 25to64 ipums, ed acs05 2 (percent)"
+     "label": "Adults 25 to 64 with a high school diploma and no college",
+     "direction": "neutral",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 2 (HS diploma, no college)"
     },
     "pEduAttain_25to64_ipums__ed_acs05_3": {
-     "label": "Educational Attainment: pEduAttain 25to64 ipums, ed acs05 3 (percent)"
+     "label": "Adults 25 to 64 with some college only",
+     "direction": "neutral",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 3 (Some college only)"
     },
     "pEduAttain_25to64_ipums__ed_acs05_4": {
-     "label": "Educational Attainment: pEduAttain 25to64 ipums, ed acs05 4 (percent)"
+     "label": "Adults 25 to 64 with an associate's degree only",
+     "direction": "neutral",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 4 (AA degree only)"
     },
     "pEduAttain_25to64_ipums__ed_acs05_5": {
-     "label": "Educational Attainment: pEduAttain 25to64 ipums, ed acs05 5 (percent)"
+     "label": "Adults 25 to 64 with a bachelor's degree or higher",
+     "direction": "higher_better",
+     "labelSource": "cx__dl_trackc_nea_educational_attainment_nebraska_geos.ed_acs05_label = 5 (BA degree or higher)"
     }
    },
-   "review": [
-    "pEduAttain_25to64_ipums__ed_acs05_1:measure_label_from_key",
-    "pEduAttain_25to64_ipums__ed_acs05_2:measure_label_from_key",
-    "pEduAttain_25to64_ipums__ed_acs05_3:measure_label_from_key",
-    "pEduAttain_25to64_ipums__ed_acs05_4:measure_label_from_key",
-    "pEduAttain_25to64_ipums__ed_acs05_5:measure_label_from_key",
-    "nEduAttain_25to64_ipums__ed_acs05_1:measure_label_from_key",
-    "nEduAttain_25to64_ipums__ed_acs05_2:measure_label_from_key",
-    "nEduAttain_25to64_ipums__ed_acs05_3:measure_label_from_key",
-    "nEduAttain_25to64_ipums__ed_acs05_4:measure_label_from_key",
-    "nEduAttain_25to64_ipums__ed_acs05_5:measure_label_from_key"
-   ],
    "measureType": "share",
    "race_basis": "nonhispanic_all",
    "race_basis_rule": "R15",
@@ -121843,7 +121849,8 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Employment Rate: emp meas01 1 (count)",
+     "label": "Labor force participation rate (count)",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 1 (Labor force participation rate)",
      "measureType": "count"
     },
     "nEMP_ipums__emp_meas01_2": {
@@ -121851,7 +121858,8 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Employment Rate: emp meas01 2 (count)",
+     "label": "Employment-to-population ratio (count)",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 2 (Employment-to-population ratio)",
      "measureType": "count"
     },
     "nEMP_ipums__emp_meas01_3": {
@@ -121859,7 +121867,8 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Employment Rate: emp meas01 3 (count)",
+     "label": "Joblessness rate (count)",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 3 (Joblessness rate)",
      "measureType": "count"
     },
     "nEMP_ipums__emp_meas01_4": {
@@ -121867,20 +121876,27 @@
      "decimals": 0,
      "kind": "count",
      "comparableAcrossRaces": false,
-     "label": "Employment Rate: emp meas01 4 (count)",
+     "label": "Unemployment rate (count)",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 4 (Unemployment rate)",
      "measureType": "count"
     },
     "pEMP_ipums__emp_meas01_1": {
-     "label": "Employment Rate: emp meas01 1 (percent)"
+     "label": "Labor force participation rate",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 1 (Labor force participation rate)"
     },
     "pEMP_ipums__emp_meas01_2": {
-     "label": "Employment Rate: emp meas01 2 (percent)"
+     "label": "Employment-to-population ratio",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 2 (Employment-to-population ratio)"
     },
     "pEMP_ipums__emp_meas01_3": {
-     "label": "Employment Rate: emp meas01 3 (percent)"
+     "label": "Joblessness rate",
+     "direction": "lower_better",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 3 (Joblessness rate)"
     },
     "pEMP_ipums__emp_meas01_4": {
-     "label": "Employment Rate: emp meas01 4 (percent)"
+     "label": "Unemployment rate",
+     "direction": "lower_better",
+     "labelSource": "cx__dl_trackc_nea_employment_nebraska_geos.emp_meas01_label = 4 (Unemployment rate)"
     }
    },
    "measureType": "rate",
@@ -136653,19 +136669,24 @@
    "baseline": "source_total",
    "measures": {
     "ernincgro10th_ipums": {
-     "label": "Income Growth: ernincgro10th ipums"
+     "label": "Earnings growth at the 10th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro10th_ipums = 10th (ernincgro10th_ipums)"
     },
     "ernincgro20th_ipums": {
-     "label": "Income Growth: ernincgro20th ipums"
+     "label": "Earnings growth at the 20th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro20th_ipums = 20th (ernincgro20th_ipums)"
     },
     "ernincgro50th_ipums": {
-     "label": "Income Growth: ernincgro50th ipums"
+     "label": "Earnings growth at the 50th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro50th_ipums = 50th (ernincgro50th_ipums)"
     },
     "ernincgro80th_ipums": {
-     "label": "Income Growth: ernincgro80th ipums"
+     "label": "Earnings growth at the 80th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro80th_ipums = 80th (ernincgro80th_ipums)"
     },
     "ernincgro90th_ipums": {
-     "label": "Income Growth: ernincgro90th ipums"
+     "label": "Earnings growth at the 90th percentile",
+     "labelSource": "cx__dl_trackc_nea_income_growth_nebraska_geos.ernincgro90th_ipums = 90th (ernincgro90th_ipums)"
     }
    },
    "signed": true,
@@ -155184,23 +155205,25 @@
    "baseline": "none",
    "measures": {
     "gengap_ogatlas": {
-     "label": "Racial Generation Gap: gengap ogatlas"
+     "label": "Racial generation gap (share of people of color under 18 minus share 65 and over)",
+     "labelSource": "cx__dl_trackc_nea_racial_generation_gap_nebraska_geos.gengap_ogatlas = gengap (gengap_ogatlas)"
     },
     "ppoc_65pls_ogatlas": {
-     "label": "Racial Generation Gap: ppoc 65pls ogatlas"
+     "label": "People of color as a share of the population 65 and over",
+     "direction": "neutral",
+     "labelSource": "cx__dl_trackc_nea_racial_generation_gap_nebraska_geos.ppoc_65pls_ogatlas = 65pls (ppoc_65pls_ogatlas)"
     },
     "ppoc_lt18_ogatlas": {
-     "label": "Racial Generation Gap: ppoc lt18 ogatlas"
+     "label": "People of color as a share of the population under 18",
+     "direction": "neutral",
+     "labelSource": "cx__dl_trackc_nea_racial_generation_gap_nebraska_geos.ppoc_lt18_ogatlas = lt18 (ppoc_lt18_ogatlas)"
     }
    },
    "review": [
     "default_count_but_fractional_range_0_1",
     "gengap_ogatlas:default_count_but_fractional_range_0_1",
     "ppoc_65pls_ogatlas:default_count_but_fractional_range_0_1",
-    "ppoc_lt18_ogatlas:default_count_but_fractional_range_0_1",
-    "gengap_ogatlas:measure_label_from_key",
-    "ppoc_65pls_ogatlas:measure_label_from_key",
-    "ppoc_lt18_ogatlas:measure_label_from_key"
+    "ppoc_lt18_ogatlas:default_count_but_fractional_range_0_1"
    ],
    "measureType": "share",
    "race_basis": "nonhispanic_all",
@@ -160571,45 +160594,51 @@
      "decimals": 1,
      "kind": "share",
      "comparableAcrossRaces": true,
-     "label": "Wages: $15/hr: PWAGE15DLRSPLS ipums, agecat01 3"
+     "label": "Share of workers earning $15 or more per hour, ages 18 to 24",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 3 (18 to 24)"
     },
     "PWAGE15DLRSPLS_ipums__agecat01_4": {
      "unit": "proportion",
      "decimals": 1,
      "kind": "share",
      "comparableAcrossRaces": true,
-     "label": "Wages: $15/hr: PWAGE15DLRSPLS ipums, agecat01 4"
+     "label": "Share of workers earning $15 or more per hour, ages 25 to 64",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 4 (25 to 64)"
     },
     "PWAGE15DLRSPLS_ipums__agecat01_5": {
      "unit": "proportion",
      "decimals": 1,
      "kind": "share",
      "comparableAcrossRaces": true,
-     "label": "Wages: $15/hr: PWAGE15DLRSPLS ipums, agecat01 5"
+     "label": "Share of workers earning $15 or more per hour, ages 65 and over",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 5 (65 and over)"
     },
     "nWAGE15DLRSPLS_ipums__agecat01_3": {
-     "label": "Wages: $15/hr: nWAGE15DLRSPLS ipums, agecat01 3 (count)",
+     "label": "Workers earning $15 or more per hour, ages 18 to 24 (count)",
      "unit": "count",
      "comparableAcrossRaces": false,
      "measureType": "count",
      "decimals": 0,
-     "kind": "count"
+     "kind": "count",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 3 (18 to 24)"
     },
     "nWAGE15DLRSPLS_ipums__agecat01_4": {
-     "label": "Wages: $15/hr: nWAGE15DLRSPLS ipums, agecat01 4 (count)",
+     "label": "Workers earning $15 or more per hour, ages 25 to 64 (count)",
      "unit": "count",
      "comparableAcrossRaces": false,
      "measureType": "count",
      "decimals": 0,
-     "kind": "count"
+     "kind": "count",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 4 (25 to 64)"
     },
     "nWAGE15DLRSPLS_ipums__agecat01_5": {
-     "label": "Wages: $15/hr: nWAGE15DLRSPLS ipums, agecat01 5 (count)",
+     "label": "Workers earning $15 or more per hour, ages 65 and over (count)",
      "unit": "count",
      "comparableAcrossRaces": false,
      "measureType": "count",
      "decimals": 0,
-     "kind": "count"
+     "kind": "count",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 5 (65 and over)"
     }
    },
    "reviewed": true,
@@ -160662,13 +160691,16 @@
      "measureType": "count"
     },
     "MEDWAGE_CURRdlrs_ipums__agecat01_3": {
-     "label": "Median Wages: MEDWAGE CURRdlrs ipums, agecat01 3"
+     "label": "Median hourly wage, ages 18 to 24",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 3 (18 to 24)"
     },
     "MEDWAGE_CURRdlrs_ipums__agecat01_4": {
-     "label": "Median Wages: MEDWAGE CURRdlrs ipums, agecat01 4"
+     "label": "Median hourly wage, ages 25 to 64",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 4 (25 to 64)"
     },
     "MEDWAGE_CURRdlrs_ipums__agecat01_5": {
-     "label": "Median Wages: MEDWAGE CURRdlrs ipums, agecat01 5"
+     "label": "Median hourly wage, ages 65 and over",
+     "labelSource": "cx__dl_trackc_nea_wages_15hr_nebraska_geos.agecat01_label = 5 (65 and over)"
     }
    },
    "source": "National Equity Atlas (PolicyLink and USC Equity Research Institute), \"Median wages\" indicator for Nebraska geographies",
