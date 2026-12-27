@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Info } from 'lucide-react';
 import { getGlossaryEntry } from '@/lib/glossary';
 import { Icon } from '@/components/icon';
@@ -12,7 +12,7 @@ const POPOVER_STYLE: CSSProperties = {
   left: 0,
   marginTop: '0.25rem',
   width: '19rem',
-  maxWidth: '85vw',
+  maxWidth: 'calc(100vw - 1rem)',
   background: '#fff',
   border: '1px solid #c9c9c9',
   borderRadius: '6px',
@@ -25,11 +25,44 @@ const POPOVER_STYLE: CSSProperties = {
   fontWeight: 400,
 };
 
+/** gap kept between an open popover and the edge of the viewport (or of the scrolling wrapper that clips it) */
+const EDGE_MARGIN = 8;
+
+/**
+ * The popover is `position:absolute; left:0` of its trigger's wrapper, so its right edge is the trigger's left + its width: a trigger that sits
+ * far to the right (the REI badge at the end of a page title, a right-aligned table header) pushed it past the viewport and the page scrolled
+ * sideways. After it opens (and whenever its content changes) measure it and move it back inside the viewport and inside the nearest
+ * scrolling wrapper. A trigger that already fits is left exactly where it was (left 0).
+ */
+function keepInside(pop: HTMLElement) {
+  pop.style.left = '0px';
+  const box = pop.getBoundingClientRect();
+  let min = EDGE_MARGIN;
+  let max = document.documentElement.clientWidth - EDGE_MARGIN;
+  for (let el: HTMLElement | null = pop.parentElement; el && el !== document.body; el = el.parentElement) {
+    const ox = getComputedStyle(el).overflowX;
+    if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') {
+      const r = el.getBoundingClientRect();
+      min = Math.max(min, r.left + EDGE_MARGIN);
+      max = Math.min(max, r.right - EDGE_MARGIN);
+      break;
+    }
+  }
+  let shift = 0;
+  if (box.right > max) shift = max - box.right;
+  if (box.left + shift < min) shift = min - box.left; // too wide for the room: the left edge wins so the start of the text is readable
+  if (shift !== 0) pop.style.left = `${shift}px`;
+}
+
 function PopoverBody({ activeKey, onSelect }: { activeKey: string; onSelect: (key: string) => void }) {
   const entry = getGlossaryEntry(activeKey);
+  const popRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (popRef.current) keepInside(popRef.current);
+  }, [activeKey]);
   if (!entry) return null;
   return (
-    <div style={POPOVER_STYLE} role="dialog" aria-label={`Definition: ${entry.term}`}>
+    <div ref={popRef} style={POPOVER_STYLE} role="dialog" aria-label={`Definition: ${entry.term}`}>
       <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>{entry.term}</div>
       <div>{entry.definition}</div>
       {entry.related && entry.related.length > 0 && (
@@ -63,7 +96,7 @@ function PopoverBody({ activeKey, onSelect }: { activeKey: string; onSelect: (ke
       )}
       <a
         href="/help#glossary"
-        style={{ display: 'inline-block', marginTop: '0.5rem', fontSize: '0.75rem' }}
+        style={{ display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0 0.5rem', marginLeft: '-0.5rem', marginTop: '0.25rem', fontSize: '0.75rem' }}
       >
         Full glossary →
       </a>

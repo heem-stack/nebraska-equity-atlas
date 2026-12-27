@@ -126,6 +126,17 @@ describe('Section C composite wording is true for what the tables show', () => {
     expect(text(html2)).toMatch(/Asian is not in the ratios below\. It appears with every other race group/);
   });
 
+  test('fix-p12-display: with another unused group ticked as well (Asian + composite) and no composite series, the plural "They appear" no longer covers the composite', () => {
+    const { gaps, evidence } = build([], [WITHOUT]);
+    const html = render(gaps, evidence, ['White', 'Black/African American', 'Asian', PEOPLE_OF_COLOR_COMPOSITE_LABEL]);
+    const unused = /data-testid="gb-unused-selection"[^>]*>([\s\S]*?)<\/p>/.exec(html);
+    expect(unused).not.toBeNull();
+    const t = text(unused![1]);
+    expect(t).not.toMatch(/They appear/);
+    expect(t).toMatch(/Asian appears with every other race group/);
+    expect(t.split('not in the ratios below.')[1]).not.toMatch(/composite/i);
+  });
+
   test('the no-ratio rule and the source-defined row label are unchanged where a composite row exists', () => {
     const { gaps, evidence } = build([WITH], []);
     const html = render(gaps, evidence);

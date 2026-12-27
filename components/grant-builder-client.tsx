@@ -4423,6 +4423,32 @@ export function compositeRowAvailability(
   return { known: withRow.length + withoutRow.length > 0, withRow, withoutRow };
 }
 
+/**
+ * The second sentence of the "not in the ratios below" paragraph: where the ticked groups that are not in a ratio appear. The groups other than the
+ * composite are in every "All race groups and all years" table. The composite group of color has a row only where its source publishes a
+ * composite series, so it is named here only as far as compositeRowAvailability shows (all: "too"; N of M: the count; none or not yet known:
+ * nothing, the composite note below says where it is). A composite alone adds no sentence: that note carries it.
+ */
+export function unusedSelectionSentence(
+  unused: readonly string[],
+  availability: { known: boolean; withRow: readonly unknown[]; withoutRow: readonly unknown[] },
+): string {
+  const others = unused.filter((l) => !compositeSelected([l]));
+  if (others.length === 0) return '';
+  const table = '\u201cAll race groups and all years\u201d table under each indicator';
+  const withComposite = unused.length > others.length;
+  const subject = withComposite ? others.join(', ') : others.length === 1 ? 'It' : 'They';
+  const verb = others.length === 1 ? 'appears' : 'appear';
+  let out = `${subject} ${verb} with every other race group in the ${table}.`;
+  if (withComposite && availability.known && availability.withRow.length > 0) {
+    const total = availability.withRow.length + availability.withoutRow.length;
+    out += availability.withoutRow.length === 0
+      ? ' The composite group of color is in that table too.'
+      : ` The composite group of color is in that table under ${availability.withRow.length} of ${total} indicators.`;
+  }
+  return out;
+}
+
 export function SectionCContent({
   gaps,
   progLabel,
@@ -4488,11 +4514,11 @@ export function SectionCContent({
       {unusedRaceSelections(builtRaces).length > 0 && (
         <p data-testid="gb-unused-selection" style={{ fontSize: '11px', color: '#7A5500', margin: '0 0 8px', lineHeight: 1.5 }}>
           A ratio compares two groups, so {unusedRaceSelections(builtRaces).join(', ')} {unusedRaceSelections(builtRaces).length === 1 ? 'is' : 'are'} not in the ratios below.
-          {/* the composite is not promised here: it has a table row only where its source publishes it, and the composite note below says where */}
-          {unusedRaceSelections(builtRaces).some((l) => !compositeSelected([l])) && (
+          {/* the composite is promised only as far as the tables show (compositeRowAvailability): none, all, or N of M */}
+          {unusedSelectionSentence(unusedRaceSelections(builtRaces), compositeAvailability) && (
             <>
               {' '}
-              {unusedRaceSelections(builtRaces).length === 1 ? 'It appears' : 'They appear'} with every other race group in the &ldquo;All race groups and all years&rdquo; table under each indicator.
+              {unusedSelectionSentence(unusedRaceSelections(builtRaces), compositeAvailability)}
             </>
           )}
         </p>
