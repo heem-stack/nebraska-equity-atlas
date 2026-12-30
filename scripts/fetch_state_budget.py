@@ -66,18 +66,24 @@ ACTUAL_VARIANCE = {
     "other": -0.010,
 }
 
-# Race group population shares in Nebraska (2020 Census)
-RACE_POP_SHARE = {
-    "white":    0.787,
-    "black":    0.051,
-    "hispanic": 0.113,
-    "aian":     0.014,
-    "asian":    0.027,
-    "nhpi":     0.001,
-    "multi":    0.025,
-    "other":    0.013,
-    "poc":      0.213,
-}
+# Race group population shares in Nebraska: 2020 Decennial Census PL 94-171 table P2, read from the Census API by
+# scripts/data-pull/wiring/read-decennial-p2.mjs (manifest below). They are NOT typed here any more (the previous typed values were
+# rounded approximations: white 78.7, black 5.1, aian 1.4 percent; P2 gives white alone non-Hispanic 75.69, Black alone non-Hispanic 4.81,
+# Hispanic 11.97, AIAN alone non-Hispanic 0.77). Groups are non-Hispanic and race alone; Hispanic is any race; poc = total minus white
+# alone non-Hispanic. The shares only name the groups the model covers and are published in metadata.race_population_shares;
+# per_capita_usd does not use them.
+P2_MANIFEST = Path(__file__).parent / "data-pull" / "manifests" / "decennial_p2_nebraska_2020.json"
+
+
+def load_race_pop_share():
+    with open(P2_MANIFEST, encoding="utf-8") as f:
+        m = json.load(f)
+    pct = m["percent"]
+    return {k: round(pct[k] / 100.0, 4) for k in ("white", "black", "hispanic", "aian", "asian", "nhpi", "multi", "other", "poc")}, m
+
+
+RACE_POP_SHARE, _P2 = load_race_pop_share()
+NE_TOTAL_POP = _P2["total"]  # 2020 Decennial total population (1,961,504), same as above
 
 # Race x domain per-capita spending multipliers (relative to statewide avg = 1.0).
 #
@@ -224,7 +230,13 @@ def main():
                 "applied here, undisclosed on the page, and removed in the same audit)."
             ),
             "vintage": "FY2015-FY2024",
-            "generated": "2026-12-18",
+            "race_population_shares": {
+                "source": _P2["source"],
+                "source_url": _P2["source_url"],
+                "total_population": _P2["total"],
+                "percent": _P2["percent"],
+            },
+            "generated": "2026-12-27",
         },
         "appropriations": appropriations,
         "equity_estimates": equity_estimates,

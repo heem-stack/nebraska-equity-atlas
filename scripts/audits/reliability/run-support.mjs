@@ -56,13 +56,16 @@ export const peakRssMB = () => Math.round(process.resourceUsage().maxRSS / 1024)
 export const cpuCount = () => os.cpus().length;
 
 /**
- * precision_basis per indicator id, as the registry will carry it. Priority (same as stat-datawriter's registry builder: a manifest value wins):
- *   topic sessions' scripts/data-pull/manifests/*_indicator_metadata.json  >  public/data/indicator_registry.json  >  scripts/audits/reliability/precision-basis.generated.json
+ * precision_basis per indicator id, as the registry will carry it. Priority (same as the registry builder: a registry-overrides.json precisionBasis decision wins, then a manifest value):
+ *   scripts/data-quality/registry-overrides.json precisionBasis.ids  >  topic sessions' scripts/data-pull/manifests/*_indicator_metadata.json  >  public/data/indicator_registry.json  >  scripts/audits/reliability/precision-basis.generated.json
  * The generated file is the topic-reliability evidence-backed override (precision-basis-evidence.json says why each value is there).
  */
 export function loadBasisMap(root) {
   const map = new Map();
   const put = (id, b) => { if (id && b && !map.has(id)) map.set(id, b); };
+  // Wave 1D: a hand decision in registry-overrides.json precisionBasis.ids wins over everything below, exactly as build-registry.mjs applies it
+  // (e.g. the ACS controlled totals: the Census publishes M = -555555555, so no margin exists and the basis is source_publishes_none, not a stale manifest 'moe').
+  try { for (const [id, b] of Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'data-quality', 'registry-overrides.json'), 'utf8').replace(/^\uFEFF/, '')).precisionBasis?.ids ?? {})) put(id, b); } catch { /* no overrides file */ }
   const manDir = path.join(root, 'scripts', 'data-pull', 'manifests');
   try { for (const f of fs.readdirSync(manDir).filter(x => x.endsWith('_indicator_metadata.json'))) { try { for (const [id, m] of Object.entries(JSON.parse(fs.readFileSync(path.join(manDir, f), 'utf8')))) if (m && typeof m === 'object') put(id, m.precision_basis); } catch { /* unreadable manifest */ } } } catch { /* no manifests */ }
   try { for (const [id, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'public', 'data', 'indicator_registry.json'), 'utf8')).indicators)) put(id, e.precision_basis); } catch { /* no registry */ }

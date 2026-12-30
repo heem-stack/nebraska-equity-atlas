@@ -107,8 +107,11 @@ if (process.argv.includes('--update-baseline') && !perLevel) {
   const accept = process.argv.includes('--accept-gaps');
   const knownGaps = !prevKnown || accept ? [...new Set(cur)].sort() : prevKnown.filter((k) => cur.includes(k)); // without --accept-gaps the known list can only shrink
   const added = cur.filter((k) => prevKnown && !prevKnown.includes(k));
+  // --accept-reason TEXT: why the gaps accepted by THIS run are known (stored per gap key in knownGapNotes; earlier notes are kept, a note whose gap is gone is dropped)
+  const notes: Record<string, string> = Object.fromEntries(Object.entries((prev.knownGapNotes ?? {}) as Record<string, string>).filter(([k]) => knownGaps.includes(k)));
+  if (accept) for (const k of cur.filter((x) => prevKnown && !prevKnown.includes(x))) notes[k] = arg('accept-reason') ?? 'accepted without a stated reason'; // arg() is string | undefined: the fallback must be applied here, not as arg's default
   if (added.length && !accept) console.error(`NEW gated gaps not recorded (pass --accept-gaps to record them): ${added.length}\n  ${added.slice(0, 10).join('\n  ')}`);
-  fs.writeFileSync(BASE, JSON.stringify({ knownGaps, note: 'recorded floor: the gate fails when a metric drops below (or, for lower-is-better, rises above) these values. Raise only via run.mjs --update-baseline after a full exhaustive run.', recordedAt: summary.generatedAt, ...(reset ? { metricsResetReason: arg('reset-reason', 'scan changed') } : {}), metrics: next }, null, 1));
+  fs.writeFileSync(BASE, JSON.stringify({ knownGaps, note: 'recorded floor: the gate fails when a metric drops below (or, for lower-is-better, rises above) these values. Raise only via run.mjs --update-baseline after a full exhaustive run.', recordedAt: summary.generatedAt, ...(reset ? { metricsResetReason: arg('reset-reason', 'scan changed') } : prev.metricsResetReason ? { metricsResetReason: prev.metricsResetReason } : {}), ...(Object.keys(notes).length ? { knownGapNotes: notes } : {}), metrics: next }, null, 1));
 }
 let failed = 0;
 if (process.argv.includes('--check')) {
