@@ -1,0 +1,1215 @@
+{
+ "note": "Public Census numbers fetched 2026-12-27 from api.census.gov /data/<year>/acs/acs1 get=group(B12001) and group(B12002A..G) (key in-process, not stored). B12001 = all-race sex by marital status, population 15 and over. Cell keys are level|geography|year. served = value in mismatch-cells.jsonl (source-verify, 2026-12-27).",
+ "b12001": {
+  "county|31109|2010": {
+   "001": 229939,
+   "003": 43738,
+   "009": 1666,
+   "010": 11318,
+   "012": 35368,
+   "018": 7562,
+   "019": 11981
+  },
+  "county|31153|2010": {
+   "001": 120829,
+   "003": 17595,
+   "009": 683,
+   "010": 3486,
+   "012": 12941,
+   "018": 3926,
+   "019": 5930
+  },
+  "county|31109|2011": {
+   "001": 233579,
+   "003": 46927,
+   "009": 2045,
+   "010": 11013,
+   "012": 37177,
+   "018": 7584,
+   "019": 15211
+  },
+  "county|31153|2011": {
+   "001": 123716,
+   "003": 16778,
+   "009": 783,
+   "010": 4780,
+   "012": 14199,
+   "018": 3152,
+   "019": 5967
+  },
+  "county|31153|2012": {
+   "001": 125752,
+   "003": 17518,
+   "009": 767,
+   "010": 5662,
+   "012": 14961,
+   "018": 4210,
+   "019": 7701
+  },
+  "county|31153|2013": {
+   "001": 128944,
+   "003": 20206,
+   "009": 1447,
+   "010": 5166,
+   "012": 17342,
+   "018": 4581,
+   "019": 7542
+  },
+  "county|31153|2014": {
+   "001": 131133,
+   "003": 19717,
+   "009": 1353,
+   "010": 5207,
+   "012": 13931,
+   "018": 3866,
+   "019": 7615
+  },
+  "county|31153|2015": {
+   "001": 134384,
+   "003": 20756,
+   "009": 646,
+   "010": 4362,
+   "012": 15151,
+   "018": 3869,
+   "019": 7772
+  },
+  "county|31153|2016": {
+   "001": 137176,
+   "003": 20843,
+   "009": 1689,
+   "010": 6006,
+   "012": 17264,
+   "018": 4692,
+   "019": 10576
+  },
+  "county|31153|2017": {
+   "001": 140082,
+   "003": 20098,
+   "009": 1163,
+   "010": 6497,
+   "012": 17162,
+   "018": 3905,
+   "019": 6913
+  },
+  "county|31153|2018": {
+   "001": 142229,
+   "003": 23856,
+   "009": 1078,
+   "010": 6361,
+   "012": 17207,
+   "018": 4248,
+   "019": 8270
+  },
+  "county|31153|2019": {
+   "001": 144734,
+   "003": 20968,
+   "009": 761,
+   "010": 5589,
+   "012": 18550,
+   "018": 4525,
+   "019": 7360
+  },
+  "county|31153|2021": {
+   "001": 150663,
+   "003": 22985,
+   "009": 956,
+   "010": 6293,
+   "012": 19000,
+   "018": 4352,
+   "019": 10164
+  },
+  "county|31153|2022": {
+   "001": 154008,
+   "003": 21122,
+   "009": 1095,
+   "010": 8127,
+   "012": 18415,
+   "018": 4103,
+   "019": 8902
+  },
+  "county|31109|2023": {
+   "001": 266815,
+   "003": 55819,
+   "009": 2948,
+   "010": 10711,
+   "012": 46089,
+   "018": 8364,
+   "019": 15521
+  },
+  "county|31153|2023": {
+   "001": 157188,
+   "003": 24037,
+   "009": 1559,
+   "010": 7205,
+   "012": 18994,
+   "018": 3603,
+   "019": 9889
+  },
+  "county|31153|2024": {
+   "001": 162104,
+   "003": 26346,
+   "009": 1679,
+   "010": 4792,
+   "012": 21557,
+   "018": 4678,
+   "019": 8161
+  },
+  "county|31153|2025": {
+   "001": 165699,
+   "003": 26206,
+   "009": 2283,
+   "010": 5902,
+   "012": 21499,
+   "018": 5374,
+   "019": 8106
+  },
+  "place|City:Lincoln|2010": {
+   "001": 207651,
+   "003": 40697,
+   "009": 1515,
+   "010": 10610,
+   "012": 33289,
+   "018": 6882,
+   "019": 11369
+  },
+  "place|City:Lincoln|2011": {
+   "001": 212065,
+   "003": 44625,
+   "009": 1889,
+   "010": 9689,
+   "012": 35102,
+   "018": 7112,
+   "019": 14615
+  }
+ },
+ "race_tables_unpublished": {
+  "county|31109|2010": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 208597,
+    "B": 7398,
+    "C": "null",
+    "D": 8254,
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 224249,
+   "B12001_total": 229939
+  },
+  "county|31153|2010": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 108411,
+    "B": 4808,
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 113219,
+   "B12001_total": 120829
+  },
+  "county|31109|2011": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 210795,
+    "B": 7951,
+    "C": "null",
+    "D": 8696,
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 227442,
+   "B12001_total": 233579
+  },
+  "county|31153|2011": {
+   "race_tables_without_a_published_total": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 111408,
+    "B": "null",
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 111408,
+   "B12001_total": 123716
+  },
+  "county|31153|2012": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 113659,
+    "B": 4675,
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 118334,
+   "B12001_total": 125752
+  },
+  "county|31153|2013": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 114582,
+    "B": 5143,
+    "C": "null",
+    "D": 3045,
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 122770,
+   "B12001_total": 128944
+  },
+  "county|31153|2014": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 118145,
+    "B": 5430,
+    "C": "null",
+    "D": 3222,
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 126797,
+   "B12001_total": 131133
+  },
+  "county|31153|2015": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 120230,
+    "B": 5867,
+    "C": "null",
+    "D": 3660,
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 129757,
+   "B12001_total": 134384
+  },
+  "county|31153|2016": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 123154,
+    "B": 5378,
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 128532,
+   "B12001_total": 137176
+  },
+  "county|31153|2017": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 123205,
+    "B": 4910,
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 128115,
+   "B12001_total": 140082
+  },
+  "county|31153|2018": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "race_tables_total": {
+    "A": 124166,
+    "B": 5628,
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": 4380
+   },
+   "sum_A_to_G_of_published": 134174,
+   "B12001_total": 142229
+  },
+  "county|31153|2019": {
+   "race_tables_without_a_published_total": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 127225,
+    "B": "null",
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 127225,
+   "B12001_total": 144734
+  },
+  "county|31153|2021": {
+   "race_tables_without_a_published_total": [
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "race_tables_total": {
+    "A": 124263,
+    "B": "null",
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": 5533,
+    "G": 10176
+   },
+   "sum_A_to_G_of_published": 139972,
+   "B12001_total": 150663
+  },
+  "county|31153|2022": {
+   "race_tables_without_a_published_total": [
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "race_tables_total": {
+    "A": 125881,
+    "B": "null",
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": 4767,
+    "G": 11555
+   },
+   "sum_A_to_G_of_published": 142203,
+   "B12001_total": 154008
+  },
+  "county|31109|2023": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F"
+   ],
+   "race_tables_total": {
+    "A": 220230,
+    "B": 8003,
+    "C": "null",
+    "D": 10880,
+    "E": "null",
+    "F": "null",
+    "G": 19768
+   },
+   "sum_A_to_G_of_published": 258881,
+   "B12001_total": 266815
+  },
+  "county|31153|2023": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "race_tables_total": {
+    "A": 125989,
+    "B": 6124,
+    "C": "null",
+    "D": "null",
+    "E": "null",
+    "F": "null",
+    "G": 11004
+   },
+   "sum_A_to_G_of_published": 143117,
+   "B12001_total": 157188
+  },
+  "county|31153|2024": {
+   "race_tables_without_a_published_total": [
+    "B",
+    "C",
+    "E",
+    "F"
+   ],
+   "race_tables_total": {
+    "A": 129697,
+    "B": "null",
+    "C": "null",
+    "D": 4980,
+    "E": "null",
+    "F": "null",
+    "G": 16866
+   },
+   "sum_A_to_G_of_published": 151543,
+   "B12001_total": 162104
+  },
+  "county|31153|2025": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F"
+   ],
+   "race_tables_total": {
+    "A": 128901,
+    "B": 6996,
+    "C": "null",
+    "D": 5050,
+    "E": "null",
+    "F": "null",
+    "G": 17219
+   },
+   "sum_A_to_G_of_published": 158166,
+   "B12001_total": 165699
+  },
+  "place|City:Lincoln|2010": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 186565,
+    "B": 7349,
+    "C": "null",
+    "D": 8229,
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 202143,
+   "B12001_total": 207651
+  },
+  "place|City:Lincoln|2011": {
+   "race_tables_without_a_published_total": [
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "race_tables_total": {
+    "A": 189838,
+    "B": 7780,
+    "C": "null",
+    "D": 8461,
+    "E": "null",
+    "F": "null",
+    "G": "null"
+   },
+   "sum_A_to_G_of_published": 206079,
+   "B12001_total": 212065
+  }
+ },
+ "cells": [
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2010",
+   "served": 10.13
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2010",
+   "served": 7.79
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2010",
+   "served": 34.4
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2010",
+   "served": 25.27
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2010",
+   "served": 229939
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2010",
+   "served": 120829
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2010",
+   "served": 4.01
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2010",
+   "served": 3.81
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2011",
+   "served": 11.23
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2011",
+   "served": 8.69
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2011",
+   "served": 36.01
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2011",
+   "served": 25.04
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2011",
+   "served": 233579
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2011",
+   "served": 123716
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2011",
+   "served": 4.12
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2011",
+   "served": 3.18
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2012",
+   "served": 10.63
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2012",
+   "served": 25.83
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2012",
+   "served": 125752
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2012",
+   "served": 3.96
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2013",
+   "served": 9.86
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2013",
+   "served": 29.12
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2013",
+   "served": 128944
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2013",
+   "served": 4.67
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2014",
+   "served": 9.78
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2014",
+   "served": 25.66
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2014",
+   "served": 131133
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2014",
+   "served": 3.98
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2015",
+   "served": 9.03
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2015",
+   "served": 26.72
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2015",
+   "served": 134384
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2015",
+   "served": 3.36
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2016",
+   "served": 12.09
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2016",
+   "served": 27.78
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2016",
+   "served": 137176
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2016",
+   "served": 4.65
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2017",
+   "served": 9.57
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2017",
+   "served": 26.6
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2017",
+   "served": 140082
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2017",
+   "served": 3.62
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2018",
+   "served": 10.29
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2018",
+   "served": 28.87
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2018",
+   "served": 142229
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2018",
+   "served": 3.74
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2019",
+   "served": 8.95
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2019",
+   "served": 27.3
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2019",
+   "served": 144734
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2019",
+   "served": 3.65
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2021",
+   "served": 10.92
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2021",
+   "served": 27.87
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2021",
+   "served": 150663
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2021",
+   "served": 3.52
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2022",
+   "served": 11.06
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2022",
+   "served": 25.67
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2022",
+   "served": 154008
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2022",
+   "served": 3.38
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2023",
+   "served": 9.83
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2023",
+   "served": 10.87
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2023",
+   "served": 38.19
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2023",
+   "served": 27.38
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2023",
+   "served": 266815
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2023",
+   "served": 157188
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31109",
+   "race": "all",
+   "year": "2023",
+   "served": 4.24
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2023",
+   "served": 3.28
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2024",
+   "served": 7.99
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2024",
+   "served": 29.55
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2024",
+   "served": 162104
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2024",
+   "served": 3.92
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2025",
+   "served": 8.45
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2025",
+   "served": 28.79
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2025",
+   "served": 165699
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "county",
+   "gid": "31153",
+   "race": "all",
+   "year": "2025",
+   "served": 4.62
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2010",
+   "served": 10.58
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2010",
+   "served": 35.63
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2010",
+   "served": 207651
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2010",
+   "served": 4.04
+  },
+  {
+   "id": "acs1_b12002_divorced_rate",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2011",
+   "served": 11.46
+  },
+  {
+   "id": "acs1_b12002_never_married_rate",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2011",
+   "served": 37.6
+  },
+  {
+   "id": "acs1_b12002_population_15plus",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2011",
+   "served": 212065
+  },
+  {
+   "id": "acs1_b12002_widowed_rate",
+   "level": "place",
+   "gid": "City:Lincoln",
+   "race": "all",
+   "year": "2011",
+   "served": 4.24
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "note": "HAND-WRITTEN origin specs for series that no generator declares in a machine-readable way. Each entry names the verifier family (lib/backends/censusds.mjs), the origin API and the transform, with a note on where the claim comes from (the pull script that produced the series). Transcribed from scripts/data-pull/* and scripts/audits/census-verify/other.mjs. Reviewed by hand, never regenerated.",
+  "series": {
+    "dec_pl94171_population": { "family": "dec", "dec": "pop", "note": "scripts/data-pull/demographics/dec_pl.mjs: api.census.gov/data/{2010,2020}/dec/pl P2 lines (2010 P002xxx, 2020 P2_xxxN); white = non-Hispanic White alone (P2 line 5), hispanic = P2 line 2" },
+    "dec_pl94171_population_share": { "family": "dec", "dec": "share", "note": "share = 100 * race / total (P2 line 1)" },
+    "dec_pl94171_population_change_2010_2020_pct": { "family": "dec", "dec": "change", "note": "100 * (P2020 - P2010) / P2010; suppressed (low_n) when the 2010 base is under 50" },
+    "pep_v2025_population": { "family": "pep", "pep": "pop", "note": "scripts/data-pull/demographics/pep_charv.mjs: api.census.gov/data/2025/pep/charv, MONTH=7 SEX=0 AGE=0000 UNIVERSE=R, POPGROUP/HISP per race" },
+    "pep_v2025_population_share": { "family": "pep", "pep": "share", "note": "share = 100 * race / all-race population" },
+    "sahie_uninsured_under65_pct": { "family": "sahie", "age": "0", "note": "scripts/data-pull/health_social_infra/pull_sahie.py: timeseries/healthins/sahie PCTUI_PT, AGECAT=0 SEXCAT=0 IPRCAT=0, RACECAT 0..7" },
+    "sahie_uninsured_under19_pct": { "family": "sahie", "age": "4", "note": "AGECAT=4 (under 19)" },
+    "saipe_poverty_rate": { "family": "saipe", "col": "SAEPOVRTALL_PT", "kind": "rate", "note": "scripts/data-pull/economics/saipe_poverty_income.py: timeseries/poverty/saipe" },
+    "saipe_child_poverty_rate": { "family": "saipe", "col": "SAEPOVRT0_17_PT", "kind": "rate", "note": "SAIPE ages 0-17 poverty percent" },
+    "saipe_median_household_income": { "family": "saipe", "col": "SAEMHI_PT", "kind": "median", "note": "SAIPE median household income" },
+    "saipe_poverty_count": { "family": "saipe", "col": "SAEPOVALL_PT", "kind": "count", "note": "SAIPE people in poverty" },
+    "cbp_establishments": { "family": "cbp", "col": "ESTAB", "mult": 1, "note": "api.census.gov/data/<year>/cbp NAICS=00 (all sectors); NAICS vintage by year" },
+    "cbp_employment": { "family": "cbp", "col": "EMP", "mult": 1, "note": "CBP mid-March employment" },
+    "cbp_annual_payroll": { "family": "cbp", "col": "PAYANN", "mult": 1000, "note": "CBP PAYANN is in $1,000; served in dollars (documented x1000 transform)" },
+    "nonemployer_establishments": { "family": "nonemp", "col": "NESTAB", "mult": 1, "note": "api.census.gov/data/<year>/nonemp NAICS=00" },
+    "nonemployer_receipts": { "family": "nonemp", "col": "NRCPTOT", "mult": 1000, "note": "NRCPTOT is in $1,000; served in dollars (documented x1000 transform)" }
+  }
+}

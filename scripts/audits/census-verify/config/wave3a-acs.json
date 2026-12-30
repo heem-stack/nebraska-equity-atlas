@@ -1,0 +1,1007 @@
+[
+ {
+  "id": "acs_commute_share_walked",
+  "family": "cfg-wave3a",
+  "domain": "workforce",
+  "table": "B08105",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   5
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "5": "Walked"
+  },
+  "levels": [
+   "state",
+   "county",
+   "place",
+   "zcta",
+   "tract"
+  ],
+  "years": [
+   2010,
+   2014
+  ],
+  "_generator": "scripts/data-pull/health_social_infra/specs.py (b08105 / b08301, acs5_commute_walked_pct -> acs_commute_share_walked via assemble.py)"
+ },
+ {
+  "id": "acs_commute_share_walked",
+  "family": "cfg-wave3a",
+  "domain": "workforce",
+  "table": "B08301",
+  "mode": "all",
+  "kind": "rate",
+  "num": [
+   19
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "19": "Walked"
+  },
+  "levels": [
+   "state",
+   "county",
+   "place",
+   "zcta",
+   "tract"
+  ],
+  "years": [
+   2010,
+   2014
+  ],
+  "_generator": "scripts/data-pull/health_social_infra/specs.py (b08105 / b08301, acs5_commute_walked_pct -> acs_commute_share_walked via assemble.py)"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "white",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "3": "White alone"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "black",
+  "num": [
+   4
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "4": "Black or African American alone"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "aian",
+  "num": [
+   5
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "5": "American Indian and Alaska Native alone"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "asian",
+  "num": [
+   6
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "6": "Asian alone"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "nhpi",
+  "num": [
+   7
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "7": "Native Hawaiian and Other Pacific Islander alone"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "other",
+  "num": [
+   8
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "8": "Some other race alone"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "multiracial",
+  "num": [
+   9
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "9": "Two or more races"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "DEM001",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "hispanic",
+  "num": [
+   12
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "12": "Hispanic or Latino"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "white",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "3": "White alone"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "black",
+  "num": [
+   4
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "4": "Black or African American alone"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "aian",
+  "num": [
+   5
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "5": "American Indian and Alaska Native alone"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "asian",
+  "num": [
+   6
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "6": "Asian alone"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "nhpi",
+  "num": [
+   7
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "7": "Native Hawaiian and Other Pacific Islander alone"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "other",
+  "num": [
+   8
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "8": "Some other race alone"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "multiracial",
+  "num": [
+   9
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "9": "Two or more races"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs_racial_composition_zcta",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03002",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "hispanic",
+  "num": [
+   12
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "12": "Hispanic or Latino"
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B02001",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "white",
+  "num": [
+   2
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "2": "White alone"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B02001",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "black",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "3": "Black or African American alone"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B02001",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "aian",
+  "num": [
+   4
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "4": "American Indian and Alaska Native alone"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B02001",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "asian",
+  "num": [
+   5
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "5": "Asian alone"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B02001",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "nhpi",
+  "num": [
+   6
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "6": "Native Hawaiian and Other Pacific Islander alone"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B02001",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "other",
+  "num": [
+   7
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "7": "Some other race alone"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B02001",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "multiracial",
+  "num": [
+   8
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "8": "Two or more races"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.race_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B03003",
+  "mode": "all",
+  "kind": "rate",
+  "raceGroup": "hispanic",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "3": "Hispanic or Latino"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "population.nebraska_total_2023",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B01003",
+  "mode": "all",
+  "kind": "count",
+  "vars": [
+   1
+  ],
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "public/data/indicator_registry.json (source: ACS 5-year 2019-2023, table B01003 total population)"
+ },
+ {
+  "id": "racial_composition",
+  "family": "cfg-wave3a",
+  "domain": "demographics",
+  "table": "B01001",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   1
+  ],
+  "den": [],
+  "denFrom": {
+   "table": "B01001",
+   "items": [
+    1
+   ]
+  },
+  "levels": [
+   "zcta"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "hs_graduation_rate",
+  "family": "cfg-wave3a",
+  "domain": "education",
+  "table": "B15003",
+  "mode": "all",
+  "kind": "rate",
+  "num": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "17": "Regular high school diploma",
+   "25": "Doctorate"
+  },
+  "levels": [
+   "place"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "nea_sj_acs_pct_poverty_60plus",
+  "family": "cfg-wave3a",
+  "domain": "economics",
+  "table": "B17020",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   7,
+   8,
+   9
+  ],
+  "den": [
+   7,
+   8,
+   9,
+   15,
+   16,
+   17
+  ],
+  "hints": {
+   "7": "60 to 74",
+   "9": "85 years",
+   "15": "60 to 74",
+   "17": "85 years"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs5_2024.broadband_subscription",
+  "family": "cfg-wave3a",
+  "domain": "infrastructure",
+  "table": "B28009",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   4
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "4": "broadband"
+  },
+  "allTable": "B28002",
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs5_2024.moved_in_past_year",
+  "family": "cfg-wave3a",
+  "domain": "housing",
+  "table": "B07004",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "3": "Moved within same county",
+   "6": "abroad"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs5_2024.moved_in_past_year",
+  "family": "cfg-wave3a",
+  "domain": "housing",
+  "table": "B07003",
+  "mode": "all",
+  "kind": "rate",
+  "num": [
+   7,
+   10,
+   13,
+   16
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "7": "Moved within same county",
+   "10": "different county",
+   "13": "different state",
+   "16": "abroad"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2024,
+   2024
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "economics.acs_ne_owner_cost_burden_30plus_with_mortgage_2023",
+  "family": "cfg-wave3a",
+  "domain": "housing",
+  "table": "B25140",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   3
+  ],
+  "den": [
+   2
+  ],
+  "hints": {
+   "2": "with a Mortgage",
+   "3": "Over 30"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "economics.acs_ne_housing_pre1940_share_2023",
+  "family": "cfg-wave3a",
+  "domain": "housing",
+  "table": "B25034",
+  "mode": "all",
+  "kind": "rate",
+  "num": [
+   10,
+   11
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "10": "1940 to 1949",
+   "11": "1939 or earlier"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "acs5_2023_b25003_renter_rate",
+  "family": "cfg-wave3a",
+  "domain": "housing",
+  "table": "B25003",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   3
+  ],
+  "den": [
+   1
+  ],
+  "hints": {
+   "3": "Renter"
+  },
+  "levels": [
+   "state"
+  ],
+  "years": [
+   2023,
+   2023
+  ],
+  "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+ },
+ {
+  "id": "occupational_representation",
+  "family": "cfg-wave3a",
+  "domain": "economics",
+  "table": "C24010",
+  "mode": "iter",
+  "kind": "rate",
+  "num": [
+   3,
+   9
+  ],
+  "den": [
+   1
+  ],
+  "scale": 1,
+  "hints": {
+   "3": "Male.*Management",
+   "9": "Female.*Management"
+  },
+  "levels": [
+   "state",
+   "county"
+  ],
+  "years": [
+   2022,
+   2022
+  ],
+  "_generator": "sibling:staging/race_data_pipeline/economics/fetch_economics_race.py"
+ }
+]

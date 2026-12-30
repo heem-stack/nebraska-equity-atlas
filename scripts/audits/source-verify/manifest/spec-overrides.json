@@ -1,0 +1,116 @@
+{
+ "note": "Verifier spec overrides, kept apart from the generated source-manifest.json. Registration needed (coordinator, Wave 1A owns the shared files): in scripts/audits/source-verify/lib/adapters.mjs loadDemographicsSpecs(), after `out.push(spec)` add `if (s.baseTable) spec.allTable = s.baseTable;` (the 5-year twins and the now_married / separated twins are not overridden here: they were not mismatched and were not re-tested; the generator declares baseTable: B12001 for the B12002 marital-status specs; the adapter drops it), or merge this file in build-manifest.mjs. ROUND 2: specWindows (below) lists the vintage windows the verifier must give the plain-table specs so the generator-documented alternative tables own the older vintages (Wave 1A flagged 54,663 cells as origin_not_published; all re-derive from C14007A-I, B23001 and C23002A-I). Registration: when building a series spec, set spec.years from this list by table (a spec with no entry keeps no window).",
+ "overrides": {
+  "acs1_b12002_never_married_rate": {
+   "allTable": "B12001"
+  },
+  "acs1_b12002_widowed_rate": {
+   "allTable": "B12001"
+  },
+  "acs1_b12002_divorced_rate": {
+   "allTable": "B12001"
+  },
+  "acs1_b12002_population_15plus": {
+   "allTable": "B12001"
+  }
+ },
+ "evidence": "manifest/evidence/b12002-allrace-b12001.json; generator declaration scripts/data-pull/demographics/specs/acs_specs.mjs line 119 and 126 (baseTable: B12001)",
+ "specWindows": {
+  "acs5_b14007_enrolled_students": [
+   {
+    "table": "B14007",
+    "years": [
+     2012,
+     2024
+    ]
+   },
+   {
+    "table": "C14007",
+    "years": [
+     2010,
+     2011
+    ]
+   }
+  ],
+  "acs5_b14007_college_students": [
+   {
+    "table": "B14007",
+    "years": [
+     2012,
+     2024
+    ]
+   },
+   {
+    "table": "C14007",
+    "years": [
+     2010,
+     2011
+    ]
+   }
+  ],
+  "acs5_b14007_enrolled_rate": [
+   {
+    "table": "B14007",
+    "years": [
+     2012,
+     2024
+    ]
+   },
+   {
+    "table": "C14007",
+    "years": [
+     2010,
+     2011
+    ]
+   }
+  ],
+  "acs_unemployment_rate_v2": [
+   {
+    "table": "B23025",
+    "years": [
+     2011,
+     2024
+    ]
+   },
+   {
+    "table": "B23001",
+    "years": [
+     2010,
+     2010
+    ]
+   }
+  ],
+  "acs_labor_force_participation_rate": [
+   {
+    "table": "B23025",
+    "years": [
+     2011,
+     2024
+    ]
+   },
+   {
+    "table": "B23001",
+    "years": [
+     2010,
+     2010
+    ]
+   }
+  ],
+  "acs_employment_population_ratio": [
+   {
+    "table": "B23025",
+    "years": [
+     2011,
+     2024
+    ]
+   },
+   {
+    "table": "B23001",
+    "years": [
+     2010,
+     2010
+    ]
+   }
+  ]
+ }
+}

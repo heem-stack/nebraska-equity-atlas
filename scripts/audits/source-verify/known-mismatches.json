@@ -1,0 +1,4 @@
+{
+  "note": "Triage of MISMATCH cells the verifier reports. A series listed here with an owner and a reason is 'explained' for `data:verify-source:check -- --strict`; max_cells caps how many mismatched cells the triage covers. The verifier never fixes data and never edits this file: a human adds an entry after reading the report.",
+  "series": {}
+}

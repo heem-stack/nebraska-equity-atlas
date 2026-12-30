@@ -1,0 +1,199 @@
+{
+ "_doc": "NOT LOADED (file name starts with underscore, census-verify/lib/specs.mjs skips it). Specs of three series whose served rows carry SEVERAL measures under one id. lib/backends/acs.mjs keys specs by series id only and the shared served extract (census-verify/lib/served.mjs) drops the measure, so declaring these today would compare every row with the first spec (false mismatches). Enable after acs.mjs selects the spec by row.meas (spec field `measure`) and the extract carries meas: move these entries into wave3a-acs.json. Formulas are the ones moe-extra.mjs reproduced on every shown cell (archived formulas.json). nea_economics_snap_takeup.snap_takeup_ratio (served 0.9185 = SNAP share / poverty share, both B22005<L> / B17001<L> line 2 over line 1, ratio of two proportions) has no spec form in the engine (kind ratio is for two published medians); it needs a new kind, so it is not listed.",
+ "specs": [
+  {
+   "id": "acs5_2023_b25024_units_in_structure",
+   "family": "cfg-wave3a-pending",
+   "domain": "housing",
+   "table": "B25024",
+   "mode": "all",
+   "kind": "rate",
+   "measure": "pct_single_family",
+   "num": [
+    2,
+    3
+   ],
+   "den": [
+    1
+   ],
+   "levels": [
+    "state",
+    "county"
+   ],
+   "years": [
+    2023,
+    2023
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  },
+  {
+   "id": "acs5_2023_b25024_units_in_structure",
+   "family": "cfg-wave3a-pending",
+   "domain": "housing",
+   "table": "B25024",
+   "mode": "all",
+   "kind": "rate",
+   "measure": "pct_multifamily_5plus_units",
+   "num": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "den": [
+    1
+   ],
+   "levels": [
+    "state",
+    "county"
+   ],
+   "years": [
+    2023,
+    2023
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  },
+  {
+   "id": "acs5_2023_b25024_units_in_structure",
+   "family": "cfg-wave3a-pending",
+   "domain": "housing",
+   "table": "B25024",
+   "mode": "all",
+   "kind": "rate",
+   "measure": "pct_mobile_home_or_other",
+   "num": [
+    10,
+    11
+   ],
+   "den": [
+    1
+   ],
+   "levels": [
+    "state",
+    "county"
+   ],
+   "years": [
+    2023,
+    2023
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  },
+  {
+   "id": "nea_disability_pct_acs_2024",
+   "family": "cfg-wave3a-pending",
+   "domain": "economics",
+   "table": "B18101",
+   "mode": "iter",
+   "kind": "rate",
+   "measure": "pct_disability",
+   "num": [
+    3,
+    6,
+    9
+   ],
+   "den": [
+    1
+   ],
+   "levels": [
+    "state"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  },
+  {
+   "id": "nea_disability_pct_acs_2024",
+   "family": "cfg-wave3a-pending",
+   "domain": "economics",
+   "table": "B18101",
+   "mode": "iter",
+   "kind": "rate",
+   "measure": "pct_disability_under18",
+   "num": [
+    3
+   ],
+   "den": [
+    2
+   ],
+   "levels": [
+    "state"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  },
+  {
+   "id": "nea_disability_pct_acs_2024",
+   "family": "cfg-wave3a-pending",
+   "domain": "economics",
+   "table": "B18101",
+   "mode": "iter",
+   "kind": "rate",
+   "measure": "pct_disability_18_64",
+   "num": [
+    6
+   ],
+   "den": [
+    5
+   ],
+   "levels": [
+    "state"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  },
+  {
+   "id": "nea_economics_snap_takeup",
+   "family": "cfg-wave3a-pending",
+   "domain": "economics",
+   "table": "B17001",
+   "mode": "iter",
+   "kind": "rate",
+   "measure": "poverty_pct",
+   "num": [
+    2
+   ],
+   "den": [
+    1
+   ],
+   "levels": [
+    "state"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  },
+  {
+   "id": "nea_economics_snap_takeup",
+   "family": "cfg-wave3a-pending",
+   "domain": "economics",
+   "table": "B22005",
+   "mode": "iter",
+   "kind": "rate",
+   "measure": "snap_households_pct",
+   "num": [
+    2
+   ],
+   "den": [
+    1
+   ],
+   "levels": [
+    "state"
+   ],
+   "years": [
+    2024,
+    2024
+   ],
+   "_generator": "scripts/audits/census-verify/moe-extra.mjs"
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "_doc": "Wave 1D lineage proof (prove-alt-origin-2010.mjs): served cells vs the Census API tables the generators actually use: C14007A-I (acs5_b14007_* 2010-2011; all = sum of A-G) and B23001 (all-race 2010 labor series). B14007 and B23025 are not published for those vintages (HTTP 404), so the verifier rule named the wrong table, not the data.",
+ "b23001LineCounts": {
+  "lf": 26,
+  "emp": 26,
+  "unemp": 26
+ },
+ "total": {
+  "served": 60576,
+  "compared": 44569,
+  "match": 44569,
+  "mismatch": 0,
+  "hiddenNotCompared": 16007,
+  "noOriginRow": 0
+ },
+ "series": {
+  "acs5_b14007_college_students|state|2010": {
+   "served": 9,
+   "compared": 9,
+   "match": 9,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_college_students|state|2011": {
+   "served": 9,
+   "compared": 9,
+   "match": 9,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_college_students|county|2010": {
+   "served": 837,
+   "compared": 613,
+   "match": 613,
+   "mismatch": 0,
+   "hiddenNotCompared": 224,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_college_students|county|2011": {
+   "served": 837,
+   "compared": 591,
+   "match": 591,
+   "mismatch": 0,
+   "hiddenNotCompared": 246,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|state|2010": {
+   "served": 9,
+   "compared": 9,
+   "match": 9,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|state|2011": {
+   "served": 9,
+   "compared": 9,
+   "match": 9,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|county|2010": {
+   "served": 661,
+   "compared": 295,
+   "match": 295,
+   "mismatch": 0,
+   "hiddenNotCompared": 366,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|county|2011": {
+   "served": 669,
+   "compared": 319,
+   "match": 319,
+   "mismatch": 0,
+   "hiddenNotCompared": 350,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|state|2010": {
+   "served": 9,
+   "compared": 9,
+   "match": 9,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|state|2011": {
+   "served": 9,
+   "compared": 9,
+   "match": 9,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|county|2010": {
+   "served": 837,
+   "compared": 575,
+   "match": 575,
+   "mismatch": 0,
+   "hiddenNotCompared": 262,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|county|2011": {
+   "served": 837,
+   "compared": 572,
+   "match": 572,
+   "mismatch": 0,
+   "hiddenNotCompared": 265,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_college_students|place|2010": {
+   "served": 4699,
+   "compared": 4282,
+   "match": 4282,
+   "mismatch": 0,
+   "hiddenNotCompared": 417,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_college_students|place|2011": {
+   "served": 4654,
+   "compared": 4229,
+   "match": 4229,
+   "mismatch": 0,
+   "hiddenNotCompared": 425,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|place|2010": {
+   "served": 1067,
+   "compared": 586,
+   "match": 586,
+   "mismatch": 0,
+   "hiddenNotCompared": 481,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|place|2011": {
+   "served": 1074,
+   "compared": 618,
+   "match": 618,
+   "mismatch": 0,
+   "hiddenNotCompared": 456,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|place|2010": {
+   "served": 4418,
+   "compared": 3962,
+   "match": 3962,
+   "mismatch": 0,
+   "hiddenNotCompared": 456,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|place|2011": {
+   "served": 4344,
+   "compared": 3909,
+   "match": 3909,
+   "mismatch": 0,
+   "hiddenNotCompared": 435,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_college_students|tract|2010": {
+   "served": 3818,
+   "compared": 3375,
+   "match": 3375,
+   "mismatch": 0,
+   "hiddenNotCompared": 443,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_college_students|tract|2011": {
+   "served": 3731,
+   "compared": 3345,
+   "match": 3345,
+   "mismatch": 0,
+   "hiddenNotCompared": 386,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|tract|2010": {
+   "served": 1497,
+   "compared": 1460,
+   "match": 1460,
+   "mismatch": 0,
+   "hiddenNotCompared": 37,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_rate|tract|2011": {
+   "served": 1523,
+   "compared": 1502,
+   "match": 1502,
+   "mismatch": 0,
+   "hiddenNotCompared": 21,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|tract|2010": {
+   "served": 3160,
+   "compared": 3119,
+   "match": 3119,
+   "mismatch": 0,
+   "hiddenNotCompared": 41,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs5_b14007_enrolled_students|tract|2011": {
+   "served": 3056,
+   "compared": 3033,
+   "match": 3033,
+   "mismatch": 0,
+   "hiddenNotCompared": 23,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|all-race (B23001)|place|2010": {
+   "served": 579,
+   "compared": 425,
+   "match": 425,
+   "mismatch": 0,
+   "hiddenNotCompared": 154,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|all-race (B23001)|place|2010": {
+   "served": 579,
+   "compared": 425,
+   "match": 425,
+   "mismatch": 0,
+   "hiddenNotCompared": 154,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|all-race (B23001)|place|2010": {
+   "served": 579,
+   "compared": 326,
+   "match": 326,
+   "mismatch": 0,
+   "hiddenNotCompared": 253,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|race rows (C23002A-I)|place|2010": {
+   "served": 1588,
+   "compared": 552,
+   "match": 552,
+   "mismatch": 0,
+   "hiddenNotCompared": 1036,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|race rows (C23002A-I)|place|2010": {
+   "served": 1588,
+   "compared": 553,
+   "match": 553,
+   "mismatch": 0,
+   "hiddenNotCompared": 1035,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|race rows (C23002A-I)|place|2010": {
+   "served": 1413,
+   "compared": 403,
+   "match": 403,
+   "mismatch": 0,
+   "hiddenNotCompared": 1010,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|all-race (B23001)|county|2010": {
+   "served": 93,
+   "compared": 93,
+   "match": 93,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|all-race (B23001)|state|2010": {
+   "served": 1,
+   "compared": 1,
+   "match": 1,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|all-race (B23001)|county|2010": {
+   "served": 93,
+   "compared": 93,
+   "match": 93,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|all-race (B23001)|state|2010": {
+   "served": 1,
+   "compared": 1,
+   "match": 1,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|all-race (B23001)|county|2010": {
+   "served": 93,
+   "compared": 90,
+   "match": 90,
+   "mismatch": 0,
+   "hiddenNotCompared": 3,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|all-race (B23001)|state|2010": {
+   "served": 1,
+   "compared": 1,
+   "match": 1,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|race rows (C23002A-I)|county|2010": {
+   "served": 744,
+   "compared": 228,
+   "match": 228,
+   "mismatch": 0,
+   "hiddenNotCompared": 516,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|race rows (C23002A-I)|state|2010": {
+   "served": 8,
+   "compared": 8,
+   "match": 8,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|race rows (C23002A-I)|county|2010": {
+   "served": 744,
+   "compared": 229,
+   "match": 229,
+   "mismatch": 0,
+   "hiddenNotCompared": 515,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|race rows (C23002A-I)|state|2010": {
+   "served": 8,
+   "compared": 8,
+   "match": 8,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|race rows (C23002A-I)|county|2010": {
+   "served": 744,
+   "compared": 176,
+   "match": 176,
+   "mismatch": 0,
+   "hiddenNotCompared": 568,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|race rows (C23002A-I)|state|2010": {
+   "served": 8,
+   "compared": 8,
+   "match": 8,
+   "mismatch": 0,
+   "hiddenNotCompared": 0,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|all-race (B23001)|tract|2010": {
+   "served": 532,
+   "compared": 529,
+   "match": 529,
+   "mismatch": 0,
+   "hiddenNotCompared": 3,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|all-race (B23001)|tract|2010": {
+   "served": 532,
+   "compared": 530,
+   "match": 530,
+   "mismatch": 0,
+   "hiddenNotCompared": 2,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|all-race (B23001)|tract|2010": {
+   "served": 532,
+   "compared": 522,
+   "match": 522,
+   "mismatch": 0,
+   "hiddenNotCompared": 10,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_employment_population_ratio|race rows (C23002A-I)|tract|2010": {
+   "served": 2860,
+   "compared": 1080,
+   "match": 1080,
+   "mismatch": 0,
+   "hiddenNotCompared": 1780,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_labor_force_participation_rate|race rows (C23002A-I)|tract|2010": {
+   "served": 2860,
+   "compared": 1082,
+   "match": 1082,
+   "mismatch": 0,
+   "hiddenNotCompared": 1778,
+   "noOriginRow": 0,
+   "samples": []
+  },
+  "acs_unemployment_rate_v2|race rows (C23002A-I)|tract|2010": {
+   "served": 2623,
+   "compared": 767,
+   "match": 767,
+   "mismatch": 0,
+   "hiddenNotCompared": 1856,
+   "noOriginRow": 0,
+   "samples": []
+  }
+ }
+}

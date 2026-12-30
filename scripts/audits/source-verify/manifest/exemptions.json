@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "REVIEWED, explicit series-level exemptions from the breadcrumb contract (lib/recipe.mjs). A series that has no machine-readable origin spec and is not covered by a documented origin rule can be exempted here, with a reason from the contract enum (no_api, bulk_file_only, modeled_derived, source_not_published), a note of 10+ characters, an owner and a date (YYYY-MM-DD). Entries match `series` exactly or `series_prefix`. Empty on purpose: the exemptions that exist today come from manifest/origin-rules.json (reasons no_api, bulk_file_not_api, modeled_derived, origin_not_published).",
+  "exemptions": []
+}

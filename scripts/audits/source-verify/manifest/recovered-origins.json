@@ -1,0 +1,3211 @@
+{
+ "_doc": "Wave 1D (2026-12-27): origins recovered or decided for the verifier remainders. NEW file; it is not read by the verifier yet (registration below). Sections: scope_decisions (cells of series that HAVE a rule, but not for this level, year or race: add a rule, add a backend, or declare out of scope with a reason), origin_not_published (table or data absent for that vintage, confirmed against the Census API metadata, or reclassified as a rule gap), modeled_derived (formulas and inputs of project-derived composites), legacy (lineage of the 127 legacy_no_lineage series). Evidence paths starting \"sibling:\" are relative to C:\\Users\\meeha\\Desktop\\State of Black Nebraska; \"notes:\" paths are relative to the side-session notes folder (not in the repo). Nothing here is an invented value. Round 2 (2026-12-28): the B14007 2010-2011 and B23025 2010 entries were re-examined after Wave 1A flagged 54,663 served cells; they are NOT unpublished lineage, they are verifier spec-window gaps (add_rule), proven against the Census API (44,569 cells, 0 mismatches).",
+ "registration": "Coordinator (Wave 1A owns run.mjs, lib/manifest.mjs, baseline.json): (1) in lib/manifest.mjs read manifest/recovered-origins.json and, for a legacy series whose tier is generator_found, family_documented or partial_evidence, replace reason legacy_no_lineage by the recorded source system and bulk / no_api class; for scope_decisions with decision out_of_scope or origin_not_published use the recorded reason instead of no_origin_rule_for_cell. (2) in lib/adapters.mjs add `if (s.baseTable) spec.allTable = s.baseTable;` after out.push(spec) so the B12002 all-race rows use B12001 (see manifest/spec-overrides.json).",
+ "legacy_summary": {
+  "series": 127,
+  "cells": 26357,
+  "by_tier_series": {
+   "family_documented": 29,
+   "generator_found": 31,
+   "partial_evidence": 63,
+   "unrecovered": 4
+  },
+  "by_tier_cells": {
+   "family_documented": 10654,
+   "generator_found": 9607,
+   "partial_evidence": 4407,
+   "unrecovered": 1689
+  }
+ },
+ "scope_decisions": [
+  {
+   "series": [
+    "dec_pl94171_population",
+    "dec_pl94171_population_share"
+   ],
+   "levels": [
+    "zcta"
+   ],
+   "years": [
+    2010,
+    2020
+   ],
+   "cells": 19327,
+   "decision": "add_rule",
+   "reason": "The PL 94-171 API has no ZIP code tabulation area geography (HTTP 400), but the ZCTA values the site serves equal the Decennial DHC 2020 (P1_001N) and SF1 2010 (P001001) totals, which the API publishes for ZCTA.",
+   "origin": {
+    "dhc_2020": "api.census.gov/data/2020/dec/dhc?get=P1_001N&for=zip code tabulation area:<zip>",
+    "sf1_2010": "api.census.gov/data/2010/dec/sf1?get=P001001&for=zip code tabulation area:<zip>"
+   },
+   "evidence": {
+    "probes": "notes:fix-reports/wave1d/item3-api-probes.json",
+    "served_equals_origin": "3 of 3 ZIPs probed (68102: 9130 / 6102; 68104: 36706 / 34664; 68131: 13609 / 12302) equal the served values for 2020 / 2010",
+    "pl_zcta_http": 400
+   },
+   "note": "The share series needs the race count tables of DHC (2020) and SF1 (2010); that rule is proposed, not yet proven by a value check."
+  },
+  {
+   "series": [
+    "cbp_establishments",
+    "cbp_employment",
+    "cbp_annual_payroll"
+   ],
+   "levels": [
+    "zcta"
+   ],
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "decision": "add_rule",
+   "reason": "The County Business Patterns API publishes ZIP code (zipcode) data for 2018-2023 (HTTP 200); the verifier has rules for state and county only.",
+   "origin": {
+    "api": "api.census.gov/data/<year>/cbp?get=ESTAB,EMP,PAYANN&for=zipcode:<zip>&NAICS2017=00"
+   },
+   "evidence": {
+    "probes": "notes:fix-reports/wave1d/item3-api-probes-b.json",
+    "cbp_zipcode_http_by_year": "2010-2017: 400; 2018-2023: 200"
+   }
+  },
+  {
+   "series": [
+    "cbp_establishments",
+    "cbp_employment",
+    "cbp_annual_payroll"
+   ],
+   "levels": [
+    "zcta"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017
+   ],
+   "decision": "out_of_scope",
+   "reason": "ZIP-level CBP for 2010-2017 exists only as bulk ZIP-code detail files; the API answers HTTP 400 for the zipcode geography in those vintages, so the API-only rule excludes them.",
+   "evidence": {
+    "probes": "notes:fix-reports/wave1d/item3-api-probes-b.json"
+   }
+  },
+  {
+   "series": [
+    "acs5_b27002_private_coverage_pct",
+    "acs5_b27003_public_coverage_pct",
+    "acs5_c27007_medicaid_pct",
+    "acs5_b25044_no_vehicle_pct",
+    "acs5_b25044_renter_no_vehicle_pct",
+    "acs5_b25044_owner_no_vehicle_pct",
+    "acs5_b25040_heat_utility_gas_pct",
+    "acs5_b25040_heat_propane_pct",
+    "acs5_b25040_heat_electricity_pct",
+    "acs5_b25040_heat_fuel_oil_pct",
+    "acs5_b25040_heat_wood_pct",
+    "acs5_b25040_heat_no_fuel_pct",
+    "acs5_b19057_public_assistance_income_pct",
+    "acs5_b08303_commute_60plus_min_pct",
+    "acs5_b08303_commute_45plus_min_pct"
+   ],
+   "levels": [
+    "state"
+   ],
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "cells": 1200,
+   "decision": "add_backend",
+   "reason": "The 8 race rows per year (2015-2024) at state level are computed from ACS 5-year PUMS microdata (these tables have no race iteration); the origin is the PUMS API with person or householder weights and 80 replicate weights, which the verifier has no backend for. The all-race rows are verified from the published tables.",
+   "origin": {
+    "api": "api.census.gov/data/<year>/acs/acs5/pums (state 31)",
+    "method": "share = sum(w*flag)/sum(w*universe)*100, race basis RAC1P/HISP as the ACS race iterations, MOE = 1.645 x SDR standard error from replicate weights, universe < 100 records suppressed"
+   },
+   "evidence": {
+    "generator": "scripts/data-pull/health_social_infra/pums_state_race.py",
+    "state_cells_checked": "race x year = 8 x 10 = 80 cells per series, read from the state shard (nhpi rows are suppressed)"
+   },
+   "note": "Generator docstring states the validation rule: the all-race PUMS estimate must agree with the published table value within 2.576 SE."
+  },
+  {
+   "series": [
+    "acs_commute_share_walked"
+   ],
+   "levels": [
+    "state",
+    "county",
+    "place",
+    "zcta",
+    "tract"
+   ],
+   "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+   ],
+   "decision": "add_rule",
+   "reason": "No served cell is verified for 2010-2014 although the origin publishes the race-iteration tables B08105A-I for every vintage 2010-2024 (HTTP 200 for B08105B and B08105I); the verifier rule (config recovered-legacy.json) does not reach those vintages.",
+   "evidence": {
+    "probes": "notes:fix-reports/wave1d/item3-api-probes-c.json"
+   }
+  },
+  {
+   "series": [
+    "acs5_b18135_uninsured_with_disability_under19_pct"
+   ],
+   "levels": [
+    "state",
+    "county"
+   ],
+   "years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016
+   ],
+   "decision": "add_rule",
+   "reason": "B18135 is published from 2012 (404 for 2010 and 2011) with no race iterations (B18135B returns 404 for every vintage); the state rows by race that the site serves for white, hispanic and multiracial in irregular years need a rule that names the table lines used.",
+   "evidence": {
+    "probes": "notes:fix-reports/wave1d/item3-api-probes.json"
+   },
+   "note": "Needs investigation: which origin supplies the race rows is not recorded in the generator (moe-new-series.json declares B18135 only)."
+  },
+  {
+   "series": [
+    "acs5_b15003_associates_rate",
+    "acs5_b15003_graduate_degree_rate"
+   ],
+   "levels": [
+    "state",
+    "county",
+    "place",
+    "tract"
+   ],
+   "years": [
+    2010,
+    2011
+   ],
+   "decision": "add_rule",
+   "reason": "B15003 is not published for 2010 and 2011 (HTTP 404) but the spec lists B15002 as the second table and B15002 is published for every vintage (HTTP 200); the 2010-2011 cells need a rule on B15002 lines.",
+   "evidence": {
+    "probes": "notes:fix-reports/wave1d/item3-api-probes.json"
+   }
+  }
+ ],
+ "origin_not_published": [
+  {
+   "series": [
+    "acs5_b14007_college_students",
+    "acs5_b14007_enrolled_students",
+    "acs5_b14007_enrolled_rate"
+   ],
+   "levels": [
+    "state",
+    "county",
+    "place",
+    "tract"
+   ],
+   "years": [
+    2010,
+    2011
+   ],
+   "decision": "add_rule",
+   "reason": "Table B14007 is not published in the 2010 and 2011 ACS 5-year API (groups/B14007.json answers HTTP 404; it starts in 2012), and the plain C14007 table never exists. The site still serves values for those two vintages because the generator (education/census/acs/catalog.mjs, B14007_BACKFILL) never used B14007 there: it builds them from the race iterations C14007A-I, which the API publishes (line 2 enrolled, line 6 college or graduate school, rate = line 2 / line 1; race rows = iteration letters B-I, all = sum of iterations A-G). The verifier spec for the plain table has no vintage window, so it was picked for 2010-2011 and reported origin_not_published.",
+   "evidence": {
+    "proof": "manifest/evidence/alt-origin-b14007-b23025-2010.json",
+    "script": "scripts/audits/source-verify/prove-alt-origin-2010.mjs",
+    "http": {
+     "B14007": "2010: 404, 2011: 404, 2012-2024: 200",
+     "C14007 (plain)": "404 for 2010-2024",
+     "C14007A-I": "200 for 2010 and 2011"
+    }
+   },
+   "recommended_handling": "No not-published flag: the values are correct and verifiable. Register the vintage windows in spec-overrides.json specWindows (B14007 years 2012-2024, C14007 years 2010-2011) so the verifier picks the iteration spec for 2010-2011.",
+   "alt_origin": {
+    "tables": "C14007A-I (ACS 5-year 2010 and 2011)",
+    "rule": "enrolled_students = line 2; college_students = line 6; enrolled_rate = 100 * line 2 / line 1; race rows B C D E F G H I (white = H, hispanic = I); all = sum of A-G",
+    "generator": "scripts/data-pull/education/census/acs/catalog.mjs (B14007_BACKFILL)"
+   },
+   "verified": {
+    "compared": 36439,
+    "matched": 36439,
+    "mismatched": 0,
+    "hidden_not_compared": 5334,
+    "note": "every value-bearing served cell (state, county, place with the 2010-vintage place code, tract) equals the Census API value; 36,439 is Wave 1A's B14007 figure"
+   }
+  },
+  {
+   "series": [
+    "acs_employment_population_ratio",
+    "acs_labor_force_participation_rate",
+    "acs_unemployment_rate_v2"
+   ],
+   "levels": [
+    "state",
+    "county",
+    "place",
+    "tract"
+   ],
+   "years": [
+    2010
+   ],
+   "decision": "add_rule",
+   "reason": "B23025 is not published for the 2010 ACS 5-year vintage (HTTP 404; 2011-2024: 200), but the generator (workforce_jobs/acs/specs.py section 6) never used it for 2010: the all-race cells come from B23001 (same counts, published for 2010) and the race rows from the race iterations C23002A-I (published for 2010). The verifier spec for B23025 has no vintage window, so it was picked for 2010 and the cells were reported origin_not_published.",
+   "evidence": {
+    "proof": "manifest/evidence/alt-origin-b14007-b23025-2010.json",
+    "script": "scripts/audits/source-verify/prove-alt-origin-2010.mjs",
+    "probes": "notes:fix-reports/wave1d/item3-api-probes.json and item3-api-probes-c.json"
+   },
+   "recommended_handling": "No not-published flag. Register the vintage windows in spec-overrides.json specWindows (B23025 years 2011-2024, B23001 year 2010) so the all-race 2010 cells use B23001 and the race rows use C23002A-I.",
+   "alt_origin": {
+    "tables": "B23001 (all-race 2010) and C23002A-I (race rows)",
+    "rule": "unemployment rate = 100 * unemployed / (employed + unemployed); participation = 100 * in-labor-force lines / total; employment-population = 100 * employed / total; lines selected by label (In labor force, Employed, Unemployed), B23001 26 lines each; race rows use the same selection on C23002<letter>",
+    "generator": "scripts/data-pull/workforce_jobs/acs/specs.py (section 6)"
+   },
+   "verified": {
+    "compared": 8130,
+    "matched": 8130,
+    "mismatched": 0,
+    "all_race_compared": 3036,
+    "race_rows_compared": 5094,
+    "hidden_not_compared": 10673,
+    "note": "Wave 1A's 18,224 cells = 3,036 all-race value-bearing cells + 15,188 race-row cells (5,094 value-bearing, 10,094 served hidden by the site's small-number rule)"
+   }
+  },
+  {
+   "series": [
+    "cbp_establishments",
+    "cbp_employment",
+    "cbp_annual_payroll",
+    "nonemployer_establishments",
+    "nonemployer_receipts"
+   ],
+   "levels": [
+    "state",
+    "county"
+   ],
+   "years": [
+    2010,
+    2011
+   ],
+   "decision": "add_rule",
+   "reason": "The verifier reported these 2010 and 2011 cells as not published, but the CBP and Nonemployer APIs answer HTTP 200 for 2010 and 2011 when the NAICS2007 variable is used (NAICS2012 from 2012, NAICS2017 from 2017); this is a rule gap, not an unpublished origin.",
+   "evidence": {
+    "probes": "notes:fix-reports/wave1d/item3-api-probes.json",
+    "http": "cbp 2010, 2011, 2012, 2021, 2023 state: 200; nonemp 2010, 2011, 2012 state: 200"
+   }
+  }
+ ],
+ "modeled_derived": [
+  {
+   "series": "nea_env_pm25_exposure_by_race",
+   "generator": "scripts/data-pull/environment/derive_race_exposure.py",
+   "formula": "mean exposure = sum_t N_g,t * X_t / sum_t N_g,t (population-weighted mean of the tract annual PM2.5 concentration X_t over the tracts where race group g lives; N_g,t = ACS 5-year race-iteration tract population)",
+   "inputs": [
+    {
+     "name": "X_t tract annual PM2.5 mean",
+     "origin": "CDC / EPA modeled PM2.5 tract file staged under scripts/data-pull/environment (Socrata, CDC Environmental Public Health Tracking)",
+     "verifiable_via": "CDC Socrata backend (backend_pending)"
+    },
+    {
+     "name": "N_g,t group tract counts",
+     "origin": "api.census.gov ACS 5-year B01001B..I_001E and _001M at tract level (vintage matched to the year, 2010 tracts through vintage 2019, 2020 tracts from vintage 2020)",
+     "verifiable_via": "ACS backend (exists)"
+    }
+   ],
+   "rules": "cells with group population under 100 are suppressed (null with reason); shares carry the ACS margin from the group counts (proportion formula)",
+   "rederive": "Re-derivable by reading the verified ACS tract counts and the PM2.5 tract values and applying the formula; the tract value is an area value assigned to every resident, not a personal exposure."
+  },
+  {
+   "series": "nea_env_pm25_top_quintile_tract_share_by_race",
+   "generator": "scripts/data-pull/environment/derive_race_exposure.py",
+   "formula": "share exposed = sum over tracts with X_t in the top class of N_g,t / sum_t N_g,t x 100 (percent of the group living in tracts of the top PM2.5 quintile)",
+   "inputs": [
+    {
+     "name": "X_t tract annual PM2.5 mean",
+     "origin": "CDC / EPA modeled PM2.5 tract file staged under scripts/data-pull/environment (Socrata, CDC Environmental Public Health Tracking)",
+     "verifiable_via": "CDC Socrata backend (backend_pending)"
+    },
+    {
+     "name": "N_g,t group tract counts",
+     "origin": "api.census.gov ACS 5-year B01001B..I_001E and _001M at tract level (vintage matched to the year, 2010 tracts through vintage 2019, 2020 tracts from vintage 2020)",
+     "verifiable_via": "ACS backend (exists)"
+    }
+   ],
+   "rules": "cells with group population under 100 are suppressed (null with reason); shares carry the ACS margin from the group counts (proportion formula)",
+   "rederive": "Re-derivable by reading the verified ACS tract counts and the PM2.5 tract values and applying the formula; the tract value is an area value assigned to every resident, not a personal exposure."
+  },
+  {
+   "series": "nea_env_nri_high_flood_risk_share_by_race",
+   "generator": "scripts/data-pull/environment/derive_race_exposure.py",
+   "formula": "share exposed = sum over tracts rated Relatively High or Very High (for the named hazard, FEMA NRI v1.20 rating) of N_g,t / sum_t N_g,t x 100",
+   "inputs": [
+    {
+     "name": "tract hazard rating (Relatively High / Very High)",
+     "origin": "FEMA National Risk Index v1.20 tract file (bulk file, staged)",
+     "verifiable_via": "bulk file only (no API)"
+    },
+    {
+     "name": "N_g,t group tract counts",
+     "origin": "api.census.gov ACS 2023 5-year B01001B..I_001E and _001M, tract level",
+     "verifiable_via": "ACS backend (exists)"
+    }
+   ],
+   "rules": "groups under 100 people suppressed; margins from the group counts",
+   "rederive": "Re-derivable from the NRI tract file and the verified ACS tract counts."
+  },
+  {
+   "series": "nea_env_nri_high_tornado_risk_share_by_race",
+   "generator": "scripts/data-pull/environment/derive_race_exposure.py",
+   "formula": "share exposed = sum over tracts rated Relatively High or Very High (for the named hazard, FEMA NRI v1.20 rating) of N_g,t / sum_t N_g,t x 100",
+   "inputs": [
+    {
+     "name": "tract hazard rating (Relatively High / Very High)",
+     "origin": "FEMA National Risk Index v1.20 tract file (bulk file, staged)",
+     "verifiable_via": "bulk file only (no API)"
+    },
+    {
+     "name": "N_g,t group tract counts",
+     "origin": "api.census.gov ACS 2023 5-year B01001B..I_001E and _001M, tract level",
+     "verifiable_via": "ACS backend (exists)"
+    }
+   ],
+   "rules": "groups under 100 people suppressed; margins from the group counts",
+   "rederive": "Re-derivable from the NRI tract file and the verified ACS tract counts."
+  },
+  {
+   "series": "nea_env_nri_high_heat_risk_share_by_race",
+   "generator": "scripts/data-pull/environment/derive_race_exposure.py",
+   "formula": "share exposed = sum over tracts rated Relatively High or Very High (for the named hazard, FEMA NRI v1.20 rating) of N_g,t / sum_t N_g,t x 100",
+   "inputs": [
+    {
+     "name": "tract hazard rating (Relatively High / Very High)",
+     "origin": "FEMA National Risk Index v1.20 tract file (bulk file, staged)",
+     "verifiable_via": "bulk file only (no API)"
+    },
+    {
+     "name": "N_g,t group tract counts",
+     "origin": "api.census.gov ACS 2023 5-year B01001B..I_001E and _001M, tract level",
+     "verifiable_via": "ACS backend (exists)"
+    }
+   ],
+   "rules": "groups under 100 people suppressed; margins from the group counts",
+   "rederive": "Re-derivable from the NRI tract file and the verified ACS tract counts."
+  },
+  {
+   "series": "nea_env_nri_high_risk_share_by_race",
+   "generator": "scripts/data-pull/environment/derive_race_exposure.py",
+   "formula": "share exposed = sum over tracts rated Relatively High or Very High (for the named hazard, FEMA NRI v1.20 rating) of N_g,t / sum_t N_g,t x 100",
+   "inputs": [
+    {
+     "name": "tract hazard rating (Relatively High / Very High)",
+     "origin": "FEMA National Risk Index v1.20 tract file (bulk file, staged)",
+     "verifiable_via": "bulk file only (no API)"
+    },
+    {
+     "name": "N_g,t group tract counts",
+     "origin": "api.census.gov ACS 2023 5-year B01001B..I_001E and _001M, tract level",
+     "verifiable_via": "ACS backend (exists)"
+    }
+   ],
+   "rules": "groups under 100 people suppressed; margins from the group counts",
+   "rederive": "Re-derivable from the NRI tract file and the verified ACS tract counts."
+  },
+  {
+   "series": "nea_business_revenue_per_firm_all",
+   "generator": "scripts/data-pull/manifests/integrity_indicator_metadata.json",
+   "formula": "average receipts per firm = total receipts of all firms / number of firms (all industries and firm types), by race of owner; exact-0 \"not published\" placeholders carried as suppressed (reason not_published)",
+   "inputs": [
+    {
+     "name": "receipts and firm counts by owner race",
+     "origin": "U.S. Census Bureau Survey of Business Owners 2007 and 2012 / Annual Business Survey legacy export (no API call recorded in the repo)",
+     "verifiable_via": "Census SBO API for 2007 and 2012 (table SB0700CSA01 / SB1200CSA01 family) is a candidate backend; not tested"
+    }
+   ],
+   "rules": "derived by data-gap-wiring from the legacy export",
+   "rederive": "Divide the published receipts by the published firm count of the same owner-race cell; confirm with the SBO API before relying on it."
+  }
+ ],
+ "legacy": [
+  {
+   "series": "nea_chronic_absenteeism_20250806",
+   "domain": "education",
+   "unverifiable_cells": 2830,
+   "label": "Chronic absenteeism",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_education.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_health_allrace_county.json",
+     "first_commit": "8f049d5|2026-12-11|feat: full data pipeline rebuild - all 7 races x all geographies x all domains"
+    }
+   ]
+  },
+  {
+   "series": "nea_school_discipline_20250206",
+   "domain": "education",
+   "unverifiable_cells": 2814,
+   "label": "Policing in Schools",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_education.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_env_energy_burden",
+   "domain": "environmental_health",
+   "unverifiable_cells": 1763,
+   "label": "Household energy burden: energy cost as a percent of income (all households)",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Energy, Low-Income Energy Affordability Data (LEAD Tool, 2022 update; NREL OEDI submission 6219)",
+   "api_or_file": "public CSV zip (bulk, no API)",
+   "table_fields": "strata of average electricity + gas + other-fuel cost, average income and households, county and census tract",
+   "vintage": "LEAD 2022 update (served 2022)",
+   "transform": "sum over strata of (avg cost x households) / sum of (avg income x households) x 100 (burden); sum(avg cost x households)/sum(households) (cost)",
+   "evidence_paths": [
+    "scripts/data-pull/environment/pull_lead_energy.py"
+   ],
+   "notes": "These ids are legacy_no_lineage only because the registry carries no source string; the generator is in the repo.",
+   "verifiable_via": "bulk file",
+   "recommendation": "Add the source string to the provider manifest so the registry carries it; then classify as bulk_file_not_api."
+  },
+  {
+   "series": "nea_env_energy_cost_per_household",
+   "domain": "environmental_health",
+   "unverifiable_cells": 1763,
+   "label": "Average annual household energy cost (dollars, all households)",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Energy, Low-Income Energy Affordability Data (LEAD Tool, 2022 update; NREL OEDI submission 6219)",
+   "api_or_file": "public CSV zip (bulk, no API)",
+   "table_fields": "strata of average electricity + gas + other-fuel cost, average income and households, county and census tract",
+   "vintage": "LEAD 2022 update (served 2022)",
+   "transform": "sum over strata of (avg cost x households) / sum of (avg income x households) x 100 (burden); sum(avg cost x households)/sum(households) (cost)",
+   "evidence_paths": [
+    "scripts/data-pull/environment/pull_lead_energy.py"
+   ],
+   "notes": "These ids are legacy_no_lineage only because the registry carries no source string; the generator is in the repo.",
+   "verifiable_via": "bulk file",
+   "recommendation": "Add the source string to the provider manifest so the registry carries it; then classify as bulk_file_not_api."
+  },
+  {
+   "series": "nea_env_energy_burden_poverty150",
+   "domain": "economics",
+   "unverifiable_cells": 1532,
+   "label": "Household energy burden: energy cost as a percent of income (households below 150 percent of poverty)",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Energy, Low-Income Energy Affordability Data (LEAD Tool, 2022 update; NREL OEDI submission 6219)",
+   "api_or_file": "public CSV zip (bulk, no API)",
+   "table_fields": "strata of average electricity + gas + other-fuel cost, average income and households, county and census tract",
+   "vintage": "LEAD 2022 update (served 2022)",
+   "transform": "sum over strata of (avg cost x households) / sum of (avg income x households) x 100 (burden); sum(avg cost x households)/sum(households) (cost)",
+   "evidence_paths": [
+    "scripts/data-pull/environment/pull_lead_energy.py"
+   ],
+   "notes": "These ids are legacy_no_lineage only because the registry carries no source string; the generator is in the repo.",
+   "verifiable_via": "bulk file",
+   "recommendation": "Add the source string to the provider manifest so the registry carries it; then classify as bulk_file_not_api."
+  },
+  {
+   "series": "nea_educational_attainment_20230217",
+   "domain": "education",
+   "unverifiable_cells": 840,
+   "label": "Educational attainment",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B15003 / C15002",
+   "original_files": [
+    {
+     "file": "geo_indicators_education.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_edu_scorecard_cohort_default_rate_3yr_pct",
+   "domain": "education",
+   "unverifiable_cells": 712,
+   "label": "Three-year cohort default rate on federal student loans (College Scorecard)",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, College Scorecard (MERGED institution files)",
+   "api_or_file": "bulk zip https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_11022026.zip (the College Scorecard API on api.data.gov serves the same institution data)",
+   "table_fields": "cohort default rate (CDR3) and completion rate fields of the MERGED files; counts pooled to county/place/ZIP/state",
+   "vintage": "MERGED2010_11 to MERGED2022_23 (year = start year)",
+   "transform": "rates pooled from published counts; suppression PrivacySuppressed / denominator under 100 -> low_n",
+   "evidence_paths": [
+    "scripts/data-pull/education/highered/scorecard_ne.py"
+   ],
+   "notes": "Generator in the repo; registry source string missing.",
+   "verifiable_via": "College Scorecard API (api.data.gov key) is an API route for the institution-level values",
+   "recommendation": "Add a College Scorecard backend; until then classify as bulk_file_not_api."
+  },
+  {
+   "series": "nea_wages_15hr_20221122",
+   "domain": "economics",
+   "unverifiable_cells": 612,
+   "label": "Wages: $15/hr",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "IPUMS USA ACS microdata (no API)",
+   "original_files": [
+    {
+     "file": "geo_indicators_economics__wages_15_hr_min.json",
+     "first_commit": "c4e038a|2026-12-07|fix: rename wages_$15_hr.json → wages_15_hr_min.json, dedupe workforce rows"
+    },
+    {
+     "file": "geo_indicators_workforce.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_housing_burden_20230113",
+   "domain": "housing",
+   "unverifiable_cells": 600,
+   "label": "Housing cost burden",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B25070 / B25091 (cost burden)",
+   "original_files": [
+    {
+     "file": "geo_indicators_housing.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "DEM002",
+   "domain": "demographics",
+   "unverifiable_cells": 596,
+   "label": "Population growth 2010-2020",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "Population growth 2010-2020, decennial / ACS (tier-2 label)"
+  },
+  {
+   "series": "fdic_bank_offices_per_10k_zcta",
+   "domain": "economics",
+   "unverifiable_cells": 582,
+   "label": "Bank office access",
+   "tier": "unrecovered",
+   "source_system": "unknown (id name only)",
+   "api_or_file": "not recorded",
+   "vintage": "2023-2024 (ZCTA)",
+   "transform": "not recorded",
+   "notes": "Exported by fork6_demographics.py / the fold step; no script, manifest, row source field or document names the origin. The id suggests (childcare licensing capacity, City of Omaha code-violation records, FDIC Summary of Deposits) but nothing confirms it.",
+   "verifiable_via": "none",
+   "recommendation": "Flag on the site as source-unconfirmed. Remove if the owner cannot supply the file in two weeks."
+  },
+  {
+   "series": "nea_voter_registration",
+   "domain": "civic",
+   "unverifiable_cells": 558,
+   "label": "Voter registration by party",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "CPS Voting and Registration supplement (name only; an earlier session lists it beside nea_voter_turnout_cps)"
+  },
+  {
+   "series": "nea_race_ethnicity_20230308",
+   "domain": "demographics",
+   "unverifiable_cells": 552,
+   "label": "Race/Ethnicity",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B03002",
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "DEM005",
+   "domain": "demographics",
+   "unverifiable_cells": 544,
+   "label": "Linguistic isolation",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "Linguistic isolation by race, ACS (tier-2 label)"
+  },
+  {
+   "series": "INF006",
+   "domain": "housing",
+   "unverifiable_cells": 539,
+   "label": "Foreign-born population share",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "Internet access rate, ACS (tier-2 label)"
+  },
+  {
+   "series": "childcare_black_share_zcta",
+   "domain": "child_family_welfare",
+   "unverifiable_cells": 533,
+   "label": "Childcare — Black Share of ZIP",
+   "tier": "unrecovered",
+   "source_system": "unknown (id name only)",
+   "api_or_file": "not recorded",
+   "vintage": "2023-2024 (ZCTA)",
+   "transform": "not recorded",
+   "notes": "Exported by fork6_demographics.py / the fold step; no script, manifest, row source field or document names the origin. The id suggests (childcare licensing capacity, City of Omaha code-violation records, FDIC Summary of Deposits) but nothing confirms it.",
+   "verifiable_via": "none",
+   "recommendation": "Flag on the site as source-unconfirmed. Remove if the owner cannot supply the file in two weeks."
+  },
+  {
+   "series": "childcare_capacity_per_100_under5_zcta",
+   "domain": "child_family_welfare",
+   "unverifiable_cells": 533,
+   "label": "Childcare capacity",
+   "tier": "unrecovered",
+   "source_system": "unknown (id name only)",
+   "api_or_file": "not recorded",
+   "vintage": "2023-2024 (ZCTA)",
+   "transform": "not recorded",
+   "notes": "Exported by fork6_demographics.py / the fold step; no script, manifest, row source field or document names the origin. The id suggests (childcare licensing capacity, City of Omaha code-violation records, FDIC Summary of Deposits) but nothing confirms it.",
+   "verifiable_via": "none",
+   "recommendation": "Flag on the site as source-unconfirmed. Remove if the owner cannot supply the file in two weeks."
+  },
+  {
+   "series": "sat_act",
+   "domain": "education",
+   "unverifiable_cells": 529,
+   "label": "Sat Act",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV \"SAT and ACT.csv\" (bulk, no API)",
+   "table_fields": "SCH_SATACT (students taking the SAT or ACT, race x sex); enrollment from the same schools",
+   "vintage": "CRDC 2023-24",
+   "transform": "count / enrollment x 100",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_enrollment/fetch_education_enrollment_race.py",
+    "scripts/data-pull/education/crdc_extend.py"
+   ],
+   "notes": "fetch_education_enrollment_race.py maps \"SCH/SAT and ACT.csv\" to indicator_id sat_act with enr_col SCH_SATACT.",
+   "verifiable_via": "bulk CRDC file / Urban Institute API",
+   "recommendation": "Flag as bulk-file source."
+  },
+  {
+   "series": "occupational_representation",
+   "domain": "economics",
+   "unverifiable_cells": 487,
+   "label": "Occupational representation",
+   "tier": "generator_found",
+   "source_system": "U.S. Census Bureau, American Community Survey",
+   "api_or_file": "api.census.gov ACS 5-year, occupation by race tables (the fetch script names C24010; an earlier session read B24010A-I)",
+   "table_fields": "management + professional share of employed civilians by race",
+   "vintage": "2022",
+   "transform": "share of employed in management and professional occupations",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/economics/fetch_economics_race.py"
+   ],
+   "notes": "fetch_economics_race.py line \"7 occupational_representation C24010 by race (mgmt+prof share)\". An earlier session found the served cells mix an index (0.35) and counts under one id, so the transform is NOT consistent across cells.",
+   "verifiable_via": "ACS API backend once the table and lines are confirmed",
+   "recommendation": "Flag the mixed index / count values; re-pull or remove."
+  },
+  {
+   "series": "nea_tree_canopy_20250730",
+   "domain": "environmental_health",
+   "unverifiable_cells": 486,
+   "label": "Urban tree canopy",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_environmental_health.json",
+     "first_commit": "2d3f935|2026-12-12|feat(data): add city-level REI-NE scores for 115 Nebraska cities (Gap 2)"
+    }
+   ]
+  },
+  {
+   "series": "DEM004",
+   "domain": "demographics",
+   "unverifiable_cells": 482,
+   "label": "Foreign-Born rate",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "Foreign-born rate by race, ACS (tier-2 label; an earlier session calls DEM004 a suppressed computation bug)"
+  },
+  {
+   "series": "nea_edu_scorecard_completion_rate_4yr_pct_cohort_weighted",
+   "domain": "education",
+   "unverifiable_cells": 472,
+   "label": "Completion rate (cohort-weighted across institutions located in the geography)",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, College Scorecard (MERGED institution files)",
+   "api_or_file": "bulk zip https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_11022026.zip (the College Scorecard API on api.data.gov serves the same institution data)",
+   "table_fields": "cohort default rate (CDR3) and completion rate fields of the MERGED files; counts pooled to county/place/ZIP/state",
+   "vintage": "MERGED2010_11 to MERGED2022_23 (year = start year)",
+   "transform": "rates pooled from published counts; suppression PrivacySuppressed / denominator under 100 -> low_n",
+   "evidence_paths": [
+    "scripts/data-pull/education/highered/scorecard_ne.py"
+   ],
+   "notes": "Generator in the repo; registry source string missing.",
+   "verifiable_via": "College Scorecard API (api.data.gov key) is an API route for the institution-level values",
+   "recommendation": "Add a College Scorecard backend; until then classify as bulk_file_not_api."
+  },
+  {
+   "series": "nea_air_pollution_20230309",
+   "domain": "environmental_health",
+   "unverifiable_cells": 432,
+   "label": "Air pollution",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_environmental_health.json",
+     "first_commit": "2d3f935|2026-12-12|feat(data): add city-level REI-NE scores for 115 Nebraska cities (Gap 2)"
+    }
+   ]
+  },
+  {
+   "series": "nea_population_growth_20230523",
+   "domain": "demographics",
+   "unverifiable_cells": 420,
+   "label": "Population growth",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B01003 / decennial (2020-2060 includes projections)",
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_housing_eviction_filings",
+   "domain": "housing",
+   "unverifiable_cells": 372,
+   "label": "Eviction filings",
+   "tier": "partial_evidence",
+   "source_system": "Eviction Lab (Princeton), county eviction filing data",
+   "api_or_file": "Eviction Lab bulk download (no API)",
+   "table_fields": "eviction filings and filing rate by county",
+   "vintage": "2018",
+   "transform": "as published",
+   "evidence_paths": [
+    "sibling:pipeline/fork4_housing_expanded.py"
+   ],
+   "notes": "fork4 docstring item 3: \"Eviction filings (Eviction Lab county data)\".",
+   "verifiable_via": "bulk file",
+   "recommendation": "Flag as bulk-file source."
+  },
+  {
+   "series": "expulsion_no_ed",
+   "domain": "education",
+   "unverifiable_cells": 324,
+   "label": "Expulsion no ED",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_DISCWODIS_EXPWOE (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "expulsion_rate",
+   "domain": "education",
+   "unverifiable_cells": 324,
+   "label": "Expulsion rate",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_DISCWODIS_EXPWE (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "iss_suspension",
+   "domain": "education",
+   "unverifiable_cells": 324,
+   "label": "Iss suspension",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_DISCWODIS_ISS (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "oos_suspension_1",
+   "domain": "education",
+   "unverifiable_cells": 308,
+   "label": "Students without disabilities with exactly one out-of-school suspension",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_DISCWODIS_SINGOOS (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "oos_suspension_multiple",
+   "domain": "education",
+   "unverifiable_cells": 308,
+   "label": "Oos suspension multiple",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_DISCWODIS_MULTOOS (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "grade_retention",
+   "domain": "education",
+   "unverifiable_cells": 288,
+   "label": "Grade retention",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV, retention file (bulk, no API)",
+   "table_fields": "SCH_RET_* (retained students by grade, race x sex); enrollment from the same schools",
+   "vintage": "CRDC 2023-24 (served year 2023-24)",
+   "transform": "same as the other CRDC discipline ids: retained / enrollment x 100 over schools with valid values",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py"
+   ],
+   "notes": "Generator emits indicator_id grade_retention (fetch_education_discipline_race.py lines 371-404). Same value-agreement caveat as the discipline ids.",
+   "verifiable_via": "bulk CRDC file / Urban Institute API",
+   "recommendation": "Flag as bulk-file source until a CRDC backend exists."
+  },
+  {
+   "series": "nea_homeownership_20230207",
+   "domain": "housing",
+   "unverifiable_cells": 249,
+   "label": "Homeownership",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B25003 (tenure) / B25003A-I",
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_housing_expanded.json",
+     "first_commit": "33e10cf|2026-12-07|feat(data): wire 6 new domains; fix social justice (1156), criminal justice (3822) rows"
+    },
+    {
+     "file": "geo_indicators_staging_housing.json",
+     "first_commit": "53fb624|2026-12-10|feat: SEO, homepage cleanup, legislation UI, and comprehensive bug fixes"
+    }
+   ]
+  },
+  {
+   "series": "nea_car_access_20230113",
+   "domain": "infrastructure",
+   "unverifiable_cells": 226,
+   "label": "Zero-Vehicle household rate",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B25044 (vehicles available)",
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "education.specialed_oss_suspension",
+   "domain": "education",
+   "unverifiable_cells": 197,
+   "label": "Special education students with an out-of-school suspension",
+   "tier": "partial_evidence",
+   "source_system": "IDEA Section 618 discipline data (U.S. Department of Education, OSEP) or CRDC IDEA columns",
+   "api_or_file": "bulk files (no API)",
+   "table_fields": "not recorded",
+   "vintage": "2023-24",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "scripts/data-pull/manifests/fold_legacy.json",
+    "sibling:procedure data/DATA_MAP.md"
+   ],
+   "notes": "Producer named in the repo only as a ledger entry; an earlier session found \"no source\" for this id. DATA_MAP.md lists src_education__idea618_ne_partb_discipline_2021_2022 tables for the IDEA 618 family but does not tie them to this id.",
+   "verifiable_via": "none until the column is confirmed",
+   "recommendation": "Flag as source-unconfirmed; remove if the owner cannot supply the file."
+  },
+  {
+   "series": "specialed_removal_events",
+   "domain": "education",
+   "unverifiable_cells": 197,
+   "label": "Specialed removal events",
+   "tier": "partial_evidence",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, CRDC (students with disabilities under IDEA, unilateral removals)",
+   "api_or_file": "CRDC school-level CSV (bulk, no API)",
+   "table_fields": "not recorded in a script that emits this id (the id is named in r1_mutate.py: \"5,187 removals on 4,344 students\")",
+   "vintage": "CRDC 2023-24",
+   "transform": "removal events per students with disabilities (rate)",
+   "evidence_paths": [
+    "sibling:pipeline/r1_mutate.py",
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py"
+   ],
+   "notes": "Origin family established (the CRDC IDEA removal columns sit in the same discipline pipeline); the exact column is not stated in any script that writes this id.",
+   "verifiable_via": "bulk CRDC file",
+   "recommendation": "Flag: origin family known, exact column unrecorded; ask the owner to confirm or remove."
+  },
+  {
+   "series": "nea_housing_psh_occupancy",
+   "domain": "housing",
+   "unverifiable_cells": 190,
+   "label": "HUD permanent supportive housing",
+   "tier": "partial_evidence",
+   "source_system": "HUD Permanent Supportive Housing occupancy (HUD)",
+   "api_or_file": "HUD data file (bulk)",
+   "table_fields": "PSH occupancy by race",
+   "vintage": "2025",
+   "transform": "as published",
+   "evidence_paths": [
+    "sibling:pipeline/fork4_housing_expanded.py"
+   ],
+   "notes": "fork4 docstring item 6.",
+   "verifiable_via": "bulk file",
+   "recommendation": "Flag as bulk-file source."
+  },
+  {
+   "series": "law_referral",
+   "domain": "education",
+   "unverifiable_cells": 176,
+   "label": "Law referral",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_DISCWODIS_REF (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "nea_demographics_disability_sped_2425",
+   "domain": "demographics",
+   "unverifiable_cells": 156,
+   "label": "Special education (IDEA part B disability Categories)",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "IDEA Part B disability categories 2024-25 (staged table cx__dl_trackc_spedpartb_disability_2425, fork6 docstring)"
+  },
+  {
+   "series": "nea_people_of_color_20230621",
+   "domain": "demographics",
+   "unverifiable_cells": 144,
+   "label": "People of Color",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B03002 (1 - non-Hispanic White share)",
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_housing_homeless_pit",
+   "domain": "housing",
+   "unverifiable_cells": 109,
+   "label": "Homelessness (PIT)",
+   "tier": "partial_evidence",
+   "source_system": "HUD Point-in-Time (PIT) count, by race (HUD Exchange)",
+   "api_or_file": "HUD PIT data files (bulk)",
+   "table_fields": "sheltered + unsheltered persons by race",
+   "vintage": "2015-2025 (time series 2007-2024 staged)",
+   "transform": "as published",
+   "evidence_paths": [
+    "sibling:pipeline/fork4_housing_expanded.py"
+   ],
+   "notes": "fork4 docstring item 4: \"Homelessness PIT (HUD PIT 2025 by race; time series 2007-2024)\".",
+   "verifiable_via": "bulk file",
+   "recommendation": "Flag as bulk-file source."
+  },
+  {
+   "series": "nea_racial_generation_gap_20230302",
+   "domain": "demographics",
+   "unverifiable_cells": 90,
+   "label": "Racial generation gap",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "no_personal_doctor",
+   "domain": "health",
+   "unverifiable_cells": 85,
+   "label": "No personal doctor",
+   "tier": "generator_found",
+   "source_system": "CDC Behavioral Risk Factor Surveillance System (BRFSS), public-use microdata",
+   "api_or_file": "BRFSS annual public-use files (bulk, no API); Nebraska, by race",
+   "transform": "weighted share of adults in the category by race, state level, pooled years (3-year pooled with derived indicators per the build notes)",
+   "vintage": "BRFSS 2014-2025 (series label); served years vary by series",
+   "evidence_paths": [
+    "sibling:pipeline/phase3.py",
+    "sibling:staging/race_data_pipeline/indicator_id_crosswalk.csv"
+   ],
+   "notes": "Variable names read from pipeline/phase3.py registry entries (\"health.<id>\", \"<id>\", \"<variable>\", label).",
+   "verifiable_via": "bulk BRFSS file (CDC); CDC PLACES/Socrata covers some measures at county and tract only",
+   "recommendation": "Flag: state-by-race estimates from microdata, not re-derivable from an API.",
+   "table_fields": "BRFSS variable PERSDOC3"
+  },
+  {
+   "series": "nea_median_age_20221117",
+   "domain": "demographics",
+   "unverifiable_cells": 81,
+   "label": "Median age (Atlas series, 2010–2022)",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B01002",
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_sj_traffic_stop_disparity_index",
+   "domain": "social_justice",
+   "unverifiable_cells": 70,
+   "label": "Traffic stop disparity index",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Nebraska Crime Commission (NCC) traffic-stop disparity index",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "nea_lead_exposure_20251209",
+   "domain": "environmental_health",
+   "unverifiable_cells": 48,
+   "label": "Lead exposure",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_environmental_health.json",
+     "first_commit": "2d3f935|2026-12-12|feat(data): add city-level REI-NE scores for 115 Nebraska cities (Gap 2)"
+    }
+   ]
+  },
+  {
+   "series": "current_smoking",
+   "domain": "health",
+   "unverifiable_cells": 48,
+   "label": "Current smoking (2014–2025)",
+   "tier": "generator_found",
+   "source_system": "CDC Behavioral Risk Factor Surveillance System (BRFSS), public-use microdata",
+   "api_or_file": "BRFSS annual public-use files (bulk, no API); Nebraska, by race",
+   "transform": "weighted share of adults in the category by race, state level, pooled years (3-year pooled with derived indicators per the build notes)",
+   "vintage": "BRFSS 2014-2025 (series label); served years vary by series",
+   "evidence_paths": [
+    "sibling:pipeline/phase3.py",
+    "sibling:staging/race_data_pipeline/indicator_id_crosswalk.csv"
+   ],
+   "notes": "Variable names read from pipeline/phase3.py registry entries (\"health.<id>\", \"<id>\", \"<variable>\", label).",
+   "verifiable_via": "bulk BRFSS file (CDC); CDC PLACES/Socrata covers some measures at county and tract only",
+   "recommendation": "Flag: state-by-race estimates from microdata, not re-derivable from an API.",
+   "table_fields": "BRFSS variable _SMOKER3"
+  },
+  {
+   "series": "nea_jj_probation_activity_2025",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 41,
+   "label": "Juvenile justice probation activity (JJ 2025)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile justice (JJ 2025 export), probation activity (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice_jj2025.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "omaha_code_violations_per_10k_zcta",
+   "domain": "housing",
+   "unverifiable_cells": 41,
+   "label": "Code violations",
+   "tier": "unrecovered",
+   "source_system": "unknown (id name only)",
+   "api_or_file": "not recorded",
+   "vintage": "2023-2024 (ZCTA)",
+   "transform": "not recorded",
+   "notes": "Exported by fork6_demographics.py / the fold step; no script, manifest, row source field or document names the origin. The id suggests (childcare licensing capacity, City of Omaha code-violation records, FDIC Summary of Deposits) but nothing confirms it.",
+   "verifiable_via": "none",
+   "recommendation": "Flag on the site as source-unconfirmed. Remove if the owner cannot supply the file in two weeks."
+  },
+  {
+   "series": "nea_toxic_flood_risk",
+   "domain": "environmental_health",
+   "unverifiable_cells": 38,
+   "label": "Toxic flood risk",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_environmental_health.json",
+     "first_commit": "2d3f935|2026-12-12|feat(data): add city-level REI-NE scores for 115 Nebraska cities (Gap 2)"
+    }
+   ]
+  },
+  {
+   "series": "nea_sj_parole_revocation_rate",
+   "domain": "social_justice",
+   "unverifiable_cells": 36,
+   "label": "Parole revocation rate",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Parole supervision revocation by race (agency not named in the script)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "no_physical_activity",
+   "domain": "health",
+   "unverifiable_cells": 32,
+   "label": "No physical activity",
+   "tier": "generator_found",
+   "source_system": "CDC Behavioral Risk Factor Surveillance System (BRFSS), public-use microdata",
+   "api_or_file": "BRFSS annual public-use files (bulk, no API); Nebraska, by race",
+   "transform": "weighted share of adults in the category by race, state level, pooled years (3-year pooled with derived indicators per the build notes)",
+   "vintage": "BRFSS 2014-2025 (series label); served years vary by series",
+   "evidence_paths": [
+    "sibling:pipeline/phase3.py",
+    "sibling:staging/race_data_pipeline/indicator_id_crosswalk.csv"
+   ],
+   "notes": "Variable names read from pipeline/phase3.py registry entries (\"health.<id>\", \"<id>\", \"<variable>\", label).",
+   "verifiable_via": "bulk BRFSS file (CDC); CDC PLACES/Socrata covers some measures at county and tract only",
+   "recommendation": "Flag: state-by-race estimates from microdata, not re-derivable from an API.",
+   "table_fields": "BRFSS variable _TOTINDA"
+  },
+  {
+   "series": "nea_housing_chas_cost_burden",
+   "domain": "housing",
+   "unverifiable_cells": 28,
+   "label": "Housing cost burden (CHAS)",
+   "tier": "partial_evidence",
+   "source_system": "HUD Comprehensive Housing Affordability Strategy (CHAS) data, by race",
+   "api_or_file": "HUD CHAS tables (bulk; ACS-based)",
+   "table_fields": "households with housing cost burden by race",
+   "vintage": "2022",
+   "transform": "as published",
+   "evidence_paths": [
+    "sibling:pipeline/fork4_housing_expanded.py"
+   ],
+   "notes": "fork4 docstring item 5.",
+   "verifiable_via": "bulk file (HUD user)",
+   "recommendation": "Flag as bulk-file source."
+  },
+  {
+   "series": "nea_jj_petitions_2025",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 27,
+   "label": "Juvenile justice petitions (JJ 2025)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile justice (JJ 2025 export), petitions (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice_jj2025.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "school_arrest",
+   "domain": "education",
+   "unverifiable_cells": 26,
+   "label": "School arrest",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_DISCWODIS_ARR (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "nea_jj_counsel_2025",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 25,
+   "label": "Juvenile justice counsel (JJ 2025)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile justice (JJ 2025 export), counsel (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice_jj2025.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "restraint_seclusion",
+   "domain": "education",
+   "unverifiable_cells": 25,
+   "label": "Restraint seclusion",
+   "tier": "generator_found",
+   "source_system": "U.S. Department of Education, Office for Civil Rights, Civil Rights Data Collection (CRDC)",
+   "api_or_file": "CRDC school-level public-use CSV (bulk files, no API); Nebraska schools",
+   "vintage": "CRDC collections 2013-14 to 2023-24 (served series year 2023-24 in the shard tree)",
+   "transform": "sum of the school-level race count over schools with a valid count AND valid enrollment; value = count / enrollment of the same schools x 100; enrollment under 100 suppressed (low_n)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/education_discipline/fetch_education_discipline_race.py",
+    "scripts/data-pull/education/crdc_extend.py",
+    "scripts/data-pull/justice/21_crdc_discipline.py",
+    "scripts/data-pull/wiring/build-carry-numden-v2-crdc.mjs",
+    "scripts/data-quality/fix-keys/carry-numden-v2.json",
+    "sibling:staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv",
+    "sibling:staging/race_data_pipeline/education_enrollment/education_enrollment_race_data.csv"
+   ],
+   "notes": "Id to column mapping read from the original fetch script (build_rows(..., \"<id>\", \"<column>\")). VALUE PROOF (Wave 1D): the original staged CSVs (staging/race_data_pipeline/education_discipline/education_discipline_race_data.csv n_events / n_enrolled and education_enrollment/education_enrollment_race_data.csv n_numerator / n_denominator, 12,334 rows read) hold every 2023-24 cell; all 2,709 served cells that lacked counts equal the CSV estimate within half a unit of the served precision and reproduce from the counts (0 differences, 0 missing); the counts are carried by fix rules F597-F618.",
+   "verifiable_via": "bulk CRDC file (excluded by the API-only rule); the Urban Institute Education Data API mirrors CRDC and is the API route",
+   "recommendation": "Keep on the site; flag as \"bulk-file source, cell values not independently re-derived\" until a CRDC backend (Urban Institute API) reproduces them.",
+   "table_fields": "SCH_RS_NONIDEA_MECH (SCH_* column, race x sex split in the file)"
+  },
+  {
+   "series": "demographics.nativity_foreign_born_share",
+   "domain": "demographics",
+   "unverifiable_cells": 24,
+   "label": "Foreign-born share of population (1990–2022)",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "Decennial census / ACS nativity, state 1990-2022 (acquire_census_housing_demo_edu.py reuse_of)"
+  },
+  {
+   "series": "nea_job_and_wage_growth_20230316",
+   "domain": "workforce",
+   "unverifiable_cells": 24,
+   "label": "Job and wage growth",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_urban_heating_20250925",
+   "domain": "environmental_health",
+   "unverifiable_cells": 23,
+   "label": "Urban heating",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_environmental_health.json",
+     "first_commit": "2d3f935|2026-12-12|feat(data): add city-level REI-NE scores for 115 Nebraska cities (Gap 2)"
+    }
+   ]
+  },
+  {
+   "series": "nea.school_poverty_high",
+   "domain": "education",
+   "unverifiable_cells": 23,
+   "label": "Students in high-poverty schools",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "pipeline_staging/nea_poverty_new_rows.json",
+     "first_commit": "50201f5|2026-12-10|feat(equity): multi-group equity ratio + results-client overhaul"
+    }
+   ]
+  },
+  {
+   "series": "nea_jj_recidivism_2025",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 20,
+   "label": "Juvenile justice recidivism (JJ 2025)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile justice (JJ 2025 export), recidivism (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice_jj2025.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "nea_diversity_index_20230109",
+   "domain": "demographics",
+   "unverifiable_cells": 18,
+   "label": "Diversity index",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "derived from ACS B03002 shares",
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_life_expectancy_20221216",
+   "domain": "health",
+   "unverifiable_cells": 16,
+   "label": "Life expectancy at birth",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_health.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_eliminate_rent_burden_20221027",
+   "domain": "housing",
+   "unverifiable_cells": 16,
+   "label": "Eliminate rent burden",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_other.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    },
+    {
+     "file": "geo_indicators_housing_expanded.json",
+     "first_commit": "33e10cf|2026-12-07|feat(data): wire 6 new domains; fix social justice (1156), criminal justice (3822) rows"
+    }
+   ]
+  },
+  {
+   "series": "nea_housing_burden_renters_20230113",
+   "domain": "housing",
+   "unverifiable_cells": 16,
+   "label": "Renters who are cost-burdened",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B25070",
+   "original_files": [
+    {
+     "file": "geo_indicators_staging_housing.json",
+     "first_commit": "53fb624|2026-12-10|feat: SEO, homepage cleanup, legislation UI, and comprehensive bug fixes"
+    }
+   ]
+  },
+  {
+   "series": "nea_housing_severe_burden_renters_20230113",
+   "domain": "housing",
+   "unverifiable_cells": 16,
+   "label": "Renters who are severely cost-burdened",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": "ACS B25070 (50% or more)",
+   "original_files": [
+    {
+     "file": "geo_indicators_staging_housing.json",
+     "first_commit": "53fb624|2026-12-10|feat: SEO, homepage cleanup, legislation UI, and comprehensive bug fixes"
+    }
+   ]
+  },
+  {
+   "series": "nea_jj_adult_court_2025",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 12,
+   "label": "Juvenile justice adult court (JJ 2025)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile justice (JJ 2025 export), adult court (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice_jj2025.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "cost_barrier_care",
+   "domain": "health",
+   "unverifiable_cells": 12,
+   "label": "Adults who could not see a doctor because of cost (2022–2023)",
+   "tier": "generator_found",
+   "source_system": "CDC Behavioral Risk Factor Surveillance System (BRFSS), public-use microdata",
+   "api_or_file": "BRFSS annual public-use files (bulk, no API); Nebraska, by race",
+   "transform": "weighted share of adults in the category by race, state level, pooled years (3-year pooled with derived indicators per the build notes)",
+   "vintage": "BRFSS 2014-2025 (series label); served years vary by series",
+   "evidence_paths": [
+    "sibling:pipeline/phase3.py",
+    "sibling:staging/race_data_pipeline/indicator_id_crosswalk.csv"
+   ],
+   "notes": "Variable names read from pipeline/phase3.py registry entries (\"health.<id>\", \"<id>\", \"<variable>\", label).",
+   "verifiable_via": "bulk BRFSS file (CDC); CDC PLACES/Socrata covers some measures at county and tract only",
+   "recommendation": "Flag: state-by-race estimates from microdata, not re-derivable from an API.",
+   "table_fields": "BRFSS variable MEDCOST1"
+  },
+  {
+   "series": "nea_housing_precarity_20250606",
+   "domain": "housing",
+   "unverifiable_cells": 12,
+   "label": "Housing precarity",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_housing.json",
+     "first_commit": "c18ae33|2026-12-07|feat: Phase 2A complete — load all 11 geo_indicator domains, 85510 rows"
+    }
+   ]
+  },
+  {
+   "series": "civic.representation",
+   "domain": "civic",
+   "unverifiable_cells": 9,
+   "label": "Representation among elected officials",
+   "tier": "generator_found",
+   "source_system": "Nebraska Legislature roster (race coded by hand; the state does not publish member race)",
+   "api_or_file": "manual roster / web scrape (no API)",
+   "table_fields": "seat share by race versus statewide population share",
+   "vintage": "2026 roster",
+   "transform": "pct = seats held by race / 49; ratio = seat share / population share (civic.representation uses the Black share of the elected pool)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/justice_civic/fetch_justice_civic_race.py",
+    "sibling:pipeline/phase3.py"
+   ],
+   "notes": "fetch_justice_civic_race.py item 6: \"NE Legislature seat share by race (manual / web scrape)\".",
+   "verifiable_via": "none (hand-coded race attribution)",
+   "recommendation": "Flag on the site as hand-coded from a public roster; not verifiable against a machine-readable origin."
+  },
+  {
+   "series": "legislative_representation_pct_seats",
+   "domain": "civic",
+   "unverifiable_cells": 9,
+   "label": "Share of legislative seats held",
+   "tier": "generator_found",
+   "source_system": "Nebraska Legislature roster (race coded by hand; the state does not publish member race)",
+   "api_or_file": "manual roster / web scrape (no API)",
+   "table_fields": "seat share by race versus statewide population share",
+   "vintage": "2026 roster",
+   "transform": "pct = seats held by race / 49; ratio = seat share / population share (civic.representation uses the Black share of the elected pool)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/justice_civic/fetch_justice_civic_race.py",
+    "sibling:pipeline/phase3.py"
+   ],
+   "notes": "fetch_justice_civic_race.py item 6: \"NE Legislature seat share by race (manual / web scrape)\".",
+   "verifiable_via": "none (hand-coded race attribution)",
+   "recommendation": "Flag on the site as hand-coded from a public roster; not verifiable against a machine-readable origin."
+  },
+  {
+   "series": "legislative_representation_ratio",
+   "domain": "civic",
+   "unverifiable_cells": 9,
+   "label": "Legislative representation ratio",
+   "tier": "generator_found",
+   "source_system": "Nebraska Legislature roster (race coded by hand; the state does not publish member race)",
+   "api_or_file": "manual roster / web scrape (no API)",
+   "table_fields": "seat share by race versus statewide population share",
+   "vintage": "2026 roster",
+   "transform": "pct = seats held by race / 49; ratio = seat share / population share (civic.representation uses the Black share of the elected pool)",
+   "evidence_paths": [
+    "sibling:staging/race_data_pipeline/justice_civic/fetch_justice_civic_race.py",
+    "sibling:pipeline/phase3.py"
+   ],
+   "notes": "fetch_justice_civic_race.py item 6: \"NE Legislature seat share by race (manual / web scrape)\".",
+   "verifiable_via": "none (hand-coded race attribution)",
+   "recommendation": "Flag on the site as hand-coded from a public roster; not verifiable against a machine-readable origin."
+  },
+  {
+   "series": "nea_sj_food_access",
+   "domain": "social_justice",
+   "unverifiable_cells": 9,
+   "label": "Food access",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Food access statistics, Nebraska (source not named in the script)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "education.absent_over_20_days_pct_race",
+   "domain": "education",
+   "unverifiable_cells": 8,
+   "label": "Students absent more than 20 days",
+   "tier": "partial_evidence",
+   "source_system": "Nebraska Department of Education (NDE) state-by-race education tables, as cited in the CNA accuracy audit",
+   "api_or_file": "NDE data files (no API); mapped in reports/CNA_Accuracy_Audit/build_cna_v13.py (P1-04, P1-05, P1-06)",
+   "table_fields": "graduation, absenteeism over 20 days, discipline by race",
+   "vintage": "2023-2025",
+   "transform": "as published",
+   "evidence_paths": [
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py",
+    "sibling:procedure data/DATA_MAP.md"
+   ],
+   "notes": "Listed as legacy canonical ids whose source was \"unclear\" in an earlier session; the CNA audit maps them to panel numbers but names no file.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed; remove if the owner cannot name the NDE table."
+  },
+  {
+   "series": "education.graduation_4yr_cohort_race",
+   "domain": "education",
+   "unverifiable_cells": 8,
+   "label": "Four-year cohort graduation rate",
+   "tier": "partial_evidence",
+   "source_system": "Nebraska Department of Education (NDE) state-by-race education tables, as cited in the CNA accuracy audit",
+   "api_or_file": "NDE data files (no API); mapped in reports/CNA_Accuracy_Audit/build_cna_v13.py (P1-04, P1-05, P1-06)",
+   "table_fields": "graduation, absenteeism over 20 days, discipline by race",
+   "vintage": "2023-2025",
+   "transform": "as published",
+   "evidence_paths": [
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py",
+    "sibling:procedure data/DATA_MAP.md"
+   ],
+   "notes": "Listed as legacy canonical ids whose source was \"unclear\" in an earlier session; the CNA audit maps them to panel numbers but names no file.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed; remove if the owner cannot name the NDE table."
+  },
+  {
+   "series": "education.students_disciplined_pct_race",
+   "domain": "education",
+   "unverifiable_cells": 8,
+   "label": "Students disciplined",
+   "tier": "partial_evidence",
+   "source_system": "Nebraska Department of Education (NDE) state-by-race education tables, as cited in the CNA accuracy audit",
+   "api_or_file": "NDE data files (no API); mapped in reports/CNA_Accuracy_Audit/build_cna_v13.py (P1-04, P1-05, P1-06)",
+   "table_fields": "graduation, absenteeism over 20 days, discipline by race",
+   "vintage": "2023-2025",
+   "transform": "as published",
+   "evidence_paths": [
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py",
+    "sibling:procedure data/DATA_MAP.md"
+   ],
+   "notes": "Listed as legacy canonical ids whose source was \"unclear\" in an earlier session; the CNA audit maps them to panel numbers but names no file.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed; remove if the owner cannot name the NDE table."
+  },
+  {
+   "series": "nea_sj_jj_motions_revoke_per100",
+   "domain": "social_justice",
+   "unverifiable_cells": 7,
+   "label": "JJ probation: motions to revoke per 100 placed",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile probation motions to revoke per 100 (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "nea_sj_jj_placed_out_home_per100",
+   "domain": "social_justice",
+   "unverifiable_cells": 7,
+   "label": "JJ probation: placed out of home per 100 placed",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile probation out-of-home placement per 100 (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "nea_sj_jj_recidivism_rate",
+   "domain": "social_justice",
+   "unverifiable_cells": 7,
+   "label": "Juvenile recidivism rate",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile justice recidivism (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "nea_sj_jj_satisfactory_release_per100",
+   "domain": "social_justice",
+   "unverifiable_cells": 7,
+   "label": "JJ probation: satisfactory release per 100 placed",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile probation satisfactory release per 100 (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "health.low_birth_weight_allrace",
+   "domain": "health",
+   "unverifiable_cells": 7,
+   "label": "Low birth weight babies",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "CDC WONDER natality by race and birthweight, Nebraska 2016-2024 (Health/wonder_ne_natality_by_race_birthweight_2016_2024.tsv)"
+  },
+  {
+   "series": "nea_displacement_risk_elevated_20250606",
+   "domain": "housing",
+   "unverifiable_cells": 7,
+   "label": "Households at elevated displacement risk",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_staging_housing.json",
+     "first_commit": "53fb624|2026-12-10|feat: SEO, homepage cleanup, legislation UI, and comprehensive bug fixes"
+    }
+   ]
+  },
+  {
+   "series": "nea_displacement_risk_high_20250606",
+   "domain": "housing",
+   "unverifiable_cells": 7,
+   "label": "Households at high displacement risk",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_staging_housing.json",
+     "first_commit": "53fb624|2026-12-10|feat: SEO, homepage cleanup, legislation UI, and comprehensive bug fixes"
+    }
+   ]
+  },
+  {
+   "series": "nea_eviction_risk_elevated_20250606",
+   "domain": "housing",
+   "unverifiable_cells": 7,
+   "label": "Households at elevated eviction risk",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_staging_housing.json",
+     "first_commit": "53fb624|2026-12-10|feat: SEO, homepage cleanup, legislation UI, and comprehensive bug fixes"
+    }
+   ]
+  },
+  {
+   "series": "nea_eviction_risk_high_20250606",
+   "domain": "housing",
+   "unverifiable_cells": 7,
+   "label": "Households at high eviction risk",
+   "tier": "family_documented",
+   "source_system": "National Equity Atlas (PolicyLink and USC Equity Research Institute) dataset download; upstream IPUMS USA ACS microdata and other sources named by the Atlas",
+   "api_or_file": "staged download tables cx__dl_trackc_nea_*_nebraska_geos in pipeline/output/iter.duckdb (no API; the Atlas pages refuse automated fetch)",
+   "vintage": "edition date in the id (for example 20230113 = January 13, 2023); series years as served",
+   "transform": "copied as published by the Atlas, no project transform recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork6_demographics.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs",
+    "docs/staging-regen-commands.md",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Family evidence: id prefix and edition date, the staged source table names, the row source strings (cx__src_trackc__..._nea_*_data_nebraska_geos), the IPUMS measure codes in the rows, and build_owner_answers.mjs which assigns the Atlas source string to this family. The Atlas upstream source of each individual indicator is not recorded in the repo.",
+   "verifiable_via": "secondary source: candidate primary ACS tables listed per series are proposals to be proven by a value check, not established",
+   "recommendation": "Flag as secondary-source (National Equity Atlas download, not re-derived). For ACS-derived indicators, add a value-check recipe against the candidate table; remove any series whose values fail it.",
+   "candidate_primary_table": null,
+   "original_files": [
+    {
+     "file": "geo_indicators_staging_housing.json",
+     "first_commit": "53fb624|2026-12-10|feat: SEO, homepage cleanup, legislation UI, and comprehensive bug fixes"
+    }
+   ]
+  },
+  {
+   "series": "education.school_discipline_rate_race",
+   "domain": "education",
+   "unverifiable_cells": 7,
+   "label": "Students disciplined (2018)",
+   "tier": "partial_evidence",
+   "api_or_file": "staged table named in the row source field",
+   "vintage": "2018-2022",
+   "transform": "as staged",
+   "evidence_paths": [
+    "scripts/data-pull/manifests/fold_legacy.json",
+    "scripts/data-pull/education/census/ec/make_ledger.py"
+   ],
+   "notes": "Source stamp read from the rows themselves (public/data fold file source field).",
+   "verifiable_via": "none (PUMS microdata / Atlas download)",
+   "recommendation": "Flag as secondary-source.",
+   "source_system": "National Equity Atlas policing in schools (row source cx__src_trackc__policing_schools_nea_school_discipline_20250206)"
+  },
+  {
+   "series": "criminal_justice.juvenile_probation_revocation_rate_race",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 6,
+   "label": "Juvenile probation revocation rate",
+   "tier": "partial_evidence",
+   "source_system": "Juvenile probation statistics (agency not named in the script)",
+   "api_or_file": "agency report (no API)",
+   "table_fields": "not recorded",
+   "vintage": "2025",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "scripts/data-pull/manifests/fold_legacy.json",
+    "sibling:pipeline/fork1_social_justice.py"
+   ],
+   "notes": "Same family as the nea_sj_jj_* and nea_jj_* ids (fork1 juvenile-justice export); folded from the legacy criminal-justice files.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed."
+  },
+  {
+   "series": "criminal_justice.juvenile_probation_share_race",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 6,
+   "label": "Share of juveniles on probation",
+   "tier": "partial_evidence",
+   "source_system": "Juvenile probation statistics (agency not named in the script)",
+   "api_or_file": "agency report (no API)",
+   "table_fields": "not recorded",
+   "vintage": "2025",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "scripts/data-pull/manifests/fold_legacy.json",
+    "sibling:pipeline/fork1_social_justice.py"
+   ],
+   "notes": "Same family as the nea_sj_jj_* and nea_jj_* ids (fork1 juvenile-justice export); folded from the legacy criminal-justice files.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed."
+  },
+  {
+   "series": "social_justice.juvenile_placement_race_share",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 6,
+   "label": "Share of juvenile placements",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "OJJDP EZACJRP Nebraska race (Social Justice/ojjdp_ezacjrp_ne_race.csv)"
+  },
+  {
+   "series": "health.medicaid_enrollee_race_share",
+   "domain": "health_insurance",
+   "unverifiable_cells": 6,
+   "label": "Share of Medicaid enrollees",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "KFF Medicaid enrollees by race, Nebraska 2024 (Health/kff_medicaid_race_ne_2024.csv)"
+  },
+  {
+   "series": "nea_sj_jj_probation_length_months",
+   "domain": "social_justice",
+   "unverifiable_cells": 6,
+   "label": "JJ probation: average length (Months)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile justice probation, average length (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "nea_sj_jj_probation_revoked_per100",
+   "domain": "social_justice",
+   "unverifiable_cells": 6,
+   "label": "JJ probation: revoked per 100 placed",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Juvenile probation revoked per 100 (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "nea_sj_parole_revocation_rate_pooled",
+   "domain": "social_justice",
+   "unverifiable_cells": 6,
+   "label": "Parole revocation rate (FY2018-23 Pooled)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Parole supervision revocation by race, FY2018-23 pooled (agency not named)",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "severe_housing_burden",
+   "domain": "housing",
+   "unverifiable_cells": 6,
+   "label": "Households with severe housing cost burden",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "ACS B25070 gross rent as percent of income (phase3.py note: not easily race-stratified)"
+  },
+  {
+   "series": "arrests",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 5,
+   "label": "Arrests",
+   "tier": "partial_evidence",
+   "source_system": "FBI National Incident-Based Reporting System (NIBRS) arrests by offense and race, Nebraska state",
+   "api_or_file": "FBI Crime Data Explorer (API) / NIBRS files",
+   "table_fields": "arrests by race; share = race arrests / all arrests",
+   "vintage": "2025 (label) ",
+   "transform": "rate per 100,000 (arrests) and share of arrests (arrests_share_pct)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "sibling:staging/race_data_pipeline/justice_civic/fetch_justice_civic_race.py"
+   ],
+   "notes": "Named in fork1 docstring (\"NIBRS arrests by offense + race (state)\") and fetch_justice_civic_race.py item 1; the in-repo FBI CDE pulls (scripts/data-pull/justice/03_fbi_cde_agency.py) can reproduce state values.",
+   "verifiable_via": "FBI CDE backend (DATA_GOV key present)",
+   "recommendation": "Add an FBI CDE state backend; until then flag."
+  },
+  {
+   "series": "arrests_share_pct",
+   "domain": "criminal_justice",
+   "unverifiable_cells": 5,
+   "label": "Share of arrests",
+   "tier": "partial_evidence",
+   "source_system": "FBI National Incident-Based Reporting System (NIBRS) arrests by offense and race, Nebraska state",
+   "api_or_file": "FBI Crime Data Explorer (API) / NIBRS files",
+   "table_fields": "arrests by race; share = race arrests / all arrests",
+   "vintage": "2025 (label) ",
+   "transform": "rate per 100,000 (arrests) and share of arrests (arrests_share_pct)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "sibling:staging/race_data_pipeline/justice_civic/fetch_justice_civic_race.py"
+   ],
+   "notes": "Named in fork1 docstring (\"NIBRS arrests by offense + race (state)\") and fetch_justice_civic_race.py item 1; the in-repo FBI CDE pulls (scripts/data-pull/justice/03_fbi_cde_agency.py) can reproduce state values.",
+   "verifiable_via": "FBI CDE backend (DATA_GOV key present)",
+   "recommendation": "Add an FBI CDE state backend; until then flag."
+  },
+  {
+   "series": "nea_sj_missing_persons_count",
+   "domain": "social_justice",
+   "unverifiable_cells": 5,
+   "label": "Missing Persons (Active Records)",
+   "tier": "partial_evidence",
+   "api_or_file": "agency report or file (no API); staged in iter.duckdb",
+   "transform": "not recorded",
+   "vintage": "as served (state level)",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork1_social_justice.py lists the topic (\"Juvenile justice: probation activity, length, recidivism (by race)\", \"NCC traffic-stop disparity index\", \"NSP missing persons\", \"Parole supervision revocation\", \"Food access stats\") but not the agency, file name or URL for the juvenile-justice, parole and food-access ids.",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed (state agency data, no machine-readable origin). Ask the owner for the agency report; remove series that cannot be sourced.",
+   "source_system": "Nebraska State Patrol (NSP) missing persons, active records",
+   "original_files": [
+    {
+     "file": "geo_indicators_social_justice.json",
+     "first_commit": "4fe576d|2026-12-07|feat: wire 4 new indicator domains from Fork 9 pipeline"
+    }
+   ]
+  },
+  {
+   "series": "social_justice.jail_booking_race_share",
+   "domain": "social_justice",
+   "unverifiable_cells": 5,
+   "label": "Share of jail bookings",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "Nebraska Crime Commission jail race by agency, all years (Social Justice/ncc_jail_race_by_agency_all_years.csv)"
+  },
+  {
+   "series": "health.aecf_low_birthweight_race",
+   "domain": "health",
+   "unverifiable_cells": 5,
+   "label": "Low birth weight babies (2015)",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "Annie E. Casey Foundation KIDS COUNT, low birthweight by race (Education/aecf_kidscount_ne_low_birthweight_by_race.xlsx)"
+  },
+  {
+   "series": "economics.unemployment_race_epi",
+   "domain": "workforce",
+   "unverifiable_cells": 5,
+   "label": "Unemployment rate (EPI)",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "Economic Policy Institute state unemployment by race, 2026 Q2 (Economics/epi_state_unemployment_race_2026q2.csv)"
+  },
+  {
+   "series": "nea_economics_unbanked_households",
+   "domain": "economics",
+   "unverifiable_cells": 5,
+   "label": "Unbanked households",
+   "tier": "partial_evidence",
+   "source_system": "FDIC National Survey of Unbanked and Underbanked Households (name only)",
+   "api_or_file": "bulk (no API)",
+   "table_fields": "unbanked_pct_pooled by race",
+   "vintage": "2009 (pooled)",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork3_economics_full.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs"
+   ],
+   "notes": "Exported by fork3_economics_full.py; the owner-answers script records \"name suggests the FDIC unbanked survey but nothing in the repo confirms it\".",
+   "verifiable_via": "none",
+   "recommendation": "Flag as source-unconfirmed."
+  },
+  {
+   "series": "education.preschool_enrollment_race",
+   "domain": "education",
+   "unverifiable_cells": 5,
+   "label": "Children enrolled in preschool",
+   "tier": "partial_evidence",
+   "api_or_file": "staged table named in the row source field",
+   "vintage": "2018-2022",
+   "transform": "as staged",
+   "evidence_paths": [
+    "scripts/data-pull/manifests/fold_legacy.json",
+    "scripts/data-pull/education/census/ec/make_ledger.py"
+   ],
+   "notes": "Source stamp read from the rows themselves (public/data fold file source field).",
+   "verifiable_via": "none (PUMS microdata / Atlas download)",
+   "recommendation": "Flag as secondary-source.",
+   "source_system": "ACS PUMS microdata (row source dl_pums_ne_preschool_by_race_r9)"
+  },
+  {
+   "series": "nea_sj_affh_tenants_all_programs",
+   "domain": "social_justice",
+   "unverifiable_cells": 4,
+   "label": "Federally-Assisted housing tenants — all programs",
+   "tier": "partial_evidence",
+   "source_system": "HUD Affirmatively Furthering Fair Housing (AFFH) data: federally assisted housing tenants by program and race",
+   "api_or_file": "HUD AFFH data tables (bulk / ArcGIS)",
+   "table_fields": "tenants by program and race",
+   "vintage": "2024",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py"
+   ],
+   "notes": "Named in fork1 docstring (\"AFFH federally-assisted housing tenants (by program + race)\").",
+   "verifiable_via": "HUD ArcGIS backend (HUD user data)",
+   "recommendation": "Flag until a HUD backend reproduces the counts."
+  },
+  {
+   "series": "nea_sj_affh_tenants_other_multifamily",
+   "domain": "social_justice",
+   "unverifiable_cells": 4,
+   "label": "Federally-Assisted housing tenants — other multifamily",
+   "tier": "partial_evidence",
+   "source_system": "HUD Affirmatively Furthering Fair Housing (AFFH) data: federally assisted housing tenants by program and race",
+   "api_or_file": "HUD AFFH data tables (bulk / ArcGIS)",
+   "table_fields": "tenants by program and race",
+   "vintage": "2024",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py"
+   ],
+   "notes": "Named in fork1 docstring (\"AFFH federally-assisted housing tenants (by program + race)\").",
+   "verifiable_via": "HUD ArcGIS backend (HUD user data)",
+   "recommendation": "Flag until a HUD backend reproduces the counts."
+  },
+  {
+   "series": "nea_sj_affh_tenants_project_based_section_8",
+   "domain": "social_justice",
+   "unverifiable_cells": 4,
+   "label": "Federally-Assisted housing tenants — project based section 8",
+   "tier": "partial_evidence",
+   "source_system": "HUD Affirmatively Furthering Fair Housing (AFFH) data: federally assisted housing tenants by program and race",
+   "api_or_file": "HUD AFFH data tables (bulk / ArcGIS)",
+   "table_fields": "tenants by program and race",
+   "vintage": "2024",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py"
+   ],
+   "notes": "Named in fork1 docstring (\"AFFH federally-assisted housing tenants (by program + race)\").",
+   "verifiable_via": "HUD ArcGIS backend (HUD user data)",
+   "recommendation": "Flag until a HUD backend reproduces the counts."
+  },
+  {
+   "series": "nea_sj_affh_tenants_public_housing",
+   "domain": "social_justice",
+   "unverifiable_cells": 4,
+   "label": "Federally-Assisted housing tenants — public housing",
+   "tier": "partial_evidence",
+   "source_system": "HUD Affirmatively Furthering Fair Housing (AFFH) data: federally assisted housing tenants by program and race",
+   "api_or_file": "HUD AFFH data tables (bulk / ArcGIS)",
+   "table_fields": "tenants by program and race",
+   "vintage": "2024",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py"
+   ],
+   "notes": "Named in fork1 docstring (\"AFFH federally-assisted housing tenants (by program + race)\").",
+   "verifiable_via": "HUD ArcGIS backend (HUD user data)",
+   "recommendation": "Flag until a HUD backend reproduces the counts."
+  },
+  {
+   "series": "health.diabetes_prevalence",
+   "domain": "health",
+   "unverifiable_cells": 4,
+   "label": "Adults with diabetes (2025)",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "CDC BRFSS diabetes prevalence (name only)"
+  },
+  {
+   "series": "education.children_poverty_race",
+   "domain": "economics",
+   "unverifiable_cells": 4,
+   "label": "Children in poverty (2024)",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "Annie E. Casey Foundation KIDS COUNT, children in poverty by race (aecf_kidscount_ne_children_in_poverty_by_race.xlsx)"
+  },
+  {
+   "series": "education.teens_not_in_school_not_grad_race",
+   "domain": "education",
+   "unverifiable_cells": 4,
+   "label": "Teens not in school and not high school graduates",
+   "tier": "generator_found",
+   "api_or_file": "downloaded file listed in procedure data/DATA_MAP.md (no API except CDC WONDER, which is not API-accessible for race cells)",
+   "table_fields": "see source_system",
+   "vintage": "as served (state level)",
+   "transform": "loaded as published by sobn_allrace_ingest.py (no transform recorded)",
+   "evidence_paths": [
+    "sibling:procedure data/DATA_MAP.md",
+    "sibling:pipeline/iterations/sobn_allrace_ingest.py"
+   ],
+   "notes": "DATA_MAP.md lines 20443-20456 map each source file to this canonical id.",
+   "verifiable_via": "file only (KIDS COUNT, KFF, EPI, NCC, OJJDP publish no per-cell API for these tables)",
+   "recommendation": "Flag as file-sourced; re-derive by hand from the named file for a spot check.",
+   "source_system": "Annie E. Casey Foundation KIDS COUNT, teens not in school and not graduates by race (aecf_kidscount_ne_teens_not_in_school_not_graduates_by_race.xlsx)"
+  },
+  {
+   "series": "civic.volunteering_rate",
+   "domain": "civic",
+   "unverifiable_cells": 2,
+   "label": "Volunteering rate",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "Volunteering rate (CPS Volunteering and Civic Life supplement; name only)"
+  },
+  {
+   "series": "nea_health_uninsured",
+   "domain": "health_insurance",
+   "unverifiable_cells": 2,
+   "label": "Uninsured under 65",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_sj_snap_takeup_proxy",
+   "domain": "social_justice",
+   "unverifiable_cells": 2,
+   "label": "SNAP Take-Up proxy (HH per poor Person)",
+   "tier": "partial_evidence",
+   "source_system": "U.S. Census Bureau, American Community Survey (SNAP receipt and poverty by race)",
+   "api_or_file": "api.census.gov ACS 5-year",
+   "table_fields": "candidate: B22005A-I (SNAP receipt by race of householder) and B17001A-I (poverty by race); proxy = households receiving SNAP per poor person",
+   "vintage": "2024",
+   "transform": "rate = SNAP households / poor households (tables above, proposed); proxy = households per poor person",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs"
+   ],
+   "notes": "fork1 states \"ACS SNAP take-up (by race, state)\"; build_owner_answers.mjs documents the same tables for nea_economics_snap_takeup. The exact lines used for these two ids are not recorded.",
+   "verifiable_via": "ACS API backend after a value check",
+   "recommendation": "Add an ACS value-check recipe; flag until it passes."
+  },
+  {
+   "series": "nea_sj_snap_takeup_rate",
+   "domain": "social_justice",
+   "unverifiable_cells": 2,
+   "label": "SNAP Take-Up Rate",
+   "tier": "partial_evidence",
+   "source_system": "U.S. Census Bureau, American Community Survey (SNAP receipt and poverty by race)",
+   "api_or_file": "api.census.gov ACS 5-year",
+   "table_fields": "candidate: B22005A-I (SNAP receipt by race of householder) and B17001A-I (poverty by race); proxy = households receiving SNAP per poor person",
+   "vintage": "2024",
+   "transform": "rate = SNAP households / poor households (tables above, proposed); proxy = households per poor person",
+   "evidence_paths": [
+    "sibling:pipeline/fork1_social_justice.py",
+    "scripts/data-pull/economics/build_owner_answers.mjs"
+   ],
+   "notes": "fork1 states \"ACS SNAP take-up (by race, state)\"; build_owner_answers.mjs documents the same tables for nea_economics_snap_takeup. The exact lines used for these two ids are not recorded.",
+   "verifiable_via": "ACS API backend after a value check",
+   "recommendation": "Add an ACS value-check recipe; flag until it passes."
+  },
+  {
+   "series": "nea_health_cost_barrier_care",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Could not see a doctor because of cost in the past year",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_current_smoking",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Current smoker",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_diabetes",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Diagnosed diabetes",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_fair_poor_health",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Fair or poor general health",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_homicide",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Homicide mortality /100k (crude)",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_low_birth_weight",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Low birth weight <2500g",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_no_personal_doctor",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "No personal doctor or health-care provider",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_no_physical_activity",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "No leisure-time physical activity in the past month",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_obesity",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Obesity, BMI >= 30",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_poor_mental_health",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Frequent poor mental health, 14+ days in the past month",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_preterm_birth",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Preterm birth <37 weeks",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_suicide",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Suicide mortality /100k (crude)",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "nea_health_unintentional_injury",
+   "domain": "health",
+   "unverifiable_cells": 2,
+   "label": "Unintentional injury mortality /100k (crude)",
+   "tier": "partial_evidence",
+   "source_system": "State-level Black / White health detail table T10b_health_detail.csv built by the original pipeline (BRFSS behavioural measures; CDC WONDER mortality and natality extracts; ACS uninsured)",
+   "api_or_file": "pipeline/output/tables/T10b_health_detail.csv (project-built table; its own upstream pulls are not recorded in the exporter)",
+   "table_fields": "one measure per row, Black and White, Nebraska",
+   "vintage": "2016-2024 (by measure)",
+   "transform": "exported by fork2_health_expanded.py without a project transform",
+   "evidence_paths": [
+    "sibling:pipeline/fork2_health_expanded.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "fork2 docstring: \"T10b_health_detail.csv - 14 state-level indicators (Black/White, Nebraska)\". An earlier session found the mortality / natality rows come from a legacy WONDER extract (state rows later nulled, reason no_value_in_legacy_wonder_extract).",
+   "verifiable_via": "BRFSS and WONDER are not API-verifiable for state-by-race cells",
+   "recommendation": "Flag as source-unconfirmed; keep only the cells whose underlying table can be located."
+  },
+  {
+   "series": "civic.elected_officials",
+   "domain": "civic",
+   "unverifiable_cells": 1,
+   "label": "Share of elected officials",
+   "tier": "partial_evidence",
+   "api_or_file": "see source_system",
+   "vintage": "as served",
+   "transform": "not recorded",
+   "evidence_paths": [
+    "sibling:pipeline/scripts/integrate_tier2_domains.py",
+    "scripts/data-pull/manifests/fold_legacy.json"
+   ],
+   "notes": "Only a label and an integration entry (integrate_tier2_domains.py) or a one-line docstring name the source; the table, lines and vintage are not recorded.",
+   "verifiable_via": "ACS API backend for the ACS-labelled ids once the table and lines are confirmed by a value check",
+   "recommendation": "Flag as source-unconfirmed; for the ACS-labelled ids add a value-check recipe, otherwise remove.",
+   "source_system": "Elected officials by race (tier-2 integration; source not named)"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{
+  "note": "REVIEWED exceptions to the 97% accuracy / 97% reliability thresholds. An entry applies to a series (or every series starting with series_prefix) for the metric it names (accuracy, reliability or both). Required: reason (at least 10 characters), owner, date (YYYY-MM-DD, the review date). Optional: expires (YYYY-MM-DD, after which the entry stops applying and --check fails), floor (0..1: the metric must not fall below it). Every applied exception is listed in every run report. See reports/exceptions-proposed.json for a generated proposal to review; nothing is excepted until a human copies an entry here.",
+  "exceptions": []
+}
