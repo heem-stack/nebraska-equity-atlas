@@ -1268,19 +1268,23 @@ export default function BudgetClient() {
         <div>
           <label style={{ fontSize: 12, fontWeight: 600, display: 'block', marginBottom: 4, color: '#374151' }}>Race Equity Overlay</label>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            <div>
+            {/* phones: each select is as wide as the column (max-width 100%) and the chosen group is also printed in full under it, because a closed
+                select shows one line and the longest label ("Composite of groups of color (definition not published by the source)") does not fit 343 px */}
+            <div className="budget-race-field">
               <label htmlFor="budget-focal-race" style={{ fontSize: 11, color: '#6b7280' }}>Focal</label>
-              <select id="budget-focal-race" aria-label="Focal group" value={focalRace} onChange={e => setFocalRace(e.target.value as RaceValue)}
+              <select id="budget-focal-race" className="budget-race-select" aria-label="Focal group" value={focalRace} onChange={e => setFocalRace(e.target.value as RaceValue)}
                 style={{ marginLeft: 4, padding: '3px 6px', fontSize: 12, border: '1px solid #d1d5db', borderRadius: 4 }}>
                 {RACE_GROUPS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
               </select>
+              <span className="budget-race-full" aria-hidden="true">{RACE_GROUPS.find(r => r.value === focalRace)?.label}</span>
             </div>
-            <div>
+            <div className="budget-race-field">
               <label htmlFor="budget-reference-race" style={{ fontSize: 11, color: '#6b7280' }}>Compared with</label>
-              <select id="budget-reference-race" aria-label="Compared with (reference group)" value={referenceRace} onChange={e => setReferenceRace(e.target.value as RaceValue)}
+              <select id="budget-reference-race" className="budget-race-select" aria-label="Compared with (reference group)" value={referenceRace} onChange={e => setReferenceRace(e.target.value as RaceValue)}
                 style={{ marginLeft: 4, padding: '3px 6px', fontSize: 12, border: '1px solid #d1d5db', borderRadius: 4 }}>
                 {RACE_GROUPS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
               </select>
+              <span className="budget-race-full" aria-hidden="true">{RACE_GROUPS.find(r => r.value === referenceRace)?.label}</span>
             </div>
           </div>
         </div>
@@ -1418,7 +1422,7 @@ export default function BudgetClient() {
             <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 10 }}>
               Equity gap = highest ÷ lowest per-capita spending across all 9 racial groups. Rank is by equity gap only; total investment is shown for context, not factored into rank.
               Criminal Justice RR &gt; 1 indicates over-representation in system costs, not higher benefit.
-              Population shares are the 2020 Decennial Census; the relative per-race multiplier behind each estimate is an internally modeled approximation, not drawn from a specific published source — see Glossary &amp; methodology above.
+              Race groups follow the 2020 Decennial Census (table P2); the per-race amounts are modeled, and the relative per-race multiplier behind each estimate is an internally modeled approximation, not drawn from a specific published source — see Glossary &amp; methodology above.
             </p>
           </section>
 
@@ -1524,7 +1528,7 @@ export default function BudgetClient() {
               </ScrollRegion>
               <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 8 }}>
                 Darker = higher per-capita allocation. Gap = max ÷ min per-capita across all 9 groups per domain.
-                Population denominator: 2020 Decennial Census. Per-race relative estimates are internally modeled, not from a specific published source — see Glossary &amp; methodology. Criminal Justice reflects system costs, not benefit.
+                Race groups follow the 2020 Decennial Census (table P2). Per-race relative estimates are modeled, internally, not from a specific published source — see Glossary &amp; methodology. Criminal Justice reflects system costs, not benefit.
               </p>
             </section>
           )}
@@ -1628,14 +1632,14 @@ export default function BudgetClient() {
               <span style={{ fontSize: '0.85rem', color: '#78350f', marginLeft: '0.4rem' }}>
                 These are a model, not direct program-by-race expenditure records — no Nebraska agency publishes
                 budget dollars allocated by recipient race. What IS real: each domain&rsquo;s total FY2024 budget
-                (Nebraska Legislature Biennial Budget / NASBO State Expenditure Report) and the population shares
-                used to split it by race (2020 Decennial Census). What is modeled, not sourced to a specific report:
+                (Nebraska Legislature Biennial Budget / NASBO State Expenditure Report). Race groups follow the 2020
+                Decennial Census (table P2), but the per-race amounts are modeled. What is modeled, not sourced to a specific report:
                 the relative per-race, per-domain multiplier that turns one statewide average into 9 different
                 figures, and (for years before FY2024) the year-over-year growth rate used to back-extrapolate the
                 budget total. For real, Nebraska-specific measured disparity data — a different quantity (outcomes
                 and system contact, not spending), but the closest genuine research to what this model is
-                approximating — see the <a href="https://dhhs.ne.gov/Pages/HDHE-Reports.aspx" target="_blank" rel="noopener noreferrer">DHHS Office of Health Disparities and Health Equity&rsquo;s reports</a> for
-                health and <a href="https://www.unomaha.edu/news/2020/11/img/full-report---racial-and-ethnic-disparity-in-nebraskas-criminal-justice-system.pdf" target="_blank" rel="noopener noreferrer">UNO&rsquo;s racial and ethnic disparity report on Nebraska&rsquo;s criminal justice system</a> for criminal justice.
+                approximating — see the <a className="budget-prose-link" href="https://dhhs.ne.gov/Pages/HDHE-Reports.aspx" target="_blank" rel="noopener noreferrer">DHHS Office of Health Disparities and Health Equity&rsquo;s reports</a> for
+                health and <a className="budget-prose-link" href="https://www.unomaha.edu/news/2020/11/img/full-report---racial-and-ethnic-disparity-in-nebraskas-criminal-justice-system.pdf" target="_blank" rel="noopener noreferrer">UNO&rsquo;s racial and ethnic disparity report on Nebraska&rsquo;s criminal justice system</a> for criminal justice.
                 Criminal justice Rate Ratios &gt; 1.0 indicate <em>over-representation in system costs</em>, not higher benefit received.
                 Figures should be interpreted as estimates with uncertainty; consult source agencies for official expenditure data.
               </span>
@@ -1726,7 +1730,7 @@ export default function BudgetClient() {
                 </LineChart>
               </ResponsiveContainer>
               <p style={{ fontSize: 11, color: '#9ca3af', marginTop: 8 }}>
-                Population: 2020 Decennial Census. Per-race estimates are internally modeled, not from a specific published source — see Glossary &amp; methodology.
+                Race groups follow the 2020 Decennial Census (table P2). Per-race estimates are modeled, internally, not from a specific published source — see Glossary &amp; methodology.
                 Estimates for smaller racial groups carry higher uncertainty. Criminal Justice RR reflects system cost distribution, not benefit.
               </p>
             </section>

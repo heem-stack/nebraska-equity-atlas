@@ -19,6 +19,12 @@ const bridge: BridgeRow[] = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'geo_place_bridge.json'), 'utf8').replace(/^\uFEFF/, ''),
 );
 
+// the bridge keeps the machine name ("Boys"); the reader name is the crosswalk display_name ("Boys Town, NE") where there is one
+const bridgeReaderName = (b: BridgeRow): string => {
+  const cw = crosswalkPlaces.find((p) => p.geography_id === b.crosswalk_id);
+  return cw?.display_name ? cw.display_name.replace(/,\s*NE$/, '') : b.name;
+};
+
 describe('resolveGeoName: Nebraska place FIPS', () => {
   test('3137000 with geoType=place is Omaha', () => {
     expect(resolveGeoName('3137000', 'place')).toBe('Omaha, Nebraska');
@@ -38,8 +44,8 @@ describe('resolveGeoName: Nebraska place FIPS', () => {
   test('every place in geo_place_bridge.json resolves to "<name>, Nebraska" (no raw FIPS left)', () => {
     expect(bridge.length).toBeGreaterThan(500);
     const wrong = bridge
-      .filter((b) => resolveGeoName(b.place_fips, 'place') !== `${b.name}, Nebraska`)
-      .map((b) => `${b.place_fips} -> ${resolveGeoName(b.place_fips, 'place')} (want ${b.name}, Nebraska)`);
+      .filter((b) => resolveGeoName(b.place_fips, 'place') !== `${bridgeReaderName(b)}, Nebraska`)
+      .map((b) => `${b.place_fips} -> ${resolveGeoName(b.place_fips, 'place')} (want ${bridgeReaderName(b)}, Nebraska)`);
     expect(wrong).toEqual([]);
   });
 
@@ -76,7 +82,9 @@ describe('server-rendered <title> for a place-FIPS URL', () => {
 });
 
 // ── R2: CDP and Mc-names kept their casing (the page used to title-case the slug: "Archer Cdp", "Mccook") ──────────
-interface CrosswalkRow { geography_id: string; geography_type: string; name: string }
+interface CrosswalkRow { geography_id: string; geography_type: string; name: string; display_name?: string }
+// The crosswalk keeps a machine key in `name` ("Boys, NE": the shard ids resolve a place by it) and adds `display_name` ("Boys Town, NE") where the Census name differs.
+const readerName = (p: CrosswalkRow): string => p.display_name ?? p.name;
 const crosswalk: CrosswalkRow[] = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'geo_crosswalk.json'), 'utf8').replace(/^\uFEFF/, ''),
 );
@@ -101,8 +109,8 @@ describe('resolveGeoName: place ids keep the name the crosswalk gives them', () 
     // sibling keeps the crosswalk entry and lib/place-aliases.json maps the twin id to it (every reader and the shard builder resolve the alias). The next test pins that the drop is exactly the alias list.
     expect(crosswalkPlaces.length).toBeGreaterThanOrEqual(593);
     const wrong = crosswalkPlaces
-      .filter((p) => resolveGeoName(p.geography_id) !== p.name.replace(/,\s*NE$/, ', Nebraska'))
-      .map((p) => `${p.geography_id} -> ${resolveGeoName(p.geography_id)} (want ${p.name.replace(/,\s*NE$/, ', Nebraska')})`);
+      .filter((p) => resolveGeoName(p.geography_id) !== readerName(p).replace(/,\s*NE$/, ', Nebraska'))
+      .map((p) => `${p.geography_id} -> ${resolveGeoName(p.geography_id)} (want ${readerName(p).replace(/,\s*NE$/, ', Nebraska')})`);
     expect(wrong).toEqual([]);
   });
 
@@ -117,6 +125,12 @@ describe('resolveGeoName: place ids keep the name the crosswalk gives them', () 
       expect(resolveGeoName(slug(twin))).toMatch(/, Nebraska$/);
     }
     expect(ids.size).toBe(crosswalkPlaces.length); // no duplicate place id
+  });
+
+  test('Boys Town (Census place 3106015, a village) reads "Boys Town", not the machine key "Boys"', () => {
+    expect(resolveGeoName('city_boys')).toBe('Boys Town, Nebraska');
+    expect(resolveGeoName('3106015', 'place')).toBe('Boys Town, Nebraska');
+    expect(crosswalkPlaces.find((p) => p.geography_id === 'city_boys')?.display_name).toBe('Boys Town, NE');
   });
 
   test('an id the tables do not know still reads as a name, with CDP in capitals', () => {

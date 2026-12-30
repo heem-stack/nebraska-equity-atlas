@@ -173,7 +173,7 @@ const PLACE_NAMES: Record<string, string> = {
   '3105560': 'Blue Hill',
   '3105630': 'Blue Springs',
   '3105980': 'Bow Valley',
-  '3106015': 'Boys',
+  '3106015': 'Boys Town',
   '3106050': 'Bradshaw',
   '3106085': 'Brady',
   '3106120': 'Brainard',
@@ -722,9 +722,14 @@ function resolveTractName(fips11: string): string {
  *  (runs of whitespace or ':' -> '_', lower-cased; lib/geo-shard.ts placeSlug is the same rule). */
 const placeIdOfName = (name: string): string => `city_${name.replace(/[\s:]+/g, '_').toLowerCase()}`;
 
+/** A place whose reader name is not the name its shard / crosswalk id was built from: Boys Town (3106015) reads "Boys Town" but its machine key
+ *  stays city_boys (geo_crosswalk.json name "Boys, NE", display_name "Boys Town, NE"), because 5,627 "City:Boys" rows and the shards are keyed on it. */
+const PLACE_ID_BY_CODE: Record<string, string> = { '3106015': 'city_boys' };
+const placeIdOfCode = (code: string, name: string): string => PLACE_ID_BY_CODE[code] ?? placeIdOfName(name);
+
 /**
  * Census-designated places and other crosswalk places that have no Census place code in geo_place_bridge.json (28 CDPs and
- * Boys Town), so PLACE_NAMES cannot name them. Spelled as geo_crosswalk.json spells them (without ", NE").
+ * the retired "Boys Town" twin id, city_boys_town; the village itself is 3106015 -> "Boys Town" and keeps the machine key city_boys), so PLACE_NAMES cannot name them. Spelled as geo_crosswalk.json spells them (without ", NE").
  * __tests__/results-place-fips-name.test.ts compares every crosswalk place with resolveGeoName, so a new place that is
  * missing here fails there instead of showing a title-cased slug.
  */
@@ -740,7 +745,8 @@ let placeNameByIdCache: Map<string, string> | null = null;
 function placeNameById(id: string): string | undefined {
   if (!placeNameByIdCache) {
     placeNameByIdCache = new Map();
-    for (const name of [...Object.values(PLACE_NAMES), ...UNCODED_PLACE_NAMES]) placeNameByIdCache.set(placeIdOfName(name), name);
+    for (const [code, name] of Object.entries(PLACE_NAMES)) placeNameByIdCache.set(placeIdOfCode(code, name), name);
+    for (const name of UNCODED_PLACE_NAMES) placeNameByIdCache.set(placeIdOfName(name), name);
   }
   return placeNameByIdCache.get(id.toLowerCase());
 }
@@ -754,7 +760,7 @@ export function placeShardIdForFips(fips: string): string | null {
   const code = (fips ?? '').trim();
   if (!/^\d{7}$/.test(code)) return null;
   const name = PLACE_NAMES[code];
-  return name ? placeIdOfName(name) : null;
+  return name ? placeIdOfCode(code, name) : null;
 }
 
 export function resolveGeoName(rawGeoId: string, geoType?: string): string {

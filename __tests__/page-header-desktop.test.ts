@@ -72,15 +72,15 @@ describe('desktop .page-header hero', () => {
     expect(decl(rule(base, '.container'), 'max-width')).toBe('var(--max-w-content)');
   });
 
-  it('steps the h1 up to 2.5rem and uses a larger, wider lead (>= 1.25rem, 48-64rem wide) with more vertical padding', () => {
+  it('steps the h1 up to 2.5rem and uses a larger lead (>= 1.25rem, 40-48rem wide, about 75 characters a line) with more vertical padding', () => {
     expect(decl(rule(desktop, '.page-header h1'), 'font-size')).toBe('2.5rem');
     const lead = rule(desktop, '.page-header__lead');
     expect(rem(decl(lead, 'font-size'))).toBeGreaterThanOrEqual(1.25);
     expect(decl(lead, 'font-size')).toMatch(/rem$/);
     const maxW = decl(lead, 'max-width');
     expect(maxW).toMatch(/rem$/);
-    expect(rem(maxW)).toBeGreaterThanOrEqual(48);
-    expect(rem(maxW)).toBeLessThanOrEqual(64);
+    expect(rem(maxW)).toBeGreaterThanOrEqual(40);
+    expect(rem(maxW)).toBeLessThanOrEqual(48);
     const band = rule(desktop, '.page-header');
     expect(decl(band, 'padding-top')).toBe('var(--space-12)');
     expect(decl(band, 'padding-bottom')).toBe('var(--space-12)');

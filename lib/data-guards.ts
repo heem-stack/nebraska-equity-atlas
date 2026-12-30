@@ -24,6 +24,7 @@
  *  indicatorsWithData(rows, registry).
  */
 import shared from './data-standard-constants.json';
+import { isSourceUnreliableFlag } from './reliability';
 import domainsMeta from '../public/data/domains_meta.json';
 import { computeRateRatio, type IndicatorDirection } from './equity-gap';
 import {
@@ -78,6 +79,8 @@ export interface GuardRow {
   /** true / 1 / 'true' = suppressed */
   suppressed?: boolean | number | string | null;
   suppression_reason?: string | null;
+  /** the row's quality flag: 'chr_unreliable_flag' or the older 'unreliable' (the source, County Health Rankings, marks the value Unreliable) withholds it like a suppressed cell */
+  quality_flag?: string | null;
   /** 90% margin of error as published, in the value's own unit */
   moe?: number | string | null;
   unit?: string | null;
@@ -120,6 +123,7 @@ function unreliableByCv(value: number, moe: number | null): boolean {
  */
 export function publishedValue(row: GuardRow | null | undefined, unit?: string | null): number | null {
   if (!row || isSuppressedRow(row)) return null;
+  if (isSourceUnreliableFlag(row.quality_flag)) return null;
   const v = toNumber(row.value);
   if (v == null) return null;
   const moe = toNumber(row.moe);

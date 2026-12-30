@@ -49,6 +49,227 @@
       "text": "These broadband figures come from the FCC's Form 477 area table, which was last published for June 2021. This atlas has no later FCC broadband figures.",
       "applies": { "source": ["FCC Form 477"] },
       "evidence": "registry vintage of the FCC Form 477 series ends in 2021"
+    },
+    {
+      "id": "wonder_only_vital_measures",
+      "kind": "not_published_via_api",
+      "title": "CDC WONDER birth and death tables: not available through an API",
+      "text": "Some state and county birth and death tables can be queried only by a person in CDC WONDER's web tool, not through an API. Measures that exist only there are not loaded. Examples are leading causes of death by race, county births by race, prenatal care, cesarean delivery and teen births by race, and suicide, homicide, firearm and overdose death rates for counties and tracts before 2019. A missing figure means the source was not reachable here, not that the count is zero.",
+      "applies": {
+        "source": [
+          "National Vital Statistics System",
+          "NVSS",
+          "CDC WONDER"
+        ]
+      },
+      "evidence": "deferred-data-items.md: topic-vital-deaths-1, topic-vital-births-3, topic-vital-deaths-10 (WONDER state and county queries need a person at the web tool)"
+    },
+    {
+      "id": "cancer_county_single_window",
+      "kind": "latest_year_only",
+      "title": "Cancer: one county window only",
+      "text": "County cancer figures cover a single five-year window: 2019-2023 for new cases and 2020-2024 for deaths. Earlier county windows are not in the CDC U.S. Cancer Statistics open API, and the archived releases and State Cancer Profiles cannot be downloaded by automated clients, so no county cancer trend is shown.",
+      "applies": {
+        "source": [
+          "U.S. Cancer Statistics"
+        ]
+      },
+      "evidence": "topic-cancer-11: no rolling county windows before 2019-2023 (incidence) and 2020-2024 (deaths) in the open API; checked against county shard 31055.health"
+    },
+    {
+      "id": "disability_acs_starts_2012",
+      "kind": "starts_late",
+      "title": "Disability (ACS): starts with 2008-2012",
+      "text": "The Census API serves no disability tables for the 5-year releases 2009-2011, so American Community Survey disability figures start with the 2008-2012 estimates (tracts with 2009-2013). Earlier releases exist only as large Summary File downloads, which are not loaded.",
+      "applies": {
+        "source": [
+          "table(s) B18",
+          "table(s) C18"
+        ]
+      },
+      "evidence": "topic-disability-dd-own-13: variables.json for the 5-year vintages 2009-2011 holds no B18 variables; every registry series starts in 2012 or later"
+    },
+    {
+      "id": "nsch_starts_2016",
+      "kind": "starts_late",
+      "title": "National Survey of Children's Health: starts in 2016",
+      "text": "National Survey of Children's Health figures start in 2016. The 2011-12 and 2007 files, and the 2009-10 survey of children with special health care needs, are published only where automated downloads are blocked, so they are not loaded.",
+      "applies": {
+        "source": [
+          "National Survey of Children's Health"
+        ]
+      },
+      "evidence": "topic-disability-dd-nsch-6: 2011/12 and 2007 public-use files only on ftp.cdc.gov and childhealthdata.org (blocked); every registry series starts in 2016 or later"
+    },
+    {
+      "id": "disability_services_restricted_sources",
+      "kind": "restricted_source",
+      "title": "Disability services: some systems are not used",
+      "text": "These service figures come from open federal and Nebraska files. KFF tables (automated access prohibited), the Residential Information Systems Project (all rights reserved), the National Core Indicators IDD survey and RSA-911 (data-use agreements) are not used, so comparisons with those systems are not shown.",
+      "applies": {
+        "source": [
+          "Section 1915(c)",
+          "Division of Developmental Disabilities",
+          "Long-Term Services and Supports"
+        ]
+      },
+      "evidence": "topic-disability-dd-hcbs-7: KFF, RISP, NCI-IDD and RSA-911 terms bar automated use or need an agreement; access walls were not bypassed"
+    },
+    {
+      "id": "medicaid_thresholds_managed_care_marketplace",
+      "kind": "starts_late",
+      "title": "Medicaid and Marketplace: limits of the open data",
+      "text": "Medicaid income-eligibility thresholds after April 2018 are not machine-readable in CMS's open data (the data set is the 2018 snapshot), so no current thresholds are shown. Managed care enrollment before 2016 and Marketplace enrollment for 2014 and 2015 exist only as PDF reports or not at all, and the Census API has no health insurance tables for the 2010 and 2011 ACS 5-year estimates, so those series start later than 2010.",
+      "applies": {
+        "domains": [
+          "health_insurance"
+        ]
+      },
+      "evidence": "topic-medicaid-8 and topic-medicaid-12; every managed care and Marketplace registry series starts in 2016"
+    },
+    {
+      "id": "provider_licensure_ahrf_not_loaded",
+      "kind": "restricted_source",
+      "title": "Providers: registry and federal files, not licence counts",
+      "text": "Provider counts here come from the CMS NPI registry and CMS and HRSA files, which list practice locations, not licences. Nebraska licence counts by profession and county are only sold or issued on request. HRSA's Area Health Resources Files (physicians by specialty, dentists, hospital beds) may not be copied under their user guide, so none are shown.",
+      "applies": {
+        "source": [
+          "National Plan and Provider Enumeration System",
+          "Provider of Services",
+          "Health Professional Shortage Area",
+          "Office of Emergency Health Systems"
+        ]
+      },
+      "evidence": "topic-providers-ems-6 (AHRF terms) and topic-providers-ems-7 (licensure counts are purchased or by request)"
+    },
+    {
+      "id": "ejscreen_cejst_withdrawn",
+      "kind": "withdrawn",
+      "title": "EJScreen and CEJST: withdrawn in 2025",
+      "text": "The EPA EJScreen tool and the White House Climate and Economic Justice Screening Tool were withdrawn in 2025 and have no authoritative live source, so neither is shown. The CDC Environmental Justice Index, FEMA National Risk Index and CDC Social Vulnerability Index are loaded instead.",
+      "applies": {
+        "domains": [
+          "environmental_health"
+        ]
+      },
+      "evidence": "topic-environment-1: only unverifiable third-party mirrors remain; no registry series has an EJScreen or CEJST source"
+    },
+    {
+      "id": "environment_tract_series_only",
+      "kind": "not_published_via_api",
+      "title": "Environmental justice and risk indexes: tracts and counties only",
+      "text": "The CDC Environmental Justice Index, FEMA National Risk Index and CDC Social Vulnerability Index are published for census tracts and counties. No city or ZIP code value is published, and none is estimated here, because assigning tracts to cities or ZIP codes would be an approximation.",
+      "applies": {
+        "source": [
+          "Environmental Justice Index",
+          "National Risk Index",
+          "Social Vulnerability Index"
+        ]
+      },
+      "evidence": "topic-environment-5: tract-based series have no place or ZCTA values, not published and not derived"
+    },
+    {
+      "id": "kids_count_not_loaded",
+      "kind": "restricted_source",
+      "title": "KIDS COUNT: no new figures can be added",
+      "text": "The KIDS COUNT figures shown are those already in the atlas. The Annie E. Casey Foundation's Data Center bars automated export, has no open API, and allows only non-commercial use without modification, so no new KIDS COUNT measures are added.",
+      "applies": {
+        "source": [
+          "KidsCount"
+        ]
+      },
+      "evidence": "topic-education-census-ec-3 and topic-vital-births-7: robots.txt disallows the export endpoints; terms limit use"
+    },
+    {
+      "id": "hud_qct_dda_lists_partial",
+      "kind": "not_published_via_api",
+      "title": "HUD Qualified Census Tracts: three lists only",
+      "text": "HUD's Qualified Census Tract lists for most years, and every Difficult Development Area list, could not be obtained because HUD USER answers automated clients with a bot challenge. Only the 2024, 2025 and 2027 lists from HUD's open map service are loaded, from that one source, so tract membership is not cross-checked. No Difficult Development Area list is loaded.",
+      "applies": {
+        "source": [
+          "Qualified Census Tracts"
+        ]
+      },
+      "evidence": "topic-econ-dev-place-1 and topic-econ-dev-place-5"
+    },
+    {
+      "id": "eda_cra_not_loaded",
+      "kind": "not_published_via_api",
+      "title": "Economic Development Administration lists and Community Reinvestment Act lending: not loaded",
+      "text": "Two place-based data sets are not loaded. The Economic Development Administration's distress eligibility lists are behind a bot challenge, and the agency decides eligibility itself, so it was not estimated here. Community Reinvestment Act small-business loans by county and tract are on a site that blocks automated clients. This atlas therefore has no bank small-business lending series.",
+      "applies": {
+        "source": [
+          "New Markets Tax Credit",
+          "CDFI Fund",
+          "Qualified Opportunity Zones",
+          "Qualified Census Tracts"
+        ]
+      },
+      "evidence": "topic-econ-dev-place-3 and topic-econ-dev-credit-1; no registry series has an EDA, CRA or FFIEC source"
+    },
+    {
+      "id": "abs_year_label",
+      "kind": "annual_basis",
+      "title": "Annual Business Survey: year is the Census release label",
+      "text": "The year shown for each Annual Business Survey figure is the Census Bureau's own label for that release (the year field in its API). The Bureau's methodology page calls the 2024 release the reference year 2024 survey, but its API metadata does not state whether every earlier release label is also its reference year, so read each year as the release label.",
+      "applies": {
+        "source": [
+          "Annual Business Survey (ABS)"
+        ]
+      },
+      "evidence": "topic-econ-dev-4: api.census.gov/data/<year>/abscs variables.json YEAR equals the vintage and names no reference year; census.gov ABS methodology page refers to the reference year 2024 ABS (read-only check, 2026-12-27)"
+    },
+    {
+      "id": "ccd_f33_year_label",
+      "kind": "annual_basis",
+      "title": "School district finance: year is the fall year, fiscal year minus 1",
+      "text": "School district finance figures are labelled by the fall year of the school year, which is the federal fiscal year minus one. For example, the value shown for 2023 is fiscal year 2024, school year 2023-24. This follows the Common Core of Data convention.",
+      "applies": {
+        "source": [
+          "School District Finance Survey (F-33)"
+        ]
+      },
+      "evidence": "topic-education-ccd-2: staged F-33 year = fiscal year minus 1 (registry vintage text of all 13 F-33 series states FY2024 = 2023)"
+    },
+    {
+      "id": "edfacts_after_2020_21",
+      "kind": "last_published",
+      "title": "Federal school test and graduation files: end in 2020-21 and 2019-20",
+      "text": "The open federal assessment files end with 2020-21 (there was no 2019-20 collection), and the graduation-rate files end with 2019-20. Newer years are only in the ED Data Express download tool, which blocks automated downloads, so none are shown.",
+      "applies": {
+        "source": [
+          "EDFacts state assessment",
+          "EDFacts adjusted cohort"
+        ]
+      },
+      "evidence": "topic-education-assess-7; registry vintages of the EDFacts series end 2020-21 (assessment) and 2019-20 (graduation)"
+    },
+    {
+      "id": "nde_education_profile_not_loaded",
+      "kind": "not_published_via_api",
+      "title": "Nebraska Education Profile: interactive viewer only",
+      "text": "Several Nebraska Department of Education measures by race are in the Nebraska Education Profile viewer only, which has no API or download. They include cohort graduation, dropout, suspension and expulsion, postsecondary enrollment, teachers by race and experience, Pre-K counts, and English learner and special-education counts. They are not loaded.",
+      "applies": {
+        "domains": [
+          "education"
+        ],
+        "source": [
+          "Nebraska Department of Education"
+        ]
+      },
+      "evidence": "topic-education-assess-8: no documented API or CSV; the app's internal calls were not reverse-engineered"
+    },
+    {
+      "id": "rural_classification_derived",
+      "kind": "not_published_via_api",
+      "title": "Rural and urban groups: derived codes",
+      "text": "The official NCHS 2023 urban-rural file and the HRSA rural health grant eligibility list could not be downloaded. The rural and urban groups here use codes this project derived from the 2023 federal metro definitions and 2020 populations; they agree with the USDA rural-urban codes on metro, micro and noncore for all 93 counties, but are not the official lists.",
+      "applies": {
+        "source": [
+          "aggregated by topic-rural-data"
+        ]
+      },
+      "evidence": "topic-rural-data-3, topic-rural-data-4 and topic-rural-data-12"
     }
   ]
 }

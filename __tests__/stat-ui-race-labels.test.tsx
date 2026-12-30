@@ -346,7 +346,10 @@ describe('the composite is named by what the SOURCE says it is', () => {
   });
   it('every other series says the definition is not published', () => {
     expect(poc('acs5_2024.uninsured')).toBe(PEOPLE_OF_COLOR_COMPOSITE_LABEL);
-    expect(poc('nea_economics_poverty')).toBe(PEOPLE_OF_COLOR_COMPOSITE_LABEL);
+    // nea_economics_poverty was this test's example of a non-NEA series while the registry named Vera as its source; the 2026-12-27 registry
+    // correction (S2, R-2) names the National Equity Atlas, so it now carries the source definition like every other NEA series.
+    expect(poc('nea_economics_poverty')).toBe(PEOPLE_OF_COLOR_DEFINED_LABEL);
+    expect(poc(idsWith('cancer.incidence_')[0])).toBe(PEOPLE_OF_COLOR_COMPOSITE_LABEL);
     expect(poc('zz_unknown')).toBe(PEOPLE_OF_COLOR_COMPOSITE_LABEL);
     expect(raceLabelFor('people_of_color')).toBe(PEOPLE_OF_COLOR_COMPOSITE_LABEL);
   });

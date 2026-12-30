@@ -4,7 +4,7 @@
  */
 import notesDoc from './coverage-notes.json';
 
-export type CoverageNoteKind = 'latest_year_only' | 'annual_basis' | 'not_published_via_api' | 'level_not_served' | 'last_published';
+export type CoverageNoteKind = 'latest_year_only' | 'annual_basis' | 'not_published_via_api' | 'level_not_served' | 'last_published' | 'starts_late' | 'restricted_source' | 'withdrawn';
 
 export interface CoverageNote {
   id: string;

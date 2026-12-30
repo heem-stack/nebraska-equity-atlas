@@ -406,6 +406,7 @@ type RawRow = {
   moe_level?: number | string | null;
   /** how the margin of error was obtained: 'published' (by the source), 'replicate_weights', or 'handbook_derived' (approximate: derived with a handbook formula, not published) */
   moe_basis?: string | null;
+  quality_flag?: string | null;  // the row's own quality flag ('chr_unreliable_flag': County Health Rankings marks the value Unreliable)
   /** Census tract boundary vintage of a tract row ('2000', '2010', '2020') */
   tract_boundaries?: string;
   /** pipeline suppression reason code (low_n, high_moe, api_bracket_floor, zero_population, ...) */
@@ -447,7 +448,7 @@ type ExtIndicatorRow = IndicatorRow & {
   // file -- see the ALL_DATA_FILES-adjacent synthesis pass below for why and its scope.
   _syntheticStateAvg?: boolean;
   /** counts behind this row's rate, for the reliability standard (numerator = cases, denominator = population at risk, moeLevel of `moe`) */
-  _rel?: { numerator?: number | null; denominator?: number | null; moeLevel?: number | null };
+  _rel?: { numerator?: number | null; denominator?: number | null; moeLevel?: number | null; qualityFlag?: string | null };
   /** how this row's margin of error was obtained (shard moe_basis); only present when the row has a margin */
   _moeBasis?: string;
   /** Set from the indicator registry: values must not be divided across race groups (headcounts, indices, z-scores). */
@@ -487,7 +488,7 @@ export interface PivotRow {
   /** how each race group's margin of error was obtained (shard moe_basis), only for cells that have one */
   groupMoeBasis?: Record<string, string>;
   /** counts behind each race group's rate when the source ships them (reliability standard) */
-  groupRel?: Record<string, { numerator?: number | null; denominator?: number | null; moeLevel?: number | null }>;
+  groupRel?: Record<string, { numerator?: number | null; denominator?: number | null; moeLevel?: number | null; qualityFlag?: string | null }>;
   /** true when the 'all' value is only the plain average of the group rows (not a population total): no ratio is shown against it */
   referenceNotATotal?: boolean;
   /** reader-facing reason when this series is withheld from ratios and rankings until its data is fixed (lib/disparity-exclusions.ts) */
@@ -1725,7 +1726,9 @@ function mapRaw(raw: RawRow, domain: string): ExtIndicatorRow {
     _rel: (() => {
       const num = (x: unknown) => { const v = typeof x === 'string' ? parseFloat(x) : x; return typeof v === 'number' && Number.isFinite(v) ? v : null; };
       const numerator = num(raw.numerator ?? raw.num); const denominator = num(raw.denominator ?? raw.den); const moeLevel = num(raw.moe_level);
-      return numerator == null && denominator == null && moeLevel == null ? undefined : { numerator, denominator, moeLevel };
+      // the source's own "Unreliable" mark (County Health Rankings; value kept in the row) travels with the counts so the cell is badged, never a bare number
+      const qualityFlag = typeof raw.quality_flag === 'string' && raw.quality_flag ? raw.quality_flag : null;
+      return numerator == null && denominator == null && moeLevel == null && qualityFlag == null ? undefined : { numerator, denominator, moeLevel, qualityFlag };
     })(),
     moe: (() => { const m = typeof raw.moe === 'string' ? parseFloat(raw.moe) : raw.moe; return typeof m === 'number' && Number.isFinite(m) && m > 0 ? m : null; })(),
     _moeBasis: typeof raw.moe_basis === 'string' && raw.moe_basis && raw.moe != null ? raw.moe_basis : undefined,
@@ -2072,7 +2075,7 @@ export function pivotRows(rows: ExtIndicatorRow[], raceA = 'black', raceB = 'all
     const groupSynthetic: Record<string, boolean> = {};
     const groupMoe: Record<string, number | null> = {};
     const groupMoeBasis: Record<string, string> = {};
-    const groupRel: Record<string, { numerator?: number | null; denominator?: number | null; moeLevel?: number | null }> = {};
+    const groupRel: Record<string, { numerator?: number | null; denominator?: number | null; moeLevel?: number | null; qualityFlag?: string | null }> = {};
     for (const r of group) {
       const slug = r.race_group;
       if (!slug) continue;
@@ -3758,6 +3761,7 @@ function reliabilityCell(row: Pick<PivotRow, 'groupValues' | 'groupMoe' | 'group
     precision_basis: row.meta?.precision_basis ?? null,
     // counts behind the rate (cases / population at risk) and the confidence level of the margin of error: the classifier uses them for rates
     n_numerator: row.groupRel?.[race]?.numerator ?? null, n_denominator: row.groupRel?.[race]?.denominator ?? null, moe_level: row.groupRel?.[race]?.moeLevel ?? null,
+    quality_flag: row.groupRel?.[race]?.qualityFlag ?? null,
   };
 }
 

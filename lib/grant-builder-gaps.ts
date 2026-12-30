@@ -597,20 +597,24 @@ function indexRows(allRows: readonly ShardRowLike[], registry: Pick<Registry, 'g
   return out;
 }
 
-/** keys ("<id>\0<measure>") of the indicators published under several measures that the registry labels identically; computed over every row, published or not */
+/**
+ * keys ("<id>\0<measure>") of the measures that share their label with another measure of the same indicator; computed over every row, published or not.
+ * Rank-eligibility is per label (R-2): when an indicator has some measures that read alike and others that read differently (nea_housing_psh_occupancy),
+ * only the alike ones are blocked; a measure with a label of its own is ranked under it.
+ */
 export function measureLabelCollisions(rows: readonly ShardRowLike[], registry: Pick<Registry, 'get'>): Set<string> {
-  const measuresOf = new Map<string, Set<string>>();
-  const labelsOf = new Map<string, Set<string | undefined>>();
+  const byLabel = new Map<string, Map<string, Set<string>>>(); // id -> label -> measures
   for (const r of rows) {
     const measure = r.measure ?? '';
     const meta = registry.get(r.indicator_id, measure || undefined);
     if (!eligible(meta)) continue;
-    (measuresOf.get(r.indicator_id) ?? measuresOf.set(r.indicator_id, new Set()).get(r.indicator_id)!).add(measure);
-    (labelsOf.get(r.indicator_id) ?? labelsOf.set(r.indicator_id, new Set()).get(r.indicator_id)!).add(meta.label);
+    const labels = byLabel.get(r.indicator_id) ?? byLabel.set(r.indicator_id, new Map()).get(r.indicator_id)!;
+    const key = meta.label ?? '';
+    (labels.get(key) ?? labels.set(key, new Set()).get(key)!).add(measure);
   }
   const out = new Set<string>();
-  for (const [id, measures] of measuresOf) {
-    if (measures.size > 1 && labelsOf.get(id)!.size === 1) for (const m of measures) out.add(`${id}\u0000${m}`);
+  for (const [id, labels] of byLabel) {
+    for (const measures of labels.values()) if (measures.size > 1) for (const m of measures) out.add(`${id}\u0000${m}`);
   }
   return out;
 }

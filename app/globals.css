@@ -226,7 +226,7 @@ p { margin: 0 0 var(--space-4) 0; }
   }
   .page-header__inner { padding: 0 var(--space-4); }
   .page-header h1 { font-size: 2.5rem; margin-bottom: var(--space-3); }
-  .page-header__lead { font-size: 1.25rem; max-width: 56rem; }
+  .page-header__lead { font-size: 1.25rem; max-width: 44rem; }
 }
 
 /* Container */
@@ -1303,9 +1303,9 @@ footer a { color: rgba(255,255,255,0.8); }
    and the breadcrumb and footer links reach 44 px. Desktop layout is unchanged. */
 @media (max-width: 768px) {
   .az-geo-banner select, .az-geo-banner input { min-height: 44px; }
-  .az-place-search { width: 100%; }
-  .az-place-search input { flex: 1 1 12rem; min-width: 0 !important; }
-  .az-place-option { display: flex; align-items: center; min-height: 44px; }
+  .az-place-search, .az-area-search { width: 100%; }
+  .az-place-search input, .az-area-search input { flex: 1 1 12rem; min-width: 0 !important; }
+  .az-place-option, .az-area-option { display: flex; align-items: center; min-height: 44px; }
   /* R12 F2: the "and N more" summary was 56 x 11 px with 10 px text; on a phone it is its own 44 px row with readable text */
   .az-more { display: block; }
   .az-more-summary { display: flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
@@ -1540,6 +1540,7 @@ footer a { color: rgba(255,255,255,0.8); }
 
 /* ROUND 10 (touch targets): phone breakpoint only, desktop untouched. /nebraska hub and place pages,
    /methodology, /help, /cna, /budget (main.tap-text) and /legislation (.legislation-three-panel). */
+.budget-page .budget-race-full { display: none; }
 @media (max-width: 768px) {
   /* link lists on the /nebraska hub and place pages: 44 px rows (beats the page-level <style> .geo-links a by specificity) */
   main .geo-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
@@ -1553,6 +1554,15 @@ footer a { color: rgba(255,255,255,0.8); }
   .legislation-three-panel span > button[aria-label^="Definition of"] { width: 44px !important; height: 44px !important; padding: 0 !important; margin: -13.2px !important; }
   /* /budget map Satellite toggle */
   .budget-page button[aria-pressed] { min-height: 44px; min-width: 44px; }
+  /* /budget Race Equity Overlay: the two selects size to their longest option ("Composite of groups of color (definition not published by the source)", 397 px) and pushed the page to 437 px at 375 px.
+     Phones: one column, select max-width 100%, and the chosen group printed in full under it (a closed select shows one line, so the label is never cut off silently) */
+  .budget-page .budget-race-field { flex: 1 1 100%; min-width: 0; }
+  .budget-page .budget-race-select { display: block; width: 100%; max-width: 100%; box-sizing: border-box; margin-left: 0 !important; }
+  .budget-page .budget-race-full { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; color: #374151; overflow-wrap: anywhere; }
+  /* the two source links in the budget prose sit in a sentence: the padding trick (tap area 44 px, text does not move), as for .tap-text p a */
+  .budget-page a.budget-prose-link { padding-block: 16px; margin-block: -16px; padding-inline: 6px; margin-inline: -6px; }
+  /* a hidden Recharts tooltip keeps its last transform (translate(310px, ...)) and still counts as scrollable overflow, widening the page to 417 px at 375 px: clip it to its own chart box */
+  .budget-page .recharts-wrapper { overflow: hidden; }
   /* /legislation: filter chips, status tabs, pagination, toggles and every link in the three panels */
   .legislation-three-panel button:not([aria-expanded]) { min-height: 44px; min-width: 44px; }
   .legislation-three-panel a { display: inline-flex; align-items: center; min-height: 44px; }

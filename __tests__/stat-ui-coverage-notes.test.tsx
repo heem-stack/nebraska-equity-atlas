@@ -33,7 +33,7 @@ const noteIds = (n: Array<{ id: string }>) => n.map((x) => x.id);
 
 describe('the notes file', () => {
   it('is well formed: unique ids, known kinds, a rule, text, a title, evidence', () => {
-    const kinds = new Set(['latest_year_only', 'annual_basis', 'not_published_via_api', 'level_not_served', 'last_published']);
+    const kinds = new Set(['latest_year_only', 'annual_basis', 'not_published_via_api', 'level_not_served', 'last_published', 'starts_late', 'restricted_source', 'withdrawn']);
     expect(new Set(COVERAGE_NOTES.map((n) => n.id)).size).toBe(COVERAGE_NOTES.length);
     for (const n of COVERAGE_NOTES) {
       expect(kinds.has(n.kind)).toBe(true);
@@ -43,7 +43,13 @@ describe('the notes file', () => {
       expect(Object.values(n.applies).some((r) => Array.isArray(r) && r.length > 0)).toBe(true);
       expect(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(n.title + n.text)).toBe(false);
     }
-    expect(noteIds(COVERAGE_NOTES as never)).toEqual(['oews_latest_year_only', 'laus_2025_annual_average', 'bea_metro_not_published_via_api', 'workforce_programs_not_published_via_api', 'cbsa_level_not_served', 'fcc_form_477_last_published']);
+    expect(noteIds(COVERAGE_NOTES as never)).toEqual([
+      'oews_latest_year_only', 'laus_2025_annual_average', 'bea_metro_not_published_via_api', 'workforce_programs_not_published_via_api', 'cbsa_level_not_served', 'fcc_form_477_last_published',
+      // R-2 a11 (Phase 2 and 3 honest flags)
+      'wonder_only_vital_measures', 'cancer_county_single_window', 'disability_acs_starts_2012', 'nsch_starts_2016', 'disability_services_restricted_sources',
+      'medicaid_thresholds_managed_care_marketplace', 'provider_licensure_ahrf_not_loaded', 'ejscreen_cejst_withdrawn', 'environment_tract_series_only', 'kids_count_not_loaded',
+      'hud_qct_dda_lists_partial', 'eda_cra_not_loaded', 'abs_year_label', 'ccd_f33_year_label', 'edfacts_after_2020_21', 'nde_education_profile_not_loaded', 'rural_classification_derived',
+    ]);
   });
 });
 
@@ -63,7 +69,7 @@ describe('coverageNotesFor matches on metadata only', () => {
   it('a topic view brings its not-published-via-API flags; no topic, no flag', () => {
     expect(noteIds(coverageNotesFor({ domains: ['workforce'] }))).toEqual(['workforce_programs_not_published_via_api']);
     expect(noteIds(coverageNotesFor({ domains: ['economics'] }))).toEqual(['bea_metro_not_published_via_api']);
-    expect(coverageNotesFor({ domains: ['health', 'education'] })).toEqual([]);
+    expect(coverageNotesFor({ domains: ['health', 'housing'] })).toEqual([]);
     expect(coverageNotesFor({})).toEqual([]);
   });
   it('a metro-area search says the level is not served (and BEA metro), any case; a county says nothing', () => {
@@ -113,6 +119,133 @@ describe('each factual claim is true of the data', () => {
     for (const [, m] of fcc) if (m.vintage) expect(Number(String(m.vintage).slice(-4))).toBeLessThanOrEqual(2021);
     const rows = readJson('data/geo_indicators_econdev_place_fcc477_county_place_2016_2021.json') as Array<{ year: number | string }>;
     expect(Math.max(...rows.map((r) => Number(r.year)))).toBe(2021);
+  });
+});
+
+// ── R-2 a11: Phase 2 and 3 honest flags ──────────────────────────────────────────────────────────────────────────────────
+describe('Phase 2 and 3 flags: matched on the source or topic on screen, each claim checked against the data', () => {
+  const ALL = Object.entries(realDoc.indicators).filter(([, m]) => !m.hidden && !m.supersededBy);
+  const withSource = (re: RegExp) => ALL.filter(([, m]) => re.test(m.source ?? '')).map(([k]) => k);
+  const firesOn = (idList: string[]) => noteIds(coverageNotesFor({ ids: idList.slice(0, 40), registry }));
+  const note = (id: string) => COVERAGE_NOTES.find((n) => n.id === id)!;
+  const vintageStarts = (idList: string[]) => idList.map((k) => Number(String(realDoc.indicators[k].vintage ?? '').match(/\d{4}/)?.[0] ?? NaN));
+
+  it('every new note has a plain-word title and no id, file name or emoji in its text', () => {
+    for (const n of COVERAGE_NOTES.slice(6)) {
+      expect(n.text).not.toMatch(/[a-z]+_[a-z0-9_]+|\.json|\.csv/);
+      expect(n.text.length).toBeLessThan(700);
+    }
+  });
+
+  it('cancer: a county series carries one window only (2019-2023 incidence, 2020-2024 deaths), as the note says', () => {
+    const shard = readJson('data/geo_shards/county/31055.health.json') as { ind: string[][]; rows: Array<[number, number, number | string]> };
+    const years = (id: string) => { const i = shard.ind.findIndex((x) => x[0] === id); return Array.from(new Set(shard.rows.filter((r) => r[0] === i).map((r) => r[2]))); };
+    expect(years('cancer.incidence_count_5yr.all_sites')).toEqual(['2019-2023']);
+    expect(years('cancer.mortality_count_5yr.all_sites')).toEqual(['2020-2024']);
+    expect(note('cancer_county_single_window').text).toContain('2019-2023');
+    expect(note('cancer_county_single_window').text).toContain('2020-2024');
+    expect(firesOn(withSource(/U\.S\. Cancer Statistics/))).toContain('cancer_county_single_window');
+    expect(firesOn(withSource(/American Community Survey 1-Year/))).not.toContain('cancer_county_single_window');
+  });
+
+  it('WONDER-only vital measures: shown with vital-statistics sources, not with ACS series', () => {
+    const vital = withSource(/National Vital Statistics System|CDC WONDER/);
+    expect(vital.length).toBeGreaterThan(50);
+    expect(firesOn(vital)).toContain('wonder_only_vital_measures');
+    expect(firesOn(withSource(/American Community Survey 5-Year Estimates \(api/))).not.toContain('wonder_only_vital_measures');
+  });
+
+  it('disability: every ACS disability series starts in 2012 or later, as the note says', () => {
+    const b18 = withSource(/5-Year Estimates, table\(s\) [BC]18/);
+    expect(b18.length).toBeGreaterThan(50);
+    expect(Math.min(...vintageStarts(b18))).toBeGreaterThanOrEqual(2012);
+    expect(firesOn(b18)).toContain('disability_acs_starts_2012');
+    expect(note('disability_acs_starts_2012').text).toContain('2008-2012');
+  });
+
+  it('NSCH: every series starts in 2016 or later', () => {
+    const nsch = withSource(/National Survey of Children's Health/);
+    expect(nsch.length).toBeGreaterThan(50);
+    expect(Math.min(...vintageStarts(nsch))).toBeGreaterThanOrEqual(2016);
+    expect(firesOn(nsch)).toContain('nsch_starts_2016');
+  });
+
+  it('Medicaid: managed care and Marketplace series start in 2016; the note shows on the health insurance topic', () => {
+    const mc = withSource(/Managed Care Enrollment|Health Insurance Exchanges/);
+    expect(mc.length).toBeGreaterThan(5);
+    expect(Math.min(...vintageStarts(mc))).toBeGreaterThanOrEqual(2016);
+    expect(noteIds(coverageNotesFor({ domains: ['health_insurance'] }))).toEqual(['medicaid_thresholds_managed_care_marketplace']);
+  });
+
+  it('providers: NPI-registry and HRSA series show the licensure and AHRF flag', () => {
+    const prov = withSource(/National Plan and Provider Enumeration System|Health Professional Shortage Area/);
+    expect(prov.length).toBeGreaterThan(50);
+    expect(firesOn(prov)).toContain('provider_licensure_ahrf_not_loaded');
+  });
+
+  it('environment: the topic brings the EJScreen and CEJST withdrawal; tract-only series bring the place and ZIP flag; no series is an EJScreen or CEJST series', () => {
+    expect(noteIds(coverageNotesFor({ domains: ['environmental_health'] }))).toContain('ejscreen_cejst_withdrawn');
+    expect(ALL.filter(([, m]) => /EJScreen|CEJST|Climate and Economic Justice/i.test(m.source ?? ''))).toEqual([]);
+    const tractOnly = withSource(/Environmental Justice Index|National Risk Index|Social Vulnerability Index/);
+    expect(tractOnly.length).toBeGreaterThan(50);
+    expect(firesOn(tractOnly)).toContain('environment_tract_series_only');
+  });
+
+  it('KIDS COUNT: the note shows with the Annie E. Casey series', () => {
+    const k = withSource(/KidsCount/);
+    expect(k.length).toBeGreaterThan(5);
+    expect(firesOn(k)).toContain('kids_count_not_loaded');
+  });
+
+  it('HUD QCT: the registry has no DDA series, and the QCT source names only the 2024, 2025 and 2027 lists the note names', () => {
+    const qct = withSource(/Qualified Census Tracts/);
+    expect(qct.length).toBeGreaterThan(0);
+    expect(ALL.filter(([, m]) => /Difficult Development/i.test((m.source ?? '') + (m.label ?? '')))).toEqual([]);
+    expect(realDoc.indicators[qct[0]].source).toMatch(/2024, 2025, 2027/);
+    expect(note('hud_qct_dda_lists_partial').text).toContain('2024, 2025 and 2027');
+    expect(firesOn(qct)).toContain('hud_qct_dda_lists_partial');
+  });
+
+  it('EDA and CRA: no series of either exists; the note shows with the place-based designation series', () => {
+    expect(ALL.filter(([, m]) => /Economic Development Administration|Community Reinvestment Act|CRA aggregate/i.test(m.source ?? ''))).toEqual([]);
+    expect(firesOn(withSource(/New Markets Tax Credit|Qualified Opportunity Zones/))).toContain('eda_cra_not_loaded');
+  });
+
+  it('ABS: every ABS series is labelled by the API release year (2017-2024), and the note says the reference year is not stated for each label', () => {
+    const abs = withSource(/Annual Business Survey \(ABS\)/);
+    expect(abs.length).toBeGreaterThan(10);
+    for (const k of abs) expect(String(realDoc.indicators[k].vintage)).toMatch(/^2017-2024/);
+    expect(firesOn(abs)).toContain('abs_year_label');
+    expect(firesOn(withSource(/Business Dynamics Statistics/))).not.toContain('abs_year_label');
+    expect(note('abs_year_label').text).toMatch(/reference year/);
+  });
+
+  it('CCD F-33: every finance series is labelled by the fall year, fiscal year minus 1, and the note gives the FY2024 = 2023 example', () => {
+    const f33 = withSource(/School District Finance Survey \(F-33\)/);
+    expect(f33.length).toBe(13);
+    for (const k of f33) expect(String(realDoc.indicators[k].vintage)).toMatch(/fiscal year minus 1 \(FY2024 = 2023\)/);
+    expect(firesOn(f33)).toContain('ccd_f33_year_label');
+    expect(firesOn(withSource(/NCES Common Core of Data \(CCD\) via the Urban/))).not.toContain('ccd_f33_year_label');
+    expect(note('ccd_f33_year_label').text).toContain('fiscal year 2024');
+  });
+
+  it('EDFacts: assessment series end with 2020-21 and graduation series with 2019-20, as the note says', () => {
+    const assess = withSource(/EDFacts state assessment/);
+    const acgr = withSource(/EDFacts adjusted cohort/);
+    expect(assess.length).toBeGreaterThan(5);
+    for (const k of assess) expect(String(realDoc.indicators[k].vintage)).toMatch(/to 2018-19 and 2020-21/);
+    for (const k of acgr) expect(String(realDoc.indicators[k].vintage)).toMatch(/to 2019-20/);
+    expect(firesOn([...assess, ...acgr])).toContain('edfacts_after_2020_21');
+  });
+
+  it('Nebraska Education Profile: the education topic brings the flag', () => {
+    expect(noteIds(coverageNotesFor({ domains: ['education'] }))).toContain('nde_education_profile_not_loaded');
+  });
+
+  it('rural: the pooled rural series bring the derived-classification flag', () => {
+    const rural = withSource(/aggregated by topic-rural-data/);
+    expect(rural.length).toBeGreaterThan(0);
+    expect(firesOn(rural)).toContain('rural_classification_derived');
   });
 });
 

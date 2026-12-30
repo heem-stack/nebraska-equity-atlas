@@ -68,7 +68,7 @@ describe.each(CASES)('simple default view: $name', ({ geo, geoType }) => {
     const h = container.querySelector('#results-headline');
     expect(h).not.toBeNull();
     expect(h!.textContent).toMatch(/residents of .+|not enough .* data for/);
-  });
+  }, 30_000); // first test of each geography ran into the 5 s default on a slow machine (Phase 1.2 gate)
 
   test('headline is built from real loaded data, not the empty-state fallback', () => {
     const t = container.querySelector('#results-headline')!.textContent ?? '';

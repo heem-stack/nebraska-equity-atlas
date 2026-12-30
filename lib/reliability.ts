@@ -36,6 +36,17 @@ import STD from './data-standard-constants.json';
 
 // ─── types ─────────────────────────────────────────────────────────────────────────────
 
+/** row quality_flag written by scripts/data-pull/wiring/stage-chr-missing-cells.mjs for a cell County Health Rankings itself marks Unreliable (2025 series) */
+export const SOURCE_UNRELIABLE_FLAG = 'chr_unreliable_flag';
+/** the OLDER spelling of the same County Health Rankings call (scripts/data-pull/vital_deaths/pull_chr_history.py: CHR flag 1 = Unreliable, value kept):
+ *  nea_vital_chr_premature_death_trend, 2018-2022, 206 county rows in 49 counties and 2 state rows */
+export const LEGACY_SOURCE_UNRELIABLE_FLAG = 'unreliable';
+/** every quality_flag token that means "the SOURCE itself marks this value Unreliable". lib/data-guards.ts withholds them all. */
+export const SOURCE_UNRELIABLE_FLAGS: readonly string[] = [SOURCE_UNRELIABLE_FLAG, LEGACY_SOURCE_UNRELIABLE_FLAG];
+export function isSourceUnreliableFlag(flag: string | null | undefined): boolean {
+  return typeof flag === 'string' && SOURCE_UNRELIABLE_FLAGS.includes(flag);
+}
+
 export type ReliabilityStatus = 'reliable' | 'use_with_caution' | 'unreliable' | 'suppressed' | 'unknown' | 'modeled' | 'not_applicable';
 
 export type SourceFamily =
@@ -67,6 +78,8 @@ export interface ReliabilityInput {
   zero_is_exact?: boolean | null;
   suppressed?: boolean | null;
   suppression_reason?: string | null;
+  /** the row's own quality flag. 'chr_unreliable_flag' and the older 'unreliable' = County Health Rankings marks the value Unreliable (value kept in the row): unreliable, shown in warning style only */
+  quality_flag?: string | null;
   /** the rate's scale when the unit is the generic 'rate' (e.g. 1000) */
   per?: number | null;
   /** skip the interval computation (bulk audits) */
@@ -351,6 +364,8 @@ export function classifyReliability(input: ReliabilityInput): ReliabilityResult 
   }
   const v = input.value;
   if (v == null || !fin(v)) return out('unknown', 'No value', 'no_value');
+  // 3. the SOURCE itself marks the value unreliable (County Health Rankings: 39 YPLL county cells in the 2025 series, 208 premature-death trend cells in the older one): its own call is final, whatever precision the row carries
+  if (isSourceUnreliableFlag(input.quality_flag)) return out('unreliable', 'County Health Rankings marks this value Unreliable (too few cases behind the rate)', 'source_flag_unreliable');
 
   const level = input.moe_level ?? F.moeLevel;
   const se0 = fin(input.se) && input.se > 0 ? input.se : seFromMoe(input.moe ?? null, level);

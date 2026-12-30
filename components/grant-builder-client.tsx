@@ -1364,7 +1364,6 @@ const COUNTY_CITY_SAFE_INDICATORS: {
   { id: 'nea_economics_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'nea_economics_neighborhood_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'Neighborhood Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
   { id: 'nea_economics_school_poverty', file: 'geo_indicators_economics__full_coverage.json', label: 'School Poverty', domain: 'economics', unit: 'percent_0_100_fraction' },
-  { id: 'qwi_monthly_earnings_2024', file: 'geo_indicators_economics__income_allrace.json', label: 'Monthly Earnings by Race (QWI)', domain: 'economics', unit: 'usd' },
   { id: 'nea_air_pollution_20230309', file: 'geo_indicators_environmental_health.json', label: 'Air Pollution', domain: 'environmental_health', unit: 'percent_0_100' },
   { id: 'nea_tree_canopy_20250730', file: 'geo_indicators_environmental_health.json', label: 'Urban Tree Canopy', domain: 'environmental_health', unit: 'percent_0_100_fraction' },
   { id: 'uninsured_rate', file: 'geo_indicators_health_chronic_allrace.json', label: 'Uninsured Rate (Chronic Disease Survey)', domain: 'health', unit: 'percent_0_100_fraction' },
