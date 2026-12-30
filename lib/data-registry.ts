@@ -1786,4 +1786,6 @@ export const ADDITIONAL_DATA_FILES: DataFileEntry[] = [
   { url: '/data/geo_indicators_econdev_bea_state_quarterly_2010_2026.json', domain: 'econdev', shard: true, geoLevels: ['state'], provenance: { source: 'Census API / HUD (see manifest)', vintage: '2010_2026', manifest: 'scripts/data-pull/manifests/econ_dev_bea.json' } },
   // 2026-12-25 wave "phase3-econdev-bea-api-state"
   { url: '/data/geo_indicators_econdev_bea_api_state_portion_rpp_2010_2025.json', domain: 'econdev', shard: true, geoLevels: ['state'], provenance: { source: 'Census API / HUD (see manifest)', vintage: '2010_2025', manifest: 'scripts/data-pull/manifests/econ_dev_bea_api.json' } },
+  // 2026-12-27 wave "r2-chr-missing"
+  { url: '/data/geo_indicators_health_chr_missing_cells_2025.json', domain: 'health', shard: true, geoLevels: ['county'], provenance: { source: 'Census API / HUD (see manifest)', vintage: '2025', manifest: 'scripts/data-pull/manifests/chr_missing_cells_provenance.json' } },
 ];

@@ -63,15 +63,11 @@ describe('FBI CDE offense and county corrections', () => {
 });
 
 describe('QWI and legacy fold cells that were wrong are suppressed with a reason, never shown', () => {
-  test('qwi.avg_annual_earnings (summed monthly x4, exactly 1/3 of the truth) has no served value', () => {
-    const rs = rows('geo_indicators_fold_economics.json').filter((r) => r.indicator_id === 'qwi.avg_annual_earnings');
-    expect(rs.length).toBe(16);
-    expect(rs.every((r) => r.value === null && r.suppressed === true && r.suppression_reason)).toBe(true);
-  });
-  test('qwi_employment_count_2024 county cells with no API estimate are null, not 0', () => {
-    const rs = rows('geo_indicators_fold_workforce.json').filter((r) => r.indicator_id === 'qwi_employment_count_2024' && r.geography_level === 'county' && r.geography_id === '31005' && r.race_group === 'asian');
-    expect(rs.length).toBeGreaterThan(0);
-    for (const r of rs) expect(r.value).toBeNull();
+  test('the six legacy QWI 2024 series (retired 2026-12-29, F645-F647) have no served row; qwi.avg_annual_earnings was suppressed before that (F267)', () => {
+    const retired = new Set(['qwi_employment_count_2024', 'qwi_employment_share_2024', 'qwi_monthly_earnings_2024', 'qwi.avg_annual_earnings', 'qwi.avg_employment', 'nea.qwi_avg_quarterly_earnings']);
+    for (const f of ['geo_indicators_fold_economics.json', 'geo_indicators_fold_workforce.json', 'geo_indicators_economics__income_allrace.json']) {
+      expect(rows(f).filter((r) => retired.has(r.indicator_id))).toEqual([]);
+    }
   });
   test('occupational_representation (a 0-1 share) has no value above 1', () => {
     const rs = rows('geo_indicators_fold_economics.json').filter((r) => r.indicator_id === 'occupational_representation' && typeof r.value === 'number');

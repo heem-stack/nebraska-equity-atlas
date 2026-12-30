@@ -4,7 +4,23 @@
     "is_synthetic": true,
     "note": "Only the FY2024 baseline (DOMAIN_BASE_2024) is drawn from Nebraska Legislature Biennial Budget / NASBO State Expenditure Report figures. FY2015-FY2023 appropriated/actual amounts are extrapolated backward from that single baseline using assumed year-over-year growth rates (GROWTH_BY_FY), and each domain's actual-vs-appropriated variance uses one fixed, unsourced 'typical' over/under-spend assumption (ACTUAL_VARIANCE) applied identically to every year, not a measured value per year. 'synthesized from published budget documents' was the previous wording here and overstated how directly these figures trace to a real source; corrected during the Budget page audit. Race population shares (RACE_POP_SHARE) are the real 2020 Decennial Census Nebraska race/ethnicity breakdown. The race x domain per-capita multipliers (RACE_DOMAIN_MULTIPLIERS) are NOT derived from a specific cited dataset or report -- a prior comment claiming a 'Nebraska DHHS equity reports, UNL research, and published disparities data' basis named no specific source and was corrected during the Budget page sourcing-accuracy audit; see RACE_DOMAIN_MULTIPLIERS's own comment for what real Nebraska disparity research exists and why it wasn't used to calculate these exact values. No random jitter is applied to per_capita_usd (a +/-2% random.uniform() factor was found applied here, undisclosed on the page, and removed in the same audit).",
     "vintage": "FY2015-FY2024",
-    "generated": "2026-12-18"
+    "race_population_shares": {
+      "source": "U.S. Census Bureau, 2020 Decennial Census PL 94-171 Redistricting Data, table P2",
+      "source_url": "https://api.census.gov/data/2020/dec/pl?get=NAME,P2_001N,P2_002N,P2_005N,P2_006N,P2_007N,P2_008N,P2_009N,P2_010N,P2_011N&for=state:31",
+      "total_population": 1961504,
+      "percent": {
+        "white": 75.69,
+        "black": 4.81,
+        "hispanic": 11.97,
+        "aian": 0.77,
+        "asian": 2.67,
+        "nhpi": 0.07,
+        "multi": 3.7,
+        "other": 0.32,
+        "poc": 24.31
+      }
+    },
+    "generated": "2026-12-27"
   },
   "appropriations": [
     {

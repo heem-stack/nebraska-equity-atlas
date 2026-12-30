@@ -467,6 +467,13 @@ if (fs.existsSync(OV_PATH)) {
   console.log(`precision_basis: ${dropped} unsupported values retracted`);
   console.log(`precision_basis: ${n} ids set from precision-basis.generated.json`);
 }
+// ── R-2 (p2-integrate): precision_basis decisions and the FBI lower-bound caveat from registry-overrides.json (precisionBasis.ids / definitionAppend.ids); applied after the generated file, a provider manifest value still wins ──
+{
+  let o = {}; try { o = JSON.parse(fs.readFileSync(path.join(__dirname, 'registry-overrides.json'), 'utf8')); } catch { /* optional */ }
+  let nb = 0, nm = 0; for (const [id, v] of Object.entries(o.precisionBasis?.ids ?? {})) if (out[id] && out[id].precision_basis !== v) { out[id].precision_basis = v; nb++; if (MANIFEST_PB.has(id)) nm++; } /* a hand decision in registry-overrides.json wins over the generated file AND over a provider manifest (the 15 ACS controlled-count ids of demographics_indicator_metadata.json state moe: the Census fixes state and county totals to its population estimates, so no margin exists; evidence in fix-reports/p2-pulls.md section 7) */
+  let nd = 0; for (const [id, s] of Object.entries(o.definitionAppend?.ids ?? {})) if (out[id] && typeof out[id].definition === 'string' && !out[id].definition.includes(s)) { out[id].definition = `${out[id].definition.replace(/\s+$/, '')}${/[.!?]$/.test(out[id].definition.trim()) ? '' : '.'} ${s}`; nd++; }
+  console.log(`precision_basis: ${nb} ids set from registry-overrides.json precisionBasis (${nm} of them over a provider manifest value); ${nd} definitions extended (definitionAppend)`);
+}
 // ── files: shard-served producer files are not in ALL_DATA_FILES, so analysis leaves `files` empty for their ids; fill it from the provider manifests ──
 {
   const mf = manifestFiles();

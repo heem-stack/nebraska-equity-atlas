@@ -1,5 +1,5 @@
 {
- "count": 4612,
+ "count": 4611,
  "rows": [
   {
    "indicator_id": "abs_employer_firm_payroll",
@@ -26331,12 +26331,6 @@
   },
   {
    "indicator_id": "ppp_loan_share_of_reported_2020_2021",
-   "measure": "",
-   "registry": "percent_0_100",
-   "guesser": "count"
-  },
-  {
-   "indicator_id": "qwi_employment_share_2024",
    "measure": "",
    "registry": "percent_0_100",
    "guesser": "count"

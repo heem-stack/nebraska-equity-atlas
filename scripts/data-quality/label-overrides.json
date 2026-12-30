@@ -195,13 +195,10 @@
   "nea.poverty_seniors": "Poverty rate, ages 65 and older",
   "nea.poverty_working_age": "Poverty rate, ages 18–64",
   "nea.poverty_young_adults": "Poverty rate, young adults",
-  "nea.qwi_avg_quarterly_earnings": "Average quarterly earnings (QWI)",
   "nea.school_poverty_high": "Students in high-poverty schools",
   "nea.workers_earning_above_15hr": "Workers earning more than $15 an hour",
   "nea.working_poor_rate": "Working poor rate",
   "nea.working_poor_rate_150pct": "Working poor rate (below 150% of the poverty level)",
-  "qwi.avg_annual_earnings": "Average annual earnings (QWI)",
-  "qwi.avg_employment": "Average employment (QWI)",
   "severe_housing_burden": "Households with severe housing cost burden",
   "social_justice.jail_booking_race_share": "Share of jail bookings",
   "social_justice.juvenile_placement_race_share": "Share of juvenile placements",
@@ -273,6 +270,17 @@
   "nea_health_brfss_kidney": "Ever told you have kidney disease (2025)",
   "nea_health_brfss_other_cancer": "Ever told you had any other types of cancer (2025)",
   "nea_health_brfss_skin_cancer": "Ever told you had skin cancer (2025)",
-  "nea_health_brfss_veteran_status": "Have you ever served on active duty in the united states armed Forces (2025)"
- }
+  "nea_health_brfss_veteran_status": "Have you ever served on active duty in the united states armed Forces (2025)",
+  "asthma_prevalence": "Current asthma prevalence, age-adjusted",
+  "cancer_prevalence": "Cancer prevalence excl. skin, age-adjusted",
+  "copd_prevalence": "COPD prevalence, age-adjusted",
+  "coronary_heart_disease_prevalence": "Coronary heart disease, age-adjusted",
+  "current_smoking_prevalence": "Current smoking prevalence, age-adjusted",
+  "high_blood_pressure_prevalence": "High blood pressure, age-adjusted (% adults)",
+  "no_leisure_physical_activity": "No leisure physical activity, age-adjusted",
+  "poor_sleep_prevalence": "Poor sleep (<7 hrs), age-adjusted (% adults)",
+  "stroke_prevalence": "Stroke prevalence, age-adjusted"
+ },
+ "demographics.pep_pct_under18_by_race": "Share of population under age 18 (ages 0-17)",
+ "demographics.pep_pct_65plus_by_race": "Share of population ages 65 and older (65+)"
 }

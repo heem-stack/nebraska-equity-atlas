@@ -148,7 +148,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 23121.66,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -163,7 +165,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 23878.84,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -178,7 +182,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 54546.49,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -193,7 +199,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 60449.11,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -208,7 +216,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 46666.5,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -223,7 +233,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 28890.36,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -238,7 +250,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 25266.54,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -253,7 +267,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 37116.96,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -268,7 +284,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 364535.79,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -1992,7 +2010,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 44411.09,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2007,7 +2027,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 58784.17,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2022,7 +2044,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 6296.1,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2037,7 +2061,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 32497.31,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2052,7 +2078,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 12859.27,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2067,7 +2095,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 51467.53,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2082,7 +2112,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 16192.68,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2097,7 +2129,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 52239.49,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2112,7 +2146,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 848359.75,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2568,7 +2604,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 49108.19,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2583,7 +2621,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 51052.77,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2598,7 +2638,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 140750.73,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2613,7 +2655,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 96295.04,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2628,7 +2672,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 31008.98,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2643,7 +2689,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 135594.41,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -2658,7 +2706,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 44387.58,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -3115,7 +3165,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 104193.78,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -3130,7 +3182,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 116854.2,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -3145,7 +3199,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 68371.02,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -3160,7 +3216,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 16570.31,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",
@@ -3175,7 +3233,9 @@
     "unit": "usd",
     "year": 2012,
     "suppressed": false,
-    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)"
+    "source": "Census Survey of Business Owners / Annual Business Survey (legacy export)",
+    "moe": 119370.27,
+    "moe_basis": "handbook_derived"
   },
   {
     "indicator_id": "nea_business_revenue_per_firm_all",

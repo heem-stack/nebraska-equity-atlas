@@ -1,9 +1,9 @@
 {
-  "totalIndicators": 6182,
+  "totalIndicators": 6174,
   "totalDomains": 14,
   "totalRaceGroups": 9,
   "totalGeoUnits": 2026,
-  "totalDataRows": 23666533,
+  "totalDataRows": 23671218,
   "headline_indicators": [
     {
       "indicator_id": "acs_unemployment_rate",
@@ -329,13 +329,13 @@
       "domain": "economics",
       "url_slug": "economics",
       "display_label": "Economics",
-      "indicator_count": 1255
+      "indicator_count": 1251
     },
     {
       "domain": "education",
       "url_slug": "education",
       "display_label": "Education",
-      "indicator_count": 794
+      "indicator_count": 793
     },
     {
       "domain": "health",
@@ -365,7 +365,7 @@
       "domain": "demographics",
       "url_slug": "demographics",
       "display_label": "Demographics",
-      "indicator_count": 398
+      "indicator_count": 397
     },
     {
       "domain": "social_services",
@@ -401,7 +401,7 @@
       "domain": "workforce_development",
       "url_slug": "employment",
       "display_label": "Workforce Development",
-      "indicator_count": 210
+      "indicator_count": 208
     }
   ]
 }

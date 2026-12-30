@@ -2,10 +2,10 @@
  "generatedBy": "validate.mjs (sanity.mjs)",
  "note": "OUTLIER_REVIEW: robust modified-z (|z|>=8) AND outside 3 x IQR fences, cross-sectional per (indicator, measure, level, year, race); a prompt for a human check against the source, never an auto-delete. yearGaps lists interior missing years per annual series.",
  "stats": {
-  "rowsChecked": 23638167,
-  "additiveSeries": 12783,
+  "rowsChecked": 23642852,
+  "additiveSeries": 12784,
   "partitionCells": 5431,
-  "outlierCells": 55699
+  "outlierCells": 55669
  },
  "outliers": [
   {
@@ -24009,7 +24009,7 @@
    "n": 48
   }
  ],
- "outlierTotal": 58265,
+ "outlierTotal": 58259,
  "yearGaps": [
   {
    "ind": "cancer.incidence_rate.hodgkin_lymphoma_female",
@@ -36011,14 +36011,6 @@
    "race": "all",
    "year": 2022,
    "detail": "sum of counties 44258 > statewide 41185",
-   "explained": "Served values equal the Census API (stat-apidata ABS comparison: 5,305 of 5,350 cells matched, the 45 sentinel cells were corrected 2026-12-23); the ABS county estimates themselves sum above the statewide estimate, so the gate cannot ask the data to add up."
-  },
-  {
-   "ind": "abs_employer_firms",
-   "measure": "",
-   "race": "all",
-   "year": 2024,
-   "detail": "sum of counties 44268 > statewide 41683",
    "explained": "Served values equal the Census API (stat-apidata ABS comparison: 5,305 of 5,350 cells matched, the 45 sentinel cells were corrected 2026-12-23); the ABS county estimates themselves sum above the statewide estimate, so the gate cannot ask the data to add up."
   },
   {

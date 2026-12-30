@@ -1299,6 +1299,30 @@
    "code": "alone_any_origin",
    "verified": false,
    "why": "White differs from acs_labor_force_participation_rate (non-Hispanic White) in 56 of 2,572 shared cells, the same pattern as WF005 (White alone, any origin, verified there); not recomputed for this id."
+  },
+  "demographics.pep_population_total": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "wave3c D1/D2 (2026-12-29): after the fix every race of the series is on the PEP charv basis of pep_v2025_population (white = White alone not Hispanic; black/aian/asian/nhpi = race alone, multiracial = two or more, all any ethnicity; hispanic = any race); verified against api.census.gov 2025/pep/charv by source-verify --backend=pep. Age shares: White = White alone minus White alone Hispanic.",
+   "table": "PEP charv 2025"
+  },
+  "demographics.pep_population_share": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "wave3c D1/D2 (2026-12-29): after the fix every race of the series is on the PEP charv basis of pep_v2025_population (white = White alone not Hispanic; black/aian/asian/nhpi = race alone, multiracial = two or more, all any ethnicity; hispanic = any race); verified against api.census.gov 2025/pep/charv by source-verify --backend=pep. Age shares: White = White alone minus White alone Hispanic.",
+   "table": "PEP charv 2025"
+  },
+  "demographics.pep_pct_under18_by_race": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "wave3c D1/D2 (2026-12-29): after the fix every race of the series is on the PEP charv basis of pep_v2025_population (white = White alone not Hispanic; black/aian/asian/nhpi = race alone, multiracial = two or more, all any ethnicity; hispanic = any race); verified against api.census.gov 2025/pep/charv by source-verify --backend=pep. Age shares: White = White alone minus White alone Hispanic.",
+   "table": "PEP charv 2025"
+  },
+  "demographics.pep_pct_65plus_by_race": {
+   "code": "acs_iteration",
+   "verified": true,
+   "why": "wave3c D1/D2 (2026-12-29): after the fix every race of the series is on the PEP charv basis of pep_v2025_population (white = White alone not Hispanic; black/aian/asian/nhpi = race alone, multiracial = two or more, all any ethnicity; hispanic = any race); verified against api.census.gov 2025/pep/charv by source-verify --backend=pep. Age shares: White = White alone minus White alone Hispanic.",
+   "table": "PEP charv 2025"
   }
  }
 }

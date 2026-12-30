@@ -337,11 +337,13 @@ if (report.sanity) {
   if (!fileArgs.length) { try { fs.writeFileSync(path.join(__dirname, 'reports', 'sanity-review.json'), JSON.stringify({ generatedBy: 'validate.mjs (sanity.mjs)', note: 'OUTLIER_REVIEW: robust modified-z (|z|>=8) AND outside 3 x IQR fences, cross-sectional per (indicator, measure, level, year, race); a prompt for a human check against the source, never an auto-delete. yearGaps lists interior missing years per annual series.', stats: report.sanity.stats, ...report.sanity.review }, null, 1) + '\n'); } catch { /* reports dir missing */ } }
   if (report.sanity.review.outlierTotal) add('OUTLIER_REVIEW', '', '', '', report.sanity.review.outlierTotal, 'see scripts/data-quality/reports/sanity-review.json');
 }
+// R-2 (p2-integrate): a rate with an explicit 'per N' label (registry unit 'rate' or 'rate_per_100k', e.g. CHR preventable hospital stays per 100,000 Medicare enrollees) reaches thousands by definition and a source that rounds it publishes whole numbers: it is not count-like. Detector false positive, first hit when the 93 CHR cells of that id outgrew the n >= 20 threshold (the 18 earlier cells were below it).
+const RATE_PER_N = (m) => (m.unit === 'rate' || m.unit === 'rate_per_100k') && /\bper\s+[\d,]+/i.test(String(m.unitLabel ?? m.per ?? ''));
 // data evidence: integer-valued, count-sized numbers under a comparable non-dollar unit
 for (const g of report.groups) {
   if (!g.wired || !g.nServed) continue;
   const meta = metaFor(g.ind, g.measure);
-  if (meta?.comparableAcrossRaces && meta.unit !== 'usd' && meta.unit !== 'years' && g.stats?.n >= 20 && (g.nonIntShare ?? 1) < 0.02 && g.stats.median >= 1000 && !meta.signed)
+  if (meta?.comparableAcrossRaces && meta.unit !== 'usd' && meta.unit !== 'years' && g.stats?.n >= 20 && (g.nonIntShare ?? 1) < 0.02 && g.stats.median >= 1000 && !meta.signed && !RATE_PER_N(meta))
     add('GAP_ELIGIBILITY', g.file, g.ind, g.measure, g.nServed, `integer values with median ${fmt(g.stats.median)} look like counts but the id is comparableAcrossRaces`);
 }
 

@@ -327,7 +327,6 @@
   "_populationCompositionIds": "Ids whose registry entry comes from a provider manifest (so registry-overrides cannot add compositionOf): shares of the population by race, checked by PARTITION_SUM.",
   "fractionalCountIds": {
     "nea_economics_quarterly_employment_qwi": "mean_employment is an average number of jobs per quarter (fractional by construction); provider-manifest registry entry, so registry-overrides cannot carry the flag",
-    "qwi_employment_count_2024": "QWI employment is averaged over the quarter",
     "nea_commmute_time_20221117": "average commute time in minutes",
     "specialed_removal_events": "UNVERIFIED unit: rate-like values (state AIAN 0.2979, max 6.25) from a legacy file whose unit the source does not document",
     "nea_edu_ccd_teachers_fte": "Full-time-equivalent staff counts (NCES CCD) are fractional by construction (FTE = hours / full-time hours); provider-manifest entry (topic-education), unit count with decimals 1.",

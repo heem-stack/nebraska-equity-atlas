@@ -140,12 +140,6 @@ export const INDICATOR_DIRECTION_MAP: Record<string, IndicatorDirection> = {
   'nea.workers_earning_above_15hr': 'higher_better',
   // NEA employer business ownership per 100 labor force: higher = better
   'nea.business_ownership_per_100lf': 'higher_better',
-  // QWI average annual earnings: higher = better
-  'qwi.avg_annual_earnings': 'higher_better',
-  // QWI average employment count: higher = better
-  'qwi.avg_employment': 'higher_better',
-  // NEA QWI average quarterly earnings (EarnS from BLS QWI): higher = better
-  'nea.qwi_avg_quarterly_earnings': 'higher_better',
   // NEA business revenue per firm in USD: higher = better (SBA/ABS methodology)
   'nea.business_revenue_per_firm': 'higher_better',
   // NEA future-ready jobs percentage: higher = better (high-wage, high-demand occupations)
