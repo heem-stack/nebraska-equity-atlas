@@ -182,10 +182,15 @@ def zbp_hist(G):
     Z = json.load(open(os.path.join(c.STAGE, 'zbp_hist.json'), encoding='utf-8'))
     n = 0
     for ys, per in Z.items():
+        derived = set(per.get('_derived', [])); not_pub = per.get('_not_published', {})
         for naics in CBP_LABEL:
-            geo = per.get(naics, {})
+            geo = per.get(naics, {}); np_ = set(not_pub.get(naics, []))
+            flag = 'zbp_6digit_sum' if naics in derived else 'zbp_file'   # 2010-2011: 3-4 digit counts are sums of the 6-digit ZBP rows (pull_zbp.py)
             for z in G.ids['zcta']:
-                emit(STEM_Z, f'nea_prov_cbp_{naics}_establishments', z, 'zcta', None, geo.get(z, 0), year=int(ys), quality_flag='zbp_file'); n += 1
+                if z in np_:   # the 6-digit rows of the sector do not add up to its 2-digit row here: not published, never a zero
+                    emit(STEM_Z, f'nea_prov_cbp_{naics}_establishments', z, 'zcta', None, None, year=int(ys), suppressed=True, reason='not_available', quality_flag=flag); n += 1
+                    continue
+                emit(STEM_Z, f'nea_prov_cbp_{naics}_establishments', z, 'zcta', None, geo.get(z, 0), year=int(ys), quality_flag=flag); n += 1
     return {'rows': n, 'years': sorted(Z)}
 
 

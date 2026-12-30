@@ -1,6 +1,6 @@
 """ED Civil Rights Data Collection (CRDC) school discipline & related measures by race -> Nebraska COUNTY + STATE rollups.
 Source: https://civilrightsdata.ed.gov/data (public bulk zips, no key): 2017-18, 2020-21, 2021-22 school-level files, Nebraska rows only. County of each school: NCES EDGE public-school geocodes (CNTY).
-Race (CRDC): HI hispanic any race; AM AIAN, AS Asian, HP NHPI, BL Black, WH White, TR two-or-more = non-Hispanic; 'all' = sum of the 7.  M+F summed.  'Without disability' + 'with disability (IDEA)' parts summed so each measure covers all students (504-only not added: it overlaps).
+Race (CRDC): HI hispanic any race; AM AIAN, AS Asian, HP NHPI, BL Black, WH White, TR two-or-more = non-Hispanic; 'all' = sum of the 7.  M+F+X summed (X = non-binary column, present from 2021-22; added 2026-12-29, wave3c E1).  'Without disability' + 'with disability (IDEA)' parts summed so each measure covers all students (504-only not added: it overlaps).
 Cell: count = sum over schools with a valid (>=0) count AND valid enrollment for that race; pct = count / enrollment of the same schools x 100 (students of that race).  CRDC reserved negative codes (-9/-11/-12...) -> school excluded from that cell.  EXCEPTION (retention, corrected 2026-12-21): a school with any SCH_RET_<grade>_IND of Yes/No counts as 0 retained (CRDC codes 'offered the grade, retained nobody' as -9) and stays in the denominator.
 Set CRDC_DRY_RUN_DIR=<folder> to rebuild into that folder only (no public/data or manifest write).
 Suppression: enrollment denominator < 100 -> low_n (raw kept); counties with no CRDC school -> api_no_estimate.  Output: geo_indicators_education_crdc_discipline_county_2018_2022.json"""
@@ -52,10 +52,11 @@ def school_race_value(d, prefixes, R, skip_neg=False):
     """Sum M+F over prefixes. A reserved negative code voids the school cell, EXCEPT for per-grade measures (retention) where a negative means the grade is not offered: those are skipped, and the cell is void only if no grade reports."""
     tot = 0.0; found = False
     for p in prefixes:
-        for S in ('M', 'F'):
+        for S in ('M', 'F', 'X'):
             col = f'{p}_{R}_{S}'
             if col not in d: continue
             x = val(d, col)
+            if S == 'X' and x is None: continue   # 2021-22 and later: non-binary column; -9 = not applicable, ignored; a valid count is added (same rule as crdc_extend.py and crdc/crdc_core.py). 2017-18 and 2020-21 have no X column.
             if x is None:
                 if skip_neg: continue
                 return None

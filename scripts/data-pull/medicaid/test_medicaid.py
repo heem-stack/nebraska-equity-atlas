@@ -1,10 +1,12 @@
 """Unit tests (fixtures only, no network) for the Medicaid topic pulls: python -I -X utf8 -m unittest scripts/data-pull/medicaid/test_medicaid.py"""
 import os
+import re
 import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
 import common as c  # noqa: E402
+import pull_acs_ext as ext  # noqa: E402
 import pull_acs_hi as acs  # noqa: E402
 import pull_cms as pc  # noqa: E402
 
@@ -120,6 +122,113 @@ class TestCappedWrite(unittest.TestCase):
         c.write_rows_capped(d, 'geo_indicators_t_suppressed_place_2010_2024.json', self.rows(), cap=12000)
         c.write_rows_capped(d, 'geo_indicators_t_suppressed_place_2010_2024.json', self.rows(), cap=10 ** 7)
         self.assertEqual(os.listdir(d), ['geo_indicators_t_suppressed_place_2010_2024.json'])
+
+
+class TestSplitLayout(unittest.TestCase):
+    """The generators emit the layout split-suppressed.mjs leaves on disk: <name>.json holds the rows that have a value ('[]' when none),
+    <name>_suppressed.json holds the suppressed-only rows (absent when there are none); no file is ever over 25 MiB (Cloudflare Pages limit)."""
+
+    @staticmethod
+    def row(i, yr, sup):
+        r = {'indicator_id': 'x', 'geography_level': 'place', 'geography_id': str(i), 'race_group': 'all', 'year': yr, 'value': None if sup else 1.5, 'suppressed': sup}
+        if sup:
+            r['suppression_reason'] = 'small_denominator'
+        return r
+
+    @staticmethod
+    def load(d, name):
+        import json
+        with open(os.path.join(d, name), encoding='utf-8') as f:
+            return json.load(f)
+
+    def test_limit_constants(self):
+        self.assertEqual(c.HARD_LIMIT_BYTES, 25 * 1024 * 1024)
+        self.assertLess(c.FILE_CAP_BYTES, c.HARD_LIMIT_BYTES)
+
+    def test_mixed_rows_split_into_main_and_companion(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        rows = [self.row(1, 2020, False), self.row(2, 2020, True), self.row(3, 2020, False)]
+        w = c.write_rows_split(d, 'geo_indicators_t_place_2010_2024.json', rows)
+        self.assertEqual([(x[0], x[1]) for x in w], [('geo_indicators_t_place_2010_2024.json', 2), ('geo_indicators_t_place_2010_2024_suppressed.json', 1)])
+        self.assertEqual([r['geography_id'] for r in self.load(d, 'geo_indicators_t_place_2010_2024.json')], ['1', '3'])
+        self.assertEqual([r['geography_id'] for r in self.load(d, 'geo_indicators_t_place_2010_2024_suppressed.json')], ['2'])
+
+    def test_all_suppressed_leaves_a_stub_main_file(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        c.write_rows_split(d, 'geo_indicators_t_suppressed_county_2010_2024.json', [self.row(1, 2020, True), self.row(2, 2021, True)])
+        with open(os.path.join(d, 'geo_indicators_t_suppressed_county_2010_2024.json'), encoding='utf-8') as f:
+            self.assertEqual(f.read(), '[]')
+        self.assertEqual(len(self.load(d, 'geo_indicators_t_suppressed_county_2010_2024_suppressed.json')), 2)
+
+    def test_no_suppressed_rows_no_companion_and_a_stale_companion_is_removed(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        stale = os.path.join(d, 'geo_indicators_t_place_2010_2024_suppressed.json')
+        with open(stale, 'w') as f:
+            f.write('[]')
+        c.write_rows_split(d, 'geo_indicators_t_place_2010_2024.json', [self.row(1, 2020, False)])
+        self.assertEqual(os.listdir(d), ['geo_indicators_t_place_2010_2024.json'])
+
+    def test_over_cap_goes_per_year_for_both_files_and_conserves_rows(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        rows = [self.row(i, 2012 + i % 3, i % 2 == 0) for i in range(300)]
+        name = 'geo_indicators_t_place_2010_2024.json'
+        w = c.write_rows_split(d, name, rows, cap=14000)
+        files = sorted(x[0] for x in w)
+        self.assertTrue(all(re.fullmatch(r'geo_indicators_t_place_\d{4}(_suppressed)?\.json', f) for f in files), files)
+        self.assertEqual(sorted(os.listdir(d)), files)
+        self.assertTrue(all(os.path.getsize(os.path.join(d, f)) <= 14000 for f in files))
+        back = [r for f in files for r in self.load(d, f)]
+        self.assertEqual(sorted((r['geography_id'], r['year']) for r in back), sorted((r['geography_id'], r['year']) for r in rows))
+        for f in files:  # every part sits on the same side of the split as the layout says
+            self.assertTrue(all(r['suppressed'] == f.endswith('_suppressed.json') for r in self.load(d, f)))
+
+    def test_a_part_over_the_cap_is_refused_and_nothing_is_written(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        rows = [self.row(i, 2020, True) for i in range(300)]
+        with self.assertRaises(RuntimeError):
+            c.write_rows_split(d, 'geo_indicators_t_legacy18_suppressed_2020.json', rows, cap=5000)  # one-year name: cannot be split by year
+        self.assertEqual(os.listdir(d), [])
+
+    def test_back_under_cap_removes_stale_parts(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        rows = [self.row(i, 2012 + i % 3, i % 2 == 0) for i in range(300)]
+        c.write_rows_split(d, 'geo_indicators_t_place_2010_2024.json', rows, cap=14000)
+        c.write_rows_split(d, 'geo_indicators_t_place_2010_2024.json', rows)
+        self.assertEqual(sorted(os.listdir(d)), ['geo_indicators_t_place_2010_2024.json', 'geo_indicators_t_place_2010_2024_suppressed.json'])
+
+
+class TestGeneratorWiring(unittest.TestCase):
+    """Names the generators route rows to are the names already deployed; both write through the split writer."""
+
+    def test_hi_names(self):
+        n = acs.out_name
+        self.assertEqual(n('state', 2015, False, False), 'geo_indicators_health_insurance_acs5_statecounty_2010_2024.json')
+        self.assertEqual(n('county', 2015, False, False), 'geo_indicators_health_insurance_acs5_statecounty_2010_2024.json')
+        self.assertEqual(n('place', 2012, False, False), 'geo_indicators_health_insurance_acs5_place_2012.json')
+        self.assertEqual(n('tract', 2020, False, False), 'geo_indicators_health_insurance_acs5_tract_2020.json')
+        self.assertEqual(n('place', 2012, True, False), 'geo_indicators_health_insurance_acs5_suppressed_place_2010_2024.json')
+        self.assertEqual(n('zcta', 2012, False, True), 'geo_indicators_health_insurance_acs5_c27001_backfill_zcta_2010_2014.json')
+        self.assertEqual(n('zcta', 2012, True, True), 'geo_indicators_health_insurance_acs5_c27001_backfill_suppressed_2010_2014.json')
+
+    def test_ext_names(self):
+        n = ext.out_name
+        self.assertEqual(n(True, 'state', 2019, False), 'geo_indicators_health_insurance_acs1_statecounty_2010_2025.json')
+        self.assertEqual(n(True, 'place', 2019, False), 'geo_indicators_health_insurance_acs1_place_2010_2025.json')
+        self.assertEqual(n(True, 'place', 2019, True), 'geo_indicators_health_insurance_acs1_suppressed_2010_2025.json')
+        self.assertEqual(n(False, 'county', 2013, False), 'geo_indicators_health_insurance_acs5_legacy18_county_2013.json')
+        self.assertEqual(n(False, 'county', 2013, True), 'geo_indicators_health_insurance_acs5_legacy18_suppressed_2013.json')
+
+    def test_generators_write_through_the_split_writer(self):
+        for mod in (acs, ext):
+            src = open(mod.__file__, encoding='utf-8').read()
+            self.assertIn('c.write_rows_split(', src, mod.__name__)
+            self.assertNotIn('c.write_rows_capped(', src, mod.__name__)
 
 
 if __name__ == '__main__':

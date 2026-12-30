@@ -60,6 +60,28 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(rate100k(25, 50000), 50.0)
         self.assertIsNone(rate100k(5, 0)); self.assertIsNone(rate100k(5, None))
 
+    def test_zbp_prefix_counts_are_the_sum_of_the_six_digit_rows(self):
+        # ZIP Code Business Patterns 2010-2011 publish 6-digit and 2-digit NAICS rows only: a 3- or 4-digit count is the sum of the 6-digit rows under it
+        from pull_zbp import derive_prefix_counts
+        six = {'68001': {'621111': 2, '621210': 1, '621310': 1, '622110': 1}, '68002': {'621111': 1}, '68003': {}}
+        two = {'68001': {'62': 5}, '68002': {'62': 1}, '68003': {}}
+        sums, bad = derive_prefix_counts(six, two, ['621', '6211', '6212', '6213', '622', '6231'])
+        self.assertEqual(sums['621'], {'68001': 4, '68002': 1}); self.assertEqual(sums['6211'], {'68001': 2, '68002': 1})
+        self.assertEqual(sums['6212'], {'68001': 1}); self.assertEqual(sums['622'], {'68001': 1}); self.assertEqual(sums['6231'], {})
+        self.assertEqual(bad, {})   # a ZIP with no row under a prefix is a real zero (the 2-digit total is consistent), so it is simply absent from the sums
+
+    def test_zbp_prefix_counts_refuse_a_zip_whose_rows_do_not_add_up(self):
+        # sum of the 6-digit rows != the sector's 2-digit row: the sum cannot be trusted for that ZIP, so it is reported (the build marks it not published, never zero)
+        from pull_zbp import derive_prefix_counts
+        six = {'68001': {'621111': 2}, '68002': {'621111': 1}}
+        two = {'68001': {'62': 3}, '68002': {'62': 1}}
+        sums, bad = derive_prefix_counts(six, two, ['621', '6211'])
+        self.assertEqual(sums['621'], {'68002': 1}); self.assertEqual(bad['621'], ['68001']); self.assertEqual(bad['6211'], ['68001'])
+
+    def test_zbp_year_files_without_prefix_rows_are_derived_but_exact_rows_win(self):
+        from pull_zbp import prefixes_to_derive
+        self.assertEqual(prefixes_to_derive({'6211': {}, '621910': {}}, ['621', '6211', '6212', '621910', '446110']), ['621', '6212'])
+
 
 if __name__ == '__main__':
     unittest.main()

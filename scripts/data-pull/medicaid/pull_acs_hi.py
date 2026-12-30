@@ -281,6 +281,18 @@ def compute(spec, rec, numv, denv):
     return round(value, 3), None if moe is None else round(moe, 3), int(round(ne)), int(round(de)), False, None
 
 
+def out_name(geo, yr, sup, is_back):
+    """The generator-level file a cell is routed to. write_rows_split then lays each one out as <name>.json (cells with a value, '[]' when none) plus
+    <name>_suppressed.json (suppressed-only cells), per year when a file would pass the size cap, so the output already has the deployed layout."""
+    if is_back:
+        return 'geo_indicators_health_insurance_acs5_c27001_backfill_suppressed_2010_2014.json' if sup else f'geo_indicators_health_insurance_acs5_c27001_backfill_{geo}_2010_2014.json'
+    if sup:
+        return f'geo_indicators_health_insurance_acs5_suppressed_{geo}_2010_2024.json'
+    if geo in ('state', 'county'):
+        return 'geo_indicators_health_insurance_acs5_statecounty_2010_2024.json'
+    return f'geo_indicators_health_insurance_acs5_{geo}_{yr}.json'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--years')
@@ -407,14 +419,7 @@ def main():
                         stats['duplicate_key'] += 1
                         continue
                     seen.add(k)
-                    if is_back:
-                        fname = f'geo_indicators_health_insurance_acs5_c27001_backfill_{geo}_2010_2014.json' if not sup else 'geo_indicators_health_insurance_acs5_c27001_backfill_suppressed_2010_2014.json'
-                    elif sup:
-                        fname = f'geo_indicators_health_insurance_acs5_suppressed_{geo}_2010_2024.json'
-                    elif geo in ('state', 'county'):
-                        fname = 'geo_indicators_health_insurance_acs5_statecounty_2010_2024.json'
-                    else:
-                        fname = f'geo_indicators_health_insurance_acs5_{geo}_{yr}.json'
+                    fname = out_name(geo, yr, sup, is_back)
                     by_file[fname].append(row)
                     stats[f'rows_{geo}'] += 1
                     stats['suppressed' if sup else 'valued'] += 1
@@ -432,7 +437,7 @@ def main():
         if not full and not a.backfill_only and ('statecounty' in fname or 'suppressed' in fname or 'backfill' in fname):
             print('partial run: skipping aggregated file', fname)
             continue
-        for wf, wn, wb in c.write_rows_capped(c.OUT, fname, rows):
+        for wf, wn, wb in c.write_rows_split(c.OUT, fname, rows):
             print('wrote', wf, wn, wb)
 
 

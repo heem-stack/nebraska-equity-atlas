@@ -27,7 +27,7 @@ VINT = {
 def safe(n): return re.sub(r'[^A-Za-z0-9._-]+', '_', n)[:120]
 def ne_csv(zf, name):
     with zf.open(name) as f:
-        r = csv.reader(io.TextIOWrapper(f, encoding='latin-1', newline=''))
+        r = csv.reader(io.TextIOWrapper(f, encoding='latin-1', newline=''), skipinitialspace=True)   # 2017-18 Calculus.csv starts its header with a blank before the first quoted name (' "LEA_STATE",...'): without this the header was not found and the file was skipped (wave3c E2)
         h = next(r); ci = h.index('LEA_STATE'); rows = [row for row in r if len(row) > ci and row[ci] == 'NE']
     return h, rows
 def col_idx(ref):

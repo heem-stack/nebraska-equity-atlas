@@ -253,6 +253,74 @@ def write_rows_capped(out_dir, fname, rows, cap=FILE_CAP_BYTES, dry_dir=None):
     return wrote
 
 
+HARD_LIMIT_BYTES = 25 * 1024 * 1024  # Cloudflare Pages: no deployed file may be larger than this; write_rows_split refuses to write one
+
+
+def is_suppressed_only(r):
+    """Same test as wiring/split-suppressed.mjs: no value, and flagged suppressed or carrying a suppression reason."""
+    return r.get('value') is None and (r.get('suppressed') in (True, 1) or bool(r.get('suppression_reason')))
+
+
+def write_rows_split(out_dir, fname, rows, cap=FILE_CAP_BYTES, dry_dir=None):
+    """Write `rows` in the layout wiring/split-suppressed.mjs leaves on disk, so a generator re-run needs no separate split step:
+      <name>.json             rows that have a value ('[]' when none)
+      <name>_suppressed.json  suppressed-only rows (not written when there are none)
+    If either file would be over `cap` bytes (capped at HARD_LIMIT_BYTES) both are written as one pair per year instead:
+      <stem>_<year>.json / <stem>_<year>_suppressed.json   (a multi-year name ..._2010_2024 is replaced by the year)
+    A name that is already a single year cannot be split further: a file over the cap raises. Every output is built and size-checked in memory first, so a refusal
+    writes nothing. Stale files of the other shape (per-year parts, or a single file and its companion) are removed only after every new file is written.
+    `dry_dir` redirects the writes (no removals). Returns [(file name, rows, bytes)] for every file written. Reverse: see scripts/data-pull/medicaid/README-split-layout.md."""
+    cap = min(cap, HARD_LIMIT_BYTES)
+    target = dry_dir or out_dir
+    stem = fname[:-5]
+    span = re.search(r'_\d{4}_\d{4}$', stem)
+    part_stem = stem[:span.start()] if span else stem
+    dump = lambda rs: json.dumps(rs, separators=(',', ':'), ensure_ascii=False)
+    main_rows = [r for r in rows if not is_suppressed_only(r)]
+    comp_rows = [r for r in rows if is_suppressed_only(r)]
+
+    def plan(base, mrows, crows):
+        out = [(base + '.json', mrows)]
+        if crows:
+            out.append((base + '_suppressed.json', crows))
+        return [(n, rs, dump(rs)) for n, rs in out]
+
+    outputs = plan(stem, main_rows, comp_rows)
+    per_year = False
+    if any(len(t.encode('utf-8')) > cap for _, _, t in outputs):
+        if not span and re.search(r'_\d{4}$', stem) or not all('year' in r for r in rows):
+            big = max(len(t.encode('utf-8')) for _, _, t in outputs)
+            raise RuntimeError(f'{fname}: {big} bytes is over the {cap} cap and the name has no year span to split on')
+        per_year = True
+        outputs = []
+        for yr in sorted({int(r['year']) for r in rows}):
+            outputs += plan(f'{part_stem}_{yr}', [r for r in main_rows if int(r['year']) == yr], [r for r in comp_rows if int(r['year']) == yr])
+        for n, _, t in outputs:
+            if len(t.encode('utf-8')) > cap:
+                raise RuntimeError(f'{n}: {len(t.encode("utf-8"))} bytes is over the {cap} cap; split by geography level too')
+    for n, _, t in outputs:  # defence in depth: never hand Cloudflare a file over its limit, whatever cap was passed
+        assert len(t.encode('utf-8')) <= HARD_LIMIT_BYTES, n
+    wrote = []
+    for n, rs, t in outputs:
+        atomic_write_text(os.path.join(target, n), t)
+        wrote.append((n, len(rs), len(t.encode('utf-8'))))
+    if not dry_dir:
+        keep = {n for n, _, _ in outputs}
+        stale = []
+        if per_year:
+            stale += [fname, stem + '_suppressed.json']
+        else:
+            if not any(n.endswith('_suppressed.json') for n in keep):
+                stale.append(stem + '_suppressed.json')
+            if span:  # a previous oversized run left per-year parts of this same file: they would duplicate the cells
+                stale += [f for f in os.listdir(out_dir) if re.fullmatch(re.escape(part_stem) + r'_\d{4}(?:_suppressed)?\.json', f)]
+        for f in stale:
+            fp = os.path.join(out_dir, f)
+            if f not in keep and os.path.exists(fp):
+                os.remove(fp)
+    return wrote
+
+
 def dump_json(path, obj, **kw):
     atomic_write_text(path, json.dumps(obj, **kw))
 

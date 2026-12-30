@@ -1,0 +1,28 @@
+{
+ "_doc": "R-2 p2-integrate: Nebraska 2020 Decennial Census PL 94-171 table P2 (read live from the Census API; key-free URL below). Groups are non-Hispanic and race alone, Hispanic is any race, poc = total minus white alone not Hispanic; the eight race/ethnicity groups sum to the total. Written by scripts/data-pull/wiring/read-decennial-p2.mjs.",
+ "source": "U.S. Census Bureau, 2020 Decennial Census PL 94-171 Redistricting Data, table P2",
+ "source_url": "https://api.census.gov/data/2020/dec/pl?get=NAME,P2_001N,P2_002N,P2_005N,P2_006N,P2_007N,P2_008N,P2_009N,P2_010N,P2_011N&for=state:31",
+ "total": 1961504,
+ "counts": {
+  "white": 1484687,
+  "black": 94405,
+  "hispanic": 234715,
+  "aian": 15051,
+  "asian": 52359,
+  "nhpi": 1318,
+  "multi": 72634,
+  "other": 6335,
+  "poc": 476817
+ },
+ "percent": {
+  "white": 75.69,
+  "black": 4.81,
+  "hispanic": 11.97,
+  "aian": 0.77,
+  "asian": 2.67,
+  "nhpi": 0.07,
+  "multi": 3.7,
+  "other": 0.32,
+  "poc": 24.31
+ }
+}

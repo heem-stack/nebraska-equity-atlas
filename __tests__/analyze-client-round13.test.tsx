@@ -675,8 +675,8 @@ const labelled = (rl: string, rv: string) => /statewide/i.test(rl) || /Nebraska 
 /**
  * cards that deliberately carry no count line at a place: DM-4 is qualitative context with no figure, GW-5 is a statement of the user's own goal,
  * UP-1 and CV-2 have rows that name their own city (HOLC Omaha, Omaha City Council), which a "0 for <place>" count line would contradict at Omaha;
- * their other figure rows say Nebraska statewide (asserted below); DM-6 at a county that has its own REI row (Douglas, Cherry) keeps its old note, which still says
- * "This tool has no <county> data" over the county's own score (known residual: the REI has no ACS source line, so it cannot yet be reported as "local estimates")
+ * their other figure rows say Nebraska statewide (asserted below); DM-6 at a place or county that has its own REI row now carries a count line and "local estimates" with an REI source line (R-2 a14,
+ * __tests__/p2-wiring-dm6-county-footer.test.tsx); the card stays listed because Nebraska statewide and a not-rated place with no gaps have none
  */
 const NO_COUNT_LINE_OK = new Set(['GW-5', 'DM-4', 'UP-1', 'CV-2', 'DM-6']);
 

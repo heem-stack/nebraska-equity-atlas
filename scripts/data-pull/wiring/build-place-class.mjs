@@ -14,6 +14,13 @@
  *   - a crosswalk place with no row in any raw file gets "CDP" when its id ends "_cdp" (the twin "X CDP, NE" of "X, NE": its name
  *     says CDP), otherwise null (nothing in the files says what it is: Boys Town)
  *
+ * R-2 (p2-integrate, item a13): the class is cross-checked against the Census API NAME suffix of the newest ACS 5-year vintage
+ * (scripts/data-pull/manifests/census_place_names.json, written by read-census-place-names.mjs; place FIPS from geo_place_bridge.json): a
+ * disagreement is an error. Preston changed village -> CDP between ACS 2018-2022 and 2019-2023 and Seneca is a CDP in every vintage, so the
+ * newest-year rule is right for both. A place whose crosswalk `name` is not the Census name (only Boys Town: the pipeline's key is the truncated
+ * "Boys", and the validator and the shard ids resolve places by that name, so `name` and the id must not change) gets `display_name`
+ * ("Boys Town, NE") for readers; `name` stays the machine key.
+ *
  * The crosswalk's place entries are the only thing edited: the field is appended after parent_cbsa, no entry is added, removed
  * or re-ordered, and every non-place entry is byte-for-byte unchanged (the file is compact JSON that round-trips through
  * JSON.stringify; the script refuses to run if it does not).
@@ -52,7 +59,7 @@ const places = xw.filter((r) => r.geography_type === 'place');
 
 if (REVERT) {
   let n = 0;
-  for (const r of places) if ('place_class' in r) { delete r.place_class; n++; }
+  for (const r of places) if ('place_class' in r || 'display_name' in r) { delete r.place_class; delete r.display_name; n++; }
   console.log(`removed place_class from ${n} place entries`);
   if (!DRY) fs.writeFileSync(XW, JSON.stringify(xw));
   process.exit(0);
@@ -104,10 +111,26 @@ const xwIds = new Set(places.map((r) => r.geography_id));
 const orphans = [...sourceClass.keys()].filter((id) => !xwIds.has(id));
 if (orphans.length) throw new Error(`raw place ids with no crosswalk entry (run build-place-bridge.mjs first): ${orphans.join(', ')}`);
 
+// ── Census API NAME (newest vintage) per crosswalk place, via the place bridge ──
+const CENSUS = path.join(ROOT, 'scripts', 'data-pull', 'manifests', 'census_place_names.json');
+const BRIDGE = path.join(DATA, 'geo_place_bridge.json');
+const censusById = new Map(); // crosswalk id -> { name (without ", Nebraska"), cls }
+if (fs.existsSync(CENSUS) && fs.existsSync(BRIDGE)) {
+  const cn = JSON.parse(fs.readFileSync(CENSUS, 'utf8')).places;
+  const br = JSON.parse(fs.readFileSync(BRIDGE, 'utf8').replace(/^\uFEFF/, '')); const brRows = Array.isArray(br) ? br : Object.values(br).find(Array.isArray) ?? [];
+  for (const e of brRows) {
+    const byYear = cn[e.place_fips]; if (!byYear) continue;
+    const full = byYear[Object.keys(byYear).sort().at(-1)].replace(/, Nebraska$/, ''); const m = SUFFIX.exec(full);
+    censusById.set(e.crosswalk_id, { name: full, cls: m ? m[1] : null });
+  }
+}
+
 // ── assign ────────────────────────────────────────────────────────────────────
 const how = { source: 0, cdp_twin: 0, none: 0 };
 const noClass = [];
 const cdpNameDisagree = [];
+const censusDisagree = [];
+const displayNames = [];
 const out = xw.map((r) => {
   if (r.geography_type !== 'place') return r;
   let cls = sourceClass.get(r.geography_id) ?? null;
@@ -115,9 +138,17 @@ const out = xw.map((r) => {
   else if (/_cdp$/.test(r.geography_id)) { cls = 'CDP'; how.cdp_twin++; }
   else { how.none++; noClass.push(r.geography_id); }
   if (/\bCDP\b/.test(r.name) && cls !== 'CDP') cdpNameDisagree.push(r.geography_id);
-  const { place_class: _old, ...rest } = r; // re-running replaces the field in place (key order: after parent_cbsa)
-  return { ...rest, place_class: cls };
+  const { place_class: _old, display_name: _dn, ...rest } = r; // re-running replaces the fields in place (key order: after parent_cbsa)
+  const cen = censusById.get(r.geography_id);
+  if (cen && cen.cls && cls !== cen.cls) censusDisagree.push({ id: r.geography_id, assigned: cls, census: cen.name });
+  // reader-facing name: the Census name when the crosswalk name is not it ("Boys, NE" -> "Boys Town, NE"); nothing is added for the 592 places whose names agree
+  const stem = (n) => n.replace(/, NE$/, '').replace(/, Nebraska$/, '');
+  const censusShort = cen ? stem(cen.name).replace(SUFFIX, '') : null;
+  const dn = cen && censusShort && stem(r.name) !== censusShort && stem(r.name) !== stem(cen.name) ? `${censusShort}, NE` : null;
+  if (dn) displayNames.push({ id: r.geography_id, name: r.name, display_name: dn, census: cen.name });
+  return dn ? { ...rest, place_class: cls, display_name: dn } : { ...rest, place_class: cls };
 });
+if (censusDisagree.length) throw new Error(`place_class disagrees with the Census API NAME suffix (newest vintage): ${censusDisagree.map((d) => `${d.id} ${d.assigned} vs "${d.census}"`).join('; ')}`);
 if (out.length !== xw.length) throw new Error('entry count changed');
 if (cdpNameDisagree.length) throw new Error(`name says CDP but the sources say otherwise: ${cdpNameDisagree.join(', ')}`);
 
@@ -133,11 +164,14 @@ const report = {
   byClass: tally,
   classChangedAcrossYears: changed,
   twoClassesInOneYear: conflicts,
+  censusChecked: censusById.size,
+  displayNames,
   noClass,
 };
 console.log(`raw place files ${files}, raw place ids ${sourceClass.size}; crosswalk place entries ${places.length} of ${xw.length}`);
 console.log(`class from the files ${how.source}, from the _cdp name ${how.cdp_twin}, none ${how.none} (${noClass.join(', ')})`);
 console.log('by class', tally);
+console.log(`Census NAME check: ${censusById.size} places compared, 0 disagreements; display_name added to ${displayNames.length} (${displayNames.map((d) => `${d.id} -> ${d.display_name}`).join(', ') || 'none'})`);
 console.log('class changed across years:', changed.map((c) => `${c.id} ${c.runs.map((x) => `${x.class} ${x.from}-${x.to}`).join(' -> ')}`).join(' | ') || 'none');
 
 const next = JSON.stringify(out);

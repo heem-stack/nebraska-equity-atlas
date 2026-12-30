@@ -84,7 +84,7 @@ export function placeGeoId(place: PlaceOption, knownCities: ReadonlyArray<{ id: 
  * 25%: 1,000 or more is a city, 600 or fewer is a village. Everything else (the two sources disagree, either is inside the band, either is
  * unknown) stays "place" (Round 12 M2: Archer CDP is a CDP; Round 13: McCook is a city; Round 14: conservative thresholds).
  */
-export type GeoKind = 'county' | 'city' | 'village' | 'CDP' | 'place';
+export type GeoKind = 'county' | 'city' | 'village' | 'CDP' | 'place' | 'ZIP code' | 'tract';
 /** the 800-resident line between a Nebraska village and a city, and the 25% band around it inside which the class is not named */
 export const NE_CITY_LINE = 800;
 export const NE_CITY_MIN_CLEAR = NE_CITY_LINE * 1.25;
@@ -93,6 +93,8 @@ export const NE_VILLAGE_MAX_CLEAR = NE_CITY_LINE * 0.75;
 export interface PlacePopulation { acs: number | null; census2020: number | null }
 export function geoKind(geoId: string, name: string | null, population: PlacePopulation | null = null): GeoKind {
   if (geoId.startsWith('City:')) return 'city';
+  if (geoId.startsWith('ZIP:')) return 'ZIP code';
+  if (geoId.startsWith('Tract:')) return 'tract';
   if (!geoId.startsWith('city_')) return 'county';
   if (/\bCDP\b/.test(name ?? '') || /_cdp$/.test(geoId)) return 'CDP';
   const known = classById.get(geoId);

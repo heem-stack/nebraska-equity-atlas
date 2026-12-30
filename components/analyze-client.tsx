@@ -9,6 +9,8 @@ import GEO_OPTIONS from '@/public/data/analyze_geo_options.json';
 const ALL_COUNTIES = GEO_OPTIONS.counties;
 const ALL_CITIES = (GEO_OPTIONS as unknown as { cities: { id: string; display: string }[] }).cities ?? [];
 /** a banner geography id that is a city or town (a city of the select, or a place chosen in the search) */
+/** the source line of the REI scorecard figures of a place or county that has its own row */
+const REI_SOURCE_LINE = 'Nebraska Equity Atlas Racial Equity Index (REI): mean parity versus White residents across the place\'s indicators that have published, reliable race-specific values; see the REI methodology';
 const isCityGeo = (id: string): boolean => id.startsWith('City:') || id.startsWith('city_');
 import INDICATOR_OPTIONS from '@/public/data/analyze_indicator_options.json';
 type ReiScoreRow = {
@@ -59,6 +61,9 @@ import IndicatorVariantPicker from '@/components/indicator-variant-picker';
 import { fullLabel, groupRankedRows, groupedRowsHtml } from '@/lib/indicator-display';
 import { indicatorLabel } from '@/lib/analyze-labels';
 import PlaceSearch from '@/components/analyze-place-search';
+import AreaSearch from '@/components/analyze-area-search';
+import AnalyzeTopicPanel from '@/components/analyze-topic-panel';
+import { areaGeoId, type AreaOption } from '@/lib/analyze-areas';
 import { fetchData } from '@/lib/fetch-data';
 import { loadCellAvailability, unpublishedFigureLine, type AvailabilityData } from '@/lib/cell-availability';
 import { isRated, notRatedSentence, reiTier, findReiRow, TIER_CUTS } from '@/lib/rei-tier';
@@ -409,7 +414,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
   // can say which geography each figure came from (live-test D-07/D-08; round 7: per input, not per card).
   // local = from the selected county / city; missing = the place has a series for it but no published value here; state = no county or
   // city series exists, so the statewide figure is shown. Each input is resolved on its own (nothing is re-run on statewide data).
-  const cvScopeRef = useRef<{ local: string[]; missing: string[]; state: string[]; years: number[]; localNums: string[]; stateNums: string[] }>({ local: [], missing: [], state: [], years: [], localNums: [], stateNums: [] });
+  const cvScopeRef = useRef<{ local: string[]; missing: string[]; state: string[]; years: number[]; localNums: string[]; stateNums: string[]; /** source line of figures that are not the ACS shard series (the REI scorecard) */ localSourceText?: string }>({ local: [], missing: [], state: [], years: [], localNums: [], stateNums: [] });
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [domain, setDomain] = useState(defaultDomain);
   // ?domain=... / ?domains=... (including old slugs such as justice or workforce) selects the matching tool group
@@ -708,6 +713,13 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
     return listFallback ? row('flag-gold', label, listFallback) : '';
   }
   /** a statewide figure that has no indicator id (a supplemental table such as KFF Medicaid): named in the card's statewide-only list (R12, L3) */
+  /** a card input that is the selected place's own figure but not an ACS shard series (the REI scorecard): counted as local, with its own source line (R-2 a14) */
+  function noteLocalOwn(label: string, sourceText: string) {
+    if (selectedGeoId === 'NE') return;
+    const list = cvScopeRef.current.local;
+    if (!list.includes(label)) list.push(label);
+    cvScopeRef.current.localSourceText = sourceText;
+  }
   function noteStateLabel(label: string) {
     if (selectedGeoId === 'NE') return;
     const list = cvScopeRef.current.state;
@@ -1008,7 +1020,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
     const sc = cvScopeRef.current;
     const localSource = sc.years.length
       ? `${sc.years.sort((a, b) => b - a).map(acsFiveYearLabel).join(', ')}, ${LOCAL_SERIES_SOURCE.name}. Race basis: ${LOCAL_SERIES_SOURCE.raceBasis}`
-      : undefined; // only the county / city shard series carry the Census source line
+      : sc.localSourceText; // the county / city shard series carry the Census source line; the REI scorecard carries its own
     const note = geographyNote({ selectedName: name, local: sc.local, missing: sc.missing, stateOnly: sc.state, localSource });
     // only a card whose every figure is statewide drops the county / city name from its text (a county label on a statewide figure was D-07)
     const allStatewide = name != null && sc.local.length === 0 && sc.missing.length === 0;
@@ -1077,7 +1089,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
    * and the geography those rows describe (live re-test R4-2: a chart titled "Nebraska statewide" while a county was selected).
    */
   function chartFor(indicatorId: string, stateOnly = false): { rows: Array<{ race_group: string; rate: number }>; geo: string } {
-    const savedScope = { local: [...cvScopeRef.current.local], missing: [...cvScopeRef.current.missing], state: [...cvScopeRef.current.state], years: [...cvScopeRef.current.years], localNums: [...cvScopeRef.current.localNums], stateNums: [...cvScopeRef.current.stateNums] };
+    const savedScope = { local: [...cvScopeRef.current.local], missing: [...cvScopeRef.current.missing], state: [...cvScopeRef.current.state], years: [...cvScopeRef.current.years], localNums: [...cvScopeRef.current.localNums], stateNums: [...cvScopeRef.current.stateNums], localSourceText: cvScopeRef.current.localSourceText };
     const savedPooled = cvUsedPooledEstimateRef.current;
     const c = cv(indicatorId, stateOnly);
     cvScopeRef.current = savedScope;
@@ -3009,6 +3021,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
       // the place's own state: no score, no tier, no rank; the sentence says why and the verified Black–White gaps (rei_scores.json row.gaps) are listed
       const nr = reiRow as unknown as { cause?: string | null; gaps?: Array<{ label?: string; indicator_id: string; unit?: string; year?: number | string; white: number; black: number; rr: number }> };
       const gapRows = (nr.gaps ?? []).map((g) => row('', g.label ?? g.indicator_id, `Black ${formatByUnit(g.black, g.unit ?? '', 1)} vs White ${formatByUnit(g.white, g.unit ?? '', 1)} (${g.year ?? 'latest'}) — ${fmt(g.rr, 2)}x rate ratio, direction-aware`));
+      if (placeRow && gapRows.length > 0) noteLocalOwn('Racial Equity Index (REI): Black–White gaps', REI_SOURCE_LINE);
       out('rei1', wrap(
         row('flag-gold', 'Racial Equity Index — Not rated', `${placeRow ? `${selectedGeoName() ?? 'This place'} is` : 'Nebraska is'} not rated. ${notRatedSentence(nr)}`),
         ...gapRows,
@@ -3016,9 +3029,10 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
       ));
       return;
     }
-    // a city, or a county with no row of its own, shows the Nebraska score: the card says so on its rows, in its count line and in its note (R9 re-test F2).
-    // (A county's own REI row is left as it was: its note still reads "no <county> data", a known wording residual, since the REI is not an ACS series with a source line.)
-    if (selectedGeoId !== 'NE' && reiRow.geo_id !== selectedGeoId) noteStateLabel('Racial Equity Index (REI) composite and domain scores');
+    // a place or county with no row of its own shows the Nebraska score: the card says so on its rows, in its count line and in its note (R9 re-test F2).
+    // A place or county with its own REI row is local: the note says "local estimates" and carries the REI source line, not an ACS one (R-2 a14).
+    if (selectedGeoId !== 'NE' && !placeRow) noteStateLabel('Racial Equity Index (REI) composite and domain scores');
+    else if (placeRow) noteLocalOwn('Racial Equity Index (REI) composite and domain scores', REI_SOURCE_LINE);
     // same cut points as the Results badge and the REI card (lib/rei-tier.ts): 91 strong, 67 moderate
     const parityCls = (s: number) => { const r = Math.round(s); return r >= TIER_CUTS.strong ? 'flag-grn' : r >= TIER_CUTS.moderate ? 'flag-gold' : 'flag-red'; };
     const reiTierLabel = reiTier(reiRow.rei, reiRow.domain_scores);
@@ -3556,7 +3570,7 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
                 {ALL_CITIES.map(c => <option key={c.id} value={c.id}>{c.display}</option>)}
               </optgroup>
               {pickedPlace && pickedPlace.id === selectedGeoId && !ALL_CITIES.some(c => c.id === pickedPlace.id) && (
-                <optgroup label="Place found by search">
+                <optgroup label={/^(ZIP|Tract):/.test(pickedPlace.id) ? 'ZIP code or tract found by search' : 'Place found by search'}>
                   <option value={pickedPlace.id}>{pickedPlace.display}</option>
                 </optgroup>
               )}
@@ -3568,6 +3582,18 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
               setSelectedGeo('city');
               setOutputs({});
             }} />
+            {/* R-2 a9: a ZIP code area (611) or a census tract (711) as the banner geography; each reads its own shard (lib/analyze-geo-shard.ts) */}
+            {(['zip', 'tract'] as const).map(kind => (
+              <AreaSearch key={kind} kind={kind}
+                selectedName={selectedGeoId.startsWith(kind === 'zip' ? 'ZIP:' : 'Tract:') && pickedPlace?.id === selectedGeoId ? pickedPlace.display : ''}
+                onPick={(a: AreaOption) => {
+                  const id = areaGeoId(a);
+                  setPickedPlace({ id, display: a.name });
+                  setSelectedGeoId(id);
+                  setSelectedGeo(a.kind);
+                  setOutputs({});
+                }} />
+            ))}
             {selectedGeoId !== 'NE' && (
               <span style={{ fontSize:'0.8rem', color:'var(--g-ink-light)' }}>
                 {(() => { const k = geoKind(selectedGeoId, selectedGeoName()); return k === 'CDP' ? 'CDP' : k[0].toUpperCase() + k.slice(1); })()}-level each result lists which inputs are for this place, which are not published for it, and which have only statewide figures
@@ -3689,6 +3715,8 @@ export default function AnalyzeClient({ data, countyData, toolData, zctaGaps, zc
           </div>
           {/* placed after the tools so the caption loading in never pushes the controls down (CLS) */}
           <div style={{ marginTop: '1rem' }}><RaceBasisNote ids={toolIndicatorIds} /><PrecisionNote ids={toolIndicatorIds} /><RaceGroupNote ids={toolIndicatorIds} /><CoverageNotes ids={toolIndicatorIds} domains={domain === 'all' ? [] : [canonicalDomain(domain === 'urban' ? 'housing' : domain) ?? domain]} /></div>
+          {/* R-2 a10: the Phase 2 and 3 topics of this page (registry and shards; nothing fetched until a topic is opened) */}
+          <AnalyzeTopicPanel domain={domain} geoId={selectedGeoId} geoName={selectedGeoName()} />
         </div>
       </div>
     </div>

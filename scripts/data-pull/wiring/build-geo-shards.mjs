@@ -65,6 +65,15 @@ export function shardSources() {
 const num = (v) => (typeof v === 'number' ? v : typeof v === 'string' && v !== '' && !Number.isNaN(Number(v)) ? Number(v) : null);
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  // 2026-12-28: this builder writes UNSPLIT shards (no state / county / place parts) and ignores carry-fields.json. Run over a tree that the incremental
+  // builder split, it pushed shards past the 400 KB budget and dropped carried fields, and verify-shards / data:validate still passed. Refuse unless asked.
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const partsConfigs = ['state-parts.json', 'county-parts.json', 'place-parts.json'].filter((f) => fs.existsSync(path.join(here, f)));
+  if (partsConfigs.length && !argv.includes('--allow-unsplit') && !argv.includes('--dry-run')) {
+    console.error(`build-geo-shards.mjs: refusing to run: ${partsConfigs.join(", ")} exist in ${here}, so the live layout is split into parts and this legacy builder would delete the part files and drop carried fields.`);
+    console.error("Use: npm run data:shards (build-geo-shards-incremental.mjs --publish, then shard-layout-guard.mjs). Pass --allow-unsplit only to build a throw-away unsplit tree.");
+    process.exit(3);
+  }
   const codec = await loadCodec();
   const files = shardSources();
   if (!files.length) { console.error('No source files (add `shard: true` entries to lib/data-registry.ts or pass --files).'); process.exit(1); }

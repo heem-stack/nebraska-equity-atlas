@@ -61,7 +61,7 @@ const SHARD_TO_ANALYZE = new Map(LOCAL_SERIES.map((s) => [s.shardId, s.analyzeId
 
 /** The one source and race basis of every series in LOCAL_SERIES (the registry says `acs_iteration` for each). */
 export const LOCAL_SERIES_SOURCE = {
-  name: 'U.S. Census Bureau, American Community Survey 5-year estimates (county / place shard)',
+  name: 'U.S. Census Bureau, American Community Survey 5-year estimates (county, place, ZIP code area and tract shards)',
   raceBasis: 'White = White alone, not Hispanic; Hispanic = any race; Black, AIAN, Asian, NHPI and Two or more races = race alone, any ethnicity',
 } as const;
 
@@ -75,7 +75,7 @@ const decodedRows = (s: GeoShard | DecodedRow[]): DecodedRow[] => (Array.isArray
 
 export const SHARD_RACES = new Set(['black', 'white', 'hispanic', 'asian', 'aian', 'nhpi', 'multiracial']);
 
-export type GeoShardTarget = { level: 'county' | 'place'; key: string };
+export type GeoShardTarget = { level: 'county' | 'place' | 'zcta' | 'tract'; key: string };
 
 /**
  * shard of a banner geography id: "31055" -> county/31055, "City:Grand Island" -> place/city_grand_island; null for Nebraska.
@@ -83,6 +83,11 @@ export type GeoShardTarget = { level: 'county' | 'place'; key: string };
  */
 export function geoShardTarget(geoId: string): GeoShardTarget | null {
   if (/^31\d{3}$/.test(geoId)) return { level: 'county', key: geoId };
+  // a ZIP code area or census tract chosen in the banner (R-2 a9): "ZIP:68104" -> zcta/68104, "Tract:31055000200" -> tract/31055000200
+  const zip = /^ZIP:(\d{5})$/.exec(geoId);
+  if (zip) return { level: 'zcta', key: zip[1] };
+  const tract = /^Tract:(31\d{9})$/.exec(geoId);
+  if (tract) return { level: 'tract', key: tract[1] };
   // a twin place ("city_archer_cdp" beside "city_archer") reads its sibling's shard (lib/place-aliases.json); the rows keep the id the caller chose
   if (/^city_[^/\\?#]+$/.test(geoId)) return { level: 'place', key: resolvePlaceSlug(geoId) };
   if (geoId.startsWith('City:')) {
@@ -99,7 +104,7 @@ export function geoShardTarget(geoId: string): GeoShardTarget | null {
  * buildCanMap's CV > 0.40 rule (publishedValue) still applies. The "all" group is not carried: a county average must never be
  * labelled "NE State Avg".
  */
-export function buildLocalRows(shard: GeoShard | DecodedRow[], geoId: string, level?: 'county' | 'place'): IndicatorRow[] {
+export function buildLocalRows(shard: GeoShard | DecodedRow[], geoId: string, level?: GeoShardTarget['level']): IndicatorRow[] {
   const published: Array<{ shardId: string; race: string; value: number; yr: number; moe: number | null; unit?: string; domain?: string }> = [];
   const newest = new Map<string, number>();
   for (const r of decodedRows(shard)) {
@@ -117,7 +122,8 @@ export function buildLocalRows(shard: GeoShard | DecodedRow[], geoId: string, le
     if (p.yr !== newest.get(p.shardId) || p.yr < currentYear) continue;
     best.set(`${p.shardId}|${p.race}`, { p });
   }
-  const rowLevel = level ?? ((Array.isArray(shard) ? geoShardTarget(geoId)?.level : shard.level) === 'place' ? 'place' : 'county');
+  const shardLevel = level ?? (Array.isArray(shard) ? geoShardTarget(geoId)?.level : shard.level);
+  const rowLevel = shardLevel === 'place' || shardLevel === 'zcta' || shardLevel === 'tract' ? shardLevel : 'county';
   const rows: IndicatorRow[] = [];
   for (const { p } of best.values()) {
     for (const id of SHARD_TO_ANALYZE.get(p.shardId)!) {

@@ -385,8 +385,8 @@ describe('R7 every card, three geographies: one geography sentence, no placehold
         if (/undefined|NaN|\[object/.test(t) || /(^|\s)\?\s|\d\?\$?\d/.test(t)) offenders.push(`${b}: placeholder text`);
         // the data-loading placeholder text and cards that print no result are exempt; every real result carries its geography sentence
         if (t && !/Configure inputs/.test(t) && (t.match(/Geography: /g) ?? []).length < 1) offenders.push(`${b}: no geography sentence`);
-        // a "local estimates" claim always comes with the vintage, source and race basis
-        if (/\(local estimates\)/.test(t) && !/Source of the .* figures: ACS \d{4}–\d{4}, U\.S\. Census Bureau/.test(t)) offenders.push(`${b}: local without source line`);
+        // a "local estimates" claim always comes with its source line: the ACS vintage, source and race basis, or (DM-6 at a place with its own row, R-2 a14) the REI method
+        if (/\(local estimates\)/.test(t) && !/Source of the .* figures: (?:ACS \d{4}–\d{4}, U\.S\. Census Bureau|Nebraska Equity Atlas Racial Equity Index)/.test(t)) offenders.push(`${b}: local without source line`);
       }
       expect(offenders).toEqual([]);
     });

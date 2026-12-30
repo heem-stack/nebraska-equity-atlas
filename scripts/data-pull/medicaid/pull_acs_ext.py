@@ -55,6 +55,13 @@ def c27001_specs(prefix, with_legacy):
     return out
 
 
+def out_name(acs1, geo, yr, sup):
+    """The generator-level file a cell is routed to; write_rows_split lays it out as <name>.json + <name>_suppressed.json (per year when over the size cap)."""
+    if acs1:
+        return 'geo_indicators_health_insurance_acs1_suppressed_2010_2025.json' if sup else f'geo_indicators_health_insurance_acs1_{"statecounty" if geo in ("state", "county") else "place"}_2010_2025.json'
+    return f'geo_indicators_health_insurance_acs5_legacy18_suppressed_{yr}.json' if sup else f'geo_indicators_health_insurance_acs5_legacy18_{geo}_{yr}.json'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', required=True, choices=['acs1', 'legacy5'])
@@ -167,10 +174,7 @@ def main():
                     if k in seen:
                         continue
                     seen.add(k)
-                    if acs1:
-                        fname = 'geo_indicators_health_insurance_acs1_suppressed_2010_2025.json' if sup else f'geo_indicators_health_insurance_acs1_{"statecounty" if geo in ("state", "county") else "place"}_2010_2025.json'
-                    else:
-                        fname = f'geo_indicators_health_insurance_acs5_legacy18_suppressed_{yr}.json' if sup else f'geo_indicators_health_insurance_acs5_legacy18_{geo}_{yr}.json'
+                    fname = out_name(acs1, geo, yr, sup)
                     by_file[fname].append(row)
                     stats['suppressed' if sup else 'valued'] += 1
         print(yr, dict(stats), flush=True)
@@ -186,7 +190,7 @@ def main():
         print('dry', {k: len(v) for k, v in by_file.items()})
         return
     for fname, rows in sorted(by_file.items()):
-        for wf, wn, wb in c.write_rows_capped(c.OUT, fname, rows):
+        for wf, wn, wb in c.write_rows_split(c.OUT, fname, rows):
             print('wrote', wf, wn, wb)
 
 

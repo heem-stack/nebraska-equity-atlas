@@ -12,7 +12,7 @@
  *  3. every geography present in the sources has a shard file, and no shard lacks a source
  *  4. full mode: per shard, rows / value sum / suppressed count recomputed from the SOURCE rows
  *     equal the index (in = out), and each shard file decodes to the same numbers
- * Exit 1 on any failure. Wired into `npm run data:shards` (see package.json) and run by the release gate.
+ * Exit 1 on any failure. Run by the release gate (npm run data:validate); npm run data:shards builds with the incremental builder.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +27,7 @@ const quick = process.argv.includes('--quick');
 const fail = []; const note = (m) => { fail.push(m); console.error('FAIL ' + m); };
 
 const indexPath = path.join(OUT, 'index.json');
-if (!fs.existsSync(indexPath)) { console.error('FAIL geo_shards/index.json missing: run node scripts/data-pull/wiring/build-geo-shards.mjs'); process.exit(1); }
+if (!fs.existsSync(indexPath)) { console.error('FAIL geo_shards/index.json missing: run npm run data:shards'); process.exit(1); }
 const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
 const registered = shardSources();
 if (registered.length === 0) { console.log('no shard-flagged registry entries: nothing to verify'); process.exit(0); }

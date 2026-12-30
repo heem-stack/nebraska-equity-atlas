@@ -1,0 +1,2987 @@
+{
+ "_doc": "R-2 p2-integrate: Census API NAME of every Nebraska place per ACS 5-year vintage (api.census.gov /data/<year>/acs/acs5?get=NAME&for=place:*&in=state:31; key-free URL). Written by scripts/data-pull/wiring/read-census-place-names.mjs.",
+ "vintages": [
+  {
+   "year": 2022,
+   "status": 200,
+   "places": 590,
+   "source": "https://api.census.gov/data/2022/acs/acs5?get=NAME&for=place:*&in=state:31"
+  },
+  {
+   "year": 2023,
+   "status": 200,
+   "places": 593,
+   "source": "https://api.census.gov/data/2023/acs/acs5?get=NAME&for=place:*&in=state:31"
+  },
+  {
+   "year": 2024,
+   "status": 200,
+   "places": 593,
+   "source": "https://api.census.gov/data/2024/acs/acs5?get=NAME&for=place:*&in=state:31"
+  }
+ ],
+ "places": {
+  "3100205": {
+   "2022": "Abie village, Nebraska",
+   "2023": "Abie village, Nebraska",
+   "2024": "Abie village, Nebraska"
+  },
+  "3100240": {
+   "2022": "Adams village, Nebraska",
+   "2023": "Adams village, Nebraska",
+   "2024": "Adams village, Nebraska"
+  },
+  "3100380": {
+   "2022": "Agnew CDP, Nebraska",
+   "2023": "Agnew CDP, Nebraska",
+   "2024": "Agnew CDP, Nebraska"
+  },
+  "3100415": {
+   "2022": "Ainsworth city, Nebraska",
+   "2023": "Ainsworth city, Nebraska",
+   "2024": "Ainsworth city, Nebraska"
+  },
+  "3100555": {
+   "2022": "Albion city, Nebraska",
+   "2023": "Albion city, Nebraska",
+   "2024": "Albion city, Nebraska"
+  },
+  "3100625": {
+   "2022": "Alda village, Nebraska",
+   "2023": "Alda village, Nebraska",
+   "2024": "Alda village, Nebraska"
+  },
+  "3100730": {
+   "2022": "Alexandria village, Nebraska",
+   "2023": "Alexandria village, Nebraska",
+   "2024": "Alexandria village, Nebraska"
+  },
+  "3100870": {
+   "2022": "Allen village, Nebraska",
+   "2023": "Allen village, Nebraska",
+   "2024": "Allen village, Nebraska"
+  },
+  "3100905": {
+   "2022": "Alliance city, Nebraska",
+   "2023": "Alliance city, Nebraska",
+   "2024": "Alliance city, Nebraska"
+  },
+  "3100975": {
+   "2022": "Alma city, Nebraska",
+   "2023": "Alma city, Nebraska",
+   "2024": "Alma city, Nebraska"
+  },
+  "3101150": {
+   "2022": "Alvo village, Nebraska",
+   "2023": "Alvo village, Nebraska",
+   "2024": "Alvo village, Nebraska"
+  },
+  "3101220": {
+   "2022": "Ames CDP, Nebraska",
+   "2023": "Ames CDP, Nebraska",
+   "2024": "Ames CDP, Nebraska"
+  },
+  "3101290": {
+   "2022": "Amherst village, Nebraska",
+   "2023": "Amherst village, Nebraska",
+   "2024": "Amherst village, Nebraska"
+  },
+  "3101465": {
+   "2022": "Anoka village, Nebraska",
+   "2023": "Anoka village, Nebraska",
+   "2024": "Anoka village, Nebraska"
+  },
+  "3101500": {
+   "2022": "Anselmo village, Nebraska",
+   "2023": "Anselmo village, Nebraska",
+   "2024": "Anselmo village, Nebraska"
+  },
+  "3101535": {
+   "2022": "Ansley village, Nebraska",
+   "2023": "Ansley village, Nebraska",
+   "2024": "Ansley village, Nebraska"
+  },
+  "3101780": {
+   "2022": "Arapahoe city, Nebraska",
+   "2023": "Arapahoe city, Nebraska",
+   "2024": "Arapahoe city, Nebraska"
+  },
+  "3101850": {
+   "2022": "Arcadia village, Nebraska",
+   "2023": "Arcadia village, Nebraska",
+   "2024": "Arcadia village, Nebraska"
+  },
+  "3101920": {
+   "2022": "Archer CDP, Nebraska",
+   "2023": "Archer CDP, Nebraska",
+   "2024": "Archer CDP, Nebraska"
+  },
+  "3101990": {
+   "2022": "Arlington village, Nebraska",
+   "2023": "Arlington village, Nebraska",
+   "2024": "Arlington village, Nebraska"
+  },
+  "3102095": {
+   "2022": "Arnold village, Nebraska",
+   "2023": "Arnold village, Nebraska",
+   "2024": "Arnold village, Nebraska"
+  },
+  "3102200": {
+   "2022": "Arthur village, Nebraska",
+   "2023": "Arthur village, Nebraska",
+   "2024": "Arthur village, Nebraska"
+  },
+  "3102305": {
+   "2022": "Ashland city, Nebraska",
+   "2023": "Ashland city, Nebraska",
+   "2024": "Ashland city, Nebraska"
+  },
+  "3102375": {
+   "2022": "Ashton village, Nebraska",
+   "2023": "Ashton village, Nebraska",
+   "2024": "Ashton village, Nebraska"
+  },
+  "3102480": {
+   "2022": "Aten CDP, Nebraska",
+   "2023": "Aten CDP, Nebraska",
+   "2024": "Aten CDP, Nebraska"
+  },
+  "3102550": {
+   "2022": "Atkinson city, Nebraska",
+   "2023": "Atkinson city, Nebraska",
+   "2024": "Atkinson city, Nebraska"
+  },
+  "3102620": {
+   "2022": "Atlanta village, Nebraska",
+   "2023": "Atlanta village, Nebraska",
+   "2024": "Atlanta village, Nebraska"
+  },
+  "3102655": {
+   "2022": "Auburn city, Nebraska",
+   "2023": "Auburn city, Nebraska",
+   "2024": "Auburn city, Nebraska"
+  },
+  "3102690": {
+   "2022": "Aurora city, Nebraska",
+   "2023": "Aurora city, Nebraska",
+   "2024": "Aurora city, Nebraska"
+  },
+  "3102795": {
+   "2022": "Avoca village, Nebraska",
+   "2023": "Avoca village, Nebraska",
+   "2024": "Avoca village, Nebraska"
+  },
+  "3102830": {
+   "2022": "Axtell village, Nebraska",
+   "2023": "Axtell village, Nebraska",
+   "2024": "Axtell village, Nebraska"
+  },
+  "3102865": {
+   "2022": "Ayr village, Nebraska",
+   "2023": "Ayr village, Nebraska",
+   "2024": "Ayr village, Nebraska"
+  },
+  "3103005": {
+   "2022": "Bancroft village, Nebraska",
+   "2023": "Bancroft village, Nebraska",
+   "2024": "Bancroft village, Nebraska"
+  },
+  "3103040": {
+   "2022": "Barada village, Nebraska",
+   "2023": "Barada village, Nebraska",
+   "2024": "Barada village, Nebraska"
+  },
+  "3103075": {
+   "2022": "Barneston village, Nebraska",
+   "2023": "Barneston village, Nebraska",
+   "2024": "Barneston village, Nebraska"
+  },
+  "3103145": {
+   "2022": "Bartlett village, Nebraska",
+   "2023": "Bartlett village, Nebraska",
+   "2024": "Bartlett village, Nebraska"
+  },
+  "3103180": {
+   "2022": "Bartley village, Nebraska",
+   "2023": "Bartley village, Nebraska",
+   "2024": "Bartley village, Nebraska"
+  },
+  "3103215": {
+   "2022": "Bassett city, Nebraska",
+   "2023": "Bassett city, Nebraska",
+   "2024": "Bassett city, Nebraska"
+  },
+  "3103250": {
+   "2022": "Battle Creek city, Nebraska",
+   "2023": "Battle Creek city, Nebraska",
+   "2024": "Battle Creek city, Nebraska"
+  },
+  "3103285": {
+   "2022": "Bayard city, Nebraska",
+   "2023": "Bayard city, Nebraska",
+   "2024": "Bayard city, Nebraska"
+  },
+  "3103355": {
+   "2022": "Bazile Mills village, Nebraska",
+   "2023": "Bazile Mills village, Nebraska",
+   "2024": "Bazile Mills village, Nebraska"
+  },
+  "3103377": {
+   "2022": "Beacon View CDP, Nebraska",
+   "2023": "Beacon View CDP, Nebraska",
+   "2024": "Beacon View CDP, Nebraska"
+  },
+  "3103390": {
+   "2022": "Beatrice city, Nebraska",
+   "2023": "Beatrice city, Nebraska",
+   "2024": "Beatrice city, Nebraska"
+  },
+  "3103495": {
+   "2022": "Beaver City city, Nebraska",
+   "2023": "Beaver City city, Nebraska",
+   "2024": "Beaver City city, Nebraska"
+  },
+  "3103530": {
+   "2022": "Beaver Crossing village, Nebraska",
+   "2023": "Beaver Crossing village, Nebraska",
+   "2024": "Beaver Crossing village, Nebraska"
+  },
+  "3103546": {
+   "2023": "Beaver Lake CDP, Nebraska",
+   "2024": "Beaver Lake CDP, Nebraska"
+  },
+  "3103600": {
+   "2022": "Bee village, Nebraska",
+   "2023": "Bee village, Nebraska",
+   "2024": "Bee village, Nebraska"
+  },
+  "3103635": {
+   "2022": "Beemer village, Nebraska",
+   "2023": "Beemer village, Nebraska",
+   "2024": "Beemer village, Nebraska"
+  },
+  "3103775": {
+   "2022": "Belden village, Nebraska",
+   "2023": "Belden village, Nebraska",
+   "2024": "Belden village, Nebraska"
+  },
+  "3103810": {
+   "2022": "Belgrade village, Nebraska",
+   "2023": "Belgrade village, Nebraska",
+   "2024": "Belgrade village, Nebraska"
+  },
+  "3103950": {
+   "2022": "Bellevue city, Nebraska",
+   "2023": "Bellevue city, Nebraska",
+   "2024": "Bellevue city, Nebraska"
+  },
+  "3104020": {
+   "2022": "Bellwood village, Nebraska",
+   "2023": "Bellwood village, Nebraska",
+   "2024": "Bellwood village, Nebraska"
+  },
+  "3104055": {
+   "2022": "Belmar CDP, Nebraska",
+   "2023": "Belmar CDP, Nebraska",
+   "2024": "Belmar CDP, Nebraska"
+  },
+  "3104160": {
+   "2022": "Belvidere village, Nebraska",
+   "2023": "Belvidere village, Nebraska",
+   "2024": "Belvidere village, Nebraska"
+  },
+  "3104195": {
+   "2022": "Benedict village, Nebraska",
+   "2023": "Benedict village, Nebraska",
+   "2024": "Benedict village, Nebraska"
+  },
+  "3104230": {
+   "2022": "Benkelman city, Nebraska",
+   "2023": "Benkelman city, Nebraska",
+   "2024": "Benkelman city, Nebraska"
+  },
+  "3104300": {
+   "2022": "Bennet village, Nebraska",
+   "2023": "Bennet village, Nebraska",
+   "2024": "Bennet village, Nebraska"
+  },
+  "3104405": {
+   "2022": "Bennington city, Nebraska",
+   "2023": "Bennington city, Nebraska",
+   "2024": "Bennington city, Nebraska"
+  },
+  "3104545": {
+   "2022": "Berea CDP, Nebraska",
+   "2023": "Berea CDP, Nebraska",
+   "2024": "Berea CDP, Nebraska"
+  },
+  "3104615": {
+   "2022": "Bertrand village, Nebraska",
+   "2023": "Bertrand village, Nebraska",
+   "2024": "Bertrand village, Nebraska"
+  },
+  "3104650": {
+   "2022": "Berwyn village, Nebraska",
+   "2023": "Berwyn village, Nebraska",
+   "2024": "Berwyn village, Nebraska"
+  },
+  "3104895": {
+   "2022": "Big Springs village, Nebraska",
+   "2023": "Big Springs village, Nebraska",
+   "2024": "Big Springs village, Nebraska"
+  },
+  "3105140": {
+   "2022": "Bladen village, Nebraska",
+   "2023": "Bladen village, Nebraska",
+   "2024": "Bladen village, Nebraska"
+  },
+  "3105350": {
+   "2022": "Blair city, Nebraska",
+   "2023": "Blair city, Nebraska",
+   "2024": "Blair city, Nebraska"
+  },
+  "3105455": {
+   "2022": "Bloomfield city, Nebraska",
+   "2023": "Bloomfield city, Nebraska",
+   "2024": "Bloomfield city, Nebraska"
+  },
+  "3105490": {
+   "2022": "Bloomington village, Nebraska",
+   "2023": "Bloomington village, Nebraska",
+   "2024": "Bloomington village, Nebraska"
+  },
+  "3105560": {
+   "2022": "Blue Hill city, Nebraska",
+   "2023": "Blue Hill city, Nebraska",
+   "2024": "Blue Hill city, Nebraska"
+  },
+  "3105630": {
+   "2022": "Blue Springs city, Nebraska",
+   "2023": "Blue Springs city, Nebraska",
+   "2024": "Blue Springs city, Nebraska"
+  },
+  "3105980": {
+   "2022": "Bow Valley CDP, Nebraska",
+   "2023": "Bow Valley CDP, Nebraska",
+   "2024": "Bow Valley CDP, Nebraska"
+  },
+  "3106015": {
+   "2022": "Boys Town village, Nebraska",
+   "2023": "Boys Town village, Nebraska",
+   "2024": "Boys Town village, Nebraska"
+  },
+  "3106050": {
+   "2022": "Bradshaw village, Nebraska",
+   "2023": "Bradshaw village, Nebraska",
+   "2024": "Bradshaw village, Nebraska"
+  },
+  "3106085": {
+   "2022": "Brady village, Nebraska",
+   "2023": "Brady village, Nebraska",
+   "2024": "Brady village, Nebraska"
+  },
+  "3106120": {
+   "2022": "Brainard village, Nebraska",
+   "2023": "Brainard village, Nebraska",
+   "2024": "Brainard village, Nebraska"
+  },
+  "3106260": {
+   "2022": "Brewster village, Nebraska",
+   "2023": "Brewster village, Nebraska",
+   "2024": "Brewster village, Nebraska"
+  },
+  "3106295": {
+   "2022": "Bridgeport city, Nebraska",
+   "2023": "Bridgeport city, Nebraska",
+   "2024": "Bridgeport city, Nebraska"
+  },
+  "3106400": {
+   "2022": "Bristow village, Nebraska",
+   "2023": "Bristow village, Nebraska",
+   "2024": "Bristow village, Nebraska"
+  },
+  "3106470": {
+   "2022": "Broadwater village, Nebraska",
+   "2023": "Broadwater village, Nebraska",
+   "2024": "Broadwater village, Nebraska"
+  },
+  "3106505": {
+   "2022": "Brock village, Nebraska",
+   "2023": "Brock village, Nebraska",
+   "2024": "Brock village, Nebraska"
+  },
+  "3106610": {
+   "2022": "Broken Bow city, Nebraska",
+   "2023": "Broken Bow city, Nebraska",
+   "2024": "Broken Bow city, Nebraska"
+  },
+  "3106680": {
+   "2022": "Brownlee CDP, Nebraska",
+   "2023": "Brownlee CDP, Nebraska",
+   "2024": "Brownlee CDP, Nebraska"
+  },
+  "3106750": {
+   "2022": "Brownville village, Nebraska",
+   "2023": "Brownville village, Nebraska",
+   "2024": "Brownville village, Nebraska"
+  },
+  "3106785": {
+   "2022": "Brule village, Nebraska",
+   "2023": "Brule village, Nebraska",
+   "2024": "Brule village, Nebraska"
+  },
+  "3106820": {
+   "2022": "Bruning village, Nebraska",
+   "2023": "Bruning village, Nebraska",
+   "2024": "Bruning village, Nebraska"
+  },
+  "3106855": {
+   "2022": "Bruno village, Nebraska",
+   "2023": "Bruno village, Nebraska",
+   "2024": "Bruno village, Nebraska"
+  },
+  "3106890": {
+   "2022": "Brunswick village, Nebraska",
+   "2023": "Brunswick village, Nebraska",
+   "2024": "Brunswick village, Nebraska"
+  },
+  "3106945": {
+   "2023": "Buccaneer Bay CDP, Nebraska",
+   "2024": "Buccaneer Bay CDP, Nebraska"
+  },
+  "3107065": {
+   "2022": "Burchard village, Nebraska",
+   "2023": "Burchard village, Nebraska",
+   "2024": "Burchard village, Nebraska"
+  },
+  "3107205": {
+   "2022": "Burr village, Nebraska",
+   "2023": "Burr village, Nebraska",
+   "2024": "Burr village, Nebraska"
+  },
+  "3107310": {
+   "2022": "Burton village, Nebraska",
+   "2023": "Burton village, Nebraska",
+   "2024": "Burton village, Nebraska"
+  },
+  "3107345": {
+   "2022": "Burwell city, Nebraska",
+   "2023": "Burwell city, Nebraska",
+   "2024": "Burwell city, Nebraska"
+  },
+  "3107415": {
+   "2022": "Bushnell village, Nebraska",
+   "2023": "Bushnell village, Nebraska",
+   "2024": "Bushnell village, Nebraska"
+  },
+  "3107485": {
+   "2022": "Butte village, Nebraska",
+   "2023": "Butte village, Nebraska",
+   "2024": "Butte village, Nebraska"
+  },
+  "3107555": {
+   "2022": "Byron village, Nebraska",
+   "2023": "Byron village, Nebraska",
+   "2024": "Byron village, Nebraska"
+  },
+  "3107625": {
+   "2022": "Cairo village, Nebraska",
+   "2023": "Cairo village, Nebraska",
+   "2024": "Cairo village, Nebraska"
+  },
+  "3107660": {
+   "2022": "Callaway village, Nebraska",
+   "2023": "Callaway village, Nebraska",
+   "2024": "Callaway village, Nebraska"
+  },
+  "3107730": {
+   "2022": "Cambridge city, Nebraska",
+   "2023": "Cambridge city, Nebraska",
+   "2024": "Cambridge city, Nebraska"
+  },
+  "3107870": {
+   "2022": "Campbell village, Nebraska",
+   "2023": "Campbell village, Nebraska",
+   "2024": "Campbell village, Nebraska"
+  },
+  "3107975": {
+   "2022": "Carleton village, Nebraska",
+   "2023": "Carleton village, Nebraska",
+   "2024": "Carleton village, Nebraska"
+  },
+  "3108010": {
+   "2022": "Carroll village, Nebraska",
+   "2023": "Carroll village, Nebraska",
+   "2024": "Carroll village, Nebraska"
+  },
+  "3108150": {
+   "2022": "Cedar Bluffs village, Nebraska",
+   "2023": "Cedar Bluffs village, Nebraska",
+   "2024": "Cedar Bluffs village, Nebraska"
+  },
+  "3108185": {
+   "2022": "Cedar Creek village, Nebraska",
+   "2023": "Cedar Creek village, Nebraska",
+   "2024": "Cedar Creek village, Nebraska"
+  },
+  "3108220": {
+   "2022": "Cedar Rapids village, Nebraska",
+   "2023": "Cedar Rapids village, Nebraska",
+   "2024": "Cedar Rapids village, Nebraska"
+  },
+  "3108360": {
+   "2022": "Center village, Nebraska",
+   "2023": "Center village, Nebraska",
+   "2024": "Center village, Nebraska"
+  },
+  "3108535": {
+   "2022": "Central City city, Nebraska",
+   "2023": "Central City city, Nebraska",
+   "2024": "Central City city, Nebraska"
+  },
+  "3108570": {
+   "2022": "Ceresco village, Nebraska",
+   "2023": "Ceresco village, Nebraska",
+   "2024": "Ceresco village, Nebraska"
+  },
+  "3108605": {
+   "2022": "Chadron city, Nebraska",
+   "2023": "Chadron city, Nebraska",
+   "2024": "Chadron city, Nebraska"
+  },
+  "3108640": {
+   "2022": "Chalco CDP, Nebraska",
+   "2023": "Chalco CDP, Nebraska",
+   "2024": "Chalco CDP, Nebraska"
+  },
+  "3108675": {
+   "2022": "Chambers village, Nebraska",
+   "2023": "Chambers village, Nebraska",
+   "2024": "Chambers village, Nebraska"
+  },
+  "3108745": {
+   "2022": "Champion CDP, Nebraska",
+   "2023": "Champion CDP, Nebraska",
+   "2024": "Champion CDP, Nebraska"
+  },
+  "3108780": {
+   "2022": "Chapman village, Nebraska",
+   "2023": "Chapman village, Nebraska",
+   "2024": "Chapman village, Nebraska"
+  },
+  "3108885": {
+   "2022": "Chappell city, Nebraska",
+   "2023": "Chappell city, Nebraska",
+   "2024": "Chappell city, Nebraska"
+  },
+  "3108990": {
+   "2022": "Cheney CDP, Nebraska",
+   "2023": "Cheney CDP, Nebraska",
+   "2024": "Cheney CDP, Nebraska"
+  },
+  "3109095": {
+   "2022": "Chester village, Nebraska",
+   "2023": "Chester village, Nebraska",
+   "2024": "Chester village, Nebraska"
+  },
+  "3109165": {
+   "2022": "Clarks village, Nebraska",
+   "2023": "Clarks village, Nebraska",
+   "2024": "Clarks village, Nebraska"
+  },
+  "3109200": {
+   "2022": "Clarkson city, Nebraska",
+   "2023": "Clarkson city, Nebraska",
+   "2024": "Clarkson city, Nebraska"
+  },
+  "3109270": {
+   "2022": "Clatonia village, Nebraska",
+   "2023": "Clatonia village, Nebraska",
+   "2024": "Clatonia village, Nebraska"
+  },
+  "3109375": {
+   "2022": "Clay Center city, Nebraska",
+   "2023": "Clay Center city, Nebraska",
+   "2024": "Clay Center city, Nebraska"
+  },
+  "3109445": {
+   "2022": "Clearwater village, Nebraska",
+   "2023": "Clearwater village, Nebraska",
+   "2024": "Clearwater village, Nebraska"
+  },
+  "3109655": {
+   "2022": "Clinton village, Nebraska",
+   "2023": "Clinton village, Nebraska",
+   "2024": "Clinton village, Nebraska"
+  },
+  "3109760": {
+   "2022": "Cody village, Nebraska",
+   "2023": "Cody village, Nebraska",
+   "2024": "Cody village, Nebraska"
+  },
+  "3109865": {
+   "2022": "Coleridge village, Nebraska",
+   "2023": "Coleridge village, Nebraska",
+   "2024": "Coleridge village, Nebraska"
+  },
+  "3110005": {
+   "2022": "Colon village, Nebraska",
+   "2023": "Colon village, Nebraska",
+   "2024": "Colon village, Nebraska"
+  },
+  "3110110": {
+   "2022": "Columbus city, Nebraska",
+   "2023": "Columbus city, Nebraska",
+   "2024": "Columbus city, Nebraska"
+  },
+  "3110180": {
+   "2022": "Comstock village, Nebraska",
+   "2023": "Comstock village, Nebraska",
+   "2024": "Comstock village, Nebraska"
+  },
+  "3110250": {
+   "2022": "Concord village, Nebraska",
+   "2023": "Concord village, Nebraska",
+   "2024": "Concord village, Nebraska"
+  },
+  "3110390": {
+   "2022": "Cook village, Nebraska",
+   "2023": "Cook village, Nebraska",
+   "2024": "Cook village, Nebraska"
+  },
+  "3110495": {
+   "2022": "Cordova village, Nebraska",
+   "2023": "Cordova village, Nebraska",
+   "2024": "Cordova village, Nebraska"
+  },
+  "3110600": {
+   "2022": "Cornlea village, Nebraska",
+   "2023": "Cornlea village, Nebraska",
+   "2024": "Cornlea village, Nebraska"
+  },
+  "3110635": {
+   "2022": "Cortland village, Nebraska",
+   "2023": "Cortland village, Nebraska",
+   "2024": "Cortland village, Nebraska"
+  },
+  "3110740": {
+   "2022": "Cotesfield village, Nebraska",
+   "2023": "Cotesfield village, Nebraska",
+   "2024": "Cotesfield village, Nebraska"
+  },
+  "3110985": {
+   "2022": "Cowles village, Nebraska",
+   "2023": "Cowles village, Nebraska",
+   "2024": "Cowles village, Nebraska"
+  },
+  "3111020": {
+   "2022": "Cozad city, Nebraska",
+   "2023": "Cozad city, Nebraska",
+   "2024": "Cozad city, Nebraska"
+  },
+  "3111055": {
+   "2022": "Crab Orchard village, Nebraska",
+   "2023": "Crab Orchard village, Nebraska",
+   "2024": "Crab Orchard village, Nebraska"
+  },
+  "3111090": {
+   "2022": "Craig village, Nebraska",
+   "2023": "Craig village, Nebraska",
+   "2024": "Craig village, Nebraska"
+  },
+  "3111195": {
+   "2022": "Crawford city, Nebraska",
+   "2023": "Crawford city, Nebraska",
+   "2024": "Crawford city, Nebraska"
+  },
+  "3111230": {
+   "2022": "Creighton city, Nebraska",
+   "2023": "Creighton city, Nebraska",
+   "2024": "Creighton city, Nebraska"
+  },
+  "3111300": {
+   "2022": "Creston village, Nebraska",
+   "2023": "Creston village, Nebraska",
+   "2024": "Creston village, Nebraska"
+  },
+  "3111370": {
+   "2022": "Crete city, Nebraska",
+   "2023": "Crete city, Nebraska",
+   "2024": "Crete city, Nebraska"
+  },
+  "3111440": {
+   "2022": "Crofton city, Nebraska",
+   "2023": "Crofton city, Nebraska",
+   "2024": "Crofton city, Nebraska"
+  },
+  "3111475": {
+   "2022": "Crookston village, Nebraska",
+   "2023": "Crookston village, Nebraska",
+   "2024": "Crookston village, Nebraska"
+  },
+  "3111615": {
+   "2022": "Culbertson village, Nebraska",
+   "2023": "Culbertson village, Nebraska",
+   "2024": "Culbertson village, Nebraska"
+  },
+  "3111825": {
+   "2022": "Curtis city, Nebraska",
+   "2023": "Curtis city, Nebraska",
+   "2024": "Curtis city, Nebraska"
+  },
+  "3111860": {
+   "2022": "Cushing village, Nebraska",
+   "2023": "Cushing village, Nebraska",
+   "2024": "Cushing village, Nebraska"
+  },
+  "3112000": {
+   "2022": "Dakota City city, Nebraska",
+   "2023": "Dakota City city, Nebraska",
+   "2024": "Dakota City city, Nebraska"
+  },
+  "3112070": {
+   "2022": "Dalton village, Nebraska",
+   "2023": "Dalton village, Nebraska",
+   "2024": "Dalton village, Nebraska"
+  },
+  "3112105": {
+   "2022": "Danbury village, Nebraska",
+   "2023": "Danbury village, Nebraska",
+   "2024": "Danbury village, Nebraska"
+  },
+  "3112140": {
+   "2022": "Dannebrog village, Nebraska",
+   "2023": "Dannebrog village, Nebraska",
+   "2024": "Dannebrog village, Nebraska"
+  },
+  "3112245": {
+   "2022": "Davenport village, Nebraska",
+   "2023": "Davenport village, Nebraska",
+   "2024": "Davenport village, Nebraska"
+  },
+  "3112280": {
+   "2022": "Davey village, Nebraska",
+   "2023": "Davey village, Nebraska",
+   "2024": "Davey village, Nebraska"
+  },
+  "3112315": {
+   "2022": "David City city, Nebraska",
+   "2023": "David City city, Nebraska",
+   "2024": "David City city, Nebraska"
+  },
+  "3112420": {
+   "2022": "Dawson village, Nebraska",
+   "2023": "Dawson village, Nebraska",
+   "2024": "Dawson village, Nebraska"
+  },
+  "3112455": {
+   "2022": "Daykin village, Nebraska",
+   "2023": "Daykin village, Nebraska",
+   "2024": "Daykin village, Nebraska"
+  },
+  "3112525": {
+   "2022": "Decatur village, Nebraska",
+   "2023": "Decatur village, Nebraska",
+   "2024": "Decatur village, Nebraska"
+  },
+  "3112770": {
+   "2022": "Denton village, Nebraska",
+   "2023": "Denton village, Nebraska",
+   "2024": "Denton village, Nebraska"
+  },
+  "3112840": {
+   "2022": "Deshler city, Nebraska",
+   "2023": "Deshler city, Nebraska",
+   "2024": "Deshler city, Nebraska"
+  },
+  "3112945": {
+   "2022": "Deweese village, Nebraska",
+   "2023": "Deweese village, Nebraska",
+   "2024": "Deweese village, Nebraska"
+  },
+  "3113015": {
+   "2022": "De Witt village, Nebraska",
+   "2023": "De Witt village, Nebraska",
+   "2024": "De Witt village, Nebraska"
+  },
+  "3113085": {
+   "2022": "Diller village, Nebraska",
+   "2023": "Diller village, Nebraska",
+   "2024": "Diller village, Nebraska"
+  },
+  "3113190": {
+   "2022": "Dix village, Nebraska",
+   "2023": "Dix village, Nebraska",
+   "2024": "Dix village, Nebraska"
+  },
+  "3113225": {
+   "2022": "Dixon village, Nebraska",
+   "2023": "Dixon village, Nebraska",
+   "2024": "Dixon village, Nebraska"
+  },
+  "3113295": {
+   "2022": "Dodge village, Nebraska",
+   "2023": "Dodge village, Nebraska",
+   "2024": "Dodge village, Nebraska"
+  },
+  "3113365": {
+   "2022": "Doniphan village, Nebraska",
+   "2023": "Doniphan village, Nebraska",
+   "2024": "Doniphan village, Nebraska"
+  },
+  "3113435": {
+   "2022": "Dorchester village, Nebraska",
+   "2023": "Dorchester village, Nebraska",
+   "2024": "Dorchester village, Nebraska"
+  },
+  "3113505": {
+   "2022": "Douglas village, Nebraska",
+   "2023": "Douglas village, Nebraska",
+   "2024": "Douglas village, Nebraska"
+  },
+  "3113750": {
+   "2022": "Du Bois village, Nebraska",
+   "2023": "Du Bois village, Nebraska",
+   "2024": "Du Bois village, Nebraska"
+  },
+  "3113855": {
+   "2022": "Dunbar village, Nebraska",
+   "2023": "Dunbar village, Nebraska",
+   "2024": "Dunbar village, Nebraska"
+  },
+  "3113890": {
+   "2022": "Duncan village, Nebraska",
+   "2023": "Duncan village, Nebraska",
+   "2024": "Duncan village, Nebraska"
+  },
+  "3113960": {
+   "2022": "Dunning village, Nebraska",
+   "2023": "Dunning village, Nebraska",
+   "2024": "Dunning village, Nebraska"
+  },
+  "3114065": {
+   "2022": "Dwight village, Nebraska",
+   "2023": "Dwight village, Nebraska",
+   "2024": "Dwight village, Nebraska"
+  },
+  "3114100": {
+   "2022": "Eagle village, Nebraska",
+   "2023": "Eagle village, Nebraska",
+   "2024": "Eagle village, Nebraska"
+  },
+  "3114380": {
+   "2022": "Eddyville village, Nebraska",
+   "2023": "Eddyville village, Nebraska",
+   "2024": "Eddyville village, Nebraska"
+  },
+  "3114450": {
+   "2022": "Edgar city, Nebraska",
+   "2023": "Edgar city, Nebraska",
+   "2024": "Edgar city, Nebraska"
+  },
+  "3114520": {
+   "2022": "Edison village, Nebraska",
+   "2023": "Edison village, Nebraska",
+   "2024": "Edison village, Nebraska"
+  },
+  "3114555": {
+   "2022": "Elba village, Nebraska",
+   "2023": "Elba village, Nebraska",
+   "2024": "Elba village, Nebraska"
+  },
+  "3114730": {
+   "2022": "Elgin city, Nebraska",
+   "2023": "Elgin city, Nebraska",
+   "2024": "Elgin city, Nebraska"
+  },
+  "3114975": {
+   "2022": "Elk Creek village, Nebraska",
+   "2023": "Elk Creek village, Nebraska",
+   "2024": "Elk Creek village, Nebraska"
+  },
+  "3115360": {
+   "2022": "Elm Creek village, Nebraska",
+   "2023": "Elm Creek village, Nebraska",
+   "2024": "Elm Creek village, Nebraska"
+  },
+  "3115430": {
+   "2022": "Elmwood village, Nebraska",
+   "2023": "Elmwood village, Nebraska",
+   "2024": "Elmwood village, Nebraska"
+  },
+  "3115500": {
+   "2022": "Elsie village, Nebraska",
+   "2023": "Elsie village, Nebraska",
+   "2024": "Elsie village, Nebraska"
+  },
+  "3115570": {
+   "2022": "Elwood village, Nebraska",
+   "2023": "Elwood village, Nebraska",
+   "2024": "Elwood village, Nebraska"
+  },
+  "3115605": {
+   "2022": "Elyria village, Nebraska",
+   "2023": "Elyria village, Nebraska",
+   "2024": "Elyria village, Nebraska"
+  },
+  "3115675": {
+   "2022": "Emerald CDP, Nebraska",
+   "2023": "Emerald CDP, Nebraska",
+   "2024": "Emerald CDP, Nebraska"
+  },
+  "3115710": {
+   "2022": "Emerson village, Nebraska",
+   "2023": "Emerson village, Nebraska",
+   "2024": "Emerson village, Nebraska"
+  },
+  "3115815": {
+   "2022": "Emmet village, Nebraska",
+   "2023": "Emmet village, Nebraska",
+   "2024": "Emmet village, Nebraska"
+  },
+  "3115885": {
+   "2022": "Enders CDP, Nebraska",
+   "2023": "Enders CDP, Nebraska",
+   "2024": "Enders CDP, Nebraska"
+  },
+  "3115920": {
+   "2022": "Endicott village, Nebraska",
+   "2023": "Endicott village, Nebraska",
+   "2024": "Endicott village, Nebraska"
+  },
+  "3116025": {
+   "2022": "Ericson village, Nebraska",
+   "2023": "Ericson village, Nebraska",
+   "2024": "Ericson village, Nebraska"
+  },
+  "3116165": {
+   "2022": "Eustis village, Nebraska",
+   "2023": "Eustis village, Nebraska",
+   "2024": "Eustis village, Nebraska"
+  },
+  "3116270": {
+   "2022": "Ewing village, Nebraska",
+   "2023": "Ewing village, Nebraska",
+   "2024": "Ewing village, Nebraska"
+  },
+  "3116340": {
+   "2022": "Exeter village, Nebraska",
+   "2023": "Exeter village, Nebraska",
+   "2024": "Exeter village, Nebraska"
+  },
+  "3116410": {
+   "2022": "Fairbury city, Nebraska",
+   "2023": "Fairbury city, Nebraska",
+   "2024": "Fairbury city, Nebraska"
+  },
+  "3116445": {
+   "2022": "Fairfield city, Nebraska",
+   "2023": "Fairfield city, Nebraska",
+   "2024": "Fairfield city, Nebraska"
+  },
+  "3116550": {
+   "2022": "Fairmont village, Nebraska",
+   "2023": "Fairmont village, Nebraska",
+   "2024": "Fairmont village, Nebraska"
+  },
+  "3116655": {
+   "2022": "Falls City city, Nebraska",
+   "2023": "Falls City city, Nebraska",
+   "2024": "Falls City city, Nebraska"
+  },
+  "3116725": {
+   "2022": "Farnam village, Nebraska",
+   "2023": "Farnam village, Nebraska",
+   "2024": "Farnam village, Nebraska"
+  },
+  "3116760": {
+   "2022": "Farwell village, Nebraska",
+   "2023": "Farwell village, Nebraska",
+   "2024": "Farwell village, Nebraska"
+  },
+  "3116830": {
+   "2022": "Filley village, Nebraska",
+   "2023": "Filley village, Nebraska",
+   "2024": "Filley village, Nebraska"
+  },
+  "3116935": {
+   "2022": "Firth village, Nebraska",
+   "2023": "Firth village, Nebraska",
+   "2024": "Firth village, Nebraska"
+  },
+  "3117040": {
+   "2022": "Fontanelle CDP, Nebraska",
+   "2023": "Fontanelle CDP, Nebraska",
+   "2024": "Fontanelle CDP, Nebraska"
+  },
+  "3117110": {
+   "2022": "Fordyce village, Nebraska",
+   "2023": "Fordyce village, Nebraska",
+   "2024": "Fordyce village, Nebraska"
+  },
+  "3117145": {
+   "2022": "Fort Calhoun city, Nebraska",
+   "2023": "Fort Calhoun city, Nebraska",
+   "2024": "Fort Calhoun city, Nebraska"
+  },
+  "3117320": {
+   "2022": "Foster village, Nebraska",
+   "2023": "Foster village, Nebraska",
+   "2024": "Foster village, Nebraska"
+  },
+  "3117530": {
+   "2022": "Franklin city, Nebraska",
+   "2023": "Franklin city, Nebraska",
+   "2024": "Franklin city, Nebraska"
+  },
+  "3117670": {
+   "2022": "Fremont city, Nebraska",
+   "2023": "Fremont city, Nebraska",
+   "2024": "Fremont city, Nebraska"
+  },
+  "3117775": {
+   "2022": "Friend city, Nebraska",
+   "2023": "Friend city, Nebraska",
+   "2024": "Friend city, Nebraska"
+  },
+  "3117810": {
+   "2022": "Fullerton city, Nebraska",
+   "2023": "Fullerton city, Nebraska",
+   "2024": "Fullerton city, Nebraska"
+  },
+  "3117880": {
+   "2022": "Funk village, Nebraska",
+   "2023": "Funk village, Nebraska",
+   "2024": "Funk village, Nebraska"
+  },
+  "3117950": {
+   "2022": "Gandy village, Nebraska",
+   "2023": "Gandy village, Nebraska",
+   "2024": "Gandy village, Nebraska"
+  },
+  "3118230": {
+   "2022": "Garland village, Nebraska",
+   "2023": "Garland village, Nebraska",
+   "2024": "Garland village, Nebraska"
+  },
+  "3118300": {
+   "2022": "Garrison village, Nebraska",
+   "2023": "Garrison village, Nebraska",
+   "2024": "Garrison village, Nebraska"
+  },
+  "3118405": {
+   "2022": "Geneva city, Nebraska",
+   "2023": "Geneva city, Nebraska",
+   "2024": "Geneva city, Nebraska"
+  },
+  "3118475": {
+   "2022": "Genoa city, Nebraska",
+   "2023": "Genoa city, Nebraska",
+   "2024": "Genoa city, Nebraska"
+  },
+  "3118580": {
+   "2022": "Gering city, Nebraska",
+   "2023": "Gering city, Nebraska",
+   "2024": "Gering city, Nebraska"
+  },
+  "3118615": {
+   "2022": "Gibbon city, Nebraska",
+   "2023": "Gibbon city, Nebraska",
+   "2024": "Gibbon city, Nebraska"
+  },
+  "3118720": {
+   "2022": "Gilead village, Nebraska",
+   "2023": "Gilead village, Nebraska",
+   "2024": "Gilead village, Nebraska"
+  },
+  "3118825": {
+   "2022": "Giltner village, Nebraska",
+   "2023": "Giltner village, Nebraska",
+   "2024": "Giltner village, Nebraska"
+  },
+  "3119070": {
+   "2022": "Glenvil village, Nebraska",
+   "2023": "Glenvil village, Nebraska",
+   "2024": "Glenvil village, Nebraska"
+  },
+  "3119160": {
+   "2022": "Glenwood CDP, Nebraska",
+   "2023": "Glenwood CDP, Nebraska",
+   "2024": "Glenwood CDP, Nebraska"
+  },
+  "3119245": {
+   "2022": "Goehner village, Nebraska",
+   "2023": "Goehner village, Nebraska",
+   "2024": "Goehner village, Nebraska"
+  },
+  "3119350": {
+   "2022": "Gordon city, Nebraska",
+   "2023": "Gordon city, Nebraska",
+   "2024": "Gordon city, Nebraska"
+  },
+  "3119385": {
+   "2022": "Gothenburg city, Nebraska",
+   "2023": "Gothenburg city, Nebraska",
+   "2024": "Gothenburg city, Nebraska"
+  },
+  "3119455": {
+   "2022": "Grafton village, Nebraska",
+   "2023": "Grafton village, Nebraska",
+   "2024": "Grafton village, Nebraska"
+  },
+  "3119595": {
+   "2022": "Grand Island city, Nebraska",
+   "2023": "Grand Island city, Nebraska",
+   "2024": "Grand Island city, Nebraska"
+  },
+  "3119910": {
+   "2022": "Grant city, Nebraska",
+   "2023": "Grant city, Nebraska",
+   "2024": "Grant city, Nebraska"
+  },
+  "3120050": {
+   "2022": "Greeley Center village, Nebraska",
+   "2023": "Greeley Center village, Nebraska",
+   "2024": "Greeley Center village, Nebraska"
+  },
+  "3120190": {
+   "2022": "Greenwood village, Nebraska",
+   "2023": "Greenwood village, Nebraska",
+   "2024": "Greenwood village, Nebraska"
+  },
+  "3120225": {
+   "2022": "Gresham village, Nebraska",
+   "2023": "Gresham village, Nebraska",
+   "2024": "Gresham village, Nebraska"
+  },
+  "3120260": {
+   "2022": "Gretna city, Nebraska",
+   "2023": "Gretna city, Nebraska",
+   "2024": "Gretna city, Nebraska"
+  },
+  "3120295": {
+   "2022": "Gross village, Nebraska",
+   "2023": "Gross village, Nebraska",
+   "2024": "Gross village, Nebraska"
+  },
+  "3120365": {
+   "2022": "Guide Rock village, Nebraska",
+   "2023": "Guide Rock village, Nebraska",
+   "2024": "Guide Rock village, Nebraska"
+  },
+  "3120435": {
+   "2022": "Gurley village, Nebraska",
+   "2023": "Gurley village, Nebraska",
+   "2024": "Gurley village, Nebraska"
+  },
+  "3120470": {
+   "2022": "Hadar village, Nebraska",
+   "2023": "Hadar village, Nebraska",
+   "2024": "Hadar village, Nebraska"
+  },
+  "3120540": {
+   "2022": "Haigler village, Nebraska",
+   "2023": "Haigler village, Nebraska",
+   "2024": "Haigler village, Nebraska"
+  },
+  "3120610": {
+   "2022": "Hallam village, Nebraska",
+   "2023": "Hallam village, Nebraska",
+   "2024": "Hallam village, Nebraska"
+  },
+  "3120680": {
+   "2022": "Halsey village, Nebraska",
+   "2023": "Halsey village, Nebraska",
+   "2024": "Halsey village, Nebraska"
+  },
+  "3120750": {
+   "2022": "Hamlet village, Nebraska",
+   "2023": "Hamlet village, Nebraska",
+   "2024": "Hamlet village, Nebraska"
+  },
+  "3120785": {
+   "2022": "Hampton village, Nebraska",
+   "2023": "Hampton village, Nebraska",
+   "2024": "Hampton village, Nebraska"
+  },
+  "3120960": {
+   "2022": "Harbine village, Nebraska",
+   "2023": "Harbine village, Nebraska",
+   "2024": "Harbine village, Nebraska"
+  },
+  "3120995": {
+   "2022": "Hardy village, Nebraska",
+   "2023": "Hardy village, Nebraska",
+   "2024": "Hardy village, Nebraska"
+  },
+  "3121030": {
+   "2022": "Harrisburg CDP, Nebraska",
+   "2023": "Harrisburg CDP, Nebraska",
+   "2024": "Harrisburg CDP, Nebraska"
+  },
+  "3121240": {
+   "2022": "Harrison village, Nebraska",
+   "2023": "Harrison village, Nebraska",
+   "2024": "Harrison village, Nebraska"
+  },
+  "3121275": {
+   "2022": "Hartington city, Nebraska",
+   "2023": "Hartington city, Nebraska",
+   "2024": "Hartington city, Nebraska"
+  },
+  "3121345": {
+   "2022": "Harvard city, Nebraska",
+   "2023": "Harvard city, Nebraska",
+   "2024": "Harvard city, Nebraska"
+  },
+  "3121415": {
+   "2022": "Hastings city, Nebraska",
+   "2023": "Hastings city, Nebraska",
+   "2024": "Hastings city, Nebraska"
+  },
+  "3121660": {
+   "2022": "Hayes Center village, Nebraska",
+   "2023": "Hayes Center village, Nebraska",
+   "2024": "Hayes Center village, Nebraska"
+  },
+  "3121730": {
+   "2022": "Hay Springs village, Nebraska",
+   "2023": "Hay Springs village, Nebraska",
+   "2024": "Hay Springs village, Nebraska"
+  },
+  "3121765": {
+   "2022": "Hazard village, Nebraska",
+   "2023": "Hazard village, Nebraska",
+   "2024": "Hazard village, Nebraska"
+  },
+  "3121835": {
+   "2022": "Heartwell village, Nebraska",
+   "2023": "Heartwell village, Nebraska",
+   "2024": "Heartwell village, Nebraska"
+  },
+  "3121905": {
+   "2022": "Hebron city, Nebraska",
+   "2023": "Hebron city, Nebraska",
+   "2024": "Hebron city, Nebraska"
+  },
+  "3122045": {
+   "2022": "Hemingford village, Nebraska",
+   "2023": "Hemingford village, Nebraska",
+   "2024": "Hemingford village, Nebraska"
+  },
+  "3122080": {
+   "2022": "Henderson city, Nebraska",
+   "2023": "Henderson city, Nebraska",
+   "2024": "Henderson city, Nebraska"
+  },
+  "3122115": {
+   "2022": "Hendley village, Nebraska",
+   "2023": "Hendley village, Nebraska",
+   "2024": "Hendley village, Nebraska"
+  },
+  "3122150": {
+   "2022": "Henry village, Nebraska",
+   "2023": "Henry village, Nebraska",
+   "2024": "Henry village, Nebraska"
+  },
+  "3122185": {
+   "2022": "Herman village, Nebraska",
+   "2023": "Herman village, Nebraska",
+   "2024": "Herman village, Nebraska"
+  },
+  "3122290": {
+   "2022": "Hershey village, Nebraska",
+   "2023": "Hershey village, Nebraska",
+   "2024": "Hershey village, Nebraska"
+  },
+  "3122325": {
+   "2022": "Hickman city, Nebraska",
+   "2023": "Hickman city, Nebraska",
+   "2024": "Hickman city, Nebraska"
+  },
+  "3122430": {
+   "2022": "Hildreth village, Nebraska",
+   "2023": "Hildreth village, Nebraska",
+   "2024": "Hildreth village, Nebraska"
+  },
+  "3122605": {
+   "2022": "Holbrook village, Nebraska",
+   "2023": "Holbrook village, Nebraska",
+   "2024": "Holbrook village, Nebraska"
+  },
+  "3122640": {
+   "2022": "Holdrege city, Nebraska",
+   "2023": "Holdrege city, Nebraska",
+   "2024": "Holdrege city, Nebraska"
+  },
+  "3122780": {
+   "2022": "Holmesville CDP, Nebraska",
+   "2023": "Holmesville CDP, Nebraska",
+   "2024": "Holmesville CDP, Nebraska"
+  },
+  "3122815": {
+   "2022": "Holstein village, Nebraska",
+   "2023": "Holstein village, Nebraska",
+   "2024": "Holstein village, Nebraska"
+  },
+  "3122920": {
+   "2022": "Homer village, Nebraska",
+   "2023": "Homer village, Nebraska",
+   "2024": "Homer village, Nebraska"
+  },
+  "3123025": {
+   "2022": "Hooper city, Nebraska",
+   "2023": "Hooper city, Nebraska",
+   "2024": "Hooper city, Nebraska"
+  },
+  "3123200": {
+   "2022": "Hordville village, Nebraska",
+   "2023": "Hordville village, Nebraska",
+   "2024": "Hordville village, Nebraska"
+  },
+  "3123235": {
+   "2022": "Hoskins village, Nebraska",
+   "2023": "Hoskins village, Nebraska",
+   "2024": "Hoskins village, Nebraska"
+  },
+  "3123270": {
+   "2022": "Howard City (Boelus) village, Nebraska",
+   "2023": "Howard City (Boelus) village, Nebraska",
+   "2024": "Howard City (Boelus) village, Nebraska"
+  },
+  "3123340": {
+   "2022": "Howells village, Nebraska",
+   "2023": "Howells village, Nebraska",
+   "2024": "Howells village, Nebraska"
+  },
+  "3123375": {
+   "2022": "Hubbard village, Nebraska",
+   "2023": "Hubbard village, Nebraska",
+   "2024": "Hubbard village, Nebraska"
+  },
+  "3123410": {
+   "2022": "Hubbell village, Nebraska",
+   "2023": "Hubbell village, Nebraska",
+   "2024": "Hubbell village, Nebraska"
+  },
+  "3123445": {
+   "2022": "Humboldt city, Nebraska",
+   "2023": "Humboldt city, Nebraska",
+   "2024": "Humboldt city, Nebraska"
+  },
+  "3123480": {
+   "2022": "Humphrey city, Nebraska",
+   "2023": "Humphrey city, Nebraska",
+   "2024": "Humphrey city, Nebraska"
+  },
+  "3123550": {
+   "2022": "Huntley village, Nebraska",
+   "2023": "Huntley village, Nebraska",
+   "2024": "Huntley village, Nebraska"
+  },
+  "3123655": {
+   "2022": "Hyannis village, Nebraska",
+   "2023": "Hyannis village, Nebraska",
+   "2024": "Hyannis village, Nebraska"
+  },
+  "3123690": {
+   "2022": "Imperial city, Nebraska",
+   "2023": "Imperial city, Nebraska",
+   "2024": "Imperial city, Nebraska"
+  },
+  "3123725": {
+   "2022": "Inavale CDP, Nebraska",
+   "2023": "Inavale CDP, Nebraska",
+   "2024": "Inavale CDP, Nebraska"
+  },
+  "3123830": {
+   "2022": "Indianola city, Nebraska",
+   "2023": "Indianola city, Nebraska",
+   "2024": "Indianola city, Nebraska"
+  },
+  "3123970": {
+   "2022": "Inglewood village, Nebraska",
+   "2023": "Inglewood village, Nebraska",
+   "2024": "Inglewood village, Nebraska"
+  },
+  "3124005": {
+   "2022": "Inland CDP, Nebraska",
+   "2023": "Inland CDP, Nebraska",
+   "2024": "Inland CDP, Nebraska"
+  },
+  "3124075": {
+   "2022": "Inman village, Nebraska",
+   "2023": "Inman village, Nebraska",
+   "2024": "Inman village, Nebraska"
+  },
+  "3124285": {
+   "2022": "Ithaca village, Nebraska",
+   "2023": "Ithaca village, Nebraska",
+   "2024": "Ithaca village, Nebraska"
+  },
+  "3124355": {
+   "2022": "Jackson village, Nebraska",
+   "2023": "Jackson village, Nebraska",
+   "2024": "Jackson village, Nebraska"
+  },
+  "3124530": {
+   "2022": "Jansen village, Nebraska",
+   "2023": "Jansen village, Nebraska",
+   "2024": "Jansen village, Nebraska"
+  },
+  "3124670": {
+   "2022": "Johnson village, Nebraska",
+   "2023": "Johnson village, Nebraska",
+   "2024": "Johnson village, Nebraska"
+  },
+  "3124740": {
+   "2022": "Johnstown village, Nebraska",
+   "2023": "Johnstown village, Nebraska",
+   "2024": "Johnstown village, Nebraska"
+  },
+  "3124915": {
+   "2022": "Julian village, Nebraska",
+   "2023": "Julian village, Nebraska",
+   "2024": "Julian village, Nebraska"
+  },
+  "3124950": {
+   "2022": "Juniata village, Nebraska",
+   "2023": "Juniata village, Nebraska",
+   "2024": "Juniata village, Nebraska"
+  },
+  "3125055": {
+   "2022": "Kearney city, Nebraska",
+   "2023": "Kearney city, Nebraska",
+   "2024": "Kearney city, Nebraska"
+  },
+  "3125160": {
+   "2022": "Kenesaw village, Nebraska",
+   "2023": "Kenesaw village, Nebraska",
+   "2024": "Kenesaw village, Nebraska"
+  },
+  "3125230": {
+   "2022": "Kennard village, Nebraska",
+   "2023": "Kennard village, Nebraska",
+   "2024": "Kennard village, Nebraska"
+  },
+  "3125335": {
+   "2022": "Keystone CDP, Nebraska",
+   "2023": "Keystone CDP, Nebraska",
+   "2024": "Keystone CDP, Nebraska"
+  },
+  "3125405": {
+   "2022": "Kilgore village, Nebraska",
+   "2023": "Kilgore village, Nebraska",
+   "2024": "Kilgore village, Nebraska"
+  },
+  "3125475": {
+   "2022": "Kimball city, Nebraska",
+   "2023": "Kimball city, Nebraska",
+   "2024": "Kimball city, Nebraska"
+  },
+  "3125510": {
+   "2022": "King Lake CDP, Nebraska",
+   "2023": "King Lake CDP, Nebraska",
+   "2024": "King Lake CDP, Nebraska"
+  },
+  "3125720": {
+   "2022": "Kramer CDP, Nebraska",
+   "2023": "Kramer CDP, Nebraska",
+   "2024": "Kramer CDP, Nebraska"
+  },
+  "3126150": {
+   "2022": "Lakeview CDP, Nebraska",
+   "2023": "Lakeview CDP, Nebraska",
+   "2024": "Lakeview CDP, Nebraska"
+  },
+  "3126156": {
+   "2023": "Lake Waconda CDP, Nebraska",
+   "2024": "Lake Waconda CDP, Nebraska"
+  },
+  "3126175": {
+   "2022": "Lamar village, Nebraska",
+   "2023": "Lamar village, Nebraska",
+   "2024": "Lamar village, Nebraska"
+  },
+  "3126315": {
+   "2022": "La Platte CDP, Nebraska",
+   "2023": "La Platte CDP, Nebraska",
+   "2024": "La Platte CDP, Nebraska"
+  },
+  "3126350": {
+   "2022": "Laurel city, Nebraska",
+   "2023": "Laurel city, Nebraska",
+   "2024": "Laurel city, Nebraska"
+  },
+  "3126385": {
+   "2022": "La Vista city, Nebraska",
+   "2023": "La Vista city, Nebraska",
+   "2024": "La Vista city, Nebraska"
+  },
+  "3126420": {
+   "2022": "Lawrence village, Nebraska",
+   "2023": "Lawrence village, Nebraska",
+   "2024": "Lawrence village, Nebraska"
+  },
+  "3126455": {
+   "2022": "Lebanon village, Nebraska",
+   "2023": "Lebanon village, Nebraska",
+   "2024": "Lebanon village, Nebraska"
+  },
+  "3126560": {
+   "2022": "Leigh village, Nebraska",
+   "2023": "Leigh village, Nebraska",
+   "2024": "Leigh village, Nebraska"
+  },
+  "3126595": {
+   "2022": "Lemoyne CDP, Nebraska",
+   "2023": "Lemoyne CDP, Nebraska",
+   "2024": "Lemoyne CDP, Nebraska"
+  },
+  "3126630": {
+   "2022": "Leshara village, Nebraska",
+   "2023": "Leshara village, Nebraska",
+   "2024": "Leshara village, Nebraska"
+  },
+  "3126805": {
+   "2022": "Lewellen village, Nebraska",
+   "2023": "Lewellen village, Nebraska",
+   "2024": "Lewellen village, Nebraska"
+  },
+  "3126875": {
+   "2022": "Lewiston village, Nebraska",
+   "2023": "Lewiston village, Nebraska",
+   "2024": "Lewiston village, Nebraska"
+  },
+  "3126910": {
+   "2022": "Lexington city, Nebraska",
+   "2023": "Lexington city, Nebraska",
+   "2024": "Lexington city, Nebraska"
+  },
+  "3126980": {
+   "2022": "Liberty village, Nebraska",
+   "2023": "Liberty village, Nebraska",
+   "2024": "Liberty village, Nebraska"
+  },
+  "3128000": {
+   "2022": "Lincoln city, Nebraska",
+   "2023": "Lincoln city, Nebraska",
+   "2024": "Lincoln city, Nebraska"
+  },
+  "3128105": {
+   "2022": "Lindsay village, Nebraska",
+   "2023": "Lindsay village, Nebraska",
+   "2024": "Lindsay village, Nebraska"
+  },
+  "3128140": {
+   "2022": "Lindy CDP, Nebraska",
+   "2023": "Lindy CDP, Nebraska",
+   "2024": "Lindy CDP, Nebraska"
+  },
+  "3128165": {
+   "2022": "Linoma Beach CDP, Nebraska",
+   "2023": "Linoma Beach CDP, Nebraska",
+   "2024": "Linoma Beach CDP, Nebraska"
+  },
+  "3128245": {
+   "2022": "Linwood village, Nebraska",
+   "2023": "Linwood village, Nebraska",
+   "2024": "Linwood village, Nebraska"
+  },
+  "3128315": {
+   "2022": "Lisco CDP, Nebraska",
+   "2023": "Lisco CDP, Nebraska",
+   "2024": "Lisco CDP, Nebraska"
+  },
+  "3128350": {
+   "2022": "Litchfield village, Nebraska",
+   "2023": "Litchfield village, Nebraska",
+   "2024": "Litchfield village, Nebraska"
+  },
+  "3128420": {
+   "2022": "Lodgepole village, Nebraska",
+   "2023": "Lodgepole village, Nebraska",
+   "2024": "Lodgepole village, Nebraska"
+  },
+  "3129050": {
+   "2022": "Long Pine city, Nebraska",
+   "2023": "Long Pine city, Nebraska",
+   "2024": "Long Pine city, Nebraska"
+  },
+  "3129085": {
+   "2022": "Loomis village, Nebraska",
+   "2023": "Loomis village, Nebraska",
+   "2024": "Loomis village, Nebraska"
+  },
+  "3129120": {
+   "2022": "Lorenzo CDP, Nebraska",
+   "2023": "Lorenzo CDP, Nebraska",
+   "2024": "Lorenzo CDP, Nebraska"
+  },
+  "3129155": {
+   "2022": "Loretto CDP, Nebraska",
+   "2023": "Loretto CDP, Nebraska",
+   "2024": "Loretto CDP, Nebraska"
+  },
+  "3129175": {
+   "2022": "Lorton village, Nebraska",
+   "2023": "Lorton village, Nebraska",
+   "2024": "Lorton village, Nebraska"
+  },
+  "3129260": {
+   "2022": "Louisville city, Nebraska",
+   "2023": "Louisville city, Nebraska",
+   "2024": "Louisville city, Nebraska"
+  },
+  "3129470": {
+   "2022": "Loup City city, Nebraska",
+   "2023": "Loup City city, Nebraska",
+   "2024": "Loup City city, Nebraska"
+  },
+  "3129645": {
+   "2022": "Lushton village, Nebraska",
+   "2023": "Lushton village, Nebraska",
+   "2024": "Lushton village, Nebraska"
+  },
+  "3129715": {
+   "2022": "Lyman village, Nebraska",
+   "2023": "Lyman village, Nebraska",
+   "2024": "Lyman village, Nebraska"
+  },
+  "3129750": {
+   "2022": "Lynch village, Nebraska",
+   "2023": "Lynch village, Nebraska",
+   "2024": "Lynch village, Nebraska"
+  },
+  "3129855": {
+   "2022": "Lyons city, Nebraska",
+   "2023": "Lyons city, Nebraska",
+   "2024": "Lyons city, Nebraska"
+  },
+  "3129925": {
+   "2022": "McCook city, Nebraska",
+   "2023": "McCook city, Nebraska",
+   "2024": "McCook city, Nebraska"
+  },
+  "3129960": {
+   "2022": "McCool Junction village, Nebraska",
+   "2023": "McCool Junction village, Nebraska",
+   "2024": "McCool Junction village, Nebraska"
+  },
+  "3130030": {
+   "2022": "McGrew village, Nebraska",
+   "2023": "McGrew village, Nebraska",
+   "2024": "McGrew village, Nebraska"
+  },
+  "3130065": {
+   "2022": "McLean village, Nebraska",
+   "2023": "McLean village, Nebraska",
+   "2024": "McLean village, Nebraska"
+  },
+  "3130170": {
+   "2022": "Macy CDP, Nebraska",
+   "2023": "Macy CDP, Nebraska",
+   "2024": "Macy CDP, Nebraska"
+  },
+  "3130240": {
+   "2022": "Madison city, Nebraska",
+   "2023": "Madison city, Nebraska",
+   "2024": "Madison city, Nebraska"
+  },
+  "3130275": {
+   "2022": "Madrid village, Nebraska",
+   "2023": "Madrid village, Nebraska",
+   "2024": "Madrid village, Nebraska"
+  },
+  "3130310": {
+   "2022": "Magnet village, Nebraska",
+   "2023": "Magnet village, Nebraska",
+   "2024": "Magnet village, Nebraska"
+  },
+  "3130345": {
+   "2022": "Malcolm village, Nebraska",
+   "2023": "Malcolm village, Nebraska",
+   "2024": "Malcolm village, Nebraska"
+  },
+  "3130380": {
+   "2022": "Malmo village, Nebraska",
+   "2023": "Malmo village, Nebraska",
+   "2024": "Malmo village, Nebraska"
+  },
+  "3130415": {
+   "2022": "Manley village, Nebraska",
+   "2023": "Manley village, Nebraska",
+   "2024": "Manley village, Nebraska"
+  },
+  "3130730": {
+   "2022": "Marquette village, Nebraska",
+   "2023": "Marquette village, Nebraska",
+   "2024": "Marquette village, Nebraska"
+  },
+  "3130835": {
+   "2022": "Martell CDP, Nebraska",
+   "2023": "Martell CDP, Nebraska",
+   "2024": "Martell CDP, Nebraska"
+  },
+  "3130905": {
+   "2022": "Martin CDP, Nebraska",
+   "2023": "Martin CDP, Nebraska",
+   "2024": "Martin CDP, Nebraska"
+  },
+  "3130940": {
+   "2022": "Martinsburg village, Nebraska",
+   "2023": "Martinsburg village, Nebraska",
+   "2024": "Martinsburg village, Nebraska"
+  },
+  "3131045": {
+   "2022": "Maskell village, Nebraska",
+   "2023": "Maskell village, Nebraska",
+   "2024": "Maskell village, Nebraska"
+  },
+  "3131115": {
+   "2022": "Mason City village, Nebraska",
+   "2023": "Mason City village, Nebraska",
+   "2024": "Mason City village, Nebraska"
+  },
+  "3131150": {
+   "2022": "Max CDP, Nebraska",
+   "2023": "Max CDP, Nebraska",
+   "2024": "Max CDP, Nebraska"
+  },
+  "3131220": {
+   "2022": "Maxwell village, Nebraska",
+   "2023": "Maxwell village, Nebraska",
+   "2024": "Maxwell village, Nebraska"
+  },
+  "3131325": {
+   "2022": "Maywood village, Nebraska",
+   "2023": "Maywood village, Nebraska",
+   "2024": "Maywood village, Nebraska"
+  },
+  "3131395": {
+   "2022": "Mead village, Nebraska",
+   "2023": "Mead village, Nebraska",
+   "2024": "Mead village, Nebraska"
+  },
+  "3131465": {
+   "2022": "Meadow Grove village, Nebraska",
+   "2023": "Meadow Grove village, Nebraska",
+   "2024": "Meadow Grove village, Nebraska"
+  },
+  "3131570": {
+   "2022": "Melbeta village, Nebraska",
+   "2023": "Melbeta village, Nebraska",
+   "2024": "Melbeta village, Nebraska"
+  },
+  "3131605": {
+   "2022": "Melia CDP, Nebraska",
+   "2023": "Melia CDP, Nebraska",
+   "2024": "Melia CDP, Nebraska"
+  },
+  "3131640": {
+   "2022": "Memphis village, Nebraska",
+   "2023": "Memphis village, Nebraska",
+   "2024": "Memphis village, Nebraska"
+  },
+  "3131780": {
+   "2022": "Merna village, Nebraska",
+   "2023": "Merna village, Nebraska",
+   "2024": "Merna village, Nebraska"
+  },
+  "3131815": {
+   "2022": "Merriman village, Nebraska",
+   "2023": "Merriman village, Nebraska",
+   "2024": "Merriman village, Nebraska"
+  },
+  "3132060": {
+   "2022": "Milford city, Nebraska",
+   "2023": "Milford city, Nebraska",
+   "2024": "Milford city, Nebraska"
+  },
+  "3132130": {
+   "2022": "Miller village, Nebraska",
+   "2023": "Miller village, Nebraska",
+   "2024": "Miller village, Nebraska"
+  },
+  "3132200": {
+   "2022": "Milligan village, Nebraska",
+   "2023": "Milligan village, Nebraska",
+   "2024": "Milligan village, Nebraska"
+  },
+  "3132305": {
+   "2022": "Minatare city, Nebraska",
+   "2023": "Minatare city, Nebraska",
+   "2024": "Minatare city, Nebraska"
+  },
+  "3132340": {
+   "2022": "Minden city, Nebraska",
+   "2023": "Minden city, Nebraska",
+   "2024": "Minden city, Nebraska"
+  },
+  "3132410": {
+   "2022": "Mitchell city, Nebraska",
+   "2023": "Mitchell city, Nebraska",
+   "2024": "Mitchell city, Nebraska"
+  },
+  "3132550": {
+   "2022": "Monowi village, Nebraska",
+   "2023": "Monowi village, Nebraska",
+   "2024": "Monowi village, Nebraska"
+  },
+  "3132585": {
+   "2022": "Monroe village, Nebraska",
+   "2023": "Monroe village, Nebraska",
+   "2024": "Monroe village, Nebraska"
+  },
+  "3132760": {
+   "2022": "Moorefield village, Nebraska",
+   "2023": "Moorefield village, Nebraska",
+   "2024": "Moorefield village, Nebraska"
+  },
+  "3132830": {
+   "2022": "Morrill village, Nebraska",
+   "2023": "Morrill village, Nebraska",
+   "2024": "Morrill village, Nebraska"
+  },
+  "3132865": {
+   "2022": "Morse Bluff village, Nebraska",
+   "2023": "Morse Bluff village, Nebraska",
+   "2024": "Morse Bluff village, Nebraska"
+  },
+  "3133250": {
+   "2022": "Mullen village, Nebraska",
+   "2023": "Mullen village, Nebraska",
+   "2024": "Mullen village, Nebraska"
+  },
+  "3133320": {
+   "2022": "Murdock village, Nebraska",
+   "2023": "Murdock village, Nebraska",
+   "2024": "Murdock village, Nebraska"
+  },
+  "3133425": {
+   "2022": "Murray village, Nebraska",
+   "2023": "Murray village, Nebraska",
+   "2024": "Murray village, Nebraska"
+  },
+  "3133530": {
+   "2022": "Naper village, Nebraska",
+   "2023": "Naper village, Nebraska",
+   "2024": "Naper village, Nebraska"
+  },
+  "3133565": {
+   "2022": "Naponee village, Nebraska",
+   "2023": "Naponee village, Nebraska",
+   "2024": "Naponee village, Nebraska"
+  },
+  "3133705": {
+   "2022": "Nebraska City city, Nebraska",
+   "2023": "Nebraska City city, Nebraska",
+   "2024": "Nebraska City city, Nebraska"
+  },
+  "3133740": {
+   "2022": "Nehawka village, Nebraska",
+   "2023": "Nehawka village, Nebraska",
+   "2024": "Nehawka village, Nebraska"
+  },
+  "3133775": {
+   "2022": "Neligh city, Nebraska",
+   "2023": "Neligh city, Nebraska",
+   "2024": "Neligh city, Nebraska"
+  },
+  "3133880": {
+   "2022": "Nelson city, Nebraska",
+   "2023": "Nelson city, Nebraska",
+   "2024": "Nelson city, Nebraska"
+  },
+  "3133950": {
+   "2022": "Nemaha village, Nebraska",
+   "2023": "Nemaha village, Nebraska",
+   "2024": "Nemaha village, Nebraska"
+  },
+  "3133985": {
+   "2022": "Nenzel village, Nebraska",
+   "2023": "Nenzel village, Nebraska",
+   "2024": "Nenzel village, Nebraska"
+  },
+  "3134090": {
+   "2022": "Newcastle village, Nebraska",
+   "2023": "Newcastle village, Nebraska",
+   "2024": "Newcastle village, Nebraska"
+  },
+  "3134230": {
+   "2022": "Newman Grove city, Nebraska",
+   "2023": "Newman Grove city, Nebraska",
+   "2024": "Newman Grove city, Nebraska"
+  },
+  "3134265": {
+   "2022": "Newport village, Nebraska",
+   "2023": "Newport village, Nebraska",
+   "2024": "Newport village, Nebraska"
+  },
+  "3134300": {
+   "2022": "Nickerson village, Nebraska",
+   "2023": "Nickerson village, Nebraska",
+   "2024": "Nickerson village, Nebraska"
+  },
+  "3134370": {
+   "2022": "Niobrara village, Nebraska",
+   "2023": "Niobrara village, Nebraska",
+   "2024": "Niobrara village, Nebraska"
+  },
+  "3134545": {
+   "2022": "Nora village, Nebraska",
+   "2023": "Nora village, Nebraska",
+   "2024": "Nora village, Nebraska"
+  },
+  "3134615": {
+   "2022": "Norfolk city, Nebraska",
+   "2023": "Norfolk city, Nebraska",
+   "2024": "Norfolk city, Nebraska"
+  },
+  "3134650": {
+   "2022": "Norman village, Nebraska",
+   "2023": "Norman village, Nebraska",
+   "2024": "Norman village, Nebraska"
+  },
+  "3134720": {
+   "2022": "North Bend city, Nebraska",
+   "2023": "North Bend city, Nebraska",
+   "2024": "North Bend city, Nebraska"
+  },
+  "3134825": {
+   "2022": "North Loup village, Nebraska",
+   "2023": "North Loup village, Nebraska",
+   "2024": "North Loup village, Nebraska"
+  },
+  "3135000": {
+   "2022": "North Platte city, Nebraska",
+   "2023": "North Platte city, Nebraska",
+   "2024": "North Platte city, Nebraska"
+  },
+  "3135245": {
+   "2022": "Oak village, Nebraska",
+   "2023": "Oak village, Nebraska",
+   "2024": "Oak village, Nebraska"
+  },
+  "3135385": {
+   "2022": "Oakdale village, Nebraska",
+   "2023": "Oakdale village, Nebraska",
+   "2024": "Oakdale village, Nebraska"
+  },
+  "3135490": {
+   "2022": "Oakland city, Nebraska",
+   "2023": "Oakland city, Nebraska",
+   "2024": "Oakland city, Nebraska"
+  },
+  "3135560": {
+   "2022": "Obert village, Nebraska",
+   "2023": "Obert village, Nebraska",
+   "2024": "Obert village, Nebraska"
+  },
+  "3135665": {
+   "2022": "Oconto village, Nebraska",
+   "2023": "Oconto village, Nebraska",
+   "2024": "Oconto village, Nebraska"
+  },
+  "3135700": {
+   "2022": "Octavia village, Nebraska",
+   "2023": "Octavia village, Nebraska",
+   "2024": "Octavia village, Nebraska"
+  },
+  "3135735": {
+   "2022": "Odell village, Nebraska",
+   "2023": "Odell village, Nebraska",
+   "2024": "Odell village, Nebraska"
+  },
+  "3135770": {
+   "2022": "Odessa CDP, Nebraska",
+   "2023": "Odessa CDP, Nebraska",
+   "2024": "Odessa CDP, Nebraska"
+  },
+  "3135875": {
+   "2022": "Offutt AFB CDP, Nebraska",
+   "2023": "Offutt AFB CDP, Nebraska",
+   "2024": "Offutt AFB CDP, Nebraska"
+  },
+  "3135980": {
+   "2022": "Ogallala city, Nebraska",
+   "2023": "Ogallala city, Nebraska",
+   "2024": "Ogallala city, Nebraska"
+  },
+  "3136015": {
+   "2022": "Ohiowa village, Nebraska",
+   "2023": "Ohiowa village, Nebraska",
+   "2024": "Ohiowa village, Nebraska"
+  },
+  "3137000": {
+   "2022": "Omaha city, Nebraska",
+   "2023": "Omaha city, Nebraska",
+   "2024": "Omaha city, Nebraska"
+  },
+  "3137105": {
+   "2022": "O'Neill city, Nebraska",
+   "2023": "O'Neill city, Nebraska",
+   "2024": "O'Neill city, Nebraska"
+  },
+  "3137140": {
+   "2022": "Ong village, Nebraska",
+   "2023": "Ong village, Nebraska",
+   "2024": "Ong village, Nebraska"
+  },
+  "3137210": {
+   "2022": "Orchard village, Nebraska",
+   "2023": "Orchard village, Nebraska",
+   "2024": "Orchard village, Nebraska"
+  },
+  "3137280": {
+   "2022": "Ord city, Nebraska",
+   "2023": "Ord city, Nebraska",
+   "2024": "Ord city, Nebraska"
+  },
+  "3137420": {
+   "2022": "Orleans village, Nebraska",
+   "2023": "Orleans village, Nebraska",
+   "2024": "Orleans village, Nebraska"
+  },
+  "3137525": {
+   "2022": "Osceola city, Nebraska",
+   "2023": "Osceola city, Nebraska",
+   "2024": "Osceola city, Nebraska"
+  },
+  "3137560": {
+   "2022": "Oshkosh city, Nebraska",
+   "2023": "Oshkosh city, Nebraska",
+   "2024": "Oshkosh city, Nebraska"
+  },
+  "3137595": {
+   "2022": "Osmond city, Nebraska",
+   "2023": "Osmond city, Nebraska",
+   "2024": "Osmond city, Nebraska"
+  },
+  "3137630": {
+   "2022": "Otoe village, Nebraska",
+   "2023": "Otoe village, Nebraska",
+   "2024": "Otoe village, Nebraska"
+  },
+  "3137735": {
+   "2022": "Overland CDP, Nebraska",
+   "2023": "Overland CDP, Nebraska",
+   "2024": "Overland CDP, Nebraska"
+  },
+  "3137770": {
+   "2022": "Overton village, Nebraska",
+   "2023": "Overton village, Nebraska",
+   "2024": "Overton village, Nebraska"
+  },
+  "3137910": {
+   "2022": "Oxford village, Nebraska",
+   "2023": "Oxford village, Nebraska",
+   "2024": "Oxford village, Nebraska"
+  },
+  "3138085": {
+   "2022": "Page village, Nebraska",
+   "2023": "Page village, Nebraska",
+   "2024": "Page village, Nebraska"
+  },
+  "3138130": {
+   "2022": "Palisade village, Nebraska",
+   "2023": "Palisade village, Nebraska",
+   "2024": "Palisade village, Nebraska"
+  },
+  "3138160": {
+   "2022": "Palmer village, Nebraska",
+   "2023": "Palmer village, Nebraska",
+   "2024": "Palmer village, Nebraska"
+  },
+  "3138190": {
+   "2022": "Palmyra village, Nebraska",
+   "2023": "Palmyra village, Nebraska",
+   "2024": "Palmyra village, Nebraska"
+  },
+  "3138225": {
+   "2022": "Panama village, Nebraska",
+   "2023": "Panama village, Nebraska",
+   "2024": "Panama village, Nebraska"
+  },
+  "3138295": {
+   "2022": "Papillion city, Nebraska",
+   "2023": "Papillion city, Nebraska",
+   "2024": "Papillion city, Nebraska"
+  },
+  "3138365": {
+   "2022": "Parks CDP, Nebraska",
+   "2023": "Parks CDP, Nebraska",
+   "2024": "Parks CDP, Nebraska"
+  },
+  "3138575": {
+   "2022": "Pawnee City city, Nebraska",
+   "2023": "Pawnee City city, Nebraska",
+   "2024": "Pawnee City city, Nebraska"
+  },
+  "3138610": {
+   "2022": "Paxton village, Nebraska",
+   "2023": "Paxton village, Nebraska",
+   "2024": "Paxton village, Nebraska"
+  },
+  "3138750": {
+   "2022": "Pender village, Nebraska",
+   "2023": "Pender village, Nebraska",
+   "2024": "Pender village, Nebraska"
+  },
+  "3138960": {
+   "2022": "Peru city, Nebraska",
+   "2023": "Peru city, Nebraska",
+   "2024": "Peru city, Nebraska"
+  },
+  "3138995": {
+   "2022": "Petersburg village, Nebraska",
+   "2023": "Petersburg village, Nebraska",
+   "2024": "Petersburg village, Nebraska"
+  },
+  "3139030": {
+   "2022": "Phillips village, Nebraska",
+   "2023": "Phillips village, Nebraska",
+   "2024": "Phillips village, Nebraska"
+  },
+  "3139065": {
+   "2022": "Pickrell village, Nebraska",
+   "2023": "Pickrell village, Nebraska",
+   "2024": "Pickrell village, Nebraska"
+  },
+  "3139100": {
+   "2022": "Pierce city, Nebraska",
+   "2023": "Pierce city, Nebraska",
+   "2024": "Pierce city, Nebraska"
+  },
+  "3139135": {
+   "2022": "Pilger village, Nebraska",
+   "2023": "Pilger village, Nebraska",
+   "2024": "Pilger village, Nebraska"
+  },
+  "3139170": {
+   "2022": "Plainview city, Nebraska",
+   "2023": "Plainview city, Nebraska",
+   "2024": "Plainview city, Nebraska"
+  },
+  "3139310": {
+   "2022": "Platte Center village, Nebraska",
+   "2023": "Platte Center village, Nebraska",
+   "2024": "Platte Center village, Nebraska"
+  },
+  "3139345": {
+   "2022": "Plattsmouth city, Nebraska",
+   "2023": "Plattsmouth city, Nebraska",
+   "2024": "Plattsmouth city, Nebraska"
+  },
+  "3139380": {
+   "2022": "Pleasant Dale village, Nebraska",
+   "2023": "Pleasant Dale village, Nebraska",
+   "2024": "Pleasant Dale village, Nebraska"
+  },
+  "3139450": {
+   "2022": "Pleasanton village, Nebraska",
+   "2023": "Pleasanton village, Nebraska",
+   "2024": "Pleasanton village, Nebraska"
+  },
+  "3139590": {
+   "2022": "Plymouth village, Nebraska",
+   "2023": "Plymouth village, Nebraska",
+   "2024": "Plymouth village, Nebraska"
+  },
+  "3139660": {
+   "2022": "Polk village, Nebraska",
+   "2023": "Polk village, Nebraska",
+   "2024": "Polk village, Nebraska"
+  },
+  "3139695": {
+   "2022": "Ponca city, Nebraska",
+   "2023": "Ponca city, Nebraska",
+   "2024": "Ponca city, Nebraska"
+  },
+  "3139835": {
+   "2022": "Poole CDP, Nebraska",
+   "2023": "Poole CDP, Nebraska",
+   "2024": "Poole CDP, Nebraska"
+  },
+  "3139870": {
+   "2022": "Potter village, Nebraska",
+   "2023": "Potter village, Nebraska",
+   "2024": "Potter village, Nebraska"
+  },
+  "3139975": {
+   "2022": "Prague village, Nebraska",
+   "2023": "Prague village, Nebraska",
+   "2024": "Prague village, Nebraska"
+  },
+  "3140255": {
+   "2022": "Prairie Home CDP, Nebraska",
+   "2023": "Prairie Home CDP, Nebraska",
+   "2024": "Prairie Home CDP, Nebraska"
+  },
+  "3140325": {
+   "2022": "Preston village, Nebraska",
+   "2023": "Preston CDP, Nebraska",
+   "2024": "Preston CDP, Nebraska"
+  },
+  "3140360": {
+   "2022": "Primrose village, Nebraska",
+   "2023": "Primrose village, Nebraska",
+   "2024": "Primrose village, Nebraska"
+  },
+  "3140395": {
+   "2022": "Princeton CDP, Nebraska",
+   "2023": "Princeton CDP, Nebraska",
+   "2024": "Princeton CDP, Nebraska"
+  },
+  "3140430": {
+   "2022": "Prosser village, Nebraska",
+   "2023": "Prosser village, Nebraska",
+   "2024": "Prosser village, Nebraska"
+  },
+  "3140535": {
+   "2022": "Raeville CDP, Nebraska",
+   "2023": "Raeville CDP, Nebraska",
+   "2024": "Raeville CDP, Nebraska"
+  },
+  "3140570": {
+   "2022": "Ragan village, Nebraska",
+   "2023": "Ragan village, Nebraska",
+   "2024": "Ragan village, Nebraska"
+  },
+  "3140605": {
+   "2022": "Ralston city, Nebraska",
+   "2023": "Ralston city, Nebraska",
+   "2024": "Ralston city, Nebraska"
+  },
+  "3140675": {
+   "2022": "Randolph city, Nebraska",
+   "2023": "Randolph city, Nebraska",
+   "2024": "Randolph city, Nebraska"
+  },
+  "3140710": {
+   "2022": "Ravenna city, Nebraska",
+   "2023": "Ravenna city, Nebraska",
+   "2024": "Ravenna city, Nebraska"
+  },
+  "3140780": {
+   "2022": "Raymond village, Nebraska",
+   "2023": "Raymond village, Nebraska",
+   "2024": "Raymond village, Nebraska"
+  },
+  "3140920": {
+   "2022": "Red Cloud city, Nebraska",
+   "2023": "Red Cloud city, Nebraska",
+   "2024": "Red Cloud city, Nebraska"
+  },
+  "3141130": {
+   "2022": "Republican City village, Nebraska",
+   "2023": "Republican City village, Nebraska",
+   "2024": "Republican City village, Nebraska"
+  },
+  "3141235": {
+   "2022": "Reynolds village, Nebraska",
+   "2023": "Reynolds village, Nebraska",
+   "2024": "Reynolds village, Nebraska"
+  },
+  "3141340": {
+   "2022": "Richfield CDP, Nebraska",
+   "2023": "Richfield CDP, Nebraska",
+   "2024": "Richfield CDP, Nebraska"
+  },
+  "3141375": {
+   "2022": "Richland village, Nebraska",
+   "2023": "Richland village, Nebraska",
+   "2024": "Richland village, Nebraska"
+  },
+  "3141480": {
+   "2022": "Rising City village, Nebraska",
+   "2023": "Rising City village, Nebraska",
+   "2024": "Rising City village, Nebraska"
+  },
+  "3141515": {
+   "2022": "Riverdale village, Nebraska",
+   "2023": "Riverdale village, Nebraska",
+   "2024": "Riverdale village, Nebraska"
+  },
+  "3141760": {
+   "2022": "Riverton village, Nebraska",
+   "2023": "Riverton village, Nebraska",
+   "2024": "Riverton village, Nebraska"
+  },
+  "3141830": {
+   "2022": "Roca village, Nebraska",
+   "2023": "Roca village, Nebraska",
+   "2024": "Roca village, Nebraska"
+  },
+  "3142075": {
+   "2022": "Rockville village, Nebraska",
+   "2023": "Rockville village, Nebraska",
+   "2024": "Rockville village, Nebraska"
+  },
+  "3142145": {
+   "2022": "Rogers village, Nebraska",
+   "2023": "Rogers village, Nebraska",
+   "2024": "Rogers village, Nebraska"
+  },
+  "3142250": {
+   "2022": "Rosalie village, Nebraska",
+   "2023": "Rosalie village, Nebraska",
+   "2024": "Rosalie village, Nebraska"
+  },
+  "3142285": {
+   "2022": "Roscoe CDP, Nebraska",
+   "2023": "Roscoe CDP, Nebraska",
+   "2024": "Roscoe CDP, Nebraska"
+  },
+  "3142355": {
+   "2022": "Roseland village, Nebraska",
+   "2023": "Roseland village, Nebraska",
+   "2024": "Roseland village, Nebraska"
+  },
+  "3142495": {
+   "2022": "Royal village, Nebraska",
+   "2023": "Royal village, Nebraska",
+   "2024": "Royal village, Nebraska"
+  },
+  "3142670": {
+   "2022": "Rulo village, Nebraska",
+   "2023": "Rulo village, Nebraska",
+   "2024": "Rulo village, Nebraska"
+  },
+  "3142775": {
+   "2022": "Rushville city, Nebraska",
+   "2023": "Rushville city, Nebraska",
+   "2024": "Rushville city, Nebraska"
+  },
+  "3142810": {
+   "2022": "Ruskin village, Nebraska",
+   "2023": "Ruskin village, Nebraska",
+   "2024": "Ruskin village, Nebraska"
+  },
+  "3143055": {
+   "2022": "St. Edward city, Nebraska",
+   "2023": "St. Edward city, Nebraska",
+   "2024": "St. Edward city, Nebraska"
+  },
+  "3143090": {
+   "2022": "St. Helena village, Nebraska",
+   "2023": "St. Helena village, Nebraska",
+   "2024": "St. Helena village, Nebraska"
+  },
+  "3143160": {
+   "2022": "St. Libory CDP, Nebraska",
+   "2023": "St. Libory CDP, Nebraska",
+   "2024": "St. Libory CDP, Nebraska"
+  },
+  "3143265": {
+   "2022": "St. Paul city, Nebraska",
+   "2023": "St. Paul city, Nebraska",
+   "2024": "St. Paul city, Nebraska"
+  },
+  "3143370": {
+   "2022": "Salem village, Nebraska",
+   "2023": "Salem village, Nebraska",
+   "2024": "Salem village, Nebraska"
+  },
+  "3143475": {
+   "2022": "Santee village, Nebraska",
+   "2023": "Santee village, Nebraska",
+   "2024": "Santee village, Nebraska"
+  },
+  "3143650": {
+   "2022": "Sarben CDP, Nebraska",
+   "2023": "Sarben CDP, Nebraska",
+   "2024": "Sarben CDP, Nebraska"
+  },
+  "3143685": {
+   "2022": "Sargent city, Nebraska",
+   "2023": "Sargent city, Nebraska",
+   "2024": "Sargent city, Nebraska"
+  },
+  "3143755": {
+   "2022": "Saronville village, Nebraska",
+   "2023": "Saronville village, Nebraska",
+   "2024": "Saronville village, Nebraska"
+  },
+  "3144035": {
+   "2022": "Schuyler city, Nebraska",
+   "2023": "Schuyler city, Nebraska",
+   "2024": "Schuyler city, Nebraska"
+  },
+  "3144070": {
+   "2022": "Scotia village, Nebraska",
+   "2023": "Scotia village, Nebraska",
+   "2024": "Scotia village, Nebraska"
+  },
+  "3144245": {
+   "2022": "Scottsbluff city, Nebraska",
+   "2023": "Scottsbluff city, Nebraska",
+   "2024": "Scottsbluff city, Nebraska"
+  },
+  "3144280": {
+   "2022": "Scribner city, Nebraska",
+   "2023": "Scribner city, Nebraska",
+   "2024": "Scribner city, Nebraska"
+  },
+  "3144385": {
+   "2022": "Seneca CDP, Nebraska",
+   "2023": "Seneca CDP, Nebraska",
+   "2024": "Seneca CDP, Nebraska"
+  },
+  "3144420": {
+   "2022": "Seward city, Nebraska",
+   "2023": "Seward city, Nebraska",
+   "2024": "Seward city, Nebraska"
+  },
+  "3144595": {
+   "2022": "Shelby village, Nebraska",
+   "2023": "Shelby village, Nebraska",
+   "2024": "Shelby village, Nebraska"
+  },
+  "3144700": {
+   "2022": "Shelton village, Nebraska",
+   "2023": "Shelton village, Nebraska",
+   "2024": "Shelton village, Nebraska"
+  },
+  "3145085": {
+   "2022": "Shickley village, Nebraska",
+   "2023": "Shickley village, Nebraska",
+   "2024": "Shickley village, Nebraska"
+  },
+  "3145190": {
+   "2022": "Sholes village, Nebraska",
+   "2023": "Sholes village, Nebraska",
+   "2024": "Sholes village, Nebraska"
+  },
+  "3145225": {
+   "2022": "Shubert village, Nebraska",
+   "2023": "Shubert village, Nebraska",
+   "2024": "Shubert village, Nebraska"
+  },
+  "3145295": {
+   "2022": "Sidney city, Nebraska",
+   "2023": "Sidney city, Nebraska",
+   "2024": "Sidney city, Nebraska"
+  },
+  "3145400": {
+   "2022": "Silver Creek village, Nebraska",
+   "2023": "Silver Creek village, Nebraska",
+   "2024": "Silver Creek village, Nebraska"
+  },
+  "3145575": {
+   "2022": "Smithfield village, Nebraska",
+   "2023": "Smithfield village, Nebraska",
+   "2024": "Smithfield village, Nebraska"
+  },
+  "3145610": {
+   "2022": "Snyder village, Nebraska",
+   "2023": "Snyder village, Nebraska",
+   "2024": "Snyder village, Nebraska"
+  },
+  "3145680": {
+   "2022": "South Bend village, Nebraska",
+   "2023": "South Bend village, Nebraska",
+   "2024": "South Bend village, Nebraska"
+  },
+  "3146030": {
+   "2022": "South Sioux City city, Nebraska",
+   "2023": "South Sioux City city, Nebraska",
+   "2024": "South Sioux City city, Nebraska"
+  },
+  "3146135": {
+   "2022": "Spalding village, Nebraska",
+   "2023": "Spalding village, Nebraska",
+   "2024": "Spalding village, Nebraska"
+  },
+  "3146275": {
+   "2022": "Spencer village, Nebraska",
+   "2023": "Spencer village, Nebraska",
+   "2024": "Spencer village, Nebraska"
+  },
+  "3146380": {
+   "2022": "Sprague village, Nebraska",
+   "2023": "Sprague village, Nebraska",
+   "2024": "Sprague village, Nebraska"
+  },
+  "3146520": {
+   "2022": "Springfield city, Nebraska",
+   "2023": "Springfield city, Nebraska",
+   "2024": "Springfield city, Nebraska"
+  },
+  "3146625": {
+   "2022": "Springview village, Nebraska",
+   "2023": "Springview village, Nebraska",
+   "2024": "Springview village, Nebraska"
+  },
+  "3146695": {
+   "2022": "Stamford village, Nebraska",
+   "2023": "Stamford village, Nebraska",
+   "2024": "Stamford village, Nebraska"
+  },
+  "3146800": {
+   "2022": "Stanton city, Nebraska",
+   "2023": "Stanton city, Nebraska",
+   "2024": "Stanton city, Nebraska"
+  },
+  "3146835": {
+   "2022": "Staplehurst village, Nebraska",
+   "2023": "Staplehurst village, Nebraska",
+   "2024": "Staplehurst village, Nebraska"
+  },
+  "3146870": {
+   "2022": "Stapleton village, Nebraska",
+   "2023": "Stapleton village, Nebraska",
+   "2024": "Stapleton village, Nebraska"
+  },
+  "3147010": {
+   "2022": "Steele City village, Nebraska",
+   "2023": "Steele City village, Nebraska",
+   "2024": "Steele City village, Nebraska"
+  },
+  "3147080": {
+   "2022": "Steinauer village, Nebraska",
+   "2023": "Steinauer village, Nebraska",
+   "2024": "Steinauer village, Nebraska"
+  },
+  "3147115": {
+   "2022": "Stella village, Nebraska",
+   "2023": "Stella village, Nebraska",
+   "2024": "Stella village, Nebraska"
+  },
+  "3147150": {
+   "2022": "Sterling village, Nebraska",
+   "2023": "Sterling village, Nebraska",
+   "2024": "Sterling village, Nebraska"
+  },
+  "3147220": {
+   "2022": "Stockham village, Nebraska",
+   "2023": "Stockham village, Nebraska",
+   "2024": "Stockham village, Nebraska"
+  },
+  "3147290": {
+   "2022": "Stockville village, Nebraska",
+   "2023": "Stockville village, Nebraska",
+   "2024": "Stockville village, Nebraska"
+  },
+  "3147360": {
+   "2022": "Strang village, Nebraska",
+   "2023": "Strang village, Nebraska",
+   "2024": "Strang village, Nebraska"
+  },
+  "3147395": {
+   "2022": "Stratton village, Nebraska",
+   "2023": "Stratton village, Nebraska",
+   "2024": "Stratton village, Nebraska"
+  },
+  "3147465": {
+   "2022": "Stromsburg city, Nebraska",
+   "2023": "Stromsburg city, Nebraska",
+   "2024": "Stromsburg city, Nebraska"
+  },
+  "3147500": {
+   "2022": "Stuart village, Nebraska",
+   "2023": "Stuart village, Nebraska",
+   "2024": "Stuart village, Nebraska"
+  },
+  "3147675": {
+   "2022": "Sumner village, Nebraska",
+   "2023": "Sumner village, Nebraska",
+   "2024": "Sumner village, Nebraska"
+  },
+  "3147745": {
+   "2022": "Sunol CDP, Nebraska",
+   "2023": "Sunol CDP, Nebraska",
+   "2024": "Sunol CDP, Nebraska"
+  },
+  "3147815": {
+   "2022": "Superior city, Nebraska",
+   "2023": "Superior city, Nebraska",
+   "2024": "Superior city, Nebraska"
+  },
+  "3147850": {
+   "2022": "Surprise village, Nebraska",
+   "2023": "Surprise village, Nebraska",
+   "2024": "Surprise village, Nebraska"
+  },
+  "3147920": {
+   "2022": "Sutherland village, Nebraska",
+   "2023": "Sutherland village, Nebraska",
+   "2024": "Sutherland village, Nebraska"
+  },
+  "3147955": {
+   "2022": "Sutton city, Nebraska",
+   "2023": "Sutton city, Nebraska",
+   "2024": "Sutton city, Nebraska"
+  },
+  "3148060": {
+   "2022": "Swanton village, Nebraska",
+   "2023": "Swanton village, Nebraska",
+   "2024": "Swanton village, Nebraska"
+  },
+  "3148235": {
+   "2022": "Syracuse city, Nebraska",
+   "2023": "Syracuse city, Nebraska",
+   "2024": "Syracuse city, Nebraska"
+  },
+  "3148270": {
+   "2022": "Table Rock village, Nebraska",
+   "2023": "Table Rock village, Nebraska",
+   "2024": "Table Rock village, Nebraska"
+  },
+  "3148305": {
+   "2022": "Talmage village, Nebraska",
+   "2023": "Talmage village, Nebraska",
+   "2024": "Talmage village, Nebraska"
+  },
+  "3148340": {
+   "2022": "Tamora CDP, Nebraska",
+   "2023": "Tamora CDP, Nebraska",
+   "2024": "Tamora CDP, Nebraska"
+  },
+  "3148410": {
+   "2022": "Tarnov village, Nebraska",
+   "2023": "Tarnov village, Nebraska",
+   "2024": "Tarnov village, Nebraska"
+  },
+  "3148445": {
+   "2022": "Taylor village, Nebraska",
+   "2023": "Taylor village, Nebraska",
+   "2024": "Taylor village, Nebraska"
+  },
+  "3148480": {
+   "2022": "Tecumseh city, Nebraska",
+   "2023": "Tecumseh city, Nebraska",
+   "2024": "Tecumseh city, Nebraska"
+  },
+  "3148515": {
+   "2022": "Tekamah city, Nebraska",
+   "2023": "Tekamah city, Nebraska",
+   "2024": "Tekamah city, Nebraska"
+  },
+  "3148585": {
+   "2022": "Terrytown city, Nebraska",
+   "2023": "Terrytown city, Nebraska",
+   "2024": "Terrytown city, Nebraska"
+  },
+  "3148690": {
+   "2022": "Thayer village, Nebraska",
+   "2023": "Thayer village, Nebraska",
+   "2024": "Thayer village, Nebraska"
+  },
+  "3148760": {
+   "2022": "Thedford village, Nebraska",
+   "2023": "Thedford village, Nebraska",
+   "2024": "Thedford village, Nebraska"
+  },
+  "3148900": {
+   "2022": "Thurston village, Nebraska",
+   "2023": "Thurston village, Nebraska",
+   "2024": "Thurston village, Nebraska"
+  },
+  "3148935": {
+   "2022": "Tilden city, Nebraska",
+   "2023": "Tilden city, Nebraska",
+   "2024": "Tilden city, Nebraska"
+  },
+  "3149005": {
+   "2022": "Tobias village, Nebraska",
+   "2023": "Tobias village, Nebraska",
+   "2024": "Tobias village, Nebraska"
+  },
+  "3149145": {
+   "2022": "Trenton village, Nebraska",
+   "2023": "Trenton village, Nebraska",
+   "2024": "Trenton village, Nebraska"
+  },
+  "3149285": {
+   "2022": "Trumbull village, Nebraska",
+   "2023": "Trumbull village, Nebraska",
+   "2024": "Trumbull village, Nebraska"
+  },
+  "3149320": {
+   "2022": "Tryon CDP, Nebraska",
+   "2023": "Tryon CDP, Nebraska",
+   "2024": "Tryon CDP, Nebraska"
+  },
+  "3149425": {
+   "2022": "Uehling village, Nebraska",
+   "2023": "Uehling village, Nebraska",
+   "2024": "Uehling village, Nebraska"
+  },
+  "3149460": {
+   "2022": "Ulysses village, Nebraska",
+   "2023": "Ulysses village, Nebraska",
+   "2024": "Ulysses village, Nebraska"
+  },
+  "3149530": {
+   "2022": "Unadilla village, Nebraska",
+   "2023": "Unadilla village, Nebraska",
+   "2024": "Unadilla village, Nebraska"
+  },
+  "3149635": {
+   "2022": "Union village, Nebraska",
+   "2023": "Union village, Nebraska",
+   "2024": "Union village, Nebraska"
+  },
+  "3149880": {
+   "2022": "Upland village, Nebraska",
+   "2023": "Upland village, Nebraska",
+   "2024": "Upland village, Nebraska"
+  },
+  "3149915": {
+   "2022": "Utica village, Nebraska",
+   "2023": "Utica village, Nebraska",
+   "2024": "Utica village, Nebraska"
+  },
+  "3149950": {
+   "2022": "Valentine city, Nebraska",
+   "2023": "Valentine city, Nebraska",
+   "2024": "Valentine city, Nebraska"
+  },
+  "3150020": {
+   "2022": "Valley city, Nebraska",
+   "2023": "Valley city, Nebraska",
+   "2024": "Valley city, Nebraska"
+  },
+  "3150125": {
+   "2022": "Valparaiso village, Nebraska",
+   "2023": "Valparaiso village, Nebraska",
+   "2024": "Valparaiso village, Nebraska"
+  },
+  "3150230": {
+   "2022": "Venango village, Nebraska",
+   "2023": "Venango village, Nebraska",
+   "2024": "Venango village, Nebraska"
+  },
+  "3150265": {
+   "2022": "Venice CDP, Nebraska",
+   "2023": "Venice CDP, Nebraska",
+   "2024": "Venice CDP, Nebraska"
+  },
+  "3150335": {
+   "2022": "Verdel village, Nebraska",
+   "2023": "Verdel village, Nebraska",
+   "2024": "Verdel village, Nebraska"
+  },
+  "3150370": {
+   "2022": "Verdigre village, Nebraska",
+   "2023": "Verdigre village, Nebraska",
+   "2024": "Verdigre village, Nebraska"
+  },
+  "3150510": {
+   "2022": "Verdon village, Nebraska",
+   "2023": "Verdon village, Nebraska",
+   "2024": "Verdon village, Nebraska"
+  },
+  "3150790": {
+   "2022": "Virginia village, Nebraska",
+   "2023": "Virginia village, Nebraska",
+   "2024": "Virginia village, Nebraska"
+  },
+  "3150895": {
+   "2022": "Waco village, Nebraska",
+   "2023": "Waco village, Nebraska",
+   "2024": "Waco village, Nebraska"
+  },
+  "3150965": {
+   "2022": "Wahoo city, Nebraska",
+   "2023": "Wahoo city, Nebraska",
+   "2024": "Wahoo city, Nebraska"
+  },
+  "3151070": {
+   "2022": "Wakefield city, Nebraska",
+   "2023": "Wakefield city, Nebraska",
+   "2024": "Wakefield city, Nebraska"
+  },
+  "3151175": {
+   "2022": "Wallace village, Nebraska",
+   "2023": "Wallace village, Nebraska",
+   "2024": "Wallace village, Nebraska"
+  },
+  "3151245": {
+   "2022": "Walthill village, Nebraska",
+   "2023": "Walthill village, Nebraska",
+   "2024": "Walthill village, Nebraska"
+  },
+  "3151280": {
+   "2022": "Walton CDP, Nebraska",
+   "2023": "Walton CDP, Nebraska",
+   "2024": "Walton CDP, Nebraska"
+  },
+  "3151350": {
+   "2022": "Wann CDP, Nebraska",
+   "2023": "Wann CDP, Nebraska",
+   "2024": "Wann CDP, Nebraska"
+  },
+  "3151595": {
+   "2022": "Washington village, Nebraska",
+   "2023": "Washington village, Nebraska",
+   "2024": "Washington village, Nebraska"
+  },
+  "3151630": {
+   "2022": "Waterbury village, Nebraska",
+   "2023": "Waterbury village, Nebraska",
+   "2024": "Waterbury village, Nebraska"
+  },
+  "3151665": {
+   "2022": "Waterloo village, Nebraska",
+   "2023": "Waterloo village, Nebraska",
+   "2024": "Waterloo village, Nebraska"
+  },
+  "3151700": {
+   "2022": "Wauneta village, Nebraska",
+   "2023": "Wauneta village, Nebraska",
+   "2024": "Wauneta village, Nebraska"
+  },
+  "3151735": {
+   "2022": "Wausa village, Nebraska",
+   "2023": "Wausa village, Nebraska",
+   "2024": "Wausa village, Nebraska"
+  },
+  "3151770": {
+   "2022": "Waverly city, Nebraska",
+   "2023": "Waverly city, Nebraska",
+   "2024": "Waverly city, Nebraska"
+  },
+  "3151840": {
+   "2022": "Wayne city, Nebraska",
+   "2023": "Wayne city, Nebraska",
+   "2024": "Wayne city, Nebraska"
+  },
+  "3152015": {
+   "2022": "Weeping Water city, Nebraska",
+   "2023": "Weeping Water city, Nebraska",
+   "2024": "Weeping Water city, Nebraska"
+  },
+  "3152085": {
+   "2022": "Wellfleet village, Nebraska",
+   "2023": "Wellfleet village, Nebraska",
+   "2024": "Wellfleet village, Nebraska"
+  },
+  "3152295": {
+   "2022": "Western village, Nebraska",
+   "2023": "Western village, Nebraska",
+   "2024": "Western village, Nebraska"
+  },
+  "3152330": {
+   "2022": "Westerville CDP, Nebraska",
+   "2023": "Westerville CDP, Nebraska",
+   "2024": "Westerville CDP, Nebraska"
+  },
+  "3152540": {
+   "2022": "Weston village, Nebraska",
+   "2023": "Weston village, Nebraska",
+   "2024": "Weston village, Nebraska"
+  },
+  "3152575": {
+   "2022": "West Point city, Nebraska",
+   "2023": "West Point city, Nebraska",
+   "2024": "West Point city, Nebraska"
+  },
+  "3152855": {
+   "2022": "White Clay CDP, Nebraska",
+   "2023": "White Clay CDP, Nebraska",
+   "2024": "White Clay CDP, Nebraska"
+  },
+  "3152925": {
+   "2022": "Whitney village, Nebraska",
+   "2023": "Whitney village, Nebraska",
+   "2024": "Whitney village, Nebraska"
+  },
+  "3152960": {
+   "2022": "Wilber city, Nebraska",
+   "2023": "Wilber city, Nebraska",
+   "2024": "Wilber city, Nebraska"
+  },
+  "3152995": {
+   "2022": "Wilcox village, Nebraska",
+   "2023": "Wilcox village, Nebraska",
+   "2024": "Wilcox village, Nebraska"
+  },
+  "3153205": {
+   "2022": "Willow Island CDP, Nebraska",
+   "2023": "Willow Island CDP, Nebraska",
+   "2024": "Willow Island CDP, Nebraska"
+  },
+  "3153240": {
+   "2022": "Wilsonville village, Nebraska",
+   "2023": "Wilsonville village, Nebraska",
+   "2024": "Wilsonville village, Nebraska"
+  },
+  "3153275": {
+   "2022": "Winnebago village, Nebraska",
+   "2023": "Winnebago village, Nebraska",
+   "2024": "Winnebago village, Nebraska"
+  },
+  "3153345": {
+   "2022": "Winnetoon village, Nebraska",
+   "2023": "Winnetoon village, Nebraska",
+   "2024": "Winnetoon village, Nebraska"
+  },
+  "3153380": {
+   "2022": "Winside village, Nebraska",
+   "2023": "Winside village, Nebraska",
+   "2024": "Winside village, Nebraska"
+  },
+  "3153415": {
+   "2022": "Winslow village, Nebraska",
+   "2023": "Winslow village, Nebraska",
+   "2024": "Winslow village, Nebraska"
+  },
+  "3153450": {
+   "2022": "Wisner city, Nebraska",
+   "2023": "Wisner city, Nebraska",
+   "2024": "Wisner city, Nebraska"
+  },
+  "3153520": {
+   "2022": "Wolbach village, Nebraska",
+   "2023": "Wolbach village, Nebraska",
+   "2024": "Wolbach village, Nebraska"
+  },
+  "3153555": {
+   "2022": "Wood Lake village, Nebraska",
+   "2023": "Wood Lake village, Nebraska",
+   "2024": "Wood Lake village, Nebraska"
+  },
+  "3153575": {
+   "2022": "Woodland Hills CDP, Nebraska",
+   "2023": "Woodland Hills CDP, Nebraska",
+   "2024": "Woodland Hills CDP, Nebraska"
+  },
+  "3153580": {
+   "2022": "Woodland Park CDP, Nebraska",
+   "2023": "Woodland Park CDP, Nebraska",
+   "2024": "Woodland Park CDP, Nebraska"
+  },
+  "3153660": {
+   "2022": "Wood River city, Nebraska",
+   "2023": "Wood River city, Nebraska",
+   "2024": "Wood River city, Nebraska"
+  },
+  "3153835": {
+   "2022": "Wymore city, Nebraska",
+   "2023": "Wymore city, Nebraska",
+   "2024": "Wymore city, Nebraska"
+  },
+  "3153905": {
+   "2022": "Wynot village, Nebraska",
+   "2023": "Wynot village, Nebraska",
+   "2024": "Wynot village, Nebraska"
+  },
+  "3154020": {
+   "2022": "Yankee Hill CDP, Nebraska",
+   "2023": "Yankee Hill CDP, Nebraska",
+   "2024": "Yankee Hill CDP, Nebraska"
+  },
+  "3154045": {
+   "2022": "York city, Nebraska",
+   "2023": "York city, Nebraska",
+   "2024": "York city, Nebraska"
+  },
+  "3154115": {
+   "2022": "Yutan city, Nebraska",
+   "2023": "Yutan city, Nebraska",
+   "2024": "Yutan city, Nebraska"
+  }
+ }
+}

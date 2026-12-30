@@ -1,0 +1,8 @@
+{
+  "contract_version": 1,
+  "note": "Single source of the breadcrumb contract's enumerations, read by recipe-core.mjs (Node) and provenance.py (Python) so the two twins can never drift. Documentation: scripts/audits/source-verify/CONTRACT.md.",
+  "exemption_reasons": ["no_api", "bulk_file_only", "modeled_derived", "source_not_published"],
+  "verifier_reason_to_exemption": { "no_api": "no_api", "bulk_file_not_api": "bulk_file_only", "modeled_derived": "modeled_derived", "origin_not_published": "source_not_published" },
+  "transform_ids": ["published_value", "sum_of_lines", "share_pct", "ratio", "per_1000", "pct_change", "scale_x1000", "all_race_sum", "other"],
+  "required": ["contract_version", "series_id", "source.system", "source.api", "request.template", "vintage.rule", "geography.levels", "selection", "transform.id", "transform.formula", "rounding.decimals", "precision.basis", "generator"]
+}

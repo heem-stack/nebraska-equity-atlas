@@ -1,0 +1,9 @@
+{
+ "_doc": "R-2 p2-integrate (Q10, decided by the user 2026-12-27): provenance of public/data/geo_indicators_health_chr_missing_cells_2025.json. Not a provider indicator manifest (no *_indicator_metadata.json name: the 20 nea_health_chr_* ids keep their registry entries).",
+ "source": "County Health Rankings & Roadmaps 2025 national analytic file (analytic_data2025_v2.csv), race-stratified county measures",
+ "vintage": "CHR 2025 release",
+ "rows": 1510,
+ "adds": "White 1,066 (counties where CHR publishes White and leaves Black blank), Hispanic 307, AIAN 87, Asian 49, NHPI 1: published cells the earlier both-Black-and-White policy omitted. Nothing is replaced.",
+ "flags": "quality_flag chr_unreliable_flag on 39 Premature Death (YPLL) rows that CHR itself flags Unreliable (v001 race flag = 1); 427 rows have no published 95 percent interval and carry no moe",
+ "generator": "scripts/data-pull/wiring/stage-chr-missing-cells.mjs (package: stat-apidata-fixdata/chr_2025_missing_cells; generator fixdata/chr_missing.py)"
+}
