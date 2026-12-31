@@ -4496,12 +4496,18 @@ export default function ResultsClient({
   // with one -> the URL's groups plus the NE State Avg reference ('all'), the focal group the Compare menu shows, and any
   // group the reader turns on.
   const racesKey = races.join(',');
-  const activeRaces = useMemo<string[]>(() => {
+  const activeRacesList = useMemo<string[]>(() => {
     const fromUrl = races.map(r => RACE_ALIASES[r] ?? r).filter(Boolean);
     if (fromUrl.length === 0) return [...CANONICAL_RACE_ORDER];
     return Array.from(new Set(['all', ...fromUrl, ...visibleRaces, compareRace]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [racesKey, visibleRaces, compareRace]);
+  // Same groups -> the SAME array. The memo above builds a new array whenever a chip or the Compare menu changes, and with no
+  // ?races= it is always the canonical list, so every chip click handed rowsForPivot / pivotedAll a new input and re-ran
+  // pivotRows over every row of the place (~430 ms for Omaha, over 1 s for Douglas County) to produce the identical result.
+  const activeRacesKey = activeRacesList.join(',');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const activeRaces = useMemo<string[]>(() => activeRacesList, [activeRacesKey]);
   const [disparityOpen, setDisparityOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>('rateRatio');
